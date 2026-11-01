@@ -151,7 +151,7 @@ export async function ensureDiscordEvent(found, guild) {
   try {
     created = await guild.scheduledEvents.create(options);
   } catch (err) {
-    if (err.code === 50013) return { error: NO_PERMISSION };
+    if (err.code === 50013) return { error: t(NO_PERMISSION) };
     throw err;
   }
   remember(found, created.id, syncKey(fields, cover.url));

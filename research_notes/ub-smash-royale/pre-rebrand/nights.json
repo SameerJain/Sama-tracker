@@ -1,0 +1,716 @@
+[
+  {
+    "id": 180082,
+    "name": "UB Smash Ultimate Singles Fall 2019 #6",
+    "date": "2019-10-30",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 181357,
+    "name": "UB Smash Ultimate Doubles Fall 2019 #3",
+    "date": "2019-11-07",
+    "week": "off",
+    "why": "doubles night"
+  },
+  {
+    "id": 183062,
+    "name": "UB Smash Ultimate Singles Fall 2019 #7",
+    "date": "2019-11-14",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 184187,
+    "name": "UB Smash Ultimate Singles Fall 2019 #8",
+    "date": "2019-11-21",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 186087,
+    "name": "UB Smash Ultimate Singles Fall 2019 #9 (FINALE)",
+    "date": "2019-12-05",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 194153,
+    "name": "UB Smash Ultimate Singles Spring 2020 #1",
+    "date": "2020-01-30",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 196005,
+    "name": "UB Smash Ultimate Singles Spring 2020 #2",
+    "date": "2020-02-06",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 198608,
+    "name": "UB Smash Ultimate Doubles Spring 2020 #1",
+    "date": "2020-02-20",
+    "week": "off",
+    "why": "doubles night"
+  },
+  {
+    "id": 200016,
+    "name": "UB Smash Ultimate Singles Spring 2020 #3",
+    "date": "2020-02-27",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 202082,
+    "name": "UB Smash Ultimate Singles Spring 2020 #4",
+    "date": "2020-03-05",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 203347,
+    "name": "UB Smash Ultimate Singles Spring 2020 #5",
+    "date": "2020-03-11",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 206675,
+    "name": "UB Smash Ultimate Singles ONLINE #1",
+    "date": "2020-03-25",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 207557,
+    "name": "UB Smash Ultimate Singles ONLINE #2",
+    "date": "2020-04-01",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 209738,
+    "name": "UB Smash Ultimate Singles ONLINE #3",
+    "date": "2020-04-08",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 211408,
+    "name": "UB Smash Singles ONLINE #4",
+    "date": "2020-04-15",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 213324,
+    "name": "($15 Pot) UB Smash Ultimate Singles ONLINE #5",
+    "date": "2020-04-22",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 214680,
+    "name": "($20 Pot) UB Smash Ultimate Singles ONLINE #6",
+    "date": "2020-04-29",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 215721,
+    "name": "($25+ pot) UB Smash Ultimate Singles ONLINE #7",
+    "date": "2020-05-06",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 217574,
+    "name": "UB Smash Ultimate Singles Online #8",
+    "date": "2020-05-13",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 219626,
+    "name": "UB Smash Ultimate Singles ONLINE #9",
+    "date": "2020-05-20",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 221979,
+    "name": "UB Smash Ultimate Singles Online #10",
+    "date": "2020-05-27",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 241105,
+    "name": "UB Esports Welcome Week",
+    "date": "2020-08-26",
+    "week": "off",
+    "why": "welcome week one-off"
+  },
+  {
+    "id": 241611,
+    "name": "UB Esports Online Smash Week 1 Fall 2020",
+    "date": "2020-09-02",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 243154,
+    "name": "UB Esports Online Smash Week 2 Fall 2020",
+    "date": "2020-09-09",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 246739,
+    "name": "UB Smash Offline #1",
+    "date": "2020-09-23",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 247960,
+    "name": "UB Smash Offline #2",
+    "date": "2020-09-30",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 249267,
+    "name": "UB Smash Offline #3",
+    "date": "2020-10-07",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 250658,
+    "name": "UB Smash Offline #4",
+    "date": "2020-10-14",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 251925,
+    "name": "UB Smash Offline #5",
+    "date": "2020-10-21",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 253255,
+    "name": "UB Smash Offline #7",
+    "date": "2020-11-04",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 255640,
+    "name": "UB Smash Offline #8",
+    "date": "2020-11-11",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 263294,
+    "name": "UB Smash Winter 2021 ONLINE #1",
+    "date": "2021-01-07",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 265279,
+    "name": "UB Smash Winter 2021 ONLINE #2",
+    "date": "2021-01-14",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 266959,
+    "name": "UB Smash Winter 2021 ONLINE #3",
+    "date": "2021-01-21",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 267949,
+    "name": "UB Smash Winter 2021 ONLINE #4",
+    "date": "2021-01-28",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 269737,
+    "name": "UB Smash Winter 2021 ONLINE #5 (DOUBLES EDITION)",
+    "date": "2021-02-04",
+    "week": "off",
+    "why": "doubles edition"
+  },
+  {
+    "id": 271339,
+    "name": "UB Smash Winter 2021 ONLINE #6",
+    "date": "2021-02-11",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 272618,
+    "name": "UB Smash Winter 2021 ONLINE #7",
+    "date": "2021-02-18",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 273739,
+    "name": "UB Smash Winter 2021 ONLINE #8",
+    "date": "2021-02-25",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 275161,
+    "name": "UB Smash Winter 2021 ONLINE #9",
+    "date": "2021-03-04",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 276246,
+    "name": "UB Smash Winter 2021 ONLINE #10",
+    "date": "2021-03-11",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 278083,
+    "name": "UB Smash Winter 2021 ONLINE #11",
+    "date": "2021-03-17",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 280942,
+    "name": "UB Smash Winter 2021 ONLINE #12",
+    "date": "2021-03-31",
+    "week": "off",
+    "why": "Alpharad invitational format"
+  },
+  {
+    "id": 283284,
+    "name": "UB Smash Winter 2021 ONLINE #13",
+    "date": "2021-04-14",
+    "week": "off",
+    "why": "amiibo format"
+  },
+  {
+    "id": 286047,
+    "name": "UB Smash Spring Online #14",
+    "date": "2021-04-28",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 287933,
+    "name": "UB Smash Spring 2021 #15",
+    "date": "2021-05-06",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 311594,
+    "name": "UB Smash Club #1 (Offline)",
+    "date": "2021-09-08",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 315230,
+    "name": "UB Smash Club #2 (Offline)",
+    "date": "2021-09-15",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 317636,
+    "name": "UB Smash Club #3 (Offline)",
+    "date": "2021-09-22",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 320624,
+    "name": "UB Smash Club #3 (Offline)",
+    "date": "2021-09-29",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 322502,
+    "name": "UB Smash Club #4 (Offline)",
+    "date": "2021-10-06",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 323687,
+    "name": "UB Smash Club #5 (Offline)",
+    "date": "2021-10-13",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 325200,
+    "name": "UB Smash Club #6 (Offline)",
+    "date": "2021-10-20",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 327360,
+    "name": "UB Smash Club #7(Offline)",
+    "date": "2021-10-27",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 328388,
+    "name": "UB Smash Club #8(Offline)",
+    "date": "2021-11-03",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 331408,
+    "name": "UB Smash Club #9(Offline)",
+    "date": "2021-11-10",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 332338,
+    "name": "Student Gaming Association Smash Tournament! (Offline)",
+    "date": "2021-11-13",
+    "week": "off",
+    "why": "Student Gaming Association one-off"
+  },
+  {
+    "id": 333141,
+    "name": "UB Smash Club #10(Offline)",
+    "date": "2021-11-17",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 336649,
+    "name": "UB Smash Club #11(Offline)",
+    "date": "2021-12-01",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 337161,
+    "name": "UB Smash Club #12(Offline)",
+    "date": "2021-12-08",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 415800,
+    "name": "UB Smash Club #1(Spring Offline)",
+    "date": "2022-02-02",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 418563,
+    "name": "UB Smash Club #2(Spring Offline)",
+    "date": "2022-02-09",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 421170,
+    "name": "UB Smash Club #3(Spring Offline)",
+    "date": "2022-02-16",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 422565,
+    "name": "UB Smash Club #4(Spring Offline)",
+    "date": "2022-02-24",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 425275,
+    "name": "UB Smash Club #5(Spring Offline)",
+    "date": "2022-03-02",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 426356,
+    "name": "UB Smash Club #6(Spring Offline)",
+    "date": "2022-03-09",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 428214,
+    "name": "UB Smash Club #7(Spring Offline)",
+    "date": "2022-03-16",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 430036,
+    "name": "UB Smash Club #8(Spring Offline)",
+    "date": "2022-03-30",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 430281,
+    "name": "Student Gaming Association's Buffalo Blitz Tournament! (Offline)",
+    "date": "2022-04-02",
+    "week": "off",
+    "why": "Student Gaming Association Blitz one-off"
+  },
+  {
+    "id": 434751,
+    "name": "UB Smash Club #9( Spring Offline)",
+    "date": "2022-04-06",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 433364,
+    "name": "Student Gaming Association Smash Tournament! (Offline)",
+    "date": "2022-04-09",
+    "week": "off",
+    "why": "Student Gaming Association one-off"
+  },
+  {
+    "id": 437147,
+    "name": "UB Smash Club #10(Spring Offline)",
+    "date": "2022-04-13",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 438186,
+    "name": "UB Smash Club #11(Spring Offline)",
+    "date": "2022-04-20",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 440890,
+    "name": "UB Smash Club #12(Offline)",
+    "date": "2022-04-27",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 441413,
+    "name": "UB Smash Club #13(Spring Offline)",
+    "date": "2022-05-04",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 444611,
+    "name": "UB Smash Club #14(Offline)",
+    "date": "2022-05-11",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 469564,
+    "name": "UB Smash Club #1 Fall 2022 (Offline)",
+    "date": "2022-09-07",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 478717,
+    "name": "UB Smash Club #2 Fall 2022",
+    "date": "2022-09-14",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 479877,
+    "name": "UB Smash Club Fall 2022 #3 (Offline)",
+    "date": "2022-09-21",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 482485,
+    "name": "UB Smash Club #4 Fall 2022 (Offline)",
+    "date": "2022-09-28",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 485310,
+    "name": "UB Smash Club #5 Fall 2022 (Offline)",
+    "date": "2022-10-05",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 487613,
+    "name": "UB Smash Club #6 Fall 2022 (Offline)",
+    "date": "2022-10-12",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 487812,
+    "name": "UB Smash Club #7 Fall 2022 (Offline)",
+    "date": "2022-10-19",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 491940,
+    "name": "UB Smash Club #8 Fall 2022 (Offline)",
+    "date": "2022-10-26",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 493807,
+    "name": "UB Smash Club #9 Fall 2022 (Offline)",
+    "date": "2022-11-02",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 496195,
+    "name": "UB Smash Club #10 Fall 2022 (Offline)",
+    "date": "2022-11-10",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 497205,
+    "name": "UBCon Kiva Tournament Fall 2022 (Offline)",
+    "date": "2022-11-12",
+    "week": "off",
+    "why": "UBCon one-off"
+  },
+  {
+    "id": 498009,
+    "name": "UB Smash Club #11 Fall 2022 (Offline)",
+    "date": "2022-11-17",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 501714,
+    "name": "UB Smash Club #12 Fall 2022 (Offline)",
+    "date": "2022-12-01",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 502898,
+    "name": "UB Smash Club: Fall Finale",
+    "date": "2022-12-08",
+    "week": "on",
+    "why": "numbered weekly singles night"
+  },
+  {
+    "id": 518365,
+    "name": "UB Smash Club #14 Spring 2023 (Offline)",
+    "date": "2023-02-09",
+    "week": "on",
+    "why": "singles and redemption, alternating with the off-format nights"
+  },
+  {
+    "id": 523635,
+    "name": "UB Smash Club #15 Spring 2023 (Offline)",
+    "date": "2023-03-02",
+    "week": "on",
+    "why": "singles and redemption, alternating with the off-format nights"
+  },
+  {
+    "id": 529013,
+    "name": "UB Smash Club #16 Fall 2022 (Offline)",
+    "date": "2023-03-09",
+    "week": "off",
+    "why": "crew battles night, between #15 and #17"
+  },
+  {
+    "id": 531113,
+    "name": "UB Smash Club #17 Fall 2023 (Offline)",
+    "date": "2023-03-15",
+    "week": "on",
+    "why": "singles and redemption, alternating with the off-format nights"
+  },
+  {
+    "id": 535295,
+    "name": "UB Smash Club #18 Fall Semester (Offline)",
+    "date": "2023-03-29",
+    "week": "off",
+    "why": "doubles night"
+  },
+  {
+    "id": 537711,
+    "name": "UB Smash Club #19",
+    "date": "2023-04-05",
+    "week": "on",
+    "why": "singles and redemption, alternating with the off-format nights"
+  },
+  {
+    "id": 539946,
+    "name": "UB Smash Club #20 (Offline)",
+    "date": "2023-04-12",
+    "week": "off",
+    "why": "squad strike night"
+  },
+  {
+    "id": 537228,
+    "name": "UB Blitz Smash Tournament 2023",
+    "date": "2023-04-15",
+    "week": "off",
+    "why": "UB Blitz one-off"
+  },
+  {
+    "id": 542441,
+    "name": "UB Smash Club #21 (Offline) 2023",
+    "date": "2023-04-19",
+    "week": "on",
+    "why": "singles and redemption, alternating with the off-format nights"
+  },
+  {
+    "id": 544372,
+    "name": "UB Smash Club #22 - Anything Goes",
+    "date": "2023-04-26",
+    "week": "off",
+    "why": "anything goes night"
+  },
+  {
+    "id": 546928,
+    "name": "UB Smash Club #23 (On Week) 2023",
+    "date": "2023-05-03",
+    "week": "on",
+    "why": "named on week"
+  },
+  {
+    "id": 548736,
+    "name": "UB Smash Club Arcadian",
+    "date": "2023-05-10",
+    "week": "off",
+    "why": "Arcadian"
+  }
+]

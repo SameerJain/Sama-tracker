@@ -16,6 +16,8 @@ import { VIEWER, HUB } from '../configs.mjs';
 
 const ROOT = path.dirname(path.dirname(path.dirname(fileURLToPath(import.meta.url))));
 const MAIN_RE = /ultimate singles|^smash ultimate$/i;
+// where a series keeps the nights from before a rebrand, as the same files its own scrape has, inside researchDir
+const PRE_REBRAND = 'pre-rebrand';
 
 // windows antivirus or sync can hold a file it just saw written for a moment, which fails the whole build.
 // those errors wait 200ms and try again, up to 2 seconds
@@ -31,44 +33,53 @@ function writeRetrying(file, content) {
   }
 }
 
-export function buildSite(slug, { countOffweeks = true, htmlFile = 'index.html', writeFiles = true } = {}) {
+// view is one of cfg.views, or the only one a series without views has. a view can bring the nights from before a
+// rebrand along with them, and data files of its own in a folder under data/
+export function buildSite(slug, { countOffweeks = true, htmlFile = 'index.html', writeFiles = true, everyEvent = false, dataFolder = null } = {}) {
   const reg = JSON.parse(readFileSync(path.join(ROOT, 'series', 'series.json'), 'utf8'))[slug];
   const cfg = VIEWER[slug];
   if (!reg || !cfg) throw new Error('unknown series ' + slug);
   const SRC = path.join(ROOT, reg.researchDir);
   const OUT = path.join(ROOT, reg.outDir);
-  mkdirSync(OUT + '/data', { recursive: true });
+  // where this view's downloads go, the way the page names them
+  const dataPath = dataFolder ? `data/${dataFolder}` : 'data';
+  const DATA = `${OUT}/${dataPath}`;
+  mkdirSync(DATA, { recursive: true });
   mkdirSync(OUT + '/images', { recursive: true });
   const readJson = (f, fb) => { try { return JSON.parse(readFileSync(path.join(SRC, f), 'utf8')); } catch { return fb; } };
   const readJsonl = (f) => { try { return readFileSync(path.join(SRC, f), 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)); } catch { return []; } };
-  // the off-week toggle's second view writes only its own page, so the data
-  // and image files on disk always match the default (counted) view
+  // an every-event view reads each file twice, the saved scrape and the same file from before the rebrand. everything
+  // after here works the two together, so no card ever splits them. the other views never see the older folder
+  const before = (read, f) => (everyEvent ? read(`${PRE_REBRAND}/${f}`, []) : []);
+  const readBoth = (f) => [...readJson(f, []), ...before(readJson, f)];
+  const readBothLines = (f) => [...readJsonl(f), ...before(readJsonl, f)];
+  // the other views write only their own page, so the data and image files on disk always match the default (counted) view
   const writeOut = (file, content) => { if (writeFiles) writeRetrying(file, content); };
 
-  const tourEvents = readJson('tournaments-events.json', []);
+  const beforeRebrand = before(readJson, 'tournaments-events.json');
+  const tourEvents = [...readJson('tournaments-events.json', []), ...beforeRebrand];
   const numberedTournaments = (existsSync(path.join(SRC, 'tournaments.json'))
-    ? readJson('tournaments.json', [])
+    ? [...readJson('tournaments.json', []), ...beforeRebrand.map(({ events, ...t }) => t)]
     : tourEvents.map(({ events, ...t }) => t)).sort((a, b) => a.startAt - b.startAt);
   // off-week club nights: counted for attendance, seasonality, crowds, loyalty
-  // and this list, never for Ultimate winners or matchups, in either view of
+  // and this list, never for Ultimate winners or matchups, in any view of
   // the toggle. their only standings rows are redemption brackets that
   // reported one, so winners and matchups stay numbered-only either way
-  const allOffweekTournaments = readJson('offweek-tournaments.json', []);
+  const allOffweekTournaments = readBoth('offweek-tournaments.json');
   const allOffweekIds = new Set(allOffweekTournaments.map((t) => t.id));
   const offweekTournaments = countOffweeks ? allOffweekTournaments : [];
   const offweekIds = new Set(offweekTournaments.map((t) => t.id));
+  // what the tournament list marks, and what the switch's note counts
+  const preRebrandIds = new Set([...beforeRebrand, ...before(readJson, 'offweek-tournaments.json')].map((t) => t.id));
   const tournaments = [...numberedTournaments, ...offweekTournaments].sort((a, b) => a.startAt - b.startAt);
-  const allStandings = readJson('standings.json', []).filter((s) => countOffweeks || !allOffweekIds.has(s.tournamentId));
+  const allStandings = readBoth('standings.json').filter((s) => countOffweeks || !allOffweekIds.has(s.tournamentId));
   const ultStandings = allStandings.filter((s) => MAIN_RE.test(s.eventName));
-  const offweekRows = countOffweeks ? readJson('attendance-offweek.json', []) : [];
+  const offweekRows = countOffweeks ? readBoth('attendance-offweek.json') : [];
   // the bracket lists, for what people did in an ultimate bracket: podium rates, favourites and the data checks
-  const bracketRows = [...readJson('attendance-ultimate.json', []), ...offweekRows];
+  const bracketRows = [...readBoth('attendance-ultimate.json'), ...offweekRows];
   // who came each night, melee included, for attendance, loyalty, newcomers and retention
-  const attendanceRows = nightsAttended(bracketRows, readJson('attendance-melee.json', []));
-  let charRows = [];
-  try {
-    charRows = readFileSync(path.join(SRC, 'chars-by-event.jsonl'), 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)).filter((r) => r.game === 'Ultimate' && r.games);
-  } catch {}
+  const attendanceRows = nightsAttended(bracketRows, readBoth('attendance-melee.json'));
+  const charRows = readBothLines('chars-by-event.jsonl').filter((r) => r.game === 'Ultimate' && r.games).sort((a, b) => a.startAt - b.startAt || a.eventId - b.eventId);
   const games = charRows.flatMap((r) => r.games);
   const entrantsOf = new Map();
   for (const t of tourEvents) for (const e of t.events ?? []) {
@@ -160,7 +171,7 @@ export function buildSite(slug, { countOffweeks = true, htmlFile = 'index.html',
   const { all: rivalries, sets: rivalSets, scored: rivalScored } = mainRivals;
   // off-week nights' singles brackets, a layer the rivalries card can add on top. only on a page that counts
   // off weeks, and kept out of everything else, characters included
-  const offCharRows = countOffweeks ? readJsonl('offweek-chars-by-event.jsonl').filter((r) => r.sets?.length) : [];
+  const offCharRows = countOffweeks ? readBothLines('offweek-chars-by-event.jsonl').filter((r) => r.sets?.length) : [];
   const offRivals = offCharRows.length ? rivalView([...charRows, ...offCharRows]) : null;
   // top-4 rates over the main events each player entered, overall, by
   // period and over the last 10 nights
@@ -337,7 +348,9 @@ export function buildSite(slug, { countOffweeks = true, htmlFile = 'index.html',
   }
 
   // the downloads in data/. a .csv gets rows, anything else goes out as json
-  const writeData = (name, value) => writeOut(`${OUT}/data/${name}`, name.endsWith('.csv') ? csv(value) : JSON.stringify(value, null, 2));
+  const writeData = (name, value) => {
+    if (writeFiles || dataFolder) writeRetrying(`${DATA}/${name}`, name.endsWith('.csv') ? csv(value) : JSON.stringify(value, null, 2));
+  };
   // percentages to one decimal, the way every download has them
   const tenths = (x) => Math.round(x * 1000) / 10;
   writeData('tournaments.json', tournaments.map((t) => ({
@@ -657,7 +670,7 @@ export function buildSite(slug, { countOffweeks = true, htmlFile = 'index.html',
       // all sets on by default. the character sample is a scattered slice, not a lifetime record. off weeks layer on top of either
       + `<div class="switches">${switches}</div>`
       + `<p><small><span id="rivals-note">${views.all.note}</span> Search a tag to see all of one player's rivalries. `
-      + 'Pairs with a single set are in <code>data/head-to-head.json</code>.</small></p>'
+      + `Pairs with a single set are in <code>${dataPath}/head-to-head.json</code>.</small></p>`
       + filterInput('rivals-q', 'rivals-tbl', 'Search a player…')
       + Object.entries(views).map(([key, v]) => `<div id="rivals-view-${key}"${key === 'all' ? '' : ' style="display:none"'}>${table(v.pairs, v.id)}</div>`).join('')
       + `<script>{${script}}</script>`, '#f28e2b'));
@@ -727,7 +740,7 @@ export function buildSite(slug, { countOffweeks = true, htmlFile = 'index.html',
     const seriesNames = seriesData.map((s) => esc(registry[s.slug]?.name ?? s.slug)).join(' and ');
     add('cross', 'Both series', card('cross', `Buffalo overall: plays both series (${bothSeries.length} players)`,
       `<p><small>Matched by start.gg player id across ${seriesNames}. Combined Ultimate Singles attendance and wins. All ${bothSeries.length}, by total events. `
-      + `Also in <code>data/cross-series.json</code>. ${dualOnly} of them have won in either series.</small></p>`
+      + `Also in <code>${dataPath}/cross-series.json</code>. ${dualOnly} of them have won in either series.</small></p>`
       + filterInput('cross-q', 'cross-tbl', 'Search players…')
       + scrollTable('<th>#</th><th class="tx">Player</th><th>Total events</th>' + crossEventHeads + '<th>Total wins</th>' + crossWinHeads + '<th class="lo">Total top 4s</th>', crossTbl, false, 'id="cross-tbl"'),
       '#e45756'));
@@ -832,7 +845,7 @@ showPick();</script>`;
       + 'Scroll sideways; the row character stays pinned. On a phone the one-character list reads easier. Small samples read with care: a cell can rest on a single game. '
       + 'Random Character is not in here: it\'s a random pick from the roster, not a character. '
       + 'Only games with both characters reported count; a game with just one side reported, or neither, is left out entirely. '
-      + 'The same pairs are in <code>data/matchups.json</code>.</small></p>';
+      + `The same pairs are in <code>${dataPath}/matchups.json</code>.</small></p>`;
     const picker = `<select id="mu-pick" class="picker">${matchups.chars.map((c) => `<option>${esc(c)}</option>`).join('')}</select>`;
     add('matchups', 'Matchups', card('matchups', `Matchup matrix (${matchups.chars.length} characters, every matchup in the data)`,
       matrixNote
@@ -878,7 +891,10 @@ showPick();</script>`;
   const allHeads = { ultimate: `<th class="tx"><span class="pill u">Ult</span> winner</th>`, redemption: `<th class="lo"><span class="pill r">Redemption</span> winner</th>`, melee: `<th class="lo"><span class="pill m">Melee</span> winner</th>` };
   const trows = tournaments.map((t) => {
     const u = winnerTag(t.id, MAIN_RE);
-    let row = `<tr><td>${dstr(t.startAt)}</td><td><a href="https://www.start.gg/${esc(t.slug)}">${esc(t.name)}</a>${offweekIds.has(t.id) ? ' ' + pill('s', 'off week') : ''}</td><td>${t.numAttendees}</td><td>${entrantsOf.get(t.id) ?? u.entrants}</td>`;
+    // start.gg has the 2020 "UB Smash Offline" nights as online, so a name saying otherwise wins
+    const online = preRebrandIds.has(t.id) && t.isOnline && !/offline/i.test(t.name);
+    const marks = [offweekIds.has(t.id) && pill('s', 'off week'), preRebrandIds.has(t.id) && pill('r', 'before rebrand'), online && pill('m', 'online')].filter(Boolean);
+    let row = `<tr><td>${dstr(t.startAt)}</td><td><a href="https://www.start.gg/${esc(t.slug)}">${esc(t.name)}</a>${marks.map((mark) => ' ' + mark).join('')}</td><td>${t.numAttendees}</td><td>${entrantsOf.get(t.id) ?? u.entrants}</td>`;
     for (const k of cfg.allWinners) {
       if (k === 'ultimate') row += `<td>${esc(u.tag)}</td>`;
       else if (k === 'redemption') row += `<td>${esc(winnerTag(t.id, /redemption/i).tag)}</td>`;
@@ -887,34 +903,35 @@ showPick();</script>`;
     return row + '</tr>';
   }).join('\n');
   add('all', `All ${n}`, card('all', `All ${n} tournaments`,
-    `<p><small>${esc(cfg.allNote)}</small></p>${filterInput('all-q', 'all-tbl', 'Search tournaments…')}${scrollTable('<th>Date</th><th class="tx">Tournament</th><th>Att.</th><th class="lo">Ult entrants</th>' + cfg.allWinners.map((k) => allHeads[k]).join(''), trows, true, 'class="wrap2" id="all-tbl"')}`));
+    `<p><small>${esc(everyEvent ? cfg.everyEventNote : cfg.allNote)}</small></p>${filterInput('all-q', 'all-tbl', 'Search tournaments…')}${scrollTable('<th>Date</th><th class="tx">Tournament</th><th>Att.</th><th class="lo">Ult entrants</th>' + cfg.allWinners.map((k) => allHeads[k]).join(''), trows, true, 'class="wrap2" id="all-tbl"')}`));
 
   const nav = cards.map((c) => `<a href="#${c.id}">${esc(c.label)}</a>`).join('\n');
   // the pasted photo as the tab icon, inlined so the one-file page keeps it anywhere
   const faviconPath = path.join(ROOT, 'series', 'shared', 'favicon.png');
   const favicon = existsSync(faviconPath) ? `<link rel="icon" type="image/png" href="data:image/png;base64,${readFileSync(faviconPath).toString('base64')}">` : '';
-  // top toggle between the two views of a series with off weeks. winners and
-  // matchups are numbered-only in both, so they read the same either way
-  const weekLinks = countOffweeks
-    ? '<span class="pill s">counted</span> <a href="on-weeks-only.html">on weeks only</a>'
-    : '<a href="index.html">counted</a> <span class="pill s">on weeks only</span>';
+  // top switch between a series' views. winners and matchups are numbered nights only in all of them, so only which
+  // numbered nights changes
+  const viewLinks = (cfg.views ?? []).map((view) => (view.file === htmlFile
+    ? `<span class="pill s">${esc(view.label)}</span>`
+    : `<a href="${esc(view.file)}">${esc(view.label)}</a>`)).join(' ');
+  const shownBefore = tournaments.filter((t) => preRebrandIds.has(t.id)).length;
+  const viewNote = (cfg.views ?? []).find((view) => view.file === htmlFile)?.note?.({ before: shownBefore, since: n - shownBefore }) ?? '';
   // the hash carries over, so switching views keeps your place on the page
-  const weekToggle = allOffweekTournaments.length ? `<p class="weektoggle">Off-week club nights: ${weekLinks}<br>`
-    + '<small>Updates the whole page: attendance, seasonality, crowds, loyalty, both-series and the tournament list. '
-    + 'Winners and matchups are on weeks only in both views; redemption counts an off week only where it ran a bracket.</small></p>'
+  const weekToggle = viewLinks ? `<p class="weektoggle">Show: ${viewLinks}<br><small>${esc(viewNote)}</small></p>`
     + '<script>document.querySelectorAll(\'.weektoggle a\').forEach((a) => a.addEventListener(\'click\', () => { a.href += location.hash; }));</script>' : '';
+  const pageTitle = everyEvent ? cfg.everyEventTitle : cfg.title;
   const html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(cfg.title)} · Data Analysis (${n} tournaments)</title>${favicon}
+<title>${esc(pageTitle)} · Data Analysis (${n} tournaments)</title>${favicon}
 <style>${CSS}${CSS_EXTRA}</style>
 </head><body>
-<h1>${esc(cfg.title)} · Data Analysis</h1>
+<h1>${esc(pageTitle)} · Data Analysis</h1>
 ${switcher}
 ${weekToggle}
 <div id="toolbar"><button id="navtoggle" aria-label="toggle menu">☰ menu</button> <button id="darkbtn">🌙 dark</button></div>
 <nav class="side">${nav}</nav>
 ${cards.map((c) => c.html).join('\n')}
-${pageFooter(builtDay, rangeText)}
+${pageFooter(builtDay, rangeText, dataPath)}
 </body>
 <script>${CLIENT_JS_SORT}</script>
 <script>${CLIENT_JS_UI}</script>
@@ -922,7 +939,9 @@ ${MODAL_HTML}
 ${clientModal(winInfo)}
 </html>`;
   writeRetrying(path.join(OUT, htmlFile), html);
-  writeOut(`${OUT}/README.md`, cfg.readme({ n, numbered: numberedTournaments.length, offweeks: offweekTournaments.length, top: { ...top }, ultEvents: ultStandings.length, meleeEvents: meleeStandings.length, redemptionEvents: redStandings.length, totalSets, totalGames, charCount: charList.length, enteredCount: enteredList.length }));
+  // the newest night's number, which a new night moves, so nobody has to keep it up by hand
+  const highest = (numberRe) => Math.max(0, ...tournaments.map((t) => Number(t.name.match(numberRe)?.[1] ?? 0)));
+  writeOut(`${OUT}/README.md`, cfg.readme({ n, highest, numbered: numberedTournaments.length, offweeks: offweekTournaments.length, top: { ...top }, ultEvents: ultStandings.length, meleeEvents: meleeStandings.length, redemptionEvents: redStandings.length, totalSets, totalGames, charCount: charList.length, enteredCount: enteredList.length }));
 
   const checks = validateSeries({ standings: allStandings, attendanceRows: bracketRows, tournaments, entrantsOf, mainEventRe: MAIN_RE });
   if (checks.length) { console.log(`DATA CHECKS (${checks.length}):`); for (const c of checks.slice(0, 30)) console.log(' -', c); }

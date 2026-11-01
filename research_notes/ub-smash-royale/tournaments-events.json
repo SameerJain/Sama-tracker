@@ -1862,5 +1862,40 @@
         }
       }
     ]
+  },
+  {
+    "id": 969000,
+    "name": "SMASH ROYALE #50 HALLOWEEN (POT BONUS)",
+    "slug": "tournament/smash-royale-50-halloween-pot-bonus",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Clemens Hall, Buffalo, NY 14228, USA",
+    "numAttendees": 39,
+    "startAt": 1793403000,
+    "endAt": 1793415600,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1742973,
+        "name": "Ultimate Singles",
+        "slug": "tournament/smash-royale-50-halloween-pot-bonus/event/ultimate-singles",
+        "numEntrants": 38,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      },
+      {
+        "id": 1742974,
+        "name": "Redemption Bracket",
+        "slug": "tournament/smash-royale-50-halloween-pot-bonus/event/redemption-bracket",
+        "numEntrants": 18,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
   }
 ]

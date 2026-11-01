@@ -102,8 +102,8 @@ export function filterInput(id, tableId, placeholder) {
   return `<p class="filterrow"><input class="tablefilter" id="${id}" data-table="${tableId}" type="search" placeholder="${esc(placeholder)}" aria-label="${esc(placeholder)}"></p>`;
 }
 
-export const pageFooter = (built, rangeText) =>
-  `<footer class="pagefoot">Built ${esc(built)} · ${esc(rangeText)} · raw numbers in <code>data/</code> (JSON + CSV)</footer>`;
+export const pageFooter = (built, rangeText, dataPath = 'data') =>
+  `<footer class="pagefoot">Built ${esc(built)} · ${esc(rangeText)} · raw numbers in <code>${esc(dataPath)}/</code> (JSON + CSV)</footer>`;
 
 // on top of the base css: the switcher, footer, search boxes and the phone rules. on a phone the line
 // charts swap to a compact svg and low-value columns drop. the matchup matrix is the one thing left

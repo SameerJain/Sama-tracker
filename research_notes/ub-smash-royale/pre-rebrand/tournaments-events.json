@@ -1,0 +1,2502 @@
+[
+  {
+    "id": 180082,
+    "name": "UB Smash Ultimate Singles Fall 2019 #6",
+    "slug": "tournament/ub-smash-ultimate-singles-fall-2019-6",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Buffalo, NY 14260, USA",
+    "numAttendees": 53,
+    "startAt": 1572478200,
+    "endAt": 1572492600,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 410615,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-ultimate-singles-fall-2019-6/event/ultimate-singles",
+        "numEntrants": 53,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 183062,
+    "name": "UB Smash Ultimate Singles Fall 2019 #7",
+    "slug": "tournament/ub-smash-ultimate-singles-fall-2019-7",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Buffalo, NY 14260, USA",
+    "numAttendees": 38,
+    "startAt": 1573689600,
+    "endAt": 1573705800,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 417600,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-ultimate-singles-fall-2019-7/event/ultimate-singles",
+        "numEntrants": 38,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 184187,
+    "name": "UB Smash Ultimate Singles Fall 2019 #8",
+    "slug": "tournament/ub-smash-ultimate-singles-fall-2019-8",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Buffalo, NY 14260, USA",
+    "numAttendees": 48,
+    "startAt": 1574294400,
+    "endAt": 1574310600,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 419642,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-ultimate-singles-fall-2019-8/event/ultimate-singles",
+        "numEntrants": 48,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 186087,
+    "name": "UB Smash Ultimate Singles Fall 2019 #9 (FINALE)",
+    "slug": "tournament/ub-smash-ultimate-singles-fall-2019-9-finale",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Buffalo, NY 14260, USA",
+    "numAttendees": 48,
+    "startAt": 1575505800,
+    "endAt": 1575520200,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 423134,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-ultimate-singles-fall-2019-9-finale/event/ultimate-singles",
+        "numEntrants": 48,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 194153,
+    "name": "UB Smash Ultimate Singles Spring 2020 #1",
+    "slug": "tournament/ub-smash-ultimate-singles-spring-2020-1",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Buffalo, NY 14260, USA",
+    "numAttendees": 72,
+    "startAt": 1580344200,
+    "endAt": 1580358600,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 439982,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-ultimate-singles-spring-2020-1/event/ultimate-singles",
+        "numEntrants": 72,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 196005,
+    "name": "UB Smash Ultimate Singles Spring 2020 #2",
+    "slug": "tournament/ub-smash-ultimate-singles-spring-2020-2",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Buffalo, NY 14260, USA",
+    "numAttendees": 62,
+    "startAt": 1580949000,
+    "endAt": 1580963400,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 444221,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-ultimate-singles-spring-2020-2/event/ultimate-singles",
+        "numEntrants": 62,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 200016,
+    "name": "UB Smash Ultimate Singles Spring 2020 #3",
+    "slug": "tournament/ub-smash-ultimate-singles-spring-2020-3",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Buffalo, NY 14260, USA",
+    "numAttendees": 56,
+    "startAt": 1582763400,
+    "endAt": 1582777800,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 453361,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-ultimate-singles-spring-2020-3/event/ultimate-singles",
+        "numEntrants": 56,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 202082,
+    "name": "UB Smash Ultimate Singles Spring 2020 #4",
+    "slug": "tournament/ub-smash-ultimate-singles-spring-2020-4",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Buffalo, NY 14260, USA",
+    "numAttendees": 53,
+    "startAt": 1583368200,
+    "endAt": 1583382600,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 457294,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-ultimate-singles-spring-2020-4/event/ultimate-singles",
+        "numEntrants": 53,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 203347,
+    "name": "UB Smash Ultimate Singles Spring 2020 #5",
+    "slug": "tournament/ub-smash-ultimate-singles-spring-2020-5",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Buffalo, NY 14260, USA",
+    "numAttendees": 56,
+    "startAt": 1583969400,
+    "endAt": 1583983800,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 460078,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-ultimate-singles-spring-2020-5/event/ultimate-singles",
+        "numEntrants": 56,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 206675,
+    "name": "UB Smash Ultimate Singles ONLINE #1",
+    "slug": "tournament/ub-smash-ultimate-singles-online-1",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "",
+    "numAttendees": 83,
+    "startAt": 1585179000,
+    "endAt": 1585197000,
+    "isOnline": true,
+    "events": [
+      {
+        "id": 467618,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-ultimate-singles-online-1/event/ultimate-singles",
+        "numEntrants": 83,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 207557,
+    "name": "UB Smash Ultimate Singles ONLINE #2",
+    "slug": "tournament/ub-smash-ultimate-singles-online-2",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "",
+    "numAttendees": 82,
+    "startAt": 1585783800,
+    "endAt": 1585799940,
+    "isOnline": true,
+    "events": [
+      {
+        "id": 468738,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-ultimate-singles-online-2/event/ultimate-singles",
+        "numEntrants": 82,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 209738,
+    "name": "UB Smash Ultimate Singles ONLINE #3",
+    "slug": "tournament/ub-smash-ultimate-singles-online-3",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "",
+    "numAttendees": 59,
+    "startAt": 1586388600,
+    "endAt": 1586404680,
+    "isOnline": true,
+    "events": [
+      {
+        "id": 471525,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-ultimate-singles-online-3/event/ultimate-singles",
+        "numEntrants": 59,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 211408,
+    "name": "UB Smash Singles ONLINE #4",
+    "slug": "tournament/ub-smash-singles-online-4",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "",
+    "numAttendees": 31,
+    "startAt": 1586993400,
+    "endAt": 1587009300,
+    "isOnline": true,
+    "events": [
+      {
+        "id": 473732,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-singles-online-4/event/ultimate-singles",
+        "numEntrants": 31,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 213324,
+    "name": "($15 Pot) UB Smash Ultimate Singles ONLINE #5",
+    "slug": "tournament/15-pot-ub-smash-ultimate-singles-online-5",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "",
+    "numAttendees": 83,
+    "startAt": 1587598200,
+    "endAt": 1587612600,
+    "isOnline": true,
+    "events": [
+      {
+        "id": 476314,
+        "name": "Ultimate Singles",
+        "slug": "tournament/15-pot-ub-smash-ultimate-singles-online-5/event/ultimate-singles",
+        "numEntrants": 83,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 214680,
+    "name": "($20 Pot) UB Smash Ultimate Singles ONLINE #6",
+    "slug": "tournament/20-pot-ub-smash-ultimate-singles-online-6",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "",
+    "numAttendees": 131,
+    "startAt": 1588203000,
+    "endAt": 1588217400,
+    "isOnline": true,
+    "events": [
+      {
+        "id": 478192,
+        "name": "Ultimate Singles",
+        "slug": "tournament/20-pot-ub-smash-ultimate-singles-online-6/event/ultimate-singles",
+        "numEntrants": 131,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 215721,
+    "name": "($25+ pot) UB Smash Ultimate Singles ONLINE #7",
+    "slug": "tournament/25-pot-ub-smash-ultimate-singles-online-7",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "",
+    "numAttendees": 81,
+    "startAt": 1588807800,
+    "endAt": 1588823940,
+    "isOnline": true,
+    "events": [
+      {
+        "id": 479637,
+        "name": "Ultimate Singles",
+        "slug": "tournament/25-pot-ub-smash-ultimate-singles-online-7/event/ultimate-singles",
+        "numEntrants": 81,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 217574,
+    "name": "UB Smash Ultimate Singles Online #8",
+    "slug": "tournament/ub-smash-ultimate-singles-online-8",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "",
+    "numAttendees": 18,
+    "startAt": 1589412600,
+    "endAt": 1589427000,
+    "isOnline": true,
+    "events": [
+      {
+        "id": 481915,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-ultimate-singles-online-8/event/ultimate-singles",
+        "numEntrants": 18,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 219626,
+    "name": "UB Smash Ultimate Singles ONLINE #9",
+    "slug": "tournament/ub-smash-ultimate-singles-online-9",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "",
+    "numAttendees": 20,
+    "startAt": 1590017400,
+    "endAt": 1590031800,
+    "isOnline": true,
+    "events": [
+      {
+        "id": 484561,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-ultimate-singles-online-9/event/ultimate-singles",
+        "numEntrants": 20,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 221979,
+    "name": "UB Smash Ultimate Singles Online #10",
+    "slug": "tournament/ub-smash-ultimate-singles-online-10",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "",
+    "numAttendees": 11,
+    "startAt": 1590622200,
+    "endAt": 1590638100,
+    "isOnline": true,
+    "events": [
+      {
+        "id": 487475,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-ultimate-singles-online-10/event/ultimate-singles",
+        "numEntrants": 11,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 241611,
+    "name": "UB Esports Online Smash Week 1 Fall 2020",
+    "slug": "tournament/ub-esports-online-smash-week-1-fall-2020",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "",
+    "numAttendees": 13,
+    "startAt": 1599089400,
+    "endAt": 1599102000,
+    "isOnline": true,
+    "events": [
+      {
+        "id": 514487,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-esports-online-smash-week-1-fall-2020/event/ultimate-singles",
+        "numEntrants": 13,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 243154,
+    "name": "UB Esports Online Smash Week 2 Fall 2020",
+    "slug": "tournament/ub-esports-online-smash-week-2-fall-2020",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "",
+    "numAttendees": 21,
+    "startAt": 1599694200,
+    "endAt": 1599706800,
+    "isOnline": true,
+    "events": [
+      {
+        "id": 516343,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-esports-online-smash-week-2-fall-2020/event/ultimate-singles",
+        "numEntrants": 21,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 246739,
+    "name": "UB Smash Offline #1",
+    "slug": "tournament/ub-smash-offline-1",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "",
+    "numAttendees": 16,
+    "startAt": 1600896780,
+    "endAt": 1600918380,
+    "isOnline": true,
+    "events": [
+      {
+        "id": 521209,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-offline-1/event/ultimate-singles",
+        "numEntrants": 16,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 247960,
+    "name": "UB Smash Offline #2",
+    "slug": "tournament/ub-smash-offline-2",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "",
+    "numAttendees": 16,
+    "startAt": 1601503200,
+    "endAt": 1601524080,
+    "isOnline": true,
+    "events": [
+      {
+        "id": 522937,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-offline-2/event/ultimate-singles",
+        "numEntrants": 16,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 249267,
+    "name": "UB Smash Offline #3",
+    "slug": "tournament/ub-smash-offline-3-1",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "",
+    "numAttendees": 13,
+    "startAt": 1602106200,
+    "endAt": 1602127680,
+    "isOnline": true,
+    "events": [
+      {
+        "id": 524651,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-offline-3-1/event/ultimate-singles",
+        "numEntrants": 13,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 250658,
+    "name": "UB Smash Offline #4",
+    "slug": "tournament/ub-smash-offline-4-1",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "",
+    "numAttendees": 20,
+    "startAt": 1602712800,
+    "endAt": 1602733080,
+    "isOnline": true,
+    "events": [
+      {
+        "id": 526308,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-offline-4-1/event/ultimate-singles",
+        "numEntrants": 20,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 251925,
+    "name": "UB Smash Offline #5",
+    "slug": "tournament/ub-smash-offline-5",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "",
+    "numAttendees": 14,
+    "startAt": 1603316100,
+    "endAt": 1603337160,
+    "isOnline": true,
+    "events": [
+      {
+        "id": 527985,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-offline-5/event/ultimate-singles",
+        "numEntrants": 14,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 253255,
+    "name": "UB Smash Offline #7",
+    "slug": "tournament/ub-smash-offline-7",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "",
+    "numAttendees": 14,
+    "startAt": 1604530500,
+    "endAt": 1604552100,
+    "isOnline": true,
+    "events": [
+      {
+        "id": 529674,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-offline-7/event/ultimate-singles",
+        "numEntrants": 14,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 255640,
+    "name": "UB Smash Offline #8",
+    "slug": "tournament/ub-smash-offline-8",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "",
+    "numAttendees": 18,
+    "startAt": 1605133800,
+    "endAt": 1605156900,
+    "isOnline": true,
+    "events": [
+      {
+        "id": 532660,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-offline-8/event/ultimate-singles",
+        "numEntrants": 18,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 263294,
+    "name": "UB Smash Winter 2021 ONLINE #1",
+    "slug": "tournament/ub-smash-winter-2021-online-1",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "",
+    "numAttendees": 11,
+    "startAt": 1609977600,
+    "endAt": 1609993800,
+    "isOnline": true,
+    "events": [
+      {
+        "id": 542281,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-winter-2021-online-1/event/ultimate-singles",
+        "numEntrants": 11,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 265279,
+    "name": "UB Smash Winter 2021 ONLINE #2",
+    "slug": "tournament/ub-smash-winter-2021-online-2",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "",
+    "numAttendees": 14,
+    "startAt": 1610586000,
+    "endAt": 1610600340,
+    "isOnline": true,
+    "events": [
+      {
+        "id": 544997,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-winter-2021-online-2/event/ultimate-singles",
+        "numEntrants": 14,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 266959,
+    "name": "UB Smash Winter 2021 ONLINE #3",
+    "slug": "tournament/ub-smash-winter-2021-online-3",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "",
+    "numAttendees": 13,
+    "startAt": 1611190800,
+    "endAt": 1611206100,
+    "isOnline": true,
+    "events": [
+      {
+        "id": 547106,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-winter-2021-online-3/event/ultimate-singles",
+        "numEntrants": 13,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 267949,
+    "name": "UB Smash Winter 2021 ONLINE #4",
+    "slug": "tournament/ub-smash-winter-2021-online-4",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "",
+    "numAttendees": 12,
+    "startAt": 1611795600,
+    "endAt": 1611856500,
+    "isOnline": true,
+    "events": [
+      {
+        "id": 548318,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-winter-2021-online-4/event/ultimate-singles",
+        "numEntrants": 12,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 271339,
+    "name": "UB Smash Winter 2021 ONLINE #6",
+    "slug": "tournament/ub-smash-winter-2021-online-6",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "",
+    "numAttendees": 8,
+    "startAt": 1613005200,
+    "endAt": 1613023200,
+    "isOnline": true,
+    "events": [
+      {
+        "id": 552851,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-winter-2021-online-6/event/ultimate-singles",
+        "numEntrants": 8,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 272618,
+    "name": "UB Smash Winter 2021 ONLINE #7",
+    "slug": "tournament/ub-smash-winter-2021-online-7",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "",
+    "numAttendees": 11,
+    "startAt": 1613610000,
+    "endAt": 1613628000,
+    "isOnline": true,
+    "events": [
+      {
+        "id": 554435,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-winter-2021-online-7/event/ultimate-singles",
+        "numEntrants": 11,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 273739,
+    "name": "UB Smash Winter 2021 ONLINE #8",
+    "slug": "tournament/ub-smash-winter-2021-online-8",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "",
+    "numAttendees": 5,
+    "startAt": 1614214800,
+    "endAt": 1614232800,
+    "isOnline": true,
+    "events": [
+      {
+        "id": 555919,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-winter-2021-online-8/event/ultimate-singles",
+        "numEntrants": 5,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 275161,
+    "name": "UB Smash Winter 2021 ONLINE #9",
+    "slug": "tournament/ub-smash-winter-2021-online-9",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "",
+    "numAttendees": 8,
+    "startAt": 1614819600,
+    "endAt": 1614920340,
+    "isOnline": true,
+    "events": [
+      {
+        "id": 557737,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-winter-2021-online-9/event/ultimate-singles",
+        "numEntrants": 8,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 276246,
+    "name": "UB Smash Winter 2021 ONLINE #10",
+    "slug": "tournament/ub-smash-winter-2021-online-10",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "",
+    "numAttendees": 10,
+    "startAt": 1615424340,
+    "endAt": 1615438740,
+    "isOnline": true,
+    "events": [
+      {
+        "id": 559230,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-winter-2021-online-10/event/ultimate-singles",
+        "numEntrants": 10,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 278083,
+    "name": "UB Smash Winter 2021 ONLINE #11",
+    "slug": "tournament/ub-smash-winter-2021-online-11",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "",
+    "numAttendees": 4,
+    "startAt": 1616025480,
+    "endAt": 1616039940,
+    "isOnline": true,
+    "events": [
+      {
+        "id": 561638,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-winter-2021-online-11/event/ultimate-singles",
+        "numEntrants": 4,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 286047,
+    "name": "UB Smash Spring Online #14",
+    "slug": "tournament/ub-smash-spring-online-14",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "",
+    "numAttendees": 9,
+    "startAt": 1619654340,
+    "endAt": 1619668740,
+    "isOnline": true,
+    "events": [
+      {
+        "id": 572211,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-spring-online-14/event/ultimate-singles",
+        "numEntrants": 9,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 287933,
+    "name": "UB Smash Spring 2021 #15",
+    "slug": "tournament/ub-smash-spring-2021-15-1",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "",
+    "numAttendees": 7,
+    "startAt": 1620261000,
+    "endAt": 1620275400,
+    "isOnline": true,
+    "events": [
+      {
+        "id": 574946,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-spring-2021-15-1/event/ultimate-singles",
+        "numEntrants": 7,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 311594,
+    "name": "UB Smash Club #1 (Offline)",
+    "slug": "tournament/ub-smash-club-1-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 51,
+    "startAt": 1631135700,
+    "endAt": 1631157300,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 613143,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-1-offline/event/ultimate-singles",
+        "numEntrants": 51,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 315230,
+    "name": "UB Smash Club #2 (Offline)",
+    "slug": "tournament/ub-smash-club-2-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 34,
+    "startAt": 1631740500,
+    "endAt": 1631762100,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 618945,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-2-offline/event/ultimate-singles",
+        "numEntrants": 34,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 317636,
+    "name": "UB Smash Club #3 (Offline)",
+    "slug": "tournament/ub-smash-club-3-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 39,
+    "startAt": 1632348900,
+    "endAt": 1632366900,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 622521,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-3-offline/event/ultimate-singles",
+        "numEntrants": 39,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 320624,
+    "name": "UB Smash Club #3 (Offline)",
+    "slug": "tournament/ub-smash-club-3-offline-1",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 30,
+    "startAt": 1632950100,
+    "endAt": 1632971100,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 627257,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-3-offline-1/event/ultimate-singles",
+        "numEntrants": 30,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 322502,
+    "name": "UB Smash Club #4 (Offline)",
+    "slug": "tournament/ub-smash-club-4-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 26,
+    "startAt": 1633558500,
+    "endAt": 1633575600,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 630436,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-4-offline/event/ultimate-singles",
+        "numEntrants": 24,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      },
+      {
+        "id": 630438,
+        "name": "Nickelodeon All-stars Brawl Side Bracket!",
+        "slug": "tournament/ub-smash-club-4-offline/event/nickelodeon-all-stars-brawl-side-bracket",
+        "numEntrants": 8,
+        "videogame": {
+          "id": 39281,
+          "displayName": "Nickelodeon All-Star Brawl"
+        }
+      }
+    ]
+  },
+  {
+    "id": 323687,
+    "name": "UB Smash Club #5 (Offline)",
+    "slug": "tournament/ub-smash-club-5-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 29,
+    "startAt": 1634159700,
+    "endAt": 1634180400,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 632297,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-5-offline/event/ultimate-singles",
+        "numEntrants": 26,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      },
+      {
+        "id": 632298,
+        "name": "Nickelodeon All-stars Brawl Side Bracket!",
+        "slug": "tournament/ub-smash-club-5-offline/event/nickelodeon-all-stars-brawl-side-bracket",
+        "numEntrants": 12,
+        "videogame": {
+          "id": 39281,
+          "displayName": "Nickelodeon All-Star Brawl"
+        }
+      }
+    ]
+  },
+  {
+    "id": 325200,
+    "name": "UB Smash Club #6 (Offline)",
+    "slug": "tournament/ub-smash-club-6-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 26,
+    "startAt": 1634768100,
+    "endAt": 1634785200,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 634830,
+        "name": "Nickelodeon All-stars Brawl Side Bracket!",
+        "slug": "tournament/ub-smash-club-6-offline/event/nickelodeon-all-stars-brawl-side-bracket",
+        "numEntrants": 8,
+        "videogame": {
+          "id": 39281,
+          "displayName": "Nickelodeon All-Star Brawl"
+        }
+      },
+      {
+        "id": 634829,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-6-offline/event/ultimate-singles",
+        "numEntrants": 25,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 327360,
+    "name": "UB Smash Club #7(Offline)",
+    "slug": "tournament/ub-smash-club-7-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 20,
+    "startAt": 1635372900,
+    "endAt": 1635390000,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 638575,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-7-offline/event/ultimate-singles",
+        "numEntrants": 19,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      },
+      {
+        "id": 638576,
+        "name": "Nickelodeon All-stars Brawl Side Bracket!",
+        "slug": "tournament/ub-smash-club-7-offline/event/nickelodeon-all-stars-brawl-side-bracket",
+        "numEntrants": 6,
+        "videogame": {
+          "id": 39281,
+          "displayName": "Nickelodeon All-Star Brawl"
+        }
+      }
+    ]
+  },
+  {
+    "id": 328388,
+    "name": "UB Smash Club #8(Offline)",
+    "slug": "tournament/ub-smash-club-8-offline-1",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 21,
+    "startAt": 1635977700,
+    "endAt": 1635994800,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 640384,
+        "name": "Nickelodeon All-stars Brawl Side Bracket!",
+        "slug": "tournament/ub-smash-club-8-offline-1/event/nickelodeon-all-stars-brawl-side-bracket",
+        "numEntrants": 3,
+        "videogame": {
+          "id": 39281,
+          "displayName": "Nickelodeon All-Star Brawl"
+        }
+      },
+      {
+        "id": 640383,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-8-offline-1/event/ultimate-singles",
+        "numEntrants": 20,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 331408,
+    "name": "UB Smash Club #9(Offline)",
+    "slug": "tournament/ub-smash-club-9-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 24,
+    "startAt": 1636582500,
+    "endAt": 1636603200,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 645568,
+        "name": "Nickelodeon All-stars Brawl Side Bracket!",
+        "slug": "tournament/ub-smash-club-9-offline/event/nickelodeon-all-stars-brawl-side-bracket",
+        "numEntrants": 6,
+        "videogame": {
+          "id": 39281,
+          "displayName": "Nickelodeon All-Star Brawl"
+        }
+      },
+      {
+        "id": 645567,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-9-offline/event/ultimate-singles",
+        "numEntrants": 23,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 333141,
+    "name": "UB Smash Club #10(Offline)",
+    "slug": "tournament/ub-smash-club-10-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 32,
+    "startAt": 1637187300,
+    "endAt": 1637208000,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 648501,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-10-offline/event/ultimate-singles",
+        "numEntrants": 31,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      },
+      {
+        "id": 648502,
+        "name": "Nickelodeon All-stars Brawl Side Bracket!",
+        "slug": "tournament/ub-smash-club-10-offline/event/nickelodeon-all-stars-brawl-side-bracket",
+        "numEntrants": 4,
+        "videogame": {
+          "id": 39281,
+          "displayName": "Nickelodeon All-Star Brawl"
+        }
+      }
+    ]
+  },
+  {
+    "id": 336649,
+    "name": "UB Smash Club #11(Offline)",
+    "slug": "tournament/ub-smash-club-11-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 26,
+    "startAt": 1638396900,
+    "endAt": 1638417600,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 654364,
+        "name": "Nickelodeon All-stars Brawl Side Bracket!",
+        "slug": "tournament/ub-smash-club-11-offline/event/nickelodeon-all-stars-brawl-side-bracket",
+        "numEntrants": 1,
+        "videogame": {
+          "id": 39281,
+          "displayName": "Nickelodeon All-Star Brawl"
+        }
+      },
+      {
+        "id": 654363,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-11-offline/event/ultimate-singles",
+        "numEntrants": 26,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 337161,
+    "name": "UB Smash Club #12(Offline)",
+    "slug": "tournament/ub-smash-club-12-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 20,
+    "startAt": 1639001700,
+    "endAt": 1639022400,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 655261,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-12-offline/event/ultimate-singles",
+        "numEntrants": 20,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      },
+      {
+        "id": 655262,
+        "name": "Nickelodeon All-stars Brawl Side Bracket!",
+        "slug": "tournament/ub-smash-club-12-offline/event/nickelodeon-all-stars-brawl-side-bracket",
+        "numEntrants": 4,
+        "videogame": {
+          "id": 39281,
+          "displayName": "Nickelodeon All-Star Brawl"
+        }
+      }
+    ]
+  },
+  {
+    "id": 415800,
+    "name": "UB Smash Club #1(Spring Offline)",
+    "slug": "tournament/ub-smash-club-1-spring-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 27,
+    "startAt": 1643842800,
+    "endAt": 1643860800,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 673269,
+        "name": "Nickelodeon All-stars Brawl Side Bracket!",
+        "slug": "tournament/ub-smash-club-1-spring-offline/event/nickelodeon-all-stars-brawl-side-bracket",
+        "numEntrants": 1,
+        "videogame": {
+          "id": 39281,
+          "displayName": "Nickelodeon All-Star Brawl"
+        }
+      },
+      {
+        "id": 673268,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-1-spring-offline/event/ultimate-singles",
+        "numEntrants": 26,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 418563,
+    "name": "UB Smash Club #2(Spring Offline)",
+    "slug": "tournament/ub-smash-club-2-spring-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 32,
+    "startAt": 1644447600,
+    "endAt": 1644465600,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 677236,
+        "name": "Nickelodeon All-stars Brawl Side Bracket!",
+        "slug": "tournament/ub-smash-club-2-spring-offline/event/nickelodeon-all-stars-brawl-side-bracket",
+        "numEntrants": 1,
+        "videogame": {
+          "id": 39281,
+          "displayName": "Nickelodeon All-Star Brawl"
+        }
+      },
+      {
+        "id": 677235,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-2-spring-offline/event/ultimate-singles",
+        "numEntrants": 32,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 421170,
+    "name": "UB Smash Club #3(Spring Offline)",
+    "slug": "tournament/ub-smash-club-3-spring-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 34,
+    "startAt": 1645052400,
+    "endAt": 1645070400,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 681417,
+        "name": "Nickelodeon All-stars Brawl Side Bracket!",
+        "slug": "tournament/ub-smash-club-3-spring-offline/event/nickelodeon-all-stars-brawl-side-bracket",
+        "numEntrants": 0,
+        "videogame": {
+          "id": 39281,
+          "displayName": "Nickelodeon All-Star Brawl"
+        }
+      },
+      {
+        "id": 681416,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-3-spring-offline/event/ultimate-singles",
+        "numEntrants": 34,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 422565,
+    "name": "UB Smash Club #4(Spring Offline)",
+    "slug": "tournament/ub-smash-club-4-spring-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 31,
+    "startAt": 1645660800,
+    "endAt": 1645675200,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 683666,
+        "name": "Nickelodeon All-stars Brawl Side Bracket!",
+        "slug": "tournament/ub-smash-club-4-spring-offline/event/nickelodeon-all-stars-brawl-side-bracket",
+        "numEntrants": 0,
+        "videogame": {
+          "id": 39281,
+          "displayName": "Nickelodeon All-Star Brawl"
+        }
+      },
+      {
+        "id": 683665,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-4-spring-offline/event/ultimate-singles",
+        "numEntrants": 31,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 425275,
+    "name": "UB Smash Club #5(Spring Offline)",
+    "slug": "tournament/ub-smash-club-5-spring-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 30,
+    "startAt": 1646262000,
+    "endAt": 1646280000,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 688237,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-5-spring-offline/event/ultimate-singles",
+        "numEntrants": 30,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 426356,
+    "name": "UB Smash Club #6(Spring Offline)",
+    "slug": "tournament/ub-smash-club-6-spring-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 27,
+    "startAt": 1646823600,
+    "endAt": 1646884800,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 690204,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-6-spring-offline/event/ultimate-singles",
+        "numEntrants": 27,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 428214,
+    "name": "UB Smash Club #7(Spring Offline)",
+    "slug": "tournament/ub-smash-club-7-spring-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 31,
+    "startAt": 1647468000,
+    "endAt": 1647486000,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 693439,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-7-spring-offline/event/ultimate-singles",
+        "numEntrants": 31,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 430036,
+    "name": "UB Smash Club #8(Spring Offline)",
+    "slug": "tournament/ub-smash-club-8-spring-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 29,
+    "startAt": 1648677600,
+    "endAt": 1648695600,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 701882,
+        "name": "Ultimate Doubles",
+        "slug": "tournament/ub-smash-club-8-spring-offline/event/ultimate-doubles",
+        "numEntrants": 8,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      },
+      {
+        "id": 696521,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-8-spring-offline/event/ultimate-singles",
+        "numEntrants": 29,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 434751,
+    "name": "UB Smash Club #9( Spring Offline)",
+    "slug": "tournament/ub-smash-club-9-spring-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 31,
+    "startAt": 1649282400,
+    "endAt": 1649300400,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 704707,
+        "name": "Ultimate Doubles",
+        "slug": "tournament/ub-smash-club-9-spring-offline/event/ultimate-doubles",
+        "numEntrants": 0,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      },
+      {
+        "id": 704706,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-9-spring-offline/event/ultimate-singles",
+        "numEntrants": 31,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 437147,
+    "name": "UB Smash Club #10(Spring Offline)",
+    "slug": "tournament/ub-smash-club-10-spring-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 31,
+    "startAt": 1649887200,
+    "endAt": 1649905200,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 708831,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-10-spring-offline/event/ultimate-singles",
+        "numEntrants": 31,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 438186,
+    "name": "UB Smash Club #11(Spring Offline)",
+    "slug": "tournament/ub-smash-club-11-spring-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 36,
+    "startAt": 1650492000,
+    "endAt": 1650510000,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 710602,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-11-spring-offline/event/ultimate-singles",
+        "numEntrants": 36,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 440890,
+    "name": "UB Smash Club #12(Offline)",
+    "slug": "tournament/ub-smash-club-12-offline-1",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 27,
+    "startAt": 1651096800,
+    "endAt": 1651114800,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 715102,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-12-offline-1/event/ultimate-singles",
+        "numEntrants": 27,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 441413,
+    "name": "UB Smash Club #13(Spring Offline)",
+    "slug": "tournament/ub-smash-club-13-spring-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 28,
+    "startAt": 1651701600,
+    "endAt": 1651719600,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 715921,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-13-spring-offline/event/ultimate-singles",
+        "numEntrants": 28,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 444611,
+    "name": "UB Smash Club #14(Offline)",
+    "slug": "tournament/ub-smash-club-14-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 38,
+    "startAt": 1652306400,
+    "endAt": 1652324400,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 721426,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-14-offline/event/ultimate-singles",
+        "numEntrants": 38,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      },
+      {
+        "id": 721427,
+        "name": "Squad Strike",
+        "slug": "tournament/ub-smash-club-14-offline/event/squad-strike",
+        "numEntrants": 35,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 469564,
+    "name": "UB Smash Club #1 Fall 2022 (Offline)",
+    "slug": "tournament/ub-smash-club-1-fall-2022-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 82,
+    "startAt": 1662591600,
+    "endAt": 1662606000,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 765202,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-1-fall-2022-offline/event/ultimate-singles",
+        "numEntrants": 80,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      },
+      {
+        "id": 765206,
+        "name": "Amateur Bracket",
+        "slug": "tournament/ub-smash-club-1-fall-2022-offline/event/amateur-bracket",
+        "numEntrants": 2,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 478717,
+    "name": "UB Smash Club #2 Fall 2022",
+    "slug": "tournament/ub-smash-club-2-fall-2022",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 35,
+    "startAt": 1663196400,
+    "endAt": 1663210800,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 781581,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-2-fall-2022/event/ultimate-singles",
+        "numEntrants": 33,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      },
+      {
+        "id": 781582,
+        "name": "Amateur Bracket",
+        "slug": "tournament/ub-smash-club-2-fall-2022/event/amateur-bracket",
+        "numEntrants": 14,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 479877,
+    "name": "UB Smash Club Fall 2022 #3 (Offline)",
+    "slug": "tournament/ub-smash-club-fall-2022-3-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 51,
+    "startAt": 1663801200,
+    "endAt": 1663815600,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 783857,
+        "name": "Amateur Bracket",
+        "slug": "tournament/ub-smash-club-fall-2022-3-offline/event/amateur-bracket",
+        "numEntrants": 10,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      },
+      {
+        "id": 783856,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-fall-2022-3-offline/event/ultimate-singles",
+        "numEntrants": 50,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 482485,
+    "name": "UB Smash Club #4 Fall 2022 (Offline)",
+    "slug": "tournament/ub-smash-club-4-fall-2022-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 33,
+    "startAt": 1664406000,
+    "endAt": 1664422260,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 788757,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-4-fall-2022-offline/event/ultimate-singles",
+        "numEntrants": 32,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      },
+      {
+        "id": 788758,
+        "name": "Squad Strike Bracket",
+        "slug": "tournament/ub-smash-club-4-fall-2022-offline/event/squad-strike-bracket",
+        "numEntrants": 24,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 485310,
+    "name": "UB Smash Club #5 Fall 2022 (Offline)",
+    "slug": "tournament/ub-smash-club-5-fall-2022-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 42,
+    "startAt": 1665010800,
+    "endAt": 1665027000,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 794160,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-5-fall-2022-offline/event/ultimate-singles",
+        "numEntrants": 39,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      },
+      {
+        "id": 794161,
+        "name": "Side Bracket",
+        "slug": "tournament/ub-smash-club-5-fall-2022-offline/event/side-bracket",
+        "numEntrants": 17,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 487613,
+    "name": "UB Smash Club #6 Fall 2022 (Offline)",
+    "slug": "tournament/ub-smash-club-6-fall-2022-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 30,
+    "startAt": 1665615600,
+    "endAt": 1665631800,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 798531,
+        "name": "Side Event",
+        "slug": "tournament/ub-smash-club-6-fall-2022-offline/event/side-event",
+        "numEntrants": 0,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      },
+      {
+        "id": 798530,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-6-fall-2022-offline/event/ultimate-singles",
+        "numEntrants": 30,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 487812,
+    "name": "UB Smash Club #7 Fall 2022 (Offline)",
+    "slug": "tournament/ub-smash-club-7-fall-2022-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 33,
+    "startAt": 1666220400,
+    "endAt": 1666237560,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 798948,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-7-fall-2022-offline/event/ultimate-singles",
+        "numEntrants": 31,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      },
+      {
+        "id": 798949,
+        "name": "Side Event",
+        "slug": "tournament/ub-smash-club-7-fall-2022-offline/event/side-event",
+        "numEntrants": 8,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 491940,
+    "name": "UB Smash Club #8 Fall 2022 (Offline)",
+    "slug": "tournament/ub-smash-club-8-fall-2022-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 21,
+    "startAt": 1666825200,
+    "endAt": 1666842900,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 806439,
+        "name": "Side Event",
+        "slug": "tournament/ub-smash-club-8-fall-2022-offline/event/side-event",
+        "numEntrants": 0,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      },
+      {
+        "id": 806438,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-8-fall-2022-offline/event/ultimate-singles",
+        "numEntrants": 21,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 493807,
+    "name": "UB Smash Club #9 Fall 2022 (Offline)",
+    "slug": "tournament/ub-smash-club-9-fall-2022-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 28,
+    "startAt": 1667430000,
+    "endAt": 1667447100,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 809878,
+        "name": "Side Event",
+        "slug": "tournament/ub-smash-club-9-fall-2022-offline/event/side-event",
+        "numEntrants": 4,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      },
+      {
+        "id": 809877,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-9-fall-2022-offline/event/ultimate-singles",
+        "numEntrants": 28,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 496195,
+    "name": "UB Smash Club #10 Fall 2022 (Offline)",
+    "slug": "tournament/ub-smash-club-10-fall-2022-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 16,
+    "startAt": 1668038400,
+    "endAt": 1668055800,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 814245,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-10-fall-2022-offline/event/ultimate-singles",
+        "numEntrants": 16,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      },
+      {
+        "id": 814246,
+        "name": "Side Event",
+        "slug": "tournament/ub-smash-club-10-fall-2022-offline/event/side-event",
+        "numEntrants": 0,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 498009,
+    "name": "UB Smash Club #11 Fall 2022 (Offline)",
+    "slug": "tournament/ub-smash-club-11-fall-2022-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 37,
+    "startAt": 1668643200,
+    "endAt": 1668659400,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 817468,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-11-fall-2022-offline/event/ultimate-singles",
+        "numEntrants": 36,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      },
+      {
+        "id": 818781,
+        "name": "The Bull Pen",
+        "slug": "tournament/ub-smash-club-11-fall-2022-offline/event/the-bull-pen",
+        "numEntrants": 12,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 501714,
+    "name": "UB Smash Club #12 Fall 2022 (Offline)",
+    "slug": "tournament/ub-smash-club-12-fall-2022-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 23,
+    "startAt": 1669852800,
+    "endAt": 1669867200,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 824116,
+        "name": "Side Event",
+        "slug": "tournament/ub-smash-club-12-fall-2022-offline/event/side-event",
+        "numEntrants": 0,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      },
+      {
+        "id": 824115,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-12-fall-2022-offline/event/ultimate-singles",
+        "numEntrants": 23,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 502898,
+    "name": "UB Smash Club: Fall Finale",
+    "slug": "tournament/ub-smash-club-fall-finale",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 45,
+    "startAt": 1670457600,
+    "endAt": 1670472000,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 826208,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-fall-finale/event/ultimate-singles-1",
+        "numEntrants": 45,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      },
+      {
+        "id": 828485,
+        "name": "Bull Pen",
+        "slug": "tournament/ub-smash-club-fall-finale/event/bull-pen",
+        "numEntrants": 18,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 518365,
+    "name": "UB Smash Club #14 Spring 2023 (Offline)",
+    "slug": "tournament/ub-smash-club-14-spring-2023-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 53,
+    "startAt": 1675900800,
+    "endAt": 1675915200,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 854237,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-14-spring-2023-offline/event/ultimate-singles",
+        "numEntrants": 52,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      },
+      {
+        "id": 854238,
+        "name": "Redemption Bracket",
+        "slug": "tournament/ub-smash-club-14-spring-2023-offline/event/redemption-bracket",
+        "numEntrants": 17,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 523635,
+    "name": "UB Smash Club #15 Spring 2023 (Offline)",
+    "slug": "tournament/ub-smash-club-15-spring-2023-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 55,
+    "startAt": 1677715200,
+    "endAt": 1677729600,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 864085,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-15-spring-2023-offline/event/ultimate-singles",
+        "numEntrants": 53,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      },
+      {
+        "id": 864086,
+        "name": "Redemption Bracket",
+        "slug": "tournament/ub-smash-club-15-spring-2023-offline/event/redemption-bracket",
+        "numEntrants": 23,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 531113,
+    "name": "UB Smash Club #17 Fall 2023 (Offline)",
+    "slug": "tournament/ub-smash-club-17-fall-2023-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 39,
+    "startAt": 1678921200,
+    "endAt": 1678935600,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 877779,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-17-fall-2023-offline/event/ultimate-singles",
+        "numEntrants": 36,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      },
+      {
+        "id": 877780,
+        "name": "Redemption Bracket",
+        "slug": "tournament/ub-smash-club-17-fall-2023-offline/event/redemption-bracket",
+        "numEntrants": 18,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 537711,
+    "name": "UB Smash Club #19",
+    "slug": "tournament/ub-smash-club-19",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 36,
+    "startAt": 1680735600,
+    "endAt": 1680750000,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 889790,
+        "name": "Redemption Bracket",
+        "slug": "tournament/ub-smash-club-19/event/redemption-bracket",
+        "numEntrants": 0,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      },
+      {
+        "id": 889789,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-19/event/ultimate-singles",
+        "numEntrants": 36,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 542441,
+    "name": "UB Smash Club #21 (Offline) 2023",
+    "slug": "tournament/ub-smash-club-21-offline-2023",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 35,
+    "startAt": 1681945200,
+    "endAt": 1681959600,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 898498,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-21-offline-2023/event/ultimate-singles",
+        "numEntrants": 35,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      },
+      {
+        "id": 898499,
+        "name": "Redemption Bracket",
+        "slug": "tournament/ub-smash-club-21-offline-2023/event/redemption-bracket",
+        "numEntrants": 18,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 546928,
+    "name": "UB Smash Club #23 (On Week) 2023",
+    "slug": "tournament/ub-smash-club-23-on-week-2023",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 43,
+    "startAt": 1683154800,
+    "endAt": 1683169200,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 906636,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-smash-club-23-on-week-2023/event/ultimate-singles",
+        "numEntrants": 43,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      },
+      {
+        "id": 906637,
+        "name": "Redemption Bracket",
+        "slug": "tournament/ub-smash-club-23-on-week-2023/event/redemption-bracket",
+        "numEntrants": 19,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  }
+]

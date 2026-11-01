@@ -784,3 +784,34 @@ test('a stream alert saves the message with the card', async () => {
   state.streamPings = [];
   state.buttons = [];
 });
+
+test('a set result discord failed to take comes back on the next check', async (t) => {
+  t.mock.method(console, 'error', () => {});
+  const now = Math.floor(Date.now() / 1000);
+  state.players = { 1: { ...crewPlayer, lastCheck: now - 600 } };
+  state.messages = {};
+  state.posted = [];
+  state.dqs = [];
+  state.tournaments = {};
+  const finishedAt = now - 300;
+  // start.gg only hands back sets updated after the time it's asked about
+  const sinceAsked = [];
+  mockApi(({ query, variables }) => {
+    const since = variables?.filters?.updatedAfter ?? Number(query.match(/updatedAfter: (\d+)/)?.[1]);
+    sinceAsked.push(since);
+    return { p10: { sets: { nodes: since <= finishedAt ? [{ ...node('hiccup', finishedAt), state: 3, updatedAt: finishedAt }] : [] } } };
+  });
+
+  await tracker.postNewSets({ send: async () => { throw new Error('Discord unavailable'); } });
+  assert.ok(!state.posted.includes('hiccup'));
+  assert.ok(state.players[1].lastCheck <= finishedAt);
+
+  const sent = [];
+  await tracker.postNewSets({ send: async (payload) => { sent.push(payload); return { id: 'm1', channelId: 'c1' }; } });
+  assert.equal(sent.length, 1);
+  assert.ok(state.posted.includes('hiccup'));
+  // caught up, so the check after that goes back to asking only about what's new
+  assert.ok(state.players[1].lastCheck >= now);
+  await tracker.postNewSets({ send: async () => assert.fail('already posted') });
+  assert.ok(sinceAsked.at(-1) > finishedAt);
+});

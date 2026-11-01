@@ -612,3 +612,18 @@ test('background checks settle with nothing left waiting on start.gg', async () 
   await settle();
   assert.equal(startgg.queueLength(), 0);
 });
+
+test('discord turning an event down for permissions says so in the server\'s language', async () => {
+  const before = state.messages.language;
+  state.messages.language = 'es';
+  state.discordEvents = {};
+  const denied = { id: 'g', scheduledEvents: {
+    fetch: async () => new Map(),
+    create: async () => { throw Object.assign(new Error('Missing Permissions'), { code: 50013 }); },
+  } };
+  try {
+    assert.match((await ensureDiscordEvent(soon, denied)).error, /Gestionar eventos/);
+  } finally {
+    state.messages.language = before;
+  }
+});

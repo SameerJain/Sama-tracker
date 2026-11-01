@@ -7,8 +7,7 @@
     "outDir": "monday-night-smashball",
     "build": "monday-night-smashball/build.mjs",
     "schedule": {
-      "day": 2,
-      "hour": 0,
+      "everyDays": 2,
       "tz": "America/New_York"
     },
     "discover": {
@@ -52,8 +51,7 @@
     "outDir": "ub-smash-royale",
     "build": "ub-smash-royale/build.mjs",
     "schedule": {
-      "day": 6,
-      "hour": 0,
+      "everyDays": 2,
       "tz": "America/New_York"
     },
     "discover": {

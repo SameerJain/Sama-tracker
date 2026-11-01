@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 // the refresh goes through the bot's start.gg queue, so a fake fetch answers it the way it answers the bot
-const { runSeries } = await import('../series/refresh.mjs');
+const { dueNow, runSeries } = await import('../series/refresh.mjs');
 const { setRequestGap } = await import('../src/startgg/queue.js');
 setRequestGap(0);
 const directory = mkdtempSync(join(tmpdir(), 'sama-refresh-'));
@@ -32,6 +32,27 @@ const early = {
   venueAddress: 'Clemens Hall, Buffalo, NY', numAttendees: 21, startAt: now - day, endAt: now, isOnline: false,
 };
 const singles = { id: 1738930, name: 'Ultimate Singles', slug: 'tournament/smash-royale-49/event/ultimate-singles', numEntrants: 18, videogame: ultimate };
+
+test('a series comes due every 2 calendar days, whatever time the ticks land', () => {
+  const cfg = { schedule: { everyDays: 2, tz: 'America/New_York' } };
+  const at = (text) => Date.parse(text);
+  const last = at('2026-11-03T05:10:00-05:00');
+  assert.equal(dueNow(cfg, null).due, true);
+  assert.equal(dueNow(cfg, last, at('2026-11-03T23:05:00-05:00')).due, false);
+  assert.equal(dueNow(cfg, last, at('2026-11-04T23:05:00-05:00')).due, false);
+  // earlier in the day than the last run, so short of 48 hours, and still due
+  assert.equal(dueNow(cfg, last, at('2026-11-05T05:05:00-05:00')).due, true);
+  // late at night last time, so its date, not its hour, is what counts
+  const late = at('2026-11-03T23:50:00-05:00');
+  assert.equal(dueNow(cfg, late, at('2026-11-04T23:59:00-05:00')).due, false);
+  assert.equal(dueNow(cfg, late, at('2026-11-05T00:05:00-05:00')).due, true);
+  // days away, like a laptop left shut, runs on the first tick back
+  assert.equal(dueNow(cfg, last, at('2026-11-20T14:00:00-05:00')).due, true);
+  // the night the clocks change is still one calendar day
+  const beforeChange = at('2026-10-31T05:05:00-04:00');
+  assert.equal(dueNow(cfg, beforeChange, at('2026-11-01T23:05:00-05:00')).due, false);
+  assert.equal(dueNow(cfg, beforeChange, at('2026-11-02T05:05:00-05:00')).due, true);
+});
 
 test('the recheck gives a night saved before it ran start.gg\'s counts, events and attendance from after it, melee included', async (t) => {
   t.mock.method(console, 'log', () => {});
@@ -107,4 +128,65 @@ test('a night start.gg no longer has keeps what was saved', async (t) => {
   assert.deepEqual(await runSeries('test-series', cfg, { dryRun: false, noDeploy: true, lastRunMs: Date.now() }), { newTournaments: 0, refreshed: 0 });
   assert.deepEqual(read('tournaments-events.json'), [{ ...early, events: [singles] }]);
   assert.deepEqual(read('tournaments.json'), [early]);
+});
+
+test('a night from before the rebrand saves like the refresh saves one, by whether it was an on or off week', async (t) => {
+  t.mock.method(console, 'log', () => {});
+  process.env.STARTGG_TOKEN = 'test-token';
+  const { scrapeOnWeek, scrapeOffWeek } = await import('../series/backfill-pre-rebrand.mjs');
+  setRequestGap(0);
+  const asked = [];
+  globalThis.fetch = async (_url, options) => {
+    const { query, variables } = JSON.parse(options.body);
+    const reply = (data) => ({ ok: true, status: 200, json: async () => ({ data }) });
+    if (query.includes('standings(')) {
+      asked.push(`standings ${variables.id}`);
+      return reply({ event: { standings: { nodes: [{ placement: 1, entrant: tag(1) }] } } });
+    }
+    if (query.includes('entrants(')) {
+      asked.push(`entrants ${variables.id}`);
+      return reply({ event: { entrants: { pageInfo: { totalPages: 1 }, nodes: [{ id: 1, ...tag(1) }] } } });
+    }
+    if (query.includes('sets(')) {
+      asked.push(`sets ${variables.id}`);
+      return reply({ event: { sets: { pageInfo: { totalPages: 1 }, nodes: [] } } });
+    }
+    throw new Error(`no fake for ${query.slice(0, 60)}`);
+  };
+  const empty = () => ({ nights: [], standings: [], attendance: [], melee: [], chars: [], offNights: [], offAttendance: [], offChars: [] });
+  const event = (id, name, numEntrants, videogame = ultimate) => ({ id, name, numEntrants, slug: `event/${id}`, videogame });
+  const night = (id, events) => ({ id, name: `Night ${id}`, slug: `tournament/${id}`, startAt: 1000, numAttendees: 30, events });
+
+  // the main bracket and redemption and melee standings, never a side bracket or another game
+  const on = empty();
+  const events = [event(1, 'Ultimate Singles', 40), event(2, 'Redemption Bracket', 18), event(3, 'The Bull Pen', 12), event(4, 'Melee Singles', 9, { id: 1 }), event(5, 'Nickelodeon All-stars', 8, { id: 999 })];
+  assert.equal(await scrapeOnWeek(night(100, events), on), true);
+  assert.deepEqual(on.nights.map((each) => each.id), [100]);
+  assert.deepEqual(on.standings.map((row) => row.eventId), [1, 2, 4]);
+  assert.deepEqual(on.attendance.map((row) => row.eventId), [1]);
+  assert.deepEqual(on.chars.map((row) => row.eventId), [1]);
+  assert.deepEqual(on.melee.map((row) => row.eventId), [4]);
+  assert.deepEqual([on.offNights.length, on.offAttendance.length, on.offChars.length], [0, 0, 0]);
+  // a tiny online night still crowned someone, while a side bracket that size stays out
+  const tiny = empty();
+  await scrapeOnWeek(night(101, [event(13, 'Ultimate Singles', 4), event(14, 'Redemption Bracket', 3)]), tiny);
+  assert.deepEqual(tiny.standings.map((row) => row.eventId), [13]);
+
+  // everyone counts toward attendance, and only a real singles bracket joins the rivalries layer
+  const off = empty();
+  assert.equal(await scrapeOffWeek(night(200, [event(6, 'Ultimate Singles - Gentleman to Anything', 23), event(7, 'Redemption Bracket', 0)]), off), true);
+  assert.equal(await scrapeOffWeek(night(201, [event(8, 'Ultimate Doubles', 13), event(9, 'Melee Singles', 5, { id: 1 })]), off), true);
+  assert.equal(await scrapeOffWeek(night(202, [event(10, 'Ultimate Singles', 20)]), off), true);
+  assert.deepEqual(off.offNights.map((each) => [each.id, each.events]), [[200, undefined], [201, undefined], [202, undefined]]);
+  assert.deepEqual(off.offAttendance.map((row) => row.eventIds), [[6], [8], [10]]);
+  assert.deepEqual(off.offChars.map((row) => row.eventId), [10]);
+  assert.deepEqual(off.melee.map((row) => row.eventId), [9]);
+  assert.deepEqual(off.nights, []);
+
+  // nothing of ultimate to count, the way melee-only club nights stay out
+  const melee = empty();
+  assert.equal(await scrapeOffWeek(night(300, [event(11, 'Melee', 8, { id: 1 })]), melee), false);
+  assert.deepEqual(melee, empty());
+  assert.equal(await scrapeOnWeek(night(301, [event(12, 'Ultimate Doubles', 8)]), melee), false);
+  assert.deepEqual(melee, empty());
 });
