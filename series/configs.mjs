@@ -1,3 +1,7 @@
+// what the switch at the top of the Royale page says on the two views since the rebrand
+const royaleNote = () => 'Updates the whole page: attendance, seasonality, crowds, loyalty, both-series and the tournament list. '
+  + 'Winners and matchups are on weeks only in every view; redemption counts an off week only where it ran a bracket.';
+
 // what each series page says and shows. folders and scrape settings are in series.json
 export const VIEWER = {
   'monday-night-smashball': {
@@ -22,7 +26,7 @@ Charts are static SVGs in \`images/\`, raw numbers in \`data/\` (JSON + CSV).
 
 ## What's inside
 
-- ${c.n} tournaments at 85 S Rossler Ave, Buffalo, NY (series numbers 1–183).
+- ${c.n} tournaments at 85 S Rossler Ave, Buffalo, NY (series numbers 1–${c.highest(/smashball (\d+)/i)}).
   Numbering quirks found by scraping: #59 was skipped (58 → 60), #56 ran as
   "Lights Out", #67 ran unnumbered (2024-06-17), #69 ran as "69.0+1.0",
   #96 ran twice (96 and 96/2 on 2025-01-06), #146 ran as "SmashBall 146
@@ -76,6 +80,25 @@ events, standings, character games).
     extras: ['redemption'],
     allWinners: ['ultimate', 'redemption', 'melee'],
     allNote: 'Every tournament analyzed, with a link to its start.gg page. Click any header to sort. Off-week club nights count for attendance, seasonality and crowds, but not for Ultimate winners or matchups; a redemption winner is shown only where an off week ran a redemption bracket. Melee ran only at #47–#49 (Stampede, Singles, Singles).',
+    // the two every-event views bring in research_notes/ub-smash-royale/pre-rebrand, the nights from before the club
+    // renamed its numbered night Smash Royale and started back at #1 in fall 2023. they're one dataset with the
+    // nights since, never a before and after
+    everyEventTitle: 'UB Smash',
+    everyEventNote: 'Every UB Smash tournament on start.gg since Ultimate came out, with a link to its page. Click any header to sort. Nights from before the fall 2023 rebrand are marked, and count the same as the ones since. Off weeks count for attendance, seasonality and crowds, but not for Ultimate winners or matchups.',
+    views: [
+      { file: 'index.html', label: 'Royale, off weeks counted', note: royaleNote },
+      { file: 'on-weeks-only.html', label: 'Royale, on weeks only', note: royaleNote },
+      {
+        file: 'every-ub-event.html',
+        label: 'Every UB Smash event',
+        note: ({ before, since }) => `Every UB Smash start.gg tournament since Ultimate came out, on and off weeks, all counted together: ${before} from before the fall 2023 rebrand to Smash Royale and ${since} since. Winners and matchups are on weeks only.`,
+      },
+      {
+        file: 'every-ub-on-week.html',
+        label: 'Every UB Smash on week',
+        note: ({ before, since }) => `Every on week since Ultimate came out, all counted together: ${before} from before the fall 2023 rebrand to Smash Royale and ${since} Royales since.`,
+      },
+    ],
     readme: (c) => `# UB Smash Royale stats
 
 View: open \`index.html\` in a browser (double-click). No server, no build, no internet needed.
@@ -83,13 +106,23 @@ Charts are static SVGs in \`images/\`, raw numbers in \`data/\` (JSON + CSV).
 
 ## What's inside
 
-- ${c.n} tournaments: ${c.numbered} numbered (series numbered 1–49; #13 skipped over summer 2024)
+- ${c.n} tournaments: ${c.numbered} numbered (series numbered 1–${c.highest(/royale #(\d+)/i)}; #13 skipped over summer 2024)
   plus ${c.offweeks} off-week club nights in between them during term. The off weeks
   count for attendance, seasonality, crowds and loyalty, but not for Ultimate
   winners or matchups; they join the redemption ranking only where one of them
-  ran a redemption bracket that reported standings. The toggle at the top of
-  the page switches the whole dataset between that view and on weeks only
-  (\`on-weeks-only.html\`); winners and matchups are on weeks only in both.
+  ran a redemption bracket that reported standings. The switch at the top of
+  the page changes the whole dataset between four views; winners and matchups
+  are on weeks only in all of them:
+  - \`index.html\`: Royale nights and off weeks since the fall 2023 rebrand.
+  - \`on-weeks-only.html\`: just the Royale nights.
+  - \`every-ub-event.html\`: every UB Smash start.gg tournament since Ultimate came
+    out, on and off weeks, before and after the rebrand counted together.
+    Raw numbers in \`data/every-ub-event/\`.
+  - \`every-ub-on-week.html\`: every on week, before and after the rebrand counted
+    together. Raw numbers in \`data/every-ub-on-week/\`.
+- UB's start.gg history starts at UB Smash Ultimate Singles Fall 2019 #6 (2019-10-30).
+  Before the rebrand a numbered singles night is an on week, and doubles, one-offs and
+  house-rule nights are off weeks. \`nights.json\` lists each one and why.
 - Largest: ${c.top.name}, ${c.top.attendees} attendees, ${c.top.date}.
 - Winners merged by start.gg player id across alias/sponsor changes.
 - Nights-attended ranking from full Ultimate and Melee entrant lists plus the
@@ -122,7 +155,10 @@ Research scrape lives in \`../research_notes/ub-smash-royale/\`
 (\`royale-all.json\`, \`tournaments-events.json\`, \`standings.json\`,
 \`attendance-offweek.json\`, \`offweek-tournaments.json\`, and
 \`offweek-chars-by-event.jsonl\` for the off-week singles sets).
-To regenerate this folder:
+The nights from before the rebrand are the same files in its \`pre-rebrand/\` folder.
+That history is closed, so the refresh leaves it alone, and
+\`node --env-file=.env series/backfill-pre-rebrand.mjs\` scrapes whatever
+\`pre-rebrand/nights.json\` adds. To regenerate this folder:
 
 \`\`\`sh
 node ub-smash-royale/build.mjs

@@ -5,7 +5,9 @@
 //   --dry-run     -> print the plan, change nothing, fetch nothing
 //   --no-deploy   -> refresh and rebuild, but skip the Vercel deploy
 //   --deploy-only -> deploy the current build as-is (no scrape, no rebuild)
-// schedules are in series.json as { day: 0-6 from Sunday, hour, tz }, so Tuesday midnight is day 2 hour 0
+// schedules are in series.json as { everyDays, tz }. a Windows task ticks this every few hours and each series runs on
+// the first tick once that many days have gone by, see "Series pages" in AGENTS.md. deploys upload the built folders
+// straight to Vercel, so a new night reaches the pages with no commit or push
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -25,12 +27,8 @@ function mergeJsonl(file, rows) {
   fs.writeFileSync(file, all.map((o) => JSON.stringify(o)).join('\n') + '\n');
 }
 
-function tzParts(d, tz) {
-  const format = new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short', hour: 'numeric', hour12: false, year: 'numeric', month: 'numeric', day: 'numeric' });
-  const p = Object.fromEntries(format.formatToParts(d).map((x) => [x.type, x.value]));
-  const dow = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[p.weekday];
-  return { dow, hour: Number(p.hour) % 24, ymd: `${p.year}-${p.month}-${p.day}` };
-}
+// the date a moment falls on in a time zone, as YYYY-MM-DD
+const dateIn = (ms, tz) => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(ms);
 // upload the built viewer folder to its Vercel project
 function deploy(slug, cfg, { dryRun = false, noDeploy = false } = {}) {
   if (dryRun) { console.log(`[${slug}] deploy: skipped (dry run), would run npx vercel --prod in ${cfg.outDir}`); return; }
@@ -40,15 +38,30 @@ function deploy(slug, cfg, { dryRun = false, noDeploy = false } = {}) {
   if (res.status !== 0) throw new Error(`deploy failed for ${slug}`);
 }
 
-function dueNow(cfg, lastRunMs, now = new Date()) {
+// counts calendar days, not hours. a run that starts a few minutes later than the one two days before would be short
+// of 48 hours and slip a whole day. a failed run saves no lastRun, so the next tick tries it again
+export function dueNow(cfg, lastRunMs, nowMs = Date.now()) {
   if (!lastRunMs) return { due: true, why: 'never ran' };
-  const p = tzParts(now, cfg.schedule.tz);
-  const lastYmd = tzParts(new Date(lastRunMs), cfg.schedule.tz).ymd;
-  if (now.getTime() - lastRunMs >= 6.5 * 864e5) return { due: true, why: 'last run 6.5+ days ago' };
-  if (p.dow === cfg.schedule.day && p.hour >= cfg.schedule.hour && lastYmd !== p.ymd) return { due: true, why: 'scheduled weekday+hour reached' };
-  const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][cfg.schedule.day];
-  return { due: false, why: `last run ${lastYmd}, next ${day} ${cfg.schedule.hour}:00 ${cfg.schedule.tz}` };
+  const { everyDays, tz } = cfg.schedule;
+  const last = dateIn(lastRunMs, tz);
+  const days = Math.round((Date.parse(dateIn(nowMs, tz)) - Date.parse(last)) / 864e5);
+  if (days >= everyDays) return { due: true, why: `last run ${last}, ${days} days ago` };
+  return { due: false, why: `last run ${last}, every ${everyDays} days` };
 }
+
+// the row shapes of standings.json and of chars-by-event.jsonl and offweek-chars-by-event.jsonl
+export const standingsRow = (t, e, top) => ({
+  tournamentId: t.id, tournamentName: t.name, slug: t.slug, startAt: t.startAt, numAttendees: t.numAttendees,
+  eventId: e.id, eventName: e.name, numEntrants: e.numEntrants, game: e.videogame?.displayName ?? '', eventSlug: e.slug,
+  standings: top.map((n) => ({ placement: n.placement, name: n.name, players: n.players })),
+});
+export const charRow = async (t, e) => {
+  const { totalSets, sets, games, gamesTotal, setsWithChars, gamesPlayed } = await getCharGames(e.id);
+  return {
+    eventId: e.id, tournamentId: t.id, tournamentName: t.name, startAt: t.startAt, game: e.videogame?.id === 1 ? 'Melee' : 'Ultimate',
+    eventName: e.name, numEntrants: e.numEntrants, totalSets, gamesReported: games.length, gamesTotal, setsWithChars, gamesPlayed, sets, games,
+  };
+};
 
 // one series: discover new nights, recheck recent ones, save, rebuild and deploy. researchDir and build resolve from
 // the repo root, so an absolute path works too
@@ -66,11 +79,6 @@ export async function runSeries(slug, cfg, { dryRun, noDeploy, lastRunMs = null 
   const nowSec = Math.floor(Date.now() / 1000);
   const nameRe = new RegExp(cfg.discover.nameRe, 'i');
   const offWeekRe = cfg.offWeekNameRe ? new RegExp(cfg.offWeekNameRe, 'i') : null;
-  const standingsRow = (t, e, top) => ({
-    tournamentId: t.id, tournamentName: t.name, slug: t.slug, startAt: t.startAt, numAttendees: t.numAttendees,
-    eventId: e.id, eventName: e.name, numEntrants: e.numEntrants, game: e.videogame?.displayName ?? '', eventSlug: e.slug,
-    standings: top.map((n) => ({ placement: n.placement, name: n.name, players: n.players })),
-  });
 
   // new tournaments at the series' venues. the scan reaches back to the last run, less a day, so a
   // long outage loses nothing
@@ -88,14 +96,6 @@ export async function runSeries(slug, cfg, { dryRun, noDeploy, lastRunMs = null 
   for (const t of found) console.log('  +', new Date(t.startAt * 1000).toISOString().slice(0, 10), t.id, t.name);
 
   const newTourEvents = [], newStandings = [], newAttendance = [], newMelee = [], newChars = [], newOffweekTournaments = [], newOffweekAttendance = [], newOffweekChars = [];
-  // one event's sets and character games, the row shape of chars-by-event.jsonl and offweek-chars-by-event.jsonl
-  const charRow = async (t, e) => {
-    const { totalSets, sets, games, gamesTotal, setsWithChars, gamesPlayed } = await getCharGames(e.id);
-    return {
-      eventId: e.id, tournamentId: t.id, tournamentName: t.name, startAt: t.startAt, game: e.videogame?.id === 1 ? 'Melee' : 'Ultimate',
-      eventName: e.name, numEntrants: e.numEntrants, totalSets, gamesReported: games.length, gamesTotal, setsWithChars, gamesPlayed, sets, games,
-    };
-  };
   // everyone in a night's melee events, so melee players count toward attendance too. picked by game, not name,
   // since TOs call them Melee Singles, Melee, Melee Stampede or an amateur bracket
   const meleeAttendance = async (t, events) => {
@@ -239,18 +239,27 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const state = readJSON(STATE_FILE, {});
   const slugs = only ? [only] : Object.keys(REG);
   let ran = false;
+  console.log(`--- ${new Date().toISOString()} refresh ${args.join(' ')}`);
   for (const slug of slugs) {
     const cfg = REG[slug];
     if (deployOnly) { deploy(slug, cfg, { dryRun, noDeploy }); ran = true; continue; }
     const lastRun = state[slug]?.lastRun ?? null;
     const { due, why } = force ? { due: true, why: '--now' } : dueNow(cfg, lastRun);
-    console.log(`[${slug}] schedule: day ${cfg.schedule.day} ${cfg.schedule.hour}:00 ${cfg.schedule.tz}: ${due ? 'DUE' : 'skip'} (${why})`);
+    console.log(`[${slug}] schedule: ${due ? 'DUE' : 'skip'} (${why})`);
     if (!due) continue;
-    ran = true;
-    const stats = await runSeries(slug, cfg, { dryRun, noDeploy, lastRunMs: lastRun });
-    if (!dryRun) {
-      state[slug] = { lastRun: Date.now(), ...stats };
-      writeJSON(STATE_FILE, state);
+    // one series failing leaves the other's page and the hub to go ahead, and the failed one tries again next tick.
+    // the start time is what's saved, so a run going past midnight doesn't push the next one back a day
+    const startedAt = Date.now();
+    try {
+      const stats = await runSeries(slug, cfg, { dryRun, noDeploy, lastRunMs: lastRun });
+      ran = true;
+      if (!dryRun) {
+        state[slug] = { lastRun: startedAt, ...stats };
+        writeJSON(STATE_FILE, state);
+      }
+    } catch (err) {
+      console.error(`[${slug}] refresh failed, trying again next tick:`, err);
+      process.exitCode = 1;
     }
   }
   // the hub bundle reads the rebuilt series data, so it rebuilds with them, and deploys with the rest once
@@ -262,5 +271,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   }
   if (ran && HUB?.url) deploy('web-hub', HUB, { dryRun, noDeploy });
   else if (ran) console.log('[web-hub] deploy: skipped (no HUB.url yet. link the web/ Vercel project first, see web/README.md)');
-  if (!ran) console.log('nothing due. use --now to force, --dry-run to preview.');
+  if (!ran && !process.exitCode) console.log('nothing due. use --now to force, --dry-run to preview.');
 }

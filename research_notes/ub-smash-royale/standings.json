@@ -4493,5 +4493,113 @@
         ]
       }
     ]
+  },
+  {
+    "tournamentId": 969000,
+    "tournamentName": "SMASH ROYALE #50 HALLOWEEN (POT BONUS)",
+    "slug": "tournament/smash-royale-50-halloween-pot-bonus",
+    "startAt": 1793403000,
+    "numAttendees": 39,
+    "eventId": 1742973,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 38,
+    "game": "Ultimate",
+    "eventSlug": "tournament/smash-royale-50-halloween-pot-bonus/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Balls | CAT",
+        "players": [
+          {
+            "id": 1423851,
+            "tag": "CAT"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "MBS | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "DrkF | yeehaw",
+        "players": [
+          {
+            "id": 2194631,
+            "tag": "yeehaw"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 969000,
+    "tournamentName": "SMASH ROYALE #50 HALLOWEEN (POT BONUS)",
+    "slug": "tournament/smash-royale-50-halloween-pot-bonus",
+    "startAt": 1793403000,
+    "numAttendees": 39,
+    "eventId": 1742974,
+    "eventName": "Redemption Bracket",
+    "numEntrants": 18,
+    "game": "Ultimate",
+    "eventSlug": "tournament/smash-royale-50-halloween-pot-bonus/event/redemption-bracket",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "DrkF | Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "lmao | BORP!",
+        "players": [
+          {
+            "id": 3379702,
+            "tag": "BORP!"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Rockstar",
+        "players": [
+          {
+            "id": 2042112,
+            "tag": "Rockstar"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Playmaker",
+        "players": [
+          {
+            "id": 2025333,
+            "tag": "Playmaker"
+          }
+        ]
+      }
+    ]
   }
 ]

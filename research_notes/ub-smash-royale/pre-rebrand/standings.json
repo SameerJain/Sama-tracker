@@ -1,0 +1,4929 @@
+[
+  {
+    "tournamentId": 180082,
+    "tournamentName": "UB Smash Ultimate Singles Fall 2019 #6",
+    "slug": "tournament/ub-smash-ultimate-singles-fall-2019-6",
+    "startAt": 1572478200,
+    "numAttendees": 53,
+    "eventId": 410615,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 53,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-ultimate-singles-fall-2019-6/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Kabayeezy",
+        "players": [
+          {
+            "id": 1521718,
+            "tag": "Kabayeezy"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "LB | Villain",
+        "players": [
+          {
+            "id": 1386494,
+            "tag": "Q"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "junior",
+        "players": [
+          {
+            "id": 160245,
+            "tag": "junior"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "jimf14",
+        "players": [
+          {
+            "id": 1102920,
+            "tag": "Crimson Jim"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 183062,
+    "tournamentName": "UB Smash Ultimate Singles Fall 2019 #7",
+    "slug": "tournament/ub-smash-ultimate-singles-fall-2019-7",
+    "startAt": 1573689600,
+    "numAttendees": 38,
+    "eventId": 417600,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 38,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-ultimate-singles-fall-2019-7/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Kabayeezy",
+        "players": [
+          {
+            "id": 2236925,
+            "tag": "Kabayeezy"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "LB | Villain",
+        "players": [
+          {
+            "id": 1386494,
+            "tag": "Q"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "dripdrop | flipflop",
+        "players": [
+          {
+            "id": 1393083,
+            "tag": "flipflop"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Tibarn",
+        "players": [
+          {
+            "id": 989935,
+            "tag": "Tibarn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 184187,
+    "tournamentName": "UB Smash Ultimate Singles Fall 2019 #8",
+    "slug": "tournament/ub-smash-ultimate-singles-fall-2019-8",
+    "startAt": 1574294400,
+    "numAttendees": 48,
+    "eventId": 419642,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 48,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-ultimate-singles-fall-2019-8/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "junior",
+        "players": [
+          {
+            "id": 160245,
+            "tag": "junior"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Kabayeezy",
+        "players": [
+          {
+            "id": 2236924,
+            "tag": "Kabayeezy"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "polfpilf | flipflop",
+        "players": [
+          {
+            "id": 1393083,
+            "tag": "flipflop"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 186087,
+    "tournamentName": "UB Smash Ultimate Singles Fall 2019 #9 (FINALE)",
+    "slug": "tournament/ub-smash-ultimate-singles-fall-2019-9-finale",
+    "startAt": 1575505800,
+    "numAttendees": 48,
+    "eventId": 423134,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 48,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-ultimate-singles-fall-2019-9-finale/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "junior",
+        "players": [
+          {
+            "id": 160245,
+            "tag": "junior"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Kabayeezy",
+        "players": [
+          {
+            "id": 2236923,
+            "tag": "Kabayeezy"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Gucci | flipflop",
+        "players": [
+          {
+            "id": 1393083,
+            "tag": "flipflop"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "jimf14",
+        "players": [
+          {
+            "id": 1102920,
+            "tag": "Crimson Jim"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 194153,
+    "tournamentName": "UB Smash Ultimate Singles Spring 2020 #1",
+    "slug": "tournament/ub-smash-ultimate-singles-spring-2020-1",
+    "startAt": 1580344200,
+    "numAttendees": 72,
+    "eventId": 439982,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 72,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-ultimate-singles-spring-2020-1/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "ZG",
+        "players": [
+          {
+            "id": 358345,
+            "tag": "ZG"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Kabayeezy",
+        "players": [
+          {
+            "id": 1256099,
+            "tag": "Kabayeezy"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Chrininja",
+        "players": [
+          {
+            "id": 155986,
+            "tag": "Chrin"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Plated",
+        "players": [
+          {
+            "id": 1009048,
+            "tag": "Plated"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 196005,
+    "tournamentName": "UB Smash Ultimate Singles Spring 2020 #2",
+    "slug": "tournament/ub-smash-ultimate-singles-spring-2020-2",
+    "startAt": 1580949000,
+    "numAttendees": 62,
+    "eventId": 444221,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 62,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-ultimate-singles-spring-2020-2/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "LB | Q",
+        "players": [
+          {
+            "id": 1386494,
+            "tag": "Q"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Kabayeezy",
+        "players": [
+          {
+            "id": 2236917,
+            "tag": "Kabayeezy"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "SwimmingBird",
+        "players": [
+          {
+            "id": 211883,
+            "tag": "SwimmingBird"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "AG | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 200016,
+    "tournamentName": "UB Smash Ultimate Singles Spring 2020 #3",
+    "slug": "tournament/ub-smash-ultimate-singles-spring-2020-3",
+    "startAt": 1582763400,
+    "numAttendees": 56,
+    "eventId": 453361,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 56,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-ultimate-singles-spring-2020-3/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Kabayeezy",
+        "players": [
+          {
+            "id": 1256099,
+            "tag": "Kabayeezy"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "LB | Q",
+        "players": [
+          {
+            "id": 1386494,
+            "tag": "Q"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Crimson Jim",
+        "players": [
+          {
+            "id": 1102920,
+            "tag": "Crimson Jim"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "AG | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 202082,
+    "tournamentName": "UB Smash Ultimate Singles Spring 2020 #4",
+    "slug": "tournament/ub-smash-ultimate-singles-spring-2020-4",
+    "startAt": 1583368200,
+    "numAttendees": 53,
+    "eventId": 457294,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 53,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-ultimate-singles-spring-2020-4/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Kabayeezy",
+        "players": [
+          {
+            "id": 2236911,
+            "tag": "Kabayeezy"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "AG | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Crimson Jim",
+        "players": [
+          {
+            "id": 1102920,
+            "tag": "Crimson Jim"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "KingKirb64",
+        "players": [
+          {
+            "id": 1504469,
+            "tag": "KingKirb64"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 203347,
+    "tournamentName": "UB Smash Ultimate Singles Spring 2020 #5",
+    "slug": "tournament/ub-smash-ultimate-singles-spring-2020-5",
+    "startAt": 1583969400,
+    "numAttendees": 56,
+    "eventId": 460078,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 56,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-ultimate-singles-spring-2020-5/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Q",
+        "players": [
+          {
+            "id": 1386494,
+            "tag": "Q"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Kabayeezy",
+        "players": [
+          {
+            "id": 1256099,
+            "tag": "Kabayeezy"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "flipflop",
+        "players": [
+          {
+            "id": 1393083,
+            "tag": "flipflop"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Plated",
+        "players": [
+          {
+            "id": 1009048,
+            "tag": "Plated"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 206675,
+    "tournamentName": "UB Smash Ultimate Singles ONLINE #1",
+    "slug": "tournament/ub-smash-ultimate-singles-online-1",
+    "startAt": 1585179000,
+    "numAttendees": 83,
+    "eventId": 467618,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 83,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-ultimate-singles-online-1/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Vendetta",
+        "players": [
+          {
+            "id": 343421,
+            "tag": "Vendetta"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Regulus",
+        "players": [
+          {
+            "id": 233765,
+            "tag": "OverZholous"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Plated",
+        "players": [
+          {
+            "id": 1009048,
+            "tag": "Plated"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "IkeMaster68",
+        "players": [
+          {
+            "id": 1721827,
+            "tag": "IkeMaster68"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 207557,
+    "tournamentName": "UB Smash Ultimate Singles ONLINE #2",
+    "slug": "tournament/ub-smash-ultimate-singles-online-2",
+    "startAt": 1585783800,
+    "numAttendees": 82,
+    "eventId": 468738,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 82,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-ultimate-singles-online-2/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Vendetta",
+        "players": [
+          {
+            "id": 343421,
+            "tag": "Vendetta"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Chrininja",
+        "players": [
+          {
+            "id": 155986,
+            "tag": "Chrin"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "16B | LingLing",
+        "players": [
+          {
+            "id": 58121,
+            "tag": "Ling"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Lildude1993",
+        "players": [
+          {
+            "id": 1002232,
+            "tag": "SSBROSWWEFAN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 209738,
+    "tournamentName": "UB Smash Ultimate Singles ONLINE #3",
+    "slug": "tournament/ub-smash-ultimate-singles-online-3",
+    "startAt": 1586388600,
+    "numAttendees": 59,
+    "eventId": 471525,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 59,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-ultimate-singles-online-3/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Chrininja",
+        "players": [
+          {
+            "id": 155986,
+            "tag": "Chrin"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "GuitarLord",
+        "players": [
+          {
+            "id": 12977,
+            "tag": "GuitarLord"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "UKIT",
+        "players": [
+          {
+            "id": 710831,
+            "tag": "UKIT"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "G0nard",
+        "players": [
+          {
+            "id": 132461,
+            "tag": "G0nard"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 211408,
+    "tournamentName": "UB Smash Singles ONLINE #4",
+    "slug": "tournament/ub-smash-singles-online-4",
+    "startAt": 1586993400,
+    "numAttendees": 31,
+    "eventId": 473732,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 31,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-singles-online-4/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "White Nova",
+        "players": [
+          {
+            "id": 817296,
+            "tag": "Quinn"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Top 20 Gimmick | SaucySus69",
+        "players": [
+          {
+            "id": 33814,
+            "tag": "SaucySus69"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Gerg",
+        "players": [
+          {
+            "id": 1111785,
+            "tag": "Gerg"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Boswer",
+        "players": [
+          {
+            "id": 1123363,
+            "tag": "BowzardSSB"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 213324,
+    "tournamentName": "($15 Pot) UB Smash Ultimate Singles ONLINE #5",
+    "slug": "tournament/15-pot-ub-smash-ultimate-singles-online-5",
+    "startAt": 1587598200,
+    "numAttendees": 83,
+    "eventId": 476314,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 83,
+    "game": "Ultimate",
+    "eventSlug": "tournament/15-pot-ub-smash-ultimate-singles-online-5/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "ExS | Noe3",
+        "players": [
+          {
+            "id": 5691,
+            "tag": "Gadget"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "White Nova",
+        "players": [
+          {
+            "id": 817296,
+            "tag": "Quinn"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "MS | Chrininja",
+        "players": [
+          {
+            "id": 155986,
+            "tag": "Chrin"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "AGN | PikaPika!",
+        "players": [
+          {
+            "id": 21279,
+            "tag": "PikaPika!"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 214680,
+    "tournamentName": "($20 Pot) UB Smash Ultimate Singles ONLINE #6",
+    "slug": "tournament/20-pot-ub-smash-ultimate-singles-online-6",
+    "startAt": 1588203000,
+    "numAttendees": 131,
+    "eventId": 478192,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 131,
+    "game": "Ultimate",
+    "eventSlug": "tournament/20-pot-ub-smash-ultimate-singles-online-6/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "MS | Chrininja",
+        "players": [
+          {
+            "id": 155986,
+            "tag": "Chrin"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "KTR | Nick",
+        "players": [
+          {
+            "id": 1307871,
+            "tag": "NickSF"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "..ØⱧNØ..CHAOS | CaLiBuRT3K",
+        "players": [
+          {
+            "id": 212500,
+            "tag": "CaLiBuRT3K(2018-2020)"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "White Nova",
+        "players": [
+          {
+            "id": 817296,
+            "tag": "Quinn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 215721,
+    "tournamentName": "($25+ pot) UB Smash Ultimate Singles ONLINE #7",
+    "slug": "tournament/25-pot-ub-smash-ultimate-singles-online-7",
+    "startAt": 1588807800,
+    "numAttendees": 81,
+    "eventId": 479637,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 81,
+    "game": "Ultimate",
+    "eventSlug": "tournament/25-pot-ub-smash-ultimate-singles-online-7/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Alex95",
+        "players": [
+          {
+            "id": 252680,
+            "tag": "ChesSmasher"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "TR | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Zen",
+        "players": [
+          {
+            "id": 349248,
+            "tag": "Zen"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "KingKirb64",
+        "players": [
+          {
+            "id": 1504469,
+            "tag": "KingKirb64"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 217574,
+    "tournamentName": "UB Smash Ultimate Singles Online #8",
+    "slug": "tournament/ub-smash-ultimate-singles-online-8",
+    "startAt": 1589412600,
+    "numAttendees": 18,
+    "eventId": 481915,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 18,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-ultimate-singles-online-8/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Plated",
+        "players": [
+          {
+            "id": 1009048,
+            "tag": "Plated"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "GuitarLord",
+        "players": [
+          {
+            "id": 12977,
+            "tag": "GuitarLord"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "SYR | Papa Bingles",
+        "players": [
+          {
+            "id": 1772897,
+            "tag": "Papa Bingles"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "DC5 | NessDaGawd",
+        "players": [
+          {
+            "id": 1722817,
+            "tag": "NessDaGawd"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 219626,
+    "tournamentName": "UB Smash Ultimate Singles ONLINE #9",
+    "slug": "tournament/ub-smash-ultimate-singles-online-9",
+    "startAt": 1590017400,
+    "numAttendees": 20,
+    "eventId": 484561,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 20,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-ultimate-singles-online-9/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "TR | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "when you | walkin.",
+        "players": [
+          {
+            "id": 496484,
+            "tag": "THE HEAD RIPPEROFFER"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "LB | Riiiiii",
+        "players": [
+          {
+            "id": 990260,
+            "tag": "Riiiiii"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "LoopZoop",
+        "players": [
+          {
+            "id": 1262207,
+            "tag": "LoopZoop"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 221979,
+    "tournamentName": "UB Smash Ultimate Singles Online #10",
+    "slug": "tournament/ub-smash-ultimate-singles-online-10",
+    "startAt": 1590622200,
+    "numAttendees": 11,
+    "eventId": 487475,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 11,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-ultimate-singles-online-10/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "KingKirb64",
+        "players": [
+          {
+            "id": 1504469,
+            "tag": "KingKirb64"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Plated",
+        "players": [
+          {
+            "id": 1009048,
+            "tag": "Plated"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "LoopZoop",
+        "players": [
+          {
+            "id": 1262207,
+            "tag": "LoopZoop"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Explodypan",
+        "players": [
+          {
+            "id": 1545250,
+            "tag": "Explodypan"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 241611,
+    "tournamentName": "UB Esports Online Smash Week 1 Fall 2020",
+    "slug": "tournament/ub-esports-online-smash-week-1-fall-2020",
+    "startAt": 1599089400,
+    "numAttendees": 13,
+    "eventId": 514487,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 13,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-esports-online-smash-week-1-fall-2020/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "LTW | Game for Thought",
+        "players": [
+          {
+            "id": 1424299,
+            "tag": "Galeboss"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "TP",
+        "players": [
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "LoopZoop",
+        "players": [
+          {
+            "id": 1262207,
+            "tag": "LoopZoop"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "HaleHollow",
+        "players": [
+          {
+            "id": 1851885,
+            "tag": "HaleHollow"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 243154,
+    "tournamentName": "UB Esports Online Smash Week 2 Fall 2020",
+    "slug": "tournament/ub-esports-online-smash-week-2-fall-2020",
+    "startAt": 1599694200,
+    "numAttendees": 21,
+    "eventId": 516343,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 21,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-esports-online-smash-week-2-fall-2020/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "TP",
+        "players": [
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "#JayWorldTour | Jay",
+        "players": [
+          {
+            "id": 172316,
+            "tag": "Woozie"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "EL | Zuko",
+        "players": [
+          {
+            "id": 261070,
+            "tag": "TobiSama"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "HaleHollow",
+        "players": [
+          {
+            "id": 1851885,
+            "tag": "HaleHollow"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 246739,
+    "tournamentName": "UB Smash Offline #1",
+    "slug": "tournament/ub-smash-offline-1",
+    "startAt": 1600896780,
+    "numAttendees": 16,
+    "eventId": 521209,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 16,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-offline-1/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "TR | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "flipflop",
+        "players": [
+          {
+            "id": 1393083,
+            "tag": "flipflop"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Pvtty",
+        "players": [
+          {
+            "id": 1328115,
+            "tag": "Pvtty"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 247960,
+    "tournamentName": "UB Smash Offline #2",
+    "slug": "tournament/ub-smash-offline-2",
+    "startAt": 1601503200,
+    "numAttendees": 16,
+    "eventId": 522937,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 16,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-offline-2/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "TP",
+        "players": [
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "flipflop",
+        "players": [
+          {
+            "id": 1393083,
+            "tag": "flipflop"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "KingKirb64",
+        "players": [
+          {
+            "id": 1504469,
+            "tag": "KingKirb64"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 249267,
+    "tournamentName": "UB Smash Offline #3",
+    "slug": "tournament/ub-smash-offline-3-1",
+    "startAt": 1602106200,
+    "numAttendees": 13,
+    "eventId": 524651,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 13,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-offline-3-1/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "YZY",
+        "players": [
+          {
+            "id": 2050208,
+            "tag": "YZY"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "TR | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "flipflop",
+        "players": [
+          {
+            "id": 1393083,
+            "tag": "flipflop"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "KingKirb64",
+        "players": [
+          {
+            "id": 1504469,
+            "tag": "KingKirb64"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 250658,
+    "tournamentName": "UB Smash Offline #4",
+    "slug": "tournament/ub-smash-offline-4-1",
+    "startAt": 1602712800,
+    "numAttendees": 20,
+    "eventId": 526308,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 20,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-offline-4-1/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Kabayeezy",
+        "players": [
+          {
+            "id": 2236910,
+            "tag": "Kabayeezy"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "TP",
+        "players": [
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Q",
+        "players": [
+          {
+            "id": 2057757,
+            "tag": "Q"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "TR | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 251925,
+    "tournamentName": "UB Smash Offline #5",
+    "slug": "tournament/ub-smash-offline-5",
+    "startAt": 1603316100,
+    "numAttendees": 14,
+    "eventId": 527985,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 14,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-offline-5/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "flipflop",
+        "players": [
+          {
+            "id": 1393083,
+            "tag": "flipflop"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "KingKirb64",
+        "players": [
+          {
+            "id": 1504469,
+            "tag": "KingKirb64"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "TP",
+        "players": [
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 253255,
+    "tournamentName": "UB Smash Offline #7",
+    "slug": "tournament/ub-smash-offline-7",
+    "startAt": 1604530500,
+    "numAttendees": 14,
+    "eventId": 529674,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 14,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-offline-7/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Kabayeezy",
+        "players": [
+          {
+            "id": 2236909,
+            "tag": "Kabayeezy"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "flipflop",
+        "players": [
+          {
+            "id": 1393083,
+            "tag": "flipflop"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "KingKirb64",
+        "players": [
+          {
+            "id": 1504469,
+            "tag": "KingKirb64"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 255640,
+    "tournamentName": "UB Smash Offline #8",
+    "slug": "tournament/ub-smash-offline-8",
+    "startAt": 1605133800,
+    "numAttendees": 18,
+    "eventId": 532660,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 18,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-offline-8/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Kabayeezy",
+        "players": [
+          {
+            "id": 2236908,
+            "tag": "Kabayeezy"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "TP",
+        "players": [
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "KingKirb64",
+        "players": [
+          {
+            "id": 1504469,
+            "tag": "KingKirb64"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 263294,
+    "tournamentName": "UB Smash Winter 2021 ONLINE #1",
+    "slug": "tournament/ub-smash-winter-2021-online-1",
+    "startAt": 1609977600,
+    "numAttendees": 11,
+    "eventId": 542281,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 11,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-winter-2021-online-1/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "SassyFlygon",
+        "players": [
+          {
+            "id": 171589,
+            "tag": "SassyFlygon"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Teem Solo Cup | BonerMan69",
+        "players": [
+          {
+            "id": 1896587,
+            "tag": "Bm"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Thr| | Twice",
+        "players": [
+          {
+            "id": 1805037,
+            "tag": "TWICE"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "EnL | winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 265279,
+    "tournamentName": "UB Smash Winter 2021 ONLINE #2",
+    "slug": "tournament/ub-smash-winter-2021-online-2",
+    "startAt": 1610586000,
+    "numAttendees": 14,
+    "eventId": 544997,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 14,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-winter-2021-online-2/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "3H | AKFirez",
+        "players": [
+          {
+            "id": 1112983,
+            "tag": "AKFirez"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Me1251",
+        "players": [
+          {
+            "id": 1023661,
+            "tag": "Me"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "rats | Dionysian",
+        "players": [
+          {
+            "id": 1645287,
+            "tag": "Dionysian"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "TP",
+        "players": [
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 266959,
+    "tournamentName": "UB Smash Winter 2021 ONLINE #3",
+    "slug": "tournament/ub-smash-winter-2021-online-3",
+    "startAt": 1611190800,
+    "numAttendees": 13,
+    "eventId": 547106,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 13,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-winter-2021-online-3/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "3H | AKFirez",
+        "players": [
+          {
+            "id": 1112983,
+            "tag": "AKFirez"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "flipflop",
+        "players": [
+          {
+            "id": 1393083,
+            "tag": "flipflop"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Me1251",
+        "players": [
+          {
+            "id": 1023661,
+            "tag": "Me"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "MarioGang | mario35",
+        "players": [
+          {
+            "id": 1771928,
+            "tag": "DE7"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 267949,
+    "tournamentName": "UB Smash Winter 2021 ONLINE #4",
+    "slug": "tournament/ub-smash-winter-2021-online-4",
+    "startAt": 1611795600,
+    "numAttendees": 12,
+    "eventId": 548318,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 12,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-winter-2021-online-4/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Dom",
+        "players": [
+          {
+            "id": 338455,
+            "tag": "Dom"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "3H | AKFirez",
+        "players": [
+          {
+            "id": 1112983,
+            "tag": "AKFirez"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "TP",
+        "players": [
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "flipflop",
+        "players": [
+          {
+            "id": 1393083,
+            "tag": "flipflop"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 271339,
+    "tournamentName": "UB Smash Winter 2021 ONLINE #6",
+    "slug": "tournament/ub-smash-winter-2021-online-6",
+    "startAt": 1613005200,
+    "numAttendees": 8,
+    "eventId": 552851,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 8,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-winter-2021-online-6/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "3H | AKFirez",
+        "players": [
+          {
+            "id": 1112983,
+            "tag": "AKFirez"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "TwitterDotCom/ | SaucySus69",
+        "players": [
+          {
+            "id": 33814,
+            "tag": "SaucySus69"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Pernicious | Alex",
+        "players": [
+          {
+            "id": 2091974,
+            "tag": "Legoshi"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "rats | Dionysian",
+        "players": [
+          {
+            "id": 1645287,
+            "tag": "Dionysian"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 272618,
+    "tournamentName": "UB Smash Winter 2021 ONLINE #7",
+    "slug": "tournament/ub-smash-winter-2021-online-7",
+    "startAt": 1613610000,
+    "numAttendees": 11,
+    "eventId": 554435,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 11,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-winter-2021-online-7/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "3H | AKFirez",
+        "players": [
+          {
+            "id": 1112983,
+            "tag": "AKFirez"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "SassyFlygon",
+        "players": [
+          {
+            "id": 171589,
+            "tag": "SassyFlygon"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "TP",
+        "players": [
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Gravity",
+        "players": [
+          {
+            "id": 1523908,
+            "tag": "Gravity"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 273739,
+    "tournamentName": "UB Smash Winter 2021 ONLINE #8",
+    "slug": "tournament/ub-smash-winter-2021-online-8",
+    "startAt": 1614214800,
+    "numAttendees": 5,
+    "eventId": 555919,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 5,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-winter-2021-online-8/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "3H | AKFirez",
+        "players": [
+          {
+            "id": 1112983,
+            "tag": "AKFirez"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Sebydoodle",
+        "players": [
+          {
+            "id": 1453752,
+            "tag": "hidingfromirlslol"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "TP",
+        "players": [
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "flipflop",
+        "players": [
+          {
+            "id": 1393083,
+            "tag": "flipflop"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 275161,
+    "tournamentName": "UB Smash Winter 2021 ONLINE #9",
+    "slug": "tournament/ub-smash-winter-2021-online-9",
+    "startAt": 1614819600,
+    "numAttendees": 8,
+    "eventId": 557737,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 8,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-winter-2021-online-9/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "3H | AKFirez",
+        "players": [
+          {
+            "id": 1112983,
+            "tag": "AKFirez"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "gLaM",
+        "players": [
+          {
+            "id": 156457,
+            "tag": "Glam"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "RIT | MediocreMop",
+        "players": [
+          {
+            "id": 2210169,
+            "tag": "MediocreMop"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "[TD] | W4LD0X",
+        "players": [
+          {
+            "id": 1968310,
+            "tag": "W4LD0X"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 276246,
+    "tournamentName": "UB Smash Winter 2021 ONLINE #10",
+    "slug": "tournament/ub-smash-winter-2021-online-10",
+    "startAt": 1615424340,
+    "numAttendees": 10,
+    "eventId": 559230,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 10,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-winter-2021-online-10/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "3H | AKFirez",
+        "players": [
+          {
+            "id": 1112983,
+            "tag": "AKFirez"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "TP",
+        "players": [
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "dro1d",
+        "players": [
+          {
+            "id": 1278721,
+            "tag": "dro1d"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "King David",
+        "players": [
+          {
+            "id": 1075630,
+            "tag": "King David"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 278083,
+    "tournamentName": "UB Smash Winter 2021 ONLINE #11",
+    "slug": "tournament/ub-smash-winter-2021-online-11",
+    "startAt": 1616025480,
+    "numAttendees": 4,
+    "eventId": 561638,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 4,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-winter-2021-online-11/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "funny",
+        "players": [
+          {
+            "id": 232362,
+            "tag": "funny"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Ziggens",
+        "players": [
+          {
+            "id": 1101500,
+            "tag": "Ziggens"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Flyfly",
+        "players": [
+          {
+            "id": 1927561,
+            "tag": "Flyfly"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "dugamaga",
+        "players": [
+          {
+            "id": 2160837,
+            "tag": "dugamaga"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 286047,
+    "tournamentName": "UB Smash Spring Online #14",
+    "slug": "tournament/ub-smash-spring-online-14",
+    "startAt": 1619654340,
+    "numAttendees": 9,
+    "eventId": 572211,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 9,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-spring-online-14/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "3H | AKFirez",
+        "players": [
+          {
+            "id": 1112983,
+            "tag": "AKFirez"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Kasp3r",
+        "players": [
+          {
+            "id": 2133022,
+            "tag": "kas"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "funny",
+        "players": [
+          {
+            "id": 232362,
+            "tag": "funny"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Demo",
+        "players": [
+          {
+            "id": 2236901,
+            "tag": "Demo"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 287933,
+    "tournamentName": "UB Smash Spring 2021 #15",
+    "slug": "tournament/ub-smash-spring-2021-15-1",
+    "startAt": 1620261000,
+    "numAttendees": 7,
+    "eventId": 574946,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 7,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-spring-2021-15-1/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "3H | AKFirez",
+        "players": [
+          {
+            "id": 1112983,
+            "tag": "AKFirez"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "JIMR | Mizu",
+        "players": [
+          {
+            "id": 569195,
+            "tag": "Mizu"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "QwillBlock91 | QwillBlock91",
+        "players": [
+          {
+            "id": 1843302,
+            "tag": "QwillBlock91"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Hylander",
+        "players": [
+          {
+            "id": 1739066,
+            "tag": "Hylander"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 311594,
+    "tournamentName": "UB Smash Club #1 (Offline)",
+    "slug": "tournament/ub-smash-club-1-offline",
+    "startAt": 1631135700,
+    "numAttendees": 51,
+    "eventId": 613143,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 51,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-1-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Kabayeezy",
+        "players": [
+          {
+            "id": 1256099,
+            "tag": "Kabayeezy"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "KingKirb64",
+        "players": [
+          {
+            "id": 1504469,
+            "tag": "KingKirb64"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "ZTD | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 315230,
+    "tournamentName": "UB Smash Club #2 (Offline)",
+    "slug": "tournament/ub-smash-club-2-offline",
+    "startAt": 1631740500,
+    "numAttendees": 34,
+    "eventId": 618945,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 34,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-2-offline/event/ultimate-singles",
+    "standings": []
+  },
+  {
+    "tournamentId": 317636,
+    "tournamentName": "UB Smash Club #3 (Offline)",
+    "slug": "tournament/ub-smash-club-3-offline",
+    "startAt": 1632348900,
+    "numAttendees": 39,
+    "eventId": 622521,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 39,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-3-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Kabayeezy",
+        "players": [
+          {
+            "id": 1256099,
+            "tag": "Kabayeezy"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Drip",
+        "players": [
+          {
+            "id": 1210907,
+            "tag": "Drip"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Plated",
+        "players": [
+          {
+            "id": 1009048,
+            "tag": "Plated"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 320624,
+    "tournamentName": "UB Smash Club #3 (Offline)",
+    "slug": "tournament/ub-smash-club-3-offline-1",
+    "startAt": 1632950100,
+    "numAttendees": 30,
+    "eventId": 627257,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 30,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-3-offline-1/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "TP",
+        "players": [
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "KingKirb64",
+        "players": [
+          {
+            "id": 1504469,
+            "tag": "KingKirb64"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "AWG | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 322502,
+    "tournamentName": "UB Smash Club #4 (Offline)",
+    "slug": "tournament/ub-smash-club-4-offline",
+    "startAt": 1633558500,
+    "numAttendees": 26,
+    "eventId": 630436,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 24,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-4-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Kabayeezy",
+        "players": [
+          {
+            "id": 1256099,
+            "tag": "Kabayeezy"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Me1251",
+        "players": [
+          {
+            "id": 1023661,
+            "tag": "Me"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "ZTD | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 323687,
+    "tournamentName": "UB Smash Club #5 (Offline)",
+    "slug": "tournament/ub-smash-club-5-offline",
+    "startAt": 1634159700,
+    "numAttendees": 29,
+    "eventId": 632297,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 26,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-5-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "TP",
+        "players": [
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "ZTD | MRW",
+        "players": [
+          {
+            "id": 2484417,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "LB | Riiiiii",
+        "players": [
+          {
+            "id": 990260,
+            "tag": "Riiiiii"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "flipflop",
+        "players": [
+          {
+            "id": 1393083,
+            "tag": "flipflop"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 325200,
+    "tournamentName": "UB Smash Club #6 (Offline)",
+    "slug": "tournament/ub-smash-club-6-offline",
+    "startAt": 1634768100,
+    "numAttendees": 26,
+    "eventId": 634829,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 25,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-6-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "ZTD | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Me",
+        "players": [
+          {
+            "id": 1023661,
+            "tag": "Me"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "MoonCake",
+        "players": [
+          {
+            "id": 1062062,
+            "tag": "MoonCake"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 327360,
+    "tournamentName": "UB Smash Club #7(Offline)",
+    "slug": "tournament/ub-smash-club-7-offline",
+    "startAt": 1635372900,
+    "numAttendees": 20,
+    "eventId": 638575,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 19,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-7-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "TP",
+        "players": [
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Me",
+        "players": [
+          {
+            "id": 1023661,
+            "tag": "Me"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 328388,
+    "tournamentName": "UB Smash Club #8(Offline)",
+    "slug": "tournament/ub-smash-club-8-offline-1",
+    "startAt": 1635977700,
+    "numAttendees": 21,
+    "eventId": 640383,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 20,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-8-offline-1/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "ZTD | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Me",
+        "players": [
+          {
+            "id": 1023661,
+            "tag": "Me"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Drip",
+        "players": [
+          {
+            "id": 1210907,
+            "tag": "Drip"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 331408,
+    "tournamentName": "UB Smash Club #9(Offline)",
+    "slug": "tournament/ub-smash-club-9-offline",
+    "startAt": 1636582500,
+    "numAttendees": 24,
+    "eventId": 645567,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 23,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-9-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "716 | iModerz",
+        "players": [
+          {
+            "id": 172486,
+            "tag": "iModerz"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "ZTD | MRW",
+        "players": [
+          {
+            "id": 2528424,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "TP",
+        "players": [
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 333141,
+    "tournamentName": "UB Smash Club #10(Offline)",
+    "slug": "tournament/ub-smash-club-10-offline",
+    "startAt": 1637187300,
+    "numAttendees": 32,
+    "eventId": 648501,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 31,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-10-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "716 | Kabayeezy",
+        "players": [
+          {
+            "id": 1256099,
+            "tag": "Kabayeezy"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "ZTD | MRW",
+        "players": [
+          {
+            "id": 2538981,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Me",
+        "players": [
+          {
+            "id": 1023661,
+            "tag": "Me"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 336649,
+    "tournamentName": "UB Smash Club #11(Offline)",
+    "slug": "tournament/ub-smash-club-11-offline",
+    "startAt": 1638396900,
+    "numAttendees": 26,
+    "eventId": 654363,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 26,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-11-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "716 | Kabayeezy",
+        "players": [
+          {
+            "id": 1256099,
+            "tag": "Kabayeezy"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "ZTD | MRW",
+        "players": [
+          {
+            "id": 2556029,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Me",
+        "players": [
+          {
+            "id": 1023661,
+            "tag": "Me"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "flapjack",
+        "players": [
+          {
+            "id": 2532859,
+            "tag": "flapjack"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 337161,
+    "tournamentName": "UB Smash Club #12(Offline)",
+    "slug": "tournament/ub-smash-club-12-offline",
+    "startAt": 1639001700,
+    "numAttendees": 20,
+    "eventId": 655261,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 20,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-12-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Drip",
+        "players": [
+          {
+            "id": 1210907,
+            "tag": "Drip"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Tibarn",
+        "players": [
+          {
+            "id": 989935,
+            "tag": "Tibarn"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 415800,
+    "tournamentName": "UB Smash Club #1(Spring Offline)",
+    "slug": "tournament/ub-smash-club-1-spring-offline",
+    "startAt": 1643842800,
+    "numAttendees": 27,
+    "eventId": 673268,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 26,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-1-spring-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "ZTD | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Metro Shroomin'",
+        "players": [
+          {
+            "id": 614023,
+            "tag": "Metro Shroomin'"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "TP",
+        "players": [
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 418563,
+    "tournamentName": "UB Smash Club #2(Spring Offline)",
+    "slug": "tournament/ub-smash-club-2-spring-offline",
+    "startAt": 1644447600,
+    "numAttendees": 32,
+    "eventId": 677235,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 32,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-2-spring-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "ZTD | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 2723056,
+            "tag": "Corey"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Asher",
+        "players": [
+          {
+            "id": 213567,
+            "tag": "Asher"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 421170,
+    "tournamentName": "UB Smash Club #3(Spring Offline)",
+    "slug": "tournament/ub-smash-club-3-spring-offline",
+    "startAt": 1645052400,
+    "numAttendees": 34,
+    "eventId": 681416,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 34,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-3-spring-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "ZTD | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Asher",
+        "players": [
+          {
+            "id": 213567,
+            "tag": "Asher"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 422565,
+    "tournamentName": "UB Smash Club #4(Spring Offline)",
+    "slug": "tournament/ub-smash-club-4-spring-offline",
+    "startAt": 1645660800,
+    "numAttendees": 31,
+    "eventId": 683665,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 31,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-4-spring-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "716 | Kabayeezy",
+        "players": [
+          {
+            "id": 1256099,
+            "tag": "Kabayeezy"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "ZTD | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 425275,
+    "tournamentName": "UB Smash Club #5(Spring Offline)",
+    "slug": "tournament/ub-smash-club-5-spring-offline",
+    "startAt": 1646262000,
+    "numAttendees": 30,
+    "eventId": 688237,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 30,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-5-spring-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "TP",
+        "players": [
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "ZTD | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Q",
+        "players": [
+          {
+            "id": 2680719,
+            "tag": "Q"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 426356,
+    "tournamentName": "UB Smash Club #6(Spring Offline)",
+    "slug": "tournament/ub-smash-club-6-spring-offline",
+    "startAt": 1646823600,
+    "numAttendees": 27,
+    "eventId": 690204,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 27,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-6-spring-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Asher",
+        "players": [
+          {
+            "id": 213567,
+            "tag": "Asher"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "TP",
+        "players": [
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "DN | Pomegranate",
+        "players": [
+          {
+            "id": 1445490,
+            "tag": "Print Professor"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 428214,
+    "tournamentName": "UB Smash Club #7(Spring Offline)",
+    "slug": "tournament/ub-smash-club-7-spring-offline",
+    "startAt": 1647468000,
+    "numAttendees": 31,
+    "eventId": 693439,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 31,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-7-spring-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "ZTD | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Deez",
+        "players": [
+          {
+            "id": 1643987,
+            "tag": "Francesco"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "A Fly",
+        "players": [
+          {
+            "id": 1831044,
+            "tag": "A Fly"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 430036,
+    "tournamentName": "UB Smash Club #8(Spring Offline)",
+    "slug": "tournament/ub-smash-club-8-spring-offline",
+    "startAt": 1648677600,
+    "numAttendees": 29,
+    "eventId": 696521,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 29,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-8-spring-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "716 | Kabayeezy",
+        "players": [
+          {
+            "id": 1256099,
+            "tag": "Kabayeezy"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Me",
+        "players": [
+          {
+            "id": 1023661,
+            "tag": "Me"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "TP",
+        "players": [
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 434751,
+    "tournamentName": "UB Smash Club #9( Spring Offline)",
+    "slug": "tournament/ub-smash-club-9-spring-offline",
+    "startAt": 1649282400,
+    "numAttendees": 31,
+    "eventId": 704706,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 31,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-9-spring-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "ZTD | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Drip",
+        "players": [
+          {
+            "id": 1210907,
+            "tag": "Drip"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Me",
+        "players": [
+          {
+            "id": 1023661,
+            "tag": "Me"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 437147,
+    "tournamentName": "UB Smash Club #10(Spring Offline)",
+    "slug": "tournament/ub-smash-club-10-spring-offline",
+    "startAt": 1649887200,
+    "numAttendees": 31,
+    "eventId": 708831,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 31,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-10-spring-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "716 | Kabayeezy",
+        "players": [
+          {
+            "id": 1256099,
+            "tag": "Kabayeezy"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "TP",
+        "players": [
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "LB | Riiiiii",
+        "players": [
+          {
+            "id": 990260,
+            "tag": "Riiiiii"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Drip",
+        "players": [
+          {
+            "id": 1210907,
+            "tag": "Drip"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 438186,
+    "tournamentName": "UB Smash Club #11(Spring Offline)",
+    "slug": "tournament/ub-smash-club-11-spring-offline",
+    "startAt": 1650492000,
+    "numAttendees": 36,
+    "eventId": 710602,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 36,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-11-spring-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Next | JayisMeep",
+        "players": [
+          {
+            "id": 172316,
+            "tag": "Woozie"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "TP",
+        "players": [
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 440890,
+    "tournamentName": "UB Smash Club #12(Offline)",
+    "slug": "tournament/ub-smash-club-12-offline-1",
+    "startAt": 1651096800,
+    "numAttendees": 27,
+    "eventId": 715102,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 27,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-12-offline-1/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Next | JayisMeep",
+        "players": [
+          {
+            "id": 172316,
+            "tag": "Woozie"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "TP",
+        "players": [
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 441413,
+    "tournamentName": "UB Smash Club #13(Spring Offline)",
+    "slug": "tournament/ub-smash-club-13-spring-offline",
+    "startAt": 1651701600,
+    "numAttendees": 28,
+    "eventId": 715921,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 28,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-13-spring-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Drip",
+        "players": [
+          {
+            "id": 1210907,
+            "tag": "Drip"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "TP",
+        "players": [
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 444611,
+    "tournamentName": "UB Smash Club #14(Offline)",
+    "slug": "tournament/ub-smash-club-14-offline",
+    "startAt": 1652306400,
+    "numAttendees": 38,
+    "eventId": 721426,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 38,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-14-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Drip",
+        "players": [
+          {
+            "id": 1210907,
+            "tag": "Drip"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Swag | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Next | JayisMeep",
+        "players": [
+          {
+            "id": 172316,
+            "tag": "Woozie"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "AWG | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 469564,
+    "tournamentName": "UB Smash Club #1 Fall 2022 (Offline)",
+    "slug": "tournament/ub-smash-club-1-fall-2022-offline",
+    "startAt": 1662591600,
+    "numAttendees": 82,
+    "eventId": 765202,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 80,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-1-fall-2022-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "MBS | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "CV | Metro Shroomin'",
+        "players": [
+          {
+            "id": 614023,
+            "tag": "Metro Shroomin'"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Free Agent | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 478717,
+    "tournamentName": "UB Smash Club #2 Fall 2022",
+    "slug": "tournament/ub-smash-club-2-fall-2022",
+    "startAt": 1663196400,
+    "numAttendees": 35,
+    "eventId": 781581,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 33,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-2-fall-2022/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "716 | Kabayeezy",
+        "players": [
+          {
+            "id": 1256099,
+            "tag": "Kabayeezy"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Shady",
+        "players": [
+          {
+            "id": 1625942,
+            "tag": "Shady"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Free Agent | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "MBS | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 479877,
+    "tournamentName": "UB Smash Club Fall 2022 #3 (Offline)",
+    "slug": "tournament/ub-smash-club-fall-2022-3-offline",
+    "startAt": 1663801200,
+    "numAttendees": 51,
+    "eventId": 783856,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 50,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-fall-2022-3-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Free Agent | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Bakin | Jboss",
+        "players": [
+          {
+            "id": 490956,
+            "tag": "Jboss"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Shady",
+        "players": [
+          {
+            "id": 1625942,
+            "tag": "Shady"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 482485,
+    "tournamentName": "UB Smash Club #4 Fall 2022 (Offline)",
+    "slug": "tournament/ub-smash-club-4-fall-2022-offline",
+    "startAt": 1664406000,
+    "numAttendees": 33,
+    "eventId": 788757,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 32,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-4-fall-2022-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "716 | Kabayeezy",
+        "players": [
+          {
+            "id": 1256099,
+            "tag": "Kabayeezy"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "MBS | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Drip",
+        "players": [
+          {
+            "id": 1210907,
+            "tag": "Drip"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 485310,
+    "tournamentName": "UB Smash Club #5 Fall 2022 (Offline)",
+    "slug": "tournament/ub-smash-club-5-fall-2022-offline",
+    "startAt": 1665010800,
+    "numAttendees": 42,
+    "eventId": 794160,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 39,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-5-fall-2022-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "MBS | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Drip",
+        "players": [
+          {
+            "id": 1210907,
+            "tag": "Drip"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Free Agent | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Shady",
+        "players": [
+          {
+            "id": 1625942,
+            "tag": "Shady"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 487613,
+    "tournamentName": "UB Smash Club #6 Fall 2022 (Offline)",
+    "slug": "tournament/ub-smash-club-6-fall-2022-offline",
+    "startAt": 1665615600,
+    "numAttendees": 30,
+    "eventId": 798530,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 30,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-6-fall-2022-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "716 | iModerz",
+        "players": [
+          {
+            "id": 172486,
+            "tag": "iModerz"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "jamajaro",
+        "players": [
+          {
+            "id": 57414,
+            "tag": "jamajaro"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "SN",
+        "players": [
+          {
+            "id": 45894,
+            "tag": "$N"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 487812,
+    "tournamentName": "UB Smash Club #7 Fall 2022 (Offline)",
+    "slug": "tournament/ub-smash-club-7-fall-2022-offline",
+    "startAt": 1666220400,
+    "numAttendees": 33,
+    "eventId": 798948,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 31,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-7-fall-2022-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "MBS | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Next | ZG",
+        "players": [
+          {
+            "id": 358345,
+            "tag": "ZG"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Free Agent | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "SN",
+        "players": [
+          {
+            "id": 45894,
+            "tag": "$N"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 491940,
+    "tournamentName": "UB Smash Club #8 Fall 2022 (Offline)",
+    "slug": "tournament/ub-smash-club-8-fall-2022-offline",
+    "startAt": 1666825200,
+    "numAttendees": 21,
+    "eventId": 806438,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 21,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-8-fall-2022-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Drip",
+        "players": [
+          {
+            "id": 1210907,
+            "tag": "Drip"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "DJSean",
+        "players": [
+          {
+            "id": 1543196,
+            "tag": "DJSean"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "A Fly",
+        "players": [
+          {
+            "id": 1831044,
+            "tag": "A Fly"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 493807,
+    "tournamentName": "UB Smash Club #9 Fall 2022 (Offline)",
+    "slug": "tournament/ub-smash-club-9-fall-2022-offline",
+    "startAt": 1667430000,
+    "numAttendees": 28,
+    "eventId": 809877,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 28,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-9-fall-2022-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Free Agent | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Metro Shroomin'",
+        "players": [
+          {
+            "id": 614023,
+            "tag": "Metro Shroomin'"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Francesco",
+        "players": [
+          {
+            "id": 1643987,
+            "tag": "Francesco"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Drip",
+        "players": [
+          {
+            "id": 1210907,
+            "tag": "Drip"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 496195,
+    "tournamentName": "UB Smash Club #10 Fall 2022 (Offline)",
+    "slug": "tournament/ub-smash-club-10-fall-2022-offline",
+    "startAt": 1668038400,
+    "numAttendees": 16,
+    "eventId": 814245,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 16,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-10-fall-2022-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 2,
+        "name": "MBS | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "716 | Interstellar",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Francesco",
+        "players": [
+          {
+            "id": 1643987,
+            "tag": "Francesco"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Mr.Mudkip",
+        "players": [
+          {
+            "id": 793599,
+            "tag": "Mr.Mudkip"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 498009,
+    "tournamentName": "UB Smash Club #11 Fall 2022 (Offline)",
+    "slug": "tournament/ub-smash-club-11-fall-2022-offline",
+    "startAt": 1668643200,
+    "numAttendees": 37,
+    "eventId": 817468,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 36,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-11-fall-2022-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "716 | Interstellar",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Free Agent | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Next | ZG",
+        "players": [
+          {
+            "id": 358345,
+            "tag": "ZG"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 501714,
+    "tournamentName": "UB Smash Club #12 Fall 2022 (Offline)",
+    "slug": "tournament/ub-smash-club-12-fall-2022-offline",
+    "startAt": 1669852800,
+    "numAttendees": 23,
+    "eventId": 824115,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 23,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-12-fall-2022-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "716 | Interstellar",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Free Agent | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Drip",
+        "players": [
+          {
+            "id": 1210907,
+            "tag": "Drip"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Francesco",
+        "players": [
+          {
+            "id": 1643987,
+            "tag": "Francesco"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 502898,
+    "tournamentName": "UB Smash Club: Fall Finale",
+    "slug": "tournament/ub-smash-club-fall-finale",
+    "startAt": 1670457600,
+    "numAttendees": 45,
+    "eventId": 826208,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 45,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-fall-finale/event/ultimate-singles-1",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Salty",
+        "players": [
+          {
+            "id": 530167,
+            "tag": "Salty"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "MBS | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Free Agent | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Corey's Friend | Connor",
+        "players": [
+          {
+            "id": 404287,
+            "tag": "Phaethon"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 518365,
+    "tournamentName": "UB Smash Club #14 Spring 2023 (Offline)",
+    "slug": "tournament/ub-smash-club-14-spring-2023-offline",
+    "startAt": 1675900800,
+    "numAttendees": 53,
+    "eventId": 854237,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 52,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-14-spring-2023-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "MBS | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Free Agent | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Fresh",
+        "players": [
+          {
+            "id": 271875,
+            "tag": "Fresh"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "716 | Kabayeezy",
+        "players": [
+          {
+            "id": 1256099,
+            "tag": "Kabayeezy"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 518365,
+    "tournamentName": "UB Smash Club #14 Spring 2023 (Offline)",
+    "slug": "tournament/ub-smash-club-14-spring-2023-offline",
+    "startAt": 1675900800,
+    "numAttendees": 53,
+    "eventId": 854238,
+    "eventName": "Redemption Bracket",
+    "numEntrants": 17,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-14-spring-2023-offline/event/redemption-bracket",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "716 | Zambo",
+        "players": [
+          {
+            "id": 181296,
+            "tag": "Zambo"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Playmaker",
+        "players": [
+          {
+            "id": 2025333,
+            "tag": "Playmaker"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Jummy",
+        "players": [
+          {
+            "id": 2463256,
+            "tag": "StummyTroubles"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "light",
+        "players": [
+          {
+            "id": 3238926,
+            "tag": "light"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 523635,
+    "tournamentName": "UB Smash Club #15 Spring 2023 (Offline)",
+    "slug": "tournament/ub-smash-club-15-spring-2023-offline",
+    "startAt": 1677715200,
+    "numAttendees": 55,
+    "eventId": 864085,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 53,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-15-spring-2023-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "716 | Interstellar",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Free Agent | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "KingP",
+        "players": [
+          {
+            "id": 1370191,
+            "tag": "KingP"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "ZG",
+        "players": [
+          {
+            "id": 358345,
+            "tag": "ZG"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 523635,
+    "tournamentName": "UB Smash Club #15 Spring 2023 (Offline)",
+    "slug": "tournament/ub-smash-club-15-spring-2023-offline",
+    "startAt": 1677715200,
+    "numAttendees": 55,
+    "eventId": 864086,
+    "eventName": "Redemption Bracket",
+    "numEntrants": 23,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-15-spring-2023-offline/event/redemption-bracket",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Samatron",
+        "players": [
+          {
+            "id": 3320911,
+            "tag": "Samatron"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Playmaker",
+        "players": [
+          {
+            "id": 2025333,
+            "tag": "Playmaker"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "cailean",
+        "players": [
+          {
+            "id": 414895,
+            "tag": "ZoloftEnjoyer"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 531113,
+    "tournamentName": "UB Smash Club #17 Fall 2023 (Offline)",
+    "slug": "tournament/ub-smash-club-17-fall-2023-offline",
+    "startAt": 1678921200,
+    "numAttendees": 39,
+    "eventId": 877779,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 36,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-17-fall-2023-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "MBS | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "716 | Interstellar",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "TTD | SN",
+        "players": [
+          {
+            "id": 45894,
+            "tag": "$N"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 531113,
+    "tournamentName": "UB Smash Club #17 Fall 2023 (Offline)",
+    "slug": "tournament/ub-smash-club-17-fall-2023-offline",
+    "startAt": 1678921200,
+    "numAttendees": 39,
+    "eventId": 877780,
+    "eventName": "Redemption Bracket",
+    "numEntrants": 18,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-17-fall-2023-offline/event/redemption-bracket",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Playmaker",
+        "players": [
+          {
+            "id": 2025333,
+            "tag": "Playmaker"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Samatron",
+        "players": [
+          {
+            "id": 1176894,
+            "tag": "Samatron"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Game for Thought",
+        "players": [
+          {
+            "id": 1424299,
+            "tag": "Galeboss"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Jummy",
+        "players": [
+          {
+            "id": 2463256,
+            "tag": "StummyTroubles"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 537711,
+    "tournamentName": "UB Smash Club #19",
+    "slug": "tournament/ub-smash-club-19",
+    "startAt": 1680735600,
+    "numAttendees": 36,
+    "eventId": 889789,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 36,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-19/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "MBS | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Shady",
+        "players": [
+          {
+            "id": 1625942,
+            "tag": "Shady"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Free Agent | MRW",
+        "players": [
+          {
+            "id": 3361937,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "716 | Interstellar",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 537228,
+    "tournamentName": "UB Blitz Smash Tournament 2023",
+    "slug": "tournament/ub-blitz-smash-tournament-2023",
+    "startAt": 1681576200,
+    "numAttendees": 36,
+    "eventId": 888867,
+    "eventName": "Redemption Bracket",
+    "numEntrants": 19,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-blitz-smash-tournament-2023/event/redemption-bracket",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "BG | Spyro",
+        "players": [
+          {
+            "id": 752946,
+            "tag": "Spyro"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Sled",
+        "players": [
+          {
+            "id": 416407,
+            "tag": "Sled"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "flipflop",
+        "players": [
+          {
+            "id": 1393083,
+            "tag": "flipflop"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 542441,
+    "tournamentName": "UB Smash Club #21 (Offline) 2023",
+    "slug": "tournament/ub-smash-club-21-offline-2023",
+    "startAt": 1681945200,
+    "numAttendees": 35,
+    "eventId": 898498,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 35,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-21-offline-2023/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "MBS | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "716 | Interstellar",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Free Agent | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "MBS | Drip",
+        "players": [
+          {
+            "id": 1210907,
+            "tag": "Drip"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 542441,
+    "tournamentName": "UB Smash Club #21 (Offline) 2023",
+    "slug": "tournament/ub-smash-club-21-offline-2023",
+    "startAt": 1681945200,
+    "numAttendees": 35,
+    "eventId": 898499,
+    "eventName": "Redemption Bracket",
+    "numEntrants": 18,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-21-offline-2023/event/redemption-bracket",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Samatron",
+        "players": [
+          {
+            "id": 1176894,
+            "tag": "Samatron"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Spellbound",
+        "players": [
+          {
+            "id": 371042,
+            "tag": "Spellbound"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 546928,
+    "tournamentName": "UB Smash Club #23 (On Week) 2023",
+    "slug": "tournament/ub-smash-club-23-on-week-2023",
+    "startAt": 1683154800,
+    "numAttendees": 43,
+    "eventId": 906636,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 43,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-23-on-week-2023/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Castelia",
+        "players": [
+          {
+            "id": 310229,
+            "tag": "Castelia"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "MBS | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "TTD | SN",
+        "players": [
+          {
+            "id": 45894,
+            "tag": "$N"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "716 | Interstellar",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 546928,
+    "tournamentName": "UB Smash Club #23 (On Week) 2023",
+    "slug": "tournament/ub-smash-club-23-on-week-2023",
+    "startAt": 1683154800,
+    "numAttendees": 43,
+    "eventId": 906637,
+    "eventName": "Redemption Bracket",
+    "numEntrants": 19,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-23-on-week-2023/event/redemption-bracket",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "MoonCake",
+        "players": [
+          {
+            "id": 1062062,
+            "tag": "MoonCake"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Tone",
+        "players": [
+          {
+            "id": 1285997,
+            "tag": "Tone"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Ł",
+        "players": [
+          {
+            "id": 3298715,
+            "tag": "Ł"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "light",
+        "players": [
+          {
+            "id": 3238926,
+            "tag": "light"
+          }
+        ]
+      }
+    ]
+  }
+]

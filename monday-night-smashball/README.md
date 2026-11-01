@@ -5,7 +5,7 @@ Charts are static SVGs in `images/`, raw numbers in `data/` (JSON + CSV).
 
 ## What's inside
 
-- 183 tournaments at 85 S Rossler Ave, Buffalo, NY (series numbers 1–183).
+- 183 tournaments at 85 S Rossler Ave, Buffalo, NY (series numbers 1–184).
   Numbering quirks found by scraping: #59 was skipped (58 → 60), #56 ran as
   "Lights Out", #67 ran unnumbered (2024-06-17), #69 ran as "69.0+1.0",
   #96 ran twice (96 and 96/2 on 2025-01-06), #146 ran as "SmashBall 146

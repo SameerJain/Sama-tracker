@@ -766,5 +766,18 @@
     "owner": {
       "id": 792375
     }
+  },
+  {
+    "id": 969000,
+    "name": "SMASH ROYALE #50 HALLOWEEN (POT BONUS)",
+    "slug": "tournament/smash-royale-50-halloween-pot-bonus",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Clemens Hall, Buffalo, NY 14228, USA",
+    "numAttendees": 39,
+    "startAt": 1793403000,
+    "endAt": 1793415600,
+    "isOnline": false
   }
 ]

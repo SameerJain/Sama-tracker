@@ -45,6 +45,9 @@ export async function postNewSets(postChannel = currentChannel()) {
   // one request for everyone, so go from the oldest lastCheck
   const lastCheck = Math.min(checkedAt, ...players.map((player) => player.lastCheck));
   const since = Math.max(lastCheck, checkedAt - CATCH_UP_HOURS * HOUR);
+  // start.gg only hands back sets updated since the last check, so a set that didn't go out holds that back to
+  // when it finished, or it would never come back. CATCH_UP_HOURS still ends it for one discord keeps refusing
+  let retryFrom = checkedAt;
   try {
     const sets = new Map();
     // when each set's check window started, so an old set an edit brought back stays out
@@ -99,6 +102,7 @@ export async function postNewSets(postChannel = currentChannel()) {
         } catch (err) {
           // one bad send skips this set for now but still posts the rest
           console.error(`posting set ${set.id} failed:`, err.message);
+          retryFrom = Math.min(retryFrom, set.completedAt ?? retryFrom);
           continue;
         }
       }
@@ -108,8 +112,8 @@ export async function postNewSets(postChannel = currentChannel()) {
       save();
     }
     // only on success so a failed check gets covered next time
-    for (const player of players) player.lastCheck = checkedAt;
-    for (const tournament of checked) tournament.lastCheck = checkedAt;
+    for (const player of players) player.lastCheck = retryFrom;
+    for (const tournament of checked) tournament.lastCheck = retryFrom;
     health.setCheck = checkedAt;
     health.setError = null;
   } catch (err) {

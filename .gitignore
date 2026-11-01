@@ -6,3 +6,5 @@ todos.txt
 .claude/
 AGENTS.md
 CLAUDE.md
+series/refresh.log
+series/refresh-state.json
