@@ -10,4 +10,6 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npm run check
+      # the hub tests read each page's data folder, which .gitignore keeps out, so it's built from the committed scrape
+      - run: node series/build-all.mjs
       - run: npm test
