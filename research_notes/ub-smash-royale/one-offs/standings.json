@@ -1,0 +1,488 @@
+[
+  {
+    "tournamentId": 241105,
+    "tournamentName": "UB Esports Welcome Week",
+    "slug": "tournament/ub-esports-welcome-week",
+    "startAt": 1598484600,
+    "numAttendees": 13,
+    "eventId": 513796,
+    "eventName": "Ultimate: Singles",
+    "numEntrants": 13,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-esports-welcome-week/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "KingKirb64",
+        "players": [
+          {
+            "id": 1504469,
+            "tag": "KingKirb64"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "chuddy",
+        "players": [
+          {
+            "id": 1924976,
+            "tag": "chuddy"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "rats | Dionysian",
+        "players": [
+          {
+            "id": 1645287,
+            "tag": "Dionysian"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 273664,
+    "tournamentName": "Lambda Theta Phi Smash Tournament!",
+    "slug": "tournament/lambda-theta-phi-smash-tournament",
+    "startAt": 1614470400,
+    "numAttendees": 20,
+    "eventId": 555794,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 20,
+    "game": "Ultimate",
+    "eventSlug": "tournament/lambda-theta-phi-smash-tournament/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "SassyFlygon",
+        "players": [
+          {
+            "id": 171589,
+            "tag": "SassyFlygon"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Free Agent | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "3H | AKFirez",
+        "players": [
+          {
+            "id": 1112983,
+            "tag": "AKFirez"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "LzR | Teridax",
+        "players": [
+          {
+            "id": 213184,
+            "tag": "Teridax"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 332338,
+    "tournamentName": "Student Gaming Association Smash Tournament! (Offline)",
+    "slug": "tournament/student-gaming-association-smash-tournament-offline",
+    "startAt": 1636830000,
+    "numAttendees": 26,
+    "eventId": 647110,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 26,
+    "game": "Ultimate",
+    "eventSlug": "tournament/student-gaming-association-smash-tournament-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "TP",
+        "players": [
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "flipflop",
+        "players": [
+          {
+            "id": 1393083,
+            "tag": "flipflop"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Crimson Jim",
+        "players": [
+          {
+            "id": 1102920,
+            "tag": "Crimson Jim"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Asher",
+        "players": [
+          {
+            "id": 213567,
+            "tag": "Asher"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 430281,
+    "tournamentName": "Student Gaming Association's Buffalo Blitz Tournament! (Offline)",
+    "slug": "tournament/student-gaming-association-s-buffalo-blitz-tournament-offline",
+    "startAt": 1648936800,
+    "numAttendees": 15,
+    "eventId": 696933,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 15,
+    "game": "Ultimate",
+    "eventSlug": "tournament/student-gaming-association-s-buffalo-blitz-tournament-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "716 | Kabayeezy",
+        "players": [
+          {
+            "id": 1256099,
+            "tag": "Kabayeezy"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Deez",
+        "players": [
+          {
+            "id": 1643987,
+            "tag": "Francesco"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 433364,
+    "tournamentName": "Student Gaming Association Smash Tournament! (Offline)",
+    "slug": "tournament/student-gaming-association-smash-tournament-offline-1",
+    "startAt": 1649520000,
+    "numAttendees": 39,
+    "eventId": 702229,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 39,
+    "game": "Ultimate",
+    "eventSlug": "tournament/student-gaming-association-smash-tournament-offline-1/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "TP",
+        "players": [
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Drip",
+        "players": [
+          {
+            "id": 1210907,
+            "tag": "Drip"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "i miss her",
+        "players": [
+          {
+            "id": 496484,
+            "tag": "THE HEAD RIPPEROFFER"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 497205,
+    "tournamentName": "UBCon Kiva Tournament Fall 2022 (Offline)",
+    "slug": "tournament/ubcon-kiva-tournament-fall-2022-offline",
+    "startAt": 1668286800,
+    "numAttendees": 6,
+    "eventId": 816004,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 6,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ubcon-kiva-tournament-fall-2022-offline/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "MBS | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "C",
+        "players": [
+          {
+            "id": 2649169,
+            "tag": "C"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Top_Tier_Bunzo",
+        "players": [
+          {
+            "id": 2343948,
+            "tag": "GokusBigLeftToe"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "SAI",
+        "players": [
+          {
+            "id": 3123208,
+            "tag": "SAI"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 537228,
+    "tournamentName": "UB Blitz Smash Tournament 2023",
+    "slug": "tournament/ub-blitz-smash-tournament-2023",
+    "startAt": 1681576200,
+    "numAttendees": 36,
+    "eventId": 888866,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 36,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-blitz-smash-tournament-2023/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "716 | Kabayeezy",
+        "players": [
+          {
+            "id": 1256099,
+            "tag": "Kabayeezy"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "MBS | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "TF | 3H | Explodypan",
+        "players": [
+          {
+            "id": 1545250,
+            "tag": "Explodypan"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Castelia",
+        "players": [
+          {
+            "id": 310229,
+            "tag": "Castelia"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 537228,
+    "tournamentName": "UB Blitz Smash Tournament 2023",
+    "slug": "tournament/ub-blitz-smash-tournament-2023",
+    "startAt": 1681576200,
+    "numAttendees": 36,
+    "eventId": 888867,
+    "eventName": "Redemption Bracket",
+    "numEntrants": 19,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-blitz-smash-tournament-2023/event/redemption-bracket",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "BG | Spyro",
+        "players": [
+          {
+            "id": 752946,
+            "tag": "Spyro"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Sled",
+        "players": [
+          {
+            "id": 416407,
+            "tag": "Sled"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "flipflop",
+        "players": [
+          {
+            "id": 1393083,
+            "tag": "flipflop"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 901065,
+    "tournamentName": "SMASH CLUB X JTOMO X SASE X SGA Student Tournament",
+    "slug": "tournament/smash-club-x-jtomo-x-sase-x-sga-student-tournament",
+    "startAt": 1775862000,
+    "numAttendees": 43,
+    "eventId": 1602884,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 42,
+    "game": "Ultimate",
+    "eventSlug": "tournament/smash-club-x-jtomo-x-sase-x-sga-student-tournament/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Christian Thomas",
+        "players": [
+          {
+            "id": 5311771,
+            "tag": "Christian Thomas"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Matthew O’Brien",
+        "players": [
+          {
+            "id": 5311768,
+            "tag": "Matthew O’Brien"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Felix Bento",
+        "players": [
+          {
+            "id": 5311961,
+            "tag": "Felix Bento"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Oliver Hernandez",
+        "players": [
+          {
+            "id": 5311962,
+            "tag": "Oliver Hernandez"
+          }
+        ]
+      }
+    ]
+  }
+]

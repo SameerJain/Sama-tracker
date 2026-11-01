@@ -18,16 +18,17 @@ function ask(text, variables) {
 const TOURN_Q = `query ($page: Int!, $perPage: Int!, $filter: TournamentPageFilter) {
   tournaments(query: { page: $page, perPage: $perPage, filter: $filter, sortBy: "startAt" }) {
     pageInfo { total totalPages }
-    nodes { id name slug city addrState venueName venueAddress numAttendees startAt endAt isOnline }
+    nodes { id name slug city addrState venueName venueAddress numAttendees startAt endAt isOnline owner { id } }
   }
 }`;
 
-// all tournaments in a state within [after, before], page by page
-export async function searchTournaments({ state = 'NY', after, before, perPage = 100, onPage } = {}) {
+// all tournaments in a state within [after, before], page by page. a null state with a name finds ones saved with no
+// state, like online events
+export async function searchTournaments({ state = 'NY', name, after, before, perPage = 100, onPage } = {}) {
   const all = [];
   let page = 1, totalPages = 1;
   while (page <= totalPages) {
-    const data = await ask(TOURN_Q, { page, perPage, filter: { addrState: state, afterDate: after, beforeDate: before } });
+    const data = await ask(TOURN_Q, { page, perPage, filter: { ...(state && { addrState: state }), ...(name && { name }), afterDate: after, beforeDate: before } });
     totalPages = data.tournaments.pageInfo.totalPages;
     all.push(...data.tournaments.nodes);
     if (onPage) onPage(page, totalPages, data.tournaments.pageInfo.total);

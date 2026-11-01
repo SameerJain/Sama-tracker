@@ -1,0 +1,1651 @@
+[
+  {
+    "tournamentId": 529444,
+    "tournamentName": "UB Playing Melee #0",
+    "slug": "tournament/ub-playing-melee-0",
+    "startAt": 1678318200,
+    "numAttendees": 10,
+    "eventId": 874646,
+    "eventName": "Melee Singles",
+    "numEntrants": 10,
+    "game": "Melee",
+    "eventSlug": "tournament/ub-playing-melee-0/event/melee-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Zanya",
+        "players": [
+          {
+            "id": 266892,
+            "tag": "Zanya"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Frogman",
+        "players": [
+          {
+            "id": 20375,
+            "tag": "be love now"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Grandpa | Jank",
+        "players": [
+          {
+            "id": 14579,
+            "tag": "Jank"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "716 | magnumgunn3r",
+        "players": [
+          {
+            "id": 585248,
+            "tag": "magnumgunn3r"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 529614,
+    "tournamentName": "UB Playing Melee #1",
+    "slug": "tournament/ub-playing-melee-1",
+    "startAt": 1678915800,
+    "numAttendees": 4,
+    "eventId": 874904,
+    "eventName": "Melee Singles",
+    "numEntrants": 4,
+    "game": "Melee",
+    "eventSlug": "tournament/ub-playing-melee-1/event/melee-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Zanya",
+        "players": [
+          {
+            "id": 266892,
+            "tag": "Zanya"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Dorian <3",
+        "players": [
+          {
+            "id": 2194031,
+            "tag": "Dorian <3"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Log",
+        "players": [
+          {
+            "id": 3208968,
+            "tag": "Logarithm"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "bufu",
+        "players": [
+          {
+            "id": 1278911,
+            "tag": "bufu"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 540165,
+    "tournamentName": "UB Playing Melee #2",
+    "slug": "tournament/ub-playing-melee-2",
+    "startAt": 1681338600,
+    "numAttendees": 6,
+    "eventId": 894253,
+    "eventName": "Melee Singles",
+    "numEntrants": 6,
+    "game": "Melee",
+    "eventSlug": "tournament/ub-playing-melee-2/event/melee-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Zanya",
+        "players": [
+          {
+            "id": 266892,
+            "tag": "Zanya"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "DASH | ayeGiohh",
+        "players": [
+          {
+            "id": 519266,
+            "tag": "ayeGiohh"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Rek",
+        "players": [
+          {
+            "id": 1446066,
+            "tag": "Rek"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Dorian <3",
+        "players": [
+          {
+            "id": 2194031,
+            "tag": "Dorian <3"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 547053,
+    "tournamentName": "UB Playing Melee #3",
+    "slug": "tournament/ub-playing-melee-3",
+    "startAt": 1683153000,
+    "numAttendees": 8,
+    "eventId": 906864,
+    "eventName": "Melee Singles",
+    "numEntrants": 8,
+    "game": "Melee",
+    "eventSlug": "tournament/ub-playing-melee-3/event/melee-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Zanya",
+        "players": [
+          {
+            "id": 266892,
+            "tag": "Zanya"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "DASH | ayeGiohh",
+        "players": [
+          {
+            "id": 519266,
+            "tag": "ayeGiohh"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "SmellyToes",
+        "players": [
+          {
+            "id": 1631186,
+            "tag": "SmellyToes"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "716 | magnumgunn3r",
+        "players": [
+          {
+            "id": 585248,
+            "tag": "magnumgunn3r"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 549110,
+    "tournamentName": "UB Playing Melee #4",
+    "slug": "tournament/ub-playing-melee-4",
+    "startAt": 1683757800,
+    "numAttendees": 10,
+    "eventId": 910796,
+    "eventName": "Melee Singles",
+    "numEntrants": 10,
+    "game": "Melee",
+    "eventSlug": "tournament/ub-playing-melee-4/event/melee-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Zanya",
+        "players": [
+          {
+            "id": 266892,
+            "tag": "Zanya"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Frogman",
+        "players": [
+          {
+            "id": 20375,
+            "tag": "be love now"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Clay",
+        "players": [
+          {
+            "id": 26934,
+            "tag": "Clay"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Deleted user",
+        "players": [
+          {
+            "id": 18633,
+            "tag": "Deleted user"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 587122,
+    "tournamentName": "UB Playing Melee #5",
+    "slug": "tournament/ub-playing-melee-5",
+    "startAt": 1694037600,
+    "numAttendees": 7,
+    "eventId": 979457,
+    "eventName": "Melee Singles",
+    "numEntrants": 7,
+    "game": "Melee",
+    "eventSlug": "tournament/ub-playing-melee-5/event/melee-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Retired | Zanya",
+        "players": [
+          {
+            "id": 266892,
+            "tag": "Zanya"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Rek",
+        "players": [
+          {
+            "id": 1446066,
+            "tag": "Rek"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Logarithm",
+        "players": [
+          {
+            "id": 3208968,
+            "tag": "Logarithm"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Broot",
+        "players": [
+          {
+            "id": 2621867,
+            "tag": "Broot"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 591606,
+    "tournamentName": "UB Playing Melee #6",
+    "slug": "tournament/ub-playing-melee-6",
+    "startAt": 1695252600,
+    "numAttendees": 10,
+    "eventId": 987597,
+    "eventName": "Melee Singles",
+    "numEntrants": 10,
+    "game": "Melee",
+    "eventSlug": "tournament/ub-playing-melee-6/event/melee-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Boba | Zanya",
+        "players": [
+          {
+            "id": 266892,
+            "tag": "Zanya"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Frogman",
+        "players": [
+          {
+            "id": 20375,
+            "tag": "be love now"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Rek",
+        "players": [
+          {
+            "id": 1446066,
+            "tag": "Rek"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Buffalo Soldier",
+        "players": [
+          {
+            "id": 216922,
+            "tag": "Shrek 2 on VHS"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 594121,
+    "tournamentName": "UB Playing Melee #7",
+    "slug": "tournament/ub-playing-melee-7",
+    "startAt": 1695852000,
+    "numAttendees": 12,
+    "eventId": 992689,
+    "eventName": "Melee Singles",
+    "numEntrants": 12,
+    "game": "Melee",
+    "eventSlug": "tournament/ub-playing-melee-7/event/melee-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Boba | Zanya",
+        "players": [
+          {
+            "id": 266892,
+            "tag": "Zanya"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Frogman",
+        "players": [
+          {
+            "id": 20375,
+            "tag": "be love now"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Rek",
+        "players": [
+          {
+            "id": 1446066,
+            "tag": "Rek"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "HotSauce",
+        "players": [
+          {
+            "id": 11847,
+            "tag": "HotSauce"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 597064,
+    "tournamentName": "UB Playing Melee #8",
+    "slug": "tournament/ub-playing-melee-8",
+    "startAt": 1696456800,
+    "numAttendees": 6,
+    "eventId": 998297,
+    "eventName": "Melee Singles",
+    "numEntrants": 6,
+    "game": "Melee",
+    "eventSlug": "tournament/ub-playing-melee-8/event/melee-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "WNY! | Zanya",
+        "players": [
+          {
+            "id": 266892,
+            "tag": "Zanya"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "DASH | ayeGiohh",
+        "players": [
+          {
+            "id": 519266,
+            "tag": "ayeGiohh"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Frogman",
+        "players": [
+          {
+            "id": 20375,
+            "tag": "be love now"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Squeegee",
+        "players": [
+          {
+            "id": 2454881,
+            "tag": "Squeegee"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 598855,
+    "tournamentName": "UB Playing Melee #9",
+    "slug": "tournament/ub-playing-melee-9",
+    "startAt": 1697061600,
+    "numAttendees": 7,
+    "eventId": 1001567,
+    "eventName": "Melee Singles",
+    "numEntrants": 7,
+    "game": "Melee",
+    "eventSlug": "tournament/ub-playing-melee-9/event/melee-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "WNY! | Zanya",
+        "players": [
+          {
+            "id": 266892,
+            "tag": "Zanya"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "BFLO | Soulja",
+        "players": [
+          {
+            "id": 216922,
+            "tag": "Shrek 2 on VHS"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "HotSauce",
+        "players": [
+          {
+            "id": 11847,
+            "tag": "HotSauce"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Samatron",
+        "players": [
+          {
+            "id": 1176894,
+            "tag": "Samatron"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 601400,
+    "tournamentName": "UB Playing Melee #10",
+    "slug": "tournament/ub-playing-melee-10",
+    "startAt": 1697666400,
+    "numAttendees": 7,
+    "eventId": 1006265,
+    "eventName": "Melee Singles",
+    "numEntrants": 7,
+    "game": "Melee",
+    "eventSlug": "tournament/ub-playing-melee-10/event/melee-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "WNY! | Zanya",
+        "players": [
+          {
+            "id": 266892,
+            "tag": "Zanya"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "DASH | ayeGiohh",
+        "players": [
+          {
+            "id": 519266,
+            "tag": "ayeGiohh"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "HotSauce",
+        "players": [
+          {
+            "id": 11847,
+            "tag": "HotSauce"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "BK_Rib",
+        "players": [
+          {
+            "id": 1442352,
+            "tag": "BK_Rib"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 604320,
+    "tournamentName": "UB Playing Melee #11",
+    "slug": "tournament/ub-playing-melee-11",
+    "startAt": 1698271200,
+    "numAttendees": 7,
+    "eventId": 1011739,
+    "eventName": "Melee Singles",
+    "numEntrants": 7,
+    "game": "Melee",
+    "eventSlug": "tournament/ub-playing-melee-11/event/melee-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "WNY! | Zanya",
+        "players": [
+          {
+            "id": 266892,
+            "tag": "Zanya"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Skitter",
+        "players": [
+          {
+            "id": 13995,
+            "tag": "Skitter"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "BFLO | Soulja",
+        "players": [
+          {
+            "id": 216922,
+            "tag": "Shrek 2 on VHS"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Logarithm",
+        "players": [
+          {
+            "id": 3208968,
+            "tag": "Logarithm"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 605611,
+    "tournamentName": "UB Playing Melee #12",
+    "slug": "tournament/ub-playing-melee-12",
+    "startAt": 1698876000,
+    "numAttendees": 6,
+    "eventId": 1014118,
+    "eventName": "Melee Singles",
+    "numEntrants": 6,
+    "game": "Melee",
+    "eventSlug": "tournament/ub-playing-melee-12/event/melee-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "dodo | Zanya",
+        "players": [
+          {
+            "id": 266892,
+            "tag": "Zanya"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Logarithm",
+        "players": [
+          {
+            "id": 3208968,
+            "tag": "Logarithm"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Skitter",
+        "players": [
+          {
+            "id": 13995,
+            "tag": "Skitter"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Samatron",
+        "players": [
+          {
+            "id": 1176894,
+            "tag": "Samatron"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 608340,
+    "tournamentName": "UB Playing Melee #13",
+    "slug": "tournament/ub-playing-melee-13",
+    "startAt": 1699484400,
+    "numAttendees": 4,
+    "eventId": 1019598,
+    "eventName": "Melee Singles",
+    "numEntrants": 4,
+    "game": "Melee",
+    "eventSlug": "tournament/ub-playing-melee-13/event/melee-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "dodo | Zanya",
+        "players": [
+          {
+            "id": 266892,
+            "tag": "Zanya"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Logarithm",
+        "players": [
+          {
+            "id": 3208968,
+            "tag": "Logarithm"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Samatron",
+        "players": [
+          {
+            "id": 1176894,
+            "tag": "Samatron"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Broot",
+        "players": [
+          {
+            "id": 2621867,
+            "tag": "Broot"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 611523,
+    "tournamentName": "UB Playing Melee #14",
+    "slug": "tournament/ub-playing-melee-14",
+    "startAt": 1700092800,
+    "numAttendees": 3,
+    "eventId": 1025579,
+    "eventName": "Melee Singles",
+    "numEntrants": 3,
+    "game": "Melee",
+    "eventSlug": "tournament/ub-playing-melee-14/event/melee-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Logarithm",
+        "players": [
+          {
+            "id": 3208968,
+            "tag": "Logarithm"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Broot",
+        "players": [
+          {
+            "id": 2621867,
+            "tag": "Broot"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "bufu",
+        "players": [
+          {
+            "id": 1278911,
+            "tag": "bufu"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 617634,
+    "tournamentName": "UB Playing Melee #15",
+    "slug": "tournament/ub-playing-melee-15",
+    "startAt": 1701903600,
+    "numAttendees": 4,
+    "eventId": 1037175,
+    "eventName": "Melee Singles",
+    "numEntrants": 4,
+    "game": "Melee",
+    "eventSlug": "tournament/ub-playing-melee-15/event/melee-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "dodo | Zanya",
+        "players": [
+          {
+            "id": 266892,
+            "tag": "Zanya"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Logarithm",
+        "players": [
+          {
+            "id": 3208968,
+            "tag": "Logarithm"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Broot",
+        "players": [
+          {
+            "id": 2621867,
+            "tag": "Broot"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "bufu",
+        "players": [
+          {
+            "id": 1278911,
+            "tag": "bufu"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 635727,
+    "tournamentName": "UB Playing Melee #16",
+    "slug": "tournament/ub-playing-melee-16",
+    "startAt": 1707346800,
+    "numAttendees": 6,
+    "eventId": 1072910,
+    "eventName": "Melee Singles",
+    "numEntrants": 6,
+    "game": "Melee",
+    "eventSlug": "tournament/ub-playing-melee-16/event/melee-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "dodo | Zanya",
+        "players": [
+          {
+            "id": 266892,
+            "tag": "Zanya"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Rek",
+        "players": [
+          {
+            "id": 1446066,
+            "tag": "Rek"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Broot",
+        "players": [
+          {
+            "id": 2621867,
+            "tag": "Broot"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Dagger",
+        "players": [
+          {
+            "id": 3874906,
+            "tag": "Dagger"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 640430,
+    "tournamentName": "UB Playing Melee #17",
+    "slug": "tournament/ub-playing-melee-17",
+    "startAt": 1708560000,
+    "numAttendees": 10,
+    "eventId": 1082332,
+    "eventName": "Melee Singles",
+    "numEntrants": 10,
+    "game": "Melee",
+    "eventSlug": "tournament/ub-playing-melee-17/event/melee-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "TC | Zanya",
+        "players": [
+          {
+            "id": 266892,
+            "tag": "Zanya"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Frogman",
+        "players": [
+          {
+            "id": 20375,
+            "tag": "be love now"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "ICBM | Logarithm",
+        "players": [
+          {
+            "id": 3208968,
+            "tag": "Logarithm"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Rek",
+        "players": [
+          {
+            "id": 1446066,
+            "tag": "Rek"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 642021,
+    "tournamentName": "UB Playing Melee #18",
+    "slug": "tournament/ub-playing-melee-18",
+    "startAt": 1709161200,
+    "numAttendees": 6,
+    "eventId": 1085411,
+    "eventName": "Melee Singles",
+    "numEntrants": 6,
+    "game": "Melee",
+    "eventSlug": "tournament/ub-playing-melee-18/event/melee-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "716 | magnumgunn3r",
+        "players": [
+          {
+            "id": 585248,
+            "tag": "magnumgunn3r"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "ICBM | Logarithm",
+        "players": [
+          {
+            "id": 3208968,
+            "tag": "Logarithm"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Rek",
+        "players": [
+          {
+            "id": 1446066,
+            "tag": "Rek"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Samatron",
+        "players": [
+          {
+            "id": 1176894,
+            "tag": "Samatron"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 647216,
+    "tournamentName": "UB Playing Melee #19",
+    "slug": "tournament/ub-playing-melee-19",
+    "startAt": 1710370800,
+    "numAttendees": 2,
+    "eventId": 1095674,
+    "eventName": "Melee Singles + Extra Stage",
+    "numEntrants": 2,
+    "game": "Melee",
+    "eventSlug": "tournament/ub-playing-melee-19/event/melee-singles-extra-stage",
+    "standings": []
+  },
+  {
+    "tournamentId": 652951,
+    "tournamentName": "UB Playing Melee #20",
+    "slug": "tournament/ub-playing-melee-20",
+    "startAt": 1711580400,
+    "numAttendees": 5,
+    "eventId": 1107000,
+    "eventName": "Melee Singles + Extra Stage",
+    "numEntrants": 5,
+    "game": "Melee",
+    "eventSlug": "tournament/ub-playing-melee-20/event/melee-singles-extra-stage",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Rek",
+        "players": [
+          {
+            "id": 1446066,
+            "tag": "Rek"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Logarithm",
+        "players": [
+          {
+            "id": 3208968,
+            "tag": "Logarithm"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "BBW | Broot",
+        "players": [
+          {
+            "id": 2621867,
+            "tag": "Broot"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Samatron",
+        "players": [
+          {
+            "id": 1176894,
+            "tag": "Samatron"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 653902,
+    "tournamentName": "UB Playing Melee #21",
+    "slug": "tournament/ub-playing-melee-21",
+    "startAt": 1712185200,
+    "numAttendees": 10,
+    "eventId": 1108750,
+    "eventName": "Melee Singles",
+    "numEntrants": 10,
+    "game": "Melee",
+    "eventSlug": "tournament/ub-playing-melee-21/event/melee-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "MOOSE",
+        "players": [
+          {
+            "id": 63992,
+            "tag": "MOOSE"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "BFLO | Soulja",
+        "players": [
+          {
+            "id": 216922,
+            "tag": "Shrek 2 on VHS"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Rek",
+        "players": [
+          {
+            "id": 1446066,
+            "tag": "Rek"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Skitter",
+        "players": [
+          {
+            "id": 13995,
+            "tag": "Skitter"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 660638,
+    "tournamentName": "UB Playing Melee #22",
+    "slug": "tournament/ub-playing-melee-22",
+    "startAt": 1713999600,
+    "numAttendees": 13,
+    "eventId": 1122124,
+    "eventName": "Melee Singles",
+    "numEntrants": 13,
+    "game": "Melee",
+    "eventSlug": "tournament/ub-playing-melee-22/event/melee-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "TC | Zanya",
+        "players": [
+          {
+            "id": 266892,
+            "tag": "Zanya"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "BING",
+        "players": [
+          {
+            "id": 47727,
+            "tag": "BING"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "MOOSE",
+        "players": [
+          {
+            "id": 63992,
+            "tag": "MOOSE"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "DASH | ayeGiohh",
+        "players": [
+          {
+            "id": 519266,
+            "tag": "ayeGiohh"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 755833,
+    "tournamentName": "Melee @ UB Smash Club #1 - The Return",
+    "slug": "tournament/melee-ub-smash-club-1-the-return",
+    "startAt": 1739401200,
+    "numAttendees": 9,
+    "eventId": 1309580,
+    "eventName": "Melee Singles",
+    "numEntrants": 9,
+    "game": "Melee",
+    "eventSlug": "tournament/melee-ub-smash-club-1-the-return/event/melee-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Zachhhh",
+        "players": [
+          {
+            "id": 4374455,
+            "tag": "Rakewell"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Avie",
+        "players": [
+          {
+            "id": 26546,
+            "tag": "エイヴィ Avie"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Skitter",
+        "players": [
+          {
+            "id": 13995,
+            "tag": "Skitter"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Squeegee",
+        "players": [
+          {
+            "id": 2454881,
+            "tag": "Squeegee"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 827323,
+    "tournamentName": "Midweek Melee at UB",
+    "slug": "tournament/midweek-melee-at-ub",
+    "startAt": 1757503800,
+    "numAttendees": 10,
+    "eventId": 1455581,
+    "eventName": "Melee Singles",
+    "numEntrants": 10,
+    "game": "Melee",
+    "eventSlug": "tournament/midweek-melee-at-ub/event/melee-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "20XX | Soulja",
+        "players": [
+          {
+            "id": 216922,
+            "tag": "Shrek 2 on VHS"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Skitter",
+        "players": [
+          {
+            "id": 13995,
+            "tag": "Skitter"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "FlaagrasMiddleNut",
+        "players": [
+          {
+            "id": 4968016,
+            "tag": "FlaagrasMiddleNut"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Squeegee",
+        "players": [
+          {
+            "id": 2454881,
+            "tag": "Squeegee"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 831045,
+    "tournamentName": "Midweek Melee at UB #2",
+    "slug": "tournament/midweek-melee-at-ub-2",
+    "startAt": 1758756600,
+    "numAttendees": 9,
+    "eventId": 1463290,
+    "eventName": "Melee Singles",
+    "numEntrants": 9,
+    "game": "Melee",
+    "eventSlug": "tournament/midweek-melee-at-ub-2/event/melee-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "fLc | Jank",
+        "players": [
+          {
+            "id": 14579,
+            "tag": "Jank"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "20XX | Soulja",
+        "players": [
+          {
+            "id": 216922,
+            "tag": "Shrek 2 on VHS"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Skitter",
+        "players": [
+          {
+            "id": 13995,
+            "tag": "Skitter"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "FlaagrasMiddleNut",
+        "players": [
+          {
+            "id": 4968016,
+            "tag": "FlaagrasMiddleNut"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 837589,
+    "tournamentName": "Midweek Melee at UB #3",
+    "slug": "tournament/midweek-melee-at-ub-3",
+    "startAt": 1759896000,
+    "numAttendees": 8,
+    "eventId": 1476158,
+    "eventName": "Melee Singles",
+    "numEntrants": 8,
+    "game": "Melee",
+    "eventSlug": "tournament/midweek-melee-at-ub-3/event/melee-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "FlaagrasMiddleNut",
+        "players": [
+          {
+            "id": 4968016,
+            "tag": "FlaagrasMiddleNut"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "20XX | Soulja",
+        "players": [
+          {
+            "id": 216922,
+            "tag": "Shrek 2 on VHS"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Mook",
+        "players": [
+          {
+            "id": 4382665,
+            "tag": "Mook"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Skitter",
+        "players": [
+          {
+            "id": 13995,
+            "tag": "Skitter"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 846055,
+    "tournamentName": "Midweek Melee at UB #4 HALLOWEEN EDITION!!",
+    "slug": "tournament/midweek-melee-at-ub-4-halloween-edition",
+    "startAt": 1761737400,
+    "numAttendees": 4,
+    "eventId": 1492851,
+    "eventName": "Melee Singles",
+    "numEntrants": 4,
+    "game": "Melee",
+    "eventSlug": "tournament/midweek-melee-at-ub-4-halloween-edition/event/melee-singles",
+    "standings": []
+  },
+  {
+    "tournamentId": 850928,
+    "tournamentName": "Midweek Melee at UB #4",
+    "slug": "tournament/midweek-melee-at-ub-4",
+    "startAt": 1762950600,
+    "numAttendees": 8,
+    "eventId": 1502463,
+    "eventName": "Melee Singles",
+    "numEntrants": 8,
+    "game": "Melee",
+    "eventSlug": "tournament/midweek-melee-at-ub-4/event/melee-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Ethan",
+        "players": [
+          {
+            "id": 26447,
+            "tag": "Ethan"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Squeegee",
+        "players": [
+          {
+            "id": 2454881,
+            "tag": "Squeegee"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Skitter",
+        "players": [
+          {
+            "id": 13995,
+            "tag": "Skitter"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Mook",
+        "players": [
+          {
+            "id": 4382665,
+            "tag": "Mook"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 858121,
+    "tournamentName": "Midweek Melee at UB 2025 Finale",
+    "slug": "tournament/midweek-melee-at-ub-2025-finale",
+    "startAt": 1764809100,
+    "numAttendees": 9,
+    "eventId": 1516100,
+    "eventName": "Melee Singles",
+    "numEntrants": 9,
+    "game": "Melee",
+    "eventSlug": "tournament/midweek-melee-at-ub-2025-finale/event/melee-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Skitter",
+        "players": [
+          {
+            "id": 13995,
+            "tag": "Skitter"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "LOADSPITTER | Jank",
+        "players": [
+          {
+            "id": 14579,
+            "tag": "Jank"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "716 | Plum",
+        "players": [
+          {
+            "id": 2308594,
+            "tag": "Plum"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "585Z | Clibs",
+        "players": [
+          {
+            "id": 1055253,
+            "tag": "Clibs"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 876700,
+    "tournamentName": "Midweek Melee at UB #6",
+    "slug": "tournament/midweek-melee-at-ub-6",
+    "startAt": 1770251400,
+    "numAttendees": 5,
+    "eventId": 1551862,
+    "eventName": "Melee Singles",
+    "numEntrants": 5,
+    "game": "Melee",
+    "eventSlug": "tournament/midweek-melee-at-ub-6/event/melee-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Shrek 2 on VHS",
+        "players": [
+          {
+            "id": 216922,
+            "tag": "Shrek 2 on VHS"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Skitter",
+        "players": [
+          {
+            "id": 13995,
+            "tag": "Skitter"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Squeegee",
+        "players": [
+          {
+            "id": 2454881,
+            "tag": "Squeegee"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "BK_Rib",
+        "players": [
+          {
+            "id": 1442352,
+            "tag": "BK_Rib"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 881775,
+    "tournamentName": "Midweek Melee at UB #7",
+    "slug": "tournament/midweek-melee-at-ub-7",
+    "startAt": 1771461900,
+    "numAttendees": 9,
+    "eventId": 1562167,
+    "eventName": "Melee Singles",
+    "numEntrants": 9,
+    "game": "Melee",
+    "eventSlug": "tournament/midweek-melee-at-ub-7/event/melee-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "fLc | Jank",
+        "players": [
+          {
+            "id": 14579,
+            "tag": "Jank"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Squeegee",
+        "players": [
+          {
+            "id": 2454881,
+            "tag": "Squeegee"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Athos",
+        "players": [
+          {
+            "id": 6747,
+            "tag": "Athos"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Skitter",
+        "players": [
+          {
+            "id": 13995,
+            "tag": "Skitter"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 887426,
+    "tournamentName": "Midweek Melee at UB #8",
+    "slug": "tournament/midweek-melee-at-ub-8",
+    "startAt": 1776900600,
+    "numAttendees": 2,
+    "eventId": 1573883,
+    "eventName": "Melee Singles",
+    "numEntrants": 2,
+    "game": "Melee",
+    "eventSlug": "tournament/midweek-melee-at-ub-8/event/melee-singles",
+    "standings": []
+  }
+]

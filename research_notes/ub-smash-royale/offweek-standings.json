@@ -1,0 +1,1601 @@
+[
+  {
+    "tournamentId": 590929,
+    "tournamentName": "UB Smash Club Off Week #1 - Fall 2023",
+    "slug": "tournament/ub-smash-club-off-week-1-fall-2023",
+    "startAt": 1695250800,
+    "numAttendees": 32,
+    "eventId": 986398,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 32,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-off-week-1-fall-2023/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "716 | Interstellar",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "MBS | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "TC | Redsaw",
+        "players": [
+          {
+            "id": 2842804,
+            "tag": "Redsaw"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Fuzzi",
+        "players": [
+          {
+            "id": 1482148,
+            "tag": "Fuzzi"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 594975,
+    "tournamentName": "Ub Smash Club Off Week #2 - Fall 2023 (Doubles)",
+    "slug": "tournament/ub-smash-club-off-week-2-fall-2023-doubles",
+    "startAt": 1696460400,
+    "numAttendees": 23,
+    "eventId": 994344,
+    "eventName": "Ultimate Doubles",
+    "numEntrants": 11,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-off-week-2-fall-2023-doubles/event/ultimate-doubles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "SWISH / PolarChan",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          },
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Samatron / MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          },
+          {
+            "id": 1176894,
+            "tag": "Samatron"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Redsaw / Crisis",
+        "players": [
+          {
+            "id": 2208017,
+            "tag": "Crisis87"
+          },
+          {
+            "id": 2842804,
+            "tag": "Redsaw"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Sauce / UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          },
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 601358,
+    "tournamentName": "UB Smash Club Off Week - Randoms",
+    "slug": "tournament/ub-smash-club-off-week-randoms",
+    "startAt": 1697670000,
+    "numAttendees": 24,
+    "eventId": 1006150,
+    "eventName": "Ultimate Randoms",
+    "numEntrants": 24,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-off-week-randoms/event/ultimate-randoms",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "DBQ | ~NEOS~",
+        "players": [
+          {
+            "id": 1788561,
+            "tag": "~NEOS~"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "716 | Interstellar",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "JoshAllenFan17",
+        "players": [
+          {
+            "id": 2272989,
+            "tag": "BigMOAB14"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 606044,
+    "tournamentName": "UB Smash Club Off Week - Heroes vs Villains",
+    "slug": "tournament/ub-smash-club-off-week-heroes-vs-villains",
+    "startAt": 1698879600,
+    "numAttendees": 23,
+    "eventId": 1014971,
+    "eventName": "Heroes vs Villains",
+    "numEntrants": 23,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-off-week-heroes-vs-villains/event/heroes-vs-villains",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "716 | AnneHathawayFan100",
+        "players": [
+          {
+            "id": 2982999,
+            "tag": "GetPlucked"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "MBS | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Crisis",
+        "players": [
+          {
+            "id": 2208017,
+            "tag": "Crisis87"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 609537,
+    "tournamentName": "Battle for the Buffalo - UB Smash Club",
+    "slug": "tournament/battle-for-the-buffalo-ub-smash-club",
+    "startAt": 1699722000,
+    "numAttendees": 20,
+    "eventId": 1021903,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 18,
+    "game": "Ultimate",
+    "eventSlug": "tournament/battle-for-the-buffalo-ub-smash-club/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "MBS | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "716 | Fresh",
+        "players": [
+          {
+            "id": 271875,
+            "tag": "Fresh"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "716 | AnneHathawayFan",
+        "players": [
+          {
+            "id": 2982999,
+            "tag": "GetPlucked"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 610862,
+    "tournamentName": "UB Smash Club - Almost Legal Stages",
+    "slug": "tournament/ub-smash-club-almost-legal-stages",
+    "startAt": 1700092800,
+    "numAttendees": 23,
+    "eventId": 1024356,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 23,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-almost-legal-stages/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "716 | AnneHathawayFan",
+        "players": [
+          {
+            "id": 2982999,
+            "tag": "GetPlucked"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "MBS | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "BigMessiFan",
+        "players": [
+          {
+            "id": 2272989,
+            "tag": "BigMOAB14"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "TC | Redsaw",
+        "players": [
+          {
+            "id": 2842804,
+            "tag": "Redsaw"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 617045,
+    "tournamentName": "UB Smash Club - Anything Goes",
+    "slug": "tournament/ub-smash-club-anything-goes",
+    "startAt": 1701907200,
+    "numAttendees": 16,
+    "eventId": 1035934,
+    "eventName": "Anything Goes",
+    "numEntrants": 16,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-anything-goes/event/anything-goes",
+    "standings": []
+  },
+  {
+    "tournamentId": 637043,
+    "tournamentName": "UB Smash Club - Squad Strike",
+    "slug": "tournament/ub-smash-club-squad-strike",
+    "startAt": 1707955200,
+    "numAttendees": 23,
+    "eventId": 1075352,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 23,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-squad-strike/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "MBS | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "TTD | UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Fuzzi",
+        "players": [
+          {
+            "id": 1482148,
+            "tag": "Fuzzi"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Samatron",
+        "players": [
+          {
+            "id": 1176894,
+            "tag": "Samatron"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 655549,
+    "tournamentName": "UB Smash Club Off Week - Singles Bracket",
+    "slug": "tournament/ub-smash-club-off-week-singles-bracket",
+    "startAt": 1712185200,
+    "numAttendees": 17,
+    "eventId": 1112073,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 17,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-off-week-singles-bracket/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "716 | AnneHathawayFan",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Samatron",
+        "players": [
+          {
+            "id": 1176894,
+            "tag": "Samatron"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Jwasder",
+        "players": [
+          {
+            "id": 3971874,
+            "tag": "Jwasder"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "PPB | Tone",
+        "players": [
+          {
+            "id": 1285997,
+            "tag": "Tone"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 658679,
+    "tournamentName": "Ultimate Arcadian - UB Smash Club",
+    "slug": "tournament/ultimate-arcadian-ub-smash-club",
+    "startAt": 1713394800,
+    "numAttendees": 32,
+    "eventId": 1118333,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 32,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ultimate-arcadian-ub-smash-club/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "UU | Mizu",
+        "players": [
+          {
+            "id": 569195,
+            "tag": "Mizu"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "PPB | Tone",
+        "players": [
+          {
+            "id": 1285997,
+            "tag": "Tone"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 661153,
+    "tournamentName": "UB Smash Club - Farewell Corey & James",
+    "slug": "tournament/ub-smash-club-farewell-corey-james",
+    "startAt": 1714604400,
+    "numAttendees": 54,
+    "eventId": 1123035,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 51,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-farewell-corey-james/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "CF | MODCHAT | Connor",
+        "players": [
+          {
+            "id": 404287,
+            "tag": "Phaethon"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "716 | Fresh",
+        "players": [
+          {
+            "id": 271875,
+            "tag": "Fresh"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Drip",
+        "players": [
+          {
+            "id": 1210907,
+            "tag": "Drip"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 703221,
+    "tournamentName": "UB Smash Club Fall Opener",
+    "slug": "tournament/ub-smash-club-fall-opener",
+    "startAt": 1725490800,
+    "numAttendees": 33,
+    "eventId": 1203839,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 33,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-fall-opener/event/ultimate-singles",
+    "standings": []
+  },
+  {
+    "tournamentId": 709776,
+    "tournamentName": "UB Smash Club Fall Opener (OFF WEEK)",
+    "slug": "tournament/ub-smash-club-fall-opener-off-week",
+    "startAt": 1726700400,
+    "numAttendees": 33,
+    "eventId": 1216665,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 32,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-fall-opener-off-week/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "MyBallsStink | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "DBQ | ~NEOS~",
+        "players": [
+          {
+            "id": 1788561,
+            "tag": "~NEOS~"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 715097,
+    "tournamentName": "UB Smash Club - Squad Strike (Real Fundies ONLY)",
+    "slug": "tournament/ub-smash-club-squad-strike-real-fundies-only",
+    "startAt": 1727841600,
+    "numAttendees": 20,
+    "eventId": 1227107,
+    "eventName": "Squad Strike",
+    "numEntrants": 20,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-squad-strike-real-fundies-only/event/squad-strike",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Balls | CAT",
+        "players": [
+          {
+            "id": 1423851,
+            "tag": "CAT"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "MyBallsStink | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "TTD | UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 720729,
+    "tournamentName": "UB Smash Club - Juan's Stupid Rule",
+    "slug": "tournament/ub-smash-club-juan-s-stupid-rule",
+    "startAt": 1729119600,
+    "numAttendees": 20,
+    "eventId": 1238400,
+    "eventName": "Juan's Stupid Rule",
+    "numEntrants": 20,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-juan-s-stupid-rule/event/juan-s-stupid-rule",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "MyBallsStink | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "DBQ | ~NEOS~",
+        "players": [
+          {
+            "id": 1788561,
+            "tag": "~NEOS~"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Balls | CAT",
+        "players": [
+          {
+            "id": 1423851,
+            "tag": "CAT"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 725026,
+    "tournamentName": "UB Smash Club - RANDITTOS",
+    "slug": "tournament/ub-smash-club-randittos",
+    "startAt": 1730329200,
+    "numAttendees": 21,
+    "eventId": 1247191,
+    "eventName": "Randittos",
+    "numEntrants": 21,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-randittos/event/randittos",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Balls | CAT",
+        "players": [
+          {
+            "id": 1423851,
+            "tag": "CAT"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "DBQ | ~NEOS~",
+        "players": [
+          {
+            "id": 1788561,
+            "tag": "~NEOS~"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "felix",
+        "players": [
+          {
+            "id": 1256236,
+            "tag": "felix"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 730026,
+    "tournamentName": "UB Smash Club - The Squad Strikes Back",
+    "slug": "tournament/ub-smash-club-the-squad-strikes-back",
+    "startAt": 1731542400,
+    "numAttendees": 17,
+    "eventId": 1257406,
+    "eventName": "Squad Strike",
+    "numEntrants": 17,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-the-squad-strikes-back/event/squad-strike",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "MBS | Tony Soprano",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "DBQ | ~NEOS~",
+        "players": [
+          {
+            "id": 1788561,
+            "tag": "~NEOS~"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Balls | CAT",
+        "players": [
+          {
+            "id": 1423851,
+            "tag": "CAT"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 737276,
+    "tournamentName": "Randittos II - UB Smash Club",
+    "slug": "tournament/randittos-ii-ub-smash-club",
+    "startAt": 1733356800,
+    "numAttendees": 15,
+    "eventId": 1271842,
+    "eventName": "Randittos",
+    "numEntrants": 15,
+    "game": "Ultimate",
+    "eventSlug": "tournament/randittos-ii-ub-smash-club/event/randittos",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "DBQ | ~NEOS~",
+        "players": [
+          {
+            "id": 1788561,
+            "tag": "~NEOS~"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "MBS | Tony Soprano",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "felix",
+        "players": [
+          {
+            "id": 1256236,
+            "tag": "felix"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 753944,
+    "tournamentName": "Smash Club - DOUBLES",
+    "slug": "tournament/smash-club-doubles",
+    "startAt": 1738800000,
+    "numAttendees": 23,
+    "eventId": 1305735,
+    "eventName": "DOUBLES",
+    "numEntrants": 11,
+    "game": "Ultimate",
+    "eventSlug": "tournament/smash-club-doubles/event/doubles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "MEGA CHAD / Corey",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          },
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Bishop / THE HEAD RIPPEROFFER",
+        "players": [
+          {
+            "id": 496484,
+            "tag": "THE HEAD RIPPEROFFER"
+          },
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Fresh / Dook",
+        "players": [
+          {
+            "id": 271875,
+            "tag": "Fresh"
+          },
+          {
+            "id": 1652111,
+            "tag": "Dook"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "~NEOS~ / Sovereign",
+        "players": [
+          {
+            "id": 599043,
+            "tag": "Sovereign"
+          },
+          {
+            "id": 1788561,
+            "tag": "~NEOS~"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 764670,
+    "tournamentName": "SQUADS - UB Smash Club",
+    "slug": "tournament/squads-ub-smash-club",
+    "startAt": 1741219200,
+    "numAttendees": 16,
+    "eventId": 1327837,
+    "eventName": "SQUAD STRIKE",
+    "numEntrants": 16,
+    "game": "Ultimate",
+    "eventSlug": "tournament/squads-ub-smash-club/event/squad-strike",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "MBS | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Balls | CAT",
+        "players": [
+          {
+            "id": 1423851,
+            "tag": "CAT"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 772119,
+    "tournamentName": "UB Smash Club - Items 1v1",
+    "slug": "tournament/ub-smash-club-items-1v1",
+    "startAt": 1743030000,
+    "numAttendees": 20,
+    "eventId": 1343170,
+    "eventName": "Items 1v1",
+    "numEntrants": 20,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-items-1v1/event/items-1v1",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "MBS | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Balls | CAT",
+        "players": [
+          {
+            "id": 1423851,
+            "tag": "CAT"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 776774,
+    "tournamentName": "UB Smash Club - Home Stage Advantage",
+    "slug": "tournament/ub-smash-club-home-stage-advantage",
+    "startAt": 1744239600,
+    "numAttendees": 11,
+    "eventId": 1352753,
+    "eventName": "Home Stage Advantage",
+    "numEntrants": 11,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-home-stage-advantage/event/home-stage-advantage",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Fuzzi",
+        "players": [
+          {
+            "id": 1482148,
+            "tag": "Fuzzi"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "~NEOS~",
+        "players": [
+          {
+            "id": 1788561,
+            "tag": "~NEOS~"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "BigMOAB14",
+        "players": [
+          {
+            "id": 2272989,
+            "tag": "BigMOAB14"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 781167,
+    "tournamentName": "The Arcadian - UB Smash Club",
+    "slug": "tournament/the-arcadian-ub-smash-club",
+    "startAt": 1745449200,
+    "numAttendees": 22,
+    "eventId": 1361533,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 22,
+    "game": "Ultimate",
+    "eventSlug": "tournament/the-arcadian-ub-smash-club/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Playmaker",
+        "players": [
+          {
+            "id": 2025333,
+            "tag": "Playmaker"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "felix",
+        "players": [
+          {
+            "id": 1256236,
+            "tag": "felix"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "YorzTruly | Links",
+        "players": [
+          {
+            "id": 1584208,
+            "tag": "Links"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "DG",
+        "players": [
+          {
+            "id": 2450682,
+            "tag": "DG"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 829863,
+    "tournamentName": "UB Smash Club - Squads",
+    "slug": "tournament/ub-smash-club-squads",
+    "startAt": 1758151800,
+    "numAttendees": 19,
+    "eventId": 1460785,
+    "eventName": "SQUAD STRIKE",
+    "numEntrants": 19,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-squads/event/squad-strike",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Balls | CAT",
+        "players": [
+          {
+            "id": 1423851,
+            "tag": "CAT"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "MBS | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Mr. Matty O",
+        "players": [
+          {
+            "id": 3573687,
+            "tag": "Mr. Matty O"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "YorzTruly | Links",
+        "players": [
+          {
+            "id": 1584208,
+            "tag": "Links"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 834559,
+    "tournamentName": "ITEMS ON - UB Smash Club",
+    "slug": "tournament/items-on-ub-smash-club",
+    "startAt": 1759361400,
+    "numAttendees": 11,
+    "eventId": 1470276,
+    "eventName": "ITEMS ON",
+    "numEntrants": 11,
+    "game": "Ultimate",
+    "eventSlug": "tournament/items-on-ub-smash-club/event/items-on",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Balls | CAT",
+        "players": [
+          {
+            "id": 1423851,
+            "tag": "CAT"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "MBS | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Playmaker",
+        "players": [
+          {
+            "id": 2025333,
+            "tag": "Playmaker"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 840834,
+    "tournamentName": "UB Smash Club - DOUBLES",
+    "slug": "tournament/ub-smash-club-doubles",
+    "startAt": 1760569200,
+    "numAttendees": 14,
+    "eventId": 1482627,
+    "eventName": "DOUBLES",
+    "numEntrants": 7,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-doubles/event/doubles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "CAT / yeehaw",
+        "players": [
+          {
+            "id": 1423851,
+            "tag": "CAT"
+          },
+          {
+            "id": 2194631,
+            "tag": "yeehaw"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "dubs timeout",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          },
+          {
+            "id": 2025333,
+            "tag": "Playmaker"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Fresh / Dook",
+        "players": [
+          {
+            "id": 271875,
+            "tag": "Fresh"
+          },
+          {
+            "id": 861679,
+            "tag": "Dook"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "jack/felix",
+        "players": [
+          {
+            "id": 599043,
+            "tag": "Sovereign"
+          },
+          {
+            "id": 1256236,
+            "tag": "felix"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 845443,
+    "tournamentName": "UB Smash Club - Spooky Singles",
+    "slug": "tournament/ub-smash-club-spooky-singles",
+    "startAt": 1761780600,
+    "numAttendees": 8,
+    "eventId": 1491653,
+    "eventName": "Off Week Singles",
+    "numEntrants": 8,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-spooky-singles/event/off-week-singles",
+    "standings": []
+  },
+  {
+    "tournamentId": 877254,
+    "tournamentName": "UB Smash Club SQUAD STRIKE",
+    "slug": "tournament/ub-smash-club-squad-strike-1",
+    "startAt": 1770249600,
+    "numAttendees": 12,
+    "eventId": 1553004,
+    "eventName": "SQUAD STRIKE",
+    "numEntrants": 12,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-squad-strike-1/event/squad-strike",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Balls | CAT",
+        "players": [
+          {
+            "id": 1423851,
+            "tag": "CAT"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "MBS | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "felix",
+        "players": [
+          {
+            "id": 1256236,
+            "tag": "felix"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 882173,
+    "tournamentName": "Juan's Stupid Rules - UB Smash Club",
+    "slug": "tournament/juan-s-stupid-rules-ub-smash-club",
+    "startAt": 1771461000,
+    "numAttendees": 11,
+    "eventId": 1562904,
+    "eventName": "Juan's Stupid Rules",
+    "numEntrants": 11,
+    "game": "Ultimate",
+    "eventSlug": "tournament/juan-s-stupid-rules-ub-smash-club/event/juan-s-stupid-rules",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "MBS | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "MikolRising",
+        "players": [
+          {
+            "id": 2173518,
+            "tag": "MikolRising"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Playmaker",
+        "players": [
+          {
+            "id": 2025333,
+            "tag": "Playmaker"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 886698,
+    "tournamentName": "UB Smash Club Spring 2026 Arcadian",
+    "slug": "tournament/ub-smash-club-spring-2026-arcadian",
+    "startAt": 1772670600,
+    "numAttendees": 18,
+    "eventId": 1572322,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 18,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-spring-2026-arcadian/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Mr. Matty O",
+        "players": [
+          {
+            "id": 3573687,
+            "tag": "Mr. Matty O"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "felix",
+        "players": [
+          {
+            "id": 1256236,
+            "tag": "felix"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "DREAM BIG | liakk",
+        "players": [
+          {
+            "id": 3331431,
+            "tag": "lucipawz"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Fal | ShockFire101",
+        "players": [
+          {
+            "id": 1997837,
+            "tag": "ShockFire101"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 901772,
+    "tournamentName": "UB SMASH RANDITTOS",
+    "slug": "tournament/ub-smash-randittos",
+    "startAt": 1776295800,
+    "numAttendees": 13,
+    "eventId": 1604315,
+    "eventName": "RANDITTOS",
+    "numEntrants": 13,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-randittos/event/randittos",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Balls | CAT",
+        "players": [
+          {
+            "id": 1423851,
+            "tag": "CAT"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "MBS | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "716 | KingCoreyFTW",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -52,6 +52,19 @@
     "isOnline": false
   },
   {
+    "id": 609537,
+    "name": "Battle for the Buffalo - UB Smash Club",
+    "slug": "tournament/battle-for-the-buffalo-ub-smash-club",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 20,
+    "startAt": 1699722000,
+    "endAt": 1699736400,
+    "isOnline": false
+  },
+  {
     "id": 610862,
     "name": "UB Smash Club - Almost Legal Stages",
     "slug": "tournament/ub-smash-club-almost-legal-stages",

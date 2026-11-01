@@ -17,7 +17,7 @@ after(() => rmSync(directory, { recursive: true, force: true }));
 test('/data lists both series pages plus the hub now that it deploys', () => {
   const text = dataPages()[0].data.description;
   assert.ok(text.includes('monday-night-smashball.vercel.app'));
-  assert.ok(text.includes('ub-smash-royale.vercel.app'));
+  assert.ok(text.includes('ub-smash.vercel.app'));
   // HUB.url names the deployed hub, so the hub line goes out with the two series
   assert.ok(text.includes('https://samatracker.vercel.app'));
 });

@@ -1,0 +1,837 @@
+[
+  {
+    "id": 529444,
+    "name": "UB Playing Melee #0",
+    "slug": "tournament/ub-playing-melee-0",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Mary Talbert Way #150, Buffalo, NY 14228, USA",
+    "numAttendees": 10,
+    "startAt": 1678318200,
+    "endAt": 1678334400,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 874646,
+        "name": "Melee Singles",
+        "slug": "tournament/ub-playing-melee-0/event/melee-singles",
+        "numEntrants": 10,
+        "videogame": {
+          "id": 1,
+          "displayName": "Melee"
+        }
+      }
+    ]
+  },
+  {
+    "id": 529614,
+    "name": "UB Playing Melee #1",
+    "slug": "tournament/ub-playing-melee-1",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Mary Talbert Way #150, Buffalo, NY 14228, USA",
+    "numAttendees": 4,
+    "startAt": 1678915800,
+    "endAt": 1678933800,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 874904,
+        "name": "Melee Singles",
+        "slug": "tournament/ub-playing-melee-1/event/melee-singles",
+        "numEntrants": 4,
+        "videogame": {
+          "id": 1,
+          "displayName": "Melee"
+        }
+      }
+    ]
+  },
+  {
+    "id": 540165,
+    "name": "UB Playing Melee #2",
+    "slug": "tournament/ub-playing-melee-2",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Mary Talbert Way #150, Buffalo, NY 14228, USA",
+    "numAttendees": 6,
+    "startAt": 1681338600,
+    "endAt": 1681353000,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 894253,
+        "name": "Melee Singles",
+        "slug": "tournament/ub-playing-melee-2/event/melee-singles",
+        "numEntrants": 6,
+        "videogame": {
+          "id": 1,
+          "displayName": "Melee"
+        }
+      }
+    ]
+  },
+  {
+    "id": 547053,
+    "name": "UB Playing Melee #3",
+    "slug": "tournament/ub-playing-melee-3",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Mary Talbert Way #150, Buffalo, NY 14228, USA",
+    "numAttendees": 8,
+    "startAt": 1683153000,
+    "endAt": 1683165600,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 906864,
+        "name": "Melee Singles",
+        "slug": "tournament/ub-playing-melee-3/event/melee-singles",
+        "numEntrants": 8,
+        "videogame": {
+          "id": 1,
+          "displayName": "Melee"
+        }
+      }
+    ]
+  },
+  {
+    "id": 549110,
+    "name": "UB Playing Melee #4",
+    "slug": "tournament/ub-playing-melee-4",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Mary Talbert Way #150, Buffalo, NY 14228, USA",
+    "numAttendees": 10,
+    "startAt": 1683757800,
+    "endAt": 1683772200,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 910796,
+        "name": "Melee Singles",
+        "slug": "tournament/ub-playing-melee-4/event/melee-singles",
+        "numEntrants": 10,
+        "videogame": {
+          "id": 1,
+          "displayName": "Melee"
+        }
+      }
+    ]
+  },
+  {
+    "id": 587122,
+    "name": "UB Playing Melee #5",
+    "slug": "tournament/ub-playing-melee-5",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Mary Talbert Way #150, Buffalo, NY 14228, USA",
+    "numAttendees": 7,
+    "startAt": 1694037600,
+    "endAt": 1694055600,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 979457,
+        "name": "Melee Singles",
+        "slug": "tournament/ub-playing-melee-5/event/melee-singles",
+        "numEntrants": 7,
+        "videogame": {
+          "id": 1,
+          "displayName": "Melee"
+        }
+      }
+    ]
+  },
+  {
+    "id": 591606,
+    "name": "UB Playing Melee #6",
+    "slug": "tournament/ub-playing-melee-6",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Mary Talbert Way #150, Buffalo, NY 14228, USA",
+    "numAttendees": 10,
+    "startAt": 1695252600,
+    "endAt": 1695265200,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 987597,
+        "name": "Melee Singles",
+        "slug": "tournament/ub-playing-melee-6/event/melee-singles",
+        "numEntrants": 10,
+        "videogame": {
+          "id": 1,
+          "displayName": "Melee"
+        }
+      }
+    ]
+  },
+  {
+    "id": 594121,
+    "name": "UB Playing Melee #7",
+    "slug": "tournament/ub-playing-melee-7",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Mary Talbert Way #150, Buffalo, NY 14228, USA",
+    "numAttendees": 12,
+    "startAt": 1695852000,
+    "endAt": 1695870000,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 992689,
+        "name": "Melee Singles",
+        "slug": "tournament/ub-playing-melee-7/event/melee-singles",
+        "numEntrants": 12,
+        "videogame": {
+          "id": 1,
+          "displayName": "Melee"
+        }
+      }
+    ]
+  },
+  {
+    "id": 597064,
+    "name": "UB Playing Melee #8",
+    "slug": "tournament/ub-playing-melee-8",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Mary Talbert Way #150, Buffalo, NY 14228, USA",
+    "numAttendees": 6,
+    "startAt": 1696456800,
+    "endAt": 1696474800,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 998297,
+        "name": "Melee Singles",
+        "slug": "tournament/ub-playing-melee-8/event/melee-singles",
+        "numEntrants": 6,
+        "videogame": {
+          "id": 1,
+          "displayName": "Melee"
+        }
+      }
+    ]
+  },
+  {
+    "id": 598855,
+    "name": "UB Playing Melee #9",
+    "slug": "tournament/ub-playing-melee-9",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Mary Talbert Way #150, Buffalo, NY 14228, USA",
+    "numAttendees": 7,
+    "startAt": 1697061600,
+    "endAt": 1697079600,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1001567,
+        "name": "Melee Singles",
+        "slug": "tournament/ub-playing-melee-9/event/melee-singles",
+        "numEntrants": 7,
+        "videogame": {
+          "id": 1,
+          "displayName": "Melee"
+        }
+      }
+    ]
+  },
+  {
+    "id": 601400,
+    "name": "UB Playing Melee #10",
+    "slug": "tournament/ub-playing-melee-10",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "150 Mary Talbert Way, Buffalo, NY 14228, USA",
+    "numAttendees": 7,
+    "startAt": 1697666400,
+    "endAt": 1697684400,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1006265,
+        "name": "Melee Singles",
+        "slug": "tournament/ub-playing-melee-10/event/melee-singles",
+        "numEntrants": 7,
+        "videogame": {
+          "id": 1,
+          "displayName": "Melee"
+        }
+      }
+    ]
+  },
+  {
+    "id": 604320,
+    "name": "UB Playing Melee #11",
+    "slug": "tournament/ub-playing-melee-11",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "150 Mary Talbert Way, Buffalo, NY 14228, USA",
+    "numAttendees": 7,
+    "startAt": 1698271200,
+    "endAt": 1698289200,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1011739,
+        "name": "Melee Singles",
+        "slug": "tournament/ub-playing-melee-11/event/melee-singles",
+        "numEntrants": 7,
+        "videogame": {
+          "id": 1,
+          "displayName": "Melee"
+        }
+      }
+    ]
+  },
+  {
+    "id": 605611,
+    "name": "UB Playing Melee #12",
+    "slug": "tournament/ub-playing-melee-12",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "150 Mary Talbert Way, Buffalo, NY 14228, USA",
+    "numAttendees": 6,
+    "startAt": 1698876000,
+    "endAt": 1698894000,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1014118,
+        "name": "Melee Singles",
+        "slug": "tournament/ub-playing-melee-12/event/melee-singles",
+        "numEntrants": 6,
+        "videogame": {
+          "id": 1,
+          "displayName": "Melee"
+        }
+      }
+    ]
+  },
+  {
+    "id": 608340,
+    "name": "UB Playing Melee #13",
+    "slug": "tournament/ub-playing-melee-13",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "150 Mary Talbert Way, Buffalo, NY 14228, USA",
+    "numAttendees": 4,
+    "startAt": 1699484400,
+    "endAt": 1699502400,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1019598,
+        "name": "Melee Singles",
+        "slug": "tournament/ub-playing-melee-13/event/melee-singles",
+        "numEntrants": 4,
+        "videogame": {
+          "id": 1,
+          "displayName": "Melee"
+        }
+      }
+    ]
+  },
+  {
+    "id": 611523,
+    "name": "UB Playing Melee #14",
+    "slug": "tournament/ub-playing-melee-14",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "150 Mary Talbert Way, Buffalo, NY 14228, USA",
+    "numAttendees": 3,
+    "startAt": 1700092800,
+    "endAt": 1700107200,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1025579,
+        "name": "Melee Singles",
+        "slug": "tournament/ub-playing-melee-14/event/melee-singles",
+        "numEntrants": 3,
+        "videogame": {
+          "id": 1,
+          "displayName": "Melee"
+        }
+      }
+    ]
+  },
+  {
+    "id": 617634,
+    "name": "UB Playing Melee #15",
+    "slug": "tournament/ub-playing-melee-15",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "150 Mary Talbert Way, Buffalo, NY 14228, USA",
+    "numAttendees": 4,
+    "startAt": 1701903600,
+    "endAt": 1701921600,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1037175,
+        "name": "Melee Singles",
+        "slug": "tournament/ub-playing-melee-15/event/melee-singles",
+        "numEntrants": 4,
+        "videogame": {
+          "id": 1,
+          "displayName": "Melee"
+        }
+      }
+    ]
+  },
+  {
+    "id": 635727,
+    "name": "UB Playing Melee #16",
+    "slug": "tournament/ub-playing-melee-16",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "45 Lee Rd, Buffalo, NY 14228, USA",
+    "numAttendees": 6,
+    "startAt": 1707346800,
+    "endAt": 1707364800,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1072910,
+        "name": "Melee Singles",
+        "slug": "tournament/ub-playing-melee-16/event/melee-singles",
+        "numEntrants": 6,
+        "videogame": {
+          "id": 1,
+          "displayName": "Melee"
+        }
+      }
+    ]
+  },
+  {
+    "id": 640430,
+    "name": "UB Playing Melee #17",
+    "slug": "tournament/ub-playing-melee-17",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "45 Lee Rd, Buffalo, NY 14228, USA",
+    "numAttendees": 10,
+    "startAt": 1708560000,
+    "endAt": 1708577940,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1082332,
+        "name": "Melee Singles",
+        "slug": "tournament/ub-playing-melee-17/event/melee-singles",
+        "numEntrants": 10,
+        "videogame": {
+          "id": 1,
+          "displayName": "Melee"
+        }
+      }
+    ]
+  },
+  {
+    "id": 642021,
+    "name": "UB Playing Melee #18",
+    "slug": "tournament/ub-playing-melee-18",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "45 Lee Rd, Buffalo, NY 14228, USA",
+    "numAttendees": 6,
+    "startAt": 1709161200,
+    "endAt": 1709182740,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1085411,
+        "name": "Melee Singles",
+        "slug": "tournament/ub-playing-melee-18/event/melee-singles",
+        "numEntrants": 6,
+        "videogame": {
+          "id": 1,
+          "displayName": "Melee"
+        }
+      }
+    ]
+  },
+  {
+    "id": 647216,
+    "name": "UB Playing Melee #19",
+    "slug": "tournament/ub-playing-melee-19",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "45 Lee Rd, Buffalo, NY 14228, USA",
+    "numAttendees": 2,
+    "startAt": 1710370800,
+    "endAt": 1710388800,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1095674,
+        "name": "Melee Singles + Extra Stage",
+        "slug": "tournament/ub-playing-melee-19/event/melee-singles-extra-stage",
+        "numEntrants": 2,
+        "videogame": {
+          "id": 1,
+          "displayName": "Melee"
+        }
+      }
+    ]
+  },
+  {
+    "id": 652951,
+    "name": "UB Playing Melee #20",
+    "slug": "tournament/ub-playing-melee-20",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "45 Lee Rd, Buffalo, NY 14228, USA",
+    "numAttendees": 5,
+    "startAt": 1711580400,
+    "endAt": 1711598340,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1107000,
+        "name": "Melee Singles + Extra Stage",
+        "slug": "tournament/ub-playing-melee-20/event/melee-singles-extra-stage",
+        "numEntrants": 5,
+        "videogame": {
+          "id": 1,
+          "displayName": "Melee"
+        }
+      }
+    ]
+  },
+  {
+    "id": 653902,
+    "name": "UB Playing Melee #21",
+    "slug": "tournament/ub-playing-melee-21",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "45 Lee Rd, Buffalo, NY 14228, USA",
+    "numAttendees": 10,
+    "startAt": 1712185200,
+    "endAt": 1712192400,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1108750,
+        "name": "Melee Singles",
+        "slug": "tournament/ub-playing-melee-21/event/melee-singles",
+        "numEntrants": 10,
+        "videogame": {
+          "id": 1,
+          "displayName": "Melee"
+        }
+      }
+    ]
+  },
+  {
+    "id": 660638,
+    "name": "UB Playing Melee #22",
+    "slug": "tournament/ub-playing-melee-22",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "45 Lee Rd, Buffalo, NY 14228, USA",
+    "numAttendees": 13,
+    "startAt": 1713999600,
+    "endAt": 1714010400,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1122124,
+        "name": "Melee Singles",
+        "slug": "tournament/ub-playing-melee-22/event/melee-singles",
+        "numEntrants": 13,
+        "videogame": {
+          "id": 1,
+          "displayName": "Melee"
+        }
+      }
+    ]
+  },
+  {
+    "id": 755833,
+    "name": "Melee @ UB Smash Club #1 - The Return",
+    "slug": "tournament/melee-ub-smash-club-1-the-return",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "45 Lee Rd, Buffalo, NY 14228, USA",
+    "numAttendees": 9,
+    "startAt": 1739401200,
+    "endAt": 1739415600,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1309581,
+        "name": "Melee Pro-Am doubles",
+        "slug": "tournament/melee-ub-smash-club-1-the-return/event/melee-pro-am-doubles",
+        "numEntrants": 0,
+        "videogame": {
+          "id": 1,
+          "displayName": "Melee"
+        }
+      },
+      {
+        "id": 1309580,
+        "name": "Melee Singles",
+        "slug": "tournament/melee-ub-smash-club-1-the-return/event/melee-singles",
+        "numEntrants": 9,
+        "videogame": {
+          "id": 1,
+          "displayName": "Melee"
+        }
+      }
+    ]
+  },
+  {
+    "id": 827323,
+    "name": "Midweek Melee at UB",
+    "slug": "tournament/midweek-melee-at-ub",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "170 Founders Prom, Buffalo, NY 14228, USA",
+    "numAttendees": 10,
+    "startAt": 1757503800,
+    "endAt": 1757519700,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1455581,
+        "name": "Melee Singles",
+        "slug": "tournament/midweek-melee-at-ub/event/melee-singles",
+        "numEntrants": 10,
+        "videogame": {
+          "id": 1,
+          "displayName": "Melee"
+        }
+      }
+    ]
+  },
+  {
+    "id": 831045,
+    "name": "Midweek Melee at UB #2",
+    "slug": "tournament/midweek-melee-at-ub-2",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "170 Founders Prom, Buffalo, NY 14228, USA",
+    "numAttendees": 9,
+    "startAt": 1758756600,
+    "endAt": 1758772500,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1463290,
+        "name": "Melee Singles",
+        "slug": "tournament/midweek-melee-at-ub-2/event/melee-singles",
+        "numEntrants": 9,
+        "videogame": {
+          "id": 1,
+          "displayName": "Melee"
+        }
+      }
+    ]
+  },
+  {
+    "id": 837589,
+    "name": "Midweek Melee at UB #3",
+    "slug": "tournament/midweek-melee-at-ub-3",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "170 Founders Prom, Buffalo, NY 14228, USA",
+    "numAttendees": 8,
+    "startAt": 1759896000,
+    "endAt": 1760068680,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1476158,
+        "name": "Melee Singles",
+        "slug": "tournament/midweek-melee-at-ub-3/event/melee-singles",
+        "numEntrants": 8,
+        "videogame": {
+          "id": 1,
+          "displayName": "Melee"
+        }
+      }
+    ]
+  },
+  {
+    "id": 846055,
+    "name": "Midweek Melee at UB #4 HALLOWEEN EDITION!!",
+    "slug": "tournament/midweek-melee-at-ub-4-halloween-edition",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "170 Founders Prom, Buffalo, NY 14228, USA",
+    "numAttendees": 4,
+    "startAt": 1761737400,
+    "endAt": 1761796800,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1492851,
+        "name": "Melee Singles",
+        "slug": "tournament/midweek-melee-at-ub-4-halloween-edition/event/melee-singles",
+        "numEntrants": 4,
+        "videogame": {
+          "id": 1,
+          "displayName": "Melee"
+        }
+      }
+    ]
+  },
+  {
+    "id": 850928,
+    "name": "Midweek Melee at UB #4",
+    "slug": "tournament/midweek-melee-at-ub-4",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "170 Founders Prom, Buffalo, NY 14228, USA",
+    "numAttendees": 8,
+    "startAt": 1762950600,
+    "endAt": 1763010000,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1502463,
+        "name": "Melee Singles",
+        "slug": "tournament/midweek-melee-at-ub-4/event/melee-singles",
+        "numEntrants": 8,
+        "videogame": {
+          "id": 1,
+          "displayName": "Melee"
+        }
+      }
+    ]
+  },
+  {
+    "id": 858121,
+    "name": "Midweek Melee at UB 2025 Finale",
+    "slug": "tournament/midweek-melee-at-ub-2025-finale",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "170 Founders Prom, Buffalo, NY 14228, USA",
+    "numAttendees": 9,
+    "startAt": 1764809100,
+    "endAt": 1764824400,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1516100,
+        "name": "Melee Singles",
+        "slug": "tournament/midweek-melee-at-ub-2025-finale/event/melee-singles",
+        "numEntrants": 9,
+        "videogame": {
+          "id": 1,
+          "displayName": "Melee"
+        }
+      }
+    ]
+  },
+  {
+    "id": 876700,
+    "name": "Midweek Melee at UB #6",
+    "slug": "tournament/midweek-melee-at-ub-6",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "170 Founders Prom, Buffalo, NY 14228, USA",
+    "numAttendees": 5,
+    "startAt": 1770251400,
+    "endAt": 1770332400,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1551862,
+        "name": "Melee Singles",
+        "slug": "tournament/midweek-melee-at-ub-6/event/melee-singles",
+        "numEntrants": 5,
+        "videogame": {
+          "id": 1,
+          "displayName": "Melee"
+        }
+      }
+    ]
+  },
+  {
+    "id": 881775,
+    "name": "Midweek Melee at UB #7",
+    "slug": "tournament/midweek-melee-at-ub-7",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "170 Founders Prom, Buffalo, NY 14228, USA",
+    "numAttendees": 9,
+    "startAt": 1771461900,
+    "endAt": 1771488900,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1562167,
+        "name": "Melee Singles",
+        "slug": "tournament/midweek-melee-at-ub-7/event/melee-singles",
+        "numEntrants": 9,
+        "videogame": {
+          "id": 1,
+          "displayName": "Melee"
+        }
+      }
+    ]
+  },
+  {
+    "id": 887426,
+    "name": "Midweek Melee at UB #8",
+    "slug": "tournament/midweek-melee-at-ub-8",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "170 Founders Prom, Buffalo, NY 14228, USA",
+    "numAttendees": 2,
+    "startAt": 1776900600,
+    "endAt": 1776945600,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1573883,
+        "name": "Melee Singles",
+        "slug": "tournament/midweek-melee-at-ub-8/event/melee-singles",
+        "numEntrants": 2,
+        "videogame": {
+          "id": 1,
+          "displayName": "Melee"
+        }
+      }
+    ]
+  }
+]

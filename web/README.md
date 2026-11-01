@@ -21,7 +21,7 @@ Web versions of the bot's lookups (a bot-command → web mapping lives on the
 page itself). Everything portable runs here; live tournaments, server roles
 and pings, and AI posts stay in Discord.
 
-- Buttons to both series data pages (Monday Night SmashBall, UB Smash Royale).
+- Buttons to both data pages (Monday Night SmashBall, University at Buffalo Smash).
 - Player lookup: events, podiums, characters, first and last appearance.
   Full cards carry follow, "this is me" and head-to-head buttons.
 - Head-to-head: the set and game record from every Ultimate Singles set the

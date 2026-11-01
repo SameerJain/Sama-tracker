@@ -761,60 +761,6 @@
     "slug": "tournament/smash-royale-10-ub-smash-club",
     "startAt": 1711581060,
     "numAttendees": 30,
-    "eventId": 1106078,
-    "eventName": "Redemption Bracket",
-    "numEntrants": 13,
-    "game": "Ultimate",
-    "eventSlug": "tournament/smash-royale-10-ub-smash-club/event/redemption-bracket",
-    "standings": [
-      {
-        "placement": 2,
-        "name": "MBS | Drip",
-        "players": [
-          {
-            "id": 1210907,
-            "tag": "Drip"
-          }
-        ]
-      },
-      {
-        "placement": 3,
-        "name": "Playmaker",
-        "players": [
-          {
-            "id": 2025333,
-            "tag": "Playmaker"
-          }
-        ]
-      },
-      {
-        "placement": 4,
-        "name": "PPB | Tone",
-        "players": [
-          {
-            "id": 1285997,
-            "tag": "Tone"
-          }
-        ]
-      },
-      {
-        "placement": 4,
-        "name": "felix",
-        "players": [
-          {
-            "id": 1256236,
-            "tag": "felix"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "tournamentId": 652491,
-    "tournamentName": "Smash Royale #10 - UB Smash Club",
-    "slug": "tournament/smash-royale-10-ub-smash-club",
-    "startAt": 1711581060,
-    "numAttendees": 30,
     "eventId": 1106077,
     "eventName": "Ultimate Singles",
     "numEntrants": 30,
@@ -858,6 +804,60 @@
           {
             "id": 2842804,
             "tag": "Redsaw"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 652491,
+    "tournamentName": "Smash Royale #10 - UB Smash Club",
+    "slug": "tournament/smash-royale-10-ub-smash-club",
+    "startAt": 1711581060,
+    "numAttendees": 30,
+    "eventId": 1106078,
+    "eventName": "Redemption Bracket",
+    "numEntrants": 13,
+    "game": "Ultimate",
+    "eventSlug": "tournament/smash-royale-10-ub-smash-club/event/redemption-bracket",
+    "standings": [
+      {
+        "placement": 2,
+        "name": "MBS | Drip",
+        "players": [
+          {
+            "id": 1210907,
+            "tag": "Drip"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Playmaker",
+        "players": [
+          {
+            "id": 2025333,
+            "tag": "Playmaker"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "PPB | Tone",
+        "players": [
+          {
+            "id": 1285997,
+            "tag": "Tone"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "felix",
+        "players": [
+          {
+            "id": 1256236,
+            "tag": "felix"
           }
         ]
       }
@@ -1139,60 +1139,6 @@
     "slug": "tournament/smash-royale-14-ub-smash-club",
     "startAt": 1727236800,
     "numAttendees": 42,
-    "eventId": 1221553,
-    "eventName": "Redemption Bracket",
-    "numEntrants": 14,
-    "game": "Ultimate",
-    "eventSlug": "tournament/smash-royale-14-ub-smash-club/event/redemption-bracket",
-    "standings": [
-      {
-        "placement": 1,
-        "name": "PPB | Tone",
-        "players": [
-          {
-            "id": 1285997,
-            "tag": "Tone"
-          }
-        ]
-      },
-      {
-        "placement": 2,
-        "name": "TTD | UpTilted",
-        "players": [
-          {
-            "id": 1214510,
-            "tag": "UpTilted"
-          }
-        ]
-      },
-      {
-        "placement": 3,
-        "name": "SCCS | Liam1283",
-        "players": [
-          {
-            "id": 2283224,
-            "tag": "Liam1283"
-          }
-        ]
-      },
-      {
-        "placement": 3,
-        "name": "DG",
-        "players": [
-          {
-            "id": 2450682,
-            "tag": "DG"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "tournamentId": 712269,
-    "tournamentName": "Smash Royale #14 - UB Smash Club",
-    "slug": "tournament/smash-royale-14-ub-smash-club",
-    "startAt": 1727236800,
-    "numAttendees": 42,
     "eventId": 1221552,
     "eventName": "Ultimate Singles",
     "numEntrants": 42,
@@ -1236,6 +1182,60 @@
           {
             "id": 2842804,
             "tag": "Redsaw"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 712269,
+    "tournamentName": "Smash Royale #14 - UB Smash Club",
+    "slug": "tournament/smash-royale-14-ub-smash-club",
+    "startAt": 1727236800,
+    "numAttendees": 42,
+    "eventId": 1221553,
+    "eventName": "Redemption Bracket",
+    "numEntrants": 14,
+    "game": "Ultimate",
+    "eventSlug": "tournament/smash-royale-14-ub-smash-club/event/redemption-bracket",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "PPB | Tone",
+        "players": [
+          {
+            "id": 1285997,
+            "tag": "Tone"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "TTD | UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "SCCS | Liam1283",
+        "players": [
+          {
+            "id": 2283224,
+            "tag": "Liam1283"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "DG",
+        "players": [
+          {
+            "id": 2450682,
+            "tag": "DG"
           }
         ]
       }
@@ -2273,60 +2273,6 @@
     "slug": "tournament/smash-royale-27",
     "startAt": 1746054000,
     "numAttendees": 35,
-    "eventId": 1368499,
-    "eventName": "Redemption Bracket",
-    "numEntrants": 13,
-    "game": "Ultimate",
-    "eventSlug": "tournament/smash-royale-27/event/redemption-bracket",
-    "standings": [
-      {
-        "placement": 1,
-        "name": "Akbros | SEXman",
-        "players": [
-          {
-            "id": 2564413,
-            "tag": "S&Xman"
-          }
-        ]
-      },
-      {
-        "placement": 2,
-        "name": "DNY | Mr. BIG BU$INES$",
-        "players": [
-          {
-            "id": 1082864,
-            "tag": "Mr. BIG BU$INES$"
-          }
-        ]
-      },
-      {
-        "placement": 3,
-        "name": "felix",
-        "players": [
-          {
-            "id": 1256236,
-            "tag": "felix"
-          }
-        ]
-      },
-      {
-        "placement": 3,
-        "name": "YorzTruly | Links",
-        "players": [
-          {
-            "id": 1584208,
-            "tag": "Links"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "tournamentId": 784549,
-    "tournamentName": "Smash Royale #27",
-    "slug": "tournament/smash-royale-27",
-    "startAt": 1746054000,
-    "numAttendees": 35,
     "eventId": 1368498,
     "eventName": "Ultimate Singles",
     "numEntrants": 35,
@@ -2370,6 +2316,60 @@
           {
             "id": 1788561,
             "tag": "~NEOS~"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 784549,
+    "tournamentName": "Smash Royale #27",
+    "slug": "tournament/smash-royale-27",
+    "startAt": 1746054000,
+    "numAttendees": 35,
+    "eventId": 1368499,
+    "eventName": "Redemption Bracket",
+    "numEntrants": 13,
+    "game": "Ultimate",
+    "eventSlug": "tournament/smash-royale-27/event/redemption-bracket",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Akbros | SEXman",
+        "players": [
+          {
+            "id": 2564413,
+            "tag": "S&Xman"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "DNY | Mr. BIG BU$INES$",
+        "players": [
+          {
+            "id": 1082864,
+            "tag": "Mr. BIG BU$INES$"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "felix",
+        "players": [
+          {
+            "id": 1256236,
+            "tag": "felix"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "YorzTruly | Links",
+        "players": [
+          {
+            "id": 1584208,
+            "tag": "Links"
           }
         ]
       }
@@ -2489,6 +2489,60 @@
     "slug": "tournament/smash-royale-29",
     "startAt": 1757545200,
     "numAttendees": 24,
+    "eventId": 1454920,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 24,
+    "game": "Ultimate",
+    "eventSlug": "tournament/smash-royale-29/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Balls | CAT",
+        "players": [
+          {
+            "id": 1423851,
+            "tag": "CAT"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "716 | TTD | Fresh",
+        "players": [
+          {
+            "id": 271875,
+            "tag": "Fresh"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "MBS | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 827005,
+    "tournamentName": "Smash Royale #29",
+    "slug": "tournament/smash-royale-29",
+    "startAt": 1757545200,
+    "numAttendees": 24,
     "eventId": 1454921,
     "eventName": "Redemption Bracket",
     "numEntrants": 9,
@@ -2538,16 +2592,16 @@
     ]
   },
   {
-    "tournamentId": 827005,
-    "tournamentName": "Smash Royale #29",
-    "slug": "tournament/smash-royale-29",
-    "startAt": 1757545200,
-    "numAttendees": 24,
-    "eventId": 1454920,
+    "tournamentId": 831940,
+    "tournamentName": "Smash Royale #30",
+    "slug": "tournament/smash-royale-30",
+    "startAt": 1758756600,
+    "numAttendees": 27,
+    "eventId": 1465035,
     "eventName": "Ultimate Singles",
-    "numEntrants": 24,
+    "numEntrants": 27,
     "game": "Ultimate",
-    "eventSlug": "tournament/smash-royale-29/event/ultimate-singles",
+    "eventSlug": "tournament/smash-royale-30/event/ultimate-singles",
     "standings": [
       {
         "placement": 1,
@@ -2571,11 +2625,11 @@
       },
       {
         "placement": 3,
-        "name": "MBS | MEGA CHAD",
+        "name": "Mr. Matty O",
         "players": [
           {
-            "id": 997249,
-            "tag": "MEGA CHAD"
+            "id": 3573687,
+            "tag": "Mr. Matty O"
           }
         ]
       },
@@ -2646,60 +2700,6 @@
     ]
   },
   {
-    "tournamentId": 831940,
-    "tournamentName": "Smash Royale #30",
-    "slug": "tournament/smash-royale-30",
-    "startAt": 1758756600,
-    "numAttendees": 27,
-    "eventId": 1465035,
-    "eventName": "Ultimate Singles",
-    "numEntrants": 27,
-    "game": "Ultimate",
-    "eventSlug": "tournament/smash-royale-30/event/ultimate-singles",
-    "standings": [
-      {
-        "placement": 1,
-        "name": "Balls | CAT",
-        "players": [
-          {
-            "id": 1423851,
-            "tag": "CAT"
-          }
-        ]
-      },
-      {
-        "placement": 2,
-        "name": "716 | TTD | Fresh",
-        "players": [
-          {
-            "id": 271875,
-            "tag": "Fresh"
-          }
-        ]
-      },
-      {
-        "placement": 3,
-        "name": "Mr. Matty O",
-        "players": [
-          {
-            "id": 3573687,
-            "tag": "Mr. Matty O"
-          }
-        ]
-      },
-      {
-        "placement": 4,
-        "name": "TTD | PolarChan",
-        "players": [
-          {
-            "id": 155979,
-            "tag": "PolarChan"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "tournamentId": 837414,
     "tournamentName": "Smash Royale #31",
     "slug": "tournament/smash-royale-31",
@@ -2759,60 +2759,6 @@
     "slug": "tournament/smash-royale-32",
     "startAt": 1761174000,
     "numAttendees": 26,
-    "eventId": 1487326,
-    "eventName": "Redemption Bracket",
-    "numEntrants": 9,
-    "game": "Ultimate",
-    "eventSlug": "tournament/smash-royale-32/event/redemption-bracket",
-    "standings": [
-      {
-        "placement": 1,
-        "name": "felix",
-        "players": [
-          {
-            "id": 1256236,
-            "tag": "felix"
-          }
-        ]
-      },
-      {
-        "placement": 2,
-        "name": "Grilled Cheese",
-        "players": [
-          {
-            "id": 4114317,
-            "tag": "Grilled Cheese"
-          }
-        ]
-      },
-      {
-        "placement": 3,
-        "name": "SCCS | Liam1283",
-        "players": [
-          {
-            "id": 2283224,
-            "tag": "Liam1283"
-          }
-        ]
-      },
-      {
-        "placement": 3,
-        "name": "Fal | Eliminate",
-        "players": [
-          {
-            "id": 2676871,
-            "tag": "Eliminate"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "tournamentId": 843223,
-    "tournamentName": "Smash Royale #32",
-    "slug": "tournament/smash-royale-32",
-    "startAt": 1761174000,
-    "numAttendees": 26,
     "eventId": 1487325,
     "eventName": "Ultimate Singles",
     "numEntrants": 26,
@@ -2856,6 +2802,60 @@
           {
             "id": 172316,
             "tag": "Woozie"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 843223,
+    "tournamentName": "Smash Royale #32",
+    "slug": "tournament/smash-royale-32",
+    "startAt": 1761174000,
+    "numAttendees": 26,
+    "eventId": 1487326,
+    "eventName": "Redemption Bracket",
+    "numEntrants": 9,
+    "game": "Ultimate",
+    "eventSlug": "tournament/smash-royale-32/event/redemption-bracket",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "felix",
+        "players": [
+          {
+            "id": 1256236,
+            "tag": "felix"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Grilled Cheese",
+        "players": [
+          {
+            "id": 4114317,
+            "tag": "Grilled Cheese"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "SCCS | Liam1283",
+        "players": [
+          {
+            "id": 2283224,
+            "tag": "Liam1283"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Fal | Eliminate",
+        "players": [
+          {
+            "id": 2676871,
+            "tag": "Eliminate"
           }
         ]
       }
@@ -3083,60 +3083,6 @@
     "slug": "tournament/smash-royale-37",
     "startAt": 1769644800,
     "numAttendees": 24,
-    "eventId": 1547061,
-    "eventName": "Redemption Bracket",
-    "numEntrants": 12,
-    "game": "Ultimate",
-    "eventSlug": "tournament/smash-royale-37/event/redemption-bracket",
-    "standings": [
-      {
-        "placement": 1,
-        "name": "Fal | DragonEmperorLuke",
-        "players": [
-          {
-            "id": 3512075,
-            "tag": "DragonEmperorLuke"
-          }
-        ]
-      },
-      {
-        "placement": 2,
-        "name": "Zilkon",
-        "players": [
-          {
-            "id": 1864833,
-            "tag": "Zilkon"
-          }
-        ]
-      },
-      {
-        "placement": 3,
-        "name": "Humza",
-        "players": [
-          {
-            "id": 1493023,
-            "tag": "Humza"
-          }
-        ]
-      },
-      {
-        "placement": 3,
-        "name": "Fal | ShockFire101",
-        "players": [
-          {
-            "id": 1997837,
-            "tag": "ShockFire101"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "tournamentId": 874244,
-    "tournamentName": "Smash Royale #37",
-    "slug": "tournament/smash-royale-37",
-    "startAt": 1769644800,
-    "numAttendees": 24,
     "eventId": 1547060,
     "eventName": "Ultimate Singles",
     "numEntrants": 24,
@@ -3180,6 +3126,60 @@
           {
             "id": 1256236,
             "tag": "felix"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 874244,
+    "tournamentName": "Smash Royale #37",
+    "slug": "tournament/smash-royale-37",
+    "startAt": 1769644800,
+    "numAttendees": 24,
+    "eventId": 1547061,
+    "eventName": "Redemption Bracket",
+    "numEntrants": 12,
+    "game": "Ultimate",
+    "eventSlug": "tournament/smash-royale-37/event/redemption-bracket",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Fal | DragonEmperorLuke",
+        "players": [
+          {
+            "id": 3512075,
+            "tag": "DragonEmperorLuke"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Zilkon",
+        "players": [
+          {
+            "id": 1864833,
+            "tag": "Zilkon"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Humza",
+        "players": [
+          {
+            "id": 1493023,
+            "tag": "Humza"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Fal | ShockFire101",
+        "players": [
+          {
+            "id": 1997837,
+            "tag": "ShockFire101"
           }
         ]
       }
@@ -3569,19 +3569,6 @@
     "slug": "tournament/smash-royale-42",
     "startAt": 1775086200,
     "numAttendees": 10,
-    "eventId": 1596199,
-    "eventName": "Round Robin",
-    "numEntrants": 10,
-    "game": "Ultimate",
-    "eventSlug": "tournament/smash-royale-42/event/round-robin",
-    "standings": []
-  },
-  {
-    "tournamentId": 897626,
-    "tournamentName": "Smash Royale #42",
-    "slug": "tournament/smash-royale-42",
-    "startAt": 1775086200,
-    "numAttendees": 10,
     "eventId": 1595375,
     "eventName": "Ultimate Singles",
     "numEntrants": 10,
@@ -3629,6 +3616,19 @@
         ]
       }
     ]
+  },
+  {
+    "tournamentId": 897626,
+    "tournamentName": "Smash Royale #42",
+    "slug": "tournament/smash-royale-42",
+    "startAt": 1775086200,
+    "numAttendees": 10,
+    "eventId": 1596199,
+    "eventName": "Round Robin",
+    "numEntrants": 10,
+    "game": "Ultimate",
+    "eventSlug": "tournament/smash-royale-42/event/round-robin",
+    "standings": []
   },
   {
     "tournamentId": 899435,
@@ -3798,60 +3798,6 @@
     "slug": "tournament/farewell-mega-chad-smash-royale-45",
     "startAt": 1777505400,
     "numAttendees": 30,
-    "eventId": 1614301,
-    "eventName": "Redemption Bracket",
-    "numEntrants": 11,
-    "game": "Ultimate",
-    "eventSlug": "tournament/farewell-mega-chad-smash-royale-45/event/redemption-bracket",
-    "standings": [
-      {
-        "placement": 1,
-        "name": "Fal | ShockFire101",
-        "players": [
-          {
-            "id": 1997837,
-            "tag": "ShockFire101"
-          }
-        ]
-      },
-      {
-        "placement": 2,
-        "name": "DREAM BIG | luci",
-        "players": [
-          {
-            "id": 3331431,
-            "tag": "lucipawz"
-          }
-        ]
-      },
-      {
-        "placement": 3,
-        "name": "Fal | DragonEmperorLuke",
-        "players": [
-          {
-            "id": 3512075,
-            "tag": "DragonEmperorLuke"
-          }
-        ]
-      },
-      {
-        "placement": 3,
-        "name": "SCCS | Liam1283",
-        "players": [
-          {
-            "id": 2283224,
-            "tag": "Liam1283"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "tournamentId": 906564,
-    "tournamentName": "FAREWELL MEGA CHAD - SMASH ROYALE #45",
-    "slug": "tournament/farewell-mega-chad-smash-royale-45",
-    "startAt": 1777505400,
-    "numAttendees": 30,
     "eventId": 1614300,
     "eventName": "Ultimate Singles",
     "numEntrants": 30,
@@ -3901,54 +3847,54 @@
     ]
   },
   {
-    "tournamentId": 954039,
-    "tournamentName": "FALL SEMESTER OPENER -  SMASH ROYALE #46",
-    "slug": "tournament/fall-semester-opener-smash-royale-46",
-    "startAt": 1789774200,
-    "numAttendees": 45,
-    "eventId": 1711519,
+    "tournamentId": 906564,
+    "tournamentName": "FAREWELL MEGA CHAD - SMASH ROYALE #45",
+    "slug": "tournament/farewell-mega-chad-smash-royale-45",
+    "startAt": 1777505400,
+    "numAttendees": 30,
+    "eventId": 1614301,
     "eventName": "Redemption Bracket",
-    "numEntrants": 13,
+    "numEntrants": 11,
     "game": "Ultimate",
-    "eventSlug": "tournament/fall-semester-opener-smash-royale-46/event/redemption-bracket",
+    "eventSlug": "tournament/farewell-mega-chad-smash-royale-45/event/redemption-bracket",
     "standings": [
       {
         "placement": 1,
-        "name": "DG",
+        "name": "Fal | ShockFire101",
         "players": [
           {
-            "id": 2450682,
-            "tag": "DG"
+            "id": 1997837,
+            "tag": "ShockFire101"
           }
         ]
       },
       {
         "placement": 2,
-        "name": "felix",
+        "name": "DREAM BIG | luci",
         "players": [
           {
-            "id": 1256236,
-            "tag": "felix"
+            "id": 3331431,
+            "tag": "lucipawz"
           }
         ]
       },
       {
         "placement": 3,
-        "name": "Samatron",
+        "name": "Fal | DragonEmperorLuke",
         "players": [
           {
-            "id": 1176894,
-            "tag": "Samatron"
+            "id": 3512075,
+            "tag": "DragonEmperorLuke"
           }
         ]
       },
       {
         "placement": 3,
-        "name": "MysticArts",
+        "name": "SCCS | Liam1283",
         "players": [
           {
-            "id": 2463667,
-            "tag": "MysticArts"
+            "id": 2283224,
+            "tag": "Liam1283"
           }
         ]
       }
@@ -4003,6 +3949,60 @@
           {
             "id": 172316,
             "tag": "Woozie"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 954039,
+    "tournamentName": "FALL SEMESTER OPENER -  SMASH ROYALE #46",
+    "slug": "tournament/fall-semester-opener-smash-royale-46",
+    "startAt": 1789774200,
+    "numAttendees": 45,
+    "eventId": 1711519,
+    "eventName": "Redemption Bracket",
+    "numEntrants": 13,
+    "game": "Ultimate",
+    "eventSlug": "tournament/fall-semester-opener-smash-royale-46/event/redemption-bracket",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "DG",
+        "players": [
+          {
+            "id": 2450682,
+            "tag": "DG"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "felix",
+        "players": [
+          {
+            "id": 1256236,
+            "tag": "felix"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Samatron",
+        "players": [
+          {
+            "id": 1176894,
+            "tag": "Samatron"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "MysticArts",
+        "players": [
+          {
+            "id": 2463667,
+            "tag": "MysticArts"
           }
         ]
       }
@@ -4392,60 +4392,6 @@
     "slug": "tournament/smash-royale-49",
     "startAt": 1792798200,
     "numAttendees": 48,
-    "eventId": 1738932,
-    "eventName": "Melee Singles",
-    "numEntrants": 16,
-    "game": "Melee",
-    "eventSlug": "tournament/smash-royale-49/event/melee-singles",
-    "standings": [
-      {
-        "placement": 1,
-        "name": "yungrick",
-        "players": [
-          {
-            "id": 1997639,
-            "tag": "yungrick"
-          }
-        ]
-      },
-      {
-        "placement": 2,
-        "name": "Squeegee",
-        "players": [
-          {
-            "id": 2454881,
-            "tag": "Squeegee"
-          }
-        ]
-      },
-      {
-        "placement": 3,
-        "name": "FlaagrasMiddleNut2",
-        "players": [
-          {
-            "id": 5597541,
-            "tag": "FlaagrasMiddleNut2"
-          }
-        ]
-      },
-      {
-        "placement": 4,
-        "name": "TommyDee",
-        "players": [
-          {
-            "id": 4955361,
-            "tag": "TommyDee"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "tournamentId": 966964,
-    "tournamentName": "SMASH ROYALE #49",
-    "slug": "tournament/smash-royale-49",
-    "startAt": 1792798200,
-    "numAttendees": 48,
     "eventId": 1738931,
     "eventName": "Redemption Bracket",
     "numEntrants": 15,
@@ -4489,6 +4435,60 @@
           {
             "id": 1493023,
             "tag": "Humza"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 966964,
+    "tournamentName": "SMASH ROYALE #49",
+    "slug": "tournament/smash-royale-49",
+    "startAt": 1792798200,
+    "numAttendees": 48,
+    "eventId": 1738932,
+    "eventName": "Melee Singles",
+    "numEntrants": 16,
+    "game": "Melee",
+    "eventSlug": "tournament/smash-royale-49/event/melee-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "yungrick",
+        "players": [
+          {
+            "id": 1997639,
+            "tag": "yungrick"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Squeegee",
+        "players": [
+          {
+            "id": 2454881,
+            "tag": "Squeegee"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "FlaagrasMiddleNut2",
+        "players": [
+          {
+            "id": 5597541,
+            "tag": "FlaagrasMiddleNut2"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "TommyDee",
+        "players": [
+          {
+            "id": 4955361,
+            "tag": "TommyDee"
           }
         ]
       }

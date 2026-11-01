@@ -1,9 +1,15 @@
-// builds this folder's page. the builder is series/shared/site.mjs and the page settings are in series/configs.mjs.
-// four views, picked by the switch at the top. index.html counts the off-week club nights since the rebrand and
-// on-weeks-only.html leaves them out. the two every-ub ones are the same with every night from before the rebrand
-// added in. winners and matchups only ever count on weeks
+// builds this folder's pages, one for each set of options at the top. the builder is series/shared/site.mjs and the
+// page settings are in series/configs.mjs. royale.html is the one that writes data/, images/ and the README, since the
+// hub reads those
 import { buildSite } from '../series/shared/site.mjs';
-buildSite('ub-smash-royale');
-buildSite('ub-smash-royale', { countOffweeks: false, htmlFile: 'on-weeks-only.html', writeFiles: false });
-buildSite('ub-smash-royale', { everyEvent: true, htmlFile: 'every-ub-event.html', writeFiles: false, dataFolder: 'every-ub-event' });
-buildSite('ub-smash-royale', { everyEvent: true, countOffweeks: false, htmlFile: 'every-ub-on-week.html', writeFiles: false, dataFolder: 'every-ub-on-week' });
+const SLUG = 'ub-smash-royale';
+buildSite(SLUG, { everyEvent: true, writeFiles: false, dataFolder: 'all' });
+buildSite(SLUG, { everyEvent: true, countOffweeks: false, htmlFile: 'on-weeks.html', writeFiles: false, dataFolder: 'all-on-weeks' });
+buildSite(SLUG, { htmlFile: 'royale.html' });
+buildSite(SLUG, { countOffweeks: false, htmlFile: 'royale-on-weeks.html', writeFiles: false, dataFolder: 'royale-on-weeks' });
+buildSite(SLUG, { everyEvent: true, place: 'offline', htmlFile: 'offline.html', writeFiles: false, dataFolder: 'offline' });
+buildSite(SLUG, { everyEvent: true, place: 'offline', countOffweeks: false, htmlFile: 'offline-on-weeks.html', writeFiles: false, dataFolder: 'offline-on-weeks' });
+buildSite(SLUG, { everyEvent: true, place: 'online', htmlFile: 'online.html', writeFiles: false, dataFolder: 'online' });
+buildSite(SLUG, { everyEvent: true, place: 'online', countOffweeks: false, htmlFile: 'online-on-weeks.html', writeFiles: false, dataFolder: 'online-on-weeks' });
+buildSite(SLUG, { folder: 'melee', game: 'Melee', countOffweeks: false, htmlFile: 'melee.html', writeFiles: false, dataFolder: 'melee' });
+buildSite(SLUG, { folder: 'one-offs', countOffweeks: false, htmlFile: 'one-offs.html', writeFiles: false, dataFolder: 'one-offs' });
