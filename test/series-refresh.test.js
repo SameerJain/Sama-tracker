@@ -133,7 +133,7 @@ test('a night start.gg no longer has keeps what was saved', async (t) => {
 test('a night from before the rebrand saves like the refresh saves one, by whether it was an on or off week', async (t) => {
   t.mock.method(console, 'log', () => {});
   process.env.STARTGG_TOKEN = 'test-token';
-  const { scrapeOnWeek, scrapeOffWeek } = await import('../series/backfill-pre-rebrand.mjs');
+  const { scrapeOnWeek, scrapeOffWeek, scrapeMeleeNight } = await import('../series/shared/nights.mjs');
   setRequestGap(0);
   const asked = [];
   globalThis.fetch = async (_url, options) => {
@@ -153,7 +153,7 @@ test('a night from before the rebrand saves like the refresh saves one, by wheth
     }
     throw new Error(`no fake for ${query.slice(0, 60)}`);
   };
-  const empty = () => ({ nights: [], standings: [], attendance: [], melee: [], chars: [], offNights: [], offAttendance: [], offChars: [] });
+  const empty = () => ({ nights: [], standings: [], attendance: [], melee: [], chars: [], offNights: [], offAttendance: [], offChars: [], offStandings: [] });
   const event = (id, name, numEntrants, videogame = ultimate) => ({ id, name, numEntrants, slug: `event/${id}`, videogame });
   const night = (id, events) => ({ id, name: `Night ${id}`, slug: `tournament/${id}`, startAt: 1000, numAttendees: 30, events });
 
@@ -180,6 +180,8 @@ test('a night from before the rebrand saves like the refresh saves one, by wheth
   assert.deepEqual(off.offNights.map((each) => [each.id, each.events]), [[200, undefined], [201, undefined], [202, undefined]]);
   assert.deepEqual(off.offAttendance.map((row) => row.eventIds), [[6], [8], [10]]);
   assert.deepEqual(off.offChars.map((row) => row.eventId), [10]);
+  // each one's winner goes by its main bracket, whatever the format
+  assert.deepEqual(off.offStandings.map((row) => row.eventId), [6, 8, 10]);
   assert.deepEqual(off.melee.map((row) => row.eventId), [9]);
   assert.deepEqual(off.nights, []);
 
@@ -189,4 +191,112 @@ test('a night from before the rebrand saves like the refresh saves one, by wheth
   assert.deepEqual(melee, empty());
   assert.equal(await scrapeOnWeek(night(301, [event(12, 'Ultimate Doubles', 8)]), melee), false);
   assert.deepEqual(melee, empty());
+  // a night of melee saves its brackets, however small, with no ultimate to find
+  assert.equal(await scrapeMeleeNight(night(302, [event(15, 'Melee Singles', 4, { id: 1 }), event(16, 'Melee Doubles', 0, { id: 1 })]), melee), true);
+  assert.deepEqual([melee.nights.length, melee.standings.map((row) => row.eventId), melee.melee.map((row) => row.eventId), melee.chars.map((row) => row.eventId)], [1, [15], [15], [15]]);
+  assert.equal(await scrapeMeleeNight(night(303, [event(17, 'Ultimate Singles', 9)]), empty()), false);
+});
+
+test('the refresh sorts new nights into their own places and keeps the kept-apart ones current', async (t) => {
+  t.mock.method(console, 'log', () => {});
+  process.env.STARTGG_TOKEN = 'test-token';
+  setRequestGap(0);
+  const { readNights } = await import('../series/shared/nights.mjs');
+  const { mkdirSync } = await import('node:fs');
+  const dir = mkdtempSync(join(tmpdir(), 'sama-refresh-kept-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  writeFileSync(join(dir, 'noop-build.mjs'), '');
+  const at = (id, name, numAttendees = 10) => ({ id, name, slug: `tournament/${id}`, venueAddress: 'Student Union, Buffalo', numAttendees, startAt: now - day, endAt: now, isOnline: false });
+  const ult = (id, name, numEntrants = 12) => ({ id, name, slug: `event/${id}`, numEntrants, videogame: ultimate });
+  const mel = (id, name, numEntrants = 8) => ({ id, name, slug: `event/${id}`, numEntrants, videogame: { id: 1, displayName: 'Melee' } });
+  const nights = { 1: at(1, 'Midweek Melee at UB #9'), 2: at(2, 'SGA Student Tournament'), 3: at(3, 'UB Smash Club - Squads'), 4: at(4, 'Melee @ UB Smash Club #2'), 5: at(5, 'Another Tournament') };
+  const eventsOf = { 1: [mel(11, 'Melee Singles')], 2: [ult(12, 'Ultimate Singles')], 3: [ult(13, 'Squad Strike')], 4: [mel(14, 'Melee Singles')], 5: [ult(15, 'Ultimate Singles')] };
+  let attendees = 10;
+  globalThis.fetch = async (_url, options) => {
+    const { query, variables } = JSON.parse(options.body);
+    const reply = (data) => ({ ok: true, status: 200, json: async () => ({ data }) });
+    if (query.includes('tournaments(query')) return reply({ tournaments: { pageInfo: { total: 5, totalPages: 1 }, nodes: Object.values(nights) } });
+    if (query.includes('numAttendees')) return reply({ tournament: { ...nights[variables.id], numAttendees: attendees, events: eventsOf[variables.id] } });
+    if (query.includes('tournament(id')) return reply({ tournament: { events: eventsOf[variables.id] } });
+    if (query.includes('standings(')) return reply({ event: { standings: { nodes: [{ placement: 1, entrant: tag(1) }] } } });
+    if (query.includes('entrants(')) return reply({ event: { entrants: { pageInfo: { totalPages: 1 }, nodes: [{ id: 1, ...tag(1) }] } } });
+    if (query.includes('sets(')) return reply({ event: { sets: { pageInfo: { totalPages: 1 }, nodes: [] } } });
+    throw new Error(`no fake for ${query.slice(0, 60)}`);
+  };
+  const cfg = {
+    researchDir: dir, build: join(dir, 'noop-build.mjs'), outDir: dir,
+    discover: { states: ['NY'], venues: ['Student Union'], nameRe: 'smash royale' },
+    mainEventRe: 'ultimate singles', skipGames: [], standingsMinEntrants: 0, charEventsRes: ['ultimate singles'], entrantsEventsRes: ['ultimate singles'], recheckDays: 45,
+    offWeekNameRe: 'ub smash', meleeNameRe: 'melee', oneOffNameRe: 'sga|student tournament',
+  };
+  const stats = await runSeries('test-series', cfg, { dryRun: false, noDeploy: true, lastRunMs: Date.now() - day * 1000 });
+  assert.equal(stats.newTournaments, 4);
+  const ids = (rows) => rows.map((each) => each.id);
+  assert.deepEqual(ids(readNights(join(dir, 'melee')).nights), [1, 4]);
+  assert.deepEqual(ids(readNights(join(dir, 'one-offs')).nights), [2]);
+  const main = readNights(dir);
+  assert.deepEqual(ids(main.offNights), [3]);
+  assert.deepEqual(main.offStandings.map((row) => row.eventId), [13]);
+  assert.deepEqual(main.nights, []);
+
+  // found again it isn't added twice, and a recent one gets start.gg's latest numbers
+  attendees = 25;
+  await runSeries('test-series', cfg, { dryRun: false, noDeploy: true, lastRunMs: Date.now() });
+  const melee = readNights(join(dir, 'melee'));
+  assert.deepEqual(melee.nights.map((each) => [each.id, each.numAttendees]), [[1, 25], [4, 25]]);
+  assert.deepEqual(melee.standings.map((row) => row.tournamentId).sort(), [1, 4]);
+  assert.deepEqual(ids(readNights(join(dir, 'one-offs')).nights), [2]);
+  assert.ok(mkdirSync);
+});
+
+test('a series taking everything at its venues sorts each new night by what it is, and leaves out what is not smash', async (t) => {
+  t.mock.method(console, 'log', () => {});
+  process.env.STARTGG_TOKEN = 'test-token';
+  setRequestGap(0);
+  const { readNights } = await import('../series/shared/nights.mjs');
+  const dir = mkdtempSync(join(tmpdir(), 'sama-refresh-all-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  writeFileSync(join(dir, 'noop-build.mjs'), '');
+  const CLUB_TO = 77;
+  writeFileSync(join(dir, 'tournaments.json'), JSON.stringify([{ id: 900, name: 'Smash Royale #1', startAt: now - 30 * day, owner: { id: CLUB_TO } }]));
+  writeFileSync(join(dir, 'tournaments-events.json'), JSON.stringify([]));
+  const at = (id, name, owner = 5, venueAddress = 'Student Union, Buffalo, NY') => ({ id, name, slug: `tournament/${id}`, venueAddress, numAttendees: 10, startAt: now - day, endAt: now, isOnline: false, owner: { id: owner } });
+  const ult = (id, name, numEntrants = 12) => ({ id, name, slug: `event/${id}`, numEntrants, videogame: ultimate });
+  const mel = (id) => ({ id, name: 'Melee', slug: `event/${id}`, numEntrants: 8, videogame: { id: 1, displayName: 'Melee' } });
+  const other = (id) => ({ id, name: 'Brawlhalla 1v1', slug: `event/${id}`, numEntrants: 8, videogame: { id: 50, displayName: 'Brawlhalla' } });
+  const nights = {
+    1: at(1, 'Smash Royale #51', CLUB_TO), 2: at(2, 'Bull Run Melee Night'), 3: at(3, 'Engineering Society Smash Night'), 4: at(4, 'Wild New Format', CLUB_TO),
+    5: at(5, 'Dance Marathon Brawlhalla'), 6: at(6, 'Smash at Another College', 5, 'Student Union, Albany, NY'), 7: at(7, 'UB Smash Online Special', 5, ''), 8: at(8, 'Far Away Weekly', 5, '1 Main St, Albany, NY'),
+  };
+  const eventsOf = { 1: [ult(11, 'Ultimate Singles')], 2: [mel(12)], 3: [ult(13, 'Smash Tournament')], 4: [ult(14, 'Items')], 5: [other(15)], 6: [ult(16, 'Ultimate Singles')], 7: [ult(17, 'Ultimate Singles')], 8: [ult(18, 'Ultimate Singles')] };
+  globalThis.fetch = async (_url, options) => {
+    const { query, variables } = JSON.parse(options.body);
+    const reply = (data) => ({ ok: true, status: 200, json: async () => ({ data }) });
+    if (query.includes('tournaments(query')) return reply({ tournaments: { pageInfo: { total: 8, totalPages: 1 }, nodes: variables.filter.name ? [nights[7]] : Object.values(nights).filter((each) => each.id !== 7) } });
+    if (query.includes('numAttendees')) return reply({ tournament: { ...nights[variables.id], events: eventsOf[variables.id] } });
+    if (query.includes('tournament(id')) return reply({ tournament: { events: eventsOf[variables.id] } });
+    if (query.includes('standings(')) return reply({ event: { standings: { nodes: [{ placement: 1, entrant: tag(1) }] } } });
+    if (query.includes('entrants(')) return reply({ event: { entrants: { pageInfo: { totalPages: 1 }, nodes: [{ id: 1, ...tag(1) }] } } });
+    if (query.includes('sets(')) return reply({ event: { sets: { pageInfo: { totalPages: 1 }, nodes: [] } } });
+    throw new Error(`no fake for ${query.slice(0, 60)}`);
+  };
+  const cfg = {
+    researchDir: dir, build: join(dir, 'noop-build.mjs'), outDir: dir,
+    discover: { states: ['NY'], venues: ['Student Union'], nameRe: 'smash royale #\\d+', cityRe: 'buffalo|amherst', nameHereRe: '\\bub\\b', names: ['UB'] },
+    mainEventRe: 'ultimate singles', skipGames: [], standingsMinEntrants: 0, charEventsRes: ['ultimate singles'], entrantsEventsRes: ['ultimate singles'], recheckDays: 45,
+    offWeekNameRe: 'ub smash', meleeNameRe: 'melee', oneOffNameRe: 'sga',
+  };
+  const stats = await runSeries('test-series', cfg, { dryRun: false, noDeploy: true, lastRunMs: Date.now() - day * 1000 });
+  const ids = (rows) => rows.map((each) => each.id);
+  const main = readNights(dir);
+  // the royale, then the club's by its name and by who ran it
+  assert.deepEqual(ids(main.nights).filter((id) => id !== 900), [1]);
+  assert.deepEqual(ids(main.offNights).sort(), [4, 7]);
+  // a melee night and another group's event, whatever it called itself or its bracket
+  assert.deepEqual(ids(readNights(join(dir, 'melee')).nights), [2]);
+  const oneOffs = readNights(join(dir, 'one-offs'));
+  assert.deepEqual(ids(oneOffs.nights), [3]);
+  assert.deepEqual(oneOffs.standings.map((row) => row.eventId), [13]);
+  // brawlhalla, another college's student union and a tournament elsewhere never got in
+  assert.equal(stats.newTournaments, 5);
 });

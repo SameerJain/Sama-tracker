@@ -44,9 +44,9 @@
     "recheckDays": 45
   },
   "ub-smash-royale": {
-    "name": "UB Smash Royale",
-    "short": "Royale",
-    "url": "https://ub-smash-royale.vercel.app",
+    "name": "University at Buffalo Smash",
+    "short": "UB Smash",
+    "url": "https://ub-smash.vercel.app",
     "researchDir": "research_notes/ub-smash-royale",
     "outDir": "ub-smash-royale",
     "build": "ub-smash-royale/build.mjs",
@@ -63,12 +63,23 @@
         "45 Lee Rd",
         "Founders Prom",
         "Clemens Hall",
-        "O'Brian Hall"
+        "O'Brian Hall",
+        "Mary Talbert",
+        "14260",
+        "14261"
       ],
-      "nameRe": "smash royale #\\d+"
+      "nameRe": "smash royale #\\d+",
+      "cityRe": "buffalo|amherst",
+      "nameHereRe": "\\bub\\b|university at buffalo",
+      "names": [
+        "UB",
+        "University at Buffalo"
+      ]
     },
     "mainEventRe": "ultimate singles",
     "offWeekNameRe": "ub smash|smash club|randittos|the arcadian",
+    "meleeNameRe": "melee",
+    "oneOffNameRe": "student gaming|\\bsga\\b|student tournament|ubcon|\\bblitz\\b|welcome week",
     "sideEventRes": [
       "redemption",
       "melee"

@@ -1,0 +1,541 @@
+[
+  {
+    "tournamentId": 181357,
+    "tournamentName": "UB Smash Ultimate Doubles Fall 2019 #3",
+    "slug": "tournament/ub-smash-ultimate-doubles-fall-2019-3",
+    "startAt": 1573086600,
+    "numAttendees": 38,
+    "eventId": 414016,
+    "eventName": "Ultimate Doubles",
+    "numEntrants": 19,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-ultimate-doubles-fall-2019-3/event/ultimate-doubles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Trey / PKDragoon",
+        "players": [
+          {
+            "id": 130059,
+            "tag": "PKDragoon"
+          },
+          {
+            "id": 609079,
+            "tag": "punkstar"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Kabayeezy / flipflop",
+        "players": [
+          {
+            "id": 1393083,
+            "tag": "flipflop"
+          },
+          {
+            "id": 2236927,
+            "tag": "Kabayeezy"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "SwimmingBird / Metro Shroomin'",
+        "players": [
+          {
+            "id": 211883,
+            "tag": "SwimmingBird"
+          },
+          {
+            "id": 614023,
+            "tag": "Metro Shroomin'"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "TP / Repose",
+        "players": [
+          {
+            "id": 489782,
+            "tag": "repose"
+          },
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 198608,
+    "tournamentName": "UB Smash Ultimate Doubles Spring 2020 #1",
+    "slug": "tournament/ub-smash-ultimate-doubles-spring-2020-1",
+    "startAt": 1582158600,
+    "numAttendees": 46,
+    "eventId": 449772,
+    "eventName": "Ultimate Doubles",
+    "numEntrants": 23,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-ultimate-doubles-spring-2020-1/event/ultimate-doubles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Soma / Kabayeezy",
+        "players": [
+          {
+            "id": 1256099,
+            "tag": "Kabayeezy"
+          },
+          {
+            "id": 609079,
+            "tag": "punkstar"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "SwimmingBird / Metro Shroomin'",
+        "players": [
+          {
+            "id": 211883,
+            "tag": "SwimmingBird"
+          },
+          {
+            "id": 614023,
+            "tag": "Metro Shroomin'"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Couch / bonejingles",
+        "players": [
+          {
+            "id": 1388058,
+            "tag": "Couch"
+          },
+          {
+            "id": 1355220,
+            "tag": "bonejingles"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Gravity / TP",
+        "players": [
+          {
+            "id": 1523908,
+            "tag": "Gravity"
+          },
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 269737,
+    "tournamentName": "UB Smash Winter 2021 ONLINE #5 (DOUBLES EDITION)",
+    "slug": "tournament/ub-smash-winter-2021-online-5-doubles-edition",
+    "startAt": 1612400400,
+    "numAttendees": 6,
+    "eventId": 550745,
+    "eventName": "Ultimate DOUBLES",
+    "numEntrants": 3,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-winter-2021-online-5-doubles-edition/event/ultimate-doubles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Me1251 / TP",
+        "players": [
+          {
+            "id": 1023661,
+            "tag": "Me"
+          },
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "funny / Moshe",
+        "players": [
+          {
+            "id": 232362,
+            "tag": "funny"
+          },
+          {
+            "id": 1513553,
+            "tag": "Moshe"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Dionysian / LoopZoop",
+        "players": [
+          {
+            "id": 1645287,
+            "tag": "Dionysian"
+          },
+          {
+            "id": 1262207,
+            "tag": "LoopZoop"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 280942,
+    "tournamentName": "UB Smash Winter 2021 ONLINE #12",
+    "slug": "tournament/ub-smash-winter-2021-online-12",
+    "startAt": 1617235140,
+    "numAttendees": 8,
+    "eventId": 565324,
+    "eventName": "Alpharad's Casual Invitational",
+    "numEntrants": 8,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-winter-2021-online-12/event/alpharad-s-casual-invitational",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "MOB | Chrininja",
+        "players": [
+          {
+            "id": 155986,
+            "tag": "Chrin"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Gravity",
+        "players": [
+          {
+            "id": 1523908,
+            "tag": "Gravity"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "smol",
+        "players": [
+          {
+            "id": 1422089,
+            "tag": "smolishly"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Vibin | Jboss",
+        "players": [
+          {
+            "id": 490956,
+            "tag": "Jboss"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 283284,
+    "tournamentName": "UB Smash Winter 2021 ONLINE #13",
+    "slug": "tournament/ub-smash-winter-2021-online-13",
+    "startAt": 1618444740,
+    "numAttendees": 3,
+    "eventId": 568541,
+    "eventName": "Amiibo Singles",
+    "numEntrants": 3,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-winter-2021-online-13/event/amiibo-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Prismech",
+        "players": [
+          {
+            "id": 2249337,
+            "tag": "Prismech"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Jboss",
+        "players": [
+          {
+            "id": 490956,
+            "tag": "Jboss"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Thepolishshibe",
+        "players": [
+          {
+            "id": 1934240,
+            "tag": "Thepolishshibe"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 529013,
+    "tournamentName": "UB Smash Club #16 Fall 2022 (Offline)",
+    "slug": "tournament/ub-smash-club-16-fall-2022-offline",
+    "startAt": 1678320000,
+    "numAttendees": 22,
+    "eventId": 873840,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 20,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-16-fall-2022-offline/event/ultimate-singles",
+    "standings": []
+  },
+  {
+    "tournamentId": 535295,
+    "tournamentName": "UB Smash Club #18 Fall Semester (Offline)",
+    "slug": "tournament/ub-smash-club-18-fall-semester-offline",
+    "startAt": 1680130800,
+    "numAttendees": 27,
+    "eventId": 885513,
+    "eventName": "Ultimate Doubles",
+    "numEntrants": 13,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-18-fall-semester-offline/event/ultimate-doubles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "SN / PolarChan",
+        "players": [
+          {
+            "id": 45894,
+            "tag": "$N"
+          },
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "CSS / Metro Shroomin'",
+        "players": [
+          {
+            "id": 614023,
+            "tag": "Metro Shroomin'"
+          },
+          {
+            "id": 2874224,
+            "tag": "CSS"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Light / Drip",
+        "players": [
+          {
+            "id": 52334,
+            "tag": "Light"
+          },
+          {
+            "id": 1210907,
+            "tag": "Drip"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "C / MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          },
+          {
+            "id": 2649169,
+            "tag": "C"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 539946,
+    "tournamentName": "UB Smash Club #20 (Offline)",
+    "slug": "tournament/ub-smash-club-20-offline",
+    "startAt": 1681340400,
+    "numAttendees": 30,
+    "eventId": 893871,
+    "eventName": "Ultimate Squad Strike",
+    "numEntrants": 30,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-20-offline/event/ultimate-squad-strike",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "716 | Kabayeezy",
+        "players": [
+          {
+            "id": 1256099,
+            "tag": "Kabayeezy"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "716 | Interstellar",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Francesco",
+        "players": [
+          {
+            "id": 1643987,
+            "tag": "Francesco"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "MBS | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 544372,
+    "tournamentName": "UB Smash Club #22 - Anything Goes",
+    "slug": "tournament/ub-smash-club-22-anything-goes",
+    "startAt": 1682550000,
+    "numAttendees": 24,
+    "eventId": 901969,
+    "eventName": "Ultimate Singles - Gentleman to Anything",
+    "numEntrants": 23,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-22-anything-goes/event/ultimate-singles-gentleman-to-anything",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Free Agent | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "astra",
+        "players": [
+          {
+            "id": 2994579,
+            "tag": "astra"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Playmaker",
+        "players": [
+          {
+            "id": 2025333,
+            "tag": "Playmaker"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 548736,
+    "tournamentName": "UB Smash Club Arcadian",
+    "slug": "tournament/ub-smash-club-arcadian",
+    "startAt": 1683759600,
+    "numAttendees": 39,
+    "eventId": 910100,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 39,
+    "game": "Ultimate",
+    "eventSlug": "tournament/ub-smash-club-arcadian/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Clibs",
+        "players": [
+          {
+            "id": 1055253,
+            "tag": "Clibs"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "DNY | Dumbboard",
+        "players": [
+          {
+            "id": 1306717,
+            "tag": "Dumbboard"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -6329,5 +6329,179 @@
       }
     ],
     "meleeCheckedAt": 1792835345
+  },
+  {
+    "tournamentId": 609537,
+    "eventIds": [
+      1021903
+    ],
+    "events": [
+      "Ultimate Singles"
+    ],
+    "entrants": [
+      {
+        "name": "FireWolf",
+        "players": [
+          {
+            "id": 3736762,
+            "tag": "FireWolf"
+          }
+        ]
+      },
+      {
+        "name": "DougDimmadome",
+        "players": [
+          {
+            "id": 3736761,
+            "tag": "DougDimmadome"
+          }
+        ]
+      },
+      {
+        "name": "MBS | Drip",
+        "players": [
+          {
+            "id": 1210907,
+            "tag": "Drip"
+          }
+        ]
+      },
+      {
+        "name": "MBS | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "name": "Budokai",
+        "players": [
+          {
+            "id": 2343948,
+            "tag": "GokusBigLeftToe"
+          }
+        ]
+      },
+      {
+        "name": "Brockport | Gmoney",
+        "players": [
+          {
+            "id": 3736540,
+            "tag": "Gmoney"
+          }
+        ]
+      },
+      {
+        "name": "Weebson",
+        "players": [
+          {
+            "id": 3736539,
+            "tag": "Weebson"
+          }
+        ]
+      },
+      {
+        "name": "Scoutsk14",
+        "players": [
+          {
+            "id": 3736538,
+            "tag": "Scoutsk14"
+          }
+        ]
+      },
+      {
+        "name": "Brockport | jellomagby",
+        "players": [
+          {
+            "id": 3736537,
+            "tag": "jellomagby"
+          }
+        ]
+      },
+      {
+        "name": "Brockport | Dan 2 | Salt",
+        "players": [
+          {
+            "id": 1619956,
+            "tag": ";)"
+          }
+        ]
+      },
+      {
+        "name": "DanCar",
+        "players": [
+          {
+            "id": 3736496,
+            "tag": "DanCar"
+          }
+        ]
+      },
+      {
+        "name": "716 | Fresh",
+        "players": [
+          {
+            "id": 271875,
+            "tag": "Fresh"
+          }
+        ]
+      },
+      {
+        "name": "felix",
+        "players": [
+          {
+            "id": 1256236,
+            "tag": "felix"
+          }
+        ]
+      },
+      {
+        "name": "716 | AnneHathawayFan",
+        "players": [
+          {
+            "id": 2982999,
+            "tag": "GetPlucked"
+          }
+        ]
+      },
+      {
+        "name": "MysticArts",
+        "players": [
+          {
+            "id": 2463667,
+            "tag": "MysticArts"
+          }
+        ]
+      },
+      {
+        "name": "DBQ | ~NEOS~",
+        "players": [
+          {
+            "id": 1788561,
+            "tag": "~NEOS~"
+          }
+        ]
+      },
+      {
+        "name": "C",
+        "players": [
+          {
+            "id": 2649169,
+            "tag": "C"
+          }
+        ]
+      },
+      {
+        "name": "Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      }
+    ],
+    "meleeCheckedAt": 1793555575
   }
 ]

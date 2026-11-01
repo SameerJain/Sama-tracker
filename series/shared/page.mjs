@@ -20,8 +20,6 @@ export const CSS = [
   '.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}',
   '.toggles{font-size:13px;margin:6px 0}',
   '.toggles label{margin-right:12px;white-space:nowrap}',
-  '.weektoggle{font-size:14px;margin:8px 0}',
-  '.weektoggle a{margin-right:8px}',
   'nav{font-size:14px;margin:8px 0;display:flex;flex-wrap:wrap;column-gap:12px}',
   'nav a{margin-right:12px}',
   '.pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;color:#fff;white-space:nowrap}',
@@ -48,7 +46,7 @@ export const CSS = [
   'body{box-sizing:border-box;max-width:1308px;padding-left:208px}',
   'body.nav-hidden{padding-left:16px}',
   '#toolbar{left:max(10px,calc(50% - 646px))}',
-  'nav.side{flex-direction:column;position:fixed;left:max(8px,calc(50% - 646px));top:110px;width:150px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}',
+  'nav.side{flex-direction:column;position:fixed;left:max(8px,calc(50% - 646px));top:56px;width:150px;max-height:calc(100vh - 72px);overflow:hidden auto;box-sizing:border-box;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}',
   'nav.side a{display:block;margin:0 0 8px}',
   '}',
   '@media(max-width:640px){',
@@ -102,6 +100,19 @@ export function filterInput(id, tableId, placeholder) {
   return `<p class="filterrow"><input class="tablefilter" id="${id}" data-table="${tableId}" type="search" placeholder="${esc(placeholder)}" aria-label="${esc(placeholder)}"></p>`;
 }
 
+// the side menu marks the card being read
+export const CLIENT_JS_NAV = `if ('IntersectionObserver' in window) {
+  const links = new Map([...document.querySelectorAll('nav.side a')].map((a) => [a.getAttribute('href').slice(1), a]));
+  const watcher = new IntersectionObserver((seen) => {
+    for (const entry of seen) {
+      if (!entry.isIntersecting) continue;
+      links.forEach((a) => a.classList.remove('active'));
+      links.get(entry.target.id)?.classList.add('active');
+    }
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  document.querySelectorAll('.card[id]').forEach((c) => watcher.observe(c));
+}`;
+
 export const pageFooter = (built, rangeText, dataPath = 'data') =>
   `<footer class="pagefoot">Built ${esc(built)} · ${esc(rangeText)} · raw numbers in <code>${esc(dataPath)}/</code> (JSON + CSV)</footer>`;
 
@@ -109,7 +120,38 @@ export const pageFooter = (built, rangeText, dataPath = 'data') =>
 // charts swap to a compact svg and low-value columns drop. the matchup matrix is the one thing left
 // to scroll sideways
 export const CSS_EXTRA = [
-  '.series-switch{font-size:14px;margin:2px 0 0}',
+  '.series-switch{font-size:13px;margin:6px 0 0;color:#888}',
+  '.pagehead h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:30px;line-height:1.2;margin:8px 0 4px}',
+  '.lede{font-size:15px;margin:0;color:#666}',
+  'body.dark .lede{color:#aaa}',
+  '.viewswitch{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:14px 0}',
+  '.viewrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 8px}',
+  '.viewlabel{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#888;width:56px;flex:none}',
+  '.viewseg{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 auto}',
+  '.viewseg a,.viewseg span{display:block;font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:6px;color:var(--fg);text-decoration:none;line-height:1.25}',
+  '.viewseg a:hover{border-color:#4c78a8;background:var(--head)}',
+  '.viewseg .on{background:#4c78a8;border-color:#4c78a8;color:#fff;font-weight:600}',
+  '.viewseg small{display:block;font-size:11px;font-weight:400}',
+  '.viewseg .on small{color:#e6edf5}',
+  '.viewtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin:12px 0 8px}',
+  '.viewtile{border:1px solid var(--line);border-radius:6px;padding:6px 10px;min-width:0}',
+  '.viewtile span{display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#888}',
+  '.viewtile b{display:block;font-size:15px;overflow-wrap:anywhere}',
+  '.viewnote{font-size:14px;margin:8px 0 4px}',
+  '.sectionhead{font-family:Georgia,"Times New Roman",serif;font-size:21px;margin:28px 0 -4px;padding-bottom:4px;border-bottom:2px solid var(--line)}',
+  '.navhead{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#888;margin:10px 0 6px}',
+  'nav.side a.active{font-weight:700;color:#4c78a8}',
+  '.navnow{font-size:12px;line-height:1.3;padding-bottom:8px;border-bottom:1px solid var(--line);color:var(--fg);text-decoration:none}',
+  '.navnow small{display:block;font-size:10px;letter-spacing:.06em;text-transform:uppercase}',
+  '.twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 24px}',
+  'ul.plain{margin:6px 0;padding-left:18px;font-size:14px}',
+  'ul.plain li{margin:0 0 5px}',
+  '.swatch{display:inline-block;width:10px;height:10px;border-radius:2px}',
+  '.playbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:8px 0;font-size:13px}',
+  '#runs-play{font:inherit;font-size:13px;padding:5px 16px;border:1px solid #f58518;border-radius:6px;background:#f58518;color:#fff;font-weight:600;cursor:pointer}',
+  '#runs-slider{flex:1 1 180px;min-width:120px}',
+  '#runs-now{flex:1 1 100%;min-height:1.4em}',
+  '.resetflag{display:inline-block;padding:0 8px;border-radius:10px;background:#e45756;color:#fff;font-size:12px;font-weight:600}',
   '.hub-link{font-weight:bold}',
   'footer.pagefoot{font-size:12px;color:#888;margin:24px 0 8px}',
   '.filterrow{margin:6px 0}',
@@ -144,6 +186,10 @@ export const CSS_EXTRA = [
     '#toolbar{position:static;display:flex;gap:6px;margin:0 0 4px}',
     'nav.side{display:flex;gap:4px;overflow-x:auto;padding-bottom:6px}',
     'nav.side a{white-space:nowrap}',
+    '.navhead,.navnow{display:none}',
+    '.pagehead h1{font-size:23px}',
+    '.viewlabel{width:100%}',
+    '.sectionhead{font-size:19px;margin:20px 0 -2px}',
     '.card{padding:10px;margin:12px 0}',
     'table{font-size:12px}',
     'th,td{padding:3px 6px}',
@@ -343,7 +389,7 @@ document.querySelectorAll('svg .hit').forEach((el) => {
 });
 // dark mode
 const darkBtn = document.getElementById('darkbtn');
-const setDark = (on) => { document.body.classList.toggle('dark', on); darkBtn.textContent = on ? '☀️ light' : '🌙 dark'; try { localStorage.setItem('dark', on ? '1' : '0'); } catch (e) {} };
+const setDark = (on) => { document.body.classList.toggle('dark', on); darkBtn.textContent = on ? 'Light' : 'Dark'; try { localStorage.setItem('dark', on ? '1' : '0'); } catch (e) {} };
 try { if (localStorage.getItem('dark') === '1') setDark(true); } catch (e) {}
 darkBtn.onclick = () => setDark(!document.body.classList.contains('dark'));
 // sidebar show/hide

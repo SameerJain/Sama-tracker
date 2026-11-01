@@ -468,10 +468,10 @@ export function headToHeadSets(sets) {
   }).sort((a, b) => b.sets - a.sets || (b.aGames + b.bGames) - (a.aGames + a.bGames) || (b.last ?? 0) - (a.last ?? 0));
 }
 
-const standingId = (p) => (p.players?.[0]?.id != null ? String(p.players[0].id) : 'name:' + p.name);
-const standingTag = (p) => p.players?.[0]?.tag ?? p.name;
+export const standingId = (p) => (p.players?.[0]?.id != null ? String(p.players[0].id) : 'name:' + p.name);
+export const standingTag = (p) => p.players?.[0]?.tag ?? p.name;
 // every player id on one entrant list, with the tag they entered under
-function entrantIds(row) {
+export function entrantIds(row) {
   const ids = new Map();
   for (const e of row.entrants ?? []) for (const p of e.players ?? []) {
     const pid = p.id != null ? String(p.id) : 'name:' + (e.name ?? p.tag);

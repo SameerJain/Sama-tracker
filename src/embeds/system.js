@@ -112,7 +112,7 @@ export function dataPages() {
   const lines = [
     t('**Samatracker** · [Player lookup, recent results and Slippi ranks](https://samatracker.vercel.app)'),
     t('**Monday Night SmashBall** · [Data analysis](https://monday-night-smashball.vercel.app)'),
-    t('**UB Smash Royale** · [Data analysis](https://ub-smash-royale.vercel.app)'),
+    t('**University at Buffalo Smash** · [History and data analysis](https://ub-smash.vercel.app)'),
     '',
     t('-# Every tournament in each series: attendance over time, biggest crowds, winners, who came to the most nights, Ultimate or Melee, and characters reported on start.gg'),
   ];

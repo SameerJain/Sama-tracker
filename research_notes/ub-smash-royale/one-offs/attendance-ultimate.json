@@ -1,0 +1,1823 @@
+[
+  {
+    "eventId": 513796,
+    "tournamentId": 241105,
+    "entrants": [
+      {
+        "name": "chuddy",
+        "players": [
+          {
+            "id": 1924976,
+            "tag": "chuddy"
+          }
+        ]
+      },
+      {
+        "name": "LoopZoop",
+        "players": [
+          {
+            "id": 1262207,
+            "tag": "LoopZoop"
+          }
+        ]
+      },
+      {
+        "name": "Hey look its | Jacob Belyea",
+        "players": [
+          {
+            "id": 2003333,
+            "tag": "Jacob Belyea"
+          }
+        ]
+      },
+      {
+        "name": "UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "name": "Connor",
+        "players": [
+          {
+            "id": 2003294,
+            "tag": "Connor"
+          }
+        ]
+      },
+      {
+        "name": "ankle",
+        "players": [
+          {
+            "id": 871764,
+            "tag": "ankle"
+          }
+        ]
+      },
+      {
+        "name": "Tony",
+        "players": [
+          {
+            "id": 2003245,
+            "tag": "Tony"
+          }
+        ]
+      },
+      {
+        "name": "Zeyb",
+        "players": [
+          {
+            "id": 2003191,
+            "tag": "Zeyb"
+          }
+        ]
+      },
+      {
+        "name": "King David",
+        "players": [
+          {
+            "id": 1075630,
+            "tag": "King David"
+          }
+        ]
+      },
+      {
+        "name": "rats | Dionysian",
+        "players": [
+          {
+            "id": 1645287,
+            "tag": "Dionysian"
+          }
+        ]
+      },
+      {
+        "name": "KingKirb64",
+        "players": [
+          {
+            "id": 1504469,
+            "tag": "KingKirb64"
+          }
+        ]
+      },
+      {
+        "name": "TP",
+        "players": [
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      },
+      {
+        "name": "funny",
+        "players": [
+          {
+            "id": 232362,
+            "tag": "funny"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "eventId": 555794,
+    "tournamentId": 273664,
+    "entrants": [
+      {
+        "name": "LzR | Teridax",
+        "players": [
+          {
+            "id": 213184,
+            "tag": "Teridax"
+          }
+        ]
+      },
+      {
+        "name": "SassyFlygon",
+        "players": [
+          {
+            "id": 171589,
+            "tag": "SassyFlygon"
+          }
+        ]
+      },
+      {
+        "name": "3H | AKFirez",
+        "players": [
+          {
+            "id": 1112983,
+            "tag": "AKFirez"
+          }
+        ]
+      },
+      {
+        "name": "Free Agent | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "name": "Game for Thought",
+        "players": [
+          {
+            "id": 1424299,
+            "tag": "Galeboss"
+          }
+        ]
+      },
+      {
+        "name": "TF | 3H | Explodypan",
+        "players": [
+          {
+            "id": 1545250,
+            "tag": "Explodypan"
+          }
+        ]
+      },
+      {
+        "name": "Crimson Jim",
+        "players": [
+          {
+            "id": 1102920,
+            "tag": "Crimson Jim"
+          }
+        ]
+      },
+      {
+        "name": "TP",
+        "players": [
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      },
+      {
+        "name": "DemocraticRepublicofKong",
+        "players": [
+          {
+            "id": 2206622,
+            "tag": "DemocraticRepublicofKong"
+          }
+        ]
+      },
+      {
+        "name": "Jayblasé",
+        "players": [
+          {
+            "id": 2198459,
+            "tag": "Moses"
+          }
+        ]
+      },
+      {
+        "name": "E-Raw",
+        "players": [
+          {
+            "id": 1976357,
+            "tag": "E-Dog"
+          }
+        ]
+      },
+      {
+        "name": "Kendosense651",
+        "players": [
+          {
+            "id": 2196737,
+            "tag": "Kendosense651"
+          }
+        ]
+      },
+      {
+        "name": "jake",
+        "players": [
+          {
+            "id": 1891889,
+            "tag": "jake"
+          }
+        ]
+      },
+      {
+        "name": "Mzayas",
+        "players": [
+          {
+            "id": 2197738,
+            "tag": "Mzayas"
+          }
+        ]
+      },
+      {
+        "name": "KapKaboomz",
+        "players": [
+          {
+            "id": 1282503,
+            "tag": "KapKaboomz"
+          }
+        ]
+      },
+      {
+        "name": "Bachatapapi",
+        "players": [
+          {
+            "id": 2197736,
+            "tag": "Bachatapapi"
+          }
+        ]
+      },
+      {
+        "name": "Orange",
+        "players": [
+          {
+            "id": 2197770,
+            "tag": "Orange"
+          }
+        ]
+      },
+      {
+        "name": "EnL | winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "name": "DeeDot",
+        "players": [
+          {
+            "id": 2197843,
+            "tag": "DeeDot"
+          }
+        ]
+      },
+      {
+        "name": "Afoknas",
+        "players": [
+          {
+            "id": 2197822,
+            "tag": "Afoknas"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "eventId": 647110,
+    "tournamentId": 332338,
+    "entrants": [
+      {
+        "name": "Drip",
+        "players": [
+          {
+            "id": 1210907,
+            "tag": "Drip"
+          }
+        ]
+      },
+      {
+        "name": "GrayGhost110",
+        "players": [
+          {
+            "id": 2427518,
+            "tag": "GrayGhost110"
+          }
+        ]
+      },
+      {
+        "name": "Ion",
+        "players": [
+          {
+            "id": 2531908,
+            "tag": "Ion"
+          }
+        ]
+      },
+      {
+        "name": "Rust",
+        "players": [
+          {
+            "id": 2531906,
+            "tag": "Rust"
+          }
+        ]
+      },
+      {
+        "name": "Ali",
+        "players": [
+          {
+            "id": 1065453,
+            "tag": "Ali"
+          }
+        ]
+      },
+      {
+        "name": "Gravity",
+        "players": [
+          {
+            "id": 1523908,
+            "tag": "Gravity"
+          }
+        ]
+      },
+      {
+        "name": "Broccoli",
+        "players": [
+          {
+            "id": 2531867,
+            "tag": "Broccoli"
+          }
+        ]
+      },
+      {
+        "name": "Asher",
+        "players": [
+          {
+            "id": 213567,
+            "tag": "Asher"
+          }
+        ]
+      },
+      {
+        "name": "krishna",
+        "players": [
+          {
+            "id": 2531854,
+            "tag": "krishna"
+          }
+        ]
+      },
+      {
+        "name": "LoopZoop",
+        "players": [
+          {
+            "id": 1262207,
+            "tag": "LoopZoop"
+          }
+        ]
+      },
+      {
+        "name": "SaschaNova",
+        "players": [
+          {
+            "id": 1513480,
+            "tag": "SaschaNova"
+          }
+        ]
+      },
+      {
+        "name": "DIO",
+        "players": [
+          {
+            "id": 1706307,
+            "tag": "DIO"
+          }
+        ]
+      },
+      {
+        "name": "jetpackzombie",
+        "players": [
+          {
+            "id": 1793088,
+            "tag": "jetpackzombie"
+          }
+        ]
+      },
+      {
+        "name": "rats | Dionysian",
+        "players": [
+          {
+            "id": 1645287,
+            "tag": "Dionysian"
+          }
+        ]
+      },
+      {
+        "name": "flipflop",
+        "players": [
+          {
+            "id": 1393083,
+            "tag": "flipflop"
+          }
+        ]
+      },
+      {
+        "name": "Crimson Jim",
+        "players": [
+          {
+            "id": 1102920,
+            "tag": "Crimson Jim"
+          }
+        ]
+      },
+      {
+        "name": "16bit",
+        "players": [
+          {
+            "id": 391675,
+            "tag": "16bit"
+          }
+        ]
+      },
+      {
+        "name": "Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      },
+      {
+        "name": "MODERNA | Unicyclist Ryan",
+        "players": [
+          {
+            "id": 1504451,
+            "tag": "Unicyclist Ryan"
+          }
+        ]
+      },
+      {
+        "name": "Afunnyname",
+        "players": [
+          {
+            "id": 2434059,
+            "tag": "Afunnyname"
+          }
+        ]
+      },
+      {
+        "name": "GamingGhost",
+        "players": [
+          {
+            "id": 2434132,
+            "tag": "GamingGhost"
+          }
+        ]
+      },
+      {
+        "name": "Afoknas",
+        "players": [
+          {
+            "id": 2197822,
+            "tag": "Afoknas"
+          }
+        ]
+      },
+      {
+        "name": "Fishy",
+        "players": [
+          {
+            "id": 2529776,
+            "tag": "Fishy"
+          }
+        ]
+      },
+      {
+        "name": "TP",
+        "players": [
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      },
+      {
+        "name": "Mr.Mudkip",
+        "players": [
+          {
+            "id": 793599,
+            "tag": "Mr.Mudkip"
+          }
+        ]
+      },
+      {
+        "name": "Jummy",
+        "players": [
+          {
+            "id": 2463256,
+            "tag": "StummyTroubles"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "eventId": 696933,
+    "tournamentId": 430281,
+    "entrants": [
+      {
+        "name": "Anthony",
+        "players": [
+          {
+            "id": 2719125,
+            "tag": "Anthony"
+          }
+        ]
+      },
+      {
+        "name": "716 | Kabayeezy",
+        "players": [
+          {
+            "id": 1256099,
+            "tag": "Kabayeezy"
+          }
+        ]
+      },
+      {
+        "name": "Kelp",
+        "players": [
+          {
+            "id": 2719112,
+            "tag": "Kelp"
+          }
+        ]
+      },
+      {
+        "name": "Guy",
+        "players": [
+          {
+            "id": 2719111,
+            "tag": "Guy"
+          }
+        ]
+      },
+      {
+        "name": "Deez",
+        "players": [
+          {
+            "id": 1643987,
+            "tag": "Francesco"
+          }
+        ]
+      },
+      {
+        "name": "DIO",
+        "players": [
+          {
+            "id": 1706307,
+            "tag": "DIO"
+          }
+        ]
+      },
+      {
+        "name": "adarsh100",
+        "players": [
+          {
+            "id": 2714292,
+            "tag": "adarsh100"
+          }
+        ]
+      },
+      {
+        "name": "MikolRising",
+        "players": [
+          {
+            "id": 2173518,
+            "tag": "MikolRising"
+          }
+        ]
+      },
+      {
+        "name": "A Fly",
+        "players": [
+          {
+            "id": 1831044,
+            "tag": "A Fly"
+          }
+        ]
+      },
+      {
+        "name": "Mr.Mudkip",
+        "players": [
+          {
+            "id": 793599,
+            "tag": "Mr.Mudkip"
+          }
+        ]
+      },
+      {
+        "name": "jobiawn",
+        "players": [
+          {
+            "id": 2670732,
+            "tag": "jobiawn"
+          }
+        ]
+      },
+      {
+        "name": "Nate",
+        "players": [
+          {
+            "id": 978515,
+            "tag": "Pinhead Larry"
+          }
+        ]
+      },
+      {
+        "name": "Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      },
+      {
+        "name": "DJ Sean",
+        "players": [
+          {
+            "id": 1803603,
+            "tag": "BlxckGnarly"
+          }
+        ]
+      },
+      {
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "eventId": 702229,
+    "tournamentId": 433364,
+    "entrants": [
+      {
+        "name": "Mucilchirl",
+        "players": [
+          {
+            "id": 2727218,
+            "tag": "Mucilchirl"
+          }
+        ]
+      },
+      {
+        "name": "SaschaNova",
+        "players": [
+          {
+            "id": 1513480,
+            "tag": "SaschaNova"
+          }
+        ]
+      },
+      {
+        "name": "Asher",
+        "players": [
+          {
+            "id": 213567,
+            "tag": "Asher"
+          }
+        ]
+      },
+      {
+        "name": "WillMan",
+        "players": [
+          {
+            "id": 2727199,
+            "tag": "WillMan"
+          }
+        ]
+      },
+      {
+        "name": "BrolicPump",
+        "players": [
+          {
+            "id": 2727197,
+            "tag": "BrolicPump"
+          }
+        ]
+      },
+      {
+        "name": "Qhrono",
+        "players": [
+          {
+            "id": 1756477,
+            "tag": "Qhrono"
+          }
+        ]
+      },
+      {
+        "name": "Unduckable",
+        "players": [
+          {
+            "id": 2727195,
+            "tag": "Unduckable"
+          }
+        ]
+      },
+      {
+        "name": "eP",
+        "players": [
+          {
+            "id": 2727186,
+            "tag": "eP"
+          }
+        ]
+      },
+      {
+        "name": "XeKyo",
+        "players": [
+          {
+            "id": 2727177,
+            "tag": "XeKyo"
+          }
+        ]
+      },
+      {
+        "name": "Drip",
+        "players": [
+          {
+            "id": 1210907,
+            "tag": "Drip"
+          }
+        ]
+      },
+      {
+        "name": "Coy Phish",
+        "players": [
+          {
+            "id": 2727169,
+            "tag": "Coy Phish"
+          }
+        ]
+      },
+      {
+        "name": "Danger",
+        "players": [
+          {
+            "id": 2727168,
+            "tag": "Danger"
+          }
+        ]
+      },
+      {
+        "name": "Rinn",
+        "players": [
+          {
+            "id": 1428061,
+            "tag": "Rinn"
+          }
+        ]
+      },
+      {
+        "name": "Burns",
+        "players": [
+          {
+            "id": 2727161,
+            "tag": "Burns"
+          }
+        ]
+      },
+      {
+        "name": "Shimire",
+        "players": [
+          {
+            "id": 135987,
+            "tag": "SHIMIRE"
+          }
+        ]
+      },
+      {
+        "name": "phoamy",
+        "players": [
+          {
+            "id": 2727139,
+            "tag": "phoamy"
+          }
+        ]
+      },
+      {
+        "name": "Johnny2x4",
+        "players": [
+          {
+            "id": 2727137,
+            "tag": "Johnny2x4"
+          }
+        ]
+      },
+      {
+        "name": "MasterBlaster",
+        "players": [
+          {
+            "id": 2727136,
+            "tag": "MasterBlaster"
+          }
+        ]
+      },
+      {
+        "name": "Rocode",
+        "players": [
+          {
+            "id": 2727135,
+            "tag": "Rocode"
+          }
+        ]
+      },
+      {
+        "name": "flipflop",
+        "players": [
+          {
+            "id": 1393083,
+            "tag": "flipflop"
+          }
+        ]
+      },
+      {
+        "name": "Hannah",
+        "players": [
+          {
+            "id": 2727131,
+            "tag": "Hannah"
+          }
+        ]
+      },
+      {
+        "name": "K.O.",
+        "players": [
+          {
+            "id": 2727129,
+            "tag": "K.O."
+          }
+        ]
+      },
+      {
+        "name": "Pepsi Man",
+        "players": [
+          {
+            "id": 2727127,
+            "tag": "Pepsi Man"
+          }
+        ]
+      },
+      {
+        "name": "i miss her",
+        "players": [
+          {
+            "id": 496484,
+            "tag": "THE HEAD RIPPEROFFER"
+          }
+        ]
+      },
+      {
+        "name": "DIO",
+        "players": [
+          {
+            "id": 1706307,
+            "tag": "DIO"
+          }
+        ]
+      },
+      {
+        "name": "C",
+        "players": [
+          {
+            "id": 2649169,
+            "tag": "C"
+          }
+        ]
+      },
+      {
+        "name": "jobiawn",
+        "players": [
+          {
+            "id": 2670732,
+            "tag": "jobiawn"
+          }
+        ]
+      },
+      {
+        "name": "Francesco",
+        "players": [
+          {
+            "id": 1643987,
+            "tag": "Francesco"
+          }
+        ]
+      },
+      {
+        "name": "MikolRising",
+        "players": [
+          {
+            "id": 2173518,
+            "tag": "MikolRising"
+          }
+        ]
+      },
+      {
+        "name": "A Fly",
+        "players": [
+          {
+            "id": 1831044,
+            "tag": "A Fly"
+          }
+        ]
+      },
+      {
+        "name": "LB | Riiiiii",
+        "players": [
+          {
+            "id": 990260,
+            "tag": "Riiiiii"
+          }
+        ]
+      },
+      {
+        "name": "SK | Marwan",
+        "players": [
+          {
+            "id": 2015101,
+            "tag": "Marwan"
+          }
+        ]
+      },
+      {
+        "name": "Kilekion",
+        "players": [
+          {
+            "id": 1988516,
+            "tag": "Quetzka"
+          }
+        ]
+      },
+      {
+        "name": "DJOheb",
+        "players": [
+          {
+            "id": 2266420,
+            "tag": "DJOheb"
+          }
+        ]
+      },
+      {
+        "name": "DJ Sean",
+        "players": [
+          {
+            "id": 1803603,
+            "tag": "BlxckGnarly"
+          }
+        ]
+      },
+      {
+        "name": "Mr.Mudkip",
+        "players": [
+          {
+            "id": 793599,
+            "tag": "Mr.Mudkip"
+          }
+        ]
+      },
+      {
+        "name": "Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      },
+      {
+        "name": "Tibarn",
+        "players": [
+          {
+            "id": 989935,
+            "tag": "Tibarn"
+          }
+        ]
+      },
+      {
+        "name": "TP",
+        "players": [
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "eventId": 816004,
+    "tournamentId": 497205,
+    "entrants": [
+      {
+        "name": "SAI",
+        "players": [
+          {
+            "id": 3123208,
+            "tag": "SAI"
+          }
+        ]
+      },
+      {
+        "name": "Ben",
+        "players": [
+          {
+            "id": 3123110,
+            "tag": "Ben"
+          }
+        ]
+      },
+      {
+        "name": "Pseidopathos",
+        "players": [
+          {
+            "id": 3007020,
+            "tag": "Pseidopathos"
+          }
+        ]
+      },
+      {
+        "name": "MBS | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "name": "C",
+        "players": [
+          {
+            "id": 2649169,
+            "tag": "C"
+          }
+        ]
+      },
+      {
+        "name": "Top_Tier_Bunzo",
+        "players": [
+          {
+            "id": 2343948,
+            "tag": "GokusBigLeftToe"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "eventId": 888866,
+    "tournamentId": 537228,
+    "entrants": [
+      {
+        "name": "716 | Kabayeezy",
+        "players": [
+          {
+            "id": 1256099,
+            "tag": "Kabayeezy"
+          }
+        ]
+      },
+      {
+        "name": "Liyrex",
+        "players": [
+          {
+            "id": 67389,
+            "tag": "Liyrex"
+          }
+        ]
+      },
+      {
+        "name": "TF | 3H | Explodypan",
+        "players": [
+          {
+            "id": 1545250,
+            "tag": "Explodypan"
+          }
+        ]
+      },
+      {
+        "name": "716 | Interstellar",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "name": "Castelia",
+        "players": [
+          {
+            "id": 310229,
+            "tag": "Castelia"
+          }
+        ]
+      },
+      {
+        "name": "Sled",
+        "players": [
+          {
+            "id": 416407,
+            "tag": "Sled"
+          }
+        ]
+      },
+      {
+        "name": "MBS | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "name": "Francesco",
+        "players": [
+          {
+            "id": 1643987,
+            "tag": "Francesco"
+          }
+        ]
+      },
+      {
+        "name": "UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "name": "TTD | SN",
+        "players": [
+          {
+            "id": 45894,
+            "tag": "$N"
+          }
+        ]
+      },
+      {
+        "name": "BG | Spyro",
+        "players": [
+          {
+            "id": 752946,
+            "tag": "Spyro"
+          }
+        ]
+      },
+      {
+        "name": "Clibs",
+        "players": [
+          {
+            "id": 1055253,
+            "tag": "Clibs"
+          }
+        ]
+      },
+      {
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "name": "THE HEAD RIPPEROFFER",
+        "players": [
+          {
+            "id": 496484,
+            "tag": "THE HEAD RIPPEROFFER"
+          }
+        ]
+      },
+      {
+        "name": "TP",
+        "players": [
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      },
+      {
+        "name": "flipflop",
+        "players": [
+          {
+            "id": 1393083,
+            "tag": "flipflop"
+          }
+        ]
+      },
+      {
+        "name": "BlxckGnarly",
+        "players": [
+          {
+            "id": 1803603,
+            "tag": "BlxckGnarly"
+          }
+        ]
+      },
+      {
+        "name": "Samatron",
+        "players": [
+          {
+            "id": 1176894,
+            "tag": "Samatron"
+          }
+        ]
+      },
+      {
+        "name": "716 | Zambo",
+        "players": [
+          {
+            "id": 181296,
+            "tag": "Zambo"
+          }
+        ]
+      },
+      {
+        "name": "Mr.Mudkip",
+        "players": [
+          {
+            "id": 793599,
+            "tag": "Mr.Mudkip"
+          }
+        ]
+      },
+      {
+        "name": "DNY | Scrimblo",
+        "players": [
+          {
+            "id": 2348185,
+            "tag": "Drew"
+          }
+        ]
+      },
+      {
+        "name": "GrayGhost110",
+        "players": [
+          {
+            "id": 2427518,
+            "tag": "GrayGhost110"
+          }
+        ]
+      },
+      {
+        "name": "Smelvin",
+        "players": [
+          {
+            "id": 2994432,
+            "tag": "Smelvin"
+          }
+        ]
+      },
+      {
+        "name": "Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      },
+      {
+        "name": "Drip",
+        "players": [
+          {
+            "id": 1210907,
+            "tag": "Drip"
+          }
+        ]
+      },
+      {
+        "name": "ZoloftEnjoyer",
+        "players": [
+          {
+            "id": 414895,
+            "tag": "ZoloftEnjoyer"
+          }
+        ]
+      },
+      {
+        "name": "bufu",
+        "players": [
+          {
+            "id": 1278911,
+            "tag": "bufu"
+          }
+        ]
+      },
+      {
+        "name": "Dagel",
+        "players": [
+          {
+            "id": 179750,
+            "tag": "Dagel"
+          }
+        ]
+      },
+      {
+        "name": "KingP",
+        "players": [
+          {
+            "id": 1370191,
+            "tag": "KingP"
+          }
+        ]
+      },
+      {
+        "name": "Hoss",
+        "players": [
+          {
+            "id": 1442417,
+            "tag": "Blake DW"
+          }
+        ]
+      },
+      {
+        "name": "King David",
+        "players": [
+          {
+            "id": 1075630,
+            "tag": "King David"
+          }
+        ]
+      },
+      {
+        "name": "UNICYCLE.COM | Unicyclist Ryan",
+        "players": [
+          {
+            "id": 1504451,
+            "tag": "Unicyclist Ryan"
+          }
+        ]
+      },
+      {
+        "name": "C",
+        "players": [
+          {
+            "id": 2649169,
+            "tag": "C"
+          }
+        ]
+      },
+      {
+        "name": "Budokai",
+        "players": [
+          {
+            "id": 2343948,
+            "tag": "GokusBigLeftToe"
+          }
+        ]
+      },
+      {
+        "name": "QBrawl",
+        "players": [
+          {
+            "id": 2899697,
+            "tag": "QBrawl"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "eventId": 1602884,
+    "tournamentId": 901065,
+    "entrants": [
+      {
+        "name": "Johnny Li",
+        "players": [
+          {
+            "id": 5311999,
+            "tag": "Johnny Li"
+          }
+        ]
+      },
+      {
+        "name": "Oscar Ramos Reyes",
+        "players": [
+          {
+            "id": 5311990,
+            "tag": "Oscar Ramos Reyes"
+          }
+        ]
+      },
+      {
+        "name": "Oliver Hernandez",
+        "players": [
+          {
+            "id": 5311962,
+            "tag": "Oliver Hernandez"
+          }
+        ]
+      },
+      {
+        "name": "Felix Bento",
+        "players": [
+          {
+            "id": 5311961,
+            "tag": "Felix Bento"
+          }
+        ]
+      },
+      {
+        "name": "SHPE | Brandon Perez",
+        "players": [
+          {
+            "id": 5311958,
+            "tag": "Brandon Perez"
+          }
+        ]
+      },
+      {
+        "name": "Jaden Schinella",
+        "players": [
+          {
+            "id": 5311798,
+            "tag": "Jaden Schinella"
+          }
+        ]
+      },
+      {
+        "name": "Salim Hadi",
+        "players": [
+          {
+            "id": 5311799,
+            "tag": "Salim Hadi"
+          }
+        ]
+      },
+      {
+        "name": "Justin Gu",
+        "players": [
+          {
+            "id": 5311795,
+            "tag": "Justin Gu"
+          }
+        ]
+      },
+      {
+        "name": "Aaron Pao",
+        "players": [
+          {
+            "id": 5311796,
+            "tag": "Aaron Pao"
+          }
+        ]
+      },
+      {
+        "name": "Isaac Loc",
+        "players": [
+          {
+            "id": 5311797,
+            "tag": "Isaac Loc"
+          }
+        ]
+      },
+      {
+        "name": "Osaze Daniel",
+        "players": [
+          {
+            "id": 5311792,
+            "tag": "Osaze Daniel"
+          }
+        ]
+      },
+      {
+        "name": "Jared Suarez",
+        "players": [
+          {
+            "id": 5311794,
+            "tag": "Jared Suarez"
+          }
+        ]
+      },
+      {
+        "name": "Ethan Auguste",
+        "players": [
+          {
+            "id": 5311789,
+            "tag": "Ethan Auguste"
+          }
+        ]
+      },
+      {
+        "name": "Connor La",
+        "players": [
+          {
+            "id": 5311790,
+            "tag": "Connor La"
+          }
+        ]
+      },
+      {
+        "name": "Matthew Barone",
+        "players": [
+          {
+            "id": 5311791,
+            "tag": "Matthew Barone"
+          }
+        ]
+      },
+      {
+        "name": "Elijah Leon Collins",
+        "players": [
+          {
+            "id": 5311785,
+            "tag": "Elijah Leon Collins"
+          }
+        ]
+      },
+      {
+        "name": "Cory Wu",
+        "players": [
+          {
+            "id": 5311786,
+            "tag": "Cory Wu"
+          }
+        ]
+      },
+      {
+        "name": "Isiah Diallo",
+        "players": [
+          {
+            "id": 5311787,
+            "tag": "Isiah Diallo"
+          }
+        ]
+      },
+      {
+        "name": "Emilio Jr Reynoso",
+        "players": [
+          {
+            "id": 5311788,
+            "tag": "Emilio Jr Reynoso"
+          }
+        ]
+      },
+      {
+        "name": "Patrick Joseph Kelly III",
+        "players": [
+          {
+            "id": 5311782,
+            "tag": "Patrick Joseph Kelly III"
+          }
+        ]
+      },
+      {
+        "name": "Andres Pujols",
+        "players": [
+          {
+            "id": 5311783,
+            "tag": "Andres Pujols"
+          }
+        ]
+      },
+      {
+        "name": "Gavin Meyer",
+        "players": [
+          {
+            "id": 5311784,
+            "tag": "Gavin Meyer"
+          }
+        ]
+      },
+      {
+        "name": "Talha Akkaya",
+        "players": [
+          {
+            "id": 5311779,
+            "tag": "Talha Akkaya"
+          }
+        ]
+      },
+      {
+        "name": "Giovanni Louis Mccrae",
+        "players": [
+          {
+            "id": 5311780,
+            "tag": "Giovanni Louis Mccrae"
+          }
+        ]
+      },
+      {
+        "name": "Brian Yee",
+        "players": [
+          {
+            "id": 5311781,
+            "tag": "Brian Yee"
+          }
+        ]
+      },
+      {
+        "name": "Santos magdaleno Garcia",
+        "players": [
+          {
+            "id": 5311775,
+            "tag": "Santos magdaleno Garcia"
+          }
+        ]
+      },
+      {
+        "name": "Ryan Gallego",
+        "players": [
+          {
+            "id": 5311776,
+            "tag": "Ryan Gallego"
+          }
+        ]
+      },
+      {
+        "name": "Aizen Fanara",
+        "players": [
+          {
+            "id": 5311777,
+            "tag": "Aizen Fanara"
+          }
+        ]
+      },
+      {
+        "name": "Eugene Kim",
+        "players": [
+          {
+            "id": 5311778,
+            "tag": "Eugene Kim"
+          }
+        ]
+      },
+      {
+        "name": "Isaac Li",
+        "players": [
+          {
+            "id": 5311772,
+            "tag": "Isaac Li"
+          }
+        ]
+      },
+      {
+        "name": "Devon Sukhdeo",
+        "players": [
+          {
+            "id": 5311773,
+            "tag": "Devon Sukhdeo"
+          }
+        ]
+      },
+      {
+        "name": "Kalina Huang",
+        "players": [
+          {
+            "id": 5311774,
+            "tag": "Kalina Huang"
+          }
+        ]
+      },
+      {
+        "name": "Gabriel Morris",
+        "players": [
+          {
+            "id": 5311769,
+            "tag": "Gabriel Morris"
+          }
+        ]
+      },
+      {
+        "name": "Tre’Juan Copeland",
+        "players": [
+          {
+            "id": 5311770,
+            "tag": "Tre’Juan Copeland"
+          }
+        ]
+      },
+      {
+        "name": "Christian Thomas",
+        "players": [
+          {
+            "id": 5311771,
+            "tag": "Christian Thomas"
+          }
+        ]
+      },
+      {
+        "name": "Tomohito",
+        "players": [
+          {
+            "id": 5311765,
+            "tag": "Tomohito"
+          }
+        ]
+      },
+      {
+        "name": "Benjamin Caskie",
+        "players": [
+          {
+            "id": 5311766,
+            "tag": "Benjamin Caskie"
+          }
+        ]
+      },
+      {
+        "name": "Sahir Subhi",
+        "players": [
+          {
+            "id": 5311767,
+            "tag": "Sahir Subhi"
+          }
+        ]
+      },
+      {
+        "name": "Matthew O’Brien",
+        "players": [
+          {
+            "id": 5311768,
+            "tag": "Matthew O’Brien"
+          }
+        ]
+      },
+      {
+        "name": "Amartya Verma",
+        "players": [
+          {
+            "id": 5311762,
+            "tag": "Amartya Verma"
+          }
+        ]
+      },
+      {
+        "name": "Anthony Tom",
+        "players": [
+          {
+            "id": 5311763,
+            "tag": "Anthony Tom"
+          }
+        ]
+      },
+      {
+        "name": "Jeremy Lynch",
+        "players": [
+          {
+            "id": 5311764,
+            "tag": "Jeremy Lynch"
+          }
+        ]
+      }
+    ]
+  }
+]

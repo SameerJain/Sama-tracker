@@ -12,7 +12,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { searchTournaments, getEvents, getTournament, getTop4, getEntrants, getCharGames, OFFWEEK_SINGLES_RE } from './shared/scrape.mjs';
+import { searchTournaments, getEvents, getTournament, getTop4, getEntrants, OFFWEEK_SINGLES_RE } from './shared/scrape.mjs';
+import { charRow, dropNight, offWeekMain, readNights, saveNights, scrapeMeleeNight, scrapeOneOff, standingsRow } from './shared/nights.mjs';
 import { HUB } from './configs.mjs';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -49,20 +50,6 @@ export function dueNow(cfg, lastRunMs, nowMs = Date.now()) {
   return { due: false, why: `last run ${last}, every ${everyDays} days` };
 }
 
-// the row shapes of standings.json and of chars-by-event.jsonl and offweek-chars-by-event.jsonl
-export const standingsRow = (t, e, top) => ({
-  tournamentId: t.id, tournamentName: t.name, slug: t.slug, startAt: t.startAt, numAttendees: t.numAttendees,
-  eventId: e.id, eventName: e.name, numEntrants: e.numEntrants, game: e.videogame?.displayName ?? '', eventSlug: e.slug,
-  standings: top.map((n) => ({ placement: n.placement, name: n.name, players: n.players })),
-});
-export const charRow = async (t, e) => {
-  const { totalSets, sets, games, gamesTotal, setsWithChars, gamesPlayed } = await getCharGames(e.id);
-  return {
-    eventId: e.id, tournamentId: t.id, tournamentName: t.name, startAt: t.startAt, game: e.videogame?.id === 1 ? 'Melee' : 'Ultimate',
-    eventName: e.name, numEntrants: e.numEntrants, totalSets, gamesReported: games.length, gamesTotal, setsWithChars, gamesPlayed, sets, games,
-  };
-};
-
 // one series: discover new nights, recheck recent ones, save, rebuild and deploy. researchDir and build resolve from
 // the repo root, so an absolute path works too
 export async function runSeries(slug, cfg, { dryRun, noDeploy, lastRunMs = null }) {
@@ -79,6 +66,13 @@ export async function runSeries(slug, cfg, { dryRun, noDeploy, lastRunMs = null 
   const nowSec = Math.floor(Date.now() / 1000);
   const nameRe = new RegExp(cfg.discover.nameRe, 'i');
   const offWeekRe = cfg.offWeekNameRe ? new RegExp(cfg.offWeekNameRe, 'i') : null;
+  // nights a series keeps apart, each in a folder of its own: casual one-offs, and nights of nothing but melee
+  const oneOffRe = cfg.oneOffNameRe ? new RegExp(cfg.oneOffNameRe, 'i') : null;
+  const meleeRe = cfg.meleeNameRe ? new RegExp(cfg.meleeNameRe, 'i') : null;
+  const oneOffDir = path.join(dir, 'one-offs'), meleeDir = path.join(dir, 'melee');
+  const oneOffs = oneOffRe ? readNights(oneOffDir) : null;
+  const melees = meleeRe ? readNights(meleeDir) : null;
+  const kept = new Set([...(oneOffs?.nights ?? []), ...(melees?.nights ?? [])].map((t) => t.id));
 
   // new tournaments at the series' venues. the scan reaches back to the last run, less a day, so a
   // long outage loses nothing
@@ -86,16 +80,27 @@ export async function runSeries(slug, cfg, { dryRun, noDeploy, lastRunMs = null 
   console.log(`[${slug}] discover: NY scan since ${new Date(after * 1000).toISOString().slice(0, 10)}`);
   let found = [];
   if (!dryRun) {
-    const all = await searchTournaments({ after, before: nowSec + 86400 });
+    // by name too, since an online event can be saved with no state
+    const searches = [{ after, before: nowSec + 86400 }, ...(cfg.discover.names ?? []).map((name) => ({ state: null, name, after, before: nowSec + 86400 }))];
+    const all = [];
+    for (const search of searches) all.push(...await searchTournaments(search));
     const atVenue = (t) => cfg.discover.venues.some((v) => (t.venueAddress || '').includes(v));
-    const named = (t) => nameRe.test(t.name) || offWeekRe?.test(t.name);
-    found = all.filter((t) => atVenue(t) && named(t) && !haveT.has(t.id) && !haveOff.has(t.id));
+    const named = (t) => nameRe.test(t.name) || offWeekRe?.test(t.name) || oneOffRe?.test(t.name) || meleeRe?.test(t.name);
+    // a series can take everything held at its venues or named for it, whoever ran it. the loop below sorts them. a
+    // venue like Student Union is at other colleges too, so it has to be in the right town
+    const cityRe = cfg.discover.cityRe ? new RegExp(cfg.discover.cityRe, 'i') : null;
+    const nameHereRe = cfg.discover.nameHereRe ? new RegExp(cfg.discover.nameHereRe, 'i') : null;
+    const belongs = cityRe ? (t) => (atVenue(t) && cityRe.test(t.venueAddress)) || nameHereRe?.test(t.name) : (t) => atVenue(t) && named(t);
+    found = [...new Map(all.filter((t) => belongs(t) && !haveT.has(t.id) && !haveOff.has(t.id) && !kept.has(t.id)).map((t) => [t.id, t])).values()];
   }
-  const mainFound = found.filter((t) => nameRe.test(t.name));
-  console.log(`[${slug}] new tournaments: ${found.length}${dryRun ? ' (dry run, skipped scan)' : ''}`);
-  for (const t of found) console.log('  +', new Date(t.startAt * 1000).toISOString().slice(0, 10), t.id, t.name);
+  const mainFound = found.filter((t) => nameRe.test(t.name) && !oneOffRe?.test(t.name));
+  console.log(`[${slug}] candidates: ${found.length}${dryRun ? ' (dry run, skipped scan)' : ''}`);
+  // who ran the club's own nights in the last year. a new night of theirs with a name nobody planned for is still the club's
+  const clubOwners = new Set([...tournaments, ...offweekTournaments].filter((t) => t.startAt >= nowSec - 365 * 86400).map((t) => t.owner?.id).filter(Boolean));
+  let added = 0;
+  const adding = (t, kind) => { added++; console.log('  +', new Date(t.startAt * 1000).toISOString().slice(0, 10), t.id, t.name, `(${kind})`); };
 
-  const newTourEvents = [], newStandings = [], newAttendance = [], newMelee = [], newChars = [], newOffweekTournaments = [], newOffweekAttendance = [], newOffweekChars = [];
+  const newTourEvents = [], newStandings = [], newAttendance = [], newMelee = [], newChars = [], newOffweekTournaments = [], newOffweekAttendance = [], newOffweekChars = [], newOffweekStandings = [];
   // everyone in a night's melee events, so melee players count toward attendance too. picked by game, not name,
   // since TOs call them Melee Singles, Melee, Melee Stampede or an amateur bracket
   const meleeAttendance = async (t, events) => {
@@ -139,22 +144,48 @@ export async function runSeries(slug, cfg, { dryRun, noDeploy, lastRunMs = null 
       }
       if (OFFWEEK_SINGLES_RE.test(e.name)) newOffweekChars.push(await charRow(t, e));
     }
+    // what its winner goes by on a page that counts off weeks in every card
+    const main = offWeekMain(events);
+    if (main) newOffweekStandings.push(standingsRow(t, main, await getTop4(main.id)));
     await meleeAttendance(t, events);
     return { tournamentId: t.id, eventIds, events: eventNames, entrants, meleeCheckedAt: Math.floor(Date.now() / 1000) };
   };
   for (const t of found) {
     if (dryRun) continue;
     const events = await getEvents(t.id);
-    if (!nameRe.test(t.name)) {
+    const hasGame = (id) => events.some((e) => e.videogame?.id === id && (e.numEntrants ?? 0) > 0);
+    const main = nameRe.test(t.name);
+    // no smash to count, like another game's tournament in the same room, or no brackets yet, so the next run looks again
+    if (!main && !hasGame(1386) && !hasGame(1)) {
+      console.log('  skipped, no Ultimate or Melee:', t.name);
+      continue;
+    }
+    if (oneOffs && oneOffRe.test(t.name) && (hasGame(1386) || !melees)) {
+      if (await scrapeOneOff({ ...t, events }, oneOffs)) adding(t, 'one-off');
+      continue;
+    }
+    if (melees && hasGame(1) && !hasGame(1386)) {
+      await scrapeMeleeNight({ ...t, events }, melees);
+      adding(t, 'melee');
+      continue;
+    }
+    if (!main) {
+      // the club's by its name or who ran it. anything else at the venue is another group's, kept apart from the club's
+      if (oneOffs && !offWeekRe?.test(t.name) && !clubOwners.has(t.owner?.id)) {
+        if (await scrapeOneOff({ ...t, events }, oneOffs)) adding(t, 'one-off');
+        continue;
+      }
       const row = await scrapeOffweek(t, events);
       if (!row) continue;
       newOffweekTournaments.push({ ...t });
       newOffweekAttendance.push(row);
+      adding(t, 'off week');
       continue;
     }
     const night = { ...t, events };
     newTourEvents.push(night);
     await scrapeNight(night);
+    adding(t, 'on week');
   }
 
   // TOs fix results after the night, and the scan reaches a day ahead, so it can save a night before it runs, with
@@ -175,6 +206,16 @@ export async function runSeries(slug, cfg, { dryRun, noDeploy, lastRunMs = null 
       await scrapeNight(night);
       refreshed++;
     }
+    // and the nights kept apart. gone from start.gg, what was saved stays
+    for (const [out, scrape] of [[oneOffs, scrapeOneOff], [melees, scrapeMeleeNight]]) {
+      for (const saved of (out?.nights ?? []).filter((t) => t.startAt >= cutoff)) {
+        const fresh = await getTournament(saved.id);
+        if (!fresh) continue;
+        dropNight(out, saved.id);
+        await scrape(fresh, out);
+        refreshed++;
+      }
+    }
     // recent off weeks get the same TO-correction pass
     for (const t of offweekTournaments.filter((x) => x.startAt >= cutoff)) {
       const row = await scrapeOffweek(t, await getEvents(t.id));
@@ -185,7 +226,7 @@ export async function runSeries(slug, cfg, { dryRun, noDeploy, lastRunMs = null 
     }
   }
 
-  if (dryRun) { console.log(`[${slug}] dry run: no writes`); deploy(slug, cfg, { dryRun, noDeploy }); return { newTournaments: found.length, refreshed: 0 }; }
+  if (dryRun) { console.log(`[${slug}] dry run: no writes`); deploy(slug, cfg, { dryRun, noDeploy }); return { newTournaments: 0, refreshed: 0 }; }
 
   // a freshly scraped row replaces the saved one
   const byId = (rows, key) => [...new Map(rows.map((r) => [r[key], r])).values()];
@@ -215,6 +256,12 @@ export async function runSeries(slug, cfg, { dryRun, noDeploy, lastRunMs = null 
     for (const r of newChars) prog[String(r.eventId)] = true;
     writeJSON(path.join(dir, 'chars-progress.json'), prog);
   }
+  if (newOffweekStandings.length) {
+    const standingsFile = path.join(dir, 'offweek-standings.json');
+    writeJSON(standingsFile, byId([...readJSON(standingsFile, []), ...newOffweekStandings], 'tournamentId').sort((a, b) => a.startAt - b.startAt));
+  }
+  if (oneOffs) saveNights(oneOffDir, oneOffs);
+  if (melees) saveNights(meleeDir, melees);
   // off-week singles stay in a file of their own, so they reach the rivalries layer and never the character stats
   if (newOffweekChars.length) mergeJsonl(path.join(dir, 'offweek-chars-by-event.jsonl'), newOffweekChars);
 
@@ -223,7 +270,7 @@ export async function runSeries(slug, cfg, { dryRun, noDeploy, lastRunMs = null 
   const res = spawnSync(process.execPath, [path.resolve(ROOT, cfg.build)], { cwd: ROOT, stdio: 'inherit' });
   if (res.status !== 0) throw new Error(`build failed for ${slug}`);
   deploy(slug, cfg, { noDeploy });
-  return { newTournaments: found.length, refreshed };
+  return { newTournaments: added, refreshed };
 }
 
 // run as a script. a test imports runSeries without running anything

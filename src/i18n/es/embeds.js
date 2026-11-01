@@ -227,8 +227,8 @@ export default {
     '**Samatracker** · [Búsqueda de jugadores, resultados recientes y rangos de Slippi](https://samatracker.vercel.app)',
   '**Monday Night SmashBall** · [Data analysis](https://monday-night-smashball.vercel.app)':
     '**Monday Night SmashBall** · [Análisis de datos](https://monday-night-smashball.vercel.app)',
-  '**UB Smash Royale** · [Data analysis](https://ub-smash-royale.vercel.app)':
-    '**UB Smash Royale** · [Análisis de datos](https://ub-smash-royale.vercel.app)',
+  '**University at Buffalo Smash** · [History and data analysis](https://ub-smash.vercel.app)':
+    '**University at Buffalo Smash** · [Historia y análisis de datos](https://ub-smash.vercel.app)',
   '-# Every tournament in each series: attendance over time, biggest crowds, winners, who came to the most nights, Ultimate or Melee, and characters reported on start.gg':
     '-# Cada torneo de cada serie: asistencia con el tiempo, las fechas más llenas, ganadores, quién vino a más noches, de Ultimate o Melee, y los personajes reportados en start.gg',
   'Data pages': 'Páginas de datos',

@@ -1,0 +1,212 @@
+[
+  {
+    "id": 241105,
+    "name": "UB Esports Welcome Week",
+    "slug": "tournament/ub-esports-welcome-week",
+    "city": null,
+    "addrState": null,
+    "venueName": null,
+    "venueAddress": null,
+    "numAttendees": 13,
+    "startAt": 1598484600,
+    "endAt": 1598586000,
+    "isOnline": true,
+    "events": [
+      {
+        "id": 513796,
+        "name": "Ultimate: Singles",
+        "slug": "tournament/ub-esports-welcome-week/event/ultimate-singles",
+        "numEntrants": 13,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 273664,
+    "name": "Lambda Theta Phi Smash Tournament!",
+    "slug": "tournament/lambda-theta-phi-smash-tournament",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "",
+    "numAttendees": 20,
+    "startAt": 1614470400,
+    "endAt": 1614488340,
+    "isOnline": true,
+    "events": [
+      {
+        "id": 555794,
+        "name": "Ultimate Singles",
+        "slug": "tournament/lambda-theta-phi-smash-tournament/event/ultimate-singles",
+        "numEntrants": 20,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 332338,
+    "name": "Student Gaming Association Smash Tournament! (Offline)",
+    "slug": "tournament/student-gaming-association-smash-tournament-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 26,
+    "startAt": 1636830000,
+    "endAt": 1636853400,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 647110,
+        "name": "Ultimate Singles",
+        "slug": "tournament/student-gaming-association-smash-tournament-offline/event/ultimate-singles",
+        "numEntrants": 26,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 430281,
+    "name": "Student Gaming Association's Buffalo Blitz Tournament! (Offline)",
+    "slug": "tournament/student-gaming-association-s-buffalo-blitz-tournament-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 15,
+    "startAt": 1648936800,
+    "endAt": 1648954800,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 696933,
+        "name": "Ultimate Singles",
+        "slug": "tournament/student-gaming-association-s-buffalo-blitz-tournament-offline/event/ultimate-singles",
+        "numEntrants": 15,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 433364,
+    "name": "Student Gaming Association Smash Tournament! (Offline)",
+    "slug": "tournament/student-gaming-association-smash-tournament-offline-1",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 39,
+    "startAt": 1649520000,
+    "endAt": 1649541600,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 702229,
+        "name": "Ultimate Singles",
+        "slug": "tournament/student-gaming-association-smash-tournament-offline-1/event/ultimate-singles",
+        "numEntrants": 39,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 497205,
+    "name": "UBCon Kiva Tournament Fall 2022 (Offline)",
+    "slug": "tournament/ubcon-kiva-tournament-fall-2022-offline",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 6,
+    "startAt": 1668286800,
+    "endAt": 1668299400,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 816004,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ubcon-kiva-tournament-fall-2022-offline/event/ultimate-singles",
+        "numEntrants": 6,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 537228,
+    "name": "UB Blitz Smash Tournament 2023",
+    "slug": "tournament/ub-blitz-smash-tournament-2023",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 36,
+    "startAt": 1681576200,
+    "endAt": 1681599600,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 888866,
+        "name": "Ultimate Singles",
+        "slug": "tournament/ub-blitz-smash-tournament-2023/event/ultimate-singles",
+        "numEntrants": 36,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      },
+      {
+        "id": 888867,
+        "name": "Redemption Bracket",
+        "slug": "tournament/ub-blitz-smash-tournament-2023/event/redemption-bracket",
+        "numEntrants": 19,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  },
+  {
+    "id": 901065,
+    "name": "SMASH CLUB X JTOMO X SASE X SGA Student Tournament",
+    "slug": "tournament/smash-club-x-jtomo-x-sase-x-sga-student-tournament",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "170 Founders Prom, Buffalo, NY 14228, USA",
+    "numAttendees": 43,
+    "startAt": 1775862000,
+    "endAt": 1775876400,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1602884,
+        "name": "Ultimate Singles",
+        "slug": "tournament/smash-club-x-jtomo-x-sase-x-sga-student-tournament/event/ultimate-singles",
+        "numEntrants": 42,
+        "videogame": {
+          "id": 1386,
+          "displayName": "Ultimate"
+        }
+      }
+    ]
+  }
+]

@@ -4657,60 +4657,6 @@
     ]
   },
   {
-    "tournamentId": 537228,
-    "tournamentName": "UB Blitz Smash Tournament 2023",
-    "slug": "tournament/ub-blitz-smash-tournament-2023",
-    "startAt": 1681576200,
-    "numAttendees": 36,
-    "eventId": 888867,
-    "eventName": "Redemption Bracket",
-    "numEntrants": 19,
-    "game": "Ultimate",
-    "eventSlug": "tournament/ub-blitz-smash-tournament-2023/event/redemption-bracket",
-    "standings": [
-      {
-        "placement": 1,
-        "name": "Sauce",
-        "players": [
-          {
-            "id": 2276114,
-            "tag": "Sauce"
-          }
-        ]
-      },
-      {
-        "placement": 2,
-        "name": "BG | Spyro",
-        "players": [
-          {
-            "id": 752946,
-            "tag": "Spyro"
-          }
-        ]
-      },
-      {
-        "placement": 3,
-        "name": "Sled",
-        "players": [
-          {
-            "id": 416407,
-            "tag": "Sled"
-          }
-        ]
-      },
-      {
-        "placement": 4,
-        "name": "flipflop",
-        "players": [
-          {
-            "id": 1393083,
-            "tag": "flipflop"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "tournamentId": 542441,
     "tournamentName": "UB Smash Club #21 (Offline) 2023",
     "slug": "tournament/ub-smash-club-21-offline-2023",
