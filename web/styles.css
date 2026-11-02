@@ -1,14 +1,17 @@
 /* Samatracker: same plain look as the series pages, nothing fancy. */
 :root{--bg:#fff;--fg:#222;--line:#ddd;--head:#f2f2f2;--card:#fff}
 body.dark{--bg:#16181d;--fg:#e6e6e8;--line:#3a3f47;--head:#22262e;--card:#1b1f26}
-body{font-family:system-ui,sans-serif;max-width:900px;margin:0 auto;padding:16px;color:var(--fg);background:var(--bg)}
+body{font-family:system-ui,sans-serif;max-width:900px;margin:0 auto;padding:16px;color:var(--fg);background:var(--bg);overflow-x:clip}
+img,svg{max-width:100%;height:auto}
+input,select,button,textarea{max-width:100%}
 table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}
-th,td{border:1px solid var(--line);padding:4px 8px;text-align:left}
+th,td{border:1px solid var(--line);padding:4px 8px;text-align:left;min-width:0}
 th{background:var(--head)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;margin:16px 0;overflow:hidden}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;margin:16px 0;overflow:hidden;min-width:0}
 .banner{border-left:4px solid #f28e2b}
 small{color:#888}
-.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+#help td:nth-child(2){white-space:normal;overflow-wrap:anywhere;min-width:200px}
 .series-switch{font-size:14px;margin:2px 0 0}
 .pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;color:#fff;white-space:nowrap}
 .pill.u{background:#4c78a8}.pill.s{background:#9467bd}
@@ -36,13 +39,21 @@ dialog::backdrop{background:#0008}.dialog-head{display:flex;align-items:flex-sta
 #sources-list>div{margin:6px 0;overflow-wrap:anywhere}
 button:focus-visible,a:focus-visible{outline:2px solid #4c78a8;outline-offset:3px}
 @media (max-width:640px){
-  body{padding:10px}
+  body{padding:10px;overflow-x:clip}
   h1{font-size:22px;margin:8px 0 4px}
-  .card{padding:10px;margin:12px 0}
+  .card{padding:10px;margin:12px 0;min-width:0}
   table{font-size:12px}
   th,td{padding:3px 6px}
-  #recent-tbl td:nth-child(2){white-space:normal;min-width:120px;overflow-wrap:anywhere}
+  th{white-space:normal}
+  #recent-tbl td:nth-child(2),#both-tbl td:nth-child(2),#leaders-tbls td:nth-child(2),#help td:nth-child(2){white-space:normal;min-width:100px;overflow-wrap:anywhere}
+  #h2h-a,#h2h-b{margin-bottom:6px}
+  .viewtiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .watch-row{flex-wrap:wrap}
+  .watch-row>span{min-width:0;overflow-wrap:anywhere}
   .tablefilter{font-size:16px;box-sizing:border-box}
+  .lo-1 tr>:nth-child(1),.lo-2 tr>:nth-child(2),.lo-3 tr>:nth-child(3),.lo-4 tr>:nth-child(4),.lo-5 tr>:nth-child(5),.lo-6 tr>:nth-child(6),.lo-7 tr>:nth-child(7),.lo-8 tr>:nth-child(8){display:none}
+  .tx-1 tr>:nth-child(1),.tx-2 tr>:nth-child(2),.tx-3 tr>:nth-child(3),.tx-4 tr>:nth-child(4),.tx-5 tr>:nth-child(5),.tx-6 tr>:nth-child(6),.tx-7 tr>:nth-child(7),.tx-8 tr>:nth-child(8){white-space:normal;overflow-wrap:anywhere;min-width:7em}
+  .wr-1 tr>:nth-child(1),.wr-2 tr>:nth-child(2),.wr-3 tr>:nth-child(3),.wr-4 tr>:nth-child(4),.wr-5 tr>:nth-child(5),.wr-6 tr>:nth-child(6),.wr-7 tr>:nth-child(7),.wr-8 tr>:nth-child(8){white-space:normal}
 }
 
 /* the notable upsets list opens from 10 to as many as 25 */

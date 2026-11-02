@@ -232,7 +232,11 @@ export const CSS_EXTRA = [
   'footer.pagefoot{font-size:12px;color:#888;margin:24px 0 8px}',
   '.filterrow{margin:6px 0}',
   '.tablefilter{font:inherit;font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--fg);width:min(320px,100%);box-sizing:border-box}',
-  '.scroll svg{max-width:100%;height:auto;display:block}',
+  // charts fill their card and shrink to it, so a phone never scrolls sideways to see one
+  '.scroll{min-width:0;max-width:100%}',
+  '.scroll svg{width:100%;max-width:100%;height:auto;display:block}',
+  '.card,.viewswitch,.character-picker{min-width:0}',
+  'input,select,button,textarea{max-width:100%}',
   '.switches{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}',
   '.switches .seg{margin:0}',
   '.seg-toggle{font:inherit;font-size:13px;padding:6px 14px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--fg);cursor:pointer}',
@@ -262,7 +266,8 @@ export const CSS_EXTRA = [
   '.picker{font:inherit;font-size:14px;padding:4px 8px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--fg);max-width:100%}',
 ].join('')
   + '@media (max-width:640px){' + [
-    'body{padding:10px}',
+    'body{padding:10px;overflow-x:clip}',
+    'img{max-width:100%}',
     'h1{font-size:22px;margin:8px 0 4px}',
     '.card h2{font-size:18px}',
     '.card h3{font-size:16px}',
@@ -292,6 +297,7 @@ export const CSS_EXTRA = [
     '.matrix table th{white-space:nowrap}',
     '.wrap2 td:nth-child(2){white-space:normal;min-width:100px;overflow-wrap:anywhere}',
     '.matrix table{font-size:10px}',
+    '.matrix th,.matrix td{padding:2px 3px}',
     '.tablefilter,.picker{font-size:16px}',
     '.bar{grid-template-columns:minmax(0,min(var(--lw),38%)) minmax(0,1fr)}',
     '.chart-wide{display:none}',

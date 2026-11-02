@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict';
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import test from 'node:test';
 import { collectLocalCandidates, rankGlobalUpsets } from '../series/shared/global-upsets.mjs';
 import { upsetTable } from '../series/shared/upset-card.mjs';
-import { fetchPlayerHistory, makePlan, parseArgs } from '../series/backfill-upsets.mjs';
+import { fetchPlayerHistory, loadLocalRows, makePlan, parseArgs } from '../series/backfill-upsets.mjs';
 
 let sequence = 0;
 function played(winner, loser, at, options = {}) {
@@ -46,8 +49,14 @@ test('the list shows ten, opens to 25 real upsets, and has no arrow when that ad
   assert.equal(more(full), 15);
   assert.match(full, /▸ Show 15 more/);
   assert.match(full, /aria-expanded="false"/);
+  // winners and opponents only: no records, head-to-heads or pregame chances on the rows
+  assert.match(full, /<th class="tx">Winner<\/th><th class="tx">Opponent<\/th>/);
+  assert.doesNotMatch(full, /prior record|Prior H2H|Pregame prediction|>Loser</);
+  assert.doesNotMatch(full, /<br><small>1–1<\/small>/);
   // the lowest chances lead, whatever order they came in
-  assert.equal(upsetTable(report(0.2, 0.05, 0.1)).match(/<td>([0-9.]+)%<\/td>/)[1], '5.0');
+  const byChance = (tag, probability, i) => ({ setId: String(i), game: 'Ultimate', completedAt: 1000 + i, winner: { playerId: 1, tag, record: { wins: 1, losses: 1 } }, loser: side(2), h2h: { wins: 0, losses: 0 }, botPrediction: { probability } });
+  const ordered = upsetTable({ coverage: { evaluated: 100 }, top: [byChance('Ann', 0.2, 0), byChance('Cy', 0.05, 1), byChance('Dee', 0.1, 2)] });
+  assert.ok(ordered.indexOf('>Cy<') < ordered.indexOf('>Dee<') && ordered.indexOf('>Dee<') < ordered.indexOf('>Ann<'));
   // only real upsets get opened up: 4 more under 30%, and the rest aren't shown at all
   const some = upsetTable(report(...Array(10).fill(0.1), 0.2, 0.25, 0.26, 0.29, 0.31, 0.4, 0.45));
   assert.equal(rows(some), 14);
@@ -309,12 +318,26 @@ test('explicit page discovery learns request cost without mistaking page one for
 
 test('CLI defaults to all candidates and players, validates bounds, and estimates without a fetch flag', () => {
   const options = parseArgs([]);
+  assert.equal(options.game, 'Ultimate');
   assert.equal(options.players, Infinity);
   assert.equal(options.candidates, Infinity);
   assert.equal(options.fetch, false);
   assert.equal(parseArgs(['--players', '5', '--candidates', '50']).players, 5);
   assert.equal(parseArgs(['--probe']).probe, true);
+  assert.equal(parseArgs(['--game', 'melee']).game, 'Melee');
+  assert.throws(() => parseArgs(['--game', 'brawl']));
   for (const args of [['--players', '0'], ['--candidates', '-1'], ['--players'], ['--unknown']]) {
     assert.throws(() => parseArgs(args));
   }
+});
+
+test('Melee backfill reads the same root and melee-folder set rows as the two Melee pages', (t) => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'melee-upsets-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  mkdirSync(path.join(dir, 'melee'));
+  const row = (id, game) => JSON.stringify({ eventId: id, game, sets: [] });
+  writeFileSync(path.join(dir, 'chars-by-event.jsonl'), `${row(1, 'Ultimate')}\n${row(2, 'Melee')}\n`);
+  writeFileSync(path.join(dir, 'melee', 'chars-by-event.jsonl'), `${row(3, 'Melee')}\n`);
+  assert.deepEqual(loadLocalRows(dir, 'Melee').map((each) => each.eventId), [2, 3]);
+  assert.deepEqual(loadLocalRows(dir, 'Ultimate').map((each) => each.eventId), [1]);
 });

@@ -16,16 +16,14 @@ export function upsetTable(report, { game = 'Ultimate', nameOf = (id, tag) => es
   const more = notable.length >= MIN_MORE ? notable : [];
   const rows = [...ranked.slice(0, SHOWN), ...more].map((r, i) => {
     const set = setUrl(r.eventId, r.setId);
-    const record = (p) => `${p.record.wins}–${p.record.losses}`;
     return `<tr${i >= SHOWN ? ' class="upset-more"' : ''}><td>${i + 1}</td><td>${set ? `<a href="${esc(set)}">${dstr(r.completedAt)}</a>` : dstr(r.completedAt)}${r.tournamentName ? `<br><small>${esc(r.tournamentName)}</small>` : ''}</td>`
-      + `<td>${nameOf(r.winner.playerId, r.winner.tag)}<br><small>${record(r.winner)}</small></td>`
-      + `<td>${nameOf(r.loser.playerId, r.loser.tag)}<br><small>${record(r.loser)}</small></td>`
-      + `<td>${r.h2h.wins}–${r.h2h.losses}</td><td>${(r.pregame * 100).toFixed(1)}%</td></tr>`;
+      + `<td>${nameOf(r.winner.playerId, r.winner.tag)}</td>`
+      + `<td>${nameOf(r.loser.playerId, r.loser.tag)}</td></tr>`;
   }).join('');
   // an attribute handler, since the hub puts this in with innerHTML and a script tag there wouldn't run
   const arrow = more.length
     ? `<button type="button" class="showmore" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.closest('.upsetlist').classList.toggle('open'))"><span class="more-closed">▸ Show ${more.length} more</span><span class="more-open">▾ Show fewer</span></button>`
     : '';
-  return `<p><small>The lowest pregame chances out of ${report.coverage.evaluated.toLocaleString('en-US')} singles sets, lowest first. Records and head-to-heads are from before that set.</small></p>`
-    + `<div class="upsetlist">${scrollTable('<th>#</th><th>Date / set source</th><th class="tx">Winner · prior record</th><th class="tx">Loser · prior record</th><th>Prior H2H</th><th class="wr">Pregame prediction</th>', rows)}${arrow}</div>`;
+  return `<p><small>The biggest upsets out of ${report.coverage.evaluated.toLocaleString('en-US')} singles sets, lowest first.</small></p>`
+    + `<div class="upsetlist">${scrollTable('<th>#</th><th>Date / set source</th><th class="tx">Winner</th><th class="tx">Opponent</th>', rows)}${arrow}</div>`;
 }

@@ -248,8 +248,8 @@ function doublesTables(rows) {
     partners.set(p.id, record);
   }
   const credited = [...partners.values()].sort((a, b) => b.wins.length - a.wins.length || String(a.tag).localeCompare(String(b.tag))).map((p) => `<tr><td>${esc(p.tag)}</td><td>${p.wins.length}</td><td>${p.wins.map((r) => result(r, `${dated(r)} · ${r.winners[0].name}`)).join('<br>')}</td></tr>`).join('');
-  return scrollTable('<th>Date</th><th class="tx">Tournament</th><th class="tx">Event</th><th class="tx">Winning team</th><th class="wr">Saved placements (top 8)</th><th>Recorded sets</th>', events)
-    + (teams ? '<h4>Team wins and set records</h4>' + scrollTable('<th class="tx">Team</th><th>Team wins</th><th>Events recorded</th><th>Set W–L</th><th>Recorded sets</th><th class="wr">Sources</th>', teams) : '')
+  return scrollTable('<th>Date</th><th class="tx">Tournament</th><th class="tx">Event</th><th class="tx">Winning team</th><th class="wr">Saved placements (top 8)</th><th class="lo">Recorded sets</th>', events)
+    + (teams ? '<h4>Team wins and set records</h4>' + scrollTable('<th class="tx">Team</th><th>Team wins</th><th class="lo">Events recorded</th><th>Set W–L</th><th class="lo">Recorded sets</th><th class="wr">Sources</th>', teams) : '')
     + (credited ? '<h4>Doubles wins by partner</h4><p>Each partner is credited here. These wins never join singles totals.</p>' + scrollTable('<th class="tx">Player</th><th>Doubles wins</th><th class="wr">Winning teams / sources</th>', credited) : '');
 }
 

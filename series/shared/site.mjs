@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { hbars, barList, line, growthLine, academicStartYear } from './charts.mjs';
 import { overTime, numberedRuns, numberChart, runColor, movers } from './history.mjs';
 import {
-  winnersFromStandings, streaksFromStandings, attendanceRanking, charStats, mostUsedChars, bestWithoutWin, validateSeries,
+  winnersFromStandings, streaksFromStandings, attendanceRanking, charStats, mostUsedChars, validateSeries,
   attendanceHistogram, attendanceFlow, returnRates, matchupMatrix, cumulativePlayers, crossSeries,
   seasonality, ULTIMATE_ROSTER, MELEE_ROSTER, wilson, charUsers, headToHead, headToHeadSets, hasTop8, top8Rates, top8Trend,
   periodRetention, favourites, winSpread, attendanceNights, entrantIds, standingId, firstTournamentWins, characterCoverage, isDoubles,
@@ -38,12 +38,12 @@ const playedBrackets = (t) => (t.events ?? []).filter((e) => e.id != null && (e.
 // most interesting first for a casual reader, the competitive deep cuts last
 const SECTIONS = [
   ['By the numbers', ['numbers']],
-  ['Winners', ['winners', 'rivals']],
+  ['Winners', ['winners']],
   ['Attendance', ['att', 'season', 'crowds', 'recent', 'location']],
-  ['Characters', ['characters', 'matchups']],
-  ['Competition', ['form', 'upsets', 'doubles', 'melee', 'redemption', 'sides']],
+  ['History', ['runs']],
+  ['Characters', ['characters', 'matchups', 'charhistory']],
+  ['Competition', ['rivals', 'form', 'upsets', 'doubles', 'melee', 'redemption', 'sides']],
   ['Community', ['attended', 'returns', 'churn', 'cross']],
-  ['History', ['runs', 'charhistory']],
   ['Full List', ['all']],
   ['About', ['about']],
 ];
@@ -334,14 +334,10 @@ export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, ht
   };
   const mainRivals = rivalView(charRows);
   const { all: rivalries, sets: rivalSets, scored: rivalScored } = mainRivals;
-  // top-8 rates over the main events each player entered, overall, by
-  // period and over the last 10 events
+  // top-8 rates overall and by period for player details
   const MIN_NIGHTS = 10;
   const top8Rows = top8Rates(soloStandings, ratedRows);
-  const top8ById = Object.fromEntries(top8Rows.map((p) => [p.id, p]));
   const trend = top8Trend(soloStandings, ratedRows, periodOf);
-  const lastNights = soloStandings.filter(hasTop8).sort((a, b) => a.startAt - b.startAt).slice(-10);
-  const form = top8Rates(lastNights, ratedRows).filter((p) => p.top8 > 0).sort((a, b) => b.top8 - a.top8 || b.wins - a.wins || a.entered - b.entered);
   const favResults = favourites(soloStandings, ratedRows);
   const spread = winSpread(favResults, periodOf);
   const startAtOfRow = (r) => startAtByTournament.get(r.tournamentId) ?? 0;
@@ -855,7 +851,7 @@ export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, ht
     + `Quietest month with any: <b>${esc(quietMonth.name)}</b>, ${Math.round(quietMonth.avgAttendees)} over ${quietMonth.tournaments}.`
     + `${darkMonths.length ? ` No tournaments at all in ${esc(darkMonths.join(', '))}.` : ''}</p>`
     + '<p><small>Click a bar to see every tournament that ran that month, across all years. Grey months never ran a tournament. Pooled over all years.</small></p>'
-    + `<div class="scroll">${seasonChart}</div>${scrollTable('<th>Month</th><th>Tournaments</th><th>Avg att.</th><th>Total att.</th>', seasonTbl)}`));
+    + `<div class="scroll">${seasonChart}</div>${scrollTable('<th>Month</th><th>Tournaments</th><th>Avg att.</th><th class="lo">Total att.</th>', seasonTbl)}`));
   const crowTop = top10.map((t, i) => `<tr><td>${i + 1}</td><td>${t.date}</td><td><a href="https://www.start.gg/${esc(t.slug)}">${esc(trunc(t.name, 55))}</a></td><td>${t.attendees}</td></tr>`).join('\n');
   if (top) add('crowds', 'Crowds', card('crowds', `Largest Attendance: ${top.attendees}`,
     `<p><a href="https://www.start.gg/${esc(top.slug)}">${esc(top.name)}</a> · ${top.date}</p><h3>Top 10 crowds</h3>${scrollTable('<th>#</th><th>Date</th><th class="tx">Tournament</th><th>Att.</th>', crowTop)}`));
@@ -887,40 +883,22 @@ export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, ht
   }).join('\n');
   // each date stays whole when the span wraps on a phone
   const streakTbl = streaks.map((r, i) => `<tr><td>${profileOf(r.pid, r.tag)}</td><td>${sourceButton('s:' + i, r.n)}</td><td><span class="nw">${dhtml(r.from)}</span> → <span class="nw">${dhtml(r.to)}</span></td></tr>`).join('\n');
-  // closest without ever winning: the same data, just the winless end of it
-  const chasing = bestWithoutWin(winners, 10);
-  const chaseTbl = chasing.map((w, i) => `<tr><td>${i + 1}</td><td>${profileOf(w.id, w.tag)}</td>${top8Cell(w.id, w.top8)}</tr>`).join('\n');
   add('winners', 'Winners', card('winners', everyNight ? 'Most wins, on and off weeks (by start.gg player id, all aliases merged)' : `Most ${gameName} wins (by start.gg player id, all aliases merged)`,
     `<p><small>Singles results only. Doubles wins and team records are in their own section. Click a bar for the tournaments behind it.</small></p><div class="scroll">${winChart}</div><h3>Longest win streaks (consecutive tournaments)</h3><div class="scroll">${streakChart}</div>${scrollTable('<th class="tx">Player</th><th>Streak</th><th class="wr">Span</th>', streakTbl)}`
-    + `${chaseTbl ? `<h3>Most top-8 finishes without a tournament win</h3>${scrollTable('<th>#</th><th class="tx">Player</th><th>Top 8s</th>', chaseTbl)}` : ''}`
-    + `${filterInput('winners-q', 'winners-tbl', 'Search players…')}${scrollTable('<th>#</th><th class="tx">Player</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>7th</th><th>Top 8s</th><th class="wr">Most used character</th><th class="lo">Aliases</th>', wrows, false, 'id="winners-tbl"')}`, '#4c78a8'));
+    + `${filterInput('winners-q', 'winners-tbl', 'Search players…')}${scrollTable('<th>#</th><th class="tx">Player</th><th>1st</th><th class="lo">2nd</th><th class="lo">3rd</th><th class="lo">4th</th><th class="lo">5th</th><th class="lo">7th</th><th>Top 8s</th><th class="wr">Most used character</th><th class="lo">Aliases</th>', wrows, false, 'id="winners-tbl"')}`, '#4c78a8'));
 
-  // consistency and form: top-8 rates over events entered
+  // consistency: top-8 rates over events entered
   const listedEvents = new Set(ratedRows.map((r) => r.eventId));
   const ratedNights = soloStandings.filter((s) => listedEvents.has(s.eventId) && hasTop8(s)).length;
   const rateCell = (f) => `<td data-v="${(f ?? 0).toFixed(4)}">${pct0(f)}</td>`;
   const steady = top8Rows.filter((p) => p.entered >= MIN_NIGHTS && p.top8 > 0);
   const steadyTbl = steady.map((p, i) => `<tr><td>${i + 1}</td><td>${profileOf(p.id, tagOf(p.id, p.tag))}</td><td>${scopedResults(p.id, p.entered, 'Singles events entered', soloStandings.filter(hasTop8))}</td>${top8Cell(p.id, p.top8)}`
     + `${rateCell(p.top8Rate)}${placementCell(p.id, 1, p.wins)}${rateCell(p.winRate)}</tr>`).join('\n');
-  const trendTop = [...top8Rows].sort((a, b) => b.top8 - a.top8 || b.wins - a.wins).slice(0, 12);
-  const trendById = Object.fromEntries(trend.players.map((t) => [t.id, t]));
-  const trendTbl = trendTop.map((p) => `<tr><td>${profileOf(p.id, tagOf(p.id, p.tag))}</td>${trend.periods.map((k) => {
-    const c = trendById[p.id]?.per[k];
-    return c ? `<td data-v="${c.top8Rate.toFixed(4)}">${scopedResults(p.id, pct0(c.top8Rate) + ' · ' + c.top8 + '/' + c.entered, periodLabel(k) + ' singles results', soloStandings.filter((s) => periodOf(s.startAt) === k && hasTop8(s)))}</td>` : '<td data-v="">—</td>';
-  }).join('')}${rateCell(p.top8Rate)}</tr>`).join('\n');
-  const formTbl = form.map((p) => `<tr><td>${profileOf(p.id, tagOf(p.id, p.tag))}</td><td>${scopedResults(p.id, p.entered, 'Recent singles events', lastNights)}</td><td>${scopedResults(p.id, p.top8, 'Recent top 8s', lastNights, 8)}</td><td>${scopedResults(p.id, p.wins, 'Recent wins', lastNights, 1)}</td>${rateCell(top8ById[p.id]?.top8Rate)}</tr>`).join('\n');
   if (top8Rows.length) {
-    add('form', 'Consistency', card('form', everyNight ? 'Consistency and form (top 8s per event entered, on and off weeks)' : `Consistency and form (${singlesName} top 8s per event entered)`,
+    add('form', 'Consistency', card('form', everyNight ? 'Consistency (top 8s per event entered, on and off weeks)' : `Consistency (${singlesName} top 8s per event entered)`,
       `<p><small>Top-8 rate is top 8s over events entered, from the ${ratedNights} events with both a reported top 8 and an entrant list. Standings go to 8th, so a top 8 is the finest placement the data has.${soloStandings.length < ultStandings.length ? ' Doubles events stay out, since those top 8s are teams.' : ''}</small></p>`
       + `<h3>Most consistent (${MIN_NIGHTS}+ events entered)</h3>${filterInput('form-q', 'form-tbl', 'Search players…')}`
-      + scrollTable('<th>#</th><th class="tx">Player</th><th>Events</th><th>Top 8s</th><th>Top-8 rate</th><th>Wins</th><th class="lo">Win rate</th>', steadyTbl, false, 'id="form-tbl"')
-      + `<h3>Top-8 rate by ${unit}</h3><p><small>The ${trendTop.length} players with the most top 8s. `
-      + `Each cell is that ${unit}'s top-8 rate, then top 8s over events entered. A dash means they didn't enter that ${unit}.</small></p>`
-      + scrollTable('<th class="tx">Player</th>' + trend.periods.map((k) => `<th class="wr">${periodLabel(k)}</th>`).join('') + '<th>All</th>', trendTbl)
-      + `<h3>Form: the last ${lastNights.length} events</h3><p><small>`
-      + `${lastNights.length ? `${dhtml(lastNights[0].startAt)} to ${dhtml(lastNights.at(-1).startAt)}. ` : ''}`
-      + 'Everyone with a top 8 in that run, next to their top-8 rate over every event in this view.</small></p>'
-      + scrollTable('<th class="tx">Player</th><th>Events</th><th>Top 8s</th><th>Wins</th><th>Top-8 rate here</th>', formTbl), '#54a24b'));
+      + scrollTable('<th>#</th><th class="tx">Player</th><th>Events</th><th>Top 8s</th><th>Top-8 rate</th><th>Wins</th><th class="lo">Win rate</th>', steadyTbl, false, 'id="form-tbl"'), '#54a24b'));
   }
 
   // favourites and upsets: who was expected to win each event
@@ -955,15 +933,9 @@ export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, ht
       + `<h3>First tournament wins</h3><p><small>Each player's first main-bracket win, newest first, with their total main-bracket wins here. Redemption brackets do not count in this table.</small></p>${scrollTable('<th>Date</th><th class="tx">Champion</th><th>Tournament wins</th>', firstTbl)}`, '#e45756'));
   }
 
-  // rivalries: all sets by default, the character sample on the switch, off weeks as a layer on either
+  // rivalries: the ten pairs with the highest total of completed 1v1 singles sets between them
   if (rivalries.length) {
-    // each view brings its own pair count, most played line, note and table, so the headline always matches
-    // the table under it. the sample's games are its reported games, the all-sets games its set scores
     const pairName = (r) => `${esc(tagOf(r.a.id, r.a.tag))} vs ${esc(tagOf(r.b.id, r.b.tag))}`;
-    const mostPlayedLine = (r, games) => {
-      if (!r) return '';
-      return `Most played: <b>${pairName(r)}</b>, ${r.sets} sets, ${r.aSets}–${r.bSets}${games ? ` in sets and ${r.aGames}–${r.bGames} in games` : ''}.`;
-    };
     // the all-sets view only has games for sets the TO gave a score, so a pair with none shows a dash
     const gamesCell = (r) => (r.scoredSets === 0 ? '<td data-v="0">–</td>' : `<td data-v="${r.aGames - r.bGames}">${r.aGames}–${r.bGames}</td>`);
     // the sets behind a row, each linked to its bracket on start.gg. a table's list is only the sets it counted
@@ -984,51 +956,25 @@ export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, ht
       }
       return byPair;
     };
-    const rows = (pairs, id, sources) => pairs.filter((r) => r.sets >= 2).map((r, i) => {
+    // ranked by the total 1v1 sets the two played against each other, most first
+    const topPairs = [...mainRivals.all].filter((r) => r.sets >= 2)
+      .sort((a, b) => b.sets - a.sets || (b.aGames + b.bGames) - (a.aGames + a.bGames) || (b.last ?? 0) - (a.last ?? 0)).slice(0, 10);
+    const sources = setSources(charRows);
+    const rows = topPairs.map((r, i) => {
       const sets = sources.get([r.a.id, r.b.id].map(String).sort().join('|')) ?? [];
-      const key = `h2h:${id}:${r.a.id}|${r.b.id}`;
+      const key = `h2h:rivals-tbl:${r.a.id}|${r.b.id}`;
       // newest first, the way a rivalry reads
       if (sets.length) winInfo[key] = { title: `${tagOf(r.a.id, r.a.tag)} vs ${tagOf(r.b.id, r.b.tag)} · ${count(sets.length, 'set')}`, sets: [...sets].sort((x, y) => y.at - x.at) };
       return `<tr><td>${i + 1}</td><td>${pairName(r)}</td><td>${sets.length ? sourceButton(key, r.sets) : r.sets}</td>`
         + `<td data-v="${r.aSets - r.bSets}">${r.aSets}–${r.bSets}${r.undecided ? ` <small>+${r.undecided} split</small>` : ''}</td>`
         + `${gamesCell(r)}<td>${r.last ? dhtml(r.last) : ''}</td></tr>`;
     }).join('\n');
-    const table = (pairs, id, sources) => scrollTable('<th>#</th><th class="tx">Players</th><th>Sets</th><th>Sets won</th><th>Games won</th><th class="lo">Last met</th>', rows(pairs, id, sources), false, `id="${id}"`);
-    // the character-reported view counts a set once any of its games has both characters
-    const reportedSets = (sourceRows) => new Set(sourceRows.flatMap((r) => (r.games ?? []).filter((g) => g.setId != null && !g.dq).map((g) => String(g.setId))));
     const num = (x) => x.toLocaleString('en-US');
-    const allNote = (v, extra = '') => `All ${num(v.sets)} completed ${singlesName} sets are counted${extra}. `
-      + `Games won come from the ${num(v.scored)} with a score reported. DQs and doubles stay out.`;
-    const sampleNote = (v, scope) => `Character coverage: ${(v.sampleSets / v.sets * 100).toFixed(1)}% of ${scope} (${num(v.sampleSets)} of ${num(v.sets)} sets) have at least one game with both characters reported. Only those sets count in this view.`;
-    const view = (pairs, id, note, sources, games) => ({
-      id, pairs, note, sources, count: pairs.filter((r) => r.sets >= 2).length, top: mostPlayedLine(pairs[0], games ?? pairs[0]?.scoredSets > 0),
-    });
-    const views = {
-      all: view(mainRivals.all, 'rivals-tbl', allNote(mainRivals, everyNight ? ', off-week singles brackets included' : ''), setSources(charRows)),
-      sample: view(mainRivals.sample, 'rivals-sample-tbl', sampleNote(mainRivals, 'all sets'), setSources(charRows, reportedSets(charRows)), true),
-    };
-    const client = Object.fromEntries(Object.entries(views).map(([key, v]) => [key, { table: v.id, count: v.count, top: v.top, note: v.note }]));
-    const switches = '<div class="seg" role="group" aria-label="Which sets count" id="rivals-switch">'
-      + '<button type="button" class="on" data-view="all" aria-pressed="true">All sets</button>'
-      + '<button type="button" data-view="sample" aria-pressed="false">Character-reported only</button></div>';
-    // the switch picks one of the views and swaps its headline, note and table in
-    const script = `const V=${JSON.stringify(client).replace(/</g, '\\u003c')},w=document.getElementById('rivals-switch'),`
-      + 'q=document.getElementById(\'rivals-q\'),n=document.getElementById(\'rivals-note\'),c=document.getElementById(\'rivals-count\'),t=document.getElementById(\'rivals-top\');'
-      + 'const show=(k)=>{'
-      + 'for(const key in V)document.getElementById(\'rivals-view-\'+key).style.display=key===k?\'\':\'none\';'
-      + 'c.textContent=V[k].count;t.innerHTML=V[k].top;n.textContent=V[k].note;'
-      + 'q.dataset.table=V[k].table;q.value=\'\';q.dispatchEvent(new Event(\'input\'));};'
-      + 'w.addEventListener(\'click\',(e)=>{const b=e.target.closest(\'button\');if(!b)return;'
-      + 'for(const x of w.querySelectorAll(\'button\')){const on=x===b;x.classList.toggle(\'on\',on);x.setAttribute(\'aria-pressed\',String(on));}show(b.dataset.view);});';
-    add('rivals', 'Rivalries', card('rivals', `Rivalries (<span id="rivals-count">${views.all.count}</span> player pairs with 2+ sets)`,
-      `<p class="stat" id="rivals-top">${views.all.top}</p>`
-      // all sets on by default. the character sample is a scattered slice, not a lifetime record
-      + `<div class="switches">${switches}</div>`
-      + `<p><small><span id="rivals-note">${views.all.note}</span> Search a tag to see all of one player's rivalries. `
-      + `Pairs with a single set are in <code>${dataPath}/head-to-head.json</code>.</small></p>`
-      + filterInput('rivals-q', 'rivals-tbl', 'Search a player…')
-      + Object.entries(views).map(([key, v]) => `<div id="rivals-view-${key}"${key === 'all' ? '' : ' style="display:none"'}>${table(v.pairs, v.id, v.sources)}</div>`).join('')
-      + `<script>{${script}}</script>`, '#f28e2b'));
+    const scope = everyNight ? ', including off-week singles brackets' : '';
+    add('rivals', 'Rivalries', card('rivals', `Top ${topPairs.length} most-played rivalries`,
+      `<p><small>Ranked by the total completed 1v1 ${singlesName} sets the two played against each other${scope}. Sets won and games won are the totals across those meetings. `
+      + `Games won come from the ${num(mainRivals.scored)} sets with a score reported. DQs and doubles stay out.</small></p>`
+      + scrollTable('<th>#</th><th class="tx">Players</th><th>Sets</th><th>Sets won</th><th>Games won</th><th class="lo">Last met</th>', rows, true, 'id="rivals-tbl"'), '#f28e2b'));
   }
   // up to three aliases, and an ellipsis when there are more
   const aliasText = (p) => esc((p.names ?? [p.tag]).slice(0, 3).join(' / ')) + ((p.names ?? []).length > 3 ? '…' : '');
@@ -1164,18 +1110,6 @@ export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, ht
       if (!c) return '<td style="text-align:center">·</td>';
       return `<td style="text-align:center;${shade(c)}" title="${esc(a)} vs ${esc(b)}: ${c.wins}–${c.games - c.wins} in ${c.games} games">${(c.winrate * 100).toFixed(0)}% <small>(${c.games})</small></td>`;
     }).join('')}</tr>`).join('\n');
-    const lopsided = [];
-    for (let i = 0; i < matchups.chars.length; i++) for (let j = i + 1; j < matchups.chars.length; j++) {
-      const a = matchups.chars[i], b = matchups.chars[j], c = matchups.cells[a]?.[b];
-      if (c && c.games >= 10) lopsided.push({ a, b, games: c.games, winrate: c.winrate, lean: Math.abs(c.winrate - 0.5) });
-    }
-    lopsided.sort((x, y) => y.lean - x.lean || y.games - x.games);
-    const lopTbl = lopsided.slice(0, 8).map((r) => {
-      const fav = r.winrate >= 0.5 ? r.a : r.b;
-      const dog = r.winrate >= 0.5 ? r.b : r.a;
-      const favRate = r.winrate >= 0.5 ? r.winrate : 1 - r.winrate;
-      return `<tr><td>${esc(fav)} over ${esc(dog)}</td><td>${r.games}</td><td>${pct1(favRate)}</td></tr>`;
-    }).join('\n');
     // full-roster view: every Smash Ultimate character, generated in the
     // browser on first click so the page doesn't ship two giant tables
     const fullChars = [...new Set([...(melee ? [] : ULTIMATE_ROSTER), ...matchupsFull.chars])].sort((a, b) => a.localeCompare(b));
@@ -1251,8 +1185,7 @@ showPick();</script>`;
       + `<p><button id="matrix-toggle" type="button">Show the full ${rosterName} matrix (${fullChars.length} characters)</button></p>`
       + `<div class="matrix" id="matrix-series">${scrollTable(matrixHeads, matrixRows, true)}</div>`
       + '<div class="matrix" id="matrix-full" style="display:none"><div class="scroll" id="matrix-full-scroll"></div></div>'
-      + matrixScript
-      + (lopTbl ? `<h3>Most lopsided (10+ games)</h3>${scrollTable('<th class="wr">Matchup</th><th>Games</th><th>Favoured winrate</th>', lopTbl)}` : ''), '#4c78a8'));
+      + matrixScript, '#4c78a8'));
   }
   // on a melee page the winners card already is the melee ranking, so the melee card stays on ultimate pages
   if (has('melee') && !melee) {
@@ -1450,28 +1383,92 @@ showPick();</script>`;
     const saved = [...every('standings.json'), ...every('offweek-standings.json')].filter((s) => s.eventId != null && s.standings?.length);
     const brackets = new Set([...nights.flatMap(playedBrackets), ...saved, ...doubles].map((r) => String(r.eventId)));
     const singles = [...new Map([...every('chars-by-event.jsonl', readJsonl), ...every('offweek-chars-by-event.jsonl', readJsonl)].filter((r) => !isDoubles(r)).map((r) => [r.eventId, r])).values()];
-    const people = new Set();
-    for (const row of [...every('attendance-ultimate.json'), ...every('attendance-melee.json'), ...every('attendance-offweek.json'), ...doubles]) {
-      for (const id of entrantIds(row).keys()) people.add(String(foldId(id)));
+    // every bracket the series ran, with a name and a link, for the brackets popup
+    const eventInfo = new Map();
+    for (const t of nights) for (const e of t.events ?? []) {
+      if ((e.numEntrants ?? 0) < 2 || eventInfo.has(String(e.id))) continue;
+      eventInfo.set(String(e.id), { tournamentName: t.name, eventName: e.name, startAt: e.startAt ?? t.startAt, eventSlug: e.slug, tournamentSlug: t.slug });
     }
-    for (const row of readJson('misc-standings.json', [])) for (const s of row.standings ?? []) for (const p of s.players ?? []) if (p.id != null) people.add(String(foldId(p.id)));
+    for (const s of saved) {
+      if (eventInfo.has(String(s.eventId))) continue;
+      eventInfo.set(String(s.eventId), { tournamentName: s.tournamentName, eventName: s.eventName, startAt: s.startAt, eventSlug: s.eventSlug, tournamentSlug: s.slug });
+    }
+    for (const r of doubles) {
+      if (eventInfo.has(String(r.eventId))) continue;
+      eventInfo.set(String(r.eventId), { tournamentName: r.tournamentName, eventName: r.eventName, startAt: r.startAt, eventSlug: r.eventSlug, tournamentSlug: r.tournamentSlug });
+    }
+    // everyone who entered anything, for the players popup
+    const entered = new Map();
+    const addPerson = (pidRaw, tag, tid) => {
+      const pid = String(foldId(pidRaw));
+      if (!entered.has(pid)) entered.set(pid, { names: new Set(), tournaments: new Set() });
+      const rec = entered.get(pid);
+      if (tag) rec.names.add(tag);
+      if (tid != null) rec.tournaments.add(tid);
+    };
+    for (const row of [...every('attendance-ultimate.json'), ...every('attendance-melee.json'), ...every('attendance-offweek.json'), ...doubles]) {
+      for (const [pid, tag] of entrantIds(row).entries()) addPerson(pid, tag, row.tournamentId);
+    }
+    for (const row of readJson('misc-standings.json', [])) for (const s of row.standings ?? []) for (const p of s.players ?? []) if (p.id != null) addPerson(String(p.id), p.tag, row.tournamentId);
+    const peopleList = [...entered.entries()].map(([id, v]) => {
+      const names = [...v.names].sort((a, b) => b.length - a.length);
+      return { id, tag: names[0] ?? id, events: v.tournaments.size };
+    }).sort((a, b) => b.events - a.events || String(a.tag).localeCompare(String(b.tag)));
+    const byYear = new Map();
+    for (const t of nights) {
+      const y = academicStartYear(t.startAt);
+      if (!byYear.has(y)) byYear.set(y, []);
+      byYear.get(y).push(t);
+    }
+    const yearsList = [...byYear.entries()].sort((a, b) => a[0] - b[0]).map(([y, list]) => ({
+      year: `${y}–${String(y + 1).slice(2)}`, tournaments: list.length,
+      events: new Set(list.map((t) => dayOf(t.startAt))).size,
+    }));
     const sum = (rows, key) => rows.reduce((total, r) => total + (r[key] ?? 0), 0);
     return {
-      tournaments: nights.length, events: new Set(nights.map((t) => dayOf(t.startAt))).size, brackets: brackets.size, players: people.size,
+      tournaments: nights.length, events: new Set(nights.map((t) => dayOf(t.startAt))).size, brackets: brackets.size, players: entered.size,
       sets: characterCoverage(singles).sets + sum(doubles, 'recordedSets'), games: sum(singles, 'gamesPlayed'),
-      years: new Set(nights.map((t) => academicStartYear(t.startAt))).size, first: Math.min(...nights.map((t) => t.startAt)),
+      years: byYear.size, first: Math.min(...nights.map((t) => t.startAt)),
+      nights: [...nights].sort((a, b) => a.startAt - b.startAt), eventInfo, saved, singles, doubles, peopleList, yearsList,
     };
   };
   // how long the club's been at it, on the view with all of UB Smash in it
   if (view?.numbers) {
     const all = allOfSeries();
-    const tiles = [['Events held', all.events], ['Brackets run', all.brackets], ['Sets played', all.sets.toLocaleString('en-US')], ['Games played', all.games.toLocaleString('en-US')],
-      ['Unique lifetime players', aboutCount(all.players)], ['School years', all.years], ['Tournaments on start.gg', all.tournaments], ['Running since', dstr(all.first).slice(0, 4)]];
+    const seriesLink = (t) => ({ n: esc(t.name), d: dhtml(t.startAt), u: 'https://www.start.gg/' + t.slug });
+    const seriesResult = (info) => {
+      const slug = info.eventSlug ?? info.tournamentSlug;
+      if (!slug) return null;
+      return { n: esc(`${info.tournamentName} · ${info.eventName}`), d: dhtml(info.startAt), u: 'https://www.start.gg/' + slug };
+    };
+    const bracketLinks = [...all.eventInfo.values()].map(seriesResult).filter(Boolean).sort((a, b) => a.d.localeCompare(b.d));
+    const sourceLinks = [
+      ...all.singles.map((r) => all.eventInfo.get(String(r.eventId)) ?? { tournamentName: r.tournamentName, eventName: r.eventName, startAt: r.startAt, tournamentSlug: all.nights.find((t) => t.id === r.tournamentId)?.slug }).map(seriesResult).filter(Boolean),
+      ...all.doubles.filter((r) => r.recordedSets).map((r) => seriesResult({ tournamentName: r.tournamentName, eventName: r.eventName, startAt: r.startAt, eventSlug: r.eventSlug, tournamentSlug: r.tournamentSlug })).filter(Boolean),
+    ];
+    winInfo['series:events'] = { title: `${count(all.events, 'event')} · ${count(all.tournaments, 'source tournament')}`, links: all.nights.map(seriesLink) };
+    winInfo['series:tournaments'] = { title: `${count(all.tournaments, 'tournament')} on start.gg`, links: all.nights.map(seriesLink) };
+    winInfo['series:brackets'] = { title: `${count(all.brackets, 'bracket')} run`, links: bracketLinks };
+    winInfo['series:sets'] = { title: `${all.sets.toLocaleString('en-US')} completed sets · source brackets`, links: sourceLinks };
+    winInfo['series:games'] = { title: `${all.games.toLocaleString('en-US')} games played · source brackets`, links: sourceLinks };
+    winInfo['series:players'] = {
+      title: `Unique lifetime players · ${aboutCount(all.peopleList.length)}`,
+      items: [`<small>${esc(PLAYER_COUNT_NOTE)}</small>`, ...all.peopleList.map((p) => `${profileOf(p.id, p.tag)} · ${count(p.events, 'event')}`)],
+    };
+    winInfo['series:years'] = {
+      title: `${count(all.years, 'school year')}`,
+      items: all.yearsList.map((y) => `${y.year} · ${count(y.tournaments, 'tournament')} (${count(y.events, 'event')})`),
+    };
+    winInfo['series:since'] = { title: `Running since ${dstr(all.first)}`, links: all.nights.filter((t) => t.startAt === all.first).map(seriesLink) };
+    const tiles = [['Events held', all.events, 'series:events'], ['Brackets run', all.brackets, 'series:brackets'],
+      ['Sets played', all.sets.toLocaleString('en-US'), 'series:sets'], ['Games played', all.games.toLocaleString('en-US'), 'series:games'],
+      ['Unique lifetime players', aboutCount(all.players), 'series:players'], ['School years', all.years, 'series:years'],
+      ['Tournaments on start.gg', all.tournaments, 'series:tournaments'], ['Running since', dstr(all.first).slice(0, 4), 'series:since']];
     add('numbers', 'By the numbers', card('numbers', `${esc(cfg.short)} by the numbers`,
       `<p class="stat"><b>${count(all.events, 'event')}</b> held and <b>${count(all.brackets, 'bracket')}</b> run across <b>${all.years} school years</b>, since ${dstr(all.first)}.</p>`
-      + `<div class="viewtiles numbertiles">${tiles.map(([label, value]) => `<div class="viewtile"><span>${esc(label)}</span><b>${esc(value)}</b></div>`).join('')}</div>`
+      + `<div class="viewtiles numbertiles">${tiles.map(([label, value, key]) => `<button type="button" class="viewtile clickable" data-k="${esc(key)}"><span>${esc(label)}</span><b>${esc(value)}</b></button>`).join('')}</div>`
       + '<p><small>Every UB tournament on start.gg: Ultimate, Melee, NASB and the casual events on the Misc. page. Each game or format at an event is its own bracket, so brackets pass events. '
-      + 'Two tournaments on one date are one event. Sets and games are the ones saved from singles and doubles brackets, so side brackets without saved sets add to neither.</small></p>'));
+      + 'Two tournaments on one date are one event. Sets and games are the ones saved from singles and doubles brackets, so side brackets without saved sets add to neither. Click a box for its source list.</small></p>'));
   }
   const kept = nasbOnly ? cards.filter((c) => NASB_KEEP.has(c.id)) : slim ? cards.filter((c) => SLIM_KEEP.has(c.id)) : cards;
   const active = nasbOnly ? NASB_SECTIONS : slim ? SLIM_SECTIONS : SECTIONS;
@@ -1480,6 +1477,17 @@ showPick();</script>`;
     ...ids.map((id) => kept.find((c) => c.id === id)), ...(at === active.length - 1 ? kept.filter((c) => !named.has(c.id)) : []),
   ].filter(Boolean)]).filter(([, list]) => list.length);
   const navSections = sections.map(([name, list]) => `<span class="navhead">${esc(name)}</span>\n${list.map((c) => `<a href="#${c.id}">${esc(c.label)}</a>`).join('\n')}`).join('\n');
+  // the whole-history totals read before the view options that narrow them,
+  // so the numbers card sits above the controls, not in the sections below.
+  // the menu keeps its link, which lands on the card up top
+  let numbersTop = '';
+  if (view?.numbers) {
+    const at = sections.findIndex(([name]) => name === 'By the numbers');
+    if (at >= 0 && sections[at][1].length === 1 && sections[at][1][0].id === 'numbers') {
+      numbersTop = sections[at][1][0].html;
+      sections.splice(at, 1);
+    }
+  }
   // inline the icon so saved pages keep it, including every view of a series
   const faviconPath = cfg.favicon ? path.join(OUT, cfg.favicon) : path.join(ROOT, 'series', 'shared', 'favicon.png');
   const faviconType = path.extname(faviconPath) === '.svg' ? 'image/svg+xml' : 'image/png';
@@ -1540,7 +1548,7 @@ showPick();</script>`;
 <style>${CSS}${CSS_EXTRA}</style>
 </head><body${view ? ` data-view="${view.events}"` : ''}>
 <header class="pagehead"><h1>${esc(headline)}</h1>${cfg.lede ? `<p class="lede">${esc(cfg.lede)}</p>` : ''}${switcher}</header>
-${viewBox}
+${numbersTop}${viewBox}
 <div id="toolbar"><button id="navtoggle" aria-label="toggle menu">Menu</button> <button id="darkbtn">Dark</button></div>
 <nav class="side">${viewing ? `<a class="navnow" href="#viewswitch"><small>Viewing</small>${esc(viewing)}</a>\n<a class="navtop" href="#viewswitch">Options</a>\n` : ''}${navSections}</nav>
 ${sections.map(([name, list]) => `<div class="sectionhead">${esc(name)}</div>\n${list.map((c) => c.html).join('\n')}`).join('\n')}

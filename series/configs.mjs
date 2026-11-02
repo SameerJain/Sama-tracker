@@ -61,7 +61,7 @@ Charts are static SVGs in \`images/\`, raw numbers in \`data/\` (JSON + CSV).
   timeline has searchable roster selections and a user-set display cap.
 - The attendance chart shows every event by default, with an optional Play and speed control.
 - Page also has rivalries from every singles set (a checkbox narrows them
-  to sets with characters reported), top-8 consistency and recent form, favourites and
+  to sets with characters reported), top-8 consistency, favourites and
   upsets, year-over-year retention, seasonality, character
   usage with 95% ranges, character matchups, return rates,
   cumulative player growth and a Buffalo card for players in both series.
@@ -292,7 +292,7 @@ Charts are static SVGs in \`images/\`, raw numbers in \`data/\` (JSON + CSV).
   Each has its own raw numbers in a folder under \`data/\`.
   All three off-weeks-only views count off weeks in every card, including winners,
   characters, matchups and rivalries. Singles and doubles wins stay separate, with
-  each partner credited for a doubles win. Top-8 consistency, recent form and upsets
+  each partner credited for a doubles win. Top-8 consistency and upsets
   use singles brackets only.
 - All UB views use the blue Smash logo as their tab icon. Venue labels name the building,
   from start.gg's address or the event's own page: Clemens Hall, Norton Hall, O'Brian Hall
@@ -324,7 +324,7 @@ Charts are static SVGs in \`images/\`, raw numbers in \`data/\` (JSON + CSV).
 - Redemption bracket, another nickname for an amateur bracket, ranked separately (${c.redemptionEvents} events).
 - Page also has rivalries from every singles set (a switch narrows them
   to sets with characters reported), top-8 consistency and
-  recent form, favourites and upsets, school-year retention, seasonality, character usage
+  favourites and upsets, school-year retention, seasonality, character usage
   with 95% ranges, character matchups, return rates, cumulative
   player growth and a Buffalo card for players in both series.
 

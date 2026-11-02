@@ -124,6 +124,9 @@ test('renders escaped linked events, dates, games, ordered top 8 and team totals
   assert.doesNotMatch(html, /9\. Outside/);
   assert.match(html, /Team wins and set records/);
   assert.match(html, /Recorded sets/);
+  // a phone drops the counts and keeps the teams, so the tables fit without scrolling sideways
+  assert.match(html, /<th class="lo">Recorded sets<\/th>/);
+  assert.match(html, /<th class="lo">Events recorded<\/th>/);
   assert.match(doublesCard([]), /No saved doubles events listed/);
 });
 

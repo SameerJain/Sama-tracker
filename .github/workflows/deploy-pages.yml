@@ -1,0 +1,38 @@
+name: deploy-pages
+# every push to master rebuilds the series viewers plus the hub bundle and
+# redeploys all three Vercel projects, on top of the manual method which still
+# works: node series/build-all.mjs, then node series/refresh.mjs --deploy-only.
+# needs one secret: VERCEL_TOKEN (a Vercel account token). project ids below
+# come from each folder's .vercel/project.json, which stays gitignored.
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+concurrency:
+  group: deploy-pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: node series/build-all.mjs
+      - run: npx -y vercel --prod --yes --token=${{ secrets.VERCEL_TOKEN }}
+        working-directory: monday-night-smashball
+        env:
+          VERCEL_ORG_ID: team_AxqwVPikyciQoXgWh8p90tvS
+          VERCEL_PROJECT_ID: prj_HcujPbqFpqkIQlUXx3xMRIziUqkw
+      - run: npx -y vercel --prod --yes --token=${{ secrets.VERCEL_TOKEN }}
+        working-directory: ub-smash-royale
+        env:
+          VERCEL_ORG_ID: team_AxqwVPikyciQoXgWh8p90tvS
+          VERCEL_PROJECT_ID: prj_B9vrVWk0UwCQYQ6YA50UKClKnSMf
+      - run: npx -y vercel --prod --yes --token=${{ secrets.VERCEL_TOKEN }}
+        working-directory: web
+        env:
+          VERCEL_ORG_ID: team_AxqwVPikyciQoXgWh8p90tvS
+          VERCEL_PROJECT_ID: prj_rozxaF5vWICRV9mXbQsLdNWIE82
