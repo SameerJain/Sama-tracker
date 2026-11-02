@@ -20,7 +20,8 @@ const peopleOf = (entrant) => {
   });
 };
 
-function cumulativeSnapshots({ moments, tournaments = [], rows = [], standings = [], charRows = [], brackets: bracketRows = [], startAtOf = (r) => r.startAt, dayOf = (ts) => new Date(ts * 1000).toISOString().slice(0, 10) }) {
+// boardOnly rows reach the winners board and no count, for a chart showing more than its page counts
+function cumulativeSnapshots({ moments, tournaments = [], rows = [], standings = [], boardOnly = [], charRows = [], brackets: bracketRows = [], startAtOf = (r) => r.startAt, dayOf = (ts) => new Date(ts * 1000).toISOString().slice(0, 10) }) {
   const changes = [];
   for (const row of tournaments) if (dated(row.startAt)) changes.push({ at: row.startAt, kind: 'tournament', row });
   for (const row of bracketRows) if (dated(row.startAt) && row.eventId != null) changes.push({ at: row.startAt, kind: 'bracket', row });
@@ -29,6 +30,7 @@ function cumulativeSnapshots({ moments, tournaments = [], rows = [], standings =
     if (dated(at)) changes.push({ at, kind: 'attendance', row });
   }
   for (const row of standings) if (!isDoubles(row) && dated(row.startAt)) changes.push({ at: row.startAt, kind: 'standing', row });
+  for (const row of boardOnly) if (!isDoubles(row) && dated(row.startAt)) changes.push({ at: row.startAt, kind: 'standing', row, onBoardOnly: true });
   for (const row of charRows) if (!isDoubles(row) && dated(row.startAt)) changes.push({ at: row.startAt, kind: 'characters', row });
   changes.sort((a, b) => a.at - b.at);
 
@@ -44,7 +46,7 @@ function cumulativeSnapshots({ moments, tournaments = [], rows = [], standings =
       continue;
     }
     while (cursor < changes.length && changes[cursor].at <= at) {
-      const { at: when, kind, row } = changes[cursor++];
+      const { at: when, kind, row, onBoardOnly } = changes[cursor++];
       if (kind === 'tournament') {
         const day = dayOf(when);
         if (day != null) nights.add(day);
@@ -65,7 +67,7 @@ function cumulativeSnapshots({ moments, tournaments = [], rows = [], standings =
       } else if (kind === 'standing') {
         // every swept bracket counts, whatever the game or format; husks with no game or no
         // placements are data junk, not brackets. the winners filter below stays untouched
-        if (row.eventId != null && row.game != null && (row.standings ?? []).length) brackets.add(String(row.eventId));
+        if (!onBoardOnly && row.eventId != null && row.game != null && (row.standings ?? []).length) brackets.add(String(row.eventId));
         if (/redemption/i.test(row.eventName ?? '') || !['Ultimate', 'Melee'].includes(row.game) || row.eventId == null) continue;
         const key = String(row.eventId);
         const champions = (row.standings ?? []).filter((p) => p.placement === 1).flatMap(peopleOf);

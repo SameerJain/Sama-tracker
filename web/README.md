@@ -50,8 +50,11 @@ and pings, and AI posts stay in Discord.
   Ultimate and Melee in separate tables. Team wins never join singles totals, and entering singles
   and doubles on one night never adds a second attendance entry.
 - Notable upsets ranked by pregame prediction from cached start.gg singles histories,
-  including other tournaments, using results from before each set only. Each list shows 10,
-  and an arrow opens up to 25 when there are enough real upsets.
+  including other tournaments, using results from before each set only. Each list shows up
+  to 10, only sets with a pregame chance under 30%, so a list can be shorter.
+- The tab icon is UB Smash's, copied from `ub-smash-royale/favicon.svg` when the page builds.
+- Each series' events and players match its own home page: every saved folder, each counted once
+  by `series/shared/totals.mjs`, and a person on both series counts once in the total.
 - Every link except same-page hash anchors opens a new tab, including popup links.
 - Slippi ranked lookup by connect code, with the same rank badges as the bot's
   cards, plus a watchlist kept in the browser's own localStorage (this device

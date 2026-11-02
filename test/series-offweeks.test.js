@@ -18,7 +18,7 @@ test('UB offers an off-weeks-only view for all events, offline events and Royale
     assert.ok(view, file);
     assert.deepEqual({ events: view.events, nights: view.nights, where: view.where }, { events, nights, where });
     assert.match(view.note, /Every card counts/);
-    assert.match(view.note, /winners, characters, matchups and rivalries/);
+    assert.match(view.note, /winners, characters, matchups and most played H2Hs/);
     assert.match(view.listNote, /off week/);
   }
 });
@@ -74,7 +74,7 @@ test('UB build gives each off-only view its own data and counts off weeks in eve
 
 test('generated README text documents off-only pages and the shared stat labels', () => {
   const context = {
-    n: 12, numbered: 8, offweeks: 4, highest: () => 8,
+    n: 12, events: 12, numbered: 8, offweeks: 4, highest: () => 8,
     top: { name: 'Example night', attendees: 23, date: '2026-10-01' },
     ultEvents: 8, meleeEvents: 2, redemptionEvents: 3,
     totalSets: 40, totalGames: 80, charCount: 6, enteredCount: 31,

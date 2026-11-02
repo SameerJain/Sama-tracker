@@ -31,6 +31,12 @@ test('counts one night per date and every saved bracket, whatever the game or fo
   assert.deepEqual(result.map((s) => [s.brackets, s.nights]), [[2, 1], [3, 3]]);
 });
 
+test('rows for the winners board alone reach the board and no count', () => {
+  const [result] = collect({ moments: [200], tournaments: [{ id: 1, startAt: 100 }], standings: [standing(1, 100, 1)], boardOnly: [standing(2, 100, 2, 'Melee')] });
+  assert.equal(result.brackets, 1);
+  assert.deepEqual(result.winners.map((w) => w.game).sort(), ['Melee', 'Ultimate']);
+});
+
 test('counts doubles brackets from their own rows, once per bracket', () => {
   const result = collect({ moments: [100], brackets: [{ eventId: 9, startAt: 100 }, { eventId: 9, startAt: 100 }, { eventId: 10, startAt: null }] });
   assert.equal(result[0].brackets, 1);

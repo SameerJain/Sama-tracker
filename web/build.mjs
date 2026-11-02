@@ -10,6 +10,7 @@ import { loadSeriesPlayers } from '../series/shared/player-data.mjs';
 import { loadSeriesDoubles, doublesCard } from '../series/shared/doubles.mjs';
 import { rankGlobalUpsets } from '../series/shared/global-upsets.mjs';
 import { upsetTable } from '../series/shared/upset-card.mjs';
+import { wholeSeries } from '../series/shared/totals.mjs';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const REG = JSON.parse(readFileSync(path.join(ROOT, 'series', 'series.json'), 'utf8'));
@@ -55,6 +56,8 @@ function copyFromBot() {
   const ranks = path.join(ROOT, 'src', 'assets', 'ranks');
   for (const file of readdirSync(ranks)) copyFileSync(path.join(ranks, file), path.join(lib, 'ranks', file));
   copyFileSync(path.join(ROOT, 'src', 'assets', 'slippi.png'), path.join(lib, 'slippi.png'));
+  // the tab icon is UB Smash's, so the two can't drift apart
+  copyFileSync(path.join(ROOT, 'ub-smash-royale', 'favicon.svg'), path.join(lib, 'favicon.svg'));
 }
 
 // pure assembly lets tests exercise the real bundle without writing a build
@@ -72,17 +75,21 @@ export function hubBundle(entries, { folded = new Map(), profiles = {}, built = 
   const placements = {}, charPlayers = {}, charSources = {};
   const eventSlugs = {}; // event id -> [event slug, tournament id], for set links
   const track = (pid, tid) => {
-    if (String(pid).startsWith('name:')) return;
+    if (String(pid).startsWith('name:') || tid == null) return;
     (tids[pid] ??= new Set()).add(String(tid));
   };
   for (const { slug, reg, data } of entries) {
-    const { tournaments, winners, attendance, retention, tournamentRows, standings, charRows } = data;
-    for (const t of tournaments) {
+    const { tournaments, winners, attendance, retention, tournamentRows, standings, charRows, whole } = data;
+    // the headline numbers say what the series' own page says: all of it, each tournament and person once. results stay
+    // with the competitive nights that loaded them
+    const nights = whole ? whole.nights.map((t) => ({ ...t, date: whole.sources.dayOf(t.startAt), url: 'https://www.start.gg/' + t.slug })) : tournaments;
+    const entered = whole ? whole.everyone.map((p) => ({ id: p.id, tag: p.tag, eventsEntered: p.events })) : attendance;
+    for (const t of nights) {
       tmap[t.id] = { d: t.date, n: t.name, u: t.url };
       dateOf[t.id] = t.startAt ?? 0;
     }
     Object.assign(eventSlugs, data.eventSlugs);
-    for (const row of tournamentRows) {
+    for (const row of [...tournamentRows, ...(whole?.sources.rows ?? [])]) {
       for (const e of row.entrants) for (const p of e.players ?? []) {
         const pid = p.id != null ? String(p.id) : 'name:' + (e.name ?? p.tag);
         track(pid, row.tournamentId);
@@ -132,15 +139,15 @@ export function hubBundle(entries, { folded = new Map(), profiles = {}, built = 
     // the viewer already counted each canonical id once per night
     seriesData.push({
       slug,
-      entered: attendance.map((p) => ({ id: String(p.id), tag: p.tag, events: p.eventsEntered, names: [p.tag] })),
+      entered: entered.map((p) => ({ id: String(p.id), tag: p.tag, events: p.eventsEntered, names: [p.tag] })),
       winners: winners.map((w) => ({ id: String(w.id), tag: w.tag, wins: w.wins, top8: w.top8, names: w.aliases ?? [w.tag] })),
     });
     series.push({
       slug, name: reg.name, short: reg.short ?? reg.name, url: reg.url ?? null,
-      tournaments: tournaments.length,
-      distinctPlayers: retention.distinctPlayers ?? null,
-      playerIds: attendance.map((p) => String(p.id)), tids: tournaments.map((t) => String(t.id)),
-      nights: data.crowds?.length ?? tournaments.length,
+      tournaments: nights.length,
+      distinctPlayers: whole ? entered.length : retention.distinctPlayers ?? null,
+      playerIds: entered.map((p) => String(p.id)), tids: nights.map((t) => String(t.id)),
+      nights: whole?.totals.nights ?? data.crowds?.length ?? tournaments.length,
       largest: [...(data.crowds ?? tournaments)].sort((a, b) => (b.numAttendees ?? b.attendees) - (a.numAttendees ?? a.attendees))[0] ?? null,
       topWinners: winners.slice(0, 10).map((w) => ({ id: w.id, tag: w.tag, wins: w.wins, top8: w.top8, seconds: w.seconds, thirds: w.thirds, fourths: w.fourths, fifths: w.fifths, sevenths: w.sevenths })),
       doubles: data.doubles ?? null, upsets: data.upsets ?? null,
@@ -234,7 +241,8 @@ export function buildHub() {
   const entries = Object.entries(REG).map(([slug, reg]) => {
     const dir = path.join(ROOT, reg.researchDir);
     const data = loadSeriesPlayers(dir, { folded });
-    data.doubles = doublesCard(loadSeriesDoubles(dir, { folded })).replace('id="doubles"', `id="doubles-${slug}"`);
+    data.whole = wholeSeries(dir, { folded, dayOf: (ts) => new Date(ts * 1000).toLocaleDateString('en-CA', { timeZone: reg.schedule?.tz ?? 'America/New_York' }) });
+    data.doubles =doublesCard(loadSeriesDoubles(dir, { folded })).replace('id="doubles"', `id="doubles-${slug}"`);
     const profileLink = (id, tag) => {
       const safe = String(tag ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
       return profiles[id] ? `<a href="https://www.start.gg/${profiles[id]}">${safe}</a>` : safe;

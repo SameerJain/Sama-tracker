@@ -205,11 +205,6 @@ export const CSS_EXTRA = [
   '.viewnote{font-size:14px;margin:8px 0 4px}',
   '.sectionhead{font-family:Georgia,"Times New Roman",serif;font-size:21px;margin:28px 0 -4px;padding-bottom:4px;border-bottom:2px solid var(--line)}',
   '.navtop{display:none}',
-  '.upsetlist tr.upset-more{display:none}',
-  '.upsetlist.open tr.upset-more{display:table-row}',
-  '.showmore{font:inherit;font-size:13px;background:none;border:0;color:var(--accent,#4c78a8);cursor:pointer;padding:6px 0}',
-  '.showmore .more-open,.upsetlist.open .showmore .more-closed{display:none}',
-  '.upsetlist.open .showmore .more-open{display:inline}',
   '.morebars summary{cursor:pointer;font-size:13px;color:#4c78a8;padding:4px 0 10px}',
   '.navhead{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#888;margin:10px 0 6px}',
   'nav.side a.active{font-weight:700;color:#4c78a8}',
@@ -362,7 +357,9 @@ document.addEventListener('click', (event) => {
           lastG = g;
           if (g) html += '<div style="padding:6px 0 2px"><span class="swatch" style="background:' + l.c + '"></span> <b>' + l.g + '</b></div>';
         }
-        html += '<div style="padding:3px 0' + (g ? ';margin-left:14px' : '') + '"><a href="' + l.u + '">' + l.n + '</a> <small>' + l.d + '</small></div>';
+        // a link can bring others from the same row, like two tournaments that were one event
+        const also = (l.also ?? []).map((a) => ' + <a href="' + a.u + '">' + a.n + '</a>').join('');
+        html += '<div style="padding:3px 0' + (g ? ';margin-left:14px' : '') + '"><a href="' + l.u + '">' + l.n + '</a>' + also + ' <small>' + l.d + '</small></div>';
       }
       list.insertAdjacentHTML('beforeend', html);
     }
