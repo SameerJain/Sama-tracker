@@ -16,6 +16,10 @@ function memberOption() {
   return { type: Option.User, name: 'user', description: 'Server member instead of player. Use /track add or /link first' };
 }
 
+function opponentMemberOption() {
+  return { type: Option.User, name: 'user', description: 'Server member instead of opponent. Use /track add or /link first' };
+}
+
 // every stat command also takes a start.gg profile link or ID, so nobody has to be tracked or linked to look up
 const YOU = 'Tracked or linked player, or a start.gg profile link or ID. Leave out for yourself';
 const YOU_OR_ALL = 'Tracked or linked player, a start.gg link or ID, or all for everyone tracked. Blank for you';
@@ -137,7 +141,7 @@ const commands = [
         name: 'add',
         description: 'Post your start.gg placements here. TOs can add anyone. /track posts turns on sets and streams',
         options: [
-          { type: Option.String, name: 'profile', description: 'start.gg profile link or ID. Leave out to find yours. Someone else needs a TO' },
+          { type: Option.String, name: 'profile', description: 'start.gg profile link or ID, like /link. Leave out to find yours. Someone else needs a TO' },
           { type: Option.User, name: 'user', description: 'Server member, found by the Discord on their start.gg. Someone else needs a TO' },
         ],
       },
@@ -306,7 +310,7 @@ const commands = [
   { name: 'unlink', description: 'Remove your /link, with an Undo button for a minute. Doesn\'t change whether you\'re tracked' },
   {
     name: 'profile',
-    description: 'Find a start.gg profile. Use /track add or /link with a profile link first',
+    description: 'Someone\'s start.gg profile. They need /track add or /link with their profile link first',
     options: [
       { type: Option.User, name: 'user', description: 'Server member, leave out for yourself' },
       playerOption('Tracked or linked player, instead of a server member', 'player', false),
@@ -327,7 +331,7 @@ const commands = [
   {
     name: 'scout', description: 'Scout any start.gg opponent. Needs you tracked or linked, with Discord connected on start.gg',
     options: [
-      playerOption(MATCHUP, 'opponent'),
+      playerOption(MATCHUP, 'opponent', false), opponentMemberOption(),
       verboseOption('More history, habits, game 3 and 5 rates in every game, matchups, stages and your odds. Slower'),
       { type: Option.Boolean, name: 'melee', description: 'Only look at their Melee sets, characters and Melee odds, plus Slippi ranks toward them' },
       sinceOption(), venueOption(),
@@ -338,7 +342,7 @@ const commands = [
     name: 'h2h',
     description: 'Head-to-head record with one-line predicted odds',
     options: [
-      playerOption(MATCHUP, 'opponent'), playerOption(YOU, 'player', false),
+      playerOption(MATCHUP, 'opponent', false), playerOption(YOU, 'player', false), opponentMemberOption(),
       verboseOption('Every set, splits and streaks. Odds stay one line. Slower'),
       { type: Option.Boolean, name: 'melee', description: 'Only count Melee sets and Melee odds, plus Slippi ranks which count toward them' },
       sinceOption(), venueOption(),
@@ -378,7 +382,7 @@ const commands = [
     name: 'predict',
     description: 'Odds of beating another player',
     options: [
-      playerOption(MATCHUP, 'opponent'), playerOption(YOU, 'player', false),
+      playerOption(MATCHUP, 'opponent', false), playerOption(YOU, 'player', false), opponentMemberOption(),
       verboseOption('The full breakdown: how much each part counts, with bars and how sure the odds are'),
       { type: Option.Boolean, name: 'melee', description: 'Melee odds instead of Ultimate, plus Slippi ranks which count toward them' },
       sinceOption(), venueOption(),

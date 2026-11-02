@@ -3,56 +3,56 @@
     "id": 241105,
     "name": "UB Esports Welcome Week",
     "date": "2020-08-26",
-    "week": "on",
+    "week": "oneoff",
     "why": "UB Esports welcome week event"
   },
   {
     "id": 273664,
     "name": "Lambda Theta Phi Smash Tournament!",
     "date": "2021-02-28",
-    "week": "on",
+    "week": "oneoff",
     "why": "Lambda Theta Phi tournament, run on the UB TO's account"
   },
   {
     "id": 332338,
     "name": "Student Gaming Association Smash Tournament! (Offline)",
     "date": "2021-11-13",
-    "week": "on",
+    "week": "oneoff",
     "why": "Student Gaming Association tournament"
   },
   {
     "id": 430281,
     "name": "Student Gaming Association's Buffalo Blitz Tournament! (Offline)",
     "date": "2022-04-02",
-    "week": "on",
+    "week": "oneoff",
     "why": "Student Gaming Association Buffalo Blitz"
   },
   {
     "id": 433364,
     "name": "Student Gaming Association Smash Tournament! (Offline)",
     "date": "2022-04-09",
-    "week": "on",
+    "week": "oneoff",
     "why": "Student Gaming Association tournament"
   },
   {
     "id": 497205,
     "name": "UBCon Kiva Tournament Fall 2022 (Offline)",
     "date": "2022-11-12",
-    "week": "on",
+    "week": "oneoff",
     "why": "UBCon tournament"
   },
   {
     "id": 537228,
     "name": "UB Blitz Smash Tournament 2023",
     "date": "2023-04-15",
-    "week": "on",
+    "week": "oneoff",
     "why": "UB Blitz tournament"
   },
   {
     "id": 901065,
     "name": "SMASH CLUB X JTOMO X SASE X SGA Student Tournament",
     "date": "2026-04-10",
-    "week": "on",
+    "week": "oneoff",
     "why": "student tournament with Smash Club, JTOMO, SASE and SGA"
   }
 ]

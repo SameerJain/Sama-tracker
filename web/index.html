@@ -4,15 +4,17 @@
 <link rel="stylesheet" href="styles.css">
 </head><body>
 <h1>Samatracker</h1>
-<p class="series-switch">More: <a class="series-link" href="https://monday-night-smashball.vercel.app">MNSB</a> · <a class="series-link" href="https://ub-smash.vercel.app">UB Smash</a> · <span class="pill s">Samatracker</span></p>
+<p class="series-switch">More: <a class="series-link" href="https://monday-night-smashball.vercel.app">MNSB · Buffalo city local</a> · <a class="series-link" href="https://ub-smash.vercel.app">University at Buffalo Smash</a> · <span class="pill s">Samatracker</span></p>
 <div class="card banner">The web companion to the Sama-tracker Discord bot: player lookup, recent results and Slippi ranks, in your browser.<br><small>Series data is cached from the latest scrape<span id="built"></span> — Slippi lookups go straight to slippi.gg, live.</small></div>
 <div id="toolbar"><button id="darkbtn">🌙 dark</button></div>
 
 <div class="card" id="series">
 <h2>Series data pages</h2>
-<p>Every tournament, winner and character table, with the attendance and loyalty breakdowns.</p>
+<p>Every tournament, winner and character table, with attendance and return visits.</p>
 <p class="biglinks"><a class="biglink" href="https://monday-night-smashball.vercel.app">Monday Night SmashBall</a> <a class="biglink" href="https://ub-smash.vercel.app">University at Buffalo Smash</a></p>
 <p><small id="series-summary">Loading cached data…</small></p>
+<div id="overview" class="viewtiles"></div>
+<p><small>The ~ on the player count means it is a best guess: guests with the same name count as one person, and two accounts with the same name stay separate.</small></p>
 </div>
 
 <div class="card" id="status">
@@ -25,7 +27,7 @@
 <p><small>The bot's lookup commands on the web, from the same cached data. No live sets here; run those in Discord.</small></p>
 <p><input id="q" class="tablefilter" type="search" placeholder="Search players…" aria-label="Search players"></p>
 <div id="hits"></div>
-<div id="player"><p><small>Type a tag to see their events, podiums and characters.</small></p></div>
+<div id="player"><p><small>Type a tag to see their events, top 8s and characters.</small></p></div>
 </div>
 
 <div class="card" id="followed">
@@ -54,6 +56,9 @@
 <div id="leaders-tbls"></div>
 </div>
 
+<div id="doubles-results"></div>
+<div class="card" id="global-upsets"><h2>Upsets · pre-set global history</h2><div id="upset-results"></div></div>
+
 <div class="card" id="recent">
 <h2>Recent tournaments</h2>
 <p><small>Latest across both series, cached.</small></p>
@@ -74,7 +79,7 @@
 <p><small>What runs here, and what still needs Discord.</small></p>
 <div class="scroll"><table>
 <tr><th>Bot</th><th>Web</th></tr>
-<tr><td>/stats, /characters</td><td>Player lookup: events, podiums, characters, first and last appearance</td></tr>
+<tr><td>/stats, /characters</td><td>Player lookup: events, top 8s, characters, first and last appearance</td></tr>
 <tr><td>/h2h</td><td>Head-to-head: shared events and finals (odds need live sets)</td></tr>
 <tr><td>/recent, /status</td><td>Recent tournaments and the status card above</td></tr>
 <tr><td>/track</td><td>Followed: your list, this browser only</td></tr>
@@ -87,5 +92,6 @@
 </div>
 
 <footer class="pagefoot">Samatracker · cached series data, live Slippi ranks · <a href="https://github.com/SameerJain/Sama-tracker">bot repo</a></footer>
+<dialog id="sources" aria-labelledby="sources-title"><div class="dialog-head"><h2 id="sources-title"></h2><button type="button" id="sources-close" aria-label="Close sources">Close</button></div><div id="sources-list"></div></dialog>
 <script type="module" src="app.js"></script>
 </body></html>

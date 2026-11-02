@@ -7,11 +7,12 @@ and Slippi lookups go straight from the visitor's browser to slippi.gg.
 View: serve the folder with any static server, since a page opened straight from
 disk can't read its own data file or load modules. `data/buffalo.json` and `lib/`
 have to exist first, so build them with `node web/build.mjs` (it only reads the
-`data/*.json` in each series folder).
+saved research for both series, including UB's pre-rebrand events).
 
 `lib/` is the bot's own code, copied in by the build: `src/format.js` for counts,
 placements and medals, `src/slippi/shared.js` for ranks, connect codes and Slippi
-profiles, and the rank badges from `src/assets`. So a rank or a plural reads the
+profiles, and the rank badges from `src/assets`. The shared series link helper
+is copied to `lib/browser-links.js`. So a rank or a plural reads the
 same here as in Discord. Both files import nothing, which is what lets a browser
 load them, so keep it that way.
 
@@ -21,9 +22,23 @@ Web versions of the bot's lookups (a bot-command → web mapping lives on the
 page itself). Everything portable runs here; live tournaments, server roles
 and pings, and AI posts stay in Discord.
 
-- Buttons to both data pages (Monday Night SmashBall, University at Buffalo Smash).
-- Player lookup: events, podiums, characters, first and last appearance.
+- Buttons to both data pages (Buffalo's Monday Night SmashBall city local and University at Buffalo Smash).
+- Clickable overview boxes: Events, Unique lifetime players, Most wins and Largest Attendance.
+  Each opens the cached source tournaments, players or winning brackets. The player
+  count shows a ~ since it's a best guess: guests with the same name count as one
+  person, and two real accounts with one name stay separate.
+- Player lookup: events, every singles top-8 finish, characters, first and last appearance.
   Full cards carry follow, "this is me" and head-to-head buttons.
+  Character coverage shows the percentage and counts of scored games with both
+  characters reported, and sets with at least one character game. Missing scores
+  stay outside the game denominator.
+  Both series use the same account mapping: shared player ids and profile links,
+  plus the owner-confirmed Kabayeezy and MRW guest ids. Saved follows resolve old
+  guest ids to the consolidated person.
+  CGK and KingCoreyFTW have reviewed guest-account groups. CoreyIsHot stays
+  separate: the accounts entered the same brackets as separate players.
+  Placement cells and character names open source lists; character popups list
+  the actual players with their start.gg profiles where available.
 - Head-to-head: the set and game record from every Ultimate Singles set the
   two played at either series, plus shared tournaments and finals.
   Odds need live set histories, so those stay `/predict` in Discord.
@@ -31,6 +46,13 @@ and pings, and AI posts stay in Discord.
   without posting anything. "This is me" is `/link` without an account.
 - Buffalo overall: players in both series, by combined events.
 - Series leaders and recent tournaments across both series.
+- Doubles event results, top 8s, team set records and partner-win credits, with
+  Ultimate and Melee in separate tables. Team wins never join singles totals, and entering singles
+  and doubles on one night never adds a second attendance entry.
+- Notable upsets ranked by pregame prediction from cached start.gg singles histories,
+  including other tournaments, using results from before each set only. Each list shows 10,
+  and an arrow opens up to 25 when there are enough real upsets.
+- Every link except same-page hash anchors opens a new tab, including popup links.
 - Slippi ranked lookup by connect code, with the same rank badges as the bot's
   cards, plus a watchlist kept in the browser's own localStorage (this device
   only, and it never pings anyone). "Refresh ranks" asks slippi.gg again.
@@ -63,5 +85,5 @@ they are. Its address lives in `HUB.url` in
 Cheap ones, from data already scraped: repeat finals (the same pair meeting
 in two finals), first-time winners per year, attendance records by weekday
 venue, character loyalty (players who never switch), longest gaps between
-titles. Pricier ones, needing new scraping: upset rate by seed tier per
+tournament wins. Pricier ones, needing new scraping: upset rate by seed tier per
 series, month-over-month newcomer stickiness per TO era.

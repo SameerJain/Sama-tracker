@@ -55,8 +55,8 @@ export async function getTournament(tournamentId) {
 }
 
 const STANDINGS_Q = `query ($id: ID!) { event(id: $id) {
-  standings(query: { perPage: 4, page: 1 }) { nodes { placement entrant { name participants { player { id gamerTag } } } } } } }`;
-export async function getTop4(eventId) {
+  standings(query: { perPage: 8, page: 1 }) { nodes { placement entrant { name participants { player { id gamerTag } } } } } } }`;
+export async function getTop8(eventId) {
   const data = await ask(STANDINGS_Q, { id: eventId });
   return (data?.event?.standings?.nodes ?? []).map((n) => ({
     placement: n.placement,

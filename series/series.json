@@ -2,6 +2,7 @@
   "monday-night-smashball": {
     "name": "Monday Night SmashBall",
     "short": "MNSB",
+    "switchLabel": "MNSB · Buffalo city local",
     "url": "https://monday-night-smashball.vercel.app",
     "researchDir": "research_notes/monday-night-smashball",
     "outDir": "monday-night-smashball",
@@ -69,8 +70,10 @@
         "14261"
       ],
       "nameRe": "smash royale #\\d+",
+      "scope": "university-at-buffalo",
       "cityRe": "buffalo|amherst",
-      "nameHereRe": "\\bub\\b|university at buffalo",
+      "nameHereRe": "university (?:at|of) buffalo|\\bubcon\\b",
+      "knownOnlineNameRe": "^ub (?:smash|esports online smash)\\b|^midweek melee at ub\\b|^ub playing melee\\b",
       "names": [
         "UB",
         "University at Buffalo"

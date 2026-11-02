@@ -1,9 +1,12 @@
 // samatracker reads the bundle web/build.mjs makes, so it needs no discord or start.gg token. slippi
 // lookups go from the browser straight to slippi.gg, which needs no login. lib/ is the bot's own code,
 // copied in by the build, so ranks, connect codes and plurals read the same here as in discord
-import { count, medal } from './lib/format.js';
+import { count } from './lib/format.js';
 import { API_URL, PROFILE_FIELDS, profileUrl, rankFile, rankOf, readCode, toProfile } from './lib/slippi.js';
-import { finalsBetween, recentTitles, searchPlayers, setRecord, sharedEvents } from './stats.js';
+import { finalsBetween, recentWins, searchPlayers, setRecord, sharedEvents } from './stats.js';
+import { openLinksInNewTabs } from './lib/browser-links.js';
+
+openLinksInNewTabs();
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -11,12 +14,62 @@ const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').
 const badge = (rank) => `<img class="rank-badge" src="lib/ranks/${rankFile(rank)}" alt="" width="28" height="28">`;
 
 let BUNDLE = null;
-const byId = (id) => BUNDLE?.players.find((p) => p.id === id) ?? null;
+const canonicalId = (id) => BUNDLE?.aliases?.[id] ?? id;
+const byId = (id) => BUNDLE?.players.find((p) => p.id === canonicalId(id)) ?? null;
+const source = (type, id, text, scope = '') => `<button type="button" class="sourcecell" data-source="${esc([type, id, scope].join('|'))}">${esc(text)}</button>`;
+const playerName = (p) => p?.profile ? `<a href="https://www.start.gg/${esc(p.profile)}">${esc(p.tag)}</a>` : esc(p?.tag);
+const sourceLinks = (ids) => [...new Set(ids)].map((id) => `<div>${tlink(id)}</div>`).join('');
+
+function showSources(key) {
+  const [type, id, scope] = key.split('|');
+  const series = BUNDLE.series.find((s) => s.slug === id);
+  const person = byId(id);
+  const group = series ? [series] : BUNDLE.series;
+  let title = '', html = '';
+  if (type === 'events') {
+    title = 'Events · source tournaments';
+    html = sourceLinks(group.flatMap((s) => s.tids));
+  } else if (type === 'players') {
+    title = `Unique lifetime players · ~${(series ? series.playerIds.length : BUNDLE.players.length).toLocaleString('en-US')}`;
+    const ids = series ? new Set(series.playerIds) : null;
+    html = '<p><small>The player count is a best guess. A guest a TO typed in gets a new id almost every time, so guests with the same name count as one person, joined to a start.gg account with that name if there is one. Two accounts with the same name stay separate, since they could be two people, and one person on two differently named accounts counts twice.</small></p>'
+      + BUNDLE.players.filter((p) => !ids || ids.has(p.id)).map((p) => `<div>${playerName(p)} · ${source('entered', p.id, count(p.totalEvents, 'event'))}</div>`).join('');
+  } else if (type === 'largest') {
+    title = 'Largest Attendance';
+    const largest = group.map((s) => s.largest).filter(Boolean).sort((a, b) => (b.numAttendees ?? b.attendees) - (a.numAttendees ?? a.attendees))[0];
+    html = largest ? `<p>${largest.numAttendees ?? largest.attendees} attendees</p>` + sourceLinks(group.flatMap((s) => s.tids).filter((tid) => BUNDLE.tmap[tid]?.d === new Date(largest.startAt * 1000).toLocaleDateString('en-CA', { timeZone: 'America/New_York' }))) : '<p>No saved attendance.</p>';
+  } else if (type === 'entered') {
+    title = `${person?.tag} · events attended`;
+    html = sourceLinks(person?.tids ?? []);
+  } else if (type === 'char') {
+    title = `${id} · players and sources`;
+    html = (BUNDLE.characterPlayers[id] ?? []).map((pid) => byId(pid)).filter(Boolean).sort((a, b) => a.tag.localeCompare(b.tag)).map((p) => `<div>${playerName(p)} · ${source('entered', p.id, 'Events attended')}</div>`).join('')
+      + '<h3>Source tournaments</h3>' + sourceLinks(BUNDLE.characterSources[id] ?? []);
+  } else if (type === 'h2h') {
+    title = 'Head-to-head · set sources';
+    // newest first. a set's page only opens under its event's path
+    const sets = (BUNDLE.h2hSources[id.split(',').sort().join('|')] ?? []).map(([sid, eid]) => ({ sid, slug: BUNDLE.eventSlugs[eid]?.[0], t: BUNDLE.tmap[BUNDLE.eventSlugs[eid]?.[1]] }));
+    html = sets.sort((a, b) => String(b.t?.d).localeCompare(String(a.t?.d))).map(({ sid, slug, t }) => `<div>${esc(t?.d ?? '')} <a href="${esc(slug ? `https://www.start.gg/${slug}/set/${sid}` : t?.u ?? '')}">${esc(t?.n ?? 'Set ' + sid)}</a></div>`).join('');
+  } else if (person) {
+    const places = (person.placements ?? []).filter((r) => (!scope || r.s === scope) && (type === 'top8' || r.p === Number(type)));
+    title = `${person.tag} · ${type === 'top8' ? 'top 8s' : 'placement ' + type}`;
+    html = places.map((r) => `<div>${esc(r.d)} · <a href="${esc(r.u)}">${esc(BUNDLE.tmap[r.t]?.n ?? r.n)} · ${esc(r.n)}</a> · ${r.p}${r.p === 1 ? 'st' : r.p === 2 ? 'nd' : r.p === 3 ? 'rd' : 'th'}</div>`).join('');
+  }
+  $('sources-title').textContent = title;
+  $('sources-list').innerHTML = html || '<p>No source results saved.</p>';
+  if (!$('sources').open) $('sources').showModal();
+}
+document.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-source]');
+  if (button && BUNDLE) showSources(button.dataset.source);
+});
+$('sources-close').onclick = () => $('sources').close();
+$('sources').onclick = (event) => { if (event.target === $('sources')) { const box = $('sources').getBoundingClientRect(); if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) $('sources').close(); } };
 
 // /link and /track, kept in this browser only: who you are, who you follow
 const meKey = 'samatracker-me', followKey = 'samatracker-followed';
-const readMe = () => { try { return localStorage.getItem(meKey); } catch { return null; } };
-const readFollowed = () => { try { return JSON.parse(localStorage.getItem(followKey)) ?? []; } catch { return []; } };
+const readMe = () => { try { return canonicalId(localStorage.getItem(meKey)); } catch { return null; } };
+const readFollowed = () => { try { return [...new Set((JSON.parse(localStorage.getItem(followKey)) ?? []).map(canonicalId))]; } catch { return []; } };
 const writeFollowed = (ids) => localStorage.setItem(followKey, JSON.stringify(ids));
 
 async function load() {
@@ -31,13 +84,26 @@ async function load() {
   $('built').textContent = ` (built ${BUNDLE.built})`;
   $('series-summary').textContent = BUNDLE.series.map((s) => `${s.name}: ${count(s.tournaments, 'tournament')}${s.distinctPlayers ? `, ${count(s.distinctPlayers, 'player')}` : ''}`).join(' · ');
   renderStatus();
+  renderOverview();
   renderBoth();
   renderLeaders();
   renderRecent();
   renderFollowed();
   renderWatch();
+  $('doubles-results').innerHTML = BUNDLE.series.map((s) => s.doubles ? `<h2>${esc(s.name)} · doubles</h2>${s.doubles}` : '').join('');
+  $('upset-results').innerHTML = BUNDLE.series.map((s) => `<h3>${esc(s.name)}</h3>${s.upsets ?? '<p>No cached history report.</p>'}`).join('');
   // head-to-head starts with you when you've said who you are
   if (readMe() && byId(readMe())) { h2hA = readMe(); renderH2HPicks(); renderH2H(); }
+}
+
+function renderOverview() {
+  const events = BUNDLE.series.reduce((n, s) => n + s.nights, 0);
+  const champ = [...BUNDLE.players].sort((a, b) => b.totalWins - a.totalWins)[0];
+  const largest = BUNDLE.series.map((s) => s.largest).filter(Boolean).sort((a, b) => (b.numAttendees ?? b.attendees) - (a.numAttendees ?? a.attendees))[0];
+  const tile = (label, value, type, id) => `<button type="button" class="viewtile" data-source="${esc(type + '|' + id)}"><span>${esc(label)}</span><b>${esc(value)}</b></button>`;
+  $('overview').innerHTML = tile('Events', events, 'events', 'all') + tile('Unique lifetime players', `~${BUNDLE.players.length.toLocaleString('en-US')}`, 'players', 'all')
+    + tile('Most wins', champ ? `${champ.tag} (${champ.totalWins})` : '—', '1', champ?.id ?? '')
+    + tile('Largest Attendance', largest?.numAttendees ?? largest?.attendees ?? '—', 'largest', 'all');
 }
 
 function renderStatus() {
@@ -48,14 +114,14 @@ function renderStatus() {
 
 function renderBoth() {
   const rows = BUNDLE.bothSeries.slice(0, 20).map((r, i) =>
-    `<tr><td>${i + 1}</td><td>${esc(r.tag)}</td><td>${r.totalEvents}</td><td>${r.totalWins}</td></tr>`).join('');
+    `<tr><td>${i + 1}</td><td>${playerName(byId(r.id) ?? r)}</td><td>${source('entered', r.id, r.totalEvents)}</td><td>${r.totalWins ? source('1', r.id, r.totalWins) : 0}</td></tr>`).join('');
   $('both-tbl').innerHTML = '<tr><th>#</th><th>Player</th><th>Combined events</th><th>Combined wins</th></tr>' + rows;
 }
 
 function renderLeaders() {
   $('leaders-tbls').innerHTML = BUNDLE.series.map((s) =>
-    `<h3>${esc(s.name)}</h3><div class="scroll"><table><tr><th>#</th><th>Player</th><th>1st</th><th>Top 4s</th></tr>${
-      s.topWinners.map((w, i) => `<tr><td>${i + 1}</td><td>${esc(w.tag)}</td><td>${w.wins}</td><td>${w.podiums}</td></tr>`).join('')
+    `<h3>${esc(s.name)}</h3><div class="scroll"><table><tr><th>#</th><th>Player</th><th>1st</th><th>Top 8s</th></tr>${
+      s.topWinners.map((w, i) => `<tr><td>${i + 1}</td><td>${playerName(byId(w.id) ?? w)}</td><td>${source('1', w.id, w.wins, s.slug)}</td><td>${source('top8', w.id, w.top8, s.slug)}</td></tr>`).join('')
     }</table></div>`).join('');
 }
 
@@ -98,13 +164,16 @@ function renderPlayer(id) {
     const r = p.per[s.slug];
     return r ? `<span class="pill ${s.slug === BUNDLE.series[0].slug ? 'u' : 's'}">${esc(s.short)}</span> ${count(r.events, 'event')}, ${count(r.wins, 'win')}` : null;
   }).filter(Boolean).join(' · ');
-  const chars = p.topChars.length ? p.topChars.map((c) => `${esc(c.n)} (${c.g})`).join(' · ') : 'no reported characters';
+  const chars = p.topChars.length ? p.topChars.map((c) => source('char', c.n, `${c.n} (${c.g})`)).join(' · ') : 'no reported characters';
+  const c = p.characterCoverage;
+  const gameCoverage = c?.games ? `${(c.reportedGames / c.games * 100).toFixed(1)}% of scored games (${c.reportedGames.toLocaleString()} of ${c.games.toLocaleString()}) have both characters reported.` : 'Game coverage unavailable: no scored games cached.';
+  const setCoverage = c?.sets ? `${(c.reportedSets / c.sets * 100).toFixed(1)}% of sets (${c.reportedSets.toLocaleString()} of ${c.sets.toLocaleString()}) have at least one game with both characters reported.` : 'Set coverage unavailable: no completed sets cached.';
   const aka = (p.aliases ?? []).filter((a) => a !== p.tag).slice(0, 3);
-  const titles = recentTitles(p.id, BUNDLE.events, 5).map((e) => `<div>${tlink(e.t)}</div>`).join('');
-  $('player').innerHTML = `<p><b>${esc(p.tag)}</b>${me ? ' <span class="pill u">you</span>' : ''}${aka.length ? `<br><small>aka ${aka.map(esc).join(' · ')}</small>` : ''}</p>`
-    + `<p>${per}<br><small>Combined: ${count(p.totalEvents, 'event')}, ${count(p.totalWins, 'win')}, ${count(p.totalPodiums, 'top 4')} (${medal(1)}${p.totalWins} · ${medal(2)}${p.seconds} · ${medal(3)}${p.thirds} · 4th ${p.fourths}). Cached, not live.</small></p>`
-    + `<p><small>Characters: ${chars}<br>First: ${esc(p.first ?? '—')} · Last: ${esc(p.last ?? '—')}</small></p>`
-    + (titles ? `<p><small>Latest titles:</small>${titles}</p>` : '')
+  const wins = recentWins(p.id, BUNDLE.events, 5).map((e) => `<div>${tlink(e.t)}</div>`).join('');
+  $('player').innerHTML = `<p><b>${playerName(p)}</b>${me ? ' <span class="pill u">you</span>' : ''}${aka.length ? `<br><small>aka ${aka.map(esc).join(' · ')}</small>` : ''}</p>`
+    + `<p>${per}<br><small>Combined: ${source('entered', p.id, count(p.totalEvents, 'event'))}, ${source('1', p.id, count(p.totalWins, 'win'))}, ${source('top8', p.id, count(p.totalTop8, 'top 8'))} (${source('1', p.id, '1st ' + p.totalWins)} · ${source('2', p.id, '2nd ' + p.seconds)} · ${source('3', p.id, '3rd ' + p.thirds)} · ${source('4', p.id, '4th ' + p.fourths)} · ${source('5', p.id, '5th ' + p.fifths)} · ${source('7', p.id, '7th ' + p.sevenths)}). Wins and top 8s are singles only. Cached, not live.</small></p>`
+    + `<p><b>Character coverage</b><br>${gameCoverage}<br>${setCoverage}<br><small>Unscored games are outside the game total. One reported game does not mean a whole set is reported.<br>Characters: ${chars}<br>First: ${esc(p.first ?? '—')} · Last: ${esc(p.last ?? '—')}</small></p>`
+    + (wins ? `<p><small>Latest tournament wins:</small>${wins}</p>` : '')
     + `<p><button type="button" id="sel-follow">${following ? 'Unfollow' : 'Follow'}</button>`
     + ` <button type="button" id="sel-me">${me ? 'Not me' : 'This is me'}</button>`
     + ' <button type="button" id="sel-h2h">Head-to-head</button></p>';
@@ -189,12 +258,12 @@ function renderH2H() {
   if (a.id === b.id) { out.innerHTML = '<p>Pick two different players.</p>'; return; }
   const shared = sharedEvents(a.tids, b.tids, BUNDLE.tmap);
   const finals = finalsBetween(a.id, b.id, BUNDLE.events);
-  const aTitles = recentTitles(a.id, BUNDLE.events, 5), bTitles = recentTitles(b.id, BUNDLE.events, 5);
-  const titleDates = (titles) => (titles.length ? titles.map((e) => BUNDLE.tmap[e.t]?.d ?? '').join(', ') : 'none cached');
+  const aWins = recentWins(a.id, BUNDLE.events, 5), bWins = recentWins(b.id, BUNDLE.events, 5);
+  const winDates = (wins) => (wins.length ? wins.map((e) => BUNDLE.tmap[e.t]?.d ?? '').join(', ') : 'none cached');
   // every ultimate singles set they played at either series, not only the ones with characters reported
   const rec = setRecord(a.id, b.id, BUNDLE.h2h);
   const record = rec
-    ? `<p>Sets <b>${rec.aSets}–${rec.bSets}</b>${rec.scored ? ` · games <b>${rec.aGames}–${rec.bGames}</b>` : ''}</p>`
+    ? `<p>Sets <b>${source('h2h', [a.id, b.id].join(','), rec.aSets + '–' + rec.bSets)}</b>${rec.scored ? ` · games <b>${source('h2h', [a.id, b.id].join(','), rec.aGames + '–' + rec.bGames)}</b>` : ''}</p>`
       + `<p><small>Every Ultimate Singles set they've played at these series, ${rec.sets} in all${rec.last ? `, last on ${esc(rec.last)}` : ''}. DQs don't count. Games come from the ${count(rec.scored, 'set')} with a score reported.</small></p>`
     : '<p><small>No Ultimate Singles sets against each other at these series.</small></p>';
   out.innerHTML = `<p><b>${esc(a.tag)}</b> vs <b>${esc(b.tag)}</b> · ${count(shared.length, 'shared event')}, ${count(finals.length, 'final')} together</p>`
@@ -206,7 +275,7 @@ function renderH2H() {
       }).join('')
       : '<p><small>No finals together in the cached standings.</small></p>')
     + (shared.length ? `<h3>Latest shared events</h3>` + shared.slice(0, 5).map((t) => `<div>${tlink(t)}</div>`).join('') : '')
-    + `<h3>Latest titles</h3><p><small>${esc(a.tag)}: ${titleDates(aTitles)}<br>${esc(b.tag)}: ${titleDates(bTitles)}</small></p>`
+    + `<h3>Latest tournament wins</h3><p><small>${esc(a.tag)}: ${winDates(aWins)}<br>${esc(b.tag)}: ${winDates(bWins)}</small></p>`
     + `<p><small>Odds need live set histories, so /predict in Discord has those.</small></p>`;
 }
 

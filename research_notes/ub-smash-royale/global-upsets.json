@@ -1,0 +1,1422 @@
+{
+  "schemaVersion": 1,
+  "method": {
+    "id": "cached-global-elo-v1",
+    "label": "Upsets by pre-set cached start.gg form",
+    "scope": "Completed, non-DQ singles in the cached start.gg result graph; not an official rank or all of start.gg.",
+    "ranking": "Lowest pre-set Elo win probability first; only winners rated below their opponents, with prior sets for both.",
+    "elo": {
+      "initialRating": 1500,
+      "k": 32,
+      "scale": 400,
+      "decay": "none",
+      "games": "separate ratings"
+    },
+    "timing": "Only completedAt strictly before the target; equal-second results update together. No night-date fallback.",
+    "prediction": "Unmodified src/predict.js on pre-set game-matched history: H2H, softened common opponents and historical seeds. Diagnostic only, not blended into Elo.",
+    "limits": [
+      "Elo probabilities are model estimates, not calibrated historical odds or subjective reputation.",
+      "Opponents start at 1500; their strength is learned only from cached edges. Uncached opponents are not recursively fetched.",
+      "All pages means all API-accessible pages in a saved snapshot, not proof of every set ever played.",
+      "Historical seeds are the values currently returned for old sets; start.gg does not provide seed revision history.",
+      "Partial candidate pools and incomplete cache coverage are reported explicitly. Small records remain provisional."
+    ]
+  },
+  "coverage": {
+    "localSets": 4500,
+    "candidateSets": 4500,
+    "excluded": {
+      "dq": 0,
+      "teams": 0,
+      "invalid": 0,
+      "duplicate": 0
+    },
+    "historyPlayers": 106,
+    "completeHistoryPlayers": 106,
+    "globalSets": 65847,
+    "globalPlayers": 15045,
+    "invalidHistorySets": 6631,
+    "conflictingSetIds": [],
+    "evaluated": 4494,
+    "upsets": 1120,
+    "skipped": {
+      "missingHistory": 0,
+      "incompleteHistory": 0,
+      "missingCompletionTime": 0,
+      "conflictingTarget": 0,
+      "noPriorHistory": 6
+    }
+  },
+  "top": [
+    {
+      "setId": "88465299",
+      "game": "Ultimate",
+      "eventId": 1368498,
+      "tournamentId": 784549,
+      "tournamentName": "Smash Royale #27",
+      "eventName": "Ultimate Singles",
+      "startAt": 1746054000,
+      "completedAt": 1746060043,
+      "winner": {
+        "playerId": "2343948",
+        "tag": "Budokai",
+        "history": {
+          "sourcePlayerIds": [
+            "2343948"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2343948",
+              "totalPages": 4,
+              "pagesFetched": 4,
+              "fetchedAt": 1793580790
+            }
+          ]
+        },
+        "rating": 1111.673469615429,
+        "record": {
+          "wins": 15,
+          "losses": 103,
+          "total": 118
+        }
+      },
+      "loser": {
+        "playerId": "1285997",
+        "tag": "Tone",
+        "history": {
+          "sourcePlayerIds": [
+            "1285997",
+            "1706422",
+            "3330677"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1285997",
+              "totalPages": 22,
+              "pagesFetched": 22,
+              "fetchedAt": 1793575518
+            },
+            {
+              "playerId": "1706422",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793575520
+            },
+            {
+              "playerId": "3330677",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793575521
+            }
+          ]
+        },
+        "rating": 1552.2741237446746,
+        "record": {
+          "wins": 317,
+          "losses": 333,
+          "total": 650
+        }
+      },
+      "score": {
+        "winner": 2,
+        "loser": 1
+      },
+      "probability": 0.07335218745045849,
+      "h2h": {
+        "wins": 0,
+        "losses": 1,
+        "total": 1
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 51998,
+        "cachedGameSetsBefore": 47247,
+        "winnerOpponents": 65,
+        "loserOpponents": 284
+      },
+      "botPrediction": {
+        "probability": 0.0888698869498349,
+        "h2h": {
+          "wins": 0,
+          "total": 1
+        },
+        "commonOpponents": {
+          "total": 38,
+          "better": 1,
+          "worse": 25
+        },
+        "seeding": {
+          "sharedBrackets": 10,
+          "ratio": 0.4803346038081989,
+          "seededSets": 767
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 1,
+            "share": 0.017824699212240006,
+            "chance": 0.27584581249099893
+          },
+          {
+            "key": "common",
+            "n": 38,
+            "share": 0.5951594657665857,
+            "chance": 0.07931557617143022
+          },
+          {
+            "key": "seeding",
+            "n": 10,
+            "share": 0.35947555181458346,
+            "chance": 0.15608166341021343
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.027540283206590733
+      }
+    },
+    {
+      "setId": "73193030",
+      "game": "Ultimate",
+      "eventId": 1114662,
+      "tournamentId": 656868,
+      "tournamentName": "Smash Royale #11 - UB Smash Club",
+      "eventName": "Ultimate Singles",
+      "startAt": 1712790000,
+      "completedAt": 1712794210,
+      "winner": {
+        "playerId": "2343948",
+        "tag": "Budokai",
+        "history": {
+          "sourcePlayerIds": [
+            "2343948"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2343948",
+              "totalPages": 4,
+              "pagesFetched": 4,
+              "fetchedAt": 1793580790
+            }
+          ]
+        },
+        "rating": 1072.7146965596228,
+        "record": {
+          "wins": 12,
+          "losses": 90,
+          "total": 102
+        }
+      },
+      "loser": {
+        "playerId": "1831044",
+        "tag": "A Fly",
+        "history": {
+          "sourcePlayerIds": [
+            "1831044"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1831044",
+              "totalPages": 26,
+              "pagesFetched": 26,
+              "fetchedAt": 1793580104
+            }
+          ]
+        },
+        "rating": 1469.265240413186,
+        "record": {
+          "wins": 394,
+          "losses": 378,
+          "total": 772
+        }
+      },
+      "score": {
+        "winner": 2,
+        "loser": 1
+      },
+      "probability": 0.09256352255434669,
+      "h2h": {
+        "wins": 0,
+        "losses": 2,
+        "total": 2
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 41287,
+        "cachedGameSetsBefore": 37903,
+        "winnerOpponents": 57,
+        "loserOpponents": 602
+      },
+      "botPrediction": {
+        "probability": 0.09345559080058531,
+        "h2h": {
+          "wins": 0,
+          "total": 2
+        },
+        "commonOpponents": {
+          "total": 32,
+          "better": 0,
+          "worse": 24
+        },
+        "seeding": {
+          "sharedBrackets": 15,
+          "ratio": 0.5577147113619585,
+          "seededSets": 872
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 2,
+            "share": 0.011085226850685819,
+            "chance": 0.30827862028856023
+          },
+          {
+            "key": "common",
+            "n": 32,
+            "share": 0.3701802647320738,
+            "chance": 0.0649561133317661
+          },
+          {
+            "key": "seeding",
+            "n": 15,
+            "share": 0.5967404364951837,
+            "chance": 0.1427113084780183
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.02199407192205656
+      }
+    },
+    {
+      "setId": "100829986",
+      "game": "Ultimate",
+      "eventId": 1587870,
+      "tournamentId": 894029,
+      "tournamentName": "Smash Royale #41",
+      "eventName": "Ultimate Singles",
+      "startAt": 1774481400,
+      "completedAt": 1774486570,
+      "winner": {
+        "playerId": "297614",
+        "tag": "MRW",
+        "history": {
+          "sourcePlayerIds": [
+            "297614",
+            "2484417",
+            "2528424",
+            "2538981",
+            "2556029",
+            "3361937"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "297614",
+              "totalPages": 92,
+              "pagesFetched": 92,
+              "fetchedAt": 1793572299
+            },
+            {
+              "playerId": "2484417",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793571275
+            },
+            {
+              "playerId": "2528424",
+              "totalPages": 0,
+              "pagesFetched": 1,
+              "fetchedAt": 1793571276
+            },
+            {
+              "playerId": "2538981",
+              "totalPages": 0,
+              "pagesFetched": 1,
+              "fetchedAt": 1793571278
+            },
+            {
+              "playerId": "2556029",
+              "totalPages": 0,
+              "pagesFetched": 1,
+              "fetchedAt": 1793571279
+            },
+            {
+              "playerId": "3361937",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793571281
+            }
+          ]
+        },
+        "rating": 1760.6807131641322,
+        "record": {
+          "wins": 1902,
+          "losses": 1029,
+          "total": 2931
+        }
+      },
+      "loser": {
+        "playerId": "1423851",
+        "tag": "CAT",
+        "history": {
+          "sourcePlayerIds": [
+            "1423851"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1423851",
+              "totalPages": 40,
+              "pagesFetched": 40,
+              "fetchedAt": 1793578140
+            }
+          ]
+        },
+        "rating": 2147.4826543918725,
+        "record": {
+          "wins": 919,
+          "losses": 254,
+          "total": 1173
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 0
+      },
+      "probability": 0.09738613847539397,
+      "h2h": {
+        "wins": 0,
+        "losses": 10,
+        "total": 10
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 60549,
+        "cachedGameSetsBefore": 54298,
+        "winnerOpponents": 1382,
+        "loserOpponents": 745
+      },
+      "botPrediction": {
+        "probability": 0.17533326311331682,
+        "h2h": {
+          "wins": 0,
+          "total": 10
+        },
+        "commonOpponents": {
+          "total": 161,
+          "better": 20,
+          "worse": 67
+        },
+        "seeding": {
+          "sharedBrackets": 28,
+          "ratio": 0.3912958196372809,
+          "seededSets": 4094
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 10,
+            "share": 0.06759047022481977,
+            "chance": 0.0954525030795956
+          },
+          {
+            "key": "common",
+            "n": 161,
+            "share": 0.7609599237788958,
+            "chance": 0.1893912335465025
+          },
+          {
+            "key": "seeding",
+            "n": 28,
+            "share": 0.1648193977415768,
+            "chance": 0.2056146656468318
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.006630208254707501
+      }
+    },
+    {
+      "setId": "101112967",
+      "game": "Ultimate",
+      "eventId": 1595375,
+      "tournamentId": 897626,
+      "tournamentName": "Smash Royale #42",
+      "eventName": "Ultimate Singles",
+      "startAt": 1775086200,
+      "completedAt": 1775093070,
+      "winner": {
+        "playerId": "1075630",
+        "tag": "King David",
+        "history": {
+          "sourcePlayerIds": [
+            "1075630"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1075630",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793578308
+            }
+          ]
+        },
+        "rating": 1306.0378635020766,
+        "record": {
+          "wins": 191,
+          "losses": 346,
+          "total": 537
+        }
+      },
+      "loser": {
+        "playerId": "1256236",
+        "tag": "felix",
+        "history": {
+          "sourcePlayerIds": [
+            "1256236"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1256236",
+              "totalPages": 19,
+              "pagesFetched": 19,
+              "fetchedAt": 1793578433
+            }
+          ]
+        },
+        "rating": 1689.7549671919096,
+        "record": {
+          "wins": 286,
+          "losses": 267,
+          "total": 553
+        }
+      },
+      "score": {
+        "winner": 2,
+        "loser": 0
+      },
+      "probability": 0.0989582805583503,
+      "h2h": {
+        "wins": 1,
+        "losses": 3,
+        "total": 4
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 60787,
+        "cachedGameSetsBefore": 54466,
+        "winnerOpponents": 329,
+        "loserOpponents": 215
+      },
+      "botPrediction": {
+        "probability": 0.11828224917594601,
+        "h2h": {
+          "wins": 1,
+          "total": 4
+        },
+        "commonOpponents": {
+          "total": 69,
+          "better": 4,
+          "worse": 38
+        },
+        "seeding": {
+          "sharedBrackets": 34,
+          "ratio": 0.8295288562795043,
+          "seededSets": 1086
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 4,
+            "share": 0.022762203911675445,
+            "chance": 0.2539509017753323
+          },
+          {
+            "key": "common",
+            "n": 69,
+            "share": 0.7474806913867985,
+            "chance": 0.10051617431654318
+          },
+          {
+            "key": "seeding",
+            "n": 34,
+            "share": 0.21717013169288896,
+            "chance": 0.23932309159795817
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.012586973008637226
+      }
+    },
+    {
+      "setId": "100830003",
+      "game": "Ultimate",
+      "eventId": 1587870,
+      "tournamentId": 894029,
+      "tournamentName": "Smash Royale #41",
+      "eventName": "Ultimate Singles",
+      "startAt": 1774481400,
+      "completedAt": 1774491175,
+      "winner": {
+        "playerId": "3573687",
+        "tag": "Mr. Matty O",
+        "history": {
+          "sourcePlayerIds": [
+            "3573687"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "3573687",
+              "totalPages": 51,
+              "pagesFetched": 51,
+              "fetchedAt": 1793580637
+            }
+          ]
+        },
+        "rating": 1749.9578001106338,
+        "record": {
+          "wins": 858,
+          "losses": 607,
+          "total": 1465
+        }
+      },
+      "loser": {
+        "playerId": "1423851",
+        "tag": "CAT",
+        "history": {
+          "sourcePlayerIds": [
+            "1423851"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1423851",
+              "totalPages": 40,
+              "pagesFetched": 40,
+              "fetchedAt": 1793578140
+            }
+          ]
+        },
+        "rating": 2120.4134153791338,
+        "record": {
+          "wins": 920,
+          "losses": 255,
+          "total": 1175
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 1
+      },
+      "probability": 0.10597657072073306,
+      "h2h": {
+        "wins": 0,
+        "losses": 8,
+        "total": 8
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 60560,
+        "cachedGameSetsBefore": 54309,
+        "winnerOpponents": 937,
+        "loserOpponents": 745
+      },
+      "botPrediction": {
+        "probability": 0.10052400095252506,
+        "h2h": {
+          "wins": 0,
+          "total": 8
+        },
+        "commonOpponents": {
+          "total": 78,
+          "better": 0,
+          "worse": 43
+        },
+        "seeding": {
+          "sharedBrackets": 25,
+          "ratio": 0.2419948552460311,
+          "seededSets": 2632
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 8,
+            "share": 0.058139830616599775,
+            "chance": 0.10230970237620189
+          },
+          {
+            "key": "common",
+            "n": 78,
+            "share": 0.6721351837432649,
+            "chance": 0.08329933254163577
+          },
+          {
+            "key": "seeding",
+            "n": 25,
+            "share": 0.25929933756931056,
+            "chance": 0.22277980305766987
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.01042564807082475
+      }
+    },
+    {
+      "setId": "100823879",
+      "game": "Ultimate",
+      "eventId": 1587870,
+      "tournamentId": 894029,
+      "tournamentName": "Smash Royale #41",
+      "eventName": "Ultimate Singles",
+      "startAt": 1774481400,
+      "completedAt": 1774486038,
+      "winner": {
+        "playerId": "2283224",
+        "tag": "Liam1283",
+        "history": {
+          "sourcePlayerIds": [
+            "2283224"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2283224",
+              "totalPages": 12,
+              "pagesFetched": 12,
+              "fetchedAt": 1793580157
+            }
+          ]
+        },
+        "rating": 1374.3802344128244,
+        "record": {
+          "wins": 80,
+          "losses": 208,
+          "total": 288
+        }
+      },
+      "loser": {
+        "playerId": "989934",
+        "tag": "KingCoreyFTW",
+        "history": {
+          "sourcePlayerIds": [
+            "989934",
+            "2568017",
+            "2723056"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "989934",
+              "totalPages": 45,
+              "pagesFetched": 45,
+              "fetchedAt": 1793572512
+            },
+            {
+              "playerId": "2568017",
+              "totalPages": 0,
+              "pagesFetched": 1,
+              "fetchedAt": 1793574089
+            },
+            {
+              "playerId": "2723056",
+              "totalPages": 0,
+              "pagesFetched": 1,
+              "fetchedAt": 1793574090
+            }
+          ]
+        },
+        "rating": 1731.8008397069402,
+        "record": {
+          "wins": 1020,
+          "losses": 527,
+          "total": 1547
+        }
+      },
+      "score": {
+        "winner": 2,
+        "loser": 1
+      },
+      "probability": 0.11329890939254267,
+      "h2h": {
+        "wins": 0,
+        "losses": 6,
+        "total": 6
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 60547,
+        "cachedGameSetsBefore": 54296,
+        "winnerOpponents": 133,
+        "loserOpponents": 388
+      },
+      "botPrediction": {
+        "probability": 0.04634533818931556,
+        "h2h": {
+          "wins": 0,
+          "total": 6
+        },
+        "commonOpponents": {
+          "total": 61,
+          "better": 0,
+          "worse": 47
+        },
+        "seeding": {
+          "sharedBrackets": 43,
+          "ratio": 0.24342948243724105,
+          "seededSets": 1829
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 6,
+            "share": 0.01672555893107182,
+            "chance": 0.13946320266100562
+          },
+          {
+            "key": "common",
+            "n": 61,
+            "share": 0.6609337162906336,
+            "chance": 0.024835953221108032
+          },
+          {
+            "key": "seeding",
+            "n": 43,
+            "share": 0.3116889293851274,
+            "chance": 0.17768015656025807
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.010651795393167225
+      }
+    },
+    {
+      "setId": "100043085",
+      "game": "Ultimate",
+      "eventId": 1572322,
+      "tournamentId": 886698,
+      "tournamentName": "UB Smash Club Spring 2026 Arcadian",
+      "eventName": "Ultimate Singles",
+      "startAt": 1772670600,
+      "completedAt": 1772673068,
+      "winner": {
+        "playerId": "2463667",
+        "tag": "MysticArts",
+        "history": {
+          "sourcePlayerIds": [
+            "2463667"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2463667",
+              "totalPages": 13,
+              "pagesFetched": 13,
+              "fetchedAt": 1793578960
+            }
+          ]
+        },
+        "rating": 1247.5250400262396,
+        "record": {
+          "wins": 96,
+          "losses": 300,
+          "total": 396
+        }
+      },
+      "loser": {
+        "playerId": "609079",
+        "tag": "punkstar",
+        "history": {
+          "sourcePlayerIds": [
+            "609079"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "609079",
+              "totalPages": 2,
+              "pagesFetched": 2,
+              "fetchedAt": 1793583175
+            }
+          ]
+        },
+        "rating": 1601.851980436527,
+        "record": {
+          "wins": 35,
+          "losses": 25,
+          "total": 60
+        }
+      },
+      "score": {
+        "winner": 2,
+        "loser": 0
+      },
+      "probability": 0.1151003565800375,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 60029,
+        "cachedGameSetsBefore": 53844,
+        "winnerOpponents": 169,
+        "loserOpponents": 45
+      },
+      "botPrediction": {
+        "probability": 0.33706233352738485,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 12,
+          "better": 0,
+          "worse": 5
+        },
+        "seeding": {
+          "sharedBrackets": 2,
+          "ratio": 1.694232580871712,
+          "seededSets": 456
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 12,
+            "share": 0.20651245073651997,
+            "chance": 0.30697262132401426
+          },
+          {
+            "key": "seeding",
+            "n": 2,
+            "share": 0.6939032095349038,
+            "chance": 0.391731188344617
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.0995843397285763
+      }
+    },
+    {
+      "setId": "101112944",
+      "game": "Ultimate",
+      "eventId": 1595375,
+      "tournamentId": 897626,
+      "tournamentName": "Smash Royale #42",
+      "eventName": "Ultimate Singles",
+      "startAt": 1775086200,
+      "completedAt": 1775093095,
+      "winner": {
+        "playerId": "2463667",
+        "tag": "MysticArts",
+        "history": {
+          "sourcePlayerIds": [
+            "2463667"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2463667",
+              "totalPages": 13,
+              "pagesFetched": 13,
+              "fetchedAt": 1793578960
+            }
+          ]
+        },
+        "rating": 1312.1782242572556,
+        "record": {
+          "wins": 102,
+          "losses": 309,
+          "total": 411
+        }
+      },
+      "loser": {
+        "playerId": "1256236",
+        "tag": "felix",
+        "history": {
+          "sourcePlayerIds": [
+            "1256236"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1256236",
+              "totalPages": 19,
+              "pagesFetched": 19,
+              "fetchedAt": 1793578433
+            }
+          ]
+        },
+        "rating": 1660.9216321697768,
+        "record": {
+          "wins": 286,
+          "losses": 268,
+          "total": 554
+        }
+      },
+      "score": {
+        "winner": 2,
+        "loser": 0
+      },
+      "probability": 0.1184147483373599,
+      "h2h": {
+        "wins": 0,
+        "losses": 12,
+        "total": 12
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 60788,
+        "cachedGameSetsBefore": 54467,
+        "winnerOpponents": 173,
+        "loserOpponents": 215
+      },
+      "botPrediction": {
+        "probability": 0.07441594844053423,
+        "h2h": {
+          "wins": 0,
+          "total": 12
+        },
+        "commonOpponents": {
+          "total": 78,
+          "better": 1,
+          "worse": 56
+        },
+        "seeding": {
+          "sharedBrackets": 81,
+          "ratio": 0.7737923470564754,
+          "seededSets": 953
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 12,
+            "share": 0.03343632033099034,
+            "chance": 0.129062829877456
+          },
+          {
+            "key": "common",
+            "n": 78,
+            "share": 0.6953124046431637,
+            "chance": 0.060769557428274376
+          },
+          {
+            "key": "seeding",
+            "n": 81,
+            "share": 0.2594251681710952,
+            "chance": 0.17050168336015362
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.011826106854750749
+      }
+    },
+    {
+      "setId": "100302256",
+      "game": "Ultimate",
+      "eventId": 1577905,
+      "tournamentId": 889388,
+      "tournamentName": "Smash Royale #40",
+      "eventName": "Ultimate Singles",
+      "startAt": 1773270000,
+      "completedAt": 1773273612,
+      "winner": {
+        "playerId": "2676871",
+        "tag": "Eliminate",
+        "history": {
+          "sourcePlayerIds": [
+            "2676871"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2676871",
+              "totalPages": 11,
+              "pagesFetched": 11,
+              "fetchedAt": 1793583050
+            }
+          ]
+        },
+        "rating": 1414.3162516855791,
+        "record": {
+          "wins": 110,
+          "losses": 144,
+          "total": 254
+        }
+      },
+      "loser": {
+        "playerId": "3573687",
+        "tag": "Mr. Matty O",
+        "history": {
+          "sourcePlayerIds": [
+            "3573687"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "3573687",
+              "totalPages": 51,
+              "pagesFetched": 51,
+              "fetchedAt": 1793580637
+            }
+          ]
+        },
+        "rating": 1756.8725803884172,
+        "record": {
+          "wins": 843,
+          "losses": 597,
+          "total": 1440
+        }
+      },
+      "score": {
+        "winner": 2,
+        "loser": 1
+      },
+      "probability": 0.12218358806087078,
+      "h2h": {
+        "wins": 0,
+        "losses": 1,
+        "total": 1
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 60205,
+        "cachedGameSetsBefore": 53999,
+        "winnerOpponents": 118,
+        "loserOpponents": 932
+      },
+      "botPrediction": {
+        "probability": 0.07114508011535162,
+        "h2h": {
+          "wins": 0,
+          "total": 1
+        },
+        "commonOpponents": {
+          "total": 35,
+          "better": 0,
+          "worse": 26
+        },
+        "seeding": {
+          "sharedBrackets": 12,
+          "ratio": 0.2591386934054264,
+          "seededSets": 1693
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 1,
+            "share": 0.007737583941845042,
+            "chance": 0.29771588829934664
+          },
+          {
+            "key": "common",
+            "n": 35,
+            "share": 0.629977364735014,
+            "chance": 0.08315132124304057
+          },
+          {
+            "key": "seeding",
+            "n": 12,
+            "share": 0.34459252286299624,
+            "chance": 0.07297266691310897
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.017692528460144796
+      }
+    },
+    {
+      "setId": "56820939",
+      "game": "Ultimate",
+      "eventId": 854237,
+      "tournamentId": 518365,
+      "tournamentName": "UB Smash Club #14 Spring 2023 (Offline)",
+      "eventName": "Ultimate Singles",
+      "startAt": 1675900800,
+      "completedAt": 1675908930,
+      "winner": {
+        "playerId": "997249",
+        "tag": "MEGA CHAD",
+        "history": {
+          "sourcePlayerIds": [
+            "997249"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "997249",
+              "totalPages": 50,
+              "pagesFetched": 50,
+              "fetchedAt": 1793572729
+            }
+          ]
+        },
+        "rating": 1741.1040562634832,
+        "record": {
+          "wins": 429,
+          "losses": 262,
+          "total": 691
+        }
+      },
+      "loser": {
+        "playerId": "1256099",
+        "tag": "Kabayeezy",
+        "history": {
+          "sourcePlayerIds": [
+            "1256099",
+            "1521718",
+            "2236908",
+            "2236909",
+            "2236910",
+            "2236911",
+            "2236917",
+            "2236923",
+            "2236924",
+            "2236925",
+            "2236927"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1256099",
+              "totalPages": 32,
+              "pagesFetched": 32,
+              "fetchedAt": 1793576457
+            },
+            {
+              "playerId": "1521718",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793576458
+            },
+            {
+              "playerId": "2236908",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793576460
+            },
+            {
+              "playerId": "2236909",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793576461
+            },
+            {
+              "playerId": "2236910",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793576463
+            },
+            {
+              "playerId": "2236911",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793576464
+            },
+            {
+              "playerId": "2236917",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793576466
+            },
+            {
+              "playerId": "2236923",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793576467
+            },
+            {
+              "playerId": "2236924",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793576469
+            },
+            {
+              "playerId": "2236925",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793576470
+            },
+            {
+              "playerId": "2236927",
+              "totalPages": 0,
+              "pagesFetched": 1,
+              "fetchedAt": 1793576472
+            }
+          ]
+        },
+        "rating": 2080.9367060026175,
+        "record": {
+          "wins": 638,
+          "losses": 216,
+          "total": 854
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 1
+      },
+      "probability": 0.12387519520925368,
+      "h2h": {
+        "wins": 1,
+        "losses": 4,
+        "total": 5
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 27499,
+        "cachedGameSetsBefore": 25595,
+        "winnerOpponents": 471,
+        "loserOpponents": 383
+      },
+      "botPrediction": {
+        "probability": 0.2432157310372674,
+        "h2h": {
+          "wins": 1,
+          "total": 5
+        },
+        "commonOpponents": {
+          "total": 52,
+          "better": 8,
+          "worse": 20
+        },
+        "seeding": {
+          "sharedBrackets": 11,
+          "ratio": 0.4320149759665358,
+          "seededSets": 1540
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 5,
+            "share": 0.06838193057699815,
+            "chance": 0.2692980923873703
+          },
+          {
+            "key": "common",
+            "n": 52,
+            "share": 0.7115107395420783,
+            "chance": 0.2751299679355707
+          },
+          {
+            "key": "seeding",
+            "n": 11,
+            "share": 0.21009689007907523,
+            "chance": 0.1883525366188412
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.010010439801848356
+      }
+    }
+  ],
+  "generatedAt": 1793583983,
+  "series": "ub-smash-royale",
+  "candidatePool": {
+    "label": "Sample of saved local singles; not all local upsets",
+    "selection": "All saved completed non-DQ Ultimate singles by default. With --candidates N: first N sets by the smaller participant appearance count (descending), then newest night, then set id. Appearances prioritize cache reuse, not upset strength.",
+    "totalSets": 8503,
+    "selectedSets": 4500,
+    "remainingSets": 4003,
+    "selectedPlayers": 120,
+    "pendingPlayers": 0,
+    "remainingPlayersOutsidePool": 964
+  },
+  "cache": {
+    "file": "research_notes/global-player-history.json",
+    "immutable": false,
+    "note": "Completed player snapshots are reused, not refreshed. Paging is resumable but start.gg pagination is not transactional. Cache expansion can change rankings; never use these estimates as official reputation."
+  }
+}

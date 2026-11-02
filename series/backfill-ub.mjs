@@ -11,7 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { getEvents, getTop4, getTournament } from './shared/scrape.mjs';
+import { getEvents, getTop8, getTournament } from './shared/scrape.mjs';
 import { offWeekMain, readNights, saveNights, scrapeMeleeNight, scrapeOffWeek, scrapeOneOff, scrapeOnWeek, standingsRow } from './shared/nights.mjs';
 import { setRequestGap } from '../src/startgg/queue.js';
 
@@ -52,7 +52,7 @@ async function fillOffWeekWinners(dir) {
   console.log(`[${path.basename(dir)}] ${todo.length} off weeks need their main bracket's top 4`);
   for (const t of todo) {
     const main = offWeekMain(await getEvents(t.id));
-    if (main) out.offStandings.push(standingsRow(t, main, await getTop4(main.id)));
+    if (main) out.offStandings.push(standingsRow(t, main, await getTop8(main.id)));
     saveNights(dir, out);
   }
 }

@@ -138,16 +138,19 @@ function withDefaults(parsed, defaults) {
 }
 
 // keys older files have that nothing reads anymore. matchmakingThreads listed every /matchmaking search thread for a
-// cleanup that never got written, and grew forever
+// cleanup that never got written, and grew forever. commandChannels was the old per-command channel
+// pick, replaced by the one bot channel plus matchmaking's own channels
 const RETIRED_KEYS = ['matchmakingThreads'];
 
 export function cleanState(parsed) {
   const out = withDefaults(parsed, empty);
   for (const key of RETIRED_KEYS) delete out[key];
+  delete out.messages?.commandChannels;
   for (const [id, guild] of Object.entries(out.guilds)) {
     out.guilds[id] = withDefaults(guild, emptyGuild);
     // a server saved before these were one per bot had its own copy, which nothing reads now
     for (const key of [...GLOBAL_KEYS, ...RETIRED_KEYS]) delete out.guilds[id][key];
+    delete out.guilds[id].messages?.commandChannels;
   }
   return out;
 }

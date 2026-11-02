@@ -25,6 +25,16 @@ footer.pagefoot{font-size:12px;color:#888;margin:24px 0 8px}
 #player button,#h2h-picks button{margin:2px 4px 2px 0}
 .rank{font-weight:bold}
 .rank-badge{vertical-align:middle}
+.viewtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}
+.viewtile{text-align:left;border-radius:4px;min-width:0;padding:10px}
+.viewtile span,.viewtile b{display:block;overflow-wrap:anywhere}
+.viewtile span{font-size:12px}.viewtile b{font-size:17px;margin-top:4px}
+.sourcecell{font:inherit;color:#286297;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:2px}
+body.dark .sourcecell,body.dark a{color:#a4c7ee}
+dialog{color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;width:min(560px,calc(100vw - 32px));max-height:80vh;box-sizing:border-box;padding:16px;overflow:auto}
+dialog::backdrop{background:#0008}.dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.dialog-head h2{margin:0 0 12px;font-size:20px}
+#sources-list>div{margin:6px 0;overflow-wrap:anywhere}
+button:focus-visible,a:focus-visible{outline:2px solid #4c78a8;outline-offset:3px}
 @media (max-width:640px){
   body{padding:10px}
   h1{font-size:22px;margin:8px 0 4px}
@@ -32,5 +42,12 @@ footer.pagefoot{font-size:12px;color:#888;margin:24px 0 8px}
   table{font-size:12px}
   th,td{padding:3px 6px}
   #recent-tbl td:nth-child(2){white-space:normal;min-width:120px;overflow-wrap:anywhere}
-  .tablefilter{font-size:16px}
+  .tablefilter{font-size:16px;box-sizing:border-box}
 }
+
+/* the notable upsets list opens from 10 to as many as 25 */
+.upsetlist tr.upset-more{display:none}
+.upsetlist.open tr.upset-more{display:table-row}
+.showmore{font:inherit;font-size:13px;background:none;border:0;color:var(--accent,#4c78a8);cursor:pointer;padding:6px 0}
+.showmore .more-open,.upsetlist.open .showmore .more-closed{display:none}
+.upsetlist.open .showmore .more-open{display:inline}

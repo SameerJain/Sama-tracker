@@ -50,6 +50,46 @@
             "tag": "UpTilted"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "TP",
+        "players": [
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "LoopZoop",
+        "players": [
+          {
+            "id": 1262207,
+            "tag": "LoopZoop"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Tony",
+        "players": [
+          {
+            "id": 2003245,
+            "tag": "Tony"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "ankle",
+        "players": [
+          {
+            "id": 871764,
+            "tag": "ankle"
+          }
+        ]
       }
     ]
   },
@@ -102,6 +142,46 @@
           {
             "id": 213184,
             "tag": "Teridax"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Crimson Jim",
+        "players": [
+          {
+            "id": 1102920,
+            "tag": "Crimson Jim"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TP",
+        "players": [
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Jayblasé",
+        "players": [
+          {
+            "id": 2198459,
+            "tag": "Moses"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Kendosense651",
+        "players": [
+          {
+            "id": 2196737,
+            "tag": "Kendosense651"
           }
         ]
       }
@@ -158,6 +238,46 @@
             "tag": "Asher"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Drip",
+        "players": [
+          {
+            "id": 1210907,
+            "tag": "Drip"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "DIO",
+        "players": [
+          {
+            "id": 1706307,
+            "tag": "DIO"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Gravity",
+        "players": [
+          {
+            "id": 1523908,
+            "tag": "Gravity"
+          }
+        ]
       }
     ]
   },
@@ -210,6 +330,46 @@
           {
             "id": 1643987,
             "tag": "Francesco"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "A Fly",
+        "players": [
+          {
+            "id": 1831044,
+            "tag": "A Fly"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Mr.Mudkip",
+        "players": [
+          {
+            "id": 793599,
+            "tag": "Mr.Mudkip"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "DIO",
+        "players": [
+          {
+            "id": 1706307,
+            "tag": "DIO"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "MikolRising",
+        "players": [
+          {
+            "id": 2173518,
+            "tag": "MikolRising"
           }
         ]
       }
@@ -266,6 +426,46 @@
             "tag": "THE HEAD RIPPEROFFER"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "flipflop",
+        "players": [
+          {
+            "id": 1393083,
+            "tag": "flipflop"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Shimire",
+        "players": [
+          {
+            "id": 135987,
+            "tag": "SHIMIRE"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Mr.Mudkip",
+        "players": [
+          {
+            "id": 793599,
+            "tag": "Mr.Mudkip"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Tibarn",
+        "players": [
+          {
+            "id": 989935,
+            "tag": "Tibarn"
+          }
+        ]
       }
     ]
   },
@@ -318,6 +518,26 @@
           {
             "id": 3123208,
             "tag": "SAI"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Pseidopathos",
+        "players": [
+          {
+            "id": 3007020,
+            "tag": "Pseidopathos"
+          }
+        ]
+      },
+      {
+        "placement": 6,
+        "name": "Ben",
+        "players": [
+          {
+            "id": 3123110,
+            "tag": "Ben"
           }
         ]
       }
@@ -374,6 +594,46 @@
             "tag": "Castelia"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Liyrex",
+        "players": [
+          {
+            "id": 67389,
+            "tag": "Liyrex"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TP",
+        "players": [
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | Interstellar",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | SN",
+        "players": [
+          {
+            "id": 45894,
+            "tag": "$N"
+          }
+        ]
       }
     ]
   },
@@ -428,6 +688,46 @@
             "tag": "flipflop"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "C",
+        "players": [
+          {
+            "id": 2649169,
+            "tag": "C"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Samatron",
+        "players": [
+          {
+            "id": 1176894,
+            "tag": "Samatron"
+          }
+        ]
       }
     ]
   },
@@ -480,6 +780,46 @@
           {
             "id": 5311962,
             "tag": "Oliver Hernandez"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Isiah Diallo",
+        "players": [
+          {
+            "id": 5311787,
+            "tag": "Isiah Diallo"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Benjamin Caskie",
+        "players": [
+          {
+            "id": 5311766,
+            "tag": "Benjamin Caskie"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Matthew Barone",
+        "players": [
+          {
+            "id": 5311791,
+            "tag": "Matthew Barone"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Tre’Juan Copeland",
+        "players": [
+          {
+            "id": 5311770,
+            "tag": "Tre’Juan Copeland"
           }
         ]
       }

@@ -108,9 +108,10 @@ test('single-player options are optional, and h2h and predict take the opponent 
     assert.equal(commands.find(c => c.name === name).options[0].required, false, name);
   }
   for (const name of ['h2h', 'predict']) {
-    const [opponent, player, verbose] = commands.find(c => c.name === name).options;
-    assert.deepEqual([opponent.name, opponent.required], ['opponent', true]);
+    const [opponent, player, user, verbose] = commands.find(c => c.name === name).options;
+    assert.deepEqual([opponent.name, opponent.required], ['opponent', false]);
     assert.deepEqual([player.name, player.required], ['player', false]);
+    assert.deepEqual([user.name, user.required], ['user', undefined]);
     assert.equal(verbose.name, 'verbose');
     assert.ok(!verbose.required);
   }

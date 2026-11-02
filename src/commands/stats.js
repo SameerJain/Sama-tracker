@@ -99,9 +99,24 @@ async function oddsWithSlippi(a, b, historyA, historyB, options, ranked, show) {
 }
 
 // the two players a matchup command works on, opponent first. either option also takes a start.gg
-// profile link or ID, so it doesn't matter whether either is tracked or linked. null when it answered
+// profile link or ID, so it doesn't matter whether either is tracked or linked. opponent can also be
+// picked with user:, the discord member picker with username, avatar and status. null when it answered
 async function pair(interaction) {
-  const b = readPlayer(interaction, 'opponent');
+  const opponentUser = interaction.options.getUser?.('user');
+  const opponentInput = interaction.options.getString('opponent');
+  if (opponentUser && opponentInput !== null) {
+    await replyEphemeral(interaction, t('Pick either `opponent` or `user`, not both.'));
+    return null;
+  }
+  if (opponentUser && (opponentUser.bot || !interaction.options.getMember?.('user'))) {
+    await replyEphemeral(interaction, opponentUser.bot ? t('Bots don\'t have start.gg accounts.') : t('Pick someone in this server.'));
+    return null;
+  }
+  if (!opponentUser && opponentInput === null) {
+    await replyEphemeral(interaction, t('Pick an opponent by name, a start.gg link or ID, or a server member with `user:`.'));
+    return null;
+  }
+  const b = opponentUser ? null : readPlayer(interaction, 'opponent');
   const a = readPlayer(interaction);
   // left out with no start.gg linked, there's no player to look up
   if (!a && interaction.options.getString('player') === null) {
@@ -109,19 +124,38 @@ async function pair(interaction) {
     return null;
   }
   // a name that isn't on either list gets the closest one straight away, before any wait
-  const typo = [!a && interaction.options.getString('player'), !b && interaction.options.getString('opponent')]
+  const typo = [!a && interaction.options.getString('player'), !b && !opponentUser && opponentInput]
     .find((typed) => typed && !looksLikeProfile(typed));
   if (typo) {
     await replyEphemeral(interaction, notAPlayer(typo));
     return null;
   }
   // a typed link or ID isn't on either list, so it gets looked up; that request waits for the defer
-  if (!a || !b) await interaction.deferReply();
+  if (!a || !b || opponentUser) await interaction.deferReply();
   // a miss has already answered and deleted the thinking reply, so the other one doesn't get looked up
   const first = a ?? await fetchPlayer(interaction, interaction.options.getString('player'));
   if (!first) return null;
-  const second = b ?? await fetchPlayer(interaction, interaction.options.getString('opponent'));
-  if (!second) return null;
+  let second = b;
+  if (!second) {
+    if (opponentUser) {
+      const known = linkedPlayer(opponentUser.id);
+      if (known) {
+        second = known;
+        rememberPick(interaction.user.id, second.userId);
+      } else {
+        const account = await findAccount(opponentUser.id);
+        second = account && await startgg.getPlayer(account.slug);
+        if (!second) {
+          await replyEphemeralAfterDefer(interaction, t('No start.gg found for that member. Use `/track add` with their profile link, or ask them to `/link` it first.'));
+          return null;
+        }
+        rememberPick(interaction.user.id, second.userId);
+      }
+    } else {
+      second = await fetchPlayer(interaction, opponentInput);
+      if (!second) return null;
+    }
+  }
   if (first.userId === second.userId) {
     await replyEphemeralAfterDefer(interaction, t('Pick two different players.'));
     return null;
@@ -177,12 +211,34 @@ async function scout(interaction) {
   const player = await verifiedCaller(interaction.user.id);
   if (!player) return interaction.editReply(t(NOT_LINKED));
 
-  const input = interaction.options.getString('opponent', true);
-  // a tracked or linked pick from autocomplete, otherwise a start.gg link or ID
-  const picked = readPlayer(interaction, 'opponent');
-  if (!picked && !looksLikeProfile(input)) return interaction.editReply({ content: notAPlayer(input), allowedMentions: { parse: [] } });
-  const opponent = picked ?? await findPlayer(interaction, input);
-  if (!opponent) return;
+  const pickedUser = interaction.options.getUser?.('user');
+  const input = interaction.options.getString('opponent');
+  if (pickedUser && input !== null) return interaction.editReply({ content: t('Pick either `opponent` or `user`, not both.'), allowedMentions: { parse: [] } });
+  if (pickedUser && (pickedUser.bot || !interaction.options.getMember?.('user'))) {
+    return interaction.editReply({ content: pickedUser.bot ? t('Bots don\'t have start.gg accounts.') : t('Pick someone in this server.'), allowedMentions: { parse: [] } });
+  }
+  let opponent = null;
+  if (pickedUser) {
+    const known = linkedPlayer(pickedUser.id);
+    if (known) {
+      opponent = known;
+      rememberPick(interaction.user.id, opponent.userId);
+    } else {
+      const account = await findAccount(pickedUser.id);
+      opponent = account && await startgg.getPlayer(account.slug);
+      if (!opponent) {
+        return interaction.editReply({ content: t('No start.gg found for that member. Use `/track add` with their profile link, or ask them to `/link` it first.'), allowedMentions: { parse: [] } });
+      }
+      rememberPick(interaction.user.id, opponent.userId);
+    }
+  } else {
+    if (input === null) return interaction.editReply({ content: t('Pick an opponent by name, a start.gg link or ID, or a server member with `user:`.') , allowedMentions: { parse: [] } });
+    // a tracked or linked pick from autocomplete, otherwise a start.gg link or ID
+    const picked = readPlayer(interaction, 'opponent');
+    if (!picked && !looksLikeProfile(input)) return interaction.editReply({ content: notAPlayer(input), allowedMentions: { parse: [] } });
+    opponent = picked ?? await findPlayer(interaction, input);
+    if (!opponent) return;
+  }
   if (player.playerId === opponent.playerId) return interaction.editReply(t('Use an opponent\'s profile, not your own.'));
   const filters = filterOptions(interaction);
   if (filters.error) return interaction.editReply(filters.error);
