@@ -22,7 +22,7 @@ Charts are static SVGs in `images/`, raw numbers in `data/` (JSON + CSV).
   timeline has searchable roster selections and a user-set display cap.
 - The attendance chart shows every event by default, with an optional Play and speed control.
 - Page also has rivalries from every singles set (a checkbox narrows them
-  to sets with characters reported), top-8 consistency and recent form, favourites and
+  to sets with characters reported), top-8 consistency, favourites and
   upsets, year-over-year retention, seasonality, character
   usage with 95% ranges, character matchups, return rates,
   cumulative player growth and a Buffalo card for players in both series.

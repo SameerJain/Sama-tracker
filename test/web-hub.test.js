@@ -126,6 +126,21 @@ test('unified top 8 totals include placements from a series with no entrant list
   });
 });
 
+test('hub styles shrink instead of scrolling sideways on a phone', async () => {
+  const { readFileSync } = await import('node:fs');
+  const css = readFileSync(new URL('../web/styles.css', import.meta.url), 'utf8');
+  // no page-level sideways scroll; tables scroll inside their own card only
+  assert.match(css, /overflow-x:clip/);
+  assert.match(css, /#help td:nth-child\(2\)\{white-space:normal/);
+  // second columns wrap instead of forcing a finger scroll
+  assert.match(css, /#both-tbl td:nth-child\(2\)/);
+  assert.match(css, /#leaders-tbls td:nth-child\(2\)/);
+  // injected series tables keep their phone column rules on the hub too
+  assert.match(css, /\.lo-1 tr>:\s*nth-child\(1\)/);
+  assert.match(css, /\.tx-1 tr>:/);
+  assert.match(css, /\.viewtiles\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)\}/);
+});
+
 test('hub keeps merged placement metadata, dates, and aliases across series', () => {
   const data = (w) => ({ tournaments: [], attendance: [], tournamentRows: [], retention: { distinctPlayers: 0 }, standings: [], charRows: [], winners: [w] });
   const bundle = hubBundle([

@@ -318,13 +318,6 @@ export function matchupMatrix(games, limit = 15) {
   return { chars, cells };
 }
 
-// players with the most top 8s but no tournament win, then their best placements
-export function bestWithoutWin(winners, limit = 10) {
-  return winners.filter((w) => w.wins === 0 && w.top8 > 0).sort((a, b) => b.top8 - a.top8
-    || b.seconds - a.seconds || b.thirds - a.thirds || b.fourths - a.fourths
-    || b.fifths - a.fifths || b.sevenths - a.sevenths).slice(0, limit);
-}
-
 // character usage from char-game rows: [{ wChar, lChar }]. counts appearances:
 // both sides of every game, so a mirror match is 2 games with 1 win.
 export function charStats(games) {

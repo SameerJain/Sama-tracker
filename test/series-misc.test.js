@@ -138,6 +138,8 @@ test('renders escaped event and tournament links with games and the NASB-only in
   assert.match(html, /<th[^>]*>Game<\/th>/);
   assert.match(html, /<td[^>]*>Nickelodeon All-Star Brawl<\/td>/);
   assert.match(html, /Entrants listed/);
+  // a phone drops the entrant count and keeps the result, so the row fits without scrolling sideways
+  assert.match(html, /<th class="lo">Entrants listed<\/th>/);
   assert.match(html, /only on the NASB page/);
   assert.match(html, /never in Ultimate or Melee totals/);
   assert.match(html, /not attendance or proof that a bracket was played/);

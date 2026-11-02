@@ -101,7 +101,7 @@ function miscCard(rows) {
   return card('misc-brackets', 'NASB side brackets',
     '<p>Saved Nickelodeon All-Star Brawl (NASB) side brackets from UB club nights are included here, even when no results were collected. They appear only on the NASB page and never in Ultimate or Melee totals.</p>'
     + `<p>${rows.length} listed bracket${rows.length === 1 ? '' : 's'}${span}; ${verified} with verified results from collected standings. Entrant counts are saved listings, not attendance or proof that a bracket was played.</p>`
-    + (rows.length ? scrollTable('<th>Date</th><th class="tx">Tournament</th><th class="tx">Bracket</th><th class="wr">Game</th><th>Entrants listed</th><th class="wr">Result</th>', body) : '<p>No saved NASB brackets listed.</p>'));
+    + (rows.length ? scrollTable('<th>Date</th><th class="tx">Tournament</th><th class="tx">Bracket</th><th class="wr">Game</th><th class="lo">Entrants listed</th><th class="wr">Result</th>', body) : '<p>No saved NASB brackets listed.</p>'));
 }
 
 export { miscBrackets, miscCard, nasbStats, nasbCard };

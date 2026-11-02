@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  bestWithoutWin, characterCoverage, crossSeries, favourites, firstTournamentWins,
+  characterCoverage, crossSeries, favourites, firstTournamentWins,
   hasTop8, headToHead, headToHeadSets, isDoubles, top8Rates, top8Trend,
   streaksFromStandings, winnersFromStandings,
 } from '../series/shared/compute.mjs';
@@ -30,13 +30,6 @@ test('winners count top 8 including fifths, sevenths and non-double-elimination 
   assert.equal(p(11).top8, 1);
   assert.ok(players.every((p) => !('podiums' in p)));
   assert.deepEqual(row, before);
-});
-
-test('winless ranking counts fifth/seventh finishes and breaks ties by placement distribution', () => {
-  const rows = [1, 2, 3].map((id) => ({ ...result(id, id * 100), standings: [standing(1, 1), standing(2, 7), standing(3, 5)] }));
-  rows.push({ ...result(4, 400), standings: [standing(4, 2), standing(5, 9)] });
-  const players = winnersFromStandings(rows);
-  assert.deepEqual(bestWithoutWin(players).map((p) => [p.id, p.top8]), [['3', 3], ['2', 3], ['4', 1]]);
 });
 
 test('top 8 propagates to cross-series totals and per-series records without old top-four totals', () => {

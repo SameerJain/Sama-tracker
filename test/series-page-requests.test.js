@@ -124,9 +124,9 @@ test('every source list has as many links as the number that opens it', () => {
       assert.ok(entry, `${file}: ${key}`);
       assert.equal((entry.links ?? entry.sets).length, Number(value), `${file}: ${entry.title}`);
     }
-    // the character-reported view's lists and the off-week layer count differently, so each table has its own
+    // the fixed top-ten table keeps source lists for each displayed pair
     assert.match(page, /data-k="h2h:rivals-tbl:/, file);
-    assert.match(page, /data-k="h2h:rivals-sample-tbl:/, file);
+    assert.doesNotMatch(page, /data-k="h2h:rivals-sample-tbl:/, file);
   }
 });
 
@@ -163,4 +163,28 @@ test('both view rows have their own label', () => {
   const labels = [...page.matchAll(/class="viewlabel">([^<]*)</g)].map((m) => m[1]);
   assert.equal(new Set(labels).size, labels.length, labels.join());
   assert.deepEqual(labels.slice(0, 2), ['Events', 'Weeks']);
+});
+
+test('series pages do not rank players by top-eight finishes without a win', () => {
+  for (const dir of ['monday-night-smashball', 'ub-smash-royale']) {
+    for (const file of readdirSync(dir).filter((name) => name.endsWith('.html'))) {
+      assert.doesNotMatch(html(`${dir}/${file}`), /Most top-8 finishes without a tournament win/i, `${dir}/${file}`);
+    }
+  }
+});
+
+test('series pages omit the yearly top-eight rate and last-ten-events form tables', () => {
+  for (const dir of ['monday-night-smashball', 'ub-smash-royale']) {
+    for (const file of readdirSync(dir).filter((name) => name.endsWith('.html'))) {
+      assert.doesNotMatch(html(`${dir}/${file}`), /<h3>Top-8 rate by |<h3>Form: the last /, `${dir}/${file}`);
+    }
+  }
+});
+
+test('series pages omit the most-lopsided matchup table', () => {
+  for (const dir of ['monday-night-smashball', 'ub-smash-royale']) {
+    for (const file of readdirSync(dir).filter((name) => name.endsWith('.html'))) {
+      assert.doesNotMatch(html(`${dir}/${file}`), /<h3>Most lopsided \(10\+ games\)<\/h3>/, `${dir}/${file}`);
+    }
+  }
 });
