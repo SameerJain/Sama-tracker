@@ -3,28 +3,34 @@
 // explicit frequent-player set sample: add --candidates 100; omit it for every saved singles set
 // discover actual page counts first: use --probe instead of --fetch (only missing first pages)
 // rebuild reports from the existing cache only: node series/backfill-upsets.mjs [slug] --offline
+// melee: add --game melee to any of these, for the sets the melee pages rank
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getSetHistory, setRequestGap } from '../src/startgg.js';
-import { loadPlayerAliases } from './shared/players.mjs';
+import { isDoubles } from './shared/compute.mjs';
+import { loadPlayerAliases, loadPlayerIdentities } from './shared/players.mjs';
 import { collectLocalCandidates, rankGlobalUpsets } from './shared/global-upsets.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const CACHE_FILE = path.join(ROOT, 'research_notes/global-player-history.json');
 const GAP_MS = 1500;
+const GAMES = { ultimate: 'Ultimate', melee: 'Melee' };
 const readJson = (file, fallback) => fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : fallback;
 const readJsonl = (file) => fs.existsSync(file) ? fs.readFileSync(file, 'utf8').split('\n').filter((line) => line.trim()).map((line) => JSON.parse(line)) : [];
 const epoch = () => Math.floor(Date.now() / 1000);
 
 export function parseArgs(args) {
-  const options = { players: Infinity, candidates: Infinity, fetch: false, probe: false, offline: false, estimate: false, slug: null };
+  const options = { players: Infinity, candidates: Infinity, fetch: false, probe: false, offline: false, estimate: false, slug: null, game: 'Ultimate' };
   for (let i = 0; i < args.length; i++) {
     const arg = args[i];
     if (['--players', '--candidates'].includes(arg)) {
       const n = Number(args[++i]);
       if (!Number.isSafeInteger(n) || n <= 0) throw new Error(`${arg} needs a positive integer`);
       options[arg.slice(2)] = n;
+    } else if (arg === '--game') {
+      options.game = GAMES[String(args[++i]).toLowerCase()];
+      if (!options.game) throw new Error('--game needs ultimate or melee');
     } else if (['--fetch', '--probe', '--offline', '--estimate', '--help'].includes(arg)) options[arg.slice(2)] = true;
     else if (!arg.startsWith('-') && !options.slug) options.slug = arg;
     else throw new Error(`Unknown argument: ${arg}`);
@@ -33,15 +39,27 @@ export function parseArgs(args) {
   return options;
 }
 
-export function loadLocalRows(researchDir) {
+export function loadLocalRows(researchDir, game = 'Ultimate') {
+  // the rows buildSite ranks for melee.html: the series' own file, and its melee folder if it has one
+  if (game === 'Melee') {
+    return ['', 'melee'].flatMap((sub) => readJsonl(path.join(researchDir, sub, 'chars-by-event.jsonl')))
+      .filter((row) => row.game === 'Melee' && row.games && !isDoubles(row));
+  }
   // melee and one-offs are separate datasets, not silently included in the competitive ultimate view
   return ['', 'pre-rebrand'].flatMap((sub) => ['chars-by-event.jsonl', 'offweek-chars-by-event.jsonl']
     .flatMap((file) => readJsonl(path.join(researchDir, sub, file))))
     .filter((row) => row.game === 'Ultimate');
 }
 
+// each game keeps its own job and report, so a melee run never writes over ultimate's
+export const outputsOf = (slug, game = 'Ultimate') => (game === 'Melee'
+  ? { job: `${slug}:melee`, report: 'global-upsets-melee.json' }
+  : { job: slug, report: 'global-upsets.json' });
+
 export function makePlan(localRows, cache = {}, options = {}) {
   const aliases = cache.aliases ?? {};
+  // a guest merged by name has no history of its own to wait on, the same as in rankGlobalUpsets
+  const guessed = new Set(cache.guessed ?? []);
   const { candidates } = collectLocalCandidates(localRows, aliases);
   const appearances = new Map();
   for (const set of candidates) for (const side of [set.winner, set.loser]) appearances.set(side.playerId, (appearances.get(side.playerId) ?? 0) + 1);
@@ -59,6 +77,7 @@ export function makePlan(localRows, cache = {}, options = {}) {
   const selectedRoots = new Set(selected.flatMap((set) => [set.winner.playerId, set.loser.playerId]));
   const allIds = new Set(roots), selectedIds = new Set(selectedRoots);
   for (const [alias, root] of Object.entries(aliases)) {
+    if (guessed.has(alias)) continue;
     if (roots.has(String(root))) allIds.add(alias);
     if (selectedRoots.has(String(root))) selectedIds.add(alias);
   }
@@ -78,7 +97,7 @@ export function makePlan(localRows, cache = {}, options = {}) {
   const minimumUnknownPages = unknownIds.reduce((sum, id) => sum + Math.max(1, Math.ceil((rawAppearances.get(id) ?? 0) / 40)), 0);
   return {
     totalCandidateSets: candidates.length, selectedSetIds: selected.map((set) => set.setId), remainingSetIds: remaining.map((set) => set.setId),
-    selection: 'All saved completed non-DQ Ultimate singles by default. With --candidates N: first N sets by the smaller participant appearance count (descending), then newest night, then set id. Appearances prioritize cache reuse, not upset strength.',
+    selection: `All saved completed non-DQ ${options.game ?? 'Ultimate'} singles by default. With --candidates N: first N sets by the smaller participant appearance count (descending), then newest night, then set id. Appearances prioritize cache reuse, not upset strength.`,
     sample: selected.length < candidates.length,
     allPlayerIds, selectedPlayerIds, pendingPlayerIds, remainingPlayerIds,
     cost: {
@@ -132,7 +151,7 @@ async function saveJson(file, value, pretty = false) {
 function describe(slug, plan, options) {
   const batch = plan.pendingPlayerIds.slice(0, options.players);
   return {
-    series: slug, totalCandidateSets: plan.totalCandidateSets, selectedCandidateSets: plan.selectedSetIds.length,
+    series: slug, game: options.game, totalCandidateSets: plan.totalCandidateSets, selectedCandidateSets: plan.selectedSetIds.length,
     candidatePool: plan.sample ? 'Explicit sampled candidate pool' : 'All saved eligible candidate sets',
     uniquePlayersIncludingAliases: plan.allPlayerIds.length, selectedPlayers: plan.selectedPlayerIds.length,
     uncachedSelectedPlayers: plan.pendingPlayerIds.length, nextBatchPlayers: batch.length,
@@ -144,7 +163,7 @@ function describe(slug, plan, options) {
 export async function main(args = process.argv.slice(2)) {
   const options = parseArgs(args);
   if (options.help) {
-    console.log('node series/backfill-upsets.mjs [slug] [--estimate | --offline | --probe | --fetch] [--players N] [--candidates N]\nDefault: estimate only, all candidates and players. --players bounds newly attempted player histories, never their pages. --candidates is an explicitly labeled frequency-prioritized set sample. --probe fetches only missing first pages to learn totalPages, leaving multi-page histories incomplete. --offline writes cached reports; --fetch resumes every remaining page and writes reports.');
+    console.log('node series/backfill-upsets.mjs [slug] [--estimate | --offline | --probe | --fetch] [--game ultimate|melee] [--players N] [--candidates N]\nDefault: estimate only, Ultimate, all candidates and players. --game melee selects the sets the melee pages rank and writes global-upsets-melee.json, in the same history cache. --players bounds newly attempted player histories, never their pages. --candidates is an explicitly labeled frequency-prioritized set sample. --probe fetches only missing first pages to learn totalPages, leaving multi-page histories incomplete. --offline writes cached reports; --fetch resumes every remaining page and writes reports.');
     return;
   }
   const registry = readJson(path.join(ROOT, 'series/series.json'), {});
@@ -152,9 +171,13 @@ export async function main(args = process.argv.slice(2)) {
   const slugs = options.slug ? [options.slug] : Object.keys(registry);
   const cache = readJson(CACHE_FILE, { schemaVersion: 1, players: {}, jobs: {} });
   if (cache.schemaVersion !== 1) throw new Error('Unsupported global player history cache version');
-  cache.aliases = Object.fromEntries(loadPlayerAliases().folded);
+  // the melee pages count people by these ids, so a guest's set waits on the account it joined and that account gets fetched
+  const people = options.game === 'Melee' ? loadPlayerIdentities() : loadPlayerAliases();
+  cache.aliases = Object.fromEntries(people.folded);
+  cache.guessed = [...(people.guessed?.keys() ?? [])];
   cache.jobs ??= {};
-  const rows = new Map(slugs.map((slug) => [slug, loadLocalRows(path.join(ROOT, registry[slug].researchDir))]));
+  const jobOf = (slug) => outputsOf(slug, options.game).job;
+  const rows = new Map(slugs.map((slug) => [slug, loadLocalRows(path.join(ROOT, registry[slug].researchDir), options.game)]));
   const plans = slugs.map((slug) => makePlan(rows.get(slug), cache, options));
   for (const [i, slug] of slugs.entries()) console.log(JSON.stringify(describe(slug, plans[i], options), null, 2));
   if (slugs.length > 1) {
@@ -173,12 +196,12 @@ export async function main(args = process.argv.slice(2)) {
   }
   if (!options.fetch && !options.probe && !options.offline) return;
   const checkpoint = () => saveJson(CACHE_FILE, cache);
-  for (const slug of slugs) cache.jobs[slug] = makePlan(rows.get(slug), cache, options);
+  for (const slug of slugs) cache.jobs[jobOf(slug)] = makePlan(rows.get(slug), cache, options);
   if (options.fetch || options.probe) {
     if (!process.env.STARTGG_TOKEN) throw new Error('STARTGG_TOKEN is required for --fetch or --probe');
     setRequestGap(GAP_MS);
     // one shared batch across both series, so --players N never silently doubles its budget
-    const pending = [...new Set(slugs.flatMap((slug) => cache.jobs[slug].pendingPlayerIds))];
+    const pending = [...new Set(slugs.flatMap((slug) => cache.jobs[jobOf(slug)].pendingPlayerIds))];
     const batch = pending.filter((id) => !options.probe || cache.players[id]?.totalPages == null).slice(0, options.players);
     await checkpoint();
     for (const [i, id] of batch.entries()) {
@@ -198,7 +221,7 @@ export async function main(args = process.argv.slice(2)) {
   }
   for (const slug of slugs) {
     const plan = makePlan(rows.get(slug), cache, options);
-    cache.jobs[slug] = plan;
+    cache.jobs[jobOf(slug)] = plan;
     const chosen = new Set(plan.selectedSetIds);
     const selectedRows = rows.get(slug).map((row) => ({ ...row, sets: (row.sets ?? []).filter((set) => chosen.has(String(set.id))) }));
     const report = rankGlobalUpsets(selectedRows, cache);
@@ -214,7 +237,7 @@ export async function main(args = process.argv.slice(2)) {
       file: 'research_notes/global-player-history.json', immutable: false,
       note: 'Completed player snapshots are reused, not refreshed. Paging is resumable but start.gg pagination is not transactional. Cache expansion can change rankings; never use these estimates as official reputation.',
     };
-    await saveJson(path.join(ROOT, registry[slug].researchDir, 'global-upsets.json'), report, true);
+    await saveJson(path.join(ROOT, registry[slug].researchDir, outputsOf(slug, options.game).report), report, true);
     console.log(`${slug}: evaluated ${report.coverage.evaluated}/${plan.totalCandidateSets} saved candidate sets; ${report.top.length} displayed upsets`);
   }
   await checkpoint();
