@@ -82,7 +82,7 @@ async function load() {
     return;
   }
   $('built').textContent = ` (built ${BUNDLE.built})`;
-  $('series-summary').textContent = BUNDLE.series.map((s) => `${s.name}: ${count(s.tournaments, 'tournament')}${s.distinctPlayers ? `, ${count(s.distinctPlayers, 'player')}` : ''}`).join(' · ');
+  $('series-summary').textContent = BUNDLE.series.map((s) => `${s.name}: ${count(s.nights, 'event')}${s.distinctPlayers ? `, ${count(s.distinctPlayers, 'player')}` : ''}`).join(' · ');
   renderStatus();
   renderOverview();
   renderBoth();
@@ -107,8 +107,8 @@ function renderOverview() {
 }
 
 function renderStatus() {
-  const tournaments = BUNDLE.series.reduce((s, x) => s + x.tournaments, 0);
-  const counts = `${count(tournaments, 'tournament')} · ${count(BUNDLE.players.length, 'player')} · ${count(BUNDLE.events.length, 'final')} recorded`;
+  const events = BUNDLE.series.reduce((s, x) => s + x.nights, 0);
+  const counts = `${count(events, 'event')} · ${count(BUNDLE.players.length, 'player')} · ${count(BUNDLE.events.length, 'final')} recorded`;
   $('status-line').innerHTML = `<small>Cached ${esc(BUNDLE.built)} · ${counts}. New tournaments join the next scrape; everything else on this page is instant.</small>`;
 }
 

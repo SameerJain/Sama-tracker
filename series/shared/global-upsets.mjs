@@ -6,7 +6,7 @@ const INITIAL_RATING = 1500;
 const K = 32;
 const SCALE = 400;
 const probability = (a, b) => 1 / (1 + 10 ** ((b - a) / SCALE));
-// the list shows up to 25 by pregame prediction, which orders them differently from this rating, so it picks from more
+// the list shows up to 10 by pregame prediction, which orders them differently from this rating, so it picks from more
 const UPSET_POOL = 60;
 
 export const GLOBAL_UPSETS_METHOD = {

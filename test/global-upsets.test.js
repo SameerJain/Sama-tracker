@@ -38,17 +38,14 @@ function fixture() {
   return { before, target, rows: [local(target)], histories: { players: { 1: cached([...before, target]), 2: cached([...before, target]) } } };
 }
 
-test('the list shows ten, opens to 25 real upsets, and has no arrow when that adds nothing', () => {
+test('the list shows at most ten sets under 30%, and fewer when that is all there are', () => {
   const side = (id) => ({ playerId: id, tag: `Player ${id}`, record: { wins: 1, losses: 1 } });
   const report = (...chances) => ({ coverage: { evaluated: 100 }, top: chances.map((probability, i) => ({ setId: String(i), game: 'Ultimate', completedAt: 1000 + i, winner: side(1), loser: side(2), h2h: { wins: 0, losses: 0 }, botPrediction: { probability } })) });
-  const more = (html) => (html.match(/<tr class="upset-more">/g) ?? []).length;
   const rows = (html) => (html.match(/<tr[ >]/g) ?? []).length - 1;
-  const low = Array.from({ length: 40 }, (_, i) => 0.01 + i * 0.005);
-  const full = upsetTable(report(...low));
-  assert.equal(rows(full), 25);
-  assert.equal(more(full), 15);
-  assert.match(full, /▸ Show 15 more/);
-  assert.match(full, /aria-expanded="false"/);
+  // plenty to pick from: the lowest ten, with nothing hidden behind an arrow
+  const full = upsetTable(report(...Array.from({ length: 40 }, (_, i) => 0.01 + i * 0.005)));
+  assert.equal(rows(full), 10);
+  assert.doesNotMatch(full, /showmore|upset-more|Show \d+ more/);
   // winners and opponents only: no records, head-to-heads or pregame chances on the rows
   assert.match(full, /<th class="tx">Winner<\/th><th class="tx">Opponent<\/th>/);
   assert.doesNotMatch(full, /prior record|Prior H2H|Pregame prediction|>Loser</);
@@ -57,18 +54,10 @@ test('the list shows ten, opens to 25 real upsets, and has no arrow when that ad
   const byChance = (tag, probability, i) => ({ setId: String(i), game: 'Ultimate', completedAt: 1000 + i, winner: { playerId: 1, tag, record: { wins: 1, losses: 1 } }, loser: side(2), h2h: { wins: 0, losses: 0 }, botPrediction: { probability } });
   const ordered = upsetTable({ coverage: { evaluated: 100 }, top: [byChance('Ann', 0.2, 0), byChance('Cy', 0.05, 1), byChance('Dee', 0.1, 2)] });
   assert.ok(ordered.indexOf('>Cy<') < ordered.indexOf('>Dee<') && ordered.indexOf('>Dee<') < ordered.indexOf('>Ann<'));
-  // only real upsets get opened up: 4 more under 30%, and the rest aren't shown at all
-  const some = upsetTable(report(...Array(10).fill(0.1), 0.2, 0.25, 0.26, 0.29, 0.31, 0.4, 0.45));
-  assert.equal(rows(some), 14);
-  assert.match(some, /▸ Show 4 more/);
-  // too few to bother, or nothing past the first ten: no arrow, and no hidden rows
-  for (const html of [upsetTable(report(...Array(10).fill(0.1), 0.2, 0.25)), upsetTable(report(...Array(10).fill(0.1), 0.35, 0.4, 0.45)), upsetTable(report(0.1, 0.2))]) {
-    assert.equal(more(html), 0);
-    assert.doesNotMatch(html, /showmore/);
-  }
-  assert.equal(rows(upsetTable(report(0.1, 0.2))), 2);
-  // a chance of half or more isn't an upset, and no list at all says so plainly
-  assert.match(upsetTable(report(0.5, 0.7)), /No upsets to show here yet/);
+  // 30% or more isn't worth a place, so the list stops short of ten instead of padding
+  assert.equal(rows(upsetTable(report(0.1, 0.2, 0.29, 0.3, 0.31, 0.45))), 3);
+  // nothing worth showing says so plainly
+  assert.match(upsetTable(report(0.3, 0.4, 0.7)), /No upsets to show here yet/);
   assert.match(upsetTable({ coverage: { evaluated: 3 }, top: [] }), /No upsets to show here yet/);
 });
 
