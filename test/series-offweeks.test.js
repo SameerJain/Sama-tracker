@@ -88,6 +88,7 @@ test('generated README text documents off-only pages and the shared stat labels'
     assert.match(readme, /singles and doubles wins[\s\S]*separate/i);
     assert.match(readme, /top-8/);
     assert.doesNotMatch(readme, /top[- ]4|top-four/i);
+    assert.match(readme, /Melee page has its own list[\s\S]*data\/melee\/global-upsets\.json[\s\S]*backfill-upsets\.mjs --game melee/);
   }
   assert.match(VIEWER['monday-night-smashball'].readme(context), /Buffalo local/);
 });
