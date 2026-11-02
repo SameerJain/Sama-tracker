@@ -1,9 +1,13 @@
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import test from 'node:test';
 import { aliasMap, attendanceFlow, attendanceHistogram, attendanceRanking, bestWithoutWin, charUsers, cumulativePlayers, crossSeries, favourites, headToHead, headToHeadSets, histogramBuckets, matchupMatrix, nightsAttended, periodRetention, top8Rates, returnRates, seasonality, winSpread, ULTIMATE_ROSTER, wilson, winnersFromStandings } from '../series/shared/compute.mjs';
 import { growthLine, hbars, line } from '../series/shared/charts.mjs';
 import { clientModal, CLIENT_JS_UI, CLIENT_JS_SORT, CSS_EXTRA, filterInput, pageFooter, scrollTable, seriesSwitcher } from '../series/shared/page.mjs';
 import { unifyPlayers } from '../web/build.mjs';
+
+// 55MB and gitignored, so CI builds the pages without it. the logic behind those cards is tested in global-upsets.test.js
+const HAS_UPSET_HISTORY = existsSync('research_notes/global-player-history.json');
 
 const row = (eventId, startAt, ids) => ({
   eventId, tournamentId: eventId, startAt, entrants: ids.map((id) => ({ name: 'P' + id, players: [{ id, tag: 'P' + id }] })),
@@ -1011,6 +1015,11 @@ test('built pages expose global-history coverage and rank lower pregame chances 
     assert.doesNotMatch(html, /haven't been back|lapsed-tbl/, page);
     assert.doesNotMatch(html, /Biggest upsets|Elo estimate|Bot estimate| Elo\)/, page);
     const table = html.slice(html.indexOf('<h3>Notable upsets</h3>'));
+    // CI builds without the gitignored history, and the card says so instead of ranking anything
+    if (!HAS_UPSET_HISTORY) {
+      assert.match(table, /<h3>Notable upsets<\/h3><p>No global-history snapshot is saved for this view yet\.<\/p>/, page);
+      continue;
+    }
     // too little saved history to rank anything
     if (page.endsWith('melee.html')) {
       assert.match(table, /<h3>Notable upsets<\/h3><p>No upsets to show here yet\.<\/p>/, page);
@@ -1025,7 +1034,7 @@ test('built pages expose global-history coverage and rank lower pregame chances 
   }
 });
 
-test('the upset arrow opens as many real upsets as a view has, and only shows when it adds something', async () => {
+test('the upset arrow opens as many real upsets as a view has, and only shows when it adds something', { skip: !HAS_UPSET_HISTORY && 'needs the gitignored history snapshot' }, async () => {
   const { readFileSync } = await import('node:fs');
   const listOf = (file) => {
     const html = readFileSync(file, 'utf8');
