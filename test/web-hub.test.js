@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -10,7 +10,13 @@ process.env.STATE_DIR = directory;
 delete process.env.ANTHROPIC_API_KEY;
 const { dataPages } = await import('../src/embeds/system.js');
 const { commands } = await import('../src/commands/definitions.js');
-const { buildHub } = await import('../web/build.mjs');
+const { hubBundle, unifyPlayers } = await import('../web/build.mjs');
+const { loadSeriesPlayers } = await import('../series/shared/player-data.mjs');
+const { loadPlayerAliases } = await import('../series/shared/players.mjs');
+const registry = JSON.parse(readFileSync(new URL('../series/series.json', import.meta.url), 'utf8'));
+const { folded } = loadPlayerAliases();
+const savedEntries = Object.entries(registry).map(([slug, reg]) => ({ slug, reg, data: loadSeriesPlayers(reg.researchDir, { folded }) }));
+const savedBundle = hubBundle(savedEntries, { folded });
 import { after } from 'node:test';
 after(() => rmSync(directory, { recursive: true, force: true }));
 
@@ -28,8 +34,8 @@ test('/data description names Samatracker within discord limits', () => {
   assert.ok(def.description.length <= 100);
 });
 
-test('hub bundle builds from the committed series data', () => {
-  const bundle = buildHub();
+test('hub bundle assembles from saved series data without writing build output', () => {
+  const bundle = savedBundle;
   assert.equal(bundle.series.length, 2);
   assert.ok(bundle.players.length > 100);
   assert.ok(bundle.bothSeries.length > 0);
@@ -38,21 +44,29 @@ test('hub bundle builds from the committed series data', () => {
     assert.ok(s.recent.length > 0 && s.recent.length <= 8);
     assert.ok(s.topWinners.length > 0);
   }
-  assert.ok(existsSync(join('web', 'data', 'buffalo.json')));
   // every unified player sorts by events first, and name: ids never join
   assert.ok(bundle.players.every((p) => !String(p.id).startsWith('name:')));
   const events = bundle.players.map((p) => p.totalEvents);
   assert.deepEqual(events, [...events].sort((a, b) => b - a));
 });
 
-test('bundle carries podiums, characters, tournaments and finals', () => {
-  const bundle = buildHub();
+test('bundle carries top 8s, characters, actual tournament membership and finals', () => {
+  const bundle = savedBundle;
   const champ = bundle.players.find((p) => p.totalWins > 10);
   assert.ok(champ.seconds + champ.thirds + champ.fourths > 0);
   assert.ok(champ.first && champ.last && champ.first <= champ.last);
   assert.ok(champ.aliases.length >= 1);
-  // tournament lists line up with the events-entered counts
-  assert.ok(bundle.players.every((p) => p.tids.length <= p.totalEvents));
+  assert.ok(champ.totalTop8 >= champ.totalWins + champ.seconds + champ.thirds + champ.fourths);
+  assert.ok(bundle.players.every((p) => !('totalPodiums' in p)));
+  // same-date tournaments count as one night, but retain separate membership
+  const expected = new Map();
+  for (const { data } of savedEntries) for (const r of data.tournamentRows) for (const e of r.entrants) for (const p of e.players ?? []) {
+    if (p.id == null) continue;
+    const id = String(p.id);
+    if (!expected.has(id)) expected.set(id, new Set());
+    expected.get(id).add(String(r.tournamentId));
+  }
+  for (const p of bundle.players) assert.deepEqual(new Set(p.tids), expected.get(p.id) ?? new Set(), p.tag);
   assert.ok(bundle.players.some((p) => p.tids.length > 50));
   // finals point at real tournaments, characters come most-played first
   assert.ok(bundle.events.length > 100);
@@ -62,8 +76,8 @@ test('bundle carries podiums, characters, tournaments and finals', () => {
   assert.ok(ch.topChars[0].g >= ch.topChars[1].g);
 });
 
-test('shared bundle math: search, shared events, finals, titles', async () => {
-  const { searchPlayers, sharedEvents, finalsBetween, recentTitles } = await import('../web/stats.js');
+test('shared bundle math: search, shared events, finals, recent wins', async () => {
+  const { searchPlayers, sharedEvents, finalsBetween, recentWins } = await import('../web/stats.js');
   const players = [{ id: '1', tag: 'Ann' }, { id: '2', tag: 'Annie' }, { id: '3', tag: 'Bo' }];
   assert.deepEqual(searchPlayers(players, 'an').map((p) => p.id), ['1', '2']);
   assert.deepEqual(searchPlayers(players, 'ANN').map((p) => p.id), ['1']);
@@ -73,7 +87,7 @@ test('shared bundle math: search, shared events, finals, titles', async () => {
   const events = [{ t: 10, w: '1', r: '2' }, { t: 20, w: '2', r: '1' }, { t: 30, w: '1', r: '3' }];
   assert.deepEqual(finalsBetween('1', '2', events), [events[0], events[1]]);
   assert.deepEqual(finalsBetween('1', '3', events), [events[2]]);
-  assert.deepEqual(recentTitles('1', events, 1), [events[2]]);
+  assert.deepEqual(recentWins('1', events, 1), [events[2]]);
 });
 
 test('head-to-head set records read the same from either side', async () => {
@@ -85,11 +99,40 @@ test('head-to-head set records read the same from either side', async () => {
   assert.equal(setRecord('10', '30', h2h), null);
 
   // the built bundle keys every pair lower id first, with every set they played
-  const { h2h: built } = buildHub();
+  const { h2h: built } = savedBundle;
   for (const [key, row] of Object.entries(built).slice(0, 200)) {
     const [lo, hi] = key.split('|');
     assert.ok(lo < hi, key);
     assert.equal(row.length, 6);
     assert.ok(row[0] + row[1] >= 1 && row[4] <= row[0] + row[1]);
   }
+});
+
+test('shared events normalize saved id types without merging separate tournaments on one date', async () => {
+  const { sharedEvents } = await import('../web/stats.js');
+  const map = { 10: { d: '2026-01-01' }, 20: { d: '2026-01-01' } };
+  assert.deepEqual(sharedEvents(['10', 10, '20'], [10], map), [10]);
+  assert.deepEqual(sharedEvents(['10'], ['20'], map), []);
+});
+
+test('unified top 8 totals include placements from a series with no entrant list', () => {
+  const players = unifyPlayers([
+    { slug: 'a', entered: [{ id: '1', tag: 'Ann', events: 2 }], winners: [{ id: '1', tag: 'Ann', wins: 1, top8: 2 }] },
+    { slug: 'b', entered: [], winners: [{ id: '1', tag: 'Ann', wins: 3, top8: 5 }] },
+  ]);
+  assert.deepEqual(players[0], {
+    id: '1', tag: 'Ann', totalEvents: 2, totalWins: 4, totalTop8: 7,
+    per: { a: { events: 2, wins: 1, top8: 2 }, b: { events: 0, wins: 3, top8: 5 } },
+  });
+});
+
+test('hub keeps merged placement metadata, dates, and aliases across series', () => {
+  const data = (w) => ({ tournaments: [], attendance: [], tournamentRows: [], retention: { distinctPlayers: 0 }, standings: [], charRows: [], winners: [w] });
+  const bundle = hubBundle([
+    { slug: 'a', reg: { name: 'A' }, data: data({ id: '1', tag: 'Ann', aliases: ['Old Ann'], wins: 1, top8: 4, seconds: 1, thirds: 1, fourths: 0, fifths: 1, sevenths: 0, first: '2020-01-01', last: '2022-01-01' }) },
+    { slug: 'b', reg: { name: 'B' }, data: data({ id: '1', tag: 'Ann', aliases: ['New Ann'], wins: 2, top8: 5, seconds: 0, thirds: 0, fourths: 1, fifths: 0, sevenths: 2, first: '2021-01-01', last: '2026-01-01' }) },
+  ]);
+  const p = bundle.players[0];
+  assert.deepEqual([p.totalWins, p.totalTop8, p.seconds, p.thirds, p.fourths, p.fifths, p.sevenths], [3, 9, 1, 1, 1, 1, 2]);
+  assert.deepEqual([p.first, p.last, p.aliases], ['2020-01-01', '2026-01-01', ['Old Ann', 'New Ann']]);
 });

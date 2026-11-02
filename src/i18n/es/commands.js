@@ -315,6 +315,8 @@ export default {
     '/scout necesita saber quién eres en start.gg. Conecta tu Discord en tu perfil de start.gg y vincúlalo con `/link`.',
   'Pick a player by name, a start.gg link or ID, or `/link` your start.gg so leaving it out looks you up.':
     'Elige un jugador por nombre, enlace o ID de start.gg, o vincula tu start.gg con `/link` para que dejarlo vacío te busque a ti.',
+  'Pick either `opponent` or `user`, not both.': 'Elige `opponent` o `user`, no los dos.',
+  'Pick an opponent by name, a start.gg link or ID, or a server member with `user:`.': 'Elige un rival por nombre, enlace o ID de start.gg, o un miembro del servidor con `user:`.',
   'Pick two different players.': 'Elige dos jugadores distintos.',
   'Going through {0}\'s sets': 'Revisando los sets de {0}',
   'Use an opponent\'s profile, not your own.': 'Usa el perfil de un rival, no el tuyo.',

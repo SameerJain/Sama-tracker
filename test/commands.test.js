@@ -235,6 +235,9 @@ const runs = [
   // the fake tournaments are all offline, so online leaves rival with no recent sets
   ['scout', { values: { opponent: '2', venue: 'online' } }, /No recent singles sets\./],
   ['scout', { values: { opponent: '2', since: '2026-01-01', venue: 'offline' } }, /Scouting Rival.*Offline only/],
+  ['scout', { values: { user: { id: 'rival-discord', bot: false, displayName: 'Rival' } } }, /Scouting Rival/],
+  ['scout', { values: { opponent: '2', user: { id: 'rival-discord', bot: false, displayName: 'Rival' } } }, /Pick either `opponent` or `user`, not both/],
+  ['scout', { values: { user: { id: 'stranger-discord', bot: false, displayName: 'Stranger' } } }, /No start\.gg found for that member/],
   ['h2h', { values: { opponent: '2' } }, /Crew 2-0 Rival.*Predicted.*Ultimate/], ['h2h', { values: { opponent: '2', verbose: true } }, /Predicted.*Ultimate.*First played/],
   // the fake sets are all ultimate
   ['h2h', { values: { opponent: '2', melee: true } }, /in Melee singles on start\.gg yet\..*2 sets in other games left out.*Slippi ranked.*\*\*Crew\*\*: \[CREW#1\]/],
@@ -248,6 +251,10 @@ const runs = [
   ['h2h', { values: { opponent: 'start.gg/user/opponent' } }, /Crew vs Opponent.*haven't played each other in singles on start\.gg yet/],
   ['h2h', { values: { player: 'start.gg/user/opponent', opponent: '2' } }, /Opponent vs Rival.*haven't played each other in singles on start\.gg yet/],
   ['h2h', { values: { opponent: 'start.gg/user/nobody' } }, /Couldn't find a start\.gg player for `start\.gg\/user\/nobody`/],
+  ['h2h', { values: { user: { id: 'rival-discord', bot: false, displayName: 'Rival' } } }, /Crew 2-0 Rival.*Predicted/],
+  ['h2h', { values: { opponent: '2', user: { id: 'rival-discord', bot: false, displayName: 'Rival' } } }, /Pick either `opponent` or `user`, not both/],
+  ['h2h', { values: {} }, /Pick an opponent by name/],
+  ['h2h', { values: { user: { id: 'stranger-discord', bot: false, displayName: 'Stranger' } } }, /No start\.gg found for that member/],
   // every stat command looks up a pasted profile link, tracked or not
   ['stats', { values: { player: 'start.gg/user/opponent' } }, /Opponent/],
   ['stats', { values: { user: { id: 'crew-discord', bot: false, displayName: 'Crew' } } }, /Crew/],
@@ -281,6 +288,8 @@ const runs = [
   ['predict', { values: { opponent: 'start.gg/user/opponent' } }, /"content":"Opponent hasn't played Ultimate singles on start\.gg\."/],
   ['predict', { values: { opponent: '2', since: 'someday' } }, /Couldn't read `someday` as a date/],
   ['predict', { values: { opponent: 'start.gg/user/nobody', verbose: true } }, /Couldn't find a start\.gg player for `start\.gg\/user\/nobody`/],
+  ['predict', { values: { user: { id: 'rival-discord', bot: false, displayName: 'Rival' } } }, /Crew \d+% · \d+% Rival/],
+  ['predict', { values: { opponent: '2', user: { id: 'rival-discord', bot: false, displayName: 'Rival' } } }, /Pick either `opponent` or `user`, not both/],
   // crew has no set results field, which counts as on
   ['track', { subcommand: 'posts', values: { player: '1' } }, /Crew: set results on, stream alerts on\./],
   ['track', { subcommand: 'posts', values: { player: 'all', stream: 'off' } }, /Stream alerts off for everyone\./],

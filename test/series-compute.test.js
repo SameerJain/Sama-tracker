@@ -1,12 +1,34 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { attendanceFlow, attendanceHistogram, attendanceRanking, bestWithoutTitle, charUsers, cumulativePlayers, crossSeries, favourites, headToHead, headToHeadSets, histogramBuckets, loyaltyTier, loyaltyTiers, matchupMatrix, nightsAttended, periodRetention, podiumRates, returnRates, seasonality, titleSpread, ULTIMATE_ROSTER, wilson, winnersFromStandings } from '../series/shared/compute.mjs';
+import { aliasMap, attendanceFlow, attendanceHistogram, attendanceRanking, bestWithoutWin, charUsers, cumulativePlayers, crossSeries, favourites, headToHead, headToHeadSets, histogramBuckets, matchupMatrix, nightsAttended, periodRetention, top8Rates, returnRates, seasonality, winSpread, ULTIMATE_ROSTER, wilson, winnersFromStandings } from '../series/shared/compute.mjs';
 import { growthLine, hbars, line } from '../series/shared/charts.mjs';
 import { clientModal, CLIENT_JS_UI, CLIENT_JS_SORT, CSS_EXTRA, filterInput, pageFooter, scrollTable, seriesSwitcher } from '../series/shared/page.mjs';
 import { unifyPlayers } from '../web/build.mjs';
 
 const row = (eventId, startAt, ids) => ({
   eventId, tournamentId: eventId, startAt, entrants: ids.map((id) => ({ name: 'P' + id, players: [{ id, tag: 'P' + id }] })),
+});
+
+test('aliases join by account or confirmed ids, never by appearance counts or matching names', () => {
+  const { folded, ghostsOf } = aliasMap({ 1: 'user/abcd1234', 2: 'user/abcd1234', 8: null, 9: 'user/other123' }, [['2', '3']]);
+  assert.deepEqual(Object.fromEntries(folded), { 2: '1', 3: '1' });
+  assert.deepEqual(Object.fromEntries(ghostsOf), { 1: ['2', '3'] });
+  const lists = [row(1, 100, [1, 2, 3, 8, 9])];
+  for (const list of lists) for (const entrant of list.entrants) {
+    for (const p of entrant.players) { p.id = folded.get(String(p.id)) ?? p.id; p.tag = 'Same tag'; }
+  }
+  assert.equal(attendanceRanking(lists).length, 3);
+  assert.deepEqual(attendanceRanking(lists).map((p) => p.events), [1, 1, 1]);
+});
+
+test('confirmed Kaba guest ids resolve the same way in every view, without a frequency threshold', async () => {
+  const { loadPlayerAliases } = await import('../series/shared/players.mjs');
+  const { folded } = loadPlayerAliases();
+  for (const id of ['1521718', '2236908', '2236927']) assert.equal(folded.get(id), '1256099');
+  const html = await royalePage('on-weeks.html');
+  const table = html.match(/<table[^>]*id="winners-tbl"[^>]*>([\s\S]*?)<\/table>/)[1];
+  assert.equal((table.match(/data-k="p1:1256099"/g) ?? []).length, 1);
+  assert.doesNotMatch(html, /data-k="p1:(1521718|2236908|2236927)"/);
 });
 
 test('attendance flow counts first, second and returning entries in date order', () => {
@@ -72,8 +94,13 @@ test('return rates: first-time rate is per entry, later rates convert from the p
   assert.equal(rates.distinct, 4);
   assert.equal(rates.totalEntries, 11);
   assert.equal(rates.firstTimeRate, 4 / 11);
-  assert.deepEqual(rates.stages.map((s) => s.stage), [1, 2, 3, 5, 10, 20]);
-  assert.deepEqual(rates.stages.map((s) => s.players), [4, 3, 2, 1, 0, 0]);
+  assert.deepEqual(rates.stages.map((s) => s.stage), [1, 2, 3, 5]);
+  assert.deepEqual(rates.stages.map((s) => s.players), [4, 3, 2, 1]);
+  // it keeps going as far as the most devoted player has, not stopping at 20
+  const devoted = returnRates({ a: 1, b: 25, c: 112 });
+  assert.deepEqual(devoted.stages.map((s) => s.stage), [1, 2, 3, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110]);
+  assert.equal(devoted.stages.at(-1).players, 1);
+  assert.equal(devoted.stages.find((s) => s.stage === 20).players, 2);
   assert.equal(rates.stages[0].conversion, null);
   assert.equal(rates.stages[1].conversion, 3 / 4); // second-time rate
   assert.equal(rates.stages[2].conversion, 2 / 3); // third-time rate
@@ -81,24 +108,13 @@ test('return rates: first-time rate is per entry, later rates convert from the p
   assert.deepEqual(returnRates({}), { distinct: 0, totalEntries: 0, firstTimeRate: 0, stages: returnRates({}).stages });
 });
 
-test('loyalty tiers and histogram bucket every player exactly once', () => {
+test('the attendance histogram buckets every player once and carries no tiers', () => {
   const entered = [1, 2, 3, 5, 9, 10, 19, 20, 55].map((events) => ({ events }));
-  assert.equal(loyaltyTier(1).label, 'One-timer');
-  assert.equal(loyaltyTier(2).label, 'Returned');
-  assert.equal(loyaltyTier(4).label, 'Recurring');
-  assert.equal(loyaltyTier(9).label, 'Regular');
-  assert.equal(loyaltyTier(19).label, 'Core');
-  assert.equal(loyaltyTier(55).label, 'Loyalist');
-  const tiers = loyaltyTiers(entered);
-  assert.deepEqual(tiers.map((t) => t.players), [1, 1, 1, 2, 2, 2]);
-  assert.equal(tiers.reduce((s, t) => s + t.players, 0), entered.length);
-  assert.equal(tiers.reduce((s, t) => s + t.entries, 0), 124);
-  assert.equal(tiers[5].pctEntries, (20 + 55) / 124);
   const hist = attendanceHistogram(entered);
   assert.equal(hist.reduce((s, b) => s + b.players, 0), entered.length);
   assert.deepEqual(hist.map((b) => [b.label, b.players]), [['1', 1], ['2', 1], ['3', 1], ['5', 1], ['6–9', 1], ['10–14', 1], ['15–19', 1], ['20–29', 1], ['50–55', 1]]);
-  // every histogram bucket sits inside one tier, so its colour is that tier's
-  for (const b of hist) assert.equal(b.color, loyaltyTier(b.min).color);
+  // the downloads go out with these rows as they are, so a tier here would be public
+  for (const b of hist) assert.deepEqual(Object.keys(b).sort(), ['label', 'max', 'min', 'players']);
 });
 
 test('histogram sections are made from the data, ending at its max', () => {
@@ -134,6 +150,17 @@ test('cumulative players only goes up and ends at the distinct count', () => {
   const cum = cumulativePlayers(flow.perEvent);
   assert.deepEqual(cum.map((p) => [p.newPlayers, p.total]), [[2, 2], [1, 3], [1, 4]]);
   assert.ok(cum.every((p, i) => i === 0 || p.total >= cum[i - 1].total));
+});
+
+test('the attendance chart is taller, and its layers sit in a clip that shows everything until Play', async () => {
+  const { svg } = line([{ startAt: 100, attendees: 10, name: 'One', date: '1970-01-01' }, { startAt: 200, attendees: 30, name: 'Two', date: '1970-01-01' }]);
+  assert.match(svg, /viewBox="0 0 900 360"/);
+  assert.match(svg, /<clipPath id="reveal-calendar-wide"><rect x="0" y="0" width="900" height="360"\/><\/clipPath><g clip-path="url\(#reveal-calendar-wide\)"><g class="s-raw">/);
+  assert.ok(svg.indexOf('class="s-year"') < svg.lastIndexOf('</g></g>'));
+  const html = await royalePage('index.html');
+  assert.match(html, /id="att-play"/);
+  assert.match(html, /<clipPath id="reveal-academic-wide"><rect x="0" y="0" width="900"/);
+  assert.match(html, /<clipPath id="reveal-academic-narrow"><rect x="0" y="0" width="380"/);
 });
 
 test('chart lines carry hover targets and their axis scale for the tooltip', () => {
@@ -259,18 +286,18 @@ test('the full roster is the 86 Ultimate selections, start.gg spellings, no Rand
   for (const name of ['Toon Link', 'Min Min', 'Rosalina', 'Simon Belmont', 'Mr. Game & Watch', 'Pyra & Mythra']) assert.ok(ULTIMATE_ROSTER.includes(name), name);
 });
 
-test('best without title ranks winless players by podiums', () => {
+test('best without title ranks winless players by top 8s', () => {
   const rows = [
     { tournamentId: 1, startAt: 100, standings: [{ placement: 2, name: 'Bo', players: [{ id: 2, tag: 'Bo' }] }, { placement: 1, name: 'Ann', players: [{ id: 1, tag: 'Ann' }] }] },
     { tournamentId: 2, startAt: 200, standings: [{ placement: 1, name: 'Ann', players: [{ id: 1, tag: 'Ann' }] }, { placement: 3, name: 'Bo', players: [{ id: 2, tag: 'Bo' }] }, { placement: 4, name: 'Cy', players: [{ id: 3, tag: 'Cy' }] }] },
   ];
-  const chasing = bestWithoutTitle(winnersFromStandings(rows), 10);
+  const chasing = bestWithoutWin(winnersFromStandings(rows), 10);
   assert.deepEqual(chasing.map((w) => w.tag), ['Bo', 'Cy']);
   assert.ok(chasing.every((w) => w.wins === 0));
-  assert.equal(bestWithoutTitle(winnersFromStandings(rows), 1).length, 1);
+  assert.equal(bestWithoutWin(winnersFromStandings(rows), 1).length, 1);
 });
 
-test('new player analysis computes rivalries, podium rates and character samples', () => {
+test('new player analysis computes rivalries, top-8 rates and character samples', () => {
   const games = [
     { setId: 1, startAt: 100, wChar: 'Fox', lChar: 'Mario', wPlayers: [{ id: 1, tag: 'Ann' }], lPlayers: [{ id: 2, tag: 'Bo' }] },
     { setId: 1, startAt: 100, wChar: 'Fox', lChar: 'Mario', wPlayers: [{ id: 1, tag: 'Ann' }], lPlayers: [{ id: 2, tag: 'Bo' }] },
@@ -282,8 +309,8 @@ test('new player analysis computes rivalries, podium rates and character samples
     { eventId: 1, startAt: 100, standings: [{ placement: 1, name: 'Ann', players: [{ id: 1, tag: 'Ann' }] }, { placement: 2, name: 'Bo', players: [{ id: 2, tag: 'Bo' }] }] },
     { eventId: 2, startAt: 200, standings: [{ placement: 1, name: 'Bo', players: [{ id: 2, tag: 'Bo' }] }] },
   ];
-  const rates = podiumRates(standings, [row(1, 100, [1, 2]), row(2, 200, [1, 2, 3])]);
-  assert.deepEqual(rates.map((p) => [p.tag, p.entered, p.top4, p.wins]), [['P2', 2, 2, 1], ['P1', 2, 1, 1], ['P3', 1, 0, 0]]);
+  const rates = top8Rates(standings, [row(1, 100, [1, 2]), row(2, 200, [1, 2, 3])]);
+  assert.deepEqual(rates.map((p) => [p.tag, p.entered, p.top8, p.wins]), [['P2', 2, 2, 1], ['P1', 2, 1, 1], ['P3', 1, 0, 0]]);
   const interval = wilson(3, 3);
   assert.ok(interval.low < 1 && interval.high === 1);
 });
@@ -338,7 +365,7 @@ test('retention, churn and favourites follow nights in date order', () => {
   ];
   const results = favourites(standings, rows);
   assert.deepEqual(results.map((r) => r.outcome), ['open', 'upset', 'favourite']);
-  assert.deepEqual(titleSpread(results, () => 2026).map((r) => [r.nights, r.champions, r.firstTitles, r.favourite, r.upset]), [[3, 2, 2, 1, 1]]);
+  assert.deepEqual(winSpread(results, () => 2026).map((r) => [r.nights, r.champions, r.firstWins, r.favourite, r.upset]), [[3, 2, 2, 1, 1]]);
 });
 
 test('series switcher links every other viewer plus the hub, generically', () => {
@@ -361,7 +388,7 @@ test('charts carry a viewBox so small screens scale them instead of scrolling', 
     { startAt: 100, attendees: 10, name: 'One', date: '1970-01-01' },
     { startAt: 200, attendees: 30, name: 'Two', date: '1970-01-01' },
   ]).svg;
-  assert.match(svg, /viewBox="0 0 900 260/);
+  assert.match(svg, /viewBox="0 0 900 360/);
   assert.match(growthLine([{ startAt: 100, total: 2, newPlayers: 2 }]), /viewBox="0 0 900 240/);
 });
 
@@ -379,7 +406,7 @@ test('page extras: mobile rules, table search and footer', () => {
 
 test('web hub unifies players across series by id', () => {
   const data = [
-    { slug: 'a', entered: [{ id: '1', tag: 'Ann', events: 5, names: ['Ann'] }], winners: [{ id: '1', tag: 'Ann!', wins: 2, podiums: 3, names: ['Ann!'] }] },
+    { slug: 'a', entered: [{ id: '1', tag: 'Ann', events: 5, names: ['Ann'] }], winners: [{ id: '1', tag: 'Ann!', wins: 2, top8: 3, names: ['Ann!'] }] },
     { slug: 'b', entered: [{ id: '1', tag: 'Ann', events: 3, names: ['Ann'] }, { id: 'name:X', tag: 'X', events: 9, names: ['X'] }], winners: [] },
   ];
   const all = unifyPlayers(data);
@@ -387,24 +414,24 @@ test('web hub unifies players across series by id', () => {
   assert.equal(all[0].totalEvents, 8);
   assert.equal(all[0].totalWins, 2);
   assert.equal(all[0].tag, 'Ann!');
-  assert.deepEqual(all[0].per, { a: { events: 5, wins: 2, podiums: 3 }, b: { events: 3, wins: 0, podiums: 0 } });
+  assert.deepEqual(all[0].per, { a: { events: 5, wins: 2, top8: 3 }, b: { events: 3, wins: 0, top8: 0 } });
 });
 
 test('cross-series merges only players entered in every series, by player id', () => {
   const series = [
-    { slug: 'a', entered: [{ id: '1', tag: 'Ann', events: 10 }, { id: '2', tag: 'Bo', events: 3 }, { id: 'name:X', tag: 'X', events: 9 }], winners: [{ id: '1', tag: 'Ann', wins: 2, podiums: 5 }] },
-    { slug: 'b', entered: [{ id: '1', tag: 'Ann!', events: 4 }, { id: '3', tag: 'Cy', events: 7 }], winners: [{ id: '1', tag: 'Ann', wins: 1, podiums: 3 }] },
+    { slug: 'a', entered: [{ id: '1', tag: 'Ann', events: 10 }, { id: '2', tag: 'Bo', events: 3 }, { id: 'name:X', tag: 'X', events: 9 }], winners: [{ id: '1', tag: 'Ann', wins: 2, top8: 5 }] },
+    { slug: 'b', entered: [{ id: '1', tag: 'Ann!', events: 4 }, { id: '3', tag: 'Cy', events: 7 }], winners: [{ id: '1', tag: 'Ann', wins: 1, top8: 3 }] },
   ];
   const both = crossSeries(series);
   assert.equal(both.length, 1);
   assert.equal(both[0].id, '1');
   assert.equal(both[0].totalEvents, 14);
   assert.equal(both[0].totalWins, 3);
-  assert.equal(both[0].totalPodiums, 8);
-  assert.deepEqual(both[0].per, { a: { events: 10, wins: 2, podiums: 5 }, b: { events: 4, wins: 1, podiums: 3 } });
+  assert.equal(both[0].totalTop8, 8);
+  assert.deepEqual(both[0].per, { a: { events: 10, wins: 2, top8: 5 }, b: { events: 4, wins: 1, top8: 3 } });
 });
 
-const ROYALE_VIEWS = ['index.html', 'on-weeks.html', 'offline.html', 'offline-on-weeks.html', 'online.html', 'online-on-weeks.html', 'royale.html', 'royale-on-weeks.html', 'melee.html', 'one-offs.html'];
+const ROYALE_VIEWS = ['index.html', 'on-weeks.html', 'off-weeks.html', 'offline.html', 'offline-on-weeks.html', 'offline-off-weeks.html', 'online.html', 'royale.html', 'royale-on-weeks.html', 'royale-off-weeks.html', 'melee.html', 'one-offs.html', 'nasb.html'];
 
 async function royalePage(view) {
   const { readFileSync } = await import('node:fs');
@@ -436,15 +463,20 @@ test('each royale view has its options pressed, and a press changes that one and
   };
   const first = await options('index.html');
   assert.deepEqual(first.on, ['All of UB Smash', 'On and off weeks', 'Online and offline']);
-  assert.deepEqual(first.to, { 'Smash Royale': 'royale.html', Melee: 'melee.html', 'Casual one-offs': 'one-offs.html', 'On weeks only': 'on-weeks.html', 'Offline only': 'offline.html', 'Online only': 'online.html' });
+  assert.deepEqual(first.to, { 'Smash Royale': 'royale.html', Melee: 'melee.html', 'Misc. Events': 'one-offs.html', NASB: 'nasb.html', 'On weeks only': 'on-weeks.html', 'Off weeks only': 'off-weeks.html', 'Offline only': 'offline.html', 'Online only': 'online.html' });
   const onWeeks = await options('on-weeks.html');
   assert.deepEqual(onWeeks.on, ['All of UB Smash', 'On weeks only', 'Online and offline']);
-  assert.deepEqual(onWeeks.to, { 'Smash Royale': 'royale-on-weeks.html', Melee: 'melee.html', 'Casual one-offs': 'one-offs.html', 'On and off weeks': 'index.html', 'Offline only': 'offline-on-weeks.html', 'Online only': 'online-on-weeks.html' });
+  assert.deepEqual(onWeeks.to, { 'Smash Royale': 'royale-on-weeks.html', Melee: 'melee.html', 'Misc. Events': 'one-offs.html', NASB: 'nasb.html', 'On and off weeks': 'index.html', 'Off weeks only': 'off-weeks.html', 'Offline only': 'offline-on-weeks.html', 'Online only': 'online.html' });
   // pressing one row keeps the others
   const offline = await options('offline-on-weeks.html');
   assert.deepEqual(offline.on, ['All of UB Smash', 'On weeks only', 'Offline only']);
   assert.equal(offline.to['On and off weeks'], 'offline.html');
-  assert.equal(offline.to['Online only'], 'online-on-weeks.html');
+  assert.equal(offline.to['Online only'], 'online.html');
+  // online is one closed archive, so no nights row: on and off weeks together, nothing to split
+  const online = await options('online.html');
+  assert.deepEqual(online.on, ['All of UB Smash', 'Online only']);
+  assert.equal(online.to['On weeks only'], undefined);
+  assert.equal(online.to['Online and offline'], 'index.html');
   // the royale nights were all in person, so no where row there
   const royale = await options('royale.html');
   assert.deepEqual(royale.on, ['Smash Royale', 'On and off weeks']);
@@ -454,21 +486,35 @@ test('each royale view has its options pressed, and a press changes that one and
   assert.deepEqual(melee.on, ['Melee']);
   assert.equal(melee.to['All of UB Smash'], 'index.html');
   assert.equal(melee.to['On weeks only'], undefined);
-  for (const view of ROYALE_VIEWS) assert.match(await royalePage(view), /<h1>University at Buffalo Competitive Smash Brothers History and Data Analysis<\/h1>/, view);
+  for (const view of ROYALE_VIEWS) assert.match(await royalePage(view), /<h1>University at Buffalo Competitive Smash Brothers History and Data Analysis on Start\.gg<\/h1>/, view);
+});
+
+test('the events switcher tints its picked pill by game, and a press lands at the top', async () => {
+  const picked = async (view) => {
+    const box = (await royalePage(view)).match(/<div class="viewswitch"[\s\S]*?<div class="viewtiles">/)[0];
+    return [...box.matchAll(/<span class="on"( style="([^"]+)")?[^>]*>([^<]+)/g)].map((m) => [m[3], m[2] ?? '']);
+  };
+  // ult darker blue, royale brighter blue, melee purple, one-offs yellow
+  assert.deepEqual(await picked('index.html'), [['All of UB Smash', 'background:#1e40af;border-color:#1e40af'], ['On and off weeks', ''], ['Online and offline', '']]);
+  assert.deepEqual((await picked('royale.html'))[0], ['Smash Royale', 'background:#0284c7;border-color:#0284c7']);
+  assert.deepEqual((await picked('melee.html'))[0], ['Melee', 'background:#7c3aed;border-color:#7c3aed']);
+  assert.deepEqual((await picked('one-offs.html'))[0], ['Misc. Events', 'background:#b45309;border-color:#b45309']);
+  assert.deepEqual((await picked('nasb.html'))[0], ['NASB', 'background:#c2410c;border-color:#c2410c']);
+  // no view carries the page's spot over: the links go bare, so every switch lands at the top
+  for (const view of ROYALE_VIEWS) assert.doesNotMatch(await royalePage(view), /location\.hash/, view);
 });
 
 test('picking on weeks or every night changes every card about the nights, winners and characters included', async () => {
   const differ = async (a, b, ids) => {
     for (const id of ids) assert.notEqual(await royaleCard(a, id), await royaleCard(b, id), `${id} is the same on ${a} and ${b}`);
   };
-  const cards = ['then', 'runs', 'att', 'season', 'winners', 'form', 'upsets', 'rivals', 'attended', 'loyalty', 'churn', 'characters', 'matchups', 'redemption', 'all'];
+  const cards = ['location', 'runs', 'att', 'season', 'winners', 'form', 'upsets', 'rivals', 'attended', 'returns', 'churn', 'characters', 'matchups', 'redemption', 'all'];
   await differ('index.html', 'on-weeks.html', cards);
-  await differ('online.html', 'online-on-weeks.html', ['att', 'winners', 'rivals', 'attended', 'all']);
   await differ('offline.html', 'offline-on-weeks.html', ['att', 'winners', 'form', 'upsets', 'rivals', 'attended', 'characters', 'all']);
   // online, offline and both are three different pictures
-  for (const [a, b] of [['index.html', 'offline.html'], ['index.html', 'online.html'], ['offline.html', 'online.html']]) await differ(a, b, ['then', 'att', 'season', 'winners', 'form', 'upsets', 'rivals', 'attended', 'loyalty', 'characters', 'matchups', 'all']);
-  await differ('index.html', 'royale.html', ['then', 'att', 'crowds', 'winners', 'form', 'upsets', 'rivals', 'attended', 'characters', 'matchups', 'all']);
-  await differ('on-weeks.html', 'royale-on-weeks.html', ['then', 'att', 'crowds', 'winners', 'form', 'upsets', 'rivals', 'attended', 'characters', 'matchups', 'all']);
+  for (const [a, b] of [['index.html', 'offline.html'], ['index.html', 'online.html'], ['offline.html', 'online.html']]) await differ(a, b, ['location', 'att', 'season', 'winners', 'form', 'upsets', 'rivals', 'attended', 'returns', 'characters', 'matchups', 'all']);
+  await differ('index.html', 'royale.html', ['location', 'att', 'crowds', 'winners', 'form', 'upsets', 'rivals', 'attended', 'characters', 'matchups', 'all']);
+  await differ('on-weeks.html', 'royale-on-weeks.html', ['location', 'att', 'crowds', 'winners', 'form', 'upsets', 'rivals', 'attended', 'characters', 'matchups', 'all']);
 });
 
 test('the all of UB Smash views count nights from both sides of the rename as one list, with no tag between them', async () => {
@@ -496,34 +542,40 @@ test('the all of UB Smash views count nights from both sides of the rename as on
   }
   assert.match(rowOf(every, 'UB Smash Club #20 (Offline)'), /Ultimate Squad Strike/);
   assert.ok(!onWeeks.some((each) => each.includes('off week')));
-  // melee-only nights count in every event, with their winner in the melee column, and aren't on weeks
-  assert.match(rowOf(every, 'UB Playing Melee #0'), />Melee</);
+  // melee-only nights have their own page, so no ultimate list has them or a melee column
+  assert.equal(rowOf(every, 'UB Playing Melee #0'), undefined);
   assert.equal(rowOf(onWeeks, 'UB Playing Melee #0'), undefined);
+  for (const view of ['index.html', 'on-weeks.html', 'offline.html', 'royale.html']) assert.doesNotMatch(await royalePage(view), /Melee entrants|Melee<\/span> winner/, view);
   // the views since the rename don't reach back
   assert.equal(rowOf(royale, 'UB Smash Ultimate Singles Spring 2020 #1'), undefined);
   assert.equal(rowOf(royale, 'UB Playing Melee #0'), undefined);
   assert.ok(rowOf(royale, 'Battle for the Buffalo - UB Smash Club'));
 });
 
-test('online only and offline only split the nights with none left over, and the 2020 UB Smash Offline nights are offline', async () => {
+test('online only has every online night, casual ones and the 2020 UB Smash Offline nights included', async () => {
   const offline = await royaleRows('offline.html');
   const online = await royaleRows('online.html');
   const every = await royaleRows('index.html');
-  assert.equal(online.length + offline.length, every.length);
-  assert.ok(rowOf(offline, 'UB Smash Offline #1'));
+  // the two casual online nights are on the online view and not in all of UB Smash, which leaves them to Misc
+  assert.equal(online.length + offline.length, every.length + 2);
+  for (const name of ['UB Esports Welcome Week', 'Lambda Theta Phi Smash Tournament!']) {
+    assert.match(rowOf(online, name), />one-off</);
+    assert.doesNotMatch(rowOf(online, name), />on week<|>off week</);
+    assert.equal(rowOf(every, name), undefined);
+  }
+  // start.gg's flag decides, whatever the name says: their pages call these online tournaments
+  assert.equal(rowOf(offline, 'UB Smash Offline #1'), undefined);
+  assert.ok(rowOf(online, 'UB Smash Offline #1'));
   assert.ok(rowOf(offline, 'Smash Royale #1 - UB Smash Club'));
-  assert.ok(rowOf(offline, 'UB Playing Melee #0'));
+  assert.equal(rowOf(offline, 'UB Playing Melee #0'), undefined);
   assert.equal(rowOf(offline, 'UB Smash Ultimate Singles ONLINE #1'), undefined);
   assert.equal(rowOf(online, 'UB Playing Melee #0'), undefined);
   assert.ok(rowOf(online, 'UB Smash Ultimate Singles ONLINE #1'));
   assert.ok(rowOf(online, 'UB Smash Winter 2021 ONLINE #5 (DOUBLES EDITION)'));
-  assert.equal(rowOf(online, 'UB Smash Offline #1'), undefined);
   assert.equal(rowOf(online, 'Smash Royale #1 - UB Smash Club'), undefined);
-  const onlineOn = await royaleRows('online-on-weeks.html');
-  assert.equal(rowOf(onlineOn, 'UB Smash Winter 2021 ONLINE #5 (DOUBLES EDITION)'), undefined);
   // marked where it's mixed in with the rest
   assert.match(rowOf(every, 'UB Smash Ultimate Singles ONLINE #1'), />online</);
-  assert.doesNotMatch(rowOf(every, 'UB Smash Offline #1'), />online</);
+  assert.match(rowOf(every, 'UB Smash Offline #1'), />online</);
 });
 
 test('melee gets its own view, numbered royales and melee-only nights together', async () => {
@@ -536,14 +588,19 @@ test('melee gets its own view, numbered royales and melee-only nights together',
   assert.doesNotMatch(await royalePage('melee.html'), /Generate the full Smash Ultimate/);
 });
 
-test('the casual one-offs stay fully separate from every other view', async () => {
+test('the casual one-offs stay separate from every other view, but for online nights on the online view', async () => {
   const { readFileSync } = await import('node:fs');
   const oneOffs = JSON.parse(readFileSync('research_notes/ub-smash-royale/one-offs/nights.json', 'utf8'));
   const rows = await royaleRows('one-offs.html');
   assert.ok(oneOffs.length >= 8);
+  // other groups ran these, so they're neither an on week nor an off week, in the saved records or on the page
+  assert.ok(oneOffs.every((night) => night.week === 'oneoff'));
+  const done = JSON.parse(readFileSync('research_notes/ub-smash-royale/one-offs/done.json', 'utf8'));
+  assert.ok(Object.values(done).every((week) => week === 'oneoff' || week === 'nothing to save'));
   for (const { name } of oneOffs) {
     assert.ok(rowOf(rows, name), name);
-    for (const view of ROYALE_VIEWS.filter((each) => each !== 'one-offs.html')) assert.equal(rowOf(await royaleRows(view), name), undefined, `${name} on ${view}`);
+    assert.doesNotMatch(rowOf(rows, name), />on week<|>off week</, name);
+    for (const view of ROYALE_VIEWS.filter((each) => each !== 'one-offs.html' && each !== 'online.html')) assert.equal(rowOf(await royaleRows(view), name), undefined, `${name} on ${view}`);
   }
   assert.equal(await royaleCard('one-offs.html', 'cross'), null);
   const pre = JSON.parse(readFileSync('research_notes/ub-smash-royale/pre-rebrand/nights.json', 'utf8'));
@@ -551,14 +608,194 @@ test('the casual one-offs stay fully separate from every other view', async () =
   assert.ok(!pre.some((night) => ids.has(night.id)));
 });
 
+test('the slim misc page keeps its explainer and bracket lists without attendance charts', async () => {
+  const html = await royalePage('one-offs.html');
+  for (const id of ['about', 'recent', 'all']) assert.match(html, new RegExp(`id="${id}"`), id);
+  // no winner ranking for a handful of casual nights, and NASB is on its own page
+  for (const id of ['att', 'crowds', 'misc-brackets', 'winners']) assert.doesNotMatch(html, new RegExp(`id="${id}"`), id);
+  assert.doesNotMatch(html, /Nickelodeon/);
+  for (const id of ['season', 'form', 'upsets', 'rivals', 'attended', 'returns', 'churn', 'characters', 'matchups', 'location', 'runs']) {
+    assert.doesNotMatch(html, new RegExp(`id="${id}"`), id);
+  }
+  const nav = html.match(/<nav class="side">([\s\S]*?)<\/nav>/)[1];
+  assert.deepEqual([...nav.matchAll(/<span class="navhead">([^<]+)/g)].map((m) => m[1]), ['Tournaments', 'About']);
+});
+
+test('the NASB page keeps its own numbers, explainer and bracket list, without the other sections', async () => {
+  const html = await royalePage('nasb.html');
+  // its banner counts NASB, not the casual tournaments the page's folder holds
+  const tiles = bannerTiles(html);
+  assert.deepEqual(Object.keys(tiles), ['Brackets played', 'Unique players', 'Entries', 'Most wins', 'Biggest bracket', 'Dates']);
+  assert.notDeepEqual(tiles, bannerTiles(await royalePage('one-offs.html')));
+  assert.match(tiles['Unique players'], /^~\d/);
+  for (const id of ['about', 'misc-brackets', 'nasb-stats']) assert.match(html, new RegExp(`id="${id}"`), id);
+  for (const id of ['winners', 'doubles', 'recent', 'all', 'att', 'crowds', 'season', 'form', 'upsets', 'rivals', 'attended', 'returns', 'churn', 'characters', 'matchups', 'location', 'runs', 'charhistory', 'redemption', 'sides', 'cross', 'melee']) {
+    assert.doesNotMatch(html, new RegExp(`id="${id}"`), id);
+  }
+  assert.match(html, /Nickelodeon All-Star Brawl/);
+  assert.match(html, /<body data-view="nasb">/);
+  assert.match(html, /<span class="on" style="background:#c2410c;border-color:#c2410c" aria-current="page">NASB<\/span>/);
+  assert.doesNotMatch(html, /On weeks|off weeks/i);
+  const nav = html.match(/<nav class="side">([\s\S]*?)<\/nav>/)[1];
+  assert.deepEqual([...nav.matchAll(/<span class="navhead">([^<]+)/g)].map((m) => m[1]), ['NASB brackets', 'About']);
+});
+
+test('unique lifetime players read as a best guess everywhere they show', async () => {
+  const { readFileSync } = await import('node:fs');
+  for (const file of ['monday-night-smashball/index.html', 'monday-night-smashball/melee.html', ...ROYALE_VIEWS.map((view) => `ub-smash-royale/${view}`)]) {
+    const html = readFileSync(file, 'utf8');
+    assert.match(html, /The player count is a best guess/, file);
+    const [, value] = Object.entries(bannerTiles(html)).find(([label]) => /unique/i.test(label));
+    assert.match(value, /^~[\d,]+$/, file);
+  }
+  const index = await royalePage('index.html');
+  assert.match(index, /Growth and return rates \(~[\d,]+ unique lifetime players\)/);
+  assert.match(index, /data-stat="uniqueEntrants">~[\d,]+</);
+  assert.match(readFileSync('web/app.js', 'utf8'), /tile\('Unique lifetime players', `~\$\{/);
+  assert.match(readFileSync('ub-smash-royale/README.md', 'utf8'), /Unique lifetime players: ~[\d,]+, a best guess/);
+  assert.match(readFileSync('monday-night-smashball/README.md', 'utf8'), /Unique lifetime players: ~[\d,]+, a best guess/);
+});
+
+// what the banner says on a page, by label
+function bannerTiles(html) {
+  const box = html.match(/<div class="viewtiles">([\s\S]*?)<\/div>\s*<p class="viewnote"/)[1];
+  return Object.fromEntries([...box.matchAll(/<span>([^<]+)<\/span><b>([^<]*)<\/b>/g)].map((m) => [m[1], m[2]]));
+}
+
+test('a banner counts its own view, so on weeks plus off weeks add up to both', async () => {
+  const number = (text) => Number(String(text).replace(/[^\d]/g, ''));
+  const wins = (text) => Number(String(text).match(/\((\d+)\)/)[1]);
+  for (const [both, on, off] of [['index.html', 'on-weeks.html', 'off-weeks.html'], ['offline.html', 'offline-on-weeks.html', 'offline-off-weeks.html'], ['royale.html', 'royale-on-weeks.html', 'royale-off-weeks.html']]) {
+    const [all, ons, offs] = await Promise.all([both, on, off].map(async (view) => bannerTiles(await royalePage(view))));
+    assert.equal(number(all.Sets), number(ons.Sets) + number(offs.Sets), `${both} sets`);
+    assert.ok(number(all.Events) >= Math.max(number(ons.Events), number(offs.Events)) && number(all.Events) <= number(ons.Events) + number(offs.Events), `${both} events`);
+    const [p, pn, pf] = [all, ons, offs].map((t) => number(t['Unique lifetime players']));
+    assert.ok(p > Math.max(pn, pf) && p <= pn + pf, `${both} players`);
+    assert.ok(wins(all['Most wins']) >= Math.max(wins(ons['Most wins']), wins(offs['Most wins'])), `${both} wins`);
+    assert.equal(number(all['Largest Attendance']), Math.max(number(ons['Largest Attendance']), number(offs['Largest Attendance'])), `${both} largest`);
+    // the bug this guards: Sets and Most wins stood still when off weeks came in
+    for (const label of ['Events', 'Unique lifetime players', 'Sets', 'Most wins']) assert.notEqual(all[label], ons[label], `${both} ${label}`);
+  }
+});
+
+test('all of UB Smash has a by-the-numbers card, and brackets pass events since each game is its own', async () => {
+  const html = await royalePage('index.html');
+  const start = html.indexOf('id="numbers"');
+  const card = html.slice(start, html.indexOf('<div class="sectionhead"', start));
+  const tiles = Object.fromEntries([...card.matchAll(/<span>([^<]+)<\/span><b>([^<]*)<\/b>/g)].map((m) => [m[1], Number(m[2].replace(/[^\d]/g, ''))]));
+  assert.ok(tiles['Brackets run'] > tiles['Events held'], 'brackets pass events');
+  assert.ok(tiles['Events held'] >= number(bannerTiles(html).Events), 'it counts melee and casual nights too');
+  assert.ok(tiles['Tournaments on start.gg'] >= tiles['Events held']);
+  assert.match(card, /Unique lifetime players<\/span><b>~/);
+  for (const view of ROYALE_VIEWS.filter((each) => each !== 'index.html')) assert.equal(await royaleCard(view, 'numbers'), null, view);
+  // the running count on the series chart goes by the same rule
+  const tally = Object.fromEntries([...html.matchAll(/<dt>([^<]+)<\/dt><dd data-stat="[^"]+">([^<]*)</g)].map((m) => [m[1], Number(m[2].replace(/[^\d]/g, ''))]));
+  assert.ok(tally.Brackets > tally.Events, 'brackets pass events on the timeline');
+  // the whole-history card is the chart's totals plus the casual nights, which aren't on the chart
+  assert.ok(tiles['Events held'] >= tally.Events && tiles['Brackets run'] >= tally.Brackets && tiles['Sets played'] >= tally['Recorded sets'] && tiles['Games played'] >= tally['Games played']);
+  assert.doesNotMatch(card, /<td>/);
+  // the chart's own notes are gone: the options and marks say it
+  assert.doesNotMatch(html, /Press Play to watch it|started the count over|Melee is only on this chart/);
+  function number(text) { return Number(String(text).replace(/[^\d]/g, '')); }
+});
+
+test('the both-series card names the two the same way on each series\' page', async () => {
+  const { readFileSync } = await import('node:fs');
+  const line = 'Matched by start.gg player id across University at Buffalo Smash and Monday Night SmashBall (Buffalo\'s current local tournament not affiliated with UB).';
+  for (const file of ['ub-smash-royale/index.html', 'ub-smash-royale/royale.html', 'monday-night-smashball/index.html']) assert.ok(readFileSync(file, 'utf8').includes(line), file);
+});
+
+test('the redemption card says what redemption means', async () => {
+  assert.match(await royaleCard('index.html', 'redemption'), /Redemption is another nickname for an amateur bracket/);
+});
+
+test('only a page with on and off weeks labels a night\'s week', async () => {
+  const { readFileSync } = await import('node:fs');
+  for (const file of ['ub-smash-royale/one-offs.html', 'ub-smash-royale/melee.html', 'monday-night-smashball/index.html', 'monday-night-smashball/melee.html']) {
+    assert.doesNotMatch(readFileSync(file, 'utf8'), /<span class="pill (onw|s)">(on|off) week</, file);
+  }
+  const royale = await royalePage('royale.html');
+  assert.match(royale, /<span class="pill onw">on week</);
+  assert.match(royale, /<span class="pill s">off week</);
+});
+
+test('each game\'s page shows only its own doubles', async () => {
+  const { readFileSync } = await import('node:fs');
+  const doublesOf = (html) => { const at = html.indexOf('id="doubles"'); return at < 0 ? '' : html.slice(at, html.indexOf('<div class="card"', at + 1)); };
+  const mnsb = doublesOf(readFileSync('monday-night-smashball/index.html', 'utf8')), mnsbMelee = doublesOf(readFileSync('monday-night-smashball/melee.html', 'utf8'));
+  assert.match(mnsb, /<h3>Ultimate doubles<\/h3>/);
+  assert.doesNotMatch(mnsb, /<h3>Melee doubles<\/h3>|Melee Doubles/);
+  assert.match(mnsbMelee, /<h3>Melee doubles<\/h3>/);
+  assert.doesNotMatch(mnsbMelee, /<h3>Ultimate doubles<\/h3>|YO DUBS/);
+});
+
+test('the runs table lists every ult run before every melee run, each in chronology', async () => {
+  const html = await royalePage('index.html');
+  const table = html.slice(html.indexOf('id="runs"'), html.indexOf('Average attendance by series'));
+  const series = [...table.matchAll(/<td><span class="swatch (?:round|square)"[^>]*><\/span> ([^<]+)<\/td>/g)].map((m) => m[1]);
+  assert.ok(series.length >= 2);
+  const firstMelee = series.findIndex((name) => /melee/i.test(name));
+  assert.ok(firstMelee > 0, 'a melee run is in the table');
+  assert.ok(series.slice(firstMelee).every((name) => /melee/i.test(name)), 'everything after the first melee run is melee');
+  assert.ok(series.slice(0, firstMelee).every((name) => !/melee/i.test(name)), 'everything before it is ult');
+  // each block still runs oldest first
+  const firsts = [...table.matchAll(/<td>(\d{4}-\d{2}-\d{2})<\/td>/g)].map((m) => m[1]);
+  const ultFirsts = firsts.slice(0, firstMelee), meleeFirsts = firsts.slice(firstMelee);
+  assert.deepEqual(ultFirsts, [...ultFirsts].sort());
+  assert.deepEqual(meleeFirsts, [...meleeFirsts].sort());
+});
+
+test('chart dots preview their data on hover without a click', () => {
+  assert.match(CLIENT_JS_UI, /svg \.dot/);
+  assert.match(CLIENT_JS_UI, /mouseenter/);
+  assert.match(CLIENT_JS_UI, /WININFO/);
+  assert.match(CLIENT_JS_UI, /lineTip\.style\.display = 'block'/);
+});
+
+test('melee crowds count only the melee bracket, never the whole night', async () => {
+  const { readFileSync } = await import('node:fs');
+  const lists = [
+    ...JSON.parse(readFileSync('research_notes/ub-smash-royale/attendance-melee.json', 'utf8')),
+    ...JSON.parse(readFileSync('research_notes/ub-smash-royale/melee/attendance-melee.json', 'utf8')),
+  ];
+  const ids = new Map();
+  for (const r of lists) {
+    if (!ids.has(r.tournamentId)) ids.set(r.tournamentId, new Set());
+    for (const e of r.entrants) for (const p of e.players ?? []) ids.get(r.tournamentId).add(p.id != null ? String(p.id) : 'name:' + (e.name ?? p.tag));
+  }
+  const nights = new Map();
+  for (const f of ['research_notes/ub-smash-royale/melee/tournaments-events.json', 'research_notes/ub-smash-royale/tournaments-events.json']) {
+    for (const t of JSON.parse(readFileSync(f, 'utf8'))) nights.set(t.slug, t.id);
+  }
+  let checked = 0;
+  for (const row of await royaleRows('melee.html')) {
+    const cells = [...row.matchAll(/<td>(.*?)<\/td>/g)].map((m) => m[1].replace(/<[^>]+>/g, ''));
+    const id = nights.get(row.match(/start\.gg\/([^"]+)/)[1]);
+    if (id == null || !ids.has(id)) continue;
+    // a shared night lists its melee entrants, not everyone start.gg counted
+    assert.equal(Number(cells[2]), ids.get(id).size, cells[1]);
+    checked++;
+  }
+  assert.ok(checked > 5);
+});
+
+test('the about card states the source without repeating biggest-event or winner summaries', async () => {
+  for (const view of ['index.html', 'melee.html', 'one-offs.html']) {
+    const card = await royaleCard(view, 'about');
+    assert.ok(card, `about on ${view}`);
+    assert.match(card, /only start\.gg|start\.gg only/i);
+  }
+  assert.doesNotMatch(await royaleCard('index.html', 'about'), /Biggest event|Most tournament wins:/);
+});
+
 test('the page groups its cards under sections in the menu and on the page, in the same order', async () => {
   const html = await royalePage('index.html');
   const nav = html.match(/<nav class="side">([\s\S]*?)<\/nav>/)[1];
-  assert.deepEqual([...nav.matchAll(/<span class="navhead">([^<]+)/g)].map((m) => m[1]), ['History', 'Attendance', 'Competition', 'Community', 'Characters', 'Records']);
+  assert.deepEqual([...nav.matchAll(/<span class="navhead">([^<]+)/g)].map((m) => m[1]), ['By the numbers', 'Winners', 'Attendance', 'Characters', 'Competition', 'Community', 'History', 'Full List', 'About']);
   // no two links read the same
   const labels = [...nav.matchAll(/<a href="#\w+">([^<]+)/g)].map((m) => m[1]);
   assert.equal(new Set(labels).size, labels.length);
-  assert.deepEqual([...html.matchAll(/<div class="sectionhead">([^<]+)/g)].map((m) => m[1]), ['History', 'Attendance', 'Competition', 'Community', 'Characters', 'Records']);
+  assert.deepEqual([...html.matchAll(/<div class="sectionhead">([^<]+)/g)].map((m) => m[1]), ['By the numbers', 'Winners', 'Attendance', 'Characters', 'Competition', 'Community', 'History', 'Full List', 'About']);
   assert.match(nav, /Viewing<\/small>All of UB Smash · On and off weeks/);
   const inNav = [...nav.matchAll(/<a href="#(\w+)">/g)].map((m) => m[1]);
   const onPage = [...html.matchAll(/<div class="card" id="(\w+)"/g)].map((m) => m[1]);
@@ -566,12 +803,121 @@ test('the page groups its cards under sections in the menu and on the page, in t
   assert.equal(new Set(inNav).size, inNav.length);
 });
 
+test('MNSB splits Ultimate and Melee into their own views behind one toggle', async () => {
+  const { readFileSync } = await import('node:fs');
+  const page = (file) => readFileSync(`monday-night-smashball/${file}`, 'utf8');
+  const options = (file) => {
+    const box = page(file).match(/<div class="viewswitch"[\s\S]*?<div class="viewtiles">/)[0];
+    return {
+      on: [...box.matchAll(/<span class="on"[^>]*>([^<]+)/g)].map((m) => m[1]),
+      to: Object.fromEntries([...box.matchAll(/<a href="([^"]+)">([^<]+)/g)].map((m) => [m[2], m[1]])),
+    };
+  };
+  // one row, pressing it swaps the game and keeps nothing else
+  const index = await options('index.html');
+  assert.deepEqual(index.on, ['Ultimate']);
+  assert.equal(index.to['Melee'], 'melee.html');
+  const melee = await options('melee.html');
+  assert.deepEqual(melee.on, ['Melee']);
+  assert.equal(melee.to['Ultimate'], 'index.html');
+  // the melee page counts melee brackets only, with no both-series or ultimate side cards
+  assert.match(page('melee.html'), /Most Melee wins/);
+  assert.equal(page('melee.html').indexOf('id="cross"'), -1);
+  assert.equal(page('melee.html').indexOf('id="sides"'), -1);
+  assert.equal(page('melee.html').indexOf('id="melee"'), -1);
+  assert.ok(page('index.html').includes('id="melee"'));
+  // about sits last on both
+  for (const file of ['index.html', 'melee.html']) {
+    const nav = page(file).match(/<nav class="side">([\s\S]*?)<\/nav>/)[1];
+    const heads = [...nav.matchAll(/<span class="navhead">([^<]+)/g)].map((m) => m[1]);
+    assert.equal(heads.at(-1), 'About', file);
+  }
+});
+
+test('entering more than one event, or two tournaments the same evening, counts a person once', async () => {
+  const { attendanceNights, nightsAttended } = await import('../series/shared/compute.mjs');
+  const entrants = (...ids) => ids.map((id) => ({ name: id, players: [{ id, tag: id }] }));
+  const DAY = 86400;
+  const tournaments = [{ id: 1, name: 'Club', startAt: 100 * DAY, numAttendees: 5 }, { id: 2, name: 'Melee next door', startAt: 100 * DAY + 60, numAttendees: 3 }, { id: 3, name: 'Next week', startAt: 107 * DAY, numAttendees: 2 }];
+  const dayOf = (at) => Math.floor(at / DAY);
+  const rows = [{ tournamentId: 1, eventId: 11, entrants: entrants('a', 'b', 'c') }, { tournamentId: 2, eventId: 12, entrants: entrants('a', 'd') }, { tournamentId: 3, eventId: 13, entrants: entrants('a') }];
+  const start = new Map(tournaments.map((t) => [t.id, t.startAt]));
+  const nights = nightsAttended(rows, [], (id) => dayOf(start.get(id)));
+  assert.equal(nights.length, 2);
+  const crowds = attendanceNights(tournaments, rows, dayOf);
+  // 5 and 3 with one person at both, and the biggest stands for the night
+  assert.deepEqual(crowds.map((t) => [t.id, t.numAttendees, t.name]), [[1, 7, 'Club + Melee next door'], [3, 2, 'Next week']]);
+  // one tournament alone keeps start.gg's number, with people it has no list for
+  assert.equal(attendanceNights([tournaments[2]], [], dayOf)[0], tournaments[2]);
+  // melee and ultimate in one tournament were already one night
+  assert.equal(nightsAttended([rows[0]], [{ tournamentId: 1, entrants: entrants('a') }]).length, 1);
+
+  // and on the real pages: nobody has more nights than there are dates, and the shared dates add up
+  const html = await royalePage('index.html');
+  // melee has its own page now, so the ultimate pages have no shared dates left
+  assert.doesNotMatch(await royaleCard('index.html', 'att'), /events from/);
+  // this view has no shared dates, so it reads as it always did
+  assert.doesNotMatch(await royaleCard('royale.html', 'att'), /events from/);
+  assert.equal(rowOf(await royaleRows('index.html'), 'UB Playing Melee #5'), undefined);
+  assert.ok(html.length > 0);
+});
+
+test('the menu scrolls instead of wrapping out of sight, and a phone gets a bar that stays on screen', async () => {
+  const html = await royalePage('index.html');
+  const css = html.match(/<style>([\s\S]*?)<\/style>/)[1];
+  // a tall wrapped column runs off the side, where nothing can scroll to it
+  assert.match(css, /nav\.side\{flex-direction:column;flex-wrap:nowrap;[^}]*max-height:[^}]*overflow:hidden auto/);
+  assert.match(css, /nav\.side,body\.nav-hidden nav\.side\{display:flex;flex-wrap:nowrap;[^}]*overflow-x:auto;position:sticky;top:0/);
+  assert.match(html, /<a class="navtop" href="#viewswitch">Options<\/a>/);
+  // the phone's link back to the options stays off the computer's menu, which has its own
+  assert.match(css, /@media\(min-width:641px\)\{[^@]*nav\.side a\.navtop\{display:none\}/);
+  // a phone gets its own chart with dots big enough to tap
+  const chart = html.slice(html.indexOf('id="runs-chart"'), html.indexOf('</div></div>', html.indexOf('id="runs-chart"')));
+  assert.match(chart, /class="chart-wide"[\s\S]*r="3\.5"[\s\S]*class="chart-narrow"[\s\S]*r="5"/);
+});
+
+test('character heads resolve per game with a plain-text fallback', async () => {
+  const { charHead } = await import('../series/shared/page.mjs');
+  assert.match(charHead('Ultimate', 'Fox'), /^<img class="chead" src="images\/chars\/[^"]+" alt="" loading="lazy">$/);
+  assert.notEqual(charHead('Ultimate', 'Fox'), charHead('Melee', 'Fox'));
+  assert.match(charHead('Ultimate', 'Random Character'), /<img class="chead"/);
+  assert.equal(charHead('Ultimate', 'Nobody Here'), '');
+});
+
+test('a long bar list folds after its top 25, on one scale, with everyone still in the table', async () => {
+  const html = await royalePage('index.html');
+  const start = html.indexOf('id="attp-all"');
+  const chart = html.slice(start, html.indexOf('id="attp-regular"'));
+  const [shown, folded] = chart.split('<details class="morebars">');
+  assert.equal((shown.match(/class="bar"/g) ?? []).length, 25);
+  assert.match(folded, /<summary>Show all [\d,]+<\/summary>/);
+  const widths = [...chart.matchAll(/\* (\d\.\d+)\)/g)].map((m) => Number(m[1]));
+  assert.equal(widths[0], 1);
+  assert.ok(widths[25] <= widths[24]);
+  const rows = html.slice(html.indexOf('id="attended-tbl"'));
+  assert.ok((rows.slice(0, rows.indexOf('</table>')).match(/<tr data-events/g) ?? []).length > 500);
+});
+
+test('bar rows keep a finger-sized click area past the visible fill', async () => {
+  const { barList } = await import('../series/shared/charts.mjs');
+  const html = barList([{ label: '1 event', value: 1 }, { label: '100 events', value: 100 }], { keyFn: (it) => 'h:' + it.label });
+  // one width calc per row, shared by the fill and its hit overlay
+  assert.match(html, /--w:calc\(\(100% - 4\.5em\) \* 0\.0100\)/);
+  assert.match(html, /--w:calc\(\(100% - 4\.5em\) \* 1\.0000\)/);
+  // the hit overlay carries the click data, never narrower than the 44px minimum
+  const hits = [...html.matchAll(/<span class="bar-h clickable"([^>]*)><\/span>/g)];
+  assert.equal(hits.length, 2);
+  for (const [, attrs] of hits) assert.match(attrs, /data-x="[^"]+" data-y="[^"]+" data-k="h:/);
+  assert.match(html, /--hit:44px/);
+  assert.match(html, /<span class="bar-f" style="background:/);
+});
+
 test('the series card lists each run of numbers and plays them in date order', async () => {
   const html = await royalePage('index.html');
   const start = html.indexOf('id="runs"');
   const card = html.slice(start, html.indexOf('<div class="card"', start));
   for (const name of ['UB Smash Offline', 'UB Smash Club', 'Smash Royale', 'UB Playing Melee', 'Midweek Melee at UB']) assert.ok(card.includes(`${name}</td>`), name);
-  const steps = JSON.parse(card.match(/const P=(\[.*?\]\]),box=/)[1]);
+  const steps = JSON.parse(card.match(/const steps=(\[.*?\]\]),snapshots=/)[1]);
   const dates = steps.map((step) => step[2]);
   assert.deepEqual(dates, [...dates].sort());
   // a new series is flagged once, on its first night, even where two series overlap
@@ -607,7 +953,7 @@ test('over time compares the first real year with the newest and says what held'
   assert.ok(changed.includes('Average attendance went from 20.0 in 2020 to 50.0 in 2023.'));
   assert.ok(changed.includes('The usual home moved from Student Union to 45 Lee Rd.'));
   assert.ok(changed.some((line) => /Played more now: Sora/.test(line)));
-  assert.ok(stayed.includes('a won the most titles in 2 of 2 years.'));
+  assert.ok(stayed.includes('a won the most tournaments in 2 of 2 years.'));
   assert.ok(stayed.some((line) => /^1 player from 2020 still played in 2023, including a\.$/.test(line)));
   // one year has nothing to compare
   assert.deepEqual(changedAndStayed(overTime({ tournaments: tournaments.slice(0, 3), rows: [], periodOf, startAtOf }), String), { changed: [], stayed: [] });
@@ -632,20 +978,15 @@ test('over time compares the first real year with the newest and says what held'
 
 test('the built rivalries views each pair their headline with their own table, all sets first', async () => {
   const { readFileSync } = await import('node:fs');
-  // the royale view counting off weeks gets the off-weeks layer. all of UB Smash already counts them, and on-weeks
-  // views and MNSB have none
-  const pages = {
-    'monday-night-smashball/index.html': false, 'ub-smash-royale/index.html': false, 'ub-smash-royale/on-weeks.html': false,
-    'ub-smash-royale/royale.html': true, 'ub-smash-royale/royale-on-weeks.html': false,
-  };
-  for (const [page, layered] of Object.entries(pages)) {
+  const pages = ['monday-night-smashball/index.html', 'ub-smash-royale/index.html', 'ub-smash-royale/on-weeks.html', 'ub-smash-royale/royale.html', 'ub-smash-royale/royale-on-weeks.html'];
+  for (const page of pages) {
     const html = readFileSync(page, 'utf8');
     const card = html.slice(html.indexOf('id="rivals"'), html.indexOf('</script>', html.indexOf('id="rivals-switch"')));
-    // all sets is the one pressed and shown when the page loads, with the off-weeks layer off
+    // all sets is the one pressed and shown when the page loads
     assert.match(card, /<button type="button" class="on" data-view="all" aria-pressed="true">All sets<\/button>/, page);
-    assert.equal(/id="rivals-off" aria-pressed="false">Include off weeks</.test(card), layered, page);
+    assert.doesNotMatch(card, /Include off weeks/, page);
     const views = JSON.parse(card.match(/const V=(\{.*?\}),w=document/)[1]);
-    assert.deepEqual(Object.keys(views), layered ? ['all', 'sample', 'all-off', 'sample-off'] : ['all', 'sample'], page);
+    assert.deepEqual(Object.keys(views), ['all', 'sample'], page);
     assert.match(card, /<div id="rivals-view-all">/, page);
     for (const key of Object.keys(views).slice(1)) assert.match(card, new RegExp(`<div id="rivals-view-${key}" style="display:none">`), page);
     // the headline of the view showing at load is the all-sets one
@@ -657,25 +998,108 @@ test('the built rivalries views each pair their headline with their own table, a
       assert.equal(view.top.match(/<b>([^<]+)<\/b>/)[1], tableHtml.match(/<tr><td>1<\/td><td>([^<]+)<\/td>/)[1], `${page} ${key}`);
       assert.equal((tableHtml.match(/<tr><td>\d+<\/td>/g) ?? []).length, view.count, `${page} ${key}`);
     }
-    // off weeks only ever add sets
-    if (layered) assert.ok(views['all-off'].count >= views.all.count && /off-week singles brackets/.test(views['all-off'].note), page);
   }
   // the search box follows whichever table the view points it at
   assert.match(CLIENT_JS_UI, /box\.addEventListener\('input', \(\) => \{\s*const t = document\.getElementById\(box\.dataset\.table\)/);
 });
 
-test('built pages rank biggest upsets biggest first and leave out the lapsed regulars list', async () => {
+test('built pages expose global-history coverage and rank lower pregame chances first', async () => {
   const { readFileSync } = await import('node:fs');
-  for (const page of ['monday-night-smashball/index.html', ...ROYALE_VIEWS.map((view) => `ub-smash-royale/${view}`)]) {
+  // the slim one-offs page and the NASB page keep no upsets card: 8 casual nights carry no favourites table
+  for (const page of ['monday-night-smashball/index.html', ...ROYALE_VIEWS.filter((view) => view !== 'one-offs.html' && view !== 'nasb.html').map((view) => `ub-smash-royale/${view}`)]) {
     const html = readFileSync(page, 'utf8');
     assert.doesNotMatch(html, /haven't been back|lapsed-tbl/, page);
-    const table = html.slice(html.indexOf('<h3>Biggest upsets</h3>'));
-    const rows = [...table.slice(0, table.indexOf('</table>')).matchAll(/<tr><td>(\d+)<\/td><td>[^<]*<\/td><td>.*?<\/td><td>.*?<\/td><td>(\d+)<\/td>/g)];
-    assert.ok(rows.length > 0 && rows.length <= 10, page);
-    assert.deepEqual(rows.map((r) => Number(r[1])), rows.map((_, i) => i + 1), page);
-    const behind = rows.map((r) => Number(r[2]));
-    assert.deepEqual(behind, [...behind].sort((a, b) => b - a), page);
+    assert.doesNotMatch(html, /Biggest upsets|Elo estimate|Bot estimate| Elo\)/, page);
+    const table = html.slice(html.indexOf('<h3>Notable upsets</h3>'));
+    // too little saved history to rank anything
+    if (page.endsWith('melee.html')) {
+      assert.match(table, /<h3>Notable upsets<\/h3><p>No upsets to show here yet\.<\/p>/, page);
+      continue;
+    }
+    assert.match(table, /The lowest pregame chances out of [\d,]+ singles sets, lowest first/, page);
+    assert.doesNotMatch(table.slice(0, table.indexOf('<h3>First tournament wins')), /API-accessible|cached|snapshots|usual pregame model/, page);
+    const rows = [...table.slice(0, table.indexOf('</table>')).matchAll(/<td>\d+–\d+<\/td><td>([0-9.]+)%<\/td>/g)].map((r) => Number(r[1]));
+    assert.ok(rows.length >= 10 && rows.length <= 25, page);
+    assert.deepEqual(rows, [...rows].sort((a, b) => a - b), page);
+    assert.ok(rows.every((p) => p < 50), page);
   }
+});
+
+test('the upset arrow opens as many real upsets as a view has, and only shows when it adds something', async () => {
+  const { readFileSync } = await import('node:fs');
+  const listOf = (file) => {
+    const html = readFileSync(file, 'utf8');
+    return html.slice(html.indexOf('<h3>Notable upsets</h3>'), html.indexOf('<h3>First tournament wins</h3>'));
+  };
+  const more = (list) => (list.match(/<tr class="upset-more">/g) ?? []).length;
+  for (const file of ['monday-night-smashball/index.html', 'ub-smash-royale/index.html', 'ub-smash-royale/royale.html']) {
+    assert.equal(more(listOf(file)), 15, file);
+    assert.match(listOf(file), /▸ Show 15 more/, file);
+  }
+  // off weeks run out of real upsets before 25, so it stops there instead of padding the list
+  const off = listOf('ub-smash-royale/off-weeks.html');
+  assert.ok(more(off) >= 3 && more(off) < 15);
+  assert.match(off, new RegExp(`▸ Show ${more(off)} more`));
+  for (const file of ['ub-smash-royale/melee.html', 'monday-night-smashball/melee.html']) assert.doesNotMatch(listOf(file), /showmore/, file);
+});
+
+test('every UB view has its own blue tab icon while MNSB keeps the shared picture', async () => {
+  const { readFileSync } = await import('node:fs');
+  const icon = readFileSync('ub-smash-royale/favicon.svg', 'utf8');
+  for (const view of ROYALE_VIEWS) {
+    const html = await royalePage(view);
+    const encoded = html.match(/rel="icon" type="image\/svg\+xml" href="data:image\/svg\+xml;base64,([^"]+)"/);
+    assert.ok(encoded, view);
+    assert.equal(Buffer.from(encoded[1], 'base64').toString(), icon, view);
+  }
+  const mnsb = readFileSync('monday-night-smashball/index.html', 'utf8');
+  const shared = mnsb.match(/rel="icon" type="image\/png" href="data:image\/png;base64,([^"]+)"/);
+  assert.ok(shared);
+  assert.deepEqual(Buffer.from(shared[1], 'base64'), readFileSync('series/shared/favicon.png'));
+});
+
+test('the hub keeps a second series win when that series has no entrant list for the player', () => {
+  const players = unifyPlayers([
+    { slug: 'a', entered: [{ id: '1', tag: 'Ann', events: 2 }], winners: [{ id: '1', tag: 'Ann', wins: 1, top8: 1 }] },
+    { slug: 'b', entered: [], winners: [{ id: '1', tag: 'Ann', wins: 3, top8: 4 }] },
+  ]);
+  assert.equal(players.length, 1);
+  assert.equal(players[0].totalEvents, 2);
+  assert.equal(players[0].totalWins, 4);
+  assert.equal(players[0].per.b.wins, 3);
+});
+
+test('numbered-series marks distinguish Ultimate circles from Melee squares and keep their colors', async () => {
+  const { numberChart, runColor } = await import('../series/shared/history.mjs');
+  const run = (name, id, startAt) => ({ name, nights: [{ id, startAt, number: 1, attendees: 5 }] });
+  const { svg } = numberChart([run('Ultimate', 1, 10), run('Melee', 2, 20)]);
+  assert.match(svg, /<circle[^>]+data-k="n:1"/);
+  assert.match(svg, /<rect[^>]+data-k="n:2"/);
+  assert.notEqual(runColor(0, 'Ultimate'), runColor(0, 'Melee'));
+  assert.match(CLIENT_JS_UI, /querySelectorAll\('svg \.dot'\)/);
+  assert.match(clientModal({}), /closest\?\.\('\.clickable, \.dot'\)/);
+  for (const [view, theme] of Object.entries({ 'index.html': 'all', 'royale.html': 'royale', 'melee.html': 'melee', 'one-offs.html': 'oneoffs', 'nasb.html': 'nasb' })) {
+    const html = await royalePage(view);
+    assert.match(html, new RegExp(`<body data-view="${theme}">`));
+    assert.ok(html.includes(`body[data-view="${theme}"].dark`));
+  }
+});
+
+test('UB venue labels name the building, and a zip with nothing better says N/A', async () => {
+  const location = await royaleCard('index.html', 'location');
+  for (const label of ['Clemens Hall', 'Norton Hall', 'Student Union', 'Online']) assert.ok(location.includes(label), label);
+  assert.doesNotMatch(location, /UB campus|N\/A/);
+  assert.doesNotMatch(await royaleCard('melee.html', 'location'), /Mary Talbert Way</);
+  // every venue cell opens the tournaments played there
+  const index = await royalePage('index.html');
+  assert.match(index, /data-k="v:/);
+  assert.match(index, /data-k="vy:/);
+  assert.doesNotMatch(location, /45 Lee Rd|170 Founders Prom|150 Mary Talbert Way|Mary Talbert Way #150/);
+  const { VIEWER } = await import('../series/configs.mjs');
+  const { overTime } = await import('../series/shared/history.mjs');
+  const homeOf = (address) => overTime({ tournaments: [{ name: 'Club', startAt: 1, venueAddress: address }], rows: [], periodOf: () => 2020, homeNames: VIEWER['ub-smash-royale'].homeNames }).years[0].home;
+  for (const address of ['150 Mary Talbert Way', 'Mary Talbert Way #150']) assert.equal(homeOf(address), 'Student Union');
+  assert.equal(homeOf('Buffalo, NY 14260, USA'), 'N/A');
 });
 
 test('only an off-week night\'s real singles bracket joins the off-weeks layer', async () => {

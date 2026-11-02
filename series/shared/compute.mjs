@@ -1,17 +1,25 @@
 // the numbers behind every series page. no files read or written here, the builder does that
 export const dstr = (ts) => new Date(ts * 1000).toISOString().slice(0, 10);
 
-// winners + podiums from standings rows, merged by start.gg player id
+// a mislabeled bracket can still reveal its teams in the entrants or set sides
+export function isDoubles(row) {
+  return /\b(?:doubles|dubs)\b/i.test(row.eventName ?? row.name ?? '')
+    || (row.players?.length ?? 0) > 1
+    || (row.wPlayers?.length ?? 0) > 1 || (row.lPlayers?.length ?? 0) > 1
+    || [...(row.entrants ?? []), ...(row.standings ?? []), ...(row.sets ?? []), ...(row.games ?? [])].some((p) =>
+      (p.players?.length ?? 0) > 1 || (p.wPlayers?.length ?? 0) > 1 || (p.lPlayers?.length ?? 0) > 1);
+}
+
+// singles wins and top 8s from standings rows, merged by start.gg player id
 export function winnersFromStandings(rows) {
   const players = {};
-  for (const r of rows) {
+  for (const r of rows.filter((r) => !isDoubles(r))) {
     for (const s of r.standings) {
-      // credit every player on the entrant (doubles partners included)
       const entrants = s.players?.length ? s.players : [{ id: null, tag: s.name }];
       for (const pl of entrants) {
         const pid = pl?.id != null ? String(pl.id) : 'name:' + s.name;
         const tag = pl?.tag || s.name;
-        players[pid] ??= { id: pid, tag, wins: 0, seconds: 0, thirds: 0, fourths: 0, names: new Set(), firstDate: null, lastDate: null };
+        players[pid] ??= { id: pid, tag, wins: 0, seconds: 0, thirds: 0, fourths: 0, fifths: 0, sevenths: 0, top8: 0, names: new Set(), firstDate: null, lastDate: null };
         const p = players[pid];
         if (tag.length > p.tag.length) p.tag = tag;
         p.names.add(s.name);
@@ -19,19 +27,22 @@ export function winnersFromStandings(rows) {
         else if (s.placement === 2) p.seconds++;
         else if (s.placement === 3) p.thirds++;
         else if (s.placement === 4) p.fourths++;
+        else if (s.placement === 5) p.fifths++;
+        else if (s.placement === 7) p.sevenths++;
+        if (s.placement >= 1 && s.placement <= 8) p.top8++;
         if (!p.firstDate || r.startAt < p.firstDate) p.firstDate = r.startAt;
         if (!p.lastDate || r.startAt > p.lastDate) p.lastDate = r.startAt;
       }
     }
   }
   return Object.values(players)
-    .map((p) => ({ ...p, names: [...p.names], podiums: p.wins + p.seconds + p.thirds + p.fourths }))
-    .sort((a, b) => b.wins - a.wins || b.podiums - a.podiums);
+    .map((p) => ({ ...p, names: [...p.names] }))
+    .sort((a, b) => b.wins - a.wins || b.top8 - a.top8);
 }
 
 // longest runs of consecutive-edition wins
 export function streaksFromStandings(rows) {
-  const seq = [...rows].sort((a, b) => a.startAt - b.startAt).map((r) => {
+  const seq = rows.filter((r) => !isDoubles(r)).sort((a, b) => a.startAt - b.startAt).map((r) => {
     const w = r.standings.find((s) => s.placement === 1);
     const pid = w?.players[0]?.id != null ? String(w.players[0].id) : null;
     return { pid, tag: w?.players[0]?.tag ?? w?.name, startAt: r.startAt };
@@ -69,15 +80,41 @@ export function attendanceRanking(rows, winsById = {}) {
 // who came each night, one row per tournament: its ultimate bracket or off-week brackets, plus anyone in a melee
 // event that night. someone in more than one is still there once, since every count here goes per row. melee
 // rows only join a night already counted, so a club night that ran nothing but melee stays out
-export function nightsAttended(bracketRows, meleeRows = []) {
+// nightOf says which night a tournament id belongs to, for two tournaments that were one evening
+export function nightsAttended(bracketRows, meleeRows = [], nightOf = (id) => id) {
   const nights = new Map();
   for (const r of bracketRows) {
-    const night = nights.get(r.tournamentId);
+    const key = nightOf(r.tournamentId);
+    const night = nights.get(key);
     if (night) night.entrants.push(...r.entrants);
-    else nights.set(r.tournamentId, { ...r, entrants: [...r.entrants] });
+    else nights.set(key, { ...r, entrants: [...r.entrants] });
   }
-  for (const r of meleeRows) nights.get(r.tournamentId)?.entrants.push(...r.entrants);
+  for (const r of meleeRows) nights.get(nightOf(r.tournamentId))?.entrants.push(...r.entrants);
   return [...nights.values()];
+}
+
+// each date's crowd. two tournaments on one date were one evening, like a club night with melee next door, and start.gg
+// counts each on its own, so anyone on both entrant lists comes off once. the biggest one stands for the night
+export function attendanceNights(tournaments, rows, dayOf) {
+  const listed = new Map();
+  for (const r of rows) {
+    if (!listed.has(r.tournamentId)) listed.set(r.tournamentId, new Set());
+    for (const pid of entrantIds(r).keys()) listed.get(r.tournamentId).add(pid);
+  }
+  const days = new Map();
+  for (const t of tournaments) {
+    const day = dayOf(t.startAt);
+    if (!days.has(day)) days.set(day, []);
+    days.get(day).push(t);
+  }
+  return [...days.values()].map((group) => {
+    if (group.length === 1) return group[0];
+    const lists = group.map((t) => [...(listed.get(t.id) ?? [])]);
+    const twice = lists.flat().length - new Set(lists.flat()).size;
+    const main = group.reduce((best, t) => ((t.numAttendees ?? 0) > (best.numAttendees ?? 0) ? t : best));
+    const others = group.filter((t) => t !== main).map((t) => t.name);
+    return { ...main, name: [main.name, ...others].join(' + '), numAttendees: group.reduce((sum, t) => sum + (t.numAttendees ?? 0), 0) - twice };
+  }).sort((a, b) => a.startAt - b.startAt);
 }
 
 // newcomers per edition + first/last dates per player. needs startAt per row
@@ -109,18 +146,8 @@ export function newcomers(rows, startAtOf) {
   return { first, perEdition };
 }
 
-// loyalty tiers by nights attended. histogram buckets below never cross a tier
-// boundary, so each bucket bar can take its tier's colour
-export const LOYALTY_TIERS = [
-  { id: 'one-timer', label: 'One-timer', min: 1, max: 1, color: '#9e9e9e' },
-  { id: 'returned', label: 'Returned', min: 2, max: 2, color: '#4c78a8' },
-  { id: 'recurring', label: 'Recurring', min: 3, max: 4, color: '#72b7b2' },
-  { id: 'regular', label: 'Regular', min: 5, max: 9, color: '#f28e2b' },
-  { id: 'core', label: 'Core', min: 10, max: 19, color: '#54a24b' },
-  { id: 'loyalist', label: 'Loyalist', min: 20, max: Infinity, color: '#9467bd' },
-];
 // histogram sections come from the data: one per count up to 5, then wider bands that grow with the
-// biggest attendance, the last ending at that max. none crosses a tier, so each bar keeps its colour
+// biggest attendance, the last ending at that max
 export function histogramBuckets(maxEvents = 0) {
   const buckets = [];
   const push = (min, max) => buckets.push({ label: min === max ? String(min) : `${min}–${max}`, min, max });
@@ -134,30 +161,10 @@ export function histogramBuckets(maxEvents = 0) {
   }
   return buckets;
 }
-export function loyaltyTier(events) {
-  return LOYALTY_TIERS.find((t) => events >= t.min && events <= t.max) ?? null;
-}
-// entered: attendanceRanking rows ([{ events, ... }]). entries is entrant slots
-// the tier's players account for, so a small loyal core can hold a big share
-export function loyaltyTiers(entered) {
-  const totalPlayers = entered.length;
-  const totalEntries = entered.reduce((s, p) => s + p.events, 0);
-  return LOYALTY_TIERS.map((t) => {
-    const inTier = entered.filter((p) => p.events >= t.min && p.events <= t.max);
-    const entries = inTier.reduce((s, p) => s + p.events, 0);
-    return {
-      ...t, max: t.max === Infinity ? null : t.max, players: inTier.length, entries,
-      pctPlayers: totalPlayers ? inTier.length / totalPlayers : 0,
-      pctEntries: totalEntries ? entries / totalEntries : 0,
-    };
-  });
-}
 export function attendanceHistogram(entered) {
   const maxEvents = Math.max(0, ...entered.map((p) => p.events));
   return histogramBuckets(maxEvents).map((b) => ({
     ...b,
-    tier: loyaltyTier(b.min)?.id ?? null,
-    color: loyaltyTier(b.min)?.color ?? '#4c78a8',
     players: entered.filter((p) => p.events >= b.min && p.events <= b.max).length,
   })).filter((b) => b.players > 0);
 }
@@ -213,7 +220,10 @@ export function returnRates(counts) {
   const values = Object.values(counts);
   const distinct = values.length;
   const totalEntries = values.reduce((s, n) => s + n, 0);
-  const stages = [1, 2, 3, 5, 10, 20].map((stage, i, all) => {
+  // every 10 events past the first few, as far as the most devoted player has gone
+  const most = Math.max(0, ...values);
+  const tens = Array.from({ length: Math.floor(most / 10) }, (_, i) => (i + 1) * 10);
+  const stages = [...new Set([1, 2, 3, 5, ...tens])].map((stage, i, all) => {
     const players = values.filter((n) => n >= stage).length;
     const prev = i === 0 ? null : values.filter((n) => n >= all[i - 1]).length;
     return {
@@ -240,14 +250,14 @@ export function crossSeries(series) {
     const wins = Object.fromEntries((s.winners ?? []).map((w) => [w.id, w]));
     for (const p of s.entered ?? []) {
       if (String(p.id).startsWith('name:')) continue;
-      byId[p.id] ??= { id: p.id, tag: p.tag, names: new Set(), per: {}, series: 0, totalEvents: 0, totalWins: 0, totalPodiums: 0 };
+      byId[p.id] ??= { id: p.id, tag: p.tag, names: new Set(), per: {}, series: 0, totalEvents: 0, totalWins: 0, totalTop8: 0 };
       const row = byId[p.id];
       const w = wins[p.id];
-      row.per[s.slug] = { events: p.events, wins: w?.wins ?? 0, podiums: w?.podiums ?? 0 };
+      row.per[s.slug] = { events: p.events, wins: w?.wins ?? 0, top8: w?.top8 ?? 0 };
       row.series++;
       row.totalEvents += p.events;
       row.totalWins += w?.wins ?? 0;
-      row.totalPodiums += w?.podiums ?? 0;
+      row.totalTop8 += w?.top8 ?? 0;
       for (const n of p.names ?? [p.tag]) if (n) row.names.add(n);
       if (w) for (const n of w.names ?? [w.tag]) if (n) row.names.add(n);
       const tag = [p.tag, w?.tag].filter(Boolean).sort((a, b) => b.length - a.length)[0];
@@ -274,6 +284,12 @@ export const ULTIMATE_ROSTER = [
   'Richter', 'King K. Rool', 'Isabelle', 'Incineroar', 'Piranha Plant', 'Joker', 'Hero', 'Banjo-Kazooie', 'Terry', 'Byleth',
   'Min Min', 'Steve', 'Sephiroth', 'Pyra & Mythra', 'Kazuya', 'Sora',
 ];
+// Melee's 26, the same way
+export const MELEE_ROSTER = [
+  'Bowser', 'Captain Falcon', 'Donkey Kong', 'Dr. Mario', 'Falco', 'Fox', 'Ganondorf', 'Ice Climbers', 'Jigglypuff', 'Kirby',
+  'Link', 'Luigi', 'Mario', 'Marth', 'Mewtwo', 'Mr. Game & Watch', 'Ness', 'Peach', 'Pichu', 'Pikachu',
+  'Roy', 'Samus', 'Sheik', 'Yoshi', 'Young Link', 'Zelda',
+];
 // not a character: a random pick from the roster, so its "matchups" say nothing
 const NOT_CHARACTERS = new Set(['Random Character']);
 
@@ -281,7 +297,7 @@ const NOT_CHARACTERS = new Set(['Random Character']);
 // are the most played, the top `limit` or everyone with { minGames }. a cell is the row character's
 // record against the column's. a mirror counts both sides, so it's always 50% and the page shows a dash
 export function matchupMatrix(games, limit = 15) {
-  const counted = games.filter((g) => g.wChar && g.lChar);
+  const counted = games.filter((g) => !isDoubles(g) && g.wChar && g.lChar);
   const minGames = typeof limit === 'object' ? limit.minGames ?? 0 : 0;
   const top = typeof limit === 'object' ? Infinity : limit;
   const chars = charStats(counted).filter((c) => !NOT_CHARACTERS.has(c.name) && c.games >= minGames).slice(0, top).map((c) => c.name);
@@ -302,9 +318,11 @@ export function matchupMatrix(games, limit = 15) {
   return { chars, cells };
 }
 
-// players with the most podiums but no title
-export function bestWithoutTitle(winners, limit = 10) {
-  return winners.filter((w) => w.wins === 0).sort((a, b) => b.podiums - a.podiums || b.seconds - a.seconds).slice(0, limit);
+// players with the most top 8s but no tournament win, then their best placements
+export function bestWithoutWin(winners, limit = 10) {
+  return winners.filter((w) => w.wins === 0 && w.top8 > 0).sort((a, b) => b.top8 - a.top8
+    || b.seconds - a.seconds || b.thirds - a.thirds || b.fourths - a.fourths
+    || b.fifths - a.fifths || b.sevenths - a.sevenths).slice(0, limit);
 }
 
 // character usage from char-game rows: [{ wChar, lChar }]. counts appearances:
@@ -312,6 +330,7 @@ export function bestWithoutTitle(winners, limit = 10) {
 export function charStats(games) {
   const chars = {};
   for (const g of games) {
+    if (isDoubles(g)) continue;
     if (g.wChar) { chars[g.wChar] ??= { games: 0, wins: 0 }; chars[g.wChar].games++; chars[g.wChar].wins++; }
     if (g.lChar) { chars[g.lChar] ??= { games: 0, wins: 0 }; chars[g.lChar].games++; }
   }
@@ -334,6 +353,7 @@ export function charCounts(games) {
     }
   };
   for (const g of games) {
+    if (isDoubles(g)) continue;
     add(g.wPlayers, g.wChar);
     add(g.lPlayers, g.lChar);
   }
@@ -364,6 +384,7 @@ export function wilson(wins, n, z = 1.96) {
 export function charUsers(games) {
   const users = {};
   for (const g of games) {
+    if (isDoubles(g)) continue;
     for (const [char, side] of [[g.wChar, g.wPlayers], [g.lChar, g.lPlayers]]) {
       if (!char) continue;
       for (const p of side ?? []) if (p.id != null) (users[char] ??= new Set()).add(String(p.id));
@@ -378,7 +399,7 @@ export function charUsers(games) {
 export function headToHead(games) {
   const sets = new Map();
   for (const g of games) {
-    if (g.wPlayers?.length !== 1 || g.lPlayers?.length !== 1 || g.setId == null) continue;
+    if (isDoubles(g) || g.dq || g.wPlayers?.length !== 1 || g.lPlayers?.length !== 1 || g.setId == null) continue;
     const w = g.wPlayers[0], l = g.lPlayers[0];
     if (w.id == null || l.id == null || String(w.id) === String(l.id)) continue;
     let s = sets.get(g.setId);
@@ -429,7 +450,7 @@ export function headToHead(games) {
 export function headToHeadSets(sets) {
   const pairs = new Map();
   for (const set of sets) {
-    if (set.dq || set.wPlayers?.length !== 1 || set.lPlayers?.length !== 1) continue;
+    if (isDoubles(set) || set.dq || set.wPlayers?.length !== 1 || set.lPlayers?.length !== 1) continue;
     const winner = set.wPlayers[0], loser = set.lPlayers[0];
     if (winner.id == null || loser.id == null || String(winner.id) === String(loser.id)) continue;
     const ids = [String(winner.id), String(loser.id)].sort();
@@ -470,6 +491,82 @@ export function headToHeadSets(sets) {
 
 export const standingId = (p) => (p.players?.[0]?.id != null ? String(p.players[0].id) : 'name:' + p.name);
 export const standingTag = (p) => p.players?.[0]?.tag ?? p.name;
+
+// game totals need scores; set totals include unscored sets too
+export function characterCoverage(rows) {
+  const total = { games: 0, reportedGames: 0, sampleGames: 0, sets: 0, reportedSets: 0 };
+  for (const row of rows) {
+    if (isDoubles(row)) continue;
+    const games = (row.games ?? []).filter((g) => !g.dq && g.wChar && g.lChar);
+    total.sampleGames += Array.isArray(row.games) ? games.length : row.gamesReported ?? 0;
+    if (Array.isArray(row.sets)) {
+      const reports = new Map();
+      for (const g of games) if (g.setId != null) reports.set(String(g.setId), (reports.get(String(g.setId)) ?? 0) + 1);
+      for (const set of row.sets) {
+        if (set.dq || isDoubles(set)) continue;
+        total.sets++;
+        const reported = reports.get(String(set.id)) ?? 0;
+        if (reported) total.reportedSets++;
+        if (!Number.isInteger(set.wScore) || !Number.isInteger(set.lScore) || set.wScore < 0 || set.lScore < 0) continue;
+        const scored = set.wScore + set.lScore;
+        total.games += scored;
+        total.reportedGames += Math.min(reported, scored);
+      }
+    } else {
+      // old aggregates cannot tie character games to scored sets
+      total.sets += row.totalSets ?? 0;
+      total.reportedSets += row.setsWithChars ?? new Set(games.filter((g) => g.setId != null).map((g) => String(g.setId))).size;
+    }
+  }
+  return { ...total, gamePercent: total.games ? total.reportedGames / total.games * 100 : null, setPercent: total.sets ? total.reportedSets / total.sets * 100 : null };
+}
+
+export function firstTournamentWins(standings) {
+  const wins = new Map();
+  for (const s of standings.filter((r) => !isDoubles(r) && !/redemption/i.test(r.eventName)).sort((a, b) => a.startAt - b.startAt)) {
+    const winner = s.standings.find((p) => p.placement === 1);
+    if (!winner) continue;
+    for (const p of winner.players?.length ? winner.players : [{ id: 'name:' + winner.name, tag: winner.name }]) {
+      const id = String(p.id);
+      if (!wins.has(id)) wins.set(id, { id, tag: p.tag, startAt: s.startAt, wins: 0 });
+      wins.get(id).wins++;
+    }
+  }
+  return [...wins.values()].sort((a, b) => b.startAt - a.startAt);
+}
+
+// names aren't proof of identity. join ids only by the same profile or a confirmed group,
+// with the oldest id as the stable key even when a view contains only one of its aliases
+export function aliasMap(profiles = {}, confirmed = []) {
+  const accounts = new Map();
+  for (const [id, slug] of Object.entries(profiles)) {
+    if (!slug) continue;
+    if (!accounts.has(slug)) accounts.set(slug, []);
+    accounts.get(slug).push(id);
+  }
+  const parents = new Map();
+  const root = (id) => {
+    if (!parents.has(id)) parents.set(id, id);
+    if (parents.get(id) !== id) parents.set(id, root(parents.get(id)));
+    return parents.get(id);
+  };
+  for (const group of [...accounts.values(), ...confirmed]) {
+    for (const id of group.map(String)) {
+      const a = root(String(group[0])), b = root(id);
+      if (a !== b) parents.set(Number(a) < Number(b) ? b : a, Number(a) < Number(b) ? a : b);
+    }
+  }
+  const folded = new Map(), ghostsOf = new Map();
+  for (const id of [...parents.keys()].sort((a, b) => Number(a) - Number(b))) {
+    const kept = root(id);
+    if (id === kept) continue;
+    folded.set(id, kept);
+    if (!ghostsOf.has(kept)) ghostsOf.set(kept, []);
+    ghostsOf.get(kept).push(id);
+  }
+  return { folded, ghostsOf };
+}
+
 // every player id on one entrant list, with the tag they entered under
 export function entrantIds(row) {
   const ids = new Map();
@@ -480,40 +577,41 @@ export function entrantIds(row) {
   return ids;
 }
 
-// top-4 and title rates over the main events each player entered. a night without an entrant list
-// or a top 4 yet can't count toward anyone's nights, so it's left out. a top-4 player missing from
+// top-8 and win rates over the main events each player entered. an event without an entrant list
+// or a top 8 yet can't count toward anyone's events, so it's left out. a top-8 player missing from
 // the list still entered
-export const hasTop4 = (s) => s.standings.some((p) => p.placement >= 1 && p.placement <= 4);
-export function podiumRates(standings, rows) {
+export const hasTop8 = (s) => !isDoubles(s) && s.standings.some((p) => p.placement >= 1 && p.placement <= 8);
+export function top8Rates(standings, rows) {
   const listOf = new Map(rows.map((r) => [r.eventId, r]));
   const players = {};
-  const get = (pid, tag) => (players[pid] ??= { id: pid, tag, entered: 0, wins: 0, top4: 0 });
+  const get = (pid, tag) => (players[pid] ??= { id: pid, tag, entered: 0, wins: 0, top8: 0 });
   for (const s of standings) {
     const r = listOf.get(s.eventId);
-    if (!r || !hasTop4(s)) continue;
+    if (!r || isDoubles(r) || !hasTop8(s)) continue;
     const ids = entrantIds(r);
-    for (const p of s.standings) if (p.placement >= 1 && p.placement <= 4 && !ids.has(standingId(p))) ids.set(standingId(p), standingTag(p));
+    for (const p of s.standings) if (p.placement >= 1 && p.placement <= 8 && !ids.has(standingId(p))) ids.set(standingId(p), standingTag(p));
     for (const [pid, tag] of ids) get(pid, tag).entered++;
     const placed = new Set();
     for (const p of s.standings) {
       const pid = standingId(p);
-      if (p.placement < 1 || p.placement > 4 || placed.has(pid)) continue;
+      if (p.placement < 1 || p.placement > 8 || placed.has(pid)) continue;
       placed.add(pid);
       const row = get(pid, standingTag(p));
-      row.top4++;
+      row.top8++;
       if (p.placement === 1) row.wins++;
     }
   }
   return Object.values(players)
-    .map((p) => ({ ...p, top4Rate: p.entered ? p.top4 / p.entered : 0, winRate: p.entered ? p.wins / p.entered : 0 }))
-    .sort((a, b) => b.top4Rate - a.top4Rate || b.entered - a.entered || a.tag.localeCompare(b.tag));
+    .map((p) => ({ ...p, top8Rate: p.entered ? p.top8 / p.entered : 0, winRate: p.entered ? p.wins / p.entered : 0 }))
+    .sort((a, b) => b.top8Rate - a.top8Rate || b.entered - a.entered || a.tag.localeCompare(b.tag));
 }
 
-// podiumRates split by period. periodOf(startAt) -> key. players come back
-// with a per-period entry wherever they entered, for a top-4 rate trend
-export function podiumTrend(standings, rows, periodOf) {
+// top8Rates split by period. periodOf(startAt) -> key. players come back
+// with a per-period entry wherever they entered, for a top-8 rate trend
+export function top8Trend(standings, rows, periodOf) {
   const groups = new Map();
-  for (const s of standings.filter(hasTop4)) {
+  const listOf = new Map(rows.map((r) => [r.eventId, r]));
+  for (const s of standings.filter((s) => hasTop8(s) && !isDoubles(listOf.get(s.eventId) ?? {}))) {
     const k = periodOf(s.startAt);
     if (!groups.has(k)) groups.set(k, []);
     groups.get(k).push(s);
@@ -521,9 +619,9 @@ export function podiumTrend(standings, rows, periodOf) {
   const periods = [...groups.keys()].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
   const players = {};
   for (const k of periods) {
-    for (const p of podiumRates(groups.get(k), rows)) {
+    for (const p of top8Rates(groups.get(k), rows)) {
       players[p.id] ??= { id: p.id, tag: p.tag, per: {} };
-      players[p.id].per[k] = { entered: p.entered, top4: p.top4, wins: p.wins, top4Rate: p.top4Rate };
+      players[p.id].per[k] = { entered: p.entered, top8: p.top8, wins: p.wins, top8Rate: p.top8Rate };
     }
   }
   return { periods, players: Object.values(players) };
@@ -558,21 +656,21 @@ export function periodRetention(rows, startAtOf, periodOf) {
 }
 
 
-// the favourite each night is whoever entered with the most titles in the `window` before it, ties
-// all counting. the outcome is favourite, upset, open when no recent champion entered, or unknown
-// with no entrant list. firstTitle marks someone's first title here
+// the favourite each night is whoever entered with the most tournament wins in the `window` before it,
+// ties all counting. the outcome is favourite, upset, open when no recent champion entered, or unknown
+// with no entrant list. firstWin marks someone's first tournament win here
 export function favourites(standings, rows, { window = 365 * 86400 } = {}) {
   const listOf = new Map(rows.map((r) => [r.eventId, r]));
-  const titles = [];
+  const pastWins = [];
   const everWon = new Set();
   const out = [];
-  for (const s of [...standings].sort((a, b) => a.startAt - b.startAt)) {
+  for (const s of standings.filter((r) => !isDoubles(r) && !isDoubles(listOf.get(r.eventId) ?? {})).sort((a, b) => a.startAt - b.startAt)) {
     const w = s.standings.find((x) => x.placement === 1);
     if (!w) continue;
     const wid = standingId(w);
     const r = listOf.get(s.eventId);
     const recent = {};
-    for (const t of titles) if (t.startAt >= s.startAt - window && t.startAt < s.startAt) recent[t.pid] = (recent[t.pid] ?? 0) + 1;
+    for (const t of pastWins) if (t.startAt >= s.startAt - window && t.startAt < s.startAt) recent[t.pid] = (recent[t.pid] ?? 0) + 1;
     let favs = [], best = 0, outcome = 'unknown', favouritePlace = null;
     const tagOf = {};
     if (r) {
@@ -587,19 +685,19 @@ export function favourites(standings, rows, { window = 365 * 86400 } = {}) {
     }
     out.push({
       eventId: s.eventId, tournamentId: s.tournamentId ?? null, startAt: s.startAt,
-      winner: { id: wid, tag: standingTag(w) }, winnerTitles: recent[wid] ?? 0,
-      favourites: favs.map((id) => ({ id, tag: tagOf[id] })), favouriteTitles: best,
-      favouritePlace, outcome, firstTitle: !everWon.has(wid),
+      winner: { id: wid, tag: standingTag(w) }, winnerWins: recent[wid] ?? 0,
+      favourites: favs.map((id) => ({ id, tag: tagOf[id] })), favouriteWins: best,
+      favouritePlace, outcome, firstWin: !everWon.has(wid),
     });
-    titles.push({ pid: wid, startAt: s.startAt });
+    pastWins.push({ pid: wid, startAt: s.startAt });
     everWon.add(wid);
   }
   return out;
 }
 
-// how spread out the titles were per period, from favourites() rows.
-// topShare is the most titles one player took over the period's nights
-export function titleSpread(results, periodOf) {
+// how spread out the tournament wins were per period, from favourites() rows.
+// topShare is the most wins one player took over the period's nights
+export function winSpread(results, periodOf) {
   const byPeriod = new Map();
   for (const r of results) {
     const k = periodOf(r.startAt);
@@ -615,7 +713,7 @@ export function titleSpread(results, periodOf) {
     const upset = rs.filter((r) => r.outcome === 'upset').length;
     return {
       period: k, nights: rs.length, champions: Object.keys(wins).length,
-      firstTitles: rs.filter((r) => r.firstTitle).length,
+      firstWins: rs.filter((r) => r.firstWin).length,
       top: { id: topId, tag: rs.find((r) => r.winner.id === topId).winner.tag, wins: topWins }, topShare: topWins / rs.length,
       favourite, upset, favouriteRate: favourite + upset ? favourite / (favourite + upset) : null,
     };

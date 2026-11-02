@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 700">
+  <defs>
+    <clipPath id="ball"><circle cx="352" cy="352" r="346"/></clipPath>
+    <mask id="cross">
+      <rect width="700" height="700" fill="white"/>
+      <path d="M148 0h130v700H148zM0 381h700v61H0z" fill="black"/>
+    </mask>
+  </defs>
+  <g clip-path="url(#ball)" mask="url(#cross)">
+    <path fill="#2196f3" d="M0 0h700v700H0z"/>
+    <path fill="#1e88d6" d="M0 419 480 0h220v200L135 700H0z"/>
+    <path fill="#1b77bc" d="M0 595 678 0h22v131L70 700H0z"/>
+  </g>
+</svg>

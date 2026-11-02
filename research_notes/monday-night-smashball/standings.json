@@ -50,6 +50,46 @@
             "tag": "KingCoreyFTW"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "MBS | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Fresh",
+        "players": [
+          {
+            "id": 271875,
+            "tag": "Fresh"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | SN",
+        "players": [
+          {
+            "id": 45894,
+            "tag": "$N"
+          }
+        ]
       }
     ]
   },
@@ -102,6 +142,46 @@
           {
             "id": 135987,
             "tag": "SHIMIRE"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SN",
+        "players": [
+          {
+            "id": 45894,
+            "tag": "$N"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Floofy Z",
+        "players": [
+          {
+            "id": 2204875,
+            "tag": "Phantom Z"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
           }
         ]
       }
@@ -158,6 +238,46 @@
             "tag": "$N"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "MoonCake",
+        "players": [
+          {
+            "id": 1062062,
+            "tag": "MoonCake"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Szadubi",
+        "players": [
+          {
+            "id": 3233312,
+            "tag": "Szadubiii"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
       }
     ]
   },
@@ -210,6 +330,46 @@
           {
             "id": 297788,
             "tag": "Asylum"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | magnumgunn3r",
+        "players": [
+          {
+            "id": 585248,
+            "tag": "magnumgunn3r"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Clay",
+        "players": [
+          {
+            "id": 26934,
+            "tag": "Clay"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "BK_Rib",
+        "players": [
+          {
+            "id": 1442352,
+            "tag": "BK_Rib"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Soldier",
+        "players": [
+          {
+            "id": 216922,
+            "tag": "Shrek 2 on VHS"
           }
         ]
       }
@@ -266,6 +426,46 @@
             "tag": "Clibs"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": ">:) | MEAN2U",
+        "players": [
+          {
+            "id": 496484,
+            "tag": "THE HEAD RIPPEROFFER"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SN",
+        "players": [
+          {
+            "id": 45894,
+            "tag": "$N"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "MoonCake",
+        "players": [
+          {
+            "id": 1062062,
+            "tag": "MoonCake"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "SHIMIRE",
+        "players": [
+          {
+            "id": 135987,
+            "tag": "SHIMIRE"
+          }
+        ]
       }
     ]
   },
@@ -320,6 +520,46 @@
             "tag": "PolarChan"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Playmaker",
+        "players": [
+          {
+            "id": 2025333,
+            "tag": "Playmaker"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | Zambo",
+        "players": [
+          {
+            "id": 181296,
+            "tag": "Zambo"
+          }
+        ]
       }
     ]
   },
@@ -372,6 +612,26 @@
           {
             "id": 216922,
             "tag": "Shrek 2 on VHS"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Rek",
+        "players": [
+          {
+            "id": 1446066,
+            "tag": "Rek"
+          }
+        ]
+      },
+      {
+        "placement": 6,
+        "name": "Plum",
+        "players": [
+          {
+            "id": 2308594,
+            "tag": "Plum"
           }
         ]
       }
@@ -441,6 +701,46 @@
             "tag": "$N"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | Zambo",
+        "players": [
+          {
+            "id": 181296,
+            "tag": "Zambo"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TruBlu",
+        "players": [
+          {
+            "id": 155981,
+            "tag": "TruBlu"
+          }
+        ]
       }
     ]
   },
@@ -493,6 +793,46 @@
           {
             "id": 297614,
             "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "leahfan33",
+        "players": [
+          {
+            "id": 496484,
+            "tag": "THE HEAD RIPPEROFFER"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Szadubi",
+        "players": [
+          {
+            "id": 3233312,
+            "tag": "Szadubiii"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
           }
         ]
       }
@@ -549,6 +889,46 @@
             "tag": "Shrek 2 on VHS"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Clay",
+        "players": [
+          {
+            "id": 26934,
+            "tag": "Clay"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "BK_Rib",
+        "players": [
+          {
+            "id": 1442352,
+            "tag": "BK_Rib"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Plum",
+        "players": [
+          {
+            "id": 2308594,
+            "tag": "Plum"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Log",
+        "players": [
+          {
+            "id": 3208968,
+            "tag": "Logarithm"
+          }
+        ]
       }
     ]
   },
@@ -601,6 +981,46 @@
           {
             "id": 1010035,
             "tag": "DerkDurski"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "ItsOpenMikeNight",
+        "players": [
+          {
+            "id": 1364314,
+            "tag": "ItsOpenMikeNight"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | Interstellar",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "BK_Rib",
+        "players": [
+          {
+            "id": 1442352,
+            "tag": "BK_Rib"
           }
         ]
       }
@@ -657,6 +1077,46 @@
             "tag": "PolarChan"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "SHIMIRE",
+        "players": [
+          {
+            "id": 135987,
+            "tag": "SHIMIRE"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SN",
+        "players": [
+          {
+            "id": 45894,
+            "tag": "$N"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Szadubi",
+        "players": [
+          {
+            "id": 3233312,
+            "tag": "Szadubiii"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
       }
     ]
   },
@@ -711,6 +1171,46 @@
             "tag": "Phantom Z"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Dagel",
+        "players": [
+          {
+            "id": 179750,
+            "tag": "Dagel"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Łiakk",
+        "players": [
+          {
+            "id": 3331431,
+            "tag": "lucipawz"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
       }
     ]
   },
@@ -763,6 +1263,46 @@
           {
             "id": 479991,
             "tag": "True"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | magnumgunn3r",
+        "players": [
+          {
+            "id": 585248,
+            "tag": "magnumgunn3r"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Fez$ | Skitter",
+        "players": [
+          {
+            "id": 13995,
+            "tag": "Skitter"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "DASH | ayeGiohh",
+        "players": [
+          {
+            "id": 519266,
+            "tag": "ayeGiohh"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Doug Dimadome",
+        "players": [
+          {
+            "id": 2460007,
+            "tag": "Doug Dimadome"
           }
         ]
       }
@@ -863,6 +1403,46 @@
             "tag": "THE HEAD RIPPEROFFER"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SN",
+        "players": [
+          {
+            "id": 45894,
+            "tag": "$N"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Drip",
+        "players": [
+          {
+            "id": 1210907,
+            "tag": "Drip"
+          }
+        ]
       }
     ]
   },
@@ -917,6 +1497,46 @@
             "tag": "PolarChan"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "MoonCake",
+        "players": [
+          {
+            "id": 1062062,
+            "tag": "MoonCake"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SN",
+        "players": [
+          {
+            "id": 45894,
+            "tag": "$N"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | Interstellar",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
       }
     ]
   },
@@ -969,6 +1589,46 @@
           {
             "id": 180890,
             "tag": "Legion"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "DASH | ayeGiohh",
+        "players": [
+          {
+            "id": 519266,
+            "tag": "ayeGiohh"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TC | True",
+        "players": [
+          {
+            "id": 479991,
+            "tag": "True"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Buffalo | Soldier",
+        "players": [
+          {
+            "id": 216922,
+            "tag": "Shrek 2 on VHS"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "hotsauce",
+        "players": [
+          {
+            "id": 3370597,
+            "tag": "hotsauce"
           }
         ]
       }
@@ -1079,6 +1739,46 @@
             "tag": "TP"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | Interstellar",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | SN",
+        "players": [
+          {
+            "id": 45894,
+            "tag": "$N"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
       }
     ]
   },
@@ -1133,6 +1833,46 @@
             "tag": "MRW"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SN",
+        "players": [
+          {
+            "id": 45894,
+            "tag": "$N"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Szadubi",
+        "players": [
+          {
+            "id": 3233312,
+            "tag": "Szadubiii"
+          }
+        ]
       }
     ]
   },
@@ -1185,6 +1925,46 @@
           {
             "id": 479991,
             "tag": "True"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "HotSauce",
+        "players": [
+          {
+            "id": 11847,
+            "tag": "HotSauce"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Fez$ | Skitter",
+        "players": [
+          {
+            "id": 13995,
+            "tag": "Skitter"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Rek",
+        "players": [
+          {
+            "id": 1446066,
+            "tag": "Rek"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | magnumgunn3r",
+        "players": [
+          {
+            "id": 585248,
+            "tag": "magnumgunn3r"
           }
         ]
       }
@@ -1254,6 +2034,46 @@
             "tag": "Clibs"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Playmaker",
+        "players": [
+          {
+            "id": 2025333,
+            "tag": "Playmaker"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "DG",
+        "players": [
+          {
+            "id": 2450682,
+            "tag": "DG"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | Zambo",
+        "players": [
+          {
+            "id": 181296,
+            "tag": "Zambo"
+          }
+        ]
       }
     ]
   },
@@ -1306,6 +2126,46 @@
           {
             "id": 297614,
             "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Anima",
+        "players": [
+          {
+            "id": 1382067,
+            "tag": "Anima"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TC | Redsaw",
+        "players": [
+          {
+            "id": 2842804,
+            "tag": "Redsaw"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | Zambo",
+        "players": [
+          {
+            "id": 181296,
+            "tag": "Zambo"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
           }
         ]
       }
@@ -1362,6 +2222,46 @@
             "tag": "RingWorm"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "HotSauce",
+        "players": [
+          {
+            "id": 11847,
+            "tag": "HotSauce"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Clay",
+        "players": [
+          {
+            "id": 26934,
+            "tag": "Clay"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Squeegee",
+        "players": [
+          {
+            "id": 2454881,
+            "tag": "Squeegee"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | magnumgunn3r",
+        "players": [
+          {
+            "id": 585248,
+            "tag": "magnumgunn3r"
+          }
+        ]
       }
     ]
   },
@@ -1414,6 +2314,36 @@
           {
             "id": 1364314,
             "tag": "ItsOpenMikeNight"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Crisis",
+        "players": [
+          {
+            "id": 2208017,
+            "tag": "Crisis87"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Liakk",
+        "players": [
+          {
+            "id": 3331431,
+            "tag": "lucipawz"
           }
         ]
       }
@@ -1470,6 +2400,46 @@
             "tag": "KingCoreyFTW"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "THE HEAD RIPPEROFFER",
+        "players": [
+          {
+            "id": 496484,
+            "tag": "THE HEAD RIPPEROFFER"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "benny",
+        "players": [
+          {
+            "id": 1990254,
+            "tag": "benny"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Szadubi",
+        "players": [
+          {
+            "id": 3233312,
+            "tag": "Szadubiii"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Tone",
+        "players": [
+          {
+            "id": 1285997,
+            "tag": "Tone"
+          }
+        ]
       }
     ]
   },
@@ -1522,6 +2492,46 @@
           {
             "id": 172486,
             "tag": "iModerz"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | Interstellar",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SN",
+        "players": [
+          {
+            "id": 45894,
+            "tag": "$N"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
           }
         ]
       }
@@ -1578,6 +2588,46 @@
             "tag": "Clay"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Fez$ | Skitter",
+        "players": [
+          {
+            "id": 13995,
+            "tag": "Skitter"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "truecustoms.gg | True",
+        "players": [
+          {
+            "id": 479991,
+            "tag": "True"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "HotSauce",
+        "players": [
+          {
+            "id": 11847,
+            "tag": "HotSauce"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Deleted user",
+        "players": [
+          {
+            "id": 18633,
+            "tag": "Deleted user"
+          }
+        ]
       }
     ]
   },
@@ -1630,6 +2680,46 @@
           {
             "id": 148134,
             "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 9,
+        "name": "SHIMIRE",
+        "players": [
+          {
+            "id": 135987,
+            "tag": "SHIMIRE"
+          }
+        ]
+      },
+      {
+        "placement": 9,
+        "name": "TP",
+        "players": [
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      },
+      {
+        "placement": 9,
+        "name": "Free Agent | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 13,
+        "name": "Double_AA",
+        "players": [
+          {
+            "id": 3216222,
+            "tag": "Orbular"
           }
         ]
       }
@@ -1686,6 +2776,46 @@
             "tag": "Swoggles"
           }
         ]
+      },
+      {
+        "placement": 7,
+        "name": "Deleted user",
+        "players": [
+          {
+            "id": 18633,
+            "tag": "Deleted user"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Log",
+        "players": [
+          {
+            "id": 3208968,
+            "tag": "Logarithm"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | Plum",
+        "players": [
+          {
+            "id": 2308594,
+            "tag": "Plum"
+          }
+        ]
+      },
+      {
+        "placement": 9,
+        "name": "TDC | etab",
+        "players": [
+          {
+            "id": 2458600,
+            "tag": "grain"
+          }
+        ]
       }
     ]
   },
@@ -1738,6 +2868,36 @@
           {
             "id": 424918,
             "tag": "Mirror Magic"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "DNY | Scrimblo",
+        "players": [
+          {
+            "id": 2348185,
+            "tag": "Drew"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Crisis",
+        "players": [
+          {
+            "id": 2208017,
+            "tag": "Crisis87"
           }
         ]
       }
@@ -1794,6 +2954,46 @@
             "tag": "Fresh"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Clibs",
+        "players": [
+          {
+            "id": 1055253,
+            "tag": "Clibs"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | Zambo",
+        "players": [
+          {
+            "id": 181296,
+            "tag": "Zambo"
+          }
+        ]
       }
     ]
   },
@@ -1846,6 +3046,46 @@
           {
             "id": 20375,
             "tag": "be love now"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Soldier",
+        "players": [
+          {
+            "id": 216922,
+            "tag": "Shrek 2 on VHS"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "AyeVeeBayBee",
+        "players": [
+          {
+            "id": 26546,
+            "tag": "エイヴィ Avie"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "truecustoms.gg | True",
+        "players": [
+          {
+            "id": 479991,
+            "tag": "True"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Fez$ | Skitter",
+        "players": [
+          {
+            "id": 13995,
+            "tag": "Skitter"
           }
         ]
       }
@@ -1902,6 +3142,16 @@
             "tag": "DerkDurski"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Crisis",
+        "players": [
+          {
+            "id": 2208017,
+            "tag": "Crisis87"
+          }
+        ]
       }
     ]
   },
@@ -1954,6 +3204,46 @@
           {
             "id": 45894,
             "tag": "$N"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Fresh",
+        "players": [
+          {
+            "id": 271875,
+            "tag": "Fresh"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | Interstellar",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
           }
         ]
       }
@@ -2010,6 +3300,46 @@
             "tag": "PikaPika!"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Free Agent | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Fresh",
+        "players": [
+          {
+            "id": 271875,
+            "tag": "Fresh"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Castelia",
+        "players": [
+          {
+            "id": 310229,
+            "tag": "Castelia"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
       }
     ]
   },
@@ -2062,6 +3392,46 @@
           {
             "id": 20375,
             "tag": "be love now"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Log",
+        "players": [
+          {
+            "id": 3208968,
+            "tag": "Logarithm"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Fez$ | Skitter",
+        "players": [
+          {
+            "id": 13995,
+            "tag": "Skitter"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Squeegee",
+        "players": [
+          {
+            "id": 2454881,
+            "tag": "Squeegee"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "BK_Rib",
+        "players": [
+          {
+            "id": 1442352,
+            "tag": "BK_Rib"
           }
         ]
       }
@@ -2118,6 +3488,46 @@
             "tag": "Mirror Magic"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "DNY | ManA$S",
+        "players": [
+          {
+            "id": 1082864,
+            "tag": "Mr. BIG BU$INES$"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Phoenix",
+        "players": [
+          {
+            "id": 2354935,
+            "tag": "Phoenix"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "BUF | Deron",
+        "players": [
+          {
+            "id": 257901,
+            "tag": "Heavyy"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Crisis",
+        "players": [
+          {
+            "id": 2208017,
+            "tag": "Crisis87"
+          }
+        ]
       }
     ]
   },
@@ -2170,6 +3580,46 @@
           {
             "id": 155979,
             "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Clibs",
+        "players": [
+          {
+            "id": 1055253,
+            "tag": "Clibs"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "PPB | Szadubi",
+        "players": [
+          {
+            "id": 3233312,
+            "tag": "Szadubiii"
           }
         ]
       }
@@ -2226,6 +3676,46 @@
             "tag": "Deleted user"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | magnumgunn3r",
+        "players": [
+          {
+            "id": 585248,
+            "tag": "magnumgunn3r"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Fez$ | Skitter",
+        "players": [
+          {
+            "id": 13995,
+            "tag": "Skitter"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Soldier",
+        "players": [
+          {
+            "id": 216922,
+            "tag": "Shrek 2 on VHS"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "BK_Rib",
+        "players": [
+          {
+            "id": 1442352,
+            "tag": "BK_Rib"
+          }
+        ]
       }
     ]
   },
@@ -2278,6 +3768,46 @@
           {
             "id": 271875,
             "tag": "Fresh"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Corey's Friend | Connor",
+        "players": [
+          {
+            "id": 404287,
+            "tag": "Phaethon"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | Interstellar",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | SN",
+        "players": [
+          {
+            "id": 45894,
+            "tag": "$N"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "PRZM | Winds",
+        "players": [
+          {
+            "id": 134119,
+            "tag": "Winds"
           }
         ]
       }
@@ -2350,6 +3880,20 @@
             "tag": "Logarithm"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Skitter / Frogman",
+        "players": [
+          {
+            "id": 13995,
+            "tag": "Skitter"
+          },
+          {
+            "id": 20375,
+            "tag": "be love now"
+          }
+        ]
       }
     ]
   },
@@ -2402,6 +3946,26 @@
           {
             "id": 1010035,
             "tag": "DerkDurski"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Crisis",
+        "players": [
+          {
+            "id": 2208017,
+            "tag": "Crisis87"
+          }
+        ]
+      },
+      {
+        "placement": 6,
+        "name": "Phoenix",
+        "players": [
+          {
+            "id": 2354935,
+            "tag": "Phoenix"
           }
         ]
       }
@@ -2458,6 +4022,46 @@
             "tag": "PolarChan"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Clibs",
+        "players": [
+          {
+            "id": 1055253,
+            "tag": "Clibs"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "SAL | Noke",
+        "players": [
+          {
+            "id": 1004834,
+            "tag": "Noke"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Dagel",
+        "players": [
+          {
+            "id": 179750,
+            "tag": "Dagel"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | SN",
+        "players": [
+          {
+            "id": 45894,
+            "tag": "$N"
+          }
+        ]
       }
     ]
   },
@@ -2512,6 +4116,46 @@
             "tag": "Hobart"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "PPB | Tone",
+        "players": [
+          {
+            "id": 1285997,
+            "tag": "Tone"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "DG",
+        "players": [
+          {
+            "id": 2450682,
+            "tag": "DG"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "MoonCake",
+        "players": [
+          {
+            "id": 1062062,
+            "tag": "MoonCake"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
       }
     ]
   },
@@ -2564,6 +4208,26 @@
           {
             "id": 2161187,
             "tag": "BigRigBlues"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | Plum",
+        "players": [
+          {
+            "id": 2308594,
+            "tag": "Plum"
+          }
+        ]
+      },
+      {
+        "placement": 6,
+        "name": "Free Agent | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
           }
         ]
       }
@@ -2689,6 +4353,46 @@
             "tag": "PolarChan"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "PRZM | Winds",
+        "players": [
+          {
+            "id": 134119,
+            "tag": "Winds"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Clibs",
+        "players": [
+          {
+            "id": 1055253,
+            "tag": "Clibs"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | Zambo",
+        "players": [
+          {
+            "id": 181296,
+            "tag": "Zambo"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "PPB | Tone",
+        "players": [
+          {
+            "id": 1285997,
+            "tag": "Tone"
+          }
+        ]
       }
     ]
   },
@@ -2741,6 +4445,46 @@
           {
             "id": 26546,
             "tag": "エイヴィ Avie"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Soldier",
+        "players": [
+          {
+            "id": 216922,
+            "tag": "Shrek 2 on VHS"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "truecustoms.gg | True",
+        "players": [
+          {
+            "id": 479991,
+            "tag": "True"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Squeegee",
+        "players": [
+          {
+            "id": 2454881,
+            "tag": "Squeegee"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "boon",
+        "players": [
+          {
+            "id": 1910402,
+            "tag": "boon"
           }
         ]
       }
@@ -2810,6 +4554,46 @@
             "tag": "Fresh"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Clibs",
+        "players": [
+          {
+            "id": 1055253,
+            "tag": "Clibs"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Hobart",
+        "players": [
+          {
+            "id": 1914833,
+            "tag": "Hobart"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "PPB | Szadubi",
+        "players": [
+          {
+            "id": 3233312,
+            "tag": "Szadubiii"
+          }
+        ]
       }
     ]
   },
@@ -2862,6 +4646,46 @@
           {
             "id": 271875,
             "tag": "Fresh"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Clibs",
+        "players": [
+          {
+            "id": 1055253,
+            "tag": "Clibs"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Hobart",
+        "players": [
+          {
+            "id": 1914833,
+            "tag": "Hobart"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | Zambo",
+        "players": [
+          {
+            "id": 181296,
+            "tag": "Zambo"
           }
         ]
       }
@@ -2918,6 +4742,46 @@
             "tag": "SWISH"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD  | SN",
+        "players": [
+          {
+            "id": 45894,
+            "tag": "$N"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "PPB | Szadubi",
+        "players": [
+          {
+            "id": 3233312,
+            "tag": "Szadubiii"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
       }
     ]
   },
@@ -2970,6 +4834,46 @@
           {
             "id": 585248,
             "tag": "magnumgunn3r"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Buffalo Soldier",
+        "players": [
+          {
+            "id": 216922,
+            "tag": "Shrek 2 on VHS"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Fez$ | Skitter",
+        "players": [
+          {
+            "id": 13995,
+            "tag": "Skitter"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Rek",
+        "players": [
+          {
+            "id": 1446066,
+            "tag": "Rek"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Logarithm",
+        "players": [
+          {
+            "id": 3208968,
+            "tag": "Logarithm"
           }
         ]
       }
@@ -3026,6 +4930,46 @@
             "tag": "MRW"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "MoonCake",
+        "players": [
+          {
+            "id": 1062062,
+            "tag": "MoonCake"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TC | Redsaw",
+        "players": [
+          {
+            "id": 2842804,
+            "tag": "Redsaw"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | Interstellar",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
       }
     ]
   },
@@ -3078,6 +5022,46 @@
           {
             "id": 1210907,
             "tag": "Drip"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Crisis",
+        "players": [
+          {
+            "id": 2208017,
+            "tag": "Crisis87"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | Interstellar",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
           }
         ]
       }
@@ -3134,6 +5118,46 @@
             "tag": "エイヴィ Avie"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | magnumgunn3r",
+        "players": [
+          {
+            "id": 585248,
+            "tag": "magnumgunn3r"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Fez$ | Skitter",
+        "players": [
+          {
+            "id": 13995,
+            "tag": "Skitter"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Buffalo Soldier",
+        "players": [
+          {
+            "id": 216922,
+            "tag": "Shrek 2 on VHS"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "HotSauce",
+        "players": [
+          {
+            "id": 11847,
+            "tag": "HotSauce"
+          }
+        ]
       }
     ]
   },
@@ -3186,6 +5210,46 @@
           {
             "id": 989934,
             "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TC | Redsaw",
+        "players": [
+          {
+            "id": 2842804,
+            "tag": "Redsaw"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Clibs",
+        "players": [
+          {
+            "id": 1055253,
+            "tag": "Clibs"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
           }
         ]
       }
@@ -3242,6 +5306,46 @@
             "tag": "Ken2"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Buffalo Soldier",
+        "players": [
+          {
+            "id": 216922,
+            "tag": "Shrek 2 on VHS"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Fez$ | Skitter",
+        "players": [
+          {
+            "id": 13995,
+            "tag": "Skitter"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "BRB | MM | PEACEPRIZE",
+        "players": [
+          {
+            "id": 1385888,
+            "tag": "PEACEPRIZE"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "BigRigBlues",
+        "players": [
+          {
+            "id": 2161187,
+            "tag": "BigRigBlues"
+          }
+        ]
       }
     ]
   },
@@ -3294,6 +5398,46 @@
           {
             "id": 297614,
             "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Clibs",
+        "players": [
+          {
+            "id": 1055253,
+            "tag": "Clibs"
           }
         ]
       }
@@ -3350,6 +5494,46 @@
             "tag": "ICYoyo"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "DG",
+        "players": [
+          {
+            "id": 2450682,
+            "tag": "DG"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TC | Redsaw",
+        "players": [
+          {
+            "id": 2842804,
+            "tag": "Redsaw"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Playmaker",
+        "players": [
+          {
+            "id": 2025333,
+            "tag": "Playmaker"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
       }
     ]
   },
@@ -3402,6 +5586,46 @@
           {
             "id": 180890,
             "tag": "Legion"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Ken2",
+        "players": [
+          {
+            "id": 2318509,
+            "tag": "Ken2"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Fez$ | Skitter",
+        "players": [
+          {
+            "id": 13995,
+            "tag": "Skitter"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "BFLO | Soulja",
+        "players": [
+          {
+            "id": 216922,
+            "tag": "Shrek 2 on VHS"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Squeegee",
+        "players": [
+          {
+            "id": 2454881,
+            "tag": "Squeegee"
           }
         ]
       }
@@ -3458,6 +5682,46 @@
             "tag": "Redsaw"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Crisis",
+        "players": [
+          {
+            "id": 2208017,
+            "tag": "Crisis87"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | Interstellar",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
       }
     ]
   },
@@ -3510,6 +5774,46 @@
           {
             "id": 155979,
             "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "C",
+        "players": [
+          {
+            "id": 2649169,
+            "tag": "C"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Playmaker",
+        "players": [
+          {
+            "id": 2025333,
+            "tag": "Playmaker"
           }
         ]
       }
@@ -3566,6 +5870,46 @@
             "tag": "Shrek 2 on VHS"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Skitter",
+        "players": [
+          {
+            "id": 13995,
+            "tag": "Skitter"
+          }
+        ]
+      },
+      {
+        "placement": 6,
+        "name": "IBMA | Matt",
+        "players": [
+          {
+            "id": 3273892,
+            "tag": "Matt"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Squeegee",
+        "players": [
+          {
+            "id": 2454881,
+            "tag": "Squeegee"
+          }
+        ]
+      },
+      {
+        "placement": 8,
+        "name": "716 | Plum",
+        "players": [
+          {
+            "id": 2308594,
+            "tag": "Plum"
+          }
+        ]
       }
     ]
   },
@@ -3618,6 +5962,46 @@
           {
             "id": 3233312,
             "tag": "Szadubiii"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Clibs",
+        "players": [
+          {
+            "id": 1055253,
+            "tag": "Clibs"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | AnneHathawayFan100",
+        "players": [
+          {
+            "id": 2982999,
+            "tag": "GetPlucked"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "SHIMIRE",
+        "players": [
+          {
+            "id": 135987,
+            "tag": "SHIMIRE"
           }
         ]
       }
@@ -3687,6 +6071,46 @@
             "tag": "SWISH"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | AnneHathawayFan100",
+        "players": [
+          {
+            "id": 2982999,
+            "tag": "GetPlucked"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Clibs",
+        "players": [
+          {
+            "id": 1055253,
+            "tag": "Clibs"
+          }
+        ]
       }
     ]
   },
@@ -3739,6 +6163,46 @@
           {
             "id": 2842804,
             "tag": "Redsaw"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "PPB | Szadubiii",
+        "players": [
+          {
+            "id": 3233312,
+            "tag": "Szadubiii"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Clibs",
+        "players": [
+          {
+            "id": 1055253,
+            "tag": "Clibs"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Crisis",
+        "players": [
+          {
+            "id": 2208017,
+            "tag": "Crisis87"
           }
         ]
       }
@@ -3808,6 +6272,46 @@
             "tag": "Redsaw"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Free Agent | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Clibs",
+        "players": [
+          {
+            "id": 1055253,
+            "tag": "Clibs"
+          }
+        ]
       }
     ]
   },
@@ -3875,6 +6379,46 @@
             "tag": "Redsaw"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Free Agent | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Crisis87",
+        "players": [
+          {
+            "id": 2208017,
+            "tag": "Crisis87"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "PPB | Szadubiii",
+        "players": [
+          {
+            "id": 3233312,
+            "tag": "Szadubiii"
+          }
+        ]
       }
     ]
   },
@@ -3927,6 +6471,46 @@
           {
             "id": 155979,
             "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Clibs",
+        "players": [
+          {
+            "id": 1055253,
+            "tag": "Clibs"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "C",
+        "players": [
+          {
+            "id": 2649169,
+            "tag": "C"
           }
         ]
       }
@@ -3983,6 +6567,16 @@
             "tag": "Logarithm"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | Plum",
+        "players": [
+          {
+            "id": 2308594,
+            "tag": "Plum"
+          }
+        ]
       }
     ]
   },
@@ -4035,6 +6629,46 @@
           {
             "id": 155979,
             "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Clibs",
+        "players": [
+          {
+            "id": 1055253,
+            "tag": "Clibs"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "PPB | Szadubiii",
+        "players": [
+          {
+            "id": 3233312,
+            "tag": "Szadubiii"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "MoonCake",
+        "players": [
+          {
+            "id": 1062062,
+            "tag": "MoonCake"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
           }
         ]
       }
@@ -4091,6 +6725,46 @@
             "tag": "MEGA CHAD"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | AnneHathawayFan",
+        "players": [
+          {
+            "id": 2982999,
+            "tag": "GetPlucked"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | Fresh",
+        "players": [
+          {
+            "id": 271875,
+            "tag": "Fresh"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "ZG",
+        "players": [
+          {
+            "id": 358345,
+            "tag": "ZG"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Free Agent | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
       }
     ]
   },
@@ -4143,6 +6817,46 @@
           {
             "id": 177352,
             "tag": "ICYoyo"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Playmaker",
+        "players": [
+          {
+            "id": 2025333,
+            "tag": "Playmaker"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "DG",
+        "players": [
+          {
+            "id": 2450682,
+            "tag": "DG"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Crisis87",
+        "players": [
+          {
+            "id": 2208017,
+            "tag": "Crisis87"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | Zambo",
+        "players": [
+          {
+            "id": 181296,
+            "tag": "Zambo"
           }
         ]
       }
@@ -4212,6 +6926,46 @@
             "tag": "UpTilted"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "liakk",
+        "players": [
+          {
+            "id": 3331431,
+            "tag": "lucipawz"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | Zambo",
+        "players": [
+          {
+            "id": 181296,
+            "tag": "Zambo"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
       }
     ]
   },
@@ -4264,6 +7018,46 @@
           {
             "id": 297614,
             "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "PPB | Szadubiii",
+        "players": [
+          {
+            "id": 3233312,
+            "tag": "Szadubiii"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TC | Redsaw",
+        "players": [
+          {
+            "id": 2842804,
+            "tag": "Redsaw"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
           }
         ]
       }
@@ -4320,6 +7114,46 @@
             "tag": "ICYoyo"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Francesco",
+        "players": [
+          {
+            "id": 1643987,
+            "tag": "Francesco"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Free Agent | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
       }
     ]
   },
@@ -4372,6 +7206,16 @@
           {
             "id": 2621867,
             "tag": "Broot"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "GarboZarbo",
+        "players": [
+          {
+            "id": 3861523,
+            "tag": "GarboZarbo"
           }
         ]
       }
@@ -4428,6 +7272,46 @@
             "tag": "ICYoyo"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | Zambo",
+        "players": [
+          {
+            "id": 181296,
+            "tag": "Zambo"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | AnneHathawayFan",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
       }
     ]
   },
@@ -4480,6 +7364,46 @@
           {
             "id": 1055253,
             "tag": "Clibs"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
           }
         ]
       }
@@ -4536,6 +7460,16 @@
             "tag": "Plum"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Tonedawg",
+        "players": [
+          {
+            "id": 1750182,
+            "tag": "Tonedawg"
+          }
+        ]
       }
     ]
   },
@@ -4588,6 +7522,46 @@
           {
             "id": 155979,
             "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Clibs",
+        "players": [
+          {
+            "id": 1055253,
+            "tag": "Clibs"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | Zambo",
+        "players": [
+          {
+            "id": 181296,
+            "tag": "Zambo"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Dagel",
+        "players": [
+          {
+            "id": 179750,
+            "tag": "Dagel"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
           }
         ]
       }
@@ -4657,6 +7631,46 @@
             "tag": "PolarChan"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Clibs",
+        "players": [
+          {
+            "id": 1055253,
+            "tag": "Clibs"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "xau/usd",
+        "players": [
+          {
+            "id": 3924829,
+            "tag": "xau/usd"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
       }
     ]
   },
@@ -4709,6 +7723,46 @@
           {
             "id": 3938163,
             "tag": "xau/usd"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "PPB | Szadubiii",
+        "players": [
+          {
+            "id": 3233312,
+            "tag": "Szadubiii"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "PPB | Tone",
+        "players": [
+          {
+            "id": 1285997,
+            "tag": "Tone"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "PRZM | Winds",
+        "players": [
+          {
+            "id": 134119,
+            "tag": "Winds"
           }
         ]
       }
@@ -4765,6 +7819,16 @@
             "tag": "Plum"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Tonedawg",
+        "players": [
+          {
+            "id": 1750182,
+            "tag": "Tonedawg"
+          }
+        ]
       }
     ]
   },
@@ -4817,6 +7881,46 @@
           {
             "id": 989934,
             "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "PRZM | Winds",
+        "players": [
+          {
+            "id": 134119,
+            "tag": "Winds"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "PPB | Tone",
+        "players": [
+          {
+            "id": 1285997,
+            "tag": "Tone"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "PPB | Szadubiii",
+        "players": [
+          {
+            "id": 3233312,
+            "tag": "Szadubiii"
           }
         ]
       }
@@ -4886,6 +7990,46 @@
             "tag": "Drip"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "PPB | Tone",
+        "players": [
+          {
+            "id": 1285997,
+            "tag": "Tone"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "SHIMIRE",
+        "players": [
+          {
+            "id": 135987,
+            "tag": "SHIMIRE"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Dagel",
+        "players": [
+          {
+            "id": 179750,
+            "tag": "Dagel"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
       }
     ]
   },
@@ -4940,6 +8084,46 @@
             "tag": "ICYoyo"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "PRZM | Winds",
+        "players": [
+          {
+            "id": 134119,
+            "tag": "Winds"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Jwasder",
+        "players": [
+          {
+            "id": 3971874,
+            "tag": "Jwasder"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Dagel",
+        "players": [
+          {
+            "id": 179750,
+            "tag": "Dagel"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | Master_Creator14",
+        "players": [
+          {
+            "id": 3980854,
+            "tag": "Master_Creator14"
+          }
+        ]
       }
     ]
   },
@@ -4992,6 +8176,46 @@
           {
             "id": 989934,
             "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Playmaker",
+        "players": [
+          {
+            "id": 2025333,
+            "tag": "Playmaker"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "carpe diem | liakk",
+        "players": [
+          {
+            "id": 3331431,
+            "tag": "lucipawz"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Dagel",
+        "players": [
+          {
+            "id": 179750,
+            "tag": "Dagel"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "xau/usd",
+        "players": [
+          {
+            "id": 3995374,
+            "tag": "xau/usd"
           }
         ]
       }
@@ -5061,6 +8285,46 @@
             "tag": "Drip"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | AnneHathawayFan",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "PPB | Tone",
+        "players": [
+          {
+            "id": 1285997,
+            "tag": "Tone"
+          }
+        ]
       }
     ]
   },
@@ -5113,6 +8377,46 @@
           {
             "id": 3331431,
             "tag": "lucipawz"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "PPB | Tone",
+        "players": [
+          {
+            "id": 1285997,
+            "tag": "Tone"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Playmaker",
+        "players": [
+          {
+            "id": 2025333,
+            "tag": "Playmaker"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "DG",
+        "players": [
+          {
+            "id": 2450682,
+            "tag": "DG"
           }
         ]
       }
@@ -5169,6 +8473,36 @@
             "tag": "Plum"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Tonedawg",
+        "players": [
+          {
+            "id": 1750182,
+            "tag": "Tonedawg"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Samatron",
+        "players": [
+          {
+            "id": 1176894,
+            "tag": "Samatron"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "GarboZarbo",
+        "players": [
+          {
+            "id": 3861523,
+            "tag": "GarboZarbo"
+          }
+        ]
       }
     ]
   },
@@ -5221,6 +8555,46 @@
           {
             "id": 2842804,
             "tag": "Redsaw"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Yoyo | benny",
+        "players": [
+          {
+            "id": 1990254,
+            "tag": "benny"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Dagel",
+        "players": [
+          {
+            "id": 179750,
+            "tag": "Dagel"
           }
         ]
       }
@@ -5290,6 +8664,46 @@
             "tag": "UpTilted"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "xau/usd",
+        "players": [
+          {
+            "id": 4059324,
+            "tag": "xau/usd"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Samatron",
+        "players": [
+          {
+            "id": 1176894,
+            "tag": "Samatron"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
       }
     ]
   },
@@ -5342,6 +8756,46 @@
           {
             "id": 2454881,
             "tag": "Squeegee"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "benny",
+        "players": [
+          {
+            "id": 1990254,
+            "tag": "benny"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Samatron",
+        "players": [
+          {
+            "id": 1176894,
+            "tag": "Samatron"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "carpe diem | liakk",
+        "players": [
+          {
+            "id": 3331431,
+            "tag": "lucipawz"
           }
         ]
       }
@@ -5398,6 +8852,46 @@
             "tag": "Tomodachi Wife"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Dagel",
+        "players": [
+          {
+            "id": 179750,
+            "tag": "Dagel"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "PPB | Szadubiii",
+        "players": [
+          {
+            "id": 3233312,
+            "tag": "Szadubiii"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "deathnotefan12 | liakk",
+        "players": [
+          {
+            "id": 3331431,
+            "tag": "lucipawz"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
       }
     ]
   },
@@ -5450,6 +8944,46 @@
           {
             "id": 1183152,
             "tag": "Robber"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Element | Shoe",
+        "players": [
+          {
+            "id": 12099,
+            "tag": "Shoe"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "PRZM | Winds",
+        "players": [
+          {
+            "id": 134119,
+            "tag": "Winds"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
           }
         ]
       }
@@ -5519,6 +9053,46 @@
             "tag": "NMDusk"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Dagel",
+        "players": [
+          {
+            "id": 179750,
+            "tag": "Dagel"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
       }
     ]
   },
@@ -5573,6 +9147,46 @@
             "tag": "winters"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Crisis87",
+        "players": [
+          {
+            "id": 2208017,
+            "tag": "Crisis87"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "DG",
+        "players": [
+          {
+            "id": 2450682,
+            "tag": "DG"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "C",
+        "players": [
+          {
+            "id": 2649169,
+            "tag": "C"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "PPB | Tone",
+        "players": [
+          {
+            "id": 1285997,
+            "tag": "Tone"
+          }
+        ]
       }
     ]
   },
@@ -5625,6 +9239,46 @@
           {
             "id": 148134,
             "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "PRZM | Winds",
+        "players": [
+          {
+            "id": 134119,
+            "tag": "Winds"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | AnneHathawayFan",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
           }
         ]
       }
@@ -5735,6 +9389,46 @@
             "tag": "Szadubiii"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Crisis87",
+        "players": [
+          {
+            "id": 2208017,
+            "tag": "Crisis87"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
       }
     ]
   },
@@ -5800,6 +9494,46 @@
           {
             "id": 179750,
             "tag": "Dagel"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Crisis87",
+        "players": [
+          {
+            "id": 2208017,
+            "tag": "Crisis87"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "DG",
+        "players": [
+          {
+            "id": 2450682,
+            "tag": "DG"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "PPB | Tone",
+        "players": [
+          {
+            "id": 1285997,
+            "tag": "Tone"
           }
         ]
       }
@@ -5869,6 +9603,46 @@
             "tag": "PolarChan"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "BG | Spyro",
+        "players": [
+          {
+            "id": 752946,
+            "tag": "Spyro"
+          }
+        ]
       }
     ]
   },
@@ -5921,6 +9695,46 @@
           {
             "id": 148134,
             "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "PPB | Szadubiii",
+        "players": [
+          {
+            "id": 3233312,
+            "tag": "Szadubiii"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "MoonCake",
+        "players": [
+          {
+            "id": 1062062,
+            "tag": "MoonCake"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Crisis87",
+        "players": [
+          {
+            "id": 2208017,
+            "tag": "Crisis87"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
           }
         ]
       }
@@ -5977,6 +9791,46 @@
             "tag": "Winds"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Clibs",
+        "players": [
+          {
+            "id": 1055253,
+            "tag": "Clibs"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "NMDusk",
+        "players": [
+          {
+            "id": 1468611,
+            "tag": "NMDusk"
+          }
+        ]
       }
     ]
   },
@@ -6031,6 +9885,26 @@
             "tag": "Squeegee"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "MBS | Ethab Taxi",
+        "players": [
+          {
+            "id": 426564,
+            "tag": "ethan taxi"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "swoggles",
+        "players": [
+          {
+            "id": 4199649,
+            "tag": "swoggles"
+          }
+        ]
       }
     ]
   },
@@ -6083,6 +9957,46 @@
           {
             "id": 997342,
             "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "DG",
+        "players": [
+          {
+            "id": 2450682,
+            "tag": "DG"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "PPB | Tone",
+        "players": [
+          {
+            "id": 1285997,
+            "tag": "Tone"
           }
         ]
       }
@@ -6152,6 +10066,46 @@
             "tag": "Gamma"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Scup | Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Dagel",
+        "players": [
+          {
+            "id": 179750,
+            "tag": "Dagel"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TEAM Z | liakk",
+        "players": [
+          {
+            "id": 3331431,
+            "tag": "lucipawz"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
       }
     ]
   },
@@ -6204,6 +10158,46 @@
           {
             "id": 3331431,
             "tag": "lucipawz"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Crisis87",
+        "players": [
+          {
+            "id": 2208017,
+            "tag": "Crisis87"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "DG",
+        "players": [
+          {
+            "id": 2450682,
+            "tag": "DG"
           }
         ]
       }
@@ -6273,6 +10267,46 @@
             "tag": "SWISH"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "yeehaw",
+        "players": [
+          {
+            "id": 2194631,
+            "tag": "yeehaw"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Crisis87",
+        "players": [
+          {
+            "id": 2208017,
+            "tag": "Crisis87"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Scup | Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
+          }
+        ]
       }
     ]
   },
@@ -6325,6 +10359,46 @@
           {
             "id": 155979,
             "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "felix",
+        "players": [
+          {
+            "id": 1256236,
+            "tag": "felix"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Crisis87",
+        "players": [
+          {
+            "id": 2208017,
+            "tag": "Crisis87"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "DG",
+        "players": [
+          {
+            "id": 2450682,
+            "tag": "DG"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
           }
         ]
       }
@@ -6381,6 +10455,46 @@
             "tag": "KingP"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Mosk",
+        "players": [
+          {
+            "id": 3353422,
+            "tag": "Tomodachi Wife"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Liyrex",
+        "players": [
+          {
+            "id": 67389,
+            "tag": "Liyrex"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
       }
     ]
   },
@@ -6435,6 +10549,26 @@
             "tag": "BigRigBlues"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "DJOheb",
+        "players": [
+          {
+            "id": 2266420,
+            "tag": "DJOheb"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Player8",
+        "players": [
+          {
+            "id": 4295915,
+            "tag": "Player8"
+          }
+        ]
       }
     ]
   },
@@ -6487,6 +10621,46 @@
           {
             "id": 416407,
             "tag": "Sled"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "AFAS Comfy | Sovereign",
+        "players": [
+          {
+            "id": 599043,
+            "tag": "Sovereign"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "MOB|REV|QY | Loftz",
+        "players": [
+          {
+            "id": 1770562,
+            "tag": "Loftz"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
           }
         ]
       }
@@ -6556,6 +10730,46 @@
             "tag": "Redsaw"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
       }
     ]
   },
@@ -6608,6 +10822,46 @@
           {
             "id": 861679,
             "tag": "Dook"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Dagel",
+        "players": [
+          {
+            "id": 179750,
+            "tag": "Dagel"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Crisis87",
+        "players": [
+          {
+            "id": 2208017,
+            "tag": "Crisis87"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
           }
         ]
       }
@@ -6664,6 +10918,46 @@
             "tag": "SWISH"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "yeehaw",
+        "players": [
+          {
+            "id": 2194631,
+            "tag": "yeehaw"
+          }
+        ]
       }
     ]
   },
@@ -6716,6 +11010,26 @@
           {
             "id": 2308594,
             "tag": "Plum"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "HotSauce",
+        "players": [
+          {
+            "id": 11847,
+            "tag": "HotSauce"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "BigRigBlues",
+        "players": [
+          {
+            "id": 2161187,
+            "tag": "BigRigBlues"
           }
         ]
       }
@@ -6772,6 +11086,46 @@
             "tag": "UpTilted"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "yeehaw",
+        "players": [
+          {
+            "id": 2194631,
+            "tag": "yeehaw"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "DG",
+        "players": [
+          {
+            "id": 2450682,
+            "tag": "DG"
+          }
+        ]
       }
     ]
   },
@@ -6824,6 +11178,46 @@
           {
             "id": 989934,
             "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Clibs",
+        "players": [
+          {
+            "id": 1055253,
+            "tag": "Clibs"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "yeehaw",
+        "players": [
+          {
+            "id": 2194631,
+            "tag": "yeehaw"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
           }
         ]
       }
@@ -6880,6 +11274,36 @@
             "tag": "Squeegee"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "BigRigBlues",
+        "players": [
+          {
+            "id": 2161187,
+            "tag": "BigRigBlues"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | Plum",
+        "players": [
+          {
+            "id": 2308594,
+            "tag": "Plum"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Clibs",
+        "players": [
+          {
+            "id": 1055253,
+            "tag": "Clibs"
+          }
+        ]
       }
     ]
   },
@@ -6934,6 +11358,46 @@
             "tag": "UpTilted"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | Zambo",
+        "players": [
+          {
+            "id": 181296,
+            "tag": "Zambo"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "PPB | Tone",
+        "players": [
+          {
+            "id": 1285997,
+            "tag": "Tone"
+          }
+        ]
       }
     ]
   },
@@ -6986,6 +11450,46 @@
           {
             "id": 2530077,
             "tag": "Bishop"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | Zambo",
+        "players": [
+          {
+            "id": 181296,
+            "tag": "Zambo"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TEAM V | liakk",
+        "players": [
+          {
+            "id": 3331431,
+            "tag": "lucipawz"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Grilled Cheese",
+        "players": [
+          {
+            "id": 4114317,
+            "tag": "Grilled Cheese"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
           }
         ]
       }
@@ -7122,6 +11626,46 @@
             "tag": "PolarChan"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | Zambo",
+        "players": [
+          {
+            "id": 181296,
+            "tag": "Zambo"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "DG",
+        "players": [
+          {
+            "id": 2450682,
+            "tag": "DG"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "PPB | Tone",
+        "players": [
+          {
+            "id": 1285997,
+            "tag": "Tone"
+          }
+        ]
       }
     ]
   },
@@ -7174,6 +11718,46 @@
           {
             "id": 177352,
             "tag": "ICYoyo"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Dagel",
+        "players": [
+          {
+            "id": 179750,
+            "tag": "Dagel"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | Zambo",
+        "players": [
+          {
+            "id": 181296,
+            "tag": "Zambo"
           }
         ]
       }
@@ -7230,6 +11814,46 @@
             "tag": "KingP"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "MBS | Tony Soprano",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Mosk",
+        "players": [
+          {
+            "id": 3353422,
+            "tag": "Tomodachi Wife"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "AFAS Comfy | Sovereign",
+        "players": [
+          {
+            "id": 599043,
+            "tag": "Sovereign"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Redsaw",
+        "players": [
+          {
+            "id": 2842804,
+            "tag": "Redsaw"
+          }
+        ]
       }
     ]
   },
@@ -7284,6 +11908,46 @@
             "tag": "Squeegee"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "HotSauce",
+        "players": [
+          {
+            "id": 11847,
+            "tag": "HotSauce"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | Plum",
+        "players": [
+          {
+            "id": 2308594,
+            "tag": "Plum"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "NickelFox",
+        "players": [
+          {
+            "id": 4440783,
+            "tag": "NickelFox"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Battlehaus | Shotglass",
+        "players": [
+          {
+            "id": 1406590,
+            "tag": "Shotglass"
+          }
+        ]
       }
     ]
   },
@@ -7336,6 +12000,46 @@
           {
             "id": 2842804,
             "tag": "Redsaw"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "felix",
+        "players": [
+          {
+            "id": 1256236,
+            "tag": "felix"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "DBQ | ~NEOS~",
+        "players": [
+          {
+            "id": 1788561,
+            "tag": "~NEOS~"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "yeehaw",
+        "players": [
+          {
+            "id": 2194631,
+            "tag": "yeehaw"
           }
         ]
       }
@@ -7405,6 +12109,46 @@
             "tag": "UpTilted"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Def's Dojo | GaurDelfino",
+        "players": [
+          {
+            "id": 2291502,
+            "tag": "GoreDelfino"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "DG",
+        "players": [
+          {
+            "id": 2450682,
+            "tag": "DG"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
       }
     ]
   },
@@ -7457,6 +12201,46 @@
           {
             "id": 1214510,
             "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "DG",
+        "players": [
+          {
+            "id": 2450682,
+            "tag": "DG"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
           }
         ]
       }
@@ -7513,6 +12297,46 @@
             "tag": "SWISH"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Links",
+        "players": [
+          {
+            "id": 1584208,
+            "tag": "Links"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "yeehaw",
+        "players": [
+          {
+            "id": 2194631,
+            "tag": "yeehaw"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
       }
     ]
   },
@@ -7565,6 +12389,46 @@
           {
             "id": 2194631,
             "tag": "yeehaw"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Dagel",
+        "players": [
+          {
+            "id": 179750,
+            "tag": "Dagel"
           }
         ]
       }
@@ -7621,6 +12485,26 @@
             "tag": "Squeegee"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Skitter",
+        "players": [
+          {
+            "id": 13995,
+            "tag": "Skitter"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | Plum",
+        "players": [
+          {
+            "id": 2308594,
+            "tag": "Plum"
+          }
+        ]
       }
     ]
   },
@@ -7673,6 +12557,46 @@
           {
             "id": 2530077,
             "tag": "Bishop"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Dinoboy",
+        "players": [
+          {
+            "id": 3980981,
+            "tag": "Dinoboy"
+          }
+        ]
+      },
+      {
+        "placement": 9,
+        "name": "Grilled Cheese",
+        "players": [
+          {
+            "id": 4114317,
+            "tag": "Grilled Cheese"
+          }
+        ]
+      },
+      {
+        "placement": 9,
+        "name": "YorzTruly | Links",
+        "players": [
+          {
+            "id": 1584208,
+            "tag": "Links"
+          }
+        ]
+      },
+      {
+        "placement": 11,
+        "name": "DNY | Mr. BIG BU$INES$",
+        "players": [
+          {
+            "id": 1082864,
+            "tag": "Mr. BIG BU$INES$"
           }
         ]
       }
@@ -7729,6 +12653,46 @@
             "tag": "SWISH"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "PPB | Tone",
+        "players": [
+          {
+            "id": 1285997,
+            "tag": "Tone"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "YorzTruly | Links",
+        "players": [
+          {
+            "id": 1584208,
+            "tag": "Links"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
       }
     ]
   },
@@ -7781,6 +12745,46 @@
           {
             "id": 155979,
             "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | TTD | Fresh",
+        "players": [
+          {
+            "id": 271875,
+            "tag": "Fresh"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "C",
+        "players": [
+          {
+            "id": 2649169,
+            "tag": "C"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
           }
         ]
       }
@@ -7837,6 +12841,46 @@
             "tag": "Sauce"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "AFAS Comfy | Sovereign",
+        "players": [
+          {
+            "id": 599043,
+            "tag": "Sovereign"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "DG",
+        "players": [
+          {
+            "id": 2450682,
+            "tag": "DG"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
       }
     ]
   },
@@ -7889,6 +12933,46 @@
           {
             "id": 1370191,
             "tag": "KingP"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Saiyan",
+        "players": [
+          {
+            "id": 1744009,
+            "tag": "Saiyan"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Liyrex",
+        "players": [
+          {
+            "id": 67389,
+            "tag": "Liyrex"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Montoya",
+        "players": [
+          {
+            "id": 3353422,
+            "tag": "Tomodachi Wife"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Redsaw",
+        "players": [
+          {
+            "id": 2842804,
+            "tag": "Redsaw"
           }
         ]
       }
@@ -7945,6 +13029,46 @@
             "tag": "magnumgunn3r"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "BFLO | Soulja",
+        "players": [
+          {
+            "id": 216922,
+            "tag": "Shrek 2 on VHS"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Skitter",
+        "players": [
+          {
+            "id": 13995,
+            "tag": "Skitter"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "HotSauce",
+        "players": [
+          {
+            "id": 11847,
+            "tag": "HotSauce"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "truecustoms.gg | True",
+        "players": [
+          {
+            "id": 479991,
+            "tag": "True"
+          }
+        ]
       }
     ]
   },
@@ -7997,6 +13121,46 @@
           {
             "id": 997342,
             "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "DG",
+        "players": [
+          {
+            "id": 2450682,
+            "tag": "DG"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "PPB | Tone",
+        "players": [
+          {
+            "id": 1285997,
+            "tag": "Tone"
           }
         ]
       }
@@ -8066,6 +13230,46 @@
             "tag": "winters"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Fal | ShockFire101",
+        "players": [
+          {
+            "id": 1997837,
+            "tag": "ShockFire101"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
       }
     ]
   },
@@ -8118,6 +13322,46 @@
           {
             "id": 1214510,
             "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "yeehaw",
+        "players": [
+          {
+            "id": 2194631,
+            "tag": "yeehaw"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
           }
         ]
       }
@@ -8187,6 +13431,46 @@
             "tag": "MEGA CHAD"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "yeehaw",
+        "players": [
+          {
+            "id": 2194631,
+            "tag": "yeehaw"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "NMDusk",
+        "players": [
+          {
+            "id": 1468611,
+            "tag": "NMDusk"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
+          }
+        ]
       }
     ]
   },
@@ -8239,6 +13523,46 @@
           {
             "id": 297614,
             "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "585Z | Clibs",
+        "players": [
+          {
+            "id": 1055253,
+            "tag": "Clibs"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
           }
         ]
       }
@@ -8295,6 +13619,46 @@
             "tag": "yeehaw"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
       }
     ]
   },
@@ -8347,6 +13711,46 @@
           {
             "id": 297614,
             "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "PPB | Szadubiii",
+        "players": [
+          {
+            "id": 3233312,
+            "tag": "Szadubiii"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
           }
         ]
       }
@@ -8403,6 +13807,46 @@
             "tag": "Sovereign"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Playmaker",
+        "players": [
+          {
+            "id": 2025333,
+            "tag": "Playmaker"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "585Z | Clibs",
+        "players": [
+          {
+            "id": 1055253,
+            "tag": "Clibs"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
       }
     ]
   },
@@ -8455,6 +13899,46 @@
           {
             "id": 13995,
             "tag": "Skitter"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Squeegee",
+        "players": [
+          {
+            "id": 2454881,
+            "tag": "Squeegee"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "CORNCOBTV | Legion",
+        "players": [
+          {
+            "id": 180890,
+            "tag": "Legion"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "truecustoms.gg | True",
+        "players": [
+          {
+            "id": 479991,
+            "tag": "True"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Zachhhh",
+        "players": [
+          {
+            "id": 4374455,
+            "tag": "Rakewell"
           }
         ]
       }
@@ -8511,6 +13995,46 @@
             "tag": "SWISH"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "YorzTruly | Links",
+        "players": [
+          {
+            "id": 1584208,
+            "tag": "Links"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "DG",
+        "players": [
+          {
+            "id": 2450682,
+            "tag": "DG"
+          }
+        ]
       }
     ]
   },
@@ -8563,6 +14087,46 @@
           {
             "id": 155979,
             "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "yeehaw",
+        "players": [
+          {
+            "id": 2194631,
+            "tag": "yeehaw"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
           }
         ]
       }
@@ -8619,6 +14183,46 @@
             "tag": "Fresh"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "AFAS Comfy | Sovereign",
+        "players": [
+          {
+            "id": 599043,
+            "tag": "Sovereign"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "YorzTruly | Links",
+        "players": [
+          {
+            "id": 1584208,
+            "tag": "Links"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "yeehaw",
+        "players": [
+          {
+            "id": 2194631,
+            "tag": "yeehaw"
+          }
+        ]
       }
     ]
   },
@@ -8671,6 +14275,46 @@
           {
             "id": 2194631,
             "tag": "yeehaw"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "AFAS Comfy | Sovereign",
+        "players": [
+          {
+            "id": 599043,
+            "tag": "Sovereign"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "585Z | Clibs",
+        "players": [
+          {
+            "id": 1055253,
+            "tag": "Clibs"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
           }
         ]
       }
@@ -8727,6 +14371,46 @@
             "tag": "yeehaw"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "YorzTruly | Links",
+        "players": [
+          {
+            "id": 1584208,
+            "tag": "Links"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Next | Woozie",
+        "players": [
+          {
+            "id": 172316,
+            "tag": "Woozie"
+          }
+        ]
       }
     ]
   },
@@ -8779,6 +14463,46 @@
           {
             "id": 13995,
             "tag": "Skitter"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "DOUBLES PLAYER | Avie",
+        "players": [
+          {
+            "id": 26546,
+            "tag": "エイヴィ Avie"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "20XX | Soulja",
+        "players": [
+          {
+            "id": 216922,
+            "tag": "Shrek 2 on VHS"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Squeegee",
+        "players": [
+          {
+            "id": 2454881,
+            "tag": "Squeegee"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Next | Woozie",
+        "players": [
+          {
+            "id": 172316,
+            "tag": "Woozie"
           }
         ]
       }
@@ -8835,6 +14559,46 @@
             "tag": "Woozie"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "yeehaw",
+        "players": [
+          {
+            "id": 2194631,
+            "tag": "yeehaw"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
       }
     ]
   },
@@ -8887,6 +14651,46 @@
           {
             "id": 148134,
             "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "DG",
+        "players": [
+          {
+            "id": 2450682,
+            "tag": "DG"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "yeehaw",
+        "players": [
+          {
+            "id": 2194631,
+            "tag": "yeehaw"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
           }
         ]
       }
@@ -8943,6 +14747,46 @@
             "tag": "Szadubiii"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "DG",
+        "players": [
+          {
+            "id": 2450682,
+            "tag": "DG"
+          }
+        ]
       }
     ]
   },
@@ -8995,6 +14839,46 @@
           {
             "id": 297614,
             "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "PPB | Tone",
+        "players": [
+          {
+            "id": 1285997,
+            "tag": "Tone"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Hobart",
+        "players": [
+          {
+            "id": 1914833,
+            "tag": "Hobart"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
           }
         ]
       }
@@ -9051,6 +14935,46 @@
             "tag": "Fresh"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "585Z | Clibs",
+        "players": [
+          {
+            "id": 1055253,
+            "tag": "Clibs"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Next | Woozie",
+        "players": [
+          {
+            "id": 172316,
+            "tag": "Woozie"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "yeehaw",
+        "players": [
+          {
+            "id": 2194631,
+            "tag": "yeehaw"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
       }
     ]
   },
@@ -9103,6 +15027,46 @@
           {
             "id": 155979,
             "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "PPB | Tone",
+        "players": [
+          {
+            "id": 1285997,
+            "tag": "Tone"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Next | Woozie",
+        "players": [
+          {
+            "id": 172316,
+            "tag": "Woozie"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
           }
         ]
       }
@@ -9159,6 +15123,46 @@
             "tag": "PolarChan"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Next | Woozie",
+        "players": [
+          {
+            "id": 172316,
+            "tag": "Woozie"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Playmaker",
+        "players": [
+          {
+            "id": 2025333,
+            "tag": "Playmaker"
+          }
+        ]
       }
     ]
   },
@@ -9211,6 +15215,46 @@
           {
             "id": 2450682,
             "tag": "DG"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "PPB | Tone",
+        "players": [
+          {
+            "id": 1285997,
+            "tag": "Tone"
           }
         ]
       }
@@ -9267,6 +15311,46 @@
             "tag": "Sled"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "NMDusk",
+        "players": [
+          {
+            "id": 1468611,
+            "tag": "NMDusk"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "iModerz",
+        "players": [
+          {
+            "id": 172486,
+            "tag": "iModerz"
+          }
+        ]
       }
     ]
   },
@@ -9319,6 +15403,46 @@
           {
             "id": 358345,
             "tag": "ZG"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "YorzTruly | Links",
+        "players": [
+          {
+            "id": 1584208,
+            "tag": "Links"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Playmaker",
+        "players": [
+          {
+            "id": 2025333,
+            "tag": "Playmaker"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "DG",
+        "players": [
+          {
+            "id": 2450682,
+            "tag": "DG"
           }
         ]
       }
@@ -9375,6 +15499,46 @@
             "tag": "yeehaw"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "PPB | Tone",
+        "players": [
+          {
+            "id": 1285997,
+            "tag": "Tone"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Next | Woozie",
+        "players": [
+          {
+            "id": 172316,
+            "tag": "Woozie"
+          }
+        ]
       }
     ]
   },
@@ -9427,6 +15591,46 @@
           {
             "id": 297614,
             "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "PPB | Szadubiii",
+        "players": [
+          {
+            "id": 3233312,
+            "tag": "Szadubiii"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "DG",
+        "players": [
+          {
+            "id": 2450682,
+            "tag": "DG"
           }
         ]
       }
@@ -9483,6 +15687,46 @@
             "tag": "Fresh"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "YorzTruly | Links",
+        "players": [
+          {
+            "id": 1584208,
+            "tag": "Links"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Playmaker",
+        "players": [
+          {
+            "id": 2025333,
+            "tag": "Playmaker"
+          }
+        ]
       }
     ]
   },
@@ -9535,6 +15779,46 @@
           {
             "id": 2450682,
             "tag": "DG"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "YorzTruly | Links",
+        "players": [
+          {
+            "id": 1584208,
+            "tag": "Links"
           }
         ]
       }
@@ -9591,6 +15875,46 @@
             "tag": "PolarChan"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "YorzTruly | Links",
+        "players": [
+          {
+            "id": 1584208,
+            "tag": "Links"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
       }
     ]
   },
@@ -9643,6 +15967,46 @@
           {
             "id": 861679,
             "tag": "Dook"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "ZG",
+        "players": [
+          {
+            "id": 358345,
+            "tag": "ZG"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Fal | ShockFire101",
+        "players": [
+          {
+            "id": 1997837,
+            "tag": "ShockFire101"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "DG",
+        "players": [
+          {
+            "id": 2450682,
+            "tag": "DG"
           }
         ]
       }
@@ -9699,6 +16063,46 @@
             "tag": "Links"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "ZG",
+        "players": [
+          {
+            "id": 358345,
+            "tag": "ZG"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | Genie",
+        "players": [
+          {
+            "id": 4816153,
+            "tag": "Genie"
+          }
+        ]
       }
     ]
   },
@@ -9751,6 +16155,46 @@
           {
             "id": 297614,
             "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "NS | Phaethon",
+        "players": [
+          {
+            "id": 404287,
+            "tag": "Phaethon"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Fal | ShockFire101",
+        "players": [
+          {
+            "id": 1997837,
+            "tag": "ShockFire101"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "AFAS Comfy | Sovereign",
+        "players": [
+          {
+            "id": 599043,
+            "tag": "Sovereign"
           }
         ]
       }
@@ -9807,6 +16251,46 @@
             "tag": "Squeegee"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Unnatural Log",
+        "players": [
+          {
+            "id": 3208968,
+            "tag": "Logarithm"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Ethan",
+        "players": [
+          {
+            "id": 26447,
+            "tag": "Ethan"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "SU | Swoggles",
+        "players": [
+          {
+            "id": 704402,
+            "tag": "Swoggles"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Dougie Jones",
+        "players": [
+          {
+            "id": 136544,
+            "tag": "Kusa"
+          }
+        ]
       }
     ]
   },
@@ -9859,6 +16343,46 @@
           {
             "id": 2025333,
             "tag": "Playmaker"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "liakk",
+        "players": [
+          {
+            "id": 3331431,
+            "tag": "lucipawz"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Samatron",
+        "players": [
+          {
+            "id": 1176894,
+            "tag": "Samatron"
           }
         ]
       }
@@ -9915,6 +16439,46 @@
             "tag": "Dook"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "YorzTruly | Links",
+        "players": [
+          {
+            "id": 1584208,
+            "tag": "Links"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | TTD | Fresh",
+        "players": [
+          {
+            "id": 271875,
+            "tag": "Fresh"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "MOB | Loftz",
+        "players": [
+          {
+            "id": 1770562,
+            "tag": "Loftz"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
       }
     ]
   },
@@ -9967,6 +16531,46 @@
           {
             "id": 3573687,
             "tag": "Mr. Matty O"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "MBS | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "ZG",
+        "players": [
+          {
+            "id": 358345,
+            "tag": "ZG"
           }
         ]
       }
@@ -10023,6 +16627,46 @@
             "tag": "Hyacinthia"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Mr. Matty O",
+        "players": [
+          {
+            "id": 3573687,
+            "tag": "Mr. Matty O"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "felix",
+        "players": [
+          {
+            "id": 1256236,
+            "tag": "felix"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "ZG",
+        "players": [
+          {
+            "id": 358345,
+            "tag": "ZG"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "YorzTruly | Links",
+        "players": [
+          {
+            "id": 1584208,
+            "tag": "Links"
+          }
+        ]
       }
     ]
   },
@@ -10075,6 +16719,46 @@
           {
             "id": 1584208,
             "tag": "Links"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "ZG",
+        "players": [
+          {
+            "id": 358345,
+            "tag": "ZG"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Playmaker",
+        "players": [
+          {
+            "id": 2025333,
+            "tag": "Playmaker"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
           }
         ]
       }
@@ -10131,6 +16815,46 @@
             "tag": "Squeegee"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "truecustoms.gg | True",
+        "players": [
+          {
+            "id": 479991,
+            "tag": "True"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Slade",
+        "players": [
+          {
+            "id": 4932747,
+            "tag": "Slade"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Composure",
+        "players": [
+          {
+            "id": 2238020,
+            "tag": "Composure"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | Plum",
+        "players": [
+          {
+            "id": 2308594,
+            "tag": "Plum"
+          }
+        ]
       }
     ]
   },
@@ -10183,6 +16907,36 @@
           {
             "id": 4932747,
             "tag": "Slade"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "YorzTruly | Links",
+        "players": [
+          {
+            "id": 1584208,
+            "tag": "Links"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Kame | GeminiWolf",
+        "players": [
+          {
+            "id": 280213,
+            "tag": "GeminiWolf"
           }
         ]
       }
@@ -10239,6 +16993,46 @@
             "tag": "Dook"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Mr. Matty O",
+        "players": [
+          {
+            "id": 3573687,
+            "tag": "Mr. Matty O"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Fal | ShockFire101",
+        "players": [
+          {
+            "id": 1997837,
+            "tag": "ShockFire101"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Yoyo | SoP | benny",
+        "players": [
+          {
+            "id": 1990254,
+            "tag": "benny"
+          }
+        ]
       }
     ]
   },
@@ -10291,6 +17085,46 @@
           {
             "id": 271875,
             "tag": "Fresh"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "EMW Esports 2 | Montoya",
+        "players": [
+          {
+            "id": 3353422,
+            "tag": "Tomodachi Wife"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "EMW Esports 2 | prashantinator",
+        "players": [
+          {
+            "id": 1689702,
+            "tag": "prashantinator"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Mr. Matty O",
+        "players": [
+          {
+            "id": 3573687,
+            "tag": "Mr. Matty O"
           }
         ]
       }
@@ -10347,6 +17181,46 @@
             "tag": "CAT"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | TTD | Fresh",
+        "players": [
+          {
+            "id": 271875,
+            "tag": "Fresh"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "585Z | Clibs",
+        "players": [
+          {
+            "id": 1055253,
+            "tag": "Clibs"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
       }
     ]
   },
@@ -10399,6 +17273,46 @@
           {
             "id": 172316,
             "tag": "Woozie"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Akbros | Bing Bong",
+        "players": [
+          {
+            "id": 2867178,
+            "tag": "Bing Bong"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Mr. Matty O",
+        "players": [
+          {
+            "id": 3573687,
+            "tag": "Mr. Matty O"
           }
         ]
       }
@@ -10455,6 +17369,46 @@
             "tag": "PolarChan"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Khairy",
+        "players": [
+          {
+            "id": 2924494,
+            "tag": "Khairy"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "felix",
+        "players": [
+          {
+            "id": 1256236,
+            "tag": "felix"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | KingCoreyFTW",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
       }
     ]
   },
@@ -10507,6 +17461,46 @@
           {
             "id": 3331431,
             "tag": "lucipawz"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "YorzTruly | Links",
+        "players": [
+          {
+            "id": 1584208,
+            "tag": "Links"
+          }
+        ]
+      },
+      {
+        "placement": 6,
+        "name": "716 | Fresh",
+        "players": [
+          {
+            "id": 271875,
+            "tag": "Fresh"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Yoyo | SoP | benny",
+        "players": [
+          {
+            "id": 1990254,
+            "tag": "benny"
+          }
+        ]
+      },
+      {
+        "placement": 8,
+        "name": "716 | winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
           }
         ]
       }
@@ -10563,6 +17557,46 @@
             "tag": "PolarChan"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "YorzTruly | Links",
+        "players": [
+          {
+            "id": 1584208,
+            "tag": "Links"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "DG",
+        "players": [
+          {
+            "id": 2450682,
+            "tag": "DG"
+          }
+        ]
       }
     ]
   },
@@ -10617,6 +17651,46 @@
             "tag": "winters"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Yoyo | SoP | benny",
+        "players": [
+          {
+            "id": 1990254,
+            "tag": "benny"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "YorzTruly | Links",
+        "players": [
+          {
+            "id": 1584208,
+            "tag": "Links"
+          }
+        ]
       }
     ]
   },
@@ -10669,6 +17743,46 @@
           {
             "id": 148134,
             "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "YorzTruly | Links",
+        "players": [
+          {
+            "id": 1584208,
+            "tag": "Links"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "felix",
+        "players": [
+          {
+            "id": 1256236,
+            "tag": "felix"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Clibs",
+        "players": [
+          {
+            "id": 1055253,
+            "tag": "Clibs"
           }
         ]
       }
@@ -10741,6 +17855,62 @@
             "tag": "PolarChan"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Phaethon / liakk",
+        "players": [
+          {
+            "id": 404287,
+            "tag": "Phaethon"
+          },
+          {
+            "id": 3331431,
+            "tag": "lucipawz"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Tone / Playmaker",
+        "players": [
+          {
+            "id": 1285997,
+            "tag": "Tone"
+          },
+          {
+            "id": 2025333,
+            "tag": "Playmaker"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Mirror Magic / Dagel",
+        "players": [
+          {
+            "id": 179750,
+            "tag": "Dagel"
+          },
+          {
+            "id": 424918,
+            "tag": "Mirror Magic"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Links / Clibs",
+        "players": [
+          {
+            "id": 1055253,
+            "tag": "Clibs"
+          },
+          {
+            "id": 1584208,
+            "tag": "Links"
+          }
+        ]
       }
     ]
   },
@@ -10793,6 +17963,46 @@
           {
             "id": 997342,
             "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Playmaker",
+        "players": [
+          {
+            "id": 2025333,
+            "tag": "Playmaker"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "YorzTruly | Links",
+        "players": [
+          {
+            "id": 1584208,
+            "tag": "Links"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "liakk",
+        "players": [
+          {
+            "id": 3331431,
+            "tag": "lucipawz"
           }
         ]
       }
@@ -10849,6 +18059,46 @@
             "tag": "SWISH"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "AFAS Comfy | Sovereign",
+        "players": [
+          {
+            "id": 599043,
+            "tag": "Sovereign"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "felix",
+        "players": [
+          {
+            "id": 1256236,
+            "tag": "felix"
+          }
+        ]
       }
     ]
   },
@@ -10901,6 +18151,36 @@
           {
             "id": 2025333,
             "tag": "Playmaker"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      },
+      {
+        "placement": 6,
+        "name": "716 | winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Jacy",
+        "players": [
+          {
+            "id": 4359792,
+            "tag": "Jacy"
           }
         ]
       }
@@ -10957,6 +18237,46 @@
             "tag": "Bing Bong"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "585Z | Clibs",
+        "players": [
+          {
+            "id": 1055253,
+            "tag": "Clibs"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | KingCoreyFTW",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
       }
     ]
   },
@@ -11009,6 +18329,46 @@
           {
             "id": 2025333,
             "tag": "Playmaker"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Fal | ShockFire101",
+        "players": [
+          {
+            "id": 1997837,
+            "tag": "ShockFire101"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "yeehaw",
+        "players": [
+          {
+            "id": 2194631,
+            "tag": "yeehaw"
           }
         ]
       }
@@ -11065,6 +18425,46 @@
             "tag": "PolarChan"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | KingCoreyFTW",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "DG",
+        "players": [
+          {
+            "id": 2450682,
+            "tag": "DG"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Fal | ShockFire101",
+        "players": [
+          {
+            "id": 1997837,
+            "tag": "ShockFire101"
+          }
+        ]
       }
     ]
   },
@@ -11117,6 +18517,46 @@
           {
             "id": 1214510,
             "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "AFAS Bloom | Hyacinthia",
+        "players": [
+          {
+            "id": 1684008,
+            "tag": "Hyacinthia"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "DG",
+        "players": [
+          {
+            "id": 2450682,
+            "tag": "DG"
           }
         ]
       }
@@ -11173,6 +18613,46 @@
             "tag": "SWISH"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "DREAM BIG : | liakk",
+        "players": [
+          {
+            "id": 3331431,
+            "tag": "lucipawz"
+          }
+        ]
       }
     ]
   },
@@ -11225,6 +18705,46 @@
           {
             "id": 155979,
             "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "YorzTruly | Links",
+        "players": [
+          {
+            "id": 1584208,
+            "tag": "Links"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "DREAM BIG | liakk",
+        "players": [
+          {
+            "id": 3331431,
+            "tag": "lucipawz"
           }
         ]
       }
@@ -11281,6 +18801,46 @@
             "tag": "IkeMaster68"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | Kabayeezy",
+        "players": [
+          {
+            "id": 1256099,
+            "tag": "Kabayeezy"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
       }
     ]
   },
@@ -11333,6 +18893,46 @@
           {
             "id": 148134,
             "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | KingCoreyFTW",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Mr. Matty O",
+        "players": [
+          {
+            "id": 3573687,
+            "tag": "Mr. Matty O"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "felix",
+        "players": [
+          {
+            "id": 1256236,
+            "tag": "felix"
           }
         ]
       }
@@ -11389,6 +18989,46 @@
             "tag": "Fresh"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | Kabayeezy",
+        "players": [
+          {
+            "id": 1256099,
+            "tag": "Kabayeezy"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Akbros | Bing Bong",
+        "players": [
+          {
+            "id": 2867178,
+            "tag": "Bing Bong"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | KingCoreyFTW",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "MBS | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
       }
     ]
   },
@@ -11441,6 +19081,46 @@
           {
             "id": 155979,
             "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "DG",
+        "players": [
+          {
+            "id": 2450682,
+            "tag": "DG"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Playmaker",
+        "players": [
+          {
+            "id": 2025333,
+            "tag": "Playmaker"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Mr. Matty O",
+        "players": [
+          {
+            "id": 3573687,
+            "tag": "Mr. Matty O"
           }
         ]
       }
@@ -11497,6 +19177,46 @@
             "tag": "PolarChan"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "DREAM BIG | liakk",
+        "players": [
+          {
+            "id": 3331431,
+            "tag": "lucipawz"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
+          }
+        ]
       }
     ]
   },
@@ -11549,6 +19269,46 @@
           {
             "id": 861679,
             "tag": "Dook"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Playmaker",
+        "players": [
+          {
+            "id": 2025333,
+            "tag": "Playmaker"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | KingCoreyFTW",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
           }
         ]
       }
@@ -11605,6 +19365,46 @@
             "tag": "DG"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | KingCoreyFTW",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
+          }
+        ]
       }
     ]
   },
@@ -11657,6 +19457,36 @@
           {
             "id": 4947159,
             "tag": "Kyubi~"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "DNMC | DynamicMeme",
+        "players": [
+          {
+            "id": 409328,
+            "tag": "DynamicMeme"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Zach's Friend | Loagnnnn",
+        "players": [
+          {
+            "id": 4374451,
+            "tag": "Loagnnnn"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TyAGuy",
+        "players": [
+          {
+            "id": 5243968,
+            "tag": "TyAGuy"
           }
         ]
       }
@@ -11713,6 +19543,46 @@
             "tag": "Bing Bong"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | KingCoreyFTW",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "DG",
+        "players": [
+          {
+            "id": 2450682,
+            "tag": "DG"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "EMW ESPORTS | EMW",
+        "players": [
+          {
+            "id": 1466524,
+            "tag": "EMW"
+          }
+        ]
       }
     ]
   },
@@ -11765,6 +19635,46 @@
           {
             "id": 148134,
             "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "DREAM BIG | liakk",
+        "players": [
+          {
+            "id": 3331431,
+            "tag": "lucipawz"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | KingCoreyFTW",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "NS | Phaethon",
+        "players": [
+          {
+            "id": 404287,
+            "tag": "Phaethon"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Mr. Matty O",
+        "players": [
+          {
+            "id": 3573687,
+            "tag": "Mr. Matty O"
           }
         ]
       }
@@ -11821,6 +19731,46 @@
             "tag": "Squeegee"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | Plum",
+        "players": [
+          {
+            "id": 2308594,
+            "tag": "Plum"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Kyubi~",
+        "players": [
+          {
+            "id": 4947159,
+            "tag": "Kyubi~"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "BigRigBlues",
+        "players": [
+          {
+            "id": 2161187,
+            "tag": "BigRigBlues"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "585Z | Clibs",
+        "players": [
+          {
+            "id": 1055253,
+            "tag": "Clibs"
+          }
+        ]
       }
     ]
   },
@@ -11873,6 +19823,46 @@
           {
             "id": 3573687,
             "tag": "Mr. Matty O"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | KingCoreyFTW",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "felix",
+        "players": [
+          {
+            "id": 1256236,
+            "tag": "felix"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
           }
         ]
       }
@@ -11929,6 +19919,46 @@
             "tag": "Cube"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "felix",
+        "players": [
+          {
+            "id": 1256236,
+            "tag": "felix"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "DG",
+        "players": [
+          {
+            "id": 2450682,
+            "tag": "DG"
+          }
+        ]
       }
     ]
   },
@@ -11981,6 +20011,46 @@
           {
             "id": 997342,
             "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "DREAM BIG | luci",
+        "players": [
+          {
+            "id": 3331431,
+            "tag": "lucipawz"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "steven",
+        "players": [
+          {
+            "id": 5340025,
+            "tag": "steven"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Kyubi~",
+        "players": [
+          {
+            "id": 4947159,
+            "tag": "Kyubi~"
           }
         ]
       }
@@ -12037,6 +20107,46 @@
             "tag": "KingCoreyFTW"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "felix",
+        "players": [
+          {
+            "id": 1256236,
+            "tag": "felix"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Kyubi~",
+        "players": [
+          {
+            "id": 4947159,
+            "tag": "Kyubi~"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
       }
     ]
   },
@@ -12089,6 +20199,46 @@
           {
             "id": 155979,
             "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "DG",
+        "players": [
+          {
+            "id": 2450682,
+            "tag": "DG"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Playmaker",
+        "players": [
+          {
+            "id": 2025333,
+            "tag": "Playmaker"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Fal | Eliminate",
+        "players": [
+          {
+            "id": 2676871,
+            "tag": "Eliminate"
           }
         ]
       }
@@ -12145,6 +20295,46 @@
             "tag": "Hyacinthia"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | KingCoreyFTW",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Playmaker",
+        "players": [
+          {
+            "id": 2025333,
+            "tag": "Playmaker"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "apinhead",
+        "players": [
+          {
+            "id": 4708995,
+            "tag": "apinhead"
+          }
+        ]
       }
     ]
   },
@@ -12197,6 +20387,46 @@
           {
             "id": 271875,
             "tag": "Fresh"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "luci",
+        "players": [
+          {
+            "id": 3331431,
+            "tag": "lucipawz"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "apinhead",
+        "players": [
+          {
+            "id": 4708995,
+            "tag": "apinhead"
           }
         ]
       }
@@ -12253,6 +20483,46 @@
             "tag": "Playmaker"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "luci",
+        "players": [
+          {
+            "id": 3331431,
+            "tag": "lucipawz"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Fal | ShockFire101",
+        "players": [
+          {
+            "id": 1997837,
+            "tag": "ShockFire101"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
       }
     ]
   },
@@ -12305,6 +20575,46 @@
           {
             "id": 2025333,
             "tag": "Playmaker"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Fal | ShockFire101",
+        "players": [
+          {
+            "id": 1997837,
+            "tag": "ShockFire101"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Fal | Eliminate",
+        "players": [
+          {
+            "id": 2676871,
+            "tag": "Eliminate"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Humza",
+        "players": [
+          {
+            "id": 1493023,
+            "tag": "Humza"
           }
         ]
       }
@@ -12361,6 +20671,46 @@
             "tag": "MRW"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | mfy.gg | Fresh",
+        "players": [
+          {
+            "id": 271875,
+            "tag": "Fresh"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Humza",
+        "players": [
+          {
+            "id": 1493023,
+            "tag": "Humza"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "AGN | Mizu",
+        "players": [
+          {
+            "id": 569195,
+            "tag": "Mizu"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "ZG",
+        "players": [
+          {
+            "id": 358345,
+            "tag": "ZG"
+          }
+        ]
       }
     ]
   },
@@ -12413,6 +20763,46 @@
           {
             "id": 989934,
             "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Akbros | Bing Bong",
+        "players": [
+          {
+            "id": 2867178,
+            "tag": "Bing Bong"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Fal | ShockFire101",
+        "players": [
+          {
+            "id": 1997837,
+            "tag": "ShockFire101"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "luci",
+        "players": [
+          {
+            "id": 3331431,
+            "tag": "lucipawz"
           }
         ]
       }
@@ -12469,6 +20859,46 @@
             "tag": "Bishop"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Playmaker",
+        "players": [
+          {
+            "id": 2025333,
+            "tag": "Playmaker"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "BORP!",
+        "players": [
+          {
+            "id": 3379702,
+            "tag": "BORP!"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Fal | ShockFire101",
+        "players": [
+          {
+            "id": 1997837,
+            "tag": "ShockFire101"
+          }
+        ]
       }
     ]
   },
@@ -12521,6 +20951,46 @@
           {
             "id": 2025333,
             "tag": "Playmaker"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "luci",
+        "players": [
+          {
+            "id": 3331431,
+            "tag": "lucipawz"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "PPB | Szadubiii",
+        "players": [
+          {
+            "id": 3233312,
+            "tag": "Szadubiii"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "apinhead",
+        "players": [
+          {
+            "id": 4708995,
+            "tag": "apinhead"
           }
         ]
       }
@@ -12577,6 +21047,46 @@
             "tag": "Bing Bong"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | mfy.gg | Fresh",
+        "players": [
+          {
+            "id": 271875,
+            "tag": "Fresh"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Bloom | ZG",
+        "players": [
+          {
+            "id": 358345,
+            "tag": "ZG"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
       }
     ]
   },
@@ -12629,6 +21139,46 @@
           {
             "id": 155979,
             "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "apinhead",
+        "players": [
+          {
+            "id": 4708995,
+            "tag": "apinhead"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "DREAM BIG | luci",
+        "players": [
+          {
+            "id": 3331431,
+            "tag": "lucipawz"
           }
         ]
       }
@@ -12685,6 +21235,46 @@
             "tag": "Fresh"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Akbros | Bing Bong",
+        "players": [
+          {
+            "id": 2867178,
+            "tag": "Bing Bong"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
       }
     ]
   },
@@ -12737,6 +21327,46 @@
           {
             "id": 155979,
             "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Playmaker",
+        "players": [
+          {
+            "id": 2025333,
+            "tag": "Playmaker"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
           }
         ]
       }
@@ -12793,6 +21423,46 @@
             "tag": "Bing Bong"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Corey’s Friend",
+        "players": [
+          {
+            "id": 5541394,
+            "tag": "Corey’s Friend"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "IkeMaster68",
+        "players": [
+          {
+            "id": 1721827,
+            "tag": "IkeMaster68"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "yeehaw",
+        "players": [
+          {
+            "id": 2194631,
+            "tag": "yeehaw"
+          }
+        ]
       }
     ]
   },
@@ -12845,6 +21515,46 @@
           {
             "id": 1256099,
             "tag": "Kabayeezy"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Akbros | Bing Bong",
+        "players": [
+          {
+            "id": 2867178,
+            "tag": "Bing Bong"
           }
         ]
       }
@@ -12901,6 +21611,46 @@
             "tag": "PolarChan"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "IkeMaster68",
+        "players": [
+          {
+            "id": 1721827,
+            "tag": "IkeMaster68"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "MOB | Loftz",
+        "players": [
+          {
+            "id": 1770562,
+            "tag": "Loftz"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "felix",
+        "players": [
+          {
+            "id": 1256236,
+            "tag": "felix"
+          }
+        ]
       }
     ]
   },
@@ -12953,6 +21703,46 @@
           {
             "id": 155979,
             "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Playmaker",
+        "players": [
+          {
+            "id": 2025333,
+            "tag": "Playmaker"
           }
         ]
       }
@@ -13009,6 +21799,46 @@
             "tag": "Bishop"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "YorzTruly | Links",
+        "players": [
+          {
+            "id": 1584208,
+            "tag": "Links"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
       }
     ]
   },
@@ -13061,6 +21891,46 @@
           {
             "id": 1055253,
             "tag": "Clibs"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Bloom | ZG",
+        "players": [
+          {
+            "id": 358345,
+            "tag": "ZG"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
           }
         ]
       }
@@ -13117,6 +21987,46 @@
             "tag": "ICYoyo"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "IkeMaster68",
+        "players": [
+          {
+            "id": 1721827,
+            "tag": "IkeMaster68"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Samatron",
+        "players": [
+          {
+            "id": 1176894,
+            "tag": "Samatron"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "reverse",
+        "players": [
+          {
+            "id": 3563797,
+            "tag": "reverse"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
+          }
+        ]
       }
     ]
   },
@@ -13171,6 +22081,46 @@
             "tag": "Bishop"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
+          }
+        ]
       }
     ]
   },
@@ -13223,6 +22173,46 @@
           {
             "id": 148134,
             "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "DrkF. | lucipawz",
+        "players": [
+          {
+            "id": 3331431,
+            "tag": "lucipawz"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "YorzTruly | Links",
+        "players": [
+          {
+            "id": 1584208,
+            "tag": "Links"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Fal | Eliminate",
+        "players": [
+          {
+            "id": 2676871,
+            "tag": "Eliminate"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "PPB | Tone",
+        "players": [
+          {
+            "id": 1285997,
+            "tag": "Tone"
           }
         ]
       }

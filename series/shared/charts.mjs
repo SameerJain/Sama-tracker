@@ -31,20 +31,51 @@ export function hbars(items, { width = 640, barH = 20, gap = 7, labelW = 170, va
 
 // the bar chart the page shows: html rows, so a phone cuts a long label short instead of shrinking
 // the whole chart. same click data as hbars, which still draws the images/ files. valueW is the room
-// in em left for the value
-export function barList(items, { labelW = 170, valueW = 4.5, valueFn, keyFn } = {}) {
+// in em left for the value. the look and the touch target are separate spans: .bar-f is the
+// true-proportion fill, .bar-h is an invisible overlay over it that never shrinks below minHit,
+// so a 1-person sliver still gets a finger-sized click area. --w carries the row's width calc
+// once, and both spans read it
+export function barList(items, { labelW = 170, valueW = 4.5, valueFn, keyFn, max: scale, minHit = 44 } = {}) {
   if (!items.length) return '';
-  const max = Math.max(...items.map((it) => it.value)) || 1;
+  const max = scale ?? (Math.max(...items.map((it) => it.value)) || 1);
   const rows = items.map((it) => {
     const key = keyFn ? keyFn(it) : null;
     const shown = valueFn ? valueFn(it) : String(it.value);
     const frac = Math.max(0, it.value / max).toFixed(4);
-    const fill = `<span class="bar-f clickable" style="width:calc((100% - ${valueW}em) * ${frac});background:${it.color || '#4c78a8'}"`
-      + ` data-x="${esc(it.label)}" data-y="${esc(shown)}"${key ? ` data-k="${esc(key)}"` : ''} title="${esc(it.label)} — ${esc(shown)}"></span>`;
-    return `<div class="bar"><span class="bar-l" title="${esc(it.label)}">${esc(it.label)}</span>`
-      + `<span class="bar-t">${fill}<span class="bar-v">${esc(shown)}</span></span></div>`;
+    const data = `data-x="${esc(it.label)}" data-y="${esc(shown)}"${key ? ` data-k="${esc(key)}"` : ''}`;
+    return `<div class="bar"><span class="bar-l" title="${esc(it.label)}">${esc(it.label)}${it.icon ?? ''}</span>`
+      + `<span class="bar-t" style="--w:calc((100% - ${valueW}em) * ${frac})"><span class="bar-f" style="background:${it.color || '#4c78a8'}"></span>`
+      + `<span class="bar-h clickable" ${data} title="${esc(it.label)} — ${esc(shown)}"></span><span class="bar-v">${esc(shown)}</span></span></div>`;
   }).join('');
-  return `<div class="bars" style="--lw:${labelW}px">${rows}</div>`;
+  return `<div class="bars" style="--lw:${labelW}px;--hit:${minHit}px">${rows}</div>`;
+}
+
+// several share-over-time lines in one small chart, one per character. years are the x labels, points the
+// shares in year order. dots carry data-x/data-y so the page's hover preview reads them out
+export function multiline(series, years, { width = 640, height = 260 } = {}) {
+  const padL = 44, padB = 26, padT = 14, padR = 36;
+  const max = Math.max(0.01, ...series.flatMap((s) => s.points));
+  const X = (i) => padL + (i / Math.max(1, years.length - 1)) * (width - padL - padR);
+  const Y = (v) => padT + (1 - v / max) * (height - padT - padB);
+  const pct = (v) => `${(v * 100).toFixed(v < 0.1 ? 1 : 0)}%`;
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" font-family="system-ui,sans-serif" font-size="11">`;
+  for (let g = 0; g <= 4; g++) {
+    const v = (max * g) / 4;
+    s += `<line x1="${padL}" y1="${Y(v)}" x2="${width - padR}" y2="${Y(v)}" stroke="#ddd"/><text x="4" y="${Y(v) + 4}" fill="#666">${pct(v)}</text>`;
+  }
+  years.forEach((year, i) => { s += `<text x="${X(i)}" y="${height - 8}" fill="#666" text-anchor="middle">${esc(String(year))}</text>`; });
+  for (const { label, color, points, visible } of series) {
+    const pts = points.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+    s += `<g class="character-series" data-character="${esc(label)}"${visible === false ? ' display="none" aria-hidden="true"' : ''}>`;
+    s += `<polyline fill="none" stroke="${color}" stroke-width="2" points="${pts}"/>`;
+    points.forEach((v, i) => {
+      s += `<circle class="dot" cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="3.5" fill="${color}"`
+        + ` data-x="${esc(String(years[i]))}" data-y="${esc(pct(v))}" data-name="${esc(label)}" style="cursor:pointer">`
+        + `<title>${esc(label)}, ${esc(String(years[i]))}: ${esc(pct(v))} of picks</title></circle>`;
+    });
+    s += '</g>';
+  }
+  return s + '</svg>';
 }
 
 // academic year (Aug 1 to Jun 1) starting year for a timestamp; Jun/Jul counts as the year just ended
@@ -68,7 +99,7 @@ function fit(points, from) {
 // attendance over time, data sorted by startAt. the layers carry s-raw, s-avg, s-whole and s-year
 // classes for the page toggles, and 'academic' fits the yearly lines to Aug through May. compact is the
 // phone version, with a bigger font and the legend stacked so nothing runs off the edge
-export function line(data, { width = 900, height = 260, period = 'calendar', compact = false } = {}) {
+export function line(data, { width = 900, height = 360, period = 'calendar', compact = false } = {}) {
   const padL = compact ? 34 : 44, padB = 26, padT = compact ? 62 : 56, padR = 10;
   const xs = data.map((d) => d.startAt), ys = data.map((d) => d.attendees);
   const x0 = Math.min(...xs), x1 = Math.max(...xs), y1 = Math.max(...ys);
@@ -83,6 +114,19 @@ export function line(data, { width = 900, height = 260, period = 'calendar', com
     const v = Math.round((y1 * g) / 4);
     s += `<line x1="${padL}" y1="${Y(v)}" x2="${width - padR}" y2="${Y(v)}" stroke="#ddd"/><text x="4" y="${Y(v) + 4}" fill="#666">${v}</text>`;
   }
+  // on a school-year chart each academic year gets a soft band and a short boundary tick, so Aug to Jul
+  // reads as one block without a line cutting the whole chart
+  if (period === 'academic') {
+    s += '<g class="acad">';
+    const a0 = academicStartYear(x0), a1 = academicStartYear(x1);
+    for (let y = a0; y <= a1; y++) {
+      const from = Math.max(x0, Date.UTC(y, 7, 1) / 1000), to = Math.min(x1, Date.UTC(y + 1, 7, 1) / 1000);
+      if (to <= from) continue;
+      if ((y - a0) % 2 === 0) s += `<rect x="${X(from).toFixed(1)}" y="${padT}" width="${(X(to) - X(from)).toFixed(1)}" height="${height - padT - padB}" fill="rgba(76,120,168,0.07)"/>`;
+      s += `<line x1="${X(from).toFixed(1)}" y1="${(height - padB - 12).toFixed(1)}" x2="${X(from).toFixed(1)}" y2="${height - padB}" stroke="#888" stroke-width="2"/>`;
+    }
+    s += '</g>';
+  }
   // quarterly grid: years labelled, Jul dashed, other quarters dotted
   const y0 = new Date(x0 * 1000).getUTCFullYear(), y1y = new Date(x1 * 1000).getUTCFullYear();
   for (let y = y0; y <= y1y; y++) {
@@ -95,6 +139,9 @@ export function line(data, { width = 900, height = 260, period = 'calendar', com
       else s += `${grid} stroke="#e3e3e3" stroke-dasharray="1,3"/>`;
     }
   }
+  // the layers share one clip so the page's Play can reveal them left to right. at full width it shows everything
+  const reveal = `reveal-${period}-${compact ? 'narrow' : 'wide'}`;
+  s += `<clipPath id="${reveal}"><rect x="0" y="0" width="${width}" height="${height}"/></clipPath><g clip-path="url(#${reveal})">`;
   // raw attendance + max marker, grouped for toggling
   const rawPts = data.map((d) => `${X(d.startAt).toFixed(1)},${Y(d.attendees).toFixed(1)}`).join(' ');
   const m = data.reduce((a, b) => (b.attendees > a.attendees ? b : a));
@@ -150,7 +197,7 @@ export function line(data, { width = 900, height = 260, period = 'calendar', com
     s += `<polygon points="${X1},${(ya - 6).toFixed(1)} ${(X(sx) - 5).toFixed(1)},${(ya + 4).toFixed(1)} ${(X(sx) + 5).toFixed(1)},${(ya + 4).toFixed(1)}" fill="#2ca02a"/>`;
     s += `<polygon points="${X2},${(yb - 6).toFixed(1)} ${(X(ex) - 5).toFixed(1)},${(yb + 4).toFixed(1)} ${(X(ex) + 5).toFixed(1)},${(yb + 4).toFixed(1)}" fill="#2ca02a"/>`;
   }
-  s += '</g>';
+  s += '</g></g>';
   if (compact) {
     const mid = Math.round(width / 2);
     s += `<text x="4" y="14" fill="#4c78a8">— attendance</text><text x="${mid}" y="14" fill="#f28e2b">- - ${W}-tournament avg</text>`;

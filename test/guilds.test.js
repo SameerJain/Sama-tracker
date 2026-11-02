@@ -118,10 +118,15 @@ test('switching to multi-server keeps the saved bot channel instead of the old e
 
 test('keys nothing reads anymore come out of old files, root and servers alike', () => {
   const threads = [{ id: 'thread-1', at: 1 }];
-  const cleaned = cleanState({ matchmakingThreads: threads, guilds: { old: { matchmakingThreads: threads, matchmaking: { melee: 'role' } } } });
+  const cleaned = cleanState({
+    matchmakingThreads: threads, messages: { commandChannels: ['bots'] },
+    guilds: { old: { matchmakingThreads: threads, matchmaking: { melee: 'role' }, messages: { commandChannels: ['bots'] } } },
+  });
   assert.equal(cleaned.matchmakingThreads, undefined);
   assert.equal(cleaned.guilds.old.matchmakingThreads, undefined);
   assert.deepEqual(cleaned.guilds.old.matchmaking, { melee: 'role' });
+  assert.equal(cleaned.messages?.commandChannels, undefined);
+  assert.equal(cleaned.guilds.old.messages?.commandChannels, undefined);
 });
 
 test('global commands only work in a server, never in a DM with the bot', () => {

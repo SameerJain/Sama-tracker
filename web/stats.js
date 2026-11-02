@@ -2,8 +2,9 @@
 
 // tournament ids both entered, newest first (tmap gives each id its date)
 export function sharedEvents(a, b, tmap) {
-  const inB = new Set(b);
-  return a.filter((t) => inB.has(t)).sort((x, y) => String(tmap[y]?.d ?? '').localeCompare(String(tmap[x]?.d ?? '')));
+  const inB = new Set(b.map(String));
+  return [...new Map(a.filter((t) => inB.has(String(t))).map((t) => [String(t), t])).values()]
+    .sort((x, y) => String(tmap[y]?.d ?? '').localeCompare(String(tmap[x]?.d ?? '')));
 }
 
 // ultimate finals where the two met. event rows are { t, w, r } (ids, null
@@ -12,8 +13,8 @@ export function finalsBetween(aId, bId, events) {
   return events.filter((e) => (e.w === aId && e.r === bId) || (e.w === bId && e.r === aId));
 }
 
-// latest titles for one player, newest first, capped
-export function recentTitles(id, events, n = 5) {
+// latest tournament wins for one player, newest first, capped
+export function recentWins(id, events, n = 5) {
   return events.filter((e) => e.w === id).slice(-n).reverse();
 }
 

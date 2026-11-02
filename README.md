@@ -46,7 +46,7 @@ Player pickers start with the last 5 people you picked. Once you type, names tha
 
 | Command | What it does |
 | --- | --- |
-| `/track add` | Post your placements, wherever you play. Leave out `profile` to find your start.gg by its Discord, or give your own link. TOs can add anyone with `profile:<link or ID>`, or pick a server member from the list with `user:@someone`, found by the Discord on their start.gg the way `/profile` finds people. Set results and stream alerts start off. |
+| `/track add` | Post your placements, wherever you play. Leave out `profile` to find yours by its Discord like `/link`, or give your own link. TOs can add anyone with `profile:<link or ID>`, or pick a server member from the list with `user:@someone`, found by the Discord on their start.gg the way `/profile` finds people. Set results and stream alerts start off. |
 | `/track remove` | Stop tracking yourself, or anyone with `player:` if you're a TO. Asks first, then an **Undo** button puts them back with all their settings for a minute. |
 | `/track list` | Tracked players, who has set results or stream alerts on, and the tracked tournaments. |
 | `/track posts sets:<on or off> stream:<on or off>` | Your set results and stream alerts. Leave both out to see them. A TO can change anyone's with `player:<name>`, or everyone's with `player:all`, which asks first for `sets:off` unless it's already off for everyone. Anyone can look at anyone's. Sets finished before results go on aren't posted. |
@@ -108,13 +108,13 @@ The bot makes each role the first time someone asks for it, with no permissions 
 | --- | --- | --- |
 | `/stats [user:<member>]` | Recent record, placements and biggest upset. | Lifetime results, opponents and seed performance. |
 | `/doubles [user:<member>]` | Recent 2v2 record, top partners, best finish, biggest upset and latest events. | Up to 600 doubles sets: every partner's record and best finish together, teams played and lost to most, seeds, close sets and best finishes. |
-| `/h2h opponent:<name or link/ID>` | Overall record, last 10 meetings and one-line predicted odds. | Every meeting, splits, streaks and the same one-line odds. |
-| `/predict opponent:<name or link/ID>` | Estimated odds of winning, and why. | The full breakdown: how much each part counts, with bars, model numbers and how sure the odds are. |
-| `/scout opponent:<player or link/ID>` | Any opponent's form, how often they win game 3 and game 5 in Ultimate, characters, toughest opponents and worst matchups, plus your head-to-head. | More history, habits, game 3 and game 5 win rates in every game, stages and your odds. |
+| `/h2h opponent:<name or link/ID> [user:<member>]` | Overall record, last 10 meetings and one-line predicted odds. | Every meeting, splits, streaks and the same one-line odds. |
+| `/predict opponent:<name or link/ID> [user:<member>]` | Estimated odds of winning, and why. | The full breakdown: how much each part counts, with bars, model numbers and how sure the odds are. |
+| `/scout opponent:<player or link/ID> [user:<member>]` | Any opponent's form, how often they win game 3 and game 5 in Ultimate, characters, toughest opponents and worst matchups, plus your head-to-head. | More history, habits, game 3 and game 5 win rates in every game, stages and your odds. |
 | `/progress [user:<member>]` | Last 30 days against the previous 30, with changes in win rates and placements. | More detail on each period, a 6-month trend and a win-rate graph. |
 | `/characters [user:<member>]` | Reported characters in Ultimate or Melee. | More history, and other games with reported characters. |
 
-Add `player:` to look up someone else, like `/h2h opponent:Sparg0 player:Leo`. `/scout` always compares the opponent with you. For `/stats`, `/progress`, `/characters`, `/doubles`, `/recent`, `/upcoming` and `/run`, `user:` opens Discord's member picker with usernames, avatars and status. Use it instead of `player:` after the member has used `/link` or been added with `/track add`. Any `player:` or `opponent:` also takes a start.gg profile link or ID, like `start.gg/user/f64a83c8`, so you can look up someone nobody tracked or linked. That only looks them up and doesn't track them. A pasted link or ID that matches no name shows up in the list as a start.gg lookup. A name that matches nobody gets the closest tracked or linked one suggested right away.
+Add `player:` to look up someone else, like `/h2h opponent:Sparg0 player:Leo`. `/scout` always compares the opponent with you. For `/stats`, `/progress`, `/characters`, `/doubles`, `/recent`, `/upcoming` and `/run`, `user:` opens Discord's member picker with usernames, avatars and status. Use it instead of `player:` after the member has used `/link` or been added with `/track add`. For `/h2h`, `/predict` and `/scout`, `user:` picks the opponent the same way instead of `opponent:`, picking either one but not both. Any `player:` or `opponent:` also takes a start.gg profile link or ID, like `start.gg/user/f64a83c8`, so you can look up someone nobody tracked or linked. That only looks them up and doesn't track them. A pasted link or ID that matches no name shows up in the list as a start.gg lookup. A name that matches nobody gets the closest tracked or linked one suggested right away.
 
 `/h2h` runs the same prediction as `/predict` but keeps it to one line, even with `verbose:True`. Both give Ultimate odds unless `melee:True`, even for two players who mostly play Melee, and say so when one of them has never played that game. Run `/predict` for the reasoning behind the odds, and add `verbose:True` for the full breakdown with bars and model numbers. `/scout` always compares the opponent with you, replies privately, and needs you tracked or linked, with Discord connected on start.gg.
 
@@ -199,11 +199,20 @@ Connect Discord on start.gg so the bot recognizes your registration and skips yo
 | `/help` | Short command list. `verbose:True` lists every command with the details. |
 | `/t-o settings` | Every server setting in one command: automatic posts, threads, set colors, Discord event length, weekly recap schedule, language, the one bot channel for replies and automatic posts. Settings replies are private and work anywhere. Anyone can view them; only TOs can change them. |
 | `/status` | Uptime, when the latest version was deployed plus its message, the last start.gg and Slippi checks, how many players and tournaments are tracked, requests waiting on start.gg, whether start.gg is down right now, any downtime before the last start, why a post last missed its thread, and a link to the GitHub repo. A copy run on another computer also shows that computer's name. |
-| `/profile` | Use `/track add` or `/link` with a start.gg profile link first. Then pick a server member with `user:` or a tracked or linked player with `player:`. Leave both blank for yourself. |
+| `/profile` | Someone's start.gg profile. They need `/track add` or `/link` with their profile link first. Then pick a server member with `user:` or a tracked or linked player with `player:`. Leave both blank for yourself. |
 | `/data` | Links to [Samatracker](https://samatracker.vercel.app), the web companion with cached player lookup, recent results and Slippi ranks, and both series data pages: the [Monday Night SmashBall data page](https://monday-night-smashball.vercel.app) and the [University at Buffalo Smash history and data page](https://ub-smash.vercel.app), with every tournament's attendance, winners, who came to the most nights, counting Ultimate and Melee, and characters. |
 | `/socials` | Saved streams and social links. |
 | `/socials_edit add name:<who> link:<url>` | Save a link. `https://` is optional, and links with the same name share a line. |
 | `/socials_edit remove link:<url>` | Remove a saved link. |
+
+The data pages share account consolidation and singles top-8 totals with Samatracker.
+Doubles have separate team and partner-win records for Ultimate and Melee; attendance
+counts each person once per date. UB offers off-weeks-only views. Overview boxes and
+placement counts open source lists, and character popups name the players with
+start.gg profiles where available. Links open a new tab, except same-page menu anchors.
+Global-history upsets use only pre-set cached results, with evaluated coverage shown;
+the cache is partial, not all of start.gg. MNSB is the Buffalo city local, and UB means
+the University at Buffalo.
 
 `/profile` checks the Discord connected on start.gg against accounts the bot has already seen: tracked players, people who used `/link`, and people registered for a tournament the bot checks. With `MULTI_GUILD=true` that's in any server the bot is in, and any server's tracked tournaments, so a new server finds people another one already knows, and `/track add` and `/link` with no link find you the same way. A `/link`, or being tracked with Discord connected on start.gg, counts in every server too: leaving the player out of `/stats`, `/scout` or `/slippi rank`, H2H with me and your `/notify` pings all find you in a server you never linked in. That server's own link or tracking comes first, and `/unlink` only takes off the link in the server it runs in. It reads registration lists again at most every 10 minutes. If it can't find you, connect Discord on start.gg and run `/track add` or `/link` with your profile link first. `/track add` takes the same profile links, IDs and automatic lookup as `/link`, and TOs can also pick someone else with `user:`. To find someone else with `/profile @them`, they have to be on that list first. Or pick them from the tracked and linked list with `player:`, which needs no Discord matching.
 
@@ -283,7 +292,7 @@ Turning off two or more switches that are on, in one command, asks first, the wa
 
 Times use 24-hour `HH:MM` in the chosen timezone, with daylight saving. Settings save right away and survive restarts. A stream alert, match call or next opponent still going on posts at the next check when its type is turned back on. Anything else that came due while a type was off stays skipped after you turn it back on. Schedule changes apply to future recaps. Each player's `/track posts`, each tournament's `/t-o tournament posts` and everyone's own `/notify` pings still apply on top.
 
-Each server has one bot channel, picked with `/t-o settings channel:#channel`. Commands and automatic posts use it and its threads; a command used elsewhere gets a private reply pointing there. `/t-o settings` works privately anywhere so a TO can set or replace the channel. `/matchmaking` works elsewhere and keeps its own per-game channel settings. The old `commands_channel` and `commands_anywhere` options are removed.
+Each server has one bot channel, picked with `/t-o settings channel:#channel`. Commands and automatic posts use it and its threads; a command used elsewhere gets a private reply pointing there. `/t-o settings` works privately anywhere so a TO can set or replace the channel. `/matchmaking` works elsewhere and keeps its own per-game channel settings.
 
 ### Language
 

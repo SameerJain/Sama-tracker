@@ -6,51 +6,103 @@ Charts are static SVGs in `images/`, raw numbers in `data/` (JSON + CSV).
 ## What's inside
 
 - 80 tournaments: 49 numbered (series numbered 1–50; #13 skipped over summer 2024)
-  plus 31 off-week club nights in between them during term. The off weeks
-  count for attendance, seasonality, crowds and loyalty, but not for Ultimate
-  winners or matchups; they join the redemption ranking only where one of them
-  ran a redemption bracket that reported standings. The options at the top of
-  the page change the whole dataset:
+  plus 31 off-week club events in between them during term. Every view with off weeks
+  counts them in every card, and the numbers at the top of a page always count that view.
+  The options at the top of the page change the whole dataset:
   - `index.html`: all of UB Smash, every start.gg tournament since fall 2019, on and off
-    weeks counted in every card, with Melee-only nights in attendance and the list.
-  - `on-weeks.html`: the same, only the regular numbered nights.
-  - `royale.html`: the nights since the fall 2023 rename to Smash Royale. Winners and
-    matchups stay on weeks only in this one, and these are the numbers below.
+    weeks counted in every card, with a by-the-numbers card for the whole history.
+    Melee-only events are on the Melee page instead.
+  - `on-weeks.html`: the same, only the regular numbered events.
+  - `off-weeks.html`: the same, only off-week club events.
+  - `royale.html`: the nights since the fall 2023 rebrand and consolidation into Smash Royale, on
+    and off weeks together. These are the numbers below.
   - `royale-on-weeks.html`: just the numbered Royales.
+  - `royale-off-weeks.html`: just the off-week club events since the rebrand and consolidation.
   - `offline.html` and `offline-on-weeks.html`: all of UB Smash played in person.
-  - `online.html` and `online-on-weeks.html`: all of UB Smash played online, in 2020 and 2021.
+  - `offline-off-weeks.html`: all of UB Smash's off-week club events played in person.
+  - `online.html`: one combined archive of every UB event played online, one-offs and
+    the 2020 UB Smash Offline nights included (their own pages call them online), with no
+    separate on-week or off-week view.
   - `melee.html`: every Melee bracket at UB, on its own.
-  - `one-offs.html`: casual tournaments outside the club, which no other view counts.
+  - `one-offs.html`: casual tournaments, with no attendance charts or winner rankings.
+  - `nasb.html`: only the NASB side brackets, with their own numbers, top finishers and
+    bracket list. NASB never counts toward Ultimate or Melee stats.
   Each has its own raw numbers in a folder under `data/`.
+  All three off-weeks-only views count off weeks in every card, including winners,
+  characters, matchups and rivalries. Singles and doubles wins stay separate, with
+  each partner credited for a doubles win. Top-8 consistency, recent form and upsets
+  use singles brackets only.
+- All UB views use the blue Smash logo as their tab icon. Venue labels name the building,
+  from start.gg's address or the event's own page: Clemens Hall, Norton Hall, O'Brian Hall
+  and the Student Union. A night with nothing better than a zip says N/A.
+- The light and dark themes are dark blue for all of UB Smash, brighter blue for
+  Royale, purple for Melee, yellow for miscellaneous events and orange for NASB. The numbered-series
+  chart uses blue circles for Ultimate and purple squares for Melee.
 - UB's start.gg history starts at UB Smash Ultimate Singles Fall 2019 #6 (2019-10-30). No
-  other Smash game has run at UB on start.gg. Before the rename a numbered singles night
+  other Smash game has run at UB on start.gg. Before the rebrand and consolidation a numbered singles event
   is an on week, and doubles and house-rule nights are off weeks. `nights.json` in each
-  research folder lists every night and why.
-- Largest: Smash Royale #1 - UB Smash Club, 65 attendees, 2023-09-06.
+  research folder lists every event and why.
+- Largest Attendance: Smash Royale #1 - UB Smash Club, 65 attendees, 2023-09-06.
 - Winners merged by start.gg player id across alias/sponsor changes.
-- Nights-attended ranking from full Ultimate and Melee entrant lists plus the
-  off-week brackets, one per player per night (363 distinct players).
-- Redemption bracket ranked separately (33 events).
+- Events-attended ranking from full Ultimate and Melee entrant lists plus the
+  off-week brackets, once per person per date (Unique lifetime players: ~347, a best guess).
+  Two tournaments on one date share a night. Aliases merge by player id, saved
+  profile links or the confirmed guest ids in `series/player-aliases.json`. Guests with the
+  same name count as one person, joined to a start.gg account with that name if there is one.
+  Two real accounts with one name stay separate, since they could be two people.
+- Character cards, matchups and character history show the percentage and counts
+  of scored games with both characters reported, and the percentage of sets with
+  at least one reported character game. Unscored games stay outside the game total.
+  The over-time chart offers the full Ultimate roster, searchable selections and
+  a display cap from one character to the whole roster.
+- First tournament wins exclude redemption brackets, including their win totals.
+  Timeline playback has a speed control, shows the top 5 winners per game and keeps cumulative
+  brackets, nights, Unique lifetime players, recorded sets and games played.
+- The attendance chart shows every event by default, with an optional Play and speed control.
+- Redemption bracket, another nickname for an amateur bracket, ranked separately (33 events).
 - Page also has rivalries from every singles set (a switch narrows them
-  to sets with characters reported, and an Include off weeks toggle adds the
-  off-week nights' singles brackets on top of either), top-4 consistency and
+  to sets with characters reported), top-8 consistency and
   recent form, favourites and upsets, school-year retention, seasonality, character usage
-  with 95% ranges, character matchups, loyalty tiers, return rates, cumulative
+  with 95% ranges, character matchups, return rates, cumulative
   player growth and a Buffalo card for players in both series.
 
 ## Data files
 
 - `data/tournaments.json/.csv`: all 80 tournaments + winners
-- `data/standings.json`: top 4 of each event (Ultimate, Redemption, Melee)
-- `data/winners.json/.csv`: wins/podiums per player
+- `data/standings.json`: top 8 of each event (Ultimate, Redemption, Melee)
+- `data/winners.json/.csv`: singles wins and every top-8 finish per player
 - `data/matchups.json/.csv`: character vs character game records (every pair with a reported game)
 - `data/head-to-head.json/.csv`: player rivalries from every completed singles set, with games won from reported set scores
-- `data/podium-rates.json/.csv`: top-4 and title rates over nights entered
-- `data/favourites.json`: favourites, upsets, first-time champions and title spread
+- `data/top8-rates.json/.csv`: top-8 and tournament-win rates over events entered
+- `data/favourites.json`: favourites, upsets, first-time champions and tournament-win spread
 - `data/seasonality.json/.csv`: tournaments and average attendance by month of year
-- `data/retention.json/.csv`: loyalty tiers, histogram, return rates, newcomers by year, cumulative players
+- `data/retention.json/.csv`: attendance histogram, return rates, newcomers by year, cumulative players
 - `data/cross-series.json/.csv`: players entered in both series, combined events and wins
 - `data/charts-data.json`: arrays backing the charts
+
+## Sources and coverage
+
+The overview's Events, Unique lifetime players, Most wins and Largest Attendance
+boxes open their source lists. Placement counts link to their brackets. Character
+popups list the actual players, with start.gg profiles where available, and source
+tournaments. All links except same-page menu anchors open a new tab.
+
+Doubles have their own event, team and partner-win tables and
+`data/doubles.json`, and each game's page shows only that game's doubles. Team records
+stay separate from singles, while attendance counts each person once per local date. The scheduled refresh collects
+new doubles and rechecks recent results.
+
+Notable upsets rank local sets by the pregame prediction's estimated winner
+chance, lowest first, using cached start.gg singles from other tournaments as
+well as UB. Each view shows 10, and an arrow opens up to 25 when there are enough real
+upsets, meaning a pregame chance under 30%, so some views have fewer or no arrow.
+Records and head-to-heads are from before each set. The numbers
+behind each ranking are in each view's `global-upsets.json`; records include
+no results after the target set.
+
+Discovery requires a verified Buffalo/Amherst NY campus venue or a
+Buffalo-specific institution name. Online archives also accept recognized club
+names. The letters UB alone, or an organizer alone, do not identify the university.
 
 ## Rebuild
 

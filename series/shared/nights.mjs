@@ -2,7 +2,7 @@
 // both go through here, so a night saves the same whichever found it
 import fs from 'node:fs';
 import path from 'node:path';
-import { getCharGames, getEntrants, getTop4, OFFWEEK_SINGLES_RE } from './scrape.mjs';
+import { getCharGames, getEntrants, getTop8, OFFWEEK_SINGLES_RE } from './scrape.mjs';
 
 const ULTIMATE = 1386;
 const MELEE = 1;
@@ -91,7 +91,7 @@ export async function scrapeOnWeek(t, out, { anyBracket = false } = {}) {
   out.nights.push(t);
   for (const event of t.events) {
     const side = (inGame(event, ULTIMATE) && /redemption/i.test(event.name)) || inGame(event, MELEE);
-    if (event === main || (side && event.numEntrants >= STANDINGS_MIN_ENTRANTS)) out.standings.push(standingsRow(t, event, await getTop4(event.id)));
+    if (event === main || (side && event.numEntrants >= STANDINGS_MIN_ENTRANTS)) out.standings.push(standingsRow(t, event, await getTop8(event.id)));
   }
   out.attendance.push({ eventId: main.id, tournamentId: t.id, entrants: await getEntrants(main.id) });
   out.chars.push(await charRow(t, main));
@@ -112,13 +112,13 @@ export async function scrapeOffWeek(t, out) {
   for (const event of counted) {
     entrants.push(...await getEntrants(event.id));
     if (/redemption/i.test(event.name)) {
-      const top = await getTop4(event.id);
+      const top = await getTop8(event.id);
       if (top.length) out.standings.push(standingsRow(t, event, top));
     }
     if (OFFWEEK_SINGLES_RE.test(event.name) && !HOUSE_RULES_RE.test(event.name)) out.offChars.push(await charRow(t, event));
   }
   const main = offWeekMain(events);
-  if (main) out.offStandings.push(standingsRow(t, main, await getTop4(main.id)));
+  if (main) out.offStandings.push(standingsRow(t, main, await getTop8(main.id)));
   out.offNights.push(night);
   out.offAttendance.push({ tournamentId: t.id, eventIds: counted.map((event) => event.id), events: counted.map((event) => event.name), entrants, meleeCheckedAt: Math.floor(Date.now() / 1000) });
   await addMelee(t, events, out);
@@ -131,7 +131,7 @@ export async function scrapeMeleeNight(t, out) {
   if (!brackets.length) return false;
   out.nights.push(t);
   for (const event of brackets) {
-    out.standings.push(standingsRow(t, event, await getTop4(event.id)));
+    out.standings.push(standingsRow(t, event, await getTop8(event.id)));
     out.melee.push({ eventId: event.id, tournamentId: t.id, entrants: await getEntrants(event.id) });
   }
   out.chars.push(await charRow(t, biggest(brackets)));

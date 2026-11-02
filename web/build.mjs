@@ -1,44 +1,44 @@
-// bundles the series pages' data into the one file the web hub reads. it only reads what the series
-// builds wrote, so the hub needs no token and works as a plain static page
+// bundles saved series research into the one file the web hub reads.
+// the hub needs no token and works as a plain static page
 // usage: node web/build.mjs (series/build-all.mjs runs it too)
-import { copyFileSync, readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { copyFileSync, readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { charCounts, crossSeries, headToHeadSets, nightsAttended } from '../series/shared/compute.mjs';
-
-// every ultimate singles bracket is this in the builder (series/shared/site.mjs)
-const MAIN_RE = /ultimate singles|^smash ultimate$/i;
+import { charCounts, crossSeries, headToHeadSets, isDoubles } from '../series/shared/compute.mjs';
+import { loadPlayerIdentities } from '../series/shared/players.mjs';
+import { loadSeriesPlayers } from '../series/shared/player-data.mjs';
+import { loadSeriesDoubles, doublesCard } from '../series/shared/doubles.mjs';
+import { rankGlobalUpsets } from '../series/shared/global-upsets.mjs';
+import { upsetTable } from '../series/shared/upset-card.mjs';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const REG = JSON.parse(readFileSync(path.join(ROOT, 'series', 'series.json'), 'utf8'));
 
-const readJson = (f, fb) => { try { return JSON.parse(readFileSync(f, 'utf8')); } catch { return fb; } };
-
 // union of every player id across every series, with per-series events + wins.
-// winners.json has aliases, attendance.json has events entered; longest tag wins
+// winners carry aliases, attendance carries nights entered; longest tag wins
 export function unifyPlayers(seriesData) {
   const byId = {};
   for (const s of seriesData) {
     const wins = Object.fromEntries((s.winners ?? []).map((w) => [w.id, w]));
     for (const p of s.entered ?? []) {
       if (String(p.id).startsWith('name:')) continue;
-      byId[p.id] ??= { id: p.id, tag: p.tag, per: {}, totalEvents: 0, totalWins: 0, totalPodiums: 0 };
+      byId[p.id] ??= { id: p.id, tag: p.tag, per: {}, totalEvents: 0, totalWins: 0, totalTop8: 0 };
       const row = byId[p.id];
       const w = wins[p.id];
       const tag = [p.tag, w?.tag].filter(Boolean).sort((a, b) => b.length - a.length)[0];
       if (tag && tag.length > row.tag.length) row.tag = tag;
-      row.per[s.slug] = { events: p.events, wins: w?.wins ?? 0, podiums: w?.podiums ?? 0 };
+      row.per[s.slug] = { events: p.events, wins: w?.wins ?? 0, top8: w?.top8 ?? 0 };
       row.totalEvents += p.events;
       row.totalWins += w?.wins ?? 0;
-      row.totalPodiums += w?.podiums ?? 0;
+      row.totalTop8 += w?.top8 ?? 0;
     }
     // winners who never appear in an entrant list still join the index
     for (const w of s.winners ?? []) {
-      if (String(w.id).startsWith('name:') || byId[w.id]) continue;
-      byId[w.id] = {
-        id: w.id, tag: w.tag, per: { [s.slug]: { events: 0, wins: w.wins, podiums: w.podiums } },
-        totalEvents: 0, totalWins: w.wins, totalPodiums: w.podiums,
-      };
+      if (String(w.id).startsWith('name:') || byId[w.id]?.per[s.slug]) continue;
+      const row = byId[w.id] ??= { id: w.id, tag: w.tag, per: {}, totalEvents: 0, totalWins: 0, totalTop8: 0 };
+      row.per[s.slug] = { events: 0, wins: w.wins, top8: w.top8 ?? 0 };
+      row.totalWins += w.wins;
+      row.totalTop8 += w.top8 ?? 0;
     }
   }
   return Object.values(byId).sort((a, b) => b.totalEvents - a.totalEvents || b.totalWins - a.totalWins || a.tag.localeCompare(b.tag));
@@ -51,90 +51,99 @@ function copyFromBot() {
   mkdirSync(path.join(lib, 'ranks'), { recursive: true });
   copyFileSync(path.join(ROOT, 'src', 'format.js'), path.join(lib, 'format.js'));
   copyFileSync(path.join(ROOT, 'src', 'slippi', 'shared.js'), path.join(lib, 'slippi.js'));
+  copyFileSync(path.join(ROOT, 'series/shared/browser-links.mjs'), path.join(lib, 'browser-links.js'));
   const ranks = path.join(ROOT, 'src', 'assets', 'ranks');
   for (const file of readdirSync(ranks)) copyFileSync(path.join(ranks, file), path.join(lib, 'ranks', file));
   copyFileSync(path.join(ROOT, 'src', 'assets', 'slippi.png'), path.join(lib, 'slippi.png'));
 }
 
-export function buildHub() {
-  copyFromBot();
-  const out = path.join(ROOT, 'web', 'data');
-  mkdirSync(out, { recursive: true });
+// pure assembly lets tests exercise the real bundle without writing a build
+export function hubBundle(entries, { folded = new Map(), profiles = {}, built = new Date().toISOString().slice(0, 10) } = {}) {
+  const foldId = (id) => (id == null ? id : folded.get(String(id)) ?? id);
   const series = [];
   const seriesData = [];
   const tids = {}; // player id -> set of tournament ids they entered
-  const meta = {}; // player id -> podiums, dates, aliases, signature character
+  const meta = {}; // player id -> placements, dates, aliases, signature character
   const charGames = []; // every reported game with player ids, for top characters
   const setRows = []; // every finished ultimate singles set, all series, for head-to-head records
   const finals = []; // ultimate finals { t, w, r }, all series, oldest first
   const tmap = {}; // tournament id -> compact { d, n, u }
   const dateOf = {};
+  const placements = {}, charPlayers = {}, charSources = {};
+  const eventSlugs = {}; // event id -> [event slug, tournament id], for set links
   const track = (pid, tid) => {
     if (String(pid).startsWith('name:')) return;
-    (tids[pid] ??= new Set()).add(tid);
+    (tids[pid] ??= new Set()).add(String(tid));
   };
-  for (const [slug, reg] of Object.entries(REG)) {
-    const dir = path.join(ROOT, reg.outDir, 'data');
-    const tournaments = readJson(path.join(dir, 'tournaments.json'), []);
-    const winners = readJson(path.join(dir, 'winners.json'), []);
-    const attendance = readJson(path.join(dir, 'attendance.json'), []);
-    const retention = readJson(path.join(dir, 'retention.json'), {});
+  for (const { slug, reg, data } of entries) {
+    const { tournaments, winners, attendance, retention, tournamentRows, standings, charRows } = data;
     for (const t of tournaments) {
       tmap[t.id] = { d: t.date, n: t.name, u: t.url };
       dateOf[t.id] = t.startAt ?? 0;
     }
-    // per-tournament entrant lists live in the research scrape, not the viewer
-    // data. one entry per player per night, melee included, the same way the viewer counts it
-    const rdir = path.join(ROOT, reg.researchDir);
-    const entrantRows = nightsAttended(
-      [...readJson(path.join(rdir, 'attendance-ultimate.json'), []), ...readJson(path.join(rdir, 'attendance-offweek.json'), [])],
-      readJson(path.join(rdir, 'attendance-melee.json'), []),
-    );
-    for (const row of entrantRows) {
-      const seen = new Set();
+    Object.assign(eventSlugs, data.eventSlugs);
+    for (const row of tournamentRows) {
       for (const e of row.entrants) for (const p of e.players ?? []) {
         const pid = p.id != null ? String(p.id) : 'name:' + (e.name ?? p.tag);
-        if (seen.has(pid)) continue;
-        seen.add(pid);
         track(pid, row.tournamentId);
+        const m = meta[pid] ??= { seconds: 0, thirds: 0, fourths: 0, fifths: 0, sevenths: 0, first: null, last: null, aliases: [] };
+        m.aliases = [...new Set([...m.aliases, ...[p.tag, e.players.length === 1 ? e.name : null].filter(Boolean)])];
       }
     }
-    // ultimate finals: winner and runner-up ids for the H2H card. series with
-    // side brackets ship a winners-only file, so fall back to the full one
-    const standingsFile = existsSync(path.join(dir, 'standings-ultimate.json')) ? 'standings-ultimate.json' : 'standings.json';
-    for (const s of readJson(path.join(dir, standingsFile), [])) {
-      if (!MAIN_RE.test(s.eventName ?? '')) continue;
+    // singles finals only, including an off week's actual singles bracket
+    for (const s of standings) {
+      if (isDoubles(s)) continue;
+      for (const p of s.standings) for (const player of p.players ?? []) {
+        if (player.id == null || p.placement > 8) continue;
+        const pid = String(foldId(player.id));
+        (placements[pid] ??= []).push({ t: s.tournamentId, e: s.eventId, p: p.placement, u: s.eventSlug ? 'https://www.start.gg/' + s.eventSlug : tmap[s.tournamentId]?.u, d: tmap[s.tournamentId]?.d, n: s.eventName, s: slug });
+      }
+      if (isDoubles(s) || !/ultimate:? singles|off week singles|^smash ultimate$/i.test(s.eventName ?? '')) continue;
       const at = (place) => {
         const row = s.standings.find((x) => x.placement === place);
         const id = row?.players[0]?.id;
-        return id != null ? String(id) : null;
+        return id != null ? foldId(String(id)) : null;
       };
       finals.push({ t: s.tournamentId, w: at(1), r: at(2) });
     }
-    // character games carry both sides' player ids, so top characters are free
-    try {
-      const jl = readFileSync(path.join(rdir, 'chars-by-event.jsonl'), 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l));
-      for (const r of jl) for (const g of r.games ?? []) charGames.push(g);
-      // the same scrape has every set's winner and score, character reported or not
-      for (const r of jl) if (r.game === 'Ultimate') for (const s of r.sets ?? []) setRows.push({ ...s, startAt: r.startAt });
-    } catch {}
-    for (const w of winners) {
-      meta[String(w.id)] = {
-        seconds: w.seconds ?? 0, thirds: w.thirds ?? 0, fourths: w.fourths ?? 0,
-        first: w.first ?? null, last: w.last ?? null, aliases: (w.aliases ?? [w.tag]).slice(0, 5),
-        sig: w.mostUsedCharacter?.name ?? null,
-      };
+    for (const r of charRows) {
+      if (isDoubles(r)) continue;
+      charGames.push(...r.games);
+      setRows.push(...r.sets.map((s) => ({ ...s, startAt: r.startAt, tournamentId: r.tournamentId, eventId: r.eventId })));
+      for (const g of r.games) {
+        if (!g.wChar || !g.lChar) continue;
+        for (const [name, players] of [[g.wChar, g.wPlayers], [g.lChar, g.lPlayers]]) {
+          for (const p of players ?? []) (charPlayers[name] ??= new Set()).add(String(foldId(p.id)));
+          (charSources[name] ??= new Set()).add(String(r.tournamentId));
+        }
+      }
     }
+    for (const w of winners) {
+      const m = meta[String(w.id)] ??= { seconds: 0, thirds: 0, fourths: 0, fifths: 0, sevenths: 0, first: null, last: null, aliases: [] };
+      m.seconds += w.seconds ?? 0;
+      m.thirds += w.thirds ?? 0;
+      m.fourths += w.fourths ?? 0;
+      m.fifths += w.fifths ?? 0;
+      m.sevenths += w.sevenths ?? 0;
+      if (w.first && (!m.first || w.first < m.first)) m.first = w.first;
+      if (w.last && (!m.last || w.last > m.last)) m.last = w.last;
+      m.aliases = [...new Set([...m.aliases, ...(w.aliases ?? [w.tag])])];
+    }
+    // the viewer already counted each canonical id once per night
     seriesData.push({
       slug,
       entered: attendance.map((p) => ({ id: String(p.id), tag: p.tag, events: p.eventsEntered, names: [p.tag] })),
-      winners: winners.map((w) => ({ id: String(w.id), tag: w.tag, wins: w.wins, podiums: w.podiums, names: w.aliases ?? [w.tag] })),
+      winners: winners.map((w) => ({ id: String(w.id), tag: w.tag, wins: w.wins, top8: w.top8, names: w.aliases ?? [w.tag] })),
     });
     series.push({
       slug, name: reg.name, short: reg.short ?? reg.name, url: reg.url ?? null,
       tournaments: tournaments.length,
       distinctPlayers: retention.distinctPlayers ?? null,
-      topWinners: winners.slice(0, 10).map((w) => ({ tag: w.tag, wins: w.wins, podiums: w.podiums })),
+      playerIds: attendance.map((p) => String(p.id)), tids: tournaments.map((t) => String(t.id)),
+      nights: data.crowds?.length ?? tournaments.length,
+      largest: [...(data.crowds ?? tournaments)].sort((a, b) => (b.numAttendees ?? b.attendees) - (a.numAttendees ?? a.attendees))[0] ?? null,
+      topWinners: winners.slice(0, 10).map((w) => ({ id: w.id, tag: w.tag, wins: w.wins, top8: w.top8, seconds: w.seconds, thirds: w.thirds, fourths: w.fourths, fifths: w.fifths, sevenths: w.sevenths })),
+      doubles: data.doubles ?? null, upsets: data.upsets ?? null,
       recent: [...tournaments].slice(-8).reverse().map((t) => ({
         date: t.date, name: t.name, url: t.url, attendees: t.attendees,
         winner: t.winner?.tag ?? t.ultimateWinner?.tag ?? null,
@@ -143,6 +152,28 @@ export function buildHub() {
   }
   // each player's top three, where the series pages only show one
   const charUse = charCounts(charGames);
+  const reports = new Map();
+  for (const g of charGames) {
+    if (g.dq || !g.wChar || !g.lChar || g.setId == null) continue;
+    if (!reports.has(String(g.setId))) reports.set(String(g.setId), new Map());
+    const byPlayer = reports.get(String(g.setId));
+    for (const id of new Set([...(g.wPlayers ?? []), ...(g.lPlayers ?? [])].map((p) => String(p.id)))) byPlayer.set(id, (byPlayer.get(id) ?? 0) + 1);
+  }
+  const playerCoverage = new Map(), seenSets = new Set();
+  for (const s of setRows) {
+    if (s.dq || isDoubles(s) || seenSets.has(String(s.id))) continue;
+    seenSets.add(String(s.id));
+    const scored = Number.isInteger(s.wScore) && Number.isInteger(s.lScore) && s.wScore >= 0 && s.lScore >= 0;
+    for (const id of new Set([...(s.wPlayers ?? []), ...(s.lPlayers ?? [])].map((p) => String(p.id)))) {
+      const c = playerCoverage.get(id) ?? { sets: 0, reportedSets: 0, games: 0, reportedGames: 0, sampleGames: 0 };
+      c.sets++;
+      const reported = reports.get(String(s.id))?.get(id) ?? 0;
+      c.sampleGames += reported;
+      if (reported) c.reportedSets++;
+      if (scored) { c.games += s.wScore + s.lScore; c.reportedGames += Math.min(reported, s.wScore + s.lScore); }
+      playerCoverage.set(id, c);
+    }
+  }
   const topCharsOf = (pid) => Object.entries(charUse[pid] ?? {})
     .map(([name, games]) => ({ n: name, g: games }))
     .sort((a, b) => b.g - a.g || a.n.localeCompare(b.n)).slice(0, 3);
@@ -151,10 +182,12 @@ export function buildHub() {
     const myTids = [...(tids[p.id] ?? [])].sort((a, b) => (dateOf[a] ?? 0) - (dateOf[b] ?? 0));
     return {
       id: p.id, tag: p.tag, aliases: m.aliases ?? [p.tag], per: p.per,
-      totalEvents: p.totalEvents, totalWins: p.totalWins, totalPodiums: p.totalPodiums,
-      seconds: m.seconds ?? 0, thirds: m.thirds ?? 0, fourths: m.fourths ?? 0,
-      first: m.first ?? null, last: m.last ?? null, sig: m.sig ?? null,
-      topChars: topCharsOf(p.id), tids: myTids,
+      totalEvents: p.totalEvents, totalWins: p.totalWins, totalTop8: p.totalTop8,
+      seconds: m.seconds ?? 0, thirds: m.thirds ?? 0, fourths: m.fourths ?? 0, fifths: m.fifths ?? 0, sevenths: m.sevenths ?? 0,
+      first: tmap[myTids[0]]?.d ?? m.first ?? null, last: tmap[myTids.at(-1)]?.d ?? m.last ?? null, sig: topCharsOf(p.id)[0]?.n ?? null,
+      topChars: topCharsOf(p.id), characterCoverage: playerCoverage.get(p.id) ?? null, tids: myTids,
+      profile: profiles[p.id] ?? Object.keys(profiles).filter((id) => String(foldId(id)) === String(p.id)).map((id) => profiles[id]).find(Boolean) ?? null,
+      placements: placements[p.id] ?? [],
     };
   });
   finals.sort((a, b) => (dateOf[a.t] ?? 0) - (dateOf[b.t] ?? 0));
@@ -162,6 +195,12 @@ export function buildHub() {
   // keyed by both ids, lower first, as [lower's sets, higher's sets, lower's games, higher's games,
   // sets with a score, last met]. compact, since every pair that ever played is in it
   const h2h = {};
+  const h2hSources = {};
+  for (const s of setRows) {
+    if (s.dq || isDoubles(s) || s.wPlayers?.length !== 1 || s.lPlayers?.length !== 1) continue;
+    const ids = [s.wPlayers[0].id, s.lPlayers[0].id].map(String).sort();
+    (h2hSources[ids.join('|')] ??= new Map()).set(String(s.id), s.eventId);
+  }
   for (const r of headToHeadSets(setRows)) {
     const flip = r.b.id < r.a.id;
     const [lo, hi] = flip ? [r.b, r.a] : [r.a, r.b];
@@ -169,17 +208,48 @@ export function buildHub() {
     h2h[`${lo.id}|${hi.id}`] = [loSets, hiSets, loGames, hiGames, r.scoredSets, r.last ? new Date(r.last * 1000).toISOString().slice(0, 10) : null];
   }
   const bundle = {
-    built: new Date().toISOString().slice(0, 10),
+    built,
     series,
     players,
-    bothSeries: both.slice(0, 50).map((r) => ({ tag: r.tag, totalEvents: r.totalEvents, totalWins: r.totalWins })),
+    bothSeries: both.slice(0, 50).map((r) => ({ id: r.id, tag: r.tag, totalEvents: r.totalEvents, totalWins: r.totalWins })),
     events: finals,
     tmap,
     h2h,
+    // [set id, event id] per set. a set's page only opens under its event's path, so eventSlugs has those
+    h2hSources: Object.fromEntries(Object.entries(h2hSources).map(([key, sets]) => [key, [...sets]])),
+    eventSlugs,
+    aliases: Object.fromEntries(folded),
+    characterPlayers: Object.fromEntries(Object.entries(charPlayers).map(([name, ids]) => [name, [...ids]])),
+    characterSources: Object.fromEntries(Object.entries(charSources).map(([name, ids]) => [name, [...ids]])),
   };
+  return bundle;
+}
+
+export function buildHub() {
+  const { folded, guessed, profiles: everyProfile, mainProfiles } = loadPlayerIdentities();
+  // a merged person links to the account they use most, like on the series pages
+  const profiles = { ...everyProfile, ...Object.fromEntries(mainProfiles) };
+  const historyFile = path.join(ROOT, 'research_notes/global-player-history.json');
+  const history = (() => { try { return JSON.parse(readFileSync(historyFile, 'utf8')); } catch (err) { if (err.code === 'ENOENT') return null; throw err; } })();
+  const entries = Object.entries(REG).map(([slug, reg]) => {
+    const dir = path.join(ROOT, reg.researchDir);
+    const data = loadSeriesPlayers(dir, { folded });
+    data.doubles = doublesCard(loadSeriesDoubles(dir, { folded })).replace('id="doubles"', `id="doubles-${slug}"`);
+    const profileLink = (id, tag) => {
+      const safe = String(tag ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+      return profiles[id] ? `<a href="https://www.start.gg/${profiles[id]}">${safe}</a>` : safe;
+    };
+    const setUrl = (eventId, setId) => (data.eventSlugs[eventId] ? `https://www.start.gg/${data.eventSlugs[eventId][0]}/set/${setId}` : null);
+    data.upsets = upsetTable(history ? rankGlobalUpsets(data.charRows, { ...history, aliases: Object.fromEntries(folded), guessed: [...guessed.keys()] }) : null, { nameOf: profileLink, setUrl });
+    return { slug, reg, data };
+  });
+  const bundle = hubBundle(entries, { folded, profiles });
+  copyFromBot();
+  const out = path.join(ROOT, 'web', 'data');
+  mkdirSync(out, { recursive: true });
   writeFileSync(path.join(out, 'buffalo.json'), JSON.stringify(bundle));
   console.log('hub bundle built:', path.join('web', 'data', 'buffalo.json'));
-  console.log('series', series.map((s) => `${s.slug}:${s.tournaments}`).join(' '), '| players', players.length, '| finals', finals.length, '| games', charGames.length);
+  console.log('series', bundle.series.map((s) => `${s.slug}:${s.tournaments}`).join(' '), '| players', bundle.players.length, '| finals', bundle.events.length);
   return bundle;
 }
 

@@ -1,0 +1,355 @@
+[
+  {
+    "eventId": 630438,
+    "eventName": "Nickelodeon All-stars Brawl Side Bracket!",
+    "startAt": 1633558500,
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Drip",
+        "players": [
+          {
+            "id": 1210907,
+            "tag": "Drip"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Me1251",
+        "players": [
+          {
+            "id": 1023661,
+            "tag": "Me"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "LB | DerkDurski",
+        "players": [
+          {
+            "id": 1010035,
+            "tag": "DerkDurski"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Gravity",
+        "players": [
+          {
+            "id": 1523908,
+            "tag": "Gravity"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "16bit",
+        "players": [
+          {
+            "id": 391675,
+            "tag": "16bit"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "ZTD | MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Mash OFF",
+        "players": [
+          {
+            "id": 2463456,
+            "tag": "Mash OFF"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "eventId": 632298,
+    "eventName": "Nickelodeon All-stars Brawl Side Bracket!",
+    "startAt": 1634159700,
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Drip",
+        "players": [
+          {
+            "id": 1210907,
+            "tag": "Drip"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "LB | DerkDurski",
+        "players": [
+          {
+            "id": 1010035,
+            "tag": "DerkDurski"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Me",
+        "players": [
+          {
+            "id": 1023661,
+            "tag": "Me"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "BFGC | Ludi",
+        "players": [
+          {
+            "id": 405717,
+            "tag": "Ludi"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Gravity",
+        "players": [
+          {
+            "id": 1523908,
+            "tag": "Gravity"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "flipflop",
+        "players": [
+          {
+            "id": 1393083,
+            "tag": "flipflop"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "eventId": 634830,
+    "eventName": "Nickelodeon All-stars Brawl Side Bracket!",
+    "startAt": 1634768100,
+    "standings": []
+  },
+  {
+    "eventId": 638576,
+    "eventName": "Nickelodeon All-stars Brawl Side Bracket!",
+    "startAt": 1635372900,
+    "standings": [
+      {
+        "placement": 1,
+        "name": "LB | DerkDurski",
+        "players": [
+          {
+            "id": 1010035,
+            "tag": "DerkDurski"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Gravity",
+        "players": [
+          {
+            "id": 1523908,
+            "tag": "Gravity"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Drip",
+        "players": [
+          {
+            "id": 1210907,
+            "tag": "Drip"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "716 | Corey",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TP",
+        "players": [
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "eventId": 640384,
+    "eventName": "Nickelodeon All-stars Brawl Side Bracket!",
+    "startAt": 1635977700,
+    "standings": []
+  },
+  {
+    "eventId": 645568,
+    "eventName": "Nickelodeon All-stars Brawl Side Bracket!",
+    "startAt": 1636582500,
+    "standings": []
+  },
+  {
+    "eventId": 648502,
+    "eventName": "Nickelodeon All-stars Brawl Side Bracket!",
+    "startAt": 1637187300,
+    "standings": [
+      {
+        "placement": 1,
+        "name": "LB | DerkDurski",
+        "players": [
+          {
+            "id": 1010035,
+            "tag": "DerkDurski"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Gravity",
+        "players": [
+          {
+            "id": 1523908,
+            "tag": "Gravity"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "King David",
+        "players": [
+          {
+            "id": 1075630,
+            "tag": "King David"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Crimson Jim",
+        "players": [
+          {
+            "id": 1102920,
+            "tag": "Crimson Jim"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "eventId": 655262,
+    "eventName": "Nickelodeon All-stars Brawl Side Bracket!",
+    "startAt": 1639001700,
+    "standings": [
+      {
+        "placement": 1,
+        "name": "LB | DerkDurski",
+        "players": [
+          {
+            "id": 1010035,
+            "tag": "DerkDurski"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Drip",
+        "players": [
+          {
+            "id": 1210907,
+            "tag": "Drip"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "TP",
+        "players": [
+          {
+            "id": 1512891,
+            "tag": "TP"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Gravity",
+        "players": [
+          {
+            "id": 1523908,
+            "tag": "Gravity"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 // the refresh goes through the bot's start.gg queue, so a fake fetch answers it the way it answers the bot
-const { dueNow, runSeries } = await import('../series/refresh.mjs');
+const { belongsToSeries, dueNow, runSeries } = await import('../series/refresh.mjs');
 const { setRequestGap } = await import('../src/startgg/queue.js');
 setRequestGap(0);
 const directory = mkdtempSync(join(tmpdir(), 'sama-refresh-'));
@@ -266,9 +266,9 @@ test('a series taking everything at its venues sorts each new night by what it i
   const other = (id) => ({ id, name: 'Brawlhalla 1v1', slug: `event/${id}`, numEntrants: 8, videogame: { id: 50, displayName: 'Brawlhalla' } });
   const nights = {
     1: at(1, 'Smash Royale #51', CLUB_TO), 2: at(2, 'Bull Run Melee Night'), 3: at(3, 'Engineering Society Smash Night'), 4: at(4, 'Wild New Format', CLUB_TO),
-    5: at(5, 'Dance Marathon Brawlhalla'), 6: at(6, 'Smash at Another College', 5, 'Student Union, Albany, NY'), 7: at(7, 'UB Smash Online Special', 5, ''), 8: at(8, 'Far Away Weekly', 5, '1 Main St, Albany, NY'),
+    5: at(5, 'Dance Marathon Brawlhalla'), 6: at(6, 'Smash at Another College', 5, 'Student Union, Albany, NY'), 7: at(7, 'UB Smash Online Special', 5, ''), 8: at(8, 'Far Away Weekly', 5, '1 Main St, Albany, NY'), 9: at(9, 'UB Nickelodeon Night'),
   };
-  const eventsOf = { 1: [ult(11, 'Ultimate Singles')], 2: [mel(12)], 3: [ult(13, 'Smash Tournament')], 4: [ult(14, 'Items')], 5: [other(15)], 6: [ult(16, 'Ultimate Singles')], 7: [ult(17, 'Ultimate Singles')], 8: [ult(18, 'Ultimate Singles')] };
+  const eventsOf = { 1: [ult(11, 'Ultimate Singles')], 2: [mel(12)], 3: [ult(13, 'Smash Tournament')], 4: [ult(14, 'Items')], 5: [other(15)], 6: [ult(16, 'Ultimate Singles')], 7: [ult(17, 'Ultimate Singles')], 8: [ult(18, 'Ultimate Singles')], 9: [{ id: 19, name: 'NASB', numEntrants: 8, videogame: { id: 39281, displayName: 'Nickelodeon All-Star Brawl' } }] };
   globalThis.fetch = async (_url, options) => {
     const { query, variables } = JSON.parse(options.body);
     const reply = (data) => ({ ok: true, status: 200, json: async () => ({ data }) });
@@ -289,14 +289,102 @@ test('a series taking everything at its venues sorts each new night by what it i
   const stats = await runSeries('test-series', cfg, { dryRun: false, noDeploy: true, lastRunMs: Date.now() - day * 1000 });
   const ids = (rows) => rows.map((each) => each.id);
   const main = readNights(dir);
-  // the royale, then the club's by its name and by who ran it
+  // the royale, then a recognized club name; an organizer alone proves no category
   assert.deepEqual(ids(main.nights).filter((id) => id !== 900), [1]);
-  assert.deepEqual(ids(main.offNights).sort(), [4, 7]);
+  assert.deepEqual(ids(main.offNights).sort(), [7]);
   // a melee night and another group's event, whatever it called itself or its bracket
   assert.deepEqual(ids(readNights(join(dir, 'melee')).nights), [2]);
   const oneOffs = readNights(join(dir, 'one-offs'));
-  assert.deepEqual(ids(oneOffs.nights), [3]);
-  assert.deepEqual(oneOffs.standings.map((row) => row.eventId), [13]);
+  assert.deepEqual(ids(oneOffs.nights), [3, 4]);
+  assert.deepEqual(oneOffs.standings.map((row) => row.eventId), [13, 14]);
   // brawlhalla, another college's student union and a tournament elsewhere never got in
-  assert.equal(stats.newTournaments, 5);
+  const misc = JSON.parse(readFileSync(join(dir, 'misc-tournaments.json'), 'utf8'));
+  assert.deepEqual(ids(misc), [9]);
+  assert.equal(stats.newTournaments, 6);
+});
+
+test('University at Buffalo discovery rejects other UBs, ambiguous acronyms and conflicting locations', () => {
+  const cfg = JSON.parse(readFileSync(new URL('../series/series.json', import.meta.url), 'utf8'))['ub-smash-royale'];
+  const belongs = (extra) => belongsToSeries({ name: 'UB Smash', venueAddress: '', ...extra }, cfg);
+  assert.equal(belongs({ venueAddress: 'Student Union, Buffalo, NY' }), true);
+  assert.equal(belongs({ venueAddress: '45 Lee Rd', city: 'Amherst', addrState: 'NY' }), true);
+  assert.equal(belongs({ name: 'University at Buffalo student tournament' }), true);
+  assert.equal(belongs({ name: 'UB Smash Online Special', isOnline: true }), true);
+  assert.equal(belongs({ name: 'UB tournament', isOnline: true }), false);
+  assert.equal(belongs({ name: 'UB Smash', city: 'Baltimore', addrState: 'MD', isOnline: true }), false);
+  assert.equal(belongs({ name: 'UB Smash', venueAddress: 'Student Union, Albany, NY' }), false);
+  assert.equal(belongs({ name: 'University at Buffalo', city: 'Barcelona', isOnline: true }), false);
+  assert.equal(belongs({ name: 'UB Smash', venueAddress: 'Student Union, Buffalo, MN', addrState: 'MN' }), false);
+  assert.equal(belongs({ name: 'UB Smash', venueAddress: 'Student Union, Buffalo' }), false);
+  assert.equal(belongs({ name: 'Student tournament', owner: { id: 77 } }), false);
+});
+
+test('a cached NASB-only night gaining Ultimate is classified and scraped outside the discovery window', async (t) => {
+  t.mock.method(console, 'log', () => {});
+  process.env.STARTGG_TOKEN = 'test-token';
+  setRequestGap(0);
+  const dir = mkdtempSync(join(tmpdir(), 'sama-refresh-promoted-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  writeFileSync(join(dir, 'noop-build.mjs'), '');
+  const nasb = { id: 20, name: 'NASB', numEntrants: 8, videogame: { id: 39281, displayName: 'Nickelodeon All-Star Brawl' } };
+  const night = { ...early, id: 10, name: 'Smash Royale #10', startAt: now - 30 * day, endAt: now - 29 * day, events: [nasb] };
+  writeFileSync(join(dir, 'misc-tournaments.json'), JSON.stringify([night]));
+  globalThis.fetch = async (_url, options) => {
+    const { query } = JSON.parse(options.body);
+    const reply = (data) => ({ ok: true, status: 200, json: async () => ({ data }) });
+    if (query.includes('tournaments(query')) return reply({ tournaments: { pageInfo: { totalPages: 1 }, nodes: [] } });
+    if (query.includes('numAttendees')) return reply({ tournament: { ...night, events: [nasb, singles] } });
+    if (query.includes('standings(')) return reply({ event: { standings: { nodes: [{ placement: 1, entrant: tag(1) }] } } });
+    if (query.includes('entrants(')) return reply({ event: { entrants: { pageInfo: { totalPages: 1 }, nodes: [{ id: 1, ...tag(1) }] } } });
+    if (query.includes('sets(')) return reply({ event: { sets: { pageInfo: { totalPages: 1 }, nodes: [] } } });
+    throw new Error(`no fake for ${query.slice(0, 60)}`);
+  };
+  const cfg = {
+    researchDir: dir, build: join(dir, 'noop-build.mjs'), outDir: dir,
+    discover: { venues: ['Clemens'], nameRe: 'smash royale' }, mainEventRe: 'ultimate singles', skipGames: [],
+    charEventsRes: ['ultimate singles'], entrantsEventsRes: ['ultimate singles'], recheckDays: 45,
+    oneOffNameRe: 'sga', meleeNameRe: 'melee', offWeekNameRe: 'ub smash',
+  };
+  await runSeries('test-series', cfg, { dryRun: false, noDeploy: true });
+  const readAt = (file) => JSON.parse(readFileSync(join(dir, file), 'utf8'));
+  assert.deepEqual(readAt('tournaments-events.json').map((r) => r.id), [10]);
+  assert.deepEqual(readAt('tournaments.json').map((r) => r.id), [10]);
+  assert.equal(readAt('attendance-ultimate.json')[0].entrants[0].players[0].tag, 'P1');
+  await runSeries('test-series', cfg, { dryRun: false, noDeploy: true });
+  assert.equal(readAt('tournaments-events.json').length, 1);
+  assert.equal(readAt('misc-tournaments.json').length, 1);
+});
+
+test('scheduled refresh captures doubles entrants and sets, then corrects nonempty cached results', async (t) => {
+  t.mock.method(console, 'log', () => {});
+  process.env.STARTGG_TOKEN = 'test-token';
+  setRequestGap(0);
+  const dir = mkdtempSync(join(tmpdir(), 'sama-refresh-doubles-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  writeFileSync(join(dir, 'noop-build.mjs'), '');
+  const doubles = { ...singles, id: 25, name: 'Ultimate Doubles' };
+  const night = { ...early, events: [singles, doubles] };
+  writeFileSync(join(dir, 'tournaments-events.json'), JSON.stringify([night]));
+  let first = 1;
+  const team = () => ({ name: 'Team', participants: [tag(first).participants[0], tag(first + 1).participants[0]] });
+  const pages = [];
+  globalThis.fetch = async (_url, options) => {
+    const { query, variables } = JSON.parse(options.body);
+    const reply = (data) => ({ ok: true, status: 200, json: async () => ({ data }) });
+    if (query.includes('tournaments(query')) return reply({ tournaments: { pageInfo: { totalPages: 1 }, nodes: [] } });
+    if (query.includes('numAttendees')) return reply({ tournament: night });
+    if (query.includes('standings(')) return reply({ event: { standings: { nodes: [{ placement: 1, entrant: variables.id === 25 ? team() : tag(1) }] } } });
+    if (query.includes('entrants(')) return reply({ event: { entrants: { pageInfo: { totalPages: 1 }, nodes: [{ id: 1, ...(variables.id === 25 ? team() : tag(1)) }] } } });
+    if (query.includes('sets(')) { if (variables.id === 25) pages.push(variables.perPage); return reply({ event: { sets: { pageInfo: { totalPages: 1 }, nodes: [] } } }); }
+    throw new Error(`no fake for ${query.slice(0, 60)}`);
+  };
+  const cfg = { researchDir: dir, build: join(dir, 'noop-build.mjs'), outDir: dir, discover: { venues: ['Clemens'], nameRe: 'smash royale' }, mainEventRe: 'ultimate singles', skipGames: [], charEventsRes: [], entrantsEventsRes: ['ultimate singles'] };
+  await runSeries('test-series', cfg, { dryRun: false, noDeploy: true });
+  const result = () => JSON.parse(readFileSync(join(dir, 'doubles.json'), 'utf8')).events.find((r) => r.eventId === 25);
+  assert.deepEqual(result().standings[0].players.map((p) => p.id), [1, 2]);
+  first = 3;
+  await runSeries('test-series', cfg, { dryRun: false, noDeploy: true });
+  assert.deepEqual(result().standings[0].players.map((p) => p.id), [3, 4]);
+  assert.deepEqual(result().entrants[0].players.map((p) => p.id), [3, 4]);
+  assert.deepEqual(pages, [30, 30]);
 });

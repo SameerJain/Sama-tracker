@@ -5,37 +5,61 @@ Charts are static SVGs in `images/`, raw numbers in `data/` (JSON + CSV).
 
 ## What's inside
 
-- 183 tournaments at 85 S Rossler Ave, Buffalo, NY (series numbers 1–184).
-  Numbering quirks found by scraping: #59 was skipped (58 → 60), #56 ran as
-  "Lights Out", #67 ran unnumbered (2024-06-17), #69 ran as "69.0+1.0",
-  #96 ran twice (96 and 96/2 on 2025-01-06), #146 ran as "SmashBall 146
-  Holiday Party" (no "Monday" in the name). #72 came from a fourth TO.
-- Largest: Monday Night SmashBall 100 $100 POT BONUS @ Heart Of The Game, 58 attendees, 2025-02-03.
-- Ultimate only: 182 Ultimate Singles events, 8,274 sets, 4,420 games with
-  reported characters, 85 distinct characters. Plus a Melee top-10 from 57 events.
-- Winners merged by start.gg player id across alias/sponsor changes.
-  Nights-attended ranking from full Ultimate and Melee entrant lists, one per player per night
-  (489 distinct players).
+- 183 tournaments at the Buffalo local, Heart of the Game, 85 S Rossler Ave, Buffalo, NY (series numbers 1–184).
+  The Ultimate | Melee toggle at the top switches the whole page between games:
+  `index.html` is Ultimate brackets only, `melee.html` is Melee brackets only.
+- Largest Attendance: Monday Night SmashBall 100 $100 POT BONUS @ Heart Of The Game, 58 attendees, 2025-02-03.
+- Ultimate only: 182 Ultimate Singles events, 8,138 sets, 4,420 games with
+  reported characters, 85 distinct characters. Plus Melee brackets from 57 events, with their own page.
+- Winners merged by start.gg player id across alias/sponsor changes. Singles and doubles wins
+  stay separate; each partner gets credit for a doubles win.
+  Events-attended ranking from full Ultimate and Melee entrant lists, one per player per event
+  (Unique lifetime players: ~410, a best guess).
+- Known multiple accounts share the same identity mapping as UB Smash and the hub, and
+  guests with the same name count as one person.
+  Attendance counts a person once per date, with no attendance tiers. Character
+  cards show reporting percentages with counts and denominators. The character
+  timeline has searchable roster selections and a user-set display cap.
+- The attendance chart shows every event by default, with an optional Play and speed control.
 - Page also has rivalries from every singles set (a checkbox narrows them
-  to sets with characters reported), top-4 consistency and recent form, favourites and
+  to sets with characters reported), top-8 consistency and recent form, favourites and
   upsets, year-over-year retention, seasonality, character
-  usage with 95% ranges, character matchups, loyalty tiers, return rates,
+  usage with 95% ranges, character matchups, return rates,
   cumulative player growth and a Buffalo card for players in both series.
 
 ## Data files
 
 - `data/tournaments.json/.csv`: all 183 tournaments + Ultimate winner
-- `data/standings-ultimate.json`: top 4 of each Ultimate event
-- `data/winners.json/.csv`: wins/podiums per player, signature character
+- `data/standings-ultimate.json`: top 8 of each Ultimate event
+- `data/winners.json/.csv`: singles wins and every top-8 finish per player, signature character
 - `data/characters.json/.csv`: games + game-wins per character
 - `data/matchups.json/.csv`: character vs character game records (every pair with a reported game)
 - `data/head-to-head.json/.csv`: player rivalries from every completed singles set, with games won from reported set scores
-- `data/podium-rates.json/.csv`: top-4 and title rates over nights entered
-- `data/favourites.json`: favourites, upsets, first-time champions and title spread
+- `data/top8-rates.json/.csv`: top-8 and tournament-win rates over events entered
+- `data/favourites.json`: favourites, upsets, first-time champions and tournament-win spread
 - `data/seasonality.json/.csv`: tournaments and average attendance by month of year
-- `data/retention.json/.csv`: loyalty tiers, histogram, return rates, newcomers by year, cumulative players
+- `data/retention.json/.csv`: attendance histogram, return rates, newcomers by year, cumulative players
 - `data/cross-series.json/.csv`: players entered in both series, combined events and wins
 - `data/charts-data.json`: arrays backing the charts
+
+## Sources and coverage
+
+The overview's Events, Unique lifetime players, Most wins and Largest Attendance
+boxes open their source lists. Placement counts link to their brackets. Character
+popups list the actual players, with start.gg profiles where available, and source
+tournaments. All links except same-page menu anchors open a new tab.
+
+Doubles have their own event, team and partner-win tables and
+`data/doubles.json`, and each game's page shows only that game's doubles. Team records
+stay separate from singles, while attendance counts each person once per local date. The scheduled refresh collects
+new doubles and rechecks recent results.
+
+Notable upsets rank local sets by the pregame prediction's estimated winner
+chance, lowest first, using cached start.gg singles from other tournaments as
+well as this local. The page shows 10, and an arrow opens up to 25 when there are enough real
+upsets, meaning a pregame chance under 30%. Records and head-to-heads are from before each set.
+The numbers behind each ranking are in `data/global-upsets.json`; records
+include no results after the target set.
 
 ## Rebuild
 

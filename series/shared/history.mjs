@@ -25,7 +25,7 @@ export function overTime({ tournaments, rows, standings = [], charRows = [], per
     p.peak = Math.max(p.peak, attendees);
     const when = new Date(t.startAt * 1000);
     p.days.push(when.toLocaleDateString('en-US', { timeZone: 'America/New_York', weekday: 'long' }));
-    const online = t.isOnline && !/offline/i.test(t.name);
+    const online = Boolean(t.isOnline);
     if (online) p.online++;
     const place = (t.venueAddress ?? '').split(',')[0].trim() || t.venueName || 'Unknown';
     p.homes.push(online ? 'Online' : homeNames[place] ?? place);
@@ -84,7 +84,7 @@ export function overTime({ tournaments, rows, standings = [], charRows = [], per
 
   const counted = years.filter((y) => y.picks >= MIN_YEAR_PICKS);
   const share = (y, name) => (y.chars[name] ?? 0) / y.picks;
-  const characters = Object.entries(allChars).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([name, picks]) => ({
+  const characters = Object.entries(allChars).sort((a, b) => b[1] - a[1]).map(([name, picks]) => ({
     name, picks, shares: Object.fromEntries(counted.map((y) => [y.period, share(y, name)])),
   }));
   const half = Math.floor(counted.length / 2);
@@ -106,6 +106,26 @@ export function overTime({ tournaments, rows, standings = [], charRows = [], per
   const stillHere = first && last && first !== last
     ? [...careers.values()].filter((c) => c.periods.has(first.period) && c.periods.has(last.period)).sort((a, b) => b.nights - a.nights) : [];
   return { years, real, counted: counted.map((y) => y.period), characters, risers, fallers, alwaysTop, longest, stillHere, first, last };
+}
+
+// the interesting shapes in year-by-year character shares, for a small chart instead of the whole table:
+// up then down (a peak strictly in the middle) and steady (flat the whole way). counted years only, most
+// played first. needs at least 3 years, since 2 can't peak in the middle
+export function movers(characters, counted, { upDown = 3, steady = 3 } = {}) {
+  if (counted.length < 3) return { upDown: [], steady: [] };
+  const rows = characters.filter((c) => c.name !== 'Random Character' && counted.every((k) => (c.shares[k] ?? 0) > 0));
+  const sharesOf = (c) => counted.map((k) => c.shares[k]);
+  const peaked = rows.map((c) => {
+    const s = sharesOf(c);
+    const peak = Math.max(...s.slice(1, -1));
+    return { c, s, score: peak - (s[0] + s.at(-1)) / 2 };
+  }).filter((r) => r.score > 0).sort((a, b) => b.score - a.score).slice(0, upDown);
+  const picked = new Set(peaked.map((r) => r.c.name));
+  const flat = rows.filter((c) => !picked.has(c.name)).map((c) => {
+    const s = sharesOf(c);
+    return { c, s, range: Math.max(...s) - Math.min(...s), avg: s.reduce((a, b) => a + b, 0) / s.length };
+  }).filter((r) => r.avg >= 0.01).sort((a, b) => a.range - b.range || b.avg - a.avg).slice(0, steady);
+  return { upDown: peaked.map((r) => r.c), steady: flat.map((r) => r.c) };
 }
 
 // the card's plain sentences, the first real year against the newest. stayed is what held across all of them
@@ -131,7 +151,7 @@ export function changedAndStayed(over, labelOf) {
   const month = mostOften(real.map((y) => y.bestMonth));
   if (month?.[1].length >= 2) stayed.push(`${month[0]} was the best attended month in ${month[1].length} of ${real.length} years.`);
   const champ = mostOften(real.map((y) => y.topChamp?.tag));
-  if (champ?.[1].length >= 2) stayed.push(`${champ[0]} won the most titles in ${champ[1].length} of ${real.length} years.`);
+  if (champ?.[1].length >= 2) stayed.push(`${champ[0]} won the most tournaments in ${champ[1].length} of ${real.length} years.`);
   const newShares = real.filter((y) => y.players).slice(1).map((y) => y.newPlayers / y.players);
   if (newShares.length >= 2) stayed.push(`After the first year, new players made up ${pct(Math.min(...newShares))} to ${pct(Math.max(...newShares))} of each year's players.`);
   if (stillHere.length) stayed.push(`${stillHere.length} ${stillHere.length === 1 ? 'player' : 'players'} from ${A} still played in ${B}, including ${stillHere.slice(0, 5).map((c) => c.tag).join(', ')}.`);
@@ -177,12 +197,16 @@ export function numberedRuns(tournaments, defs) {
   }).sort((a, b) => a.from - b.from);
 }
 
-const RUN_COLORS = ['#4c78a8', '#f58518', '#54a24b', '#e45756', '#72b7b2', '#b6992d', '#b279a2', '#ff9da6', '#9d755d', '#8c8c8c', '#2ca02a', '#9467bd'];
-export const runColor = (i) => RUN_COLORS[i % RUN_COLORS.length];
+const RUN_COLORS = ['#2563eb', '#0284c7', '#1d4ed8', '#0891b2', '#3b82f6', '#0e7490', '#1e40af', '#0369a1', '#60a5fa', '#155e75'];
+const MELEE_COLORS = ['#9333ea', '#a855f7', '#7c3aed', '#c084fc'];
+export const runColor = (i, name = '') => {
+  const pool = /melee/i.test(name) ? MELEE_COLORS : RUN_COLORS;
+  return pool[i % pool.length];
+};
 
 // every numbered night by date and the number on it, so each series climbs and the next one drops back down. every
 // mark carries its place in date order, which the play button goes by
-export function numberChart(runs, { width = 900, height = 320 } = {}) {
+export function numberChart(runs, { width = 900, height = 320, dot = 3.5 } = {}) {
   const nights = runs.flatMap((run, s) => run.nights.map((night) => ({ ...night, s, series: run.name }))).sort((a, b) => a.startAt - b.startAt);
   if (!nights.length) return { svg: '', nights };
   nights.forEach((night, i) => { night.i = i; });
@@ -191,10 +215,10 @@ export function numberChart(runs, { width = 900, height = 320 } = {}) {
   const maxY = Math.max(...nights.map((night) => night.number));
   const x = (at) => m.l + ((at - minX) / (maxX - minX || 1)) * (width - m.l - m.r);
   const y = (number) => height - m.b - (number / (maxY || 1)) * (height - m.t - m.b);
-  let marks = `<rect width="${width}" height="${height}" fill="#fff"/>`;
+  let marks = `<rect width="${width}" height="${height}" fill="var(--card,#fff)"/>`;
   const step = maxY > 30 ? 10 : maxY > 12 ? 5 : 2;
   for (let n = 0; n <= maxY; n += step) {
-    marks += `<line x1="${m.l}" x2="${width - m.r}" y1="${y(n)}" y2="${y(n)}" stroke="#e6e6e6"/><text x="${m.l - 6}" y="${y(n) + 4}" font-size="11" text-anchor="end" fill="#666">${n ? `#${n}` : ''}</text>`;
+    marks += `<line x1="${m.l}" x2="${width - m.r}" y1="${y(n)}" y2="${y(n)}" stroke="#e6e6e6"/><text x="${m.l - 6}" y="${y(n) + 4}" font-size="11" text-anchor="end" fill="#666">${n || ''}</text>`;
   }
   for (let year = new Date(minX * 1000).getUTCFullYear(); year <= new Date(maxX * 1000).getUTCFullYear(); year++) {
     const at = Date.UTC(year, 0, 1) / 1000;
@@ -205,12 +229,15 @@ export function numberChart(runs, { width = 900, height = 320 } = {}) {
   const before = new Map();
   for (const night of nights) {
     const prior = before.get(night.s);
-    if (prior) marks += `<line class="nline" data-i="${night.i}" x1="${x(prior.startAt).toFixed(1)}" y1="${y(prior.number).toFixed(1)}" x2="${x(night.startAt).toFixed(1)}" y2="${y(night.number).toFixed(1)}" stroke="${runColor(night.s)}" stroke-width="2"/>`;
+    if (prior) marks += `<line class="nline" data-i="${night.i}" x1="${x(prior.startAt).toFixed(1)}" y1="${y(prior.number).toFixed(1)}" x2="${x(night.startAt).toFixed(1)}" y2="${y(night.number).toFixed(1)}" stroke="${runColor(night.s, night.series)}" stroke-width="2"/>`;
     before.set(night.s, night);
   }
   for (const night of nights) {
     const date = new Date(night.startAt * 1000).toISOString().slice(0, 10);
-    marks += `<circle class="dot nmark" data-i="${night.i}" data-k="n:${night.id}" data-x="${date}" data-y="#${night.number}" cx="${x(night.startAt).toFixed(1)}" cy="${y(night.number).toFixed(1)}" r="3.5" fill="${runColor(night.s)}"/>`;
+    const position = /melee/i.test(night.series)
+      ? `rect x="${(x(night.startAt) - dot).toFixed(1)}" y="${(y(night.number) - dot).toFixed(1)}" width="${dot * 2}" height="${dot * 2}"`
+      : `circle cx="${x(night.startAt).toFixed(1)}" cy="${y(night.number).toFixed(1)}" r="${dot}"`;
+    marks += `<${position} class="dot nmark" data-i="${night.i}" data-k="n:${night.id}" data-x="${date}" data-y="#${night.number}" fill="${runColor(night.s, night.series)}"/>`;
   }
-  return { svg: `<svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="The number on each night by date, dropping back down with each new series">${marks}</svg>`, nights };
+  return { svg: `<svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="The number on each event by date, dropping back down with each new series">${marks}</svg>`, nights };
 }

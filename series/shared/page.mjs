@@ -1,13 +1,45 @@
 // the page shell every series shares: css, cards, tables and the browser js
+import { readFileSync } from 'node:fs';
+import { openLinksInNewTabs } from './browser-links.mjs';
+
 export const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const dstr = (ts) => new Date(ts * 1000).toISOString().slice(0, 10);
 export const trunc = (s, n) => { s = String(s ?? ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
 export const csv = (rows) => rows.map((r) => r.map((c) => `"${String(c ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
 export const pill = (cls, text) => `<span class="pill ${cls}">${esc(text)}</span>`;
+// start.gg character icons, fetched once into series/shared/char-icons: game|name -> file.
+// missing names (a new character, a rename) fall back to plain text, never a broken image
+const CHAR_ICONS = (() => { try { return JSON.parse(readFileSync(new URL('./char-icons.json', import.meta.url), 'utf8')); } catch { return {}; } })();
+export function charHead(game, name) {
+  const file = CHAR_ICONS[`${game}|${name}`];
+  return file ? `<img class="chead" src="images/chars/${esc(file)}" alt="" loading="lazy">` : '';
+}
+
+// a count of people is a best guess, so it always reads as one
+export const aboutCount = (n) => `~${n.toLocaleString('en-US')}`;
+export const PLAYER_COUNT_NOTE = 'The player count is a best guess. A guest a TO typed in gets a new id almost every time, so guests with the same name count as one person, joined to a start.gg account with that name if there is one. Two accounts with the same name stay separate, since they could be two people, and one person on two differently named accounts counts twice.';
 
 export const CSS = [
   ':root{--bg:#fff;--fg:#222;--line:#ddd;--head:#f2f2f2;--headhov:#e2e2e2;--card:#fff}',
   'body.dark{--bg:#16181d;--fg:#e6e6e8;--line:#3a3f47;--head:#22262e;--headhov:#2c313a;--card:#1b1f26}',
+  'body[data-view="all"]{--bg:#eaf0fb;--fg:#172b4d;--line:#bdcde6;--head:#dce7f7;--headhov:#cbdcf3;--card:#f7faff;--accent:#1e40af}',
+  'body[data-view="all"].dark{--bg:#0c162b;--fg:#e0eafa;--line:#304566;--head:#1c2d49;--headhov:#283d5e;--card:#132039;--accent:#93b7ff}',
+  'body[data-view="royale"]{--bg:#e9f7ff;--fg:#123651;--line:#acd7ee;--head:#d4efff;--headhov:#bde5fc;--card:#f5fcff;--accent:#0369a1}',
+  'body[data-view="royale"].dark{--bg:#082438;--fg:#def5ff;--line:#28566e;--head:#153e56;--headhov:#1b506d;--card:#0e3046;--accent:#7dd3fc}',
+  'body[data-view="melee"]{--bg:#f1eafa;--fg:#35204f;--line:#cfbae5;--head:#e7d9f5;--headhov:#d9c3ee;--card:#faf6ff;--accent:#7134b5}',
+  'body[data-view="melee"].dark{--bg:#1d112e;--fg:#f0e3ff;--line:#53366e;--head:#3a224e;--headhov:#4b2e63;--card:#2a193d;--accent:#d0a3ff}',
+  'body[data-view="oneoffs"]{--bg:#fff6d5;--fg:#493b12;--line:#ddca86;--head:#f9eab5;--headhov:#f0da8a;--card:#fffcef;--accent:#87610a}',
+  'body[data-view="oneoffs"].dark{--bg:#29220c;--fg:#fff1be;--line:#695a29;--head:#44391a;--headhov:#584a22;--card:#352c12;--accent:#f3d66c}',
+  'body[data-view="nasb"]{--bg:#fff1e6;--fg:#5b2c0e;--line:#e8c39a;--head:#ffe0c2;--headhov:#ffd0a3;--card:#fffaf3;--accent:#c2410c}',
+  'body[data-view="nasb"].dark{--bg:#231105;--fg:#ffddba;--line:#6b3d17;--head:#3d2410;--headhov:#4e2f14;--card:#2c1a0b;--accent:#fb923c}',
+  'body[data-view] a,body[data-view] nav.side a.active{color:var(--accent)}',
+  'body[data-view] .viewseg .on{background:#1e40af;border-color:#1e40af}',
+  'body[data-view="royale"] .viewseg .on{background:#0369a1;border-color:#0369a1}',
+  'body[data-view="melee"] .viewseg .on{background:#7134b5;border-color:#7134b5}',
+  'body[data-view="oneoffs"] .viewseg .on{background:#87610a;border-color:#87610a}',
+  'body[data-view="nasb"] .viewseg .on{background:#c2410c;border-color:#c2410c}',
+  // override inline card accents only on UB views, keeping their view palettes
+  'body[data-view] .card{border-top:1px solid var(--line)!important}',
   'body{font-family:system-ui,sans-serif;max-width:1100px;margin:0 auto;padding:16px;color:var(--fg);background:var(--bg)}',
   'table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}',
   'th,td{border:1px solid var(--line);padding:4px 8px;text-align:left}',
@@ -15,6 +47,9 @@ export const CSS = [
   'th:hover{background:var(--headhov)}',
   'img{max-width:none;display:block}',
   'body.dark .scroll svg,body.dark .scroll img{filter:invert(0.88) hue-rotate(180deg)}',
+  'body[data-view].dark .scroll svg{filter:none}',
+  'body[data-view].dark svg text{fill:var(--fg)}',
+  'body[data-view].dark svg line:not([class]){stroke:var(--line)}',
   '.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;margin:16px 0;overflow:hidden}',
   'small{color:#888}',
   '.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}',
@@ -22,23 +57,27 @@ export const CSS = [
   '.toggles label{margin-right:12px;white-space:nowrap}',
   'nav{font-size:14px;margin:8px 0;display:flex;flex-wrap:wrap;column-gap:12px}',
   'nav a{margin-right:12px}',
-  '.pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;color:#fff;white-space:nowrap}',
+  '.pill{display:inline-block;padding:1px 8px;border-radius:3px;font-size:11px;color:#fff;white-space:nowrap}',
   '.pill.u{background:#4c78a8}',
-  '.pill.m{background:#2ca02a}',
+  '.pill.m{background:#7c3aed}',
   '.pill.r{background:#8c564b}',
   '.pill.s{background:#9467bd}',
+  '.pill.d{background:#2ca02a}',
+  '.pill.onw{background:#0e7c7b}',
+  '.pill.off{background:#555}',
   '#toolbar{position:fixed;top:10px;left:10px;z-index:70;display:flex;gap:6px}',
-  '#toolbar button{font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--fg);cursor:pointer}',
+  '#toolbar button{font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--fg);cursor:pointer}',
   'body.nav-hidden nav{display:none}',
   'rect.clickable:hover{opacity:.7}',
-  'circle.dot:hover{r:6;fill:#e45756}',
+  '.dot{cursor:pointer}',
+  '.dot:hover{stroke:var(--fg);stroke-width:2}',
   '#attended.hide-few tr[data-events="1"],#attended.hide-few tr[data-events="2"]{display:none!important}',
   '.matrix table{font-size:11px}',
   '.matrix th,.matrix td{padding:2px 4px}',
   '.matrix table tr>th:first-child{position:sticky;left:0;z-index:2}',
   '.matrix table tr:first-child th{position:sticky;top:0;z-index:1}',
   '.matrix table tr:first-child th:first-child{z-index:3}',
-  '#linetip{position:fixed;z-index:80;pointer-events:none;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:12px;line-height:1.5;display:none;box-shadow:0 2px 8px rgba(0,0,0,.25);white-space:pre-line}',
+  '#linetip{position:fixed;z-index:80;pointer-events:none;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:12px;line-height:1.5;display:none;box-shadow:0 2px 8px rgba(0,0,0,.25);white-space:pre-line;max-width:calc(100vw - 16px);box-sizing:border-box;overflow-wrap:anywhere}',
   '.matrix td{cursor:pointer}',
   '.matrix .hl-line{box-shadow:inset 0 0 0 100px rgba(255,196,0,.30)}',
   '.matrix td.hl-cell{box-shadow:inset 0 0 0 100px rgba(255,160,0,.55);outline:3px solid #e65100;outline-offset:-3px;font-weight:700}',
@@ -46,8 +85,10 @@ export const CSS = [
   'body{box-sizing:border-box;max-width:1308px;padding-left:208px}',
   'body.nav-hidden{padding-left:16px}',
   '#toolbar{left:max(10px,calc(50% - 646px))}',
-  'nav.side{flex-direction:column;position:fixed;left:max(8px,calc(50% - 646px));top:56px;width:150px;max-height:calc(100vh - 72px);overflow:hidden auto;box-sizing:border-box;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}',
-  'nav.side a{display:block;margin:0 0 8px}',
+  'nav.side{flex-direction:column;flex-wrap:nowrap;scrollbar-width:thin;position:fixed;left:max(8px,calc(50% - 646px));top:56px;width:150px;max-height:calc(100vh - 72px);overflow:hidden auto;box-sizing:border-box;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}',
+  'nav.side a{display:block;margin:0 0 8px;flex:none}',
+  'nav.side .navhead{flex:none}',
+  'nav.side a.navtop{display:none}',
   '}',
   '@media(max-width:640px){',
   'body{padding:44px 8px 8px}',
@@ -60,6 +101,17 @@ export const CSS = [
 
 export function card(id, title, bodyHtml, accent) {
   return `<div class="card"${id ? ` id="${id}"` : ''}${accent ? ` style="border-top:4px solid ${accent}"` : ''}>${title ? `<h2>${title}</h2>` : ''}${bodyHtml}</div>`;
+}
+
+export function coverageNote(coverage) {
+  const number = (n) => n.toLocaleString('en-US');
+  const games = coverage.gamePercent == null
+    ? '<p><b>Game coverage: unavailable</b> — set scores were not recorded.</p>'
+    : `<p><b>Game coverage: ${coverage.gamePercent.toFixed(1)}%</b> — ${number(coverage.reportedGames)} of ${number(coverage.games)} scored games have both characters reported.</p>`;
+  const sets = coverage.setPercent == null
+    ? '<p><b>Set coverage: unavailable</b> — no completed sets recorded.</p>'
+    : `<p><b>Set coverage: ${coverage.setPercent.toFixed(1)}%</b> — ${number(coverage.reportedSets)} of ${number(coverage.sets)} sets have at least one game with both characters reported.</p>`;
+  return `<div class="coverage">${games}${sets}<p><small>Games without scores are outside the game total. One reported game does not mean the whole set has character data.</small></p><p><small>Character reporting is thin, so take this as interesting rather than authoritative. Don't value it too much.</small></p></div>`;
 }
 // a header's class carries to its whole column on phones: <th class="lo">
 // hides the column under 640px, <th class="tx"> is a name column that wraps
@@ -82,7 +134,7 @@ const nthRule = (cls, rule) => Array.from({ length: 16 }, (_, i) => `.${cls}-${i
 // series only needs its series.json entry (plus its url) to join the switcher
 export function seriesSwitcher(current, registry, hub) {
   const links = Object.entries(registry).map(([slug, reg]) => {
-    const label = esc(reg.short ?? reg.name ?? slug);
+    const label = esc(reg.switchLabel ?? reg.short ?? reg.name ?? slug);
     if (slug === current) return `<span class="pill u">${label}</span>`;
     return `<a class="series-link" href="${esc(reg.url || `../${reg.outDir}/index.html`)}">${label}</a>`;
   });
@@ -100,14 +152,23 @@ export function filterInput(id, tableId, placeholder) {
   return `<p class="filterrow"><input class="tablefilter" id="${id}" data-table="${tableId}" type="search" placeholder="${esc(placeholder)}" aria-label="${esc(placeholder)}"></p>`;
 }
 
-// the side menu marks the card being read
+// the menu marks the card being read and keeps that link in view, up and down on a computer and sideways on a phone
 export const CLIENT_JS_NAV = `if ('IntersectionObserver' in window) {
-  const links = new Map([...document.querySelectorAll('nav.side a')].map((a) => [a.getAttribute('href').slice(1), a]));
+  const nav = document.querySelector('nav.side');
+  const links = new Map([...nav.querySelectorAll('a')].map((a) => [a.getAttribute('href').slice(1), a]));
+  const reveal = (a) => {
+    if (nav.scrollHeight > nav.clientHeight + 1) nav.scrollTop = a.offsetTop - (nav.clientHeight - a.offsetHeight) / 2;
+    if (nav.scrollWidth > nav.clientWidth + 1) nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
+  };
   const watcher = new IntersectionObserver((seen) => {
     for (const entry of seen) {
       if (!entry.isIntersecting) continue;
       links.forEach((a) => a.classList.remove('active'));
-      links.get(entry.target.id)?.classList.add('active');
+      const link = links.get(entry.target.id);
+      if (link) {
+        link.classList.add('active');
+        reveal(link);
+      }
     }
   }, { rootMargin: '-15% 0px -75% 0px' });
   document.querySelectorAll('.card[id]').forEach((c) => watcher.observe(c));
@@ -128,55 +189,77 @@ export const CSS_EXTRA = [
   '.viewrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 8px}',
   '.viewlabel{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#888;width:56px;flex:none}',
   '.viewseg{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 auto}',
-  '.viewseg a,.viewseg span{display:block;font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:6px;color:var(--fg);text-decoration:none;line-height:1.25}',
+  '.viewseg a,.viewseg span{display:block;font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:3px;color:var(--fg);text-decoration:none;line-height:1.25}',
   '.viewseg a:hover{border-color:#4c78a8;background:var(--head)}',
   '.viewseg .on{background:#4c78a8;border-color:#4c78a8;color:#fff;font-weight:600}',
   '.viewseg small{display:block;font-size:11px;font-weight:400}',
   '.viewseg .on small{color:#e6edf5}',
   '.viewtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin:12px 0 8px}',
-  '.viewtile{border:1px solid var(--line);border-radius:6px;padding:6px 10px;min-width:0}',
-  '.viewtile span{display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#888}',
+  '.viewtile{font:inherit;text-align:left;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:4px;padding:8px 10px;min-width:0}',
+  'button.viewtile{cursor:pointer}button.viewtile:hover{background:var(--head)}',
+  '.viewtile span{display:block;font-size:12px;color:var(--fg)}',
+  '.sourcecell{font:inherit;color:var(--accent,#286297);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:2px;cursor:pointer}',
+  '.clickable:focus-visible,.sourcecell:focus-visible{outline:2px solid var(--accent,#286297);outline-offset:3px}',
   '.viewtile b{display:block;font-size:15px;overflow-wrap:anywhere}',
+  '.numbertiles .viewtile b{font-size:22px}',
   '.viewnote{font-size:14px;margin:8px 0 4px}',
   '.sectionhead{font-family:Georgia,"Times New Roman",serif;font-size:21px;margin:28px 0 -4px;padding-bottom:4px;border-bottom:2px solid var(--line)}',
+  '.navtop{display:none}',
+  '.upsetlist tr.upset-more{display:none}',
+  '.upsetlist.open tr.upset-more{display:table-row}',
+  '.showmore{font:inherit;font-size:13px;background:none;border:0;color:var(--accent,#4c78a8);cursor:pointer;padding:6px 0}',
+  '.showmore .more-open,.upsetlist.open .showmore .more-closed{display:none}',
+  '.upsetlist.open .showmore .more-open{display:inline}',
+  '.morebars summary{cursor:pointer;font-size:13px;color:#4c78a8;padding:4px 0 10px}',
   '.navhead{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#888;margin:10px 0 6px}',
   'nav.side a.active{font-weight:700;color:#4c78a8}',
   '.navnow{font-size:12px;line-height:1.3;padding-bottom:8px;border-bottom:1px solid var(--line);color:var(--fg);text-decoration:none}',
   '.navnow small{display:block;font-size:10px;letter-spacing:.06em;text-transform:uppercase}',
-  '.twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 24px}',
+  '.twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:4px 24px}',
   'ul.plain{margin:6px 0;padding-left:18px;font-size:14px}',
   'ul.plain li{margin:0 0 5px}',
   '.swatch{display:inline-block;width:10px;height:10px;border-radius:2px}',
+  '.swatch.round{border-radius:50%}',
+  '.swatch.square{border-radius:0}',
   '.playbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:8px 0;font-size:13px}',
-  '#runs-play{font:inherit;font-size:13px;padding:5px 16px;border:1px solid #f58518;border-radius:6px;background:#f58518;color:#fff;font-weight:600;cursor:pointer}',
-  '#runs-slider{flex:1 1 180px;min-width:120px}',
-  '#runs-now{flex:1 1 100%;min-height:1.4em}',
-  '.resetflag{display:inline-block;padding:0 8px;border-radius:10px;background:#e45756;color:#fff;font-size:12px;font-weight:600}',
+  '#runs-play,.playbtn{font:inherit;font-size:13px;padding:5px 16px;border:1px solid #f58518;border-radius:3px;background:#f58518;color:#fff;font-weight:600;cursor:pointer}',
+  '#runs-slider,.playrange{flex:1 1 180px;min-width:120px}',
+  '#runs-now,.playnow{flex:1 1 100%;min-height:1.4em}',
+  '.playspeed{white-space:nowrap}',
+  '.playspeed select{font:inherit;font-size:13px;padding:3px 4px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--fg)}',
+  '.resetflag{display:inline-block;padding:0 8px;border-radius:3px;background:#e45756;color:#fff;font-size:12px;font-weight:600}',
   '.hub-link{font-weight:bold}',
   'footer.pagefoot{font-size:12px;color:#888;margin:24px 0 8px}',
   '.filterrow{margin:6px 0}',
-  '.tablefilter{font:inherit;font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--fg);width:min(320px,100%)}',
+  '.tablefilter{font:inherit;font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--fg);width:min(320px,100%);box-sizing:border-box}',
   '.scroll svg{max-width:100%;height:auto;display:block}',
   '.switches{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}',
   '.switches .seg{margin:0}',
-  '.seg-toggle{font:inherit;font-size:13px;padding:6px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--fg);cursor:pointer}',
+  '.seg-toggle{font:inherit;font-size:13px;padding:6px 14px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--fg);cursor:pointer}',
   '.seg-toggle.on{background:#f28e2b;border-color:#f28e2b;color:#fff;font-weight:600}',
-  '.seg{display:inline-flex;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:6px 0}',
+  '.seg{display:inline-flex;border:1px solid var(--line);border-radius:3px;overflow:hidden;margin:6px 0}',
   '.seg button{font:inherit;font-size:13px;padding:6px 14px;border:0;background:var(--card);color:var(--fg);cursor:pointer}',
   '.seg button+button{border-left:1px solid var(--line)}',
   '.seg button.on{background:#f28e2b;color:#fff;font-weight:600}',
   '.bars{font-size:12px;margin:4px 0 12px}',
   '.bar{display:grid;grid-template-columns:var(--lw) minmax(0,1fr);align-items:center;column-gap:8px;margin:0 0 5px}',
   '.bar-l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
-  '.bar-t{display:flex;align-items:center;gap:6px;min-width:0}',
-  '.bar-f{display:block;flex:none;height:18px;min-width:2px;border-radius:3px;cursor:pointer}',
-  '.bar-f:hover{opacity:.7}',
+  '.bar-t{position:relative;display:flex;align-items:center;gap:6px;min-width:0}',
+  '.bar-f{display:block;flex:none;height:18px;width:var(--w);min-width:2px;border-radius:3px}',
+  '.bar-h{position:absolute;left:0;top:50%;transform:translateY(-50%);height:26px;width:max(var(--w),var(--hit,44px));border-radius:3px;cursor:pointer}',
+  '.bar-h:hover{background:rgba(0,0,0,.08)}',
   '.bar-v{white-space:nowrap}',
+  '.chead{height:1.3em;width:auto;display:inline;vertical-align:-0.25em;margin-left:4px}',
+  'body.dark .scroll img.chead{filter:none}',
   '.chart-narrow{display:none}',
   '.nw{white-space:nowrap}',
   'tr.few td{color:#888}',
   '.stat{font-size:15px}',
-  '.picker{font:inherit;font-size:14px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);max-width:100%}',
+  '.coverage{border-left:3px solid var(--accent,#4c78a8);padding:2px 12px;margin:12px 0}',
+  '.coverage p{margin:6px 0}',
+  '#runs-tally dt{font-size:12px}',
+  '#runs-tally dd{font-size:20px;margin:4px 0;font-variant-numeric:tabular-nums}',
+  '.picker{font:inherit;font-size:14px;padding:4px 8px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--fg);max-width:100%}',
 ].join('')
   + '@media (max-width:640px){' + [
     'body{padding:10px}',
@@ -184,9 +267,21 @@ export const CSS_EXTRA = [
     '.card h2{font-size:18px}',
     '.card h3{font-size:16px}',
     '#toolbar{position:static;display:flex;gap:6px;margin:0 0 4px}',
-    'nav.side{display:flex;gap:4px;overflow-x:auto;padding-bottom:6px}',
-    'nav.side a{white-space:nowrap}',
+    // a bar that stays at the top of the screen and scrolls sideways, since this page is long on a phone
+    'nav.side,body.nav-hidden nav.side{display:flex;flex-wrap:nowrap;gap:2px;overflow-x:auto;position:sticky;top:0;z-index:40;margin:8px -10px;padding:4px 10px;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}',
+    'nav.side a{white-space:nowrap;flex:none;margin:0;padding:7px 8px;font-size:13px}',
     '.navhead,.navnow{display:none}',
+    '.navtop{display:block;font-weight:600}',
+    '#navtoggle{display:none}',
+    '.card,.viewswitch{scroll-margin-top:46px}',
+    '.viewswitch{padding:10px}',
+    '.viewseg small{display:none}',
+    '.viewseg a,.viewseg span{padding:7px 10px}',
+    '.viewrow{gap:3px 12px}',
+    '.viewtiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}',
+    '.viewtile{padding:5px 7px}',
+    '.viewtile span{font-size:10px}',
+    '.viewtile b{font-size:13px}',
     '.pagehead h1{font-size:23px}',
     '.viewlabel{width:100%}',
     '.sectionhead{font-size:19px;margin:20px 0 -2px}',
@@ -204,22 +299,39 @@ export const CSS_EXTRA = [
   ].join('')
   + nthRule('lo', 'display:none') + nthRule('tx', 'white-space:normal;overflow-wrap:anywhere;min-width:7em') + nthRule('wr', 'white-space:normal') + '}';
 
-export const MODAL_HTML = '<div id="winmodal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50">'
-  + '<div style="background:var(--card);color:var(--fg);width:min(520px,92vw);margin:8vh auto;padding:16px;border-radius:10px;max-height:76vh;overflow:auto">'
+export const MODAL_HTML = '<div id="winmodal" role="dialog" aria-modal="true" aria-labelledby="winmodal-title" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:90">'
+  + '<div style="background:var(--card);color:var(--fg);width:min(520px,92vw);box-sizing:border-box;margin:8vh auto;padding:16px;border-radius:10px;max-height:76vh;overflow:auto">'
   + '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 id="winmodal-title" style="margin:0"></h3>'
   + '<button id="winmodal-x" aria-label="close" style="font-size:16px;padding:2px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);cursor:pointer">✕</button></div>'
   + '<div id="winmodal-list" style="margin-top:8px"></div></div></div>';
 
-// the click popup for a page's WININFO map: a bar or dot's X and Y, then its list, tournament links
-// or plain names. the modal div has to stay outside any script block
+// the click popup for a page's WININFO map: a bar or dot's X and Y, an optional mini chart,
+// then its list, tournament links or plain names. the modal div has to stay outside any script block
 export function clientModal(winInfo) {
-  return `<script>const WININFO = ${JSON.stringify(winInfo).replace(/<\//g, '<\\/')};
-document.querySelectorAll('.clickable, circle.dot').forEach((r) => {
-  r.onclick = () => {
+  // the same tournament sits in hundreds of lists, so each link is written once and the lists hold its number
+  const numbers = new Map(), table = [];
+  const numbered = (link) => {
+    const text = JSON.stringify(link);
+    if (!numbers.has(text)) { numbers.set(text, table.length); table.push(link); }
+    return numbers.get(text);
+  };
+  const compact = Object.fromEntries(Object.entries(winInfo).map(([key, { links, sets, ...info }]) => [key, {
+    ...info,
+    ...(links ? { links: links.map(numbered) } : {}),
+    ...(sets ? { sets: sets.map((set) => [numbered(set.link), set.id, set.text]) } : {}),
+  }]));
+  const json = (value) => JSON.stringify(value).replace(/<\//g, '<\\/');
+  return `<script>const WINLINKS = ${json(table)};
+const WININFO = ${json(compact)};
+let modalFrom = null;
+document.addEventListener('click', (event) => {
+    const r = event.target.closest?.('.clickable, .dot');
+    if (!r || event.target.closest('a')) return;
     const info = WININFO[r.dataset.k];
     const x = r.dataset.x, y = r.dataset.y;
     const hasXY = x !== undefined || y !== undefined;
     if (!info && !hasXY) return;
+    modalFrom = r;
     document.getElementById('winmodal-title').textContent = info ? info.title : (r.dataset.name || x || '');
     const list = document.getElementById('winmodal-list');
     list.innerHTML = '';
@@ -229,16 +341,38 @@ document.querySelectorAll('.clickable, circle.dot').forEach((r) => {
       div.textContent = text;
       list.appendChild(div);
     };
-    if (hasXY) line('X: ' + (x ?? '') + ' \\u00b7 Y: ' + (y ?? ''));
+    if (hasXY && !info) line('X: ' + (x ?? '') + ' \\u00b7 Y: ' + (y ?? ''));
     if (r.dataset.name && hasXY && !info) line(r.dataset.name);
-    if (info && info.links) list.insertAdjacentHTML('beforeend', info.links.map((l) => '<div style="padding:3px 0"><a href="' + l.u + '">' + l.n + '</a> <small>' + l.d + '</small></div>').join(''));
     if (info && info.items) list.insertAdjacentHTML('beforeend', info.items.map((t) => '<div style="padding:3px 0">' + t + '</div>').join(''));
+    if (info && info.html) list.insertAdjacentHTML('beforeend', info.html);
+    // from names other lists to show together, so a total's popup can't drift from the numbers beside it
+    const links = info && (info.from ? info.from.flatMap((k) => WININFO[k]?.links ?? []) : info.links);
+    if (links) {
+      let html = '', lastG = undefined;
+      for (const l of links.map((i) => WINLINKS[i])) {
+        // links carrying a series group render under a colored series header, in first-seen order
+        const g = l.g || null;
+        if (g !== lastG) {
+          lastG = g;
+          if (g) html += '<div style="padding:6px 0 2px"><span class="swatch" style="background:' + l.c + '"></span> <b>' + l.g + '</b></div>';
+        }
+        html += '<div style="padding:3px 0' + (g ? ';margin-left:14px' : '') + '"><a href="' + l.u + '">' + l.n + '</a> <small>' + l.d + '</small></div>';
+      }
+      list.insertAdjacentHTML('beforeend', html);
+    }
+    // a set shares its event's link, and start.gg only opens a set under its event's path
+    if (info && info.sets) list.insertAdjacentHTML('beforeend', info.sets.map(([i, id, text]) => {
+      const l = WINLINKS[i];
+      return '<div style="padding:3px 0"><a href="' + l.u + (id ? '/set/' + id : '') + '">' + l.n + '</a> <small>' + l.d + ' \\u00b7 ' + text + '</small></div>';
+    }).join(''));
     document.getElementById('winmodal').style.display = 'block';
     document.body.style.overflow = 'hidden';
-  };
+    document.getElementById('winmodal-x').focus();
 });
-document.getElementById('winmodal-x').onclick = () => { document.getElementById('winmodal').style.display = 'none'; document.body.style.overflow = ''; };
-document.getElementById('winmodal').onclick = (e) => { if (e.target.id === 'winmodal') { e.target.style.display = 'none'; document.body.style.overflow = ''; } };</script>`;
+const closeModal = () => { document.getElementById('winmodal').style.display = 'none'; document.body.style.overflow = ''; modalFrom?.focus(); };
+document.getElementById('winmodal-x').onclick = closeModal;
+document.getElementById('winmodal').onclick = (e) => { if (e.target.id === 'winmodal') closeModal(); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.getElementById('winmodal').style.display !== 'none') closeModal(); });</script>`;
 }
 
 // the browser js every page shares. no backticks in it, since it goes out inside a template literal.
@@ -266,7 +400,7 @@ function makeSortable(t) {
         const ny = y === '' ? -Infinity : parseFloat(y.replace(/,/g, ''));
         return (nx - ny) * dir;
       });
-      rows.forEach((r) => t.appendChild(r));
+      rows.forEach((r) => r.parentNode.appendChild(r));
       if (t._apply) t._apply();
     };
   });
@@ -274,6 +408,7 @@ function makeSortable(t) {
 document.querySelectorAll('table').forEach(makeSortable);`;
 
 export const CLIENT_JS_UI = `
+(${openLinksInNewTabs.toString()})();
 // chart layer toggles
 document.querySelectorAll('.toggles input').forEach((cb) => {
   cb.onchange = () => document.querySelectorAll('.attchart .' + cb.dataset.t).forEach((el) => { el.style.display = cb.checked ? '' : 'none'; });
@@ -372,7 +507,7 @@ document.querySelectorAll('svg .hit').forEach((el) => {
     dot.setAttribute('cx', snap.x.toFixed(1));
     dot.setAttribute('cy', snap.y.toFixed(1));
     dot.style.display = '';
-    lineTip.textContent = (el.dataset.series || 'line') + '\\nX: ' + xDate + '\\nY: ' + yVal.toFixed(1);
+    lineTip.textContent = (el.dataset.series || 'line') + '\\nX: ' + xDate + '\\nY: ' + Math.round(yVal);
     lineTip.style.display = 'block';
     // the box sits beside the snapped point, flipping at the right/bottom edge
     const at = svg.createSVGPoint();
@@ -387,6 +522,35 @@ document.querySelectorAll('svg .hit').forEach((el) => {
   });
   el.addEventListener('mouseleave', (e) => hideSnap(el.closest('svg')));
 });
+// chart dots preview their data on hover, the same lines a click would open,
+// so nobody has to click to see what a dot is. the box follows the mouse and
+// goes away when it leaves the dot. touch screens keep the click popup
+document.querySelectorAll('svg .dot').forEach((d) => {
+  const place = (e) => {
+    const tw = lineTip.offsetWidth, th = lineTip.offsetHeight;
+    let lx = e.clientX + 16, ly = e.clientY + 16;
+    if (lx + tw > window.innerWidth - 8) lx = e.clientX - tw - 16;
+    if (ly + th > window.innerHeight - 8) ly = e.clientY - th - 16;
+    lineTip.style.left = lx + 'px';
+    lineTip.style.top = ly + 'px';
+  };
+  d.addEventListener('mouseenter', (e) => {
+    const lines = [];
+    try { if (typeof WININFO !== 'undefined' && WININFO[d.dataset.k]) lines.push(WININFO[d.dataset.k].title); } catch (err) {}
+    if (d.dataset.x !== undefined || d.dataset.y !== undefined) lines.push('X: ' + (d.dataset.x ?? '') + ' \u00b7 Y: ' + (d.dataset.y ?? ''));
+    if (d.dataset.name) lines.push(d.dataset.name);
+    if (!lines.length) {
+      const t = d.querySelector('title');
+      if (t) lines.push(t.textContent);
+    }
+    if (!lines.length) return;
+    lineTip.textContent = lines.join('\\n');
+    lineTip.style.display = 'block';
+    place(e);
+  });
+  d.addEventListener('mousemove', (e) => { if (lineTip.style.display === 'block') place(e); });
+  d.addEventListener('mouseleave', () => { lineTip.style.display = 'none'; });
+});
 // dark mode
 const darkBtn = document.getElementById('darkbtn');
 const setDark = (on) => { document.body.classList.toggle('dark', on); darkBtn.textContent = on ? 'Light' : 'Dark'; try { localStorage.setItem('dark', on ? '1' : '0'); } catch (e) {} };
@@ -394,7 +558,7 @@ try { if (localStorage.getItem('dark') === '1') setDark(true); } catch (e) {}
 darkBtn.onclick = () => setDark(!document.body.classList.contains('dark'));
 // sidebar show/hide
 const navToggle = document.getElementById('navtoggle');
-const setNav = (hidden) => { document.body.classList.toggle('nav-hidden', hidden); navToggle.textContent = hidden ? '☰ menu' : '✕ menu'; try { localStorage.setItem('navhidden', hidden ? '1' : '0'); } catch (e) {} };
+const setNav = (hidden) => { document.body.classList.toggle('nav-hidden', hidden); navToggle.textContent = hidden ? 'Menu' : 'Hide menu'; try { localStorage.setItem('navhidden', hidden ? '1' : '0'); } catch (e) {} };
 try { if (localStorage.getItem('navhidden') === '1') setNav(true); } catch (e) {}
 navToggle.onclick = () => setNav(!document.body.classList.contains('nav-hidden'));
 // calendar vs academic year view (only on pages with the yearview radios)

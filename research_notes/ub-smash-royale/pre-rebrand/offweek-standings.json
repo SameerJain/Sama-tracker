@@ -66,6 +66,62 @@
             "tag": "TP"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "bonejingles / Couch",
+        "players": [
+          {
+            "id": 1355220,
+            "tag": "bonejingles"
+          },
+          {
+            "id": 1388058,
+            "tag": "Couch"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "YoSoy / ññ",
+        "players": [
+          {
+            "id": 230152,
+            "tag": "Yann"
+          },
+          {
+            "id": 29280,
+            "tag": "BOG"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "BushWacker / bot",
+        "players": [
+          {
+            "id": 1524025,
+            "tag": "bot"
+          },
+          {
+            "id": 1513708,
+            "tag": "BushWacker"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Moshe / funny5454",
+        "players": [
+          {
+            "id": 232362,
+            "tag": "funny"
+          },
+          {
+            "id": 1513553,
+            "tag": "Moshe"
+          }
+        ]
       }
     ]
   },
@@ -134,6 +190,62 @@
           {
             "id": 1512891,
             "tag": "TP"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Phocus / Repose",
+        "players": [
+          {
+            "id": 1504003,
+            "tag": "Phocus"
+          },
+          {
+            "id": 489782,
+            "tag": "repose"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Plated / CPU",
+        "players": [
+          {
+            "id": 1671531,
+            "tag": "CPU"
+          },
+          {
+            "id": 1009048,
+            "tag": "Plated"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Madditz / SaschaNova",
+        "players": [
+          {
+            "id": 1476467,
+            "tag": "Madditz"
+          },
+          {
+            "id": 1513480,
+            "tag": "SaschaNova"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Thrash / Lucas",
+        "players": [
+          {
+            "id": 1671504,
+            "tag": "Lucas"
+          },
+          {
+            "id": 1671502,
+            "tag": "Thrash"
           }
         ]
       }
@@ -244,6 +356,46 @@
           {
             "id": 490956,
             "tag": "Jboss"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Demo",
+        "players": [
+          {
+            "id": 2236901,
+            "tag": "Demo"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "jake",
+        "players": [
+          {
+            "id": 1891889,
+            "tag": "jake"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Nova",
+        "players": [
+          {
+            "id": 2235982,
+            "tag": "Nova"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Dogebreath",
+        "players": [
+          {
+            "id": 2232371,
+            "tag": "Dogebreath"
           }
         ]
       }
@@ -373,6 +525,62 @@
             "tag": "C"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "Jummy / Rinn",
+        "players": [
+          {
+            "id": 1640882,
+            "tag": "Rinn"
+          },
+          {
+            "id": 2463256,
+            "tag": "StummyTroubles"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Playmaker / TPoP",
+        "players": [
+          {
+            "id": 2025333,
+            "tag": "Playmaker"
+          },
+          {
+            "id": 2667395,
+            "tag": "TPoP"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Smelvin / GrayGhost110",
+        "players": [
+          {
+            "id": 2427518,
+            "tag": "GrayGhost110"
+          },
+          {
+            "id": 2994432,
+            "tag": "Smelvin"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "SWISH / UpTilted",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          },
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
       }
     ]
   },
@@ -425,6 +633,46 @@
           {
             "id": 997249,
             "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Drip",
+        "players": [
+          {
+            "id": 1210907,
+            "tag": "Drip"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Playmaker",
+        "players": [
+          {
+            "id": 2025333,
+            "tag": "Playmaker"
           }
         ]
       }
@@ -481,6 +729,46 @@
             "tag": "Playmaker"
           }
         ]
+      },
+      {
+        "placement": 5,
+        "name": "MBS | Drip",
+        "players": [
+          {
+            "id": 1210907,
+            "tag": "Drip"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "UNICYCLE.COM | Unicyclist Ryan",
+        "players": [
+          {
+            "id": 1504451,
+            "tag": "Unicyclist Ryan"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | Zambo",
+        "players": [
+          {
+            "id": 181296,
+            "tag": "Zambo"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Ł",
+        "players": [
+          {
+            "id": 3298715,
+            "tag": "Ł"
+          }
+        ]
       }
     ]
   },
@@ -533,6 +821,46 @@
           {
             "id": 1214510,
             "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "light",
+        "players": [
+          {
+            "id": 3425642,
+            "tag": "light"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Mr.Mudkip",
+        "players": [
+          {
+            "id": 793599,
+            "tag": "Mr.Mudkip"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "MoonCake",
+        "players": [
+          {
+            "id": 1062062,
+            "tag": "MoonCake"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Dyouville",
+        "players": [
+          {
+            "id": 3425762,
+            "tag": "Dyouville"
           }
         ]
       }
