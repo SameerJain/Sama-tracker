@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import test from 'node:test';
 import { collectLocalCandidates, rankGlobalUpsets } from '../series/shared/global-upsets.mjs';
 import { upsetTable } from '../series/shared/upset-card.mjs';
-import { fetchPlayerHistory, makePlan, parseArgs } from '../series/backfill-upsets.mjs';
+import { fetchPlayerHistory, loadLocalRows, makePlan, outputsOf, parseArgs } from '../series/backfill-upsets.mjs';
 
 let sequence = 0;
 function played(winner, loser, at, options = {}) {
@@ -317,4 +320,73 @@ test('CLI defaults to all candidates and players, validates bounds, and estimate
   for (const args of [['--players', '0'], ['--candidates', '-1'], ['--players'], ['--unknown']]) {
     assert.throws(() => parseArgs(args));
   }
+});
+
+test('the game defaults to Ultimate and --game takes only the games the pages have', () => {
+  assert.equal(parseArgs([]).game, 'Ultimate');
+  assert.equal(parseArgs(['--game', 'melee', '--fetch']).game, 'Melee');
+  assert.equal(parseArgs(['--game', 'Ultimate']).game, 'Ultimate');
+  for (const args of [['--game'], ['--game', 'nasb']]) assert.throws(() => parseArgs(args), /ultimate or melee/);
+});
+
+test('melee selection reads the rows the melee pages rank, and ultimate selection stays as it was', () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'upsets-'));
+  try {
+    const row = (eventId, game, extra = {}) => JSON.stringify({ eventId, game, eventName: `${game} Singles`, games: [], sets: [], ...extra });
+    for (const sub of ['melee', 'pre-rebrand', 'one-offs']) mkdirSync(path.join(dir, sub));
+    writeFileSync(path.join(dir, 'chars-by-event.jsonl'), [
+      row(1, 'Melee'), row(2, 'Ultimate'),
+      row(3, 'Melee', { eventName: 'Melee Doubles' }),
+      JSON.stringify({ eventId: 4, game: 'Melee', eventName: 'Melee Singles', sets: [] }),
+    ].join('\n'));
+    writeFileSync(path.join(dir, 'melee', 'chars-by-event.jsonl'), row(5, 'Melee'));
+    writeFileSync(path.join(dir, 'pre-rebrand', 'chars-by-event.jsonl'), [row(6, 'Melee'), row(7, 'Ultimate')].join('\n'));
+    writeFileSync(path.join(dir, 'one-offs', 'chars-by-event.jsonl'), [row(8, 'Melee'), row(9, 'Ultimate')].join('\n'));
+    writeFileSync(path.join(dir, 'offweek-chars-by-event.jsonl'), [row(10, 'Melee'), row(11, 'Ultimate')].join('\n'));
+    const ids = (rows) => rows.map((r) => r.eventId).sort((a, b) => a - b);
+    assert.deepEqual(ids(loadLocalRows(dir, 'Melee')), [1, 5]);
+    assert.deepEqual(ids(loadLocalRows(dir)), [2, 7, 11]);
+    // a series with no melee folder just has its own file's melee
+    rmSync(path.join(dir, 'melee'), { recursive: true });
+    assert.deepEqual(ids(loadLocalRows(dir, 'Melee')), [1]);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('melee plans wait on the account a guest joined, not on the guest', () => {
+  const rows = [local(played(1, 99, 200), { game: 'Melee' })];
+  const cache = { aliases: { 99: '2', 11: '2' }, guessed: ['99'] };
+  const plan = makePlan(rows, cache, { game: 'Melee' });
+  // 2 never played melee under its own id, and 11 is a certain merge of it, which the list does wait on
+  assert.deepEqual([...plan.allPlayerIds].sort(), ['1', '11', '2']);
+  assert.deepEqual([...plan.pendingPlayerIds].sort(), ['1', '11', '2']);
+  assert.match(plan.selection, /non-DQ Melee singles/);
+  assert.match(makePlan(rows, cache).selection, /non-DQ Ultimate singles/);
+});
+
+test('a melee run keeps its own job and report, so ultimate\'s are never written over', () => {
+  assert.deepEqual(outputsOf('some-series'), { job: 'some-series', report: 'global-upsets.json' });
+  assert.deepEqual(outputsOf('some-series', 'Ultimate'), outputsOf('some-series'));
+  const melee = outputsOf('some-series', 'Melee');
+  assert.notEqual(melee.job, 'some-series');
+  assert.notEqual(melee.report, 'global-upsets.json');
+});
+
+test('melee upsets reach the melee list, from melee history only, and not the ultimate one', () => {
+  const asMelee = (set) => ({ ...set, event: { ...set.event, name: 'Melee Singles', videogame: { id: 1, displayName: 'Melee' } } });
+  const { before, target } = fixture();
+  const history = [...before, target].map(asMelee);
+  // the same two players in ultimate go the other way, which melee's numbers must not see
+  const ultimate = Array.from({ length: 20 }, (_, i) => played(1, 2, 120 + i));
+  const rows = [local(asMelee(target), { game: 'Melee', eventName: 'Melee Singles' })];
+  const report = rankGlobalUpsets(rows, { players: { 1: cached([...history, ...ultimate]), 2: cached([...history, ...ultimate]) } });
+  assert.equal(report.coverage.evaluated, 1);
+  assert.equal(report.top.length, 1);
+  assert.equal(report.top[0].game, 'Melee');
+  assert.deepEqual(report.top[0].winner.record, { wins: 0, losses: 8, total: 8 });
+  assert.deepEqual(report.top[0].h2h, { wins: 0, losses: 8, total: 8 });
+  assert.ok(report.top[0].botPrediction.probability < 0.5);
+  assert.match(upsetTable(report, { game: 'Melee' }), /<td>[0-9.]+%<\/td>/);
+  assert.match(upsetTable(report), /No upsets to show here yet/);
 });

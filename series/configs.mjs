@@ -100,6 +100,11 @@ upsets, meaning a pregame chance under 30%. Records and head-to-heads are from b
 The numbers behind each ranking are in \`data/global-upsets.json\`; records
 include no results after the target set.
 
+The Melee page has its own list, from Melee sets and Melee history only, with its
+numbers in \`data/melee/global-upsets.json\`. A set counts once both players' histories
+are cached, and \`node --env-file=.env series/backfill-upsets.mjs --game melee --fetch\`
+adds anyone new.
+
 ## Rebuild
 
 Research scrape lives in \`../research_notes/monday-night-smashball/\`
@@ -361,6 +366,11 @@ upsets, meaning a pregame chance under 30%, so some views have fewer or no arrow
 Records and head-to-heads are from before each set. The numbers
 behind each ranking are in each view's \`global-upsets.json\`; records include
 no results after the target set.
+
+The Melee page has its own list, from Melee sets and Melee history only, with its
+numbers in \`data/melee/global-upsets.json\`. A set counts once both players' histories
+are cached, and \`node --env-file=.env series/backfill-upsets.mjs --game melee --fetch\`
+adds anyone new.
 
 Discovery requires a verified Buffalo/Amherst NY campus venue or a
 Buffalo-specific institution name. Online archives also accept recognized club
