@@ -41,7 +41,7 @@ let identities = null;
 const SECTIONS = [
   ['By the numbers', ['numbers']],
   ['History', ['runs']],
-  ['Attendance', ['att', 'season', 'crowds', 'returns', 'churn', 'recent', 'location', 'map']],
+  ['Attendance', ['att', 'map', 'crowds', 'returns', 'churn', 'recent', 'location', 'season']],
   ['Winners', ['winners']],
   ['Characters', ['characters']],
   ['Competition', ['rivals', 'form', 'upsets', 'doubles', 'melee', 'redemption', 'sides']],
