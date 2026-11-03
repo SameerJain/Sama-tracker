@@ -37,9 +37,9 @@ let identities = null;
 // most interesting first for a casual reader, the competitive deep cuts last
 const SECTIONS = [
   ['By the numbers', ['numbers']],
-  ['Winners', ['winners']],
-  ['Attendance', ['att', 'season', 'crowds', 'recent', 'location']],
   ['History', ['runs']],
+  ['Attendance', ['att', 'season', 'crowds', 'recent', 'location']],
+  ['Winners', ['winners']],
   ['Characters', ['characters', 'matchups', 'charhistory']],
   ['Competition', ['rivals', 'form', 'upsets', 'doubles', 'melee', 'redemption', 'sides']],
   ['Community', ['attended', 'returns', 'churn', 'cross']],
@@ -893,7 +893,17 @@ export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, ht
   // a school-year series reads by school year everywhere shown: calendar years stay off the page
   const avgNote = 'Click a bar for that year\'s mini attendance chart and every tournament in it.';
   // it shows the whole chart until someone presses Play
-  const attPlay = (chartId) => attendancePlayer({ chartId, steps: [...att].sort((a, b) => a.startAt - b.startAt).map((t) => [t.startAt, t.date, t.attendees, t.name]) });
+  const attPlay = (chartId) => {
+    const rowsByDate = [...attendanceRows].filter((r) => r.date).sort((a, b) => a.date.localeCompare(b.date));
+    const seen = new Set();
+    let at = 0;
+    const steps = [...att].sort((a, b) => a.startAt - b.startAt).map((t) => {
+      const day = dayOf(t.startAt);
+      for (; at < rowsByDate.length && rowsByDate[at].date <= day; at++) for (const id of entrantIds(rowsByDate[at]).keys()) seen.add(id);
+      return [t.startAt, t.date, t.attendees, t.name, seen.size];
+    });
+    return attendancePlayer({ chartId, steps });
+  };
   const calendarYears = '<p><small>Click a dot to see its date (X) and attendees (Y). Hover right on a line and a marker snaps onto it with that point\'s X and Y beside it.</small></p>'
     + attPlay('attchart')
     + `<div class="scroll attchart" id="attchart">${lineCharts(attChart.svg, attChartNarrow.svg)}</div>`
@@ -983,7 +993,7 @@ export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, ht
   if (favResults.length) {
     add('upsets', 'Upsets', card('upsets', 'Upsets and new champions',
       '<h3>Notable upsets</h3>' + upsetTable(globalUpsets, { game, setUrl, nameOf: (id, tag) => profileOf(id, tagOf(id, tag)) })
-      + `<h3>First tournament wins</h3><p><small>Each player's first main-bracket win, newest first, with their total main-bracket wins here. Redemption brackets do not count in this table.</small></p>${scrollTable('<th>Date</th><th class="tx">Champion</th><th>Tournament wins</th>', firstTbl)}`, '#e45756'));
+      + `<h3>First tournament wins</h3>${scrollTable('<th>Date</th><th class="tx">Champion</th><th>Tournament wins</th>', firstTbl)}`, '#e45756'));
   }
 
   // rivalries: the ten pairs with the highest total of completed 1v1 singles sets between them

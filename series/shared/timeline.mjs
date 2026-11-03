@@ -99,7 +99,7 @@ function cumulativeSnapshots({ moments, tournaments = [], rows = [], standings =
   return snapshots;
 }
 
-const SPEEDS = [0.5, 1, 2, 4];
+const SPEEDS = [0.25, 0.5, 1, 2];
 const speedPicker = (id) => `<label class="playspeed">Speed <select id="${id}" aria-label="Playback speed">${SPEEDS.map((speed) => `<option value="${speed}"${speed === 1 ? ' selected' : ''}>${speed}x</option>`).join('')}</select></label>`;
 
 function timelinePlayer({ nights, steps, snapshots }) {
@@ -191,17 +191,30 @@ function timelinePlayer({ nights, steps, snapshots }) {
 }
 
 // an optional Play for a line chart that normally shows everything: it clips the chart's layers at a date, and goes
-// back to the whole chart at the end. steps are [startAt, date, attendees, name] in date order
+// back to the whole chart at the end. numbers beside it build up as it goes. steps are [startAt, date, attendees, name,
+// different people so far] in date order
 function attendancePlayer({ chartId, steps }) {
   const last = steps.length - 1;
   const off = steps.length > 1 ? '' : ' disabled';
+  // what's run up by each step, ending on the whole chart's numbers
+  let total = 0, biggest = 0;
+  const running = steps.map(([, , people, , players], i) => {
+    total += people;
+    biggest = Math.max(biggest, people);
+    return { events: i + 1, total, average: Math.round(total / (i + 1)), biggest, players: players ?? 0 };
+  });
+  const end = running.at(-1) ?? { events: 0, total: 0, average: 0, biggest: 0, players: 0 };
+  const number = (key, value) => (key === 'players' ? '~' : '') + Number(value).toLocaleString('en-US');
+  const numbers = [['events', 'Events'], ['total', 'Total attendance'], ['average', 'Average'], ['biggest', 'Biggest crowd'], ['players', 'Unique players']]
+    .map(([key, label]) => `<div><dt>${label}</dt><dd data-stat="${key}">${number(key, end[key])}</dd></div>`).join('');
   return `<div class="playbar" style="max-width:100%;min-width:0"><button type="button" class="playbtn" id="att-play"${off}>Play</button>`
     + `<input type="range" class="playrange" id="att-slider" min="0" max="${Math.max(0, last)}" value="${Math.max(0, last)}" aria-label="Move through the events"${off}>${speedPicker('att-speed')}<span class="playnow" id="att-now" aria-live="polite"></span></div>`
+    + `<dl id="att-tally" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(110px,100%),1fr));gap:8px 16px;margin:12px 0">${numbers}</dl>`
     + `<script>(()=>{
-      const steps=${json(steps)},last=${last};
+      const steps=${json(steps)},running=${json(running)},last=${last};
       const init=()=>{
         const charts=[...document.querySelectorAll(${json('#' + chartId + ' svg')})].map((svg)=>({rect:svg.querySelector('clipPath rect'),x0:Number(svg.dataset.x0),x1:Number(svg.dataset.x1),left:Number(svg.dataset.padl),right:Number(svg.dataset.padr),width:svg.viewBox.baseVal.width}));
-        const slider=document.getElementById('att-slider'),play=document.getElementById('att-play'),speed=document.getElementById('att-speed'),now=document.getElementById('att-now');
+        const slider=document.getElementById('att-slider'),play=document.getElementById('att-play'),speed=document.getElementById('att-speed'),now=document.getElementById('att-now'),tally=document.getElementById('att-tally');
         let timer=null;
         const stop=()=>{clearInterval(timer);timer=null;play.textContent='Play';};
         const show=(i)=>{
@@ -209,6 +222,7 @@ function attendancePlayer({ chartId, steps }) {
           const [at,date,people,name]=steps[i];
           for(const c of charts)c.rect.setAttribute('width',String(i>=last?c.width:c.left+((at-c.x0)/Math.max(1,c.x1-c.x0))*(c.width-c.left-c.right)+5));
           now.textContent=date+' · '+name+' · '+people+' attendees';
+          for(const node of tally.querySelectorAll('[data-stat]'))node.textContent=(node.dataset.stat==='players'?'~':'')+Number(running[i][node.dataset.stat]).toLocaleString('en-US');
         };
         const run=()=>{timer=setInterval(()=>{const next=Number(slider.value)+1;show(Math.min(next,last));if(next>=last)stop();},100/Number(speed.value));};
         play.addEventListener('click',()=>{
