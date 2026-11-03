@@ -212,6 +212,19 @@ test('numbers that stand for a list open a list that long', () => {
   }
 });
 
+test('the history box runs tighter than other cards, keeping its bars easy to click', () => {
+  const page = html('ub-smash-royale/index.html');
+  for (const rule of ['#runs h3{margin:10px 0 4px}', '#runs th,#runs td{padding:1px 6px}', '#runs .bar{margin:0 0 2px}']) assert.ok(page.includes(rule), rule);
+  assert.ok(page.includes('.bar-h{position:absolute') && page.includes('width:max(var(--w),var(--hit,44px))'), 'bars keep their wide click area');
+});
+
+test('both blocks of running numbers share one look', () => {
+  const page = html('ub-smash-royale/index.html');
+  assert.match(page, /<dl id="runs-tally" class="tally">/);
+  assert.match(page, /<dl id="att-tally" class="tally">/);
+  assert.ok(page.includes('.tally dd{font-size:18px;margin:0;'), 'values line up under their labels');
+});
+
 test('nothing behind a popup scrolls, and its own list stops at its end', () => {
   const page = html('ub-smash-royale/index.html');
   assert.match(page, /html\.popup-open,html\.popup-open body\{overflow:hidden\}/);
