@@ -4,9 +4,12 @@ data/
 todos.txt
 .vscode/
 .claude/
+.playwright-cli/
 AGENTS.md
 CLAUDE.md
 series/refresh.log
 series/refresh-state.json
+series/.previews/
 
 research_notes/global-player-history.json
+research_notes/player-locations.json

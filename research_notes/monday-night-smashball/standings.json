@@ -22217,5 +22217,99 @@
         ]
       }
     ]
+  },
+  {
+    "tournamentId": 970508,
+    "tournamentName": "Monday Night SmashBall 185 @ Heart Of The Game",
+    "slug": "tournament/monday-night-smashball-185-heart-of-the-game",
+    "startAt": 1793662200,
+    "numAttendees": 22,
+    "eventId": 1746376,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 22,
+    "game": "Ultimate",
+    "eventSlug": "tournament/monday-night-smashball-185-heart-of-the-game/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Balls | CAT",
+        "players": [
+          {
+            "id": 1423851,
+            "tag": "CAT"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "lmao | BORP!",
+        "players": [
+          {
+            "id": 3379702,
+            "tag": "BORP!"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "DrkF | yeehaw",
+        "players": [
+          {
+            "id": 2194631,
+            "tag": "yeehaw"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "DrkF. | lucipawz",
+        "players": [
+          {
+            "id": 3331431,
+            "tag": "lucipawz"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "DrkF. | felix",
+        "players": [
+          {
+            "id": 1256236,
+            "tag": "felix"
+          }
+        ]
+      }
+    ]
   }
 ]

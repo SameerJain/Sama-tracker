@@ -3,10 +3,12 @@ import { readFileSync } from 'node:fs';
 import { openLinksInNewTabs } from './browser-links.mjs';
 
 export const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-export const dstr = (ts) => new Date(ts * 1000).toISOString().slice(0, 10);
+export { dstr } from './compute.mjs';
 export const trunc = (s, n) => { s = String(s ?? ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
 export const csv = (rows) => rows.map((r) => r.map((c) => `"${String(c ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
 export const pill = (cls, text) => `<span class="pill ${cls}">${esc(text)}</span>`;
+// detail most readers skip, one click away
+export const fold = (label, html) => `<details class="fold"><summary>${esc(label)}</summary>${html}</details>`;
 // start.gg character icons, fetched once into series/shared/char-icons: game|name -> file.
 // missing names (a new character, a rename) fall back to plain text, never a broken image
 const CHAR_ICONS = (() => { try { return JSON.parse(readFileSync(new URL('./char-icons.json', import.meta.url), 'utf8')); } catch { return {}; } })();
@@ -17,7 +19,7 @@ export function charHead(game, name) {
 
 // a count of people is a best guess, so it always reads as one
 export const aboutCount = (n) => `~${n.toLocaleString('en-US')}`;
-export const PLAYER_COUNT_NOTE = 'The player count is a best guess. A guest a TO typed in gets a new id almost every time, so guests with the same name count as one person, joined to a start.gg account with that name if there is one. Two accounts with the same name stay separate, since they could be two people, and one person on two differently named accounts counts twice.';
+export const PLAYER_COUNT_NOTE = 'The player count is a best guess. Some people make a new start.gg account for less serious events so those results don\'t touch their main account\'s stats, and unless we know it\'s them they count twice. When a TO types someone in as a guest they usually get a new id, so guests with the same name count as one person, and join the start.gg account that\'s played under that name if there is one. Two accounts with the same name only count as one person once we\'ve checked they never played on the same day. Otherwise they stay separate, since they could be two people. Someone who signed up and only ever got DQed doesn\'t count, unless they made a top 8.';
 
 export const CSS = [
   ':root{--bg:#fff;--fg:#222;--line:#ddd;--head:#f2f2f2;--headhov:#e2e2e2;--card:#fff}',
@@ -28,6 +30,8 @@ export const CSS = [
   'body[data-view="royale"].dark{--bg:#082438;--fg:#def5ff;--line:#28566e;--head:#153e56;--headhov:#1b506d;--card:#0e3046;--accent:#7dd3fc}',
   'body[data-view="melee"]{--bg:#f1eafa;--fg:#35204f;--line:#cfbae5;--head:#e7d9f5;--headhov:#d9c3ee;--card:#faf6ff;--accent:#7134b5}',
   'body[data-view="melee"].dark{--bg:#1d112e;--fg:#f0e3ff;--line:#53366e;--head:#3a224e;--headhov:#4b2e63;--card:#2a193d;--accent:#d0a3ff}',
+  'body[data-view="sf6"]{--bg:#fdeef3;--fg:#4f1530;--line:#ecbdd0;--head:#fadbe7;--headhov:#f5c6d9;--card:#fff8fb;--accent:#b0185c}',
+  'body[data-view="sf6"].dark{--bg:#260a18;--fg:#ffe1ee;--line:#6a2c48;--head:#431729;--headhov:#572036;--card:#321020;--accent:#ff8fc0}',
   'body[data-view="oneoffs"]{--bg:#fff6d5;--fg:#493b12;--line:#ddca86;--head:#f9eab5;--headhov:#f0da8a;--card:#fffcef;--accent:#87610a}',
   'body[data-view="oneoffs"].dark{--bg:#29220c;--fg:#fff1be;--line:#695a29;--head:#44391a;--headhov:#584a22;--card:#352c12;--accent:#f3d66c}',
   'body[data-view="nasb"]{--bg:#fff1e6;--fg:#5b2c0e;--line:#e8c39a;--head:#ffe0c2;--headhov:#ffd0a3;--card:#fffaf3;--accent:#c2410c}',
@@ -36,6 +40,7 @@ export const CSS = [
   'body[data-view] .viewseg .on{background:#1e40af;border-color:#1e40af}',
   'body[data-view="royale"] .viewseg .on{background:#0369a1;border-color:#0369a1}',
   'body[data-view="melee"] .viewseg .on{background:#7134b5;border-color:#7134b5}',
+  'body[data-view="sf6"] .viewseg .on{background:#b0185c;border-color:#b0185c}',
   'body[data-view="oneoffs"] .viewseg .on{background:#87610a;border-color:#87610a}',
   'body[data-view="nasb"] .viewseg .on{background:#c2410c;border-color:#c2410c}',
   // override inline card accents only on UB views, keeping their view palettes
@@ -106,12 +111,12 @@ export function card(id, title, bodyHtml, accent) {
 export function coverageNote(coverage) {
   const number = (n) => n.toLocaleString('en-US');
   const games = coverage.gamePercent == null
-    ? '<p><b>Game coverage: unavailable</b> — set scores were not recorded.</p>'
-    : `<p><b>Game coverage: ${coverage.gamePercent.toFixed(1)}%</b> — ${number(coverage.reportedGames)} of ${number(coverage.games)} scored games have both characters reported.</p>`;
+    ? '<p><b>Game coverage: unavailable</b>. No set scores saved.</p>'
+    : `<p><b>Game coverage: ${coverage.gamePercent.toFixed(1)}%</b>. ${number(coverage.reportedGames)} of ${number(coverage.games)} scored games have both characters reported.</p>`;
   const sets = coverage.setPercent == null
-    ? '<p><b>Set coverage: unavailable</b> — no completed sets recorded.</p>'
-    : `<p><b>Set coverage: ${coverage.setPercent.toFixed(1)}%</b> — ${number(coverage.reportedSets)} of ${number(coverage.sets)} sets have at least one game with both characters reported.</p>`;
-  return `<div class="coverage">${games}${sets}<p><small>Games without scores are outside the game total. One reported game does not mean the whole set has character data.</small></p><p><small>Character reporting is thin, so take this as interesting rather than authoritative. Don't value it too much.</small></p></div>`;
+    ? '<p><b>Set coverage: unavailable</b>. No finished sets saved.</p>'
+    : `<p><b>Set coverage: ${coverage.setPercent.toFixed(1)}%</b>. Only ${number(coverage.fullSets)} of ${number(coverage.sets)} sets have both characters reported for every game.</p>`;
+  return `<div class="coverage"><p><b>Character reporting is VERY THIN, so don't read too much into these numbers.</b></p>${games}${sets}</div>`;
 }
 // a header's class carries to its whole column on phones: <th class="lo">
 // hides the column under 640px, <th class="tx"> is a name column that wraps
@@ -208,7 +213,7 @@ export const CSS_EXTRA = [
   '.viewnote{font-size:14px;margin:8px 0 4px}',
   '.sectionhead{font-family:Georgia,"Times New Roman",serif;font-size:21px;margin:28px 0 -4px;padding-bottom:4px;border-bottom:2px solid var(--line)}',
   '.navtop{display:none}',
-  '.morebars summary{cursor:pointer;font-size:13px;color:#4c78a8;padding:4px 0 10px}',
+  '.morebars summary,.fold summary{cursor:pointer;font-size:13px;color:#4c78a8;padding:4px 0 10px}',
   '.navhead{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#888;margin:10px 0 6px}',
   'nav.side a.active{font-weight:700;color:#4c78a8}',
   '.navnow{font-size:12px;line-height:1.3;padding-bottom:8px;border-bottom:1px solid var(--line);color:var(--fg);text-decoration:none}',
@@ -250,6 +255,9 @@ export const CSS_EXTRA = [
   '.bar-h{position:absolute;left:0;top:50%;transform:translateY(-50%);height:26px;width:max(var(--w),var(--hit,44px));border-radius:3px;cursor:pointer}',
   '.bar-h:hover{background:rgba(0,0,0,.08)}',
   '.bar-v{white-space:nowrap}',
+  '.rostergrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:10px 0}',
+  '.rostergrid span{display:flex;align-items:center;gap:6px;font-size:14px}',
+  '.rostergrid .chead{height:32px;margin:0}',
   '.chead{height:1.3em;width:auto;display:inline;vertical-align:-0.25em;margin-left:4px}',
   'body.dark .scroll img.chead{filter:none}',
   '.chart-narrow{display:none}',
@@ -261,6 +269,12 @@ export const CSS_EXTRA = [
   '.tally{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px 16px;margin:4px 0 8px}',
   '.tally dt{font-size:12px}',
   '.tally dd{font-size:18px;margin:0;font-variant-numeric:tabular-nums}',
+  '.sumlist{border-collapse:collapse;margin:2px 0 6px;width:auto}',
+  '.sumlist td{border:0;padding:2px 14px 2px 0;background:none;white-space:normal}',
+  '.sumlist td:last-child{text-align:right;padding-right:0;font-variant-numeric:tabular-nums;white-space:nowrap}',
+  '.sumlist .sumtotal td{border-top:1px solid var(--line);font-weight:600}',
+  '.tally>div,.viewtile{display:flex;flex-direction:column;justify-content:space-between}',
+  '.rowsbtn{font:inherit;font-size:13px;margin:0 0 6px;padding:4px 10px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--fg);cursor:pointer}',
   // the history box is long, so it runs tighter than other cards to fit more on a screen
   '#runs h2{margin:4px 0 6px}',
   '#runs h3{margin:10px 0 4px}',
@@ -293,6 +307,13 @@ export const CSS_EXTRA = [
     '.viewrow{gap:3px 12px}',
     '.viewtiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}',
     '.tally{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px}',
+    // a last tile on its own takes the whole row instead of leaving two empty spaces beside it
+    '.viewtiles>:last-child:nth-child(3n+1){grid-column:1/-1}',
+    // iOS zooms the whole page in when a box under 16px is tapped, and stays zoomed
+    '.playspeed select{font-size:16px}',
+    '.rowsbtn,#toolbar button{padding:8px 12px}',
+    '#misc-brackets th,#misc-brackets td{padding:3px 4px}',
+    '#winmodal-x{padding:8px 14px!important}',
     '.viewtile{padding:5px 7px}',
     '.viewtile span{font-size:10px}',
     '.viewtile b{font-size:13px}',
@@ -312,7 +333,9 @@ export const CSS_EXTRA = [
     '.chart-wide{display:none}',
     '.chart-narrow{display:block}',
   ].join('')
-  + nthRule('lo', 'display:none') + nthRule('tx', 'white-space:normal;overflow-wrap:anywhere;min-width:7em') + nthRule('wr', 'white-space:normal') + '}';
+  + nthRule('lo', 'display:none') + nthRule('tx', 'white-space:normal;overflow-wrap:anywhere;min-width:7em') + nthRule('wr', 'white-space:normal') + '}'
+  // iOS only sends a tap to the page from something that looks clickable
+  + '@media (pointer:coarse){svg:has(.dot){cursor:pointer}}';
 
 export const MODAL_HTML = '<div id="winmodal" role="dialog" aria-modal="true" aria-labelledby="winmodal-title" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:90">'
   + '<div style="background:var(--card);color:var(--fg);width:min(520px,92vw);box-sizing:border-box;margin:8vh auto;padding:16px;border-radius:10px;max-height:76vh;overflow:auto">'
@@ -339,8 +362,22 @@ export function clientModal(winInfo) {
   return `<script>const WINLINKS = ${json(table)};
 const WININFO = ${json(compact)};
 let modalFrom = null;
+// a finger can't land on a dot a few pixels wide, so on a touch screen a tap takes the nearest one
+const TAP_PX = 24;
+const nearestDot = (event) => {
+  const svg = event.target.closest?.('svg');
+  if (!svg || !matchMedia('(pointer:coarse)').matches) return null;
+  let best = null, bestDist = TAP_PX;
+  for (const dot of svg.querySelectorAll('.dot')) {
+    const box = dot.getBoundingClientRect();
+    if (!box.width) continue;
+    const dist = Math.hypot(box.left + box.width / 2 - event.clientX, box.top + box.height / 2 - event.clientY);
+    if (dist < bestDist) { bestDist = dist; best = dot; }
+  }
+  return best;
+};
 document.addEventListener('click', (event) => {
-    const r = event.target.closest?.('.clickable, .dot');
+    const r = event.target.closest?.('.clickable, .dot') ?? nearestDot(event);
     if (!r || event.target.closest('a')) return;
     const info = WININFO[r.dataset.k];
     const x = r.dataset.x, y = r.dataset.y;
@@ -508,7 +545,7 @@ document.querySelectorAll('svg .hit').forEach((el) => {
     const py = 1 - (snap.y - +d.padt) / Math.max(1, h - +d.padt - +d.padb);
     const xVal = +d.x0 + px * (+d.x1 - +d.x0);
     const yVal = Math.max(0, py * +d.ymax);
-    const xDate = new Date(xVal * 1000).toISOString().slice(0, 10);
+    const xDate = new Date(xVal * 1000).toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
     // the marker, snapped onto the line at that point
     let dot = svg.querySelector('.snapdot');
     if (!dot) {
@@ -614,7 +651,7 @@ document.querySelectorAll('.scroll > table').forEach((t) => {
   let collapsed = true;
   const bar = document.createElement('div');
   const btn = document.createElement('button');
-  btn.style.margin = '0 0 6px';
+  btn.className = 'rowsbtn';
   btn.textContent = 'show all ' + n + ' rows';
   const apply = () => {
     btn.textContent = collapsed ? 'show all ' + n + ' rows' : 'show less';

@@ -6,8 +6,6 @@ import { getCharGames, getEntrants, getTop8, OFFWEEK_SINGLES_RE } from './scrape
 
 const ULTIMATE = 1386;
 const MELEE = 1;
-// the same minimum the refresh uses for a series' side brackets
-const STANDINGS_MIN_ENTRANTS = 8;
 // TOs of the time also wrote it Ultimate: Singles. the page builder goes by the same words
 export const MAIN_BRACKET_RE = /ultimate:? singles|^smash ultimate$/i;
 // a house-rule bracket that kept singles in its name, which stays out of the rivalries like the ones that don't
@@ -15,6 +13,18 @@ const HOUSE_RULES_RE = /gentleman|anything/i;
 
 const inGame = (event, game) => event.videogame?.id === game && (event.numEntrants ?? 0) > 0;
 const biggest = (events) => events.reduce((best, event) => (!best || event.numEntrants > best.numEntrants ? event : best), null);
+// entries a TO adds so a bracket will run. they aren't anybody
+const FILLER_RE = /^filler\s*\d*$/i;
+
+// everyone in one of a night's other ultimate brackets, like redemption or randoms. someone who only played that one was
+// still there, so it counts toward who came and nothing else
+export const isSideBracket = (event, mainIds) => inGame(event, ULTIMATE) && !mainIds.has(String(event.id));
+export const sideRow = async (t, event) => ({
+  eventId: event.id, tournamentId: t.id, eventName: event.name,
+  entrants: (await getEntrants(event.id)).filter((entrant) => !(entrant.players ?? []).every((p) => FILLER_RE.test(p.tag ?? entrant.name ?? ''))),
+});
+// a redemption or melee bracket's results are worth keeping however few played, as long as somebody could win it
+export const savesSideResults = (event) => (inGame(event, ULTIMATE) && /redemption/i.test(event.name) || inGame(event, MELEE)) && event.numEntrants >= 2;
 
 // the row shapes of standings.json and of chars-by-event.jsonl and offweek-chars-by-event.jsonl
 export const standingsRow = (t, e, top) => ({
@@ -22,10 +32,12 @@ export const standingsRow = (t, e, top) => ({
   eventId: e.id, eventName: e.name, numEntrants: e.numEntrants, game: e.videogame?.displayName ?? '', eventSlug: e.slug,
   standings: top.map((n) => ({ placement: n.placement, name: n.name, players: n.players })),
 });
+// an event saved without its game is an old ultimate one
+const gameOfEvent = (e) => (e.videogame?.id === MELEE ? 'Melee' : e.videogame?.id && e.videogame.id !== ULTIMATE ? e.videogame.displayName : 'Ultimate');
 export const charRow = async (t, e) => {
   const { totalSets, sets, games, gamesTotal, setsWithChars, gamesPlayed } = await getCharGames(e.id);
   return {
-    eventId: e.id, tournamentId: t.id, tournamentName: t.name, startAt: t.startAt, game: e.videogame?.id === MELEE ? 'Melee' : 'Ultimate',
+    eventId: e.id, tournamentId: t.id, tournamentName: t.name, startAt: t.startAt, game: gameOfEvent(e),
     eventName: e.name, numEntrants: e.numEntrants, totalSets, gamesReported: games.length, gamesTotal, setsWithChars, gamesPlayed, sets, games,
   };
 };
@@ -36,7 +48,7 @@ export function offWeekMain(events) {
 }
 
 const FILES = {
-  nights: 'tournaments-events.json', standings: 'standings.json', attendance: 'attendance-ultimate.json', melee: 'attendance-melee.json',
+  nights: 'tournaments-events.json', standings: 'standings.json', attendance: 'attendance-ultimate.json', melee: 'attendance-melee.json', side: 'attendance-side.json',
   offNights: 'offweek-tournaments.json', offAttendance: 'attendance-offweek.json', offStandings: 'offweek-standings.json',
 };
 const LINES = { chars: 'chars-by-event.jsonl', offChars: 'offweek-chars-by-event.jsonl' };
@@ -60,7 +72,7 @@ export function saveNights(dir, out) {
   fs.mkdirSync(dir, { recursive: true });
   for (const [key, name] of Object.entries(FILES)) {
     if (!out[key]?.length && !fs.existsSync(path.join(dir, name))) continue;
-    const rows = ['melee', 'attendance', 'offAttendance'].includes(key) ? out[key] : out[key].sort(byDate);
+    const rows = ['melee', 'attendance', 'side', 'offAttendance'].includes(key) ? out[key] : out[key].sort(byDate);
     fs.writeFileSync(path.join(dir, name), JSON.stringify(rows, null, 2));
   }
   for (const [key, name] of Object.entries(LINES)) {
@@ -72,7 +84,7 @@ export function saveNights(dir, out) {
 // everything saved for one night, so a rescrape replaces it
 export function dropNight(out, id) {
   for (const key of ['nights', 'offNights']) out[key] = out[key].filter((t) => t.id !== id);
-  for (const key of ['standings', 'attendance', 'melee', 'offAttendance', 'offStandings', 'chars', 'offChars']) {
+  for (const key of ['standings', 'attendance', 'melee', 'side', 'offAttendance', 'offStandings', 'chars', 'offChars']) {
     out[key] = out[key].filter((row) => row.tournamentId !== id);
   }
 }
@@ -90,12 +102,12 @@ export async function scrapeOnWeek(t, out, { anyBracket = false } = {}) {
   if (!main) return false;
   out.nights.push(t);
   for (const event of t.events) {
-    const side = (inGame(event, ULTIMATE) && /redemption/i.test(event.name)) || inGame(event, MELEE);
-    if (event === main || (side && event.numEntrants >= STANDINGS_MIN_ENTRANTS)) out.standings.push(standingsRow(t, event, await getTop8(event.id)));
+    if (event === main || savesSideResults(event)) out.standings.push(standingsRow(t, event, await getTop8(event.id)));
   }
   out.attendance.push({ eventId: main.id, tournamentId: t.id, entrants: await getEntrants(main.id) });
   out.chars.push(await charRow(t, main));
   await addMelee(t, t.events, out);
+  for (const event of t.events) if (isSideBracket(event, new Set([String(main.id)]))) (out.side ??= []).push(await sideRow(t, event));
   return true;
 }
 
@@ -123,6 +135,45 @@ export async function scrapeOffWeek(t, out) {
   out.offAttendance.push({ tournamentId: t.id, eventIds: counted.map((event) => event.id), events: counted.map((event) => event.name), entrants, meleeCheckedAt: Math.floor(Date.now() / 1000) });
   await addMelee(t, events, out);
   return true;
+}
+
+// a game a series runs next to smash keeps a folder of its own, so no smash view ever reads it. attendance-melee.json in a
+// folder is that folder's game. a bracket counts once somebody played a real set in it, since plenty list a lone entrant or
+// never ran. only what isn't saved yet gets asked about, plus the nights recent enough to still be changing
+export async function scrapeExtraGame(dir, { id, folder }, { recheckDays = 0, now = Math.floor(Date.now() / 1000), onEvent = () => {} } = {}) {
+  const gameDir = path.join(dir, folder);
+  const nights = JSON.parse(fs.readFileSync(path.join(dir, FILES.nights), 'utf8'));
+  const out = readNights(gameDir);
+  const doneFile = path.join(gameDir, 'done.json');
+  const done = fs.existsSync(doneFile) ? JSON.parse(fs.readFileSync(doneFile, 'utf8')) : {};
+  const todo = nights.filter((t) => t.startAt <= now).flatMap((t) => (t.events ?? []).filter((e) => e.videogame?.id === id && (e.numEntrants ?? 0) >= 2).map((e) => [t, e]))
+    .filter(([t, e]) => !done[e.id] || t.startAt >= now - recheckDays * 86400);
+  const drop = (rows, eventId) => rows.filter((row) => String(row.eventId) !== String(eventId));
+  for (const [t, e] of todo) {
+    const chars = await charRow(t, e);
+    out.standings = drop(out.standings, e.id);
+    out.melee = drop(out.melee, e.id);
+    out.chars = drop(out.chars, e.id);
+    const played = chars.sets.some((set) => !set.dq);
+    if (played) {
+      // start.gg ties everyone at last place in a bracket nobody finished, so those placements say nothing
+      const top = await getTop8(e.id);
+      out.standings.push(standingsRow(t, e, top.some((row) => row.placement === 1) ? top : []));
+      out.melee.push({ eventId: e.id, tournamentId: t.id, entrants: await getEntrants(e.id) });
+      out.chars.push(chars);
+    }
+    done[e.id] = played ? 'played' : 'no sets played';
+    onEvent({ name: t.name, event: e.name, played });
+  }
+  // each night's crowd here is its bracket's entrants, not the smash players next door
+  const kept = new Set(out.standings.map((row) => String(row.eventId)));
+  out.nights = nights.flatMap((t) => {
+    const events = (t.events ?? []).filter((e) => kept.has(String(e.id)));
+    return events.length ? [{ ...t, numAttendees: Math.max(...events.map((e) => e.numEntrants)), events }] : [];
+  });
+  saveNights(gameDir, out);
+  fs.writeFileSync(doneFile, JSON.stringify(done, null, 2));
+  return { checked: todo.length, brackets: out.standings.length };
 }
 
 // a night of melee and nothing else. every bracket's top 4 and entrants, and the biggest one's sets

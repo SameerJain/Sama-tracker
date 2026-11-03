@@ -34,7 +34,7 @@ function unique(rows, key) {
   });
 }
 
-export function loadSeriesPlayers(dir, { folded = new Map() } = {}) {
+export function loadSeriesPlayers(dir, { folded = new Map(), dqNights = new Map() } = {}) {
   const dirs = [dir, path.join(dir, 'pre-rebrand')];
   const read = (file) => dirs.flatMap((folder) => readSaved(folder, file));
   const savedTournaments = unique(dirs.flatMap((folder) => [
@@ -57,7 +57,8 @@ export function loadSeriesPlayers(dir, { folded = new Map() } = {}) {
   const offCharRows = read('offweek-chars-by-event.jsonl').filter(included);
   const doubleRows = loadSeriesDoubles(dir, { folded }).filter(included).filter((r) => r.entrants?.length);
   const bracketRows = [...read('attendance-ultimate.json'), ...read('attendance-offweek.json'), ...doubleRows].filter(included).map(dated).sort(byDate);
-  const meleeRows = read('attendance-melee.json').filter(included).map(dated).sort(byDate);
+  // brackets that count who was there and nothing else: melee, and side brackets like redemption
+  const meleeRows = [...read('attendance-melee.json'), ...read('attendance-side.json')].filter(included).map(dated).sort(byDate);
   const doublesEvents = new Set([...mainStandings, ...offStandings, ...mainCharRows, ...offCharRows, ...bracketRows]
     .filter((row) => row.eventId != null && isDoubles(row)).map((row) => String(row.eventId)));
   const standings = savedStandings.filter((row) => !doublesEvents.has(String(row.eventId)) && !isDoubles(row));
@@ -88,8 +89,10 @@ export function loadSeriesPlayers(dir, { folded = new Map() } = {}) {
   }
 
   // membership keeps each original tournament id; attendance alone merges the date
-  const tournamentRows = [...bracketRows, ...meleeRows].sort(byDate);
-  const entrantRows = nightsAttended(bracketRows, meleeRows, (tid) => dayOf(tournamentOf.get(String(tid)).startAt));
+  // a date someone only got DQed on isn't a night they came
+  const played = (row) => ({ ...row, entrants: row.entrants.map((e) => ({ ...e, players: (e.players ?? []).filter((p) => !dqNights.get(String(p.id))?.has(dayOf(row.startAt))) })).filter((e) => e.players.length) });
+  const tournamentRows = [...bracketRows, ...meleeRows].map(played).sort(byDate);
+  const entrantRows = nightsAttended(bracketRows.map(played), meleeRows.map(played), (tid) => dayOf(tournamentOf.get(String(tid)).startAt));
   const attendance = attendanceRanking(entrantRows).map((p) => ({ id: p.id, tag: p.tag, eventsEntered: p.events }));
   const used = mostUsedChars(charRows.flatMap((row) => row.games));
   const winners = winnersFromStandings(standings).map((w) => ({
@@ -106,7 +109,7 @@ export function loadSeriesPlayers(dir, { folded = new Map() } = {}) {
     ...t, date: dayOf(t.startAt), url: 'https://www.start.gg/' + t.slug, attendees: t.numAttendees,
     winner: winnerOf.get(String(t.id)) ?? null,
   }));
-  const crowds = attendanceNights(savedTournaments, tournamentRows, dayOf);
+  const crowds = attendanceNights(savedTournaments, [...bracketRows, ...meleeRows], dayOf);
   // event id -> [event slug, tournament id]. a set's page only opens under its event's path, and off-week
   // tournaments keep no events list, so theirs come from the standings
   const eventSlugs = {};

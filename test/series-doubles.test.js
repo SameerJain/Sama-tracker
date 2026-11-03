@@ -106,6 +106,8 @@ test('missing results, unknown dates, zero entrants and projected standings stay
   assert.match(html, /Date not listed/);
   assert.match(html, /Winner not saved/);
   assert.match(html, /Not collected/);
+  // a phone keeps the date, tournament and winners, and the tournament link has the rest
+  assert.match(html, /<table class="tx-2 lo-3 tx-4 lo-5 lo-6"/);
   assert.doesNotMatch(html, /1970-01-01|completed|unplayed/i);
 });
 

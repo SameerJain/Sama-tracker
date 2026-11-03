@@ -1,8 +1,19 @@
 // the long view of a series: what each year looked like, what changed and what held, and each numbered run of nights
-import { entrantIds, standingId, standingTag } from './compute.mjs';
+import { dstr, entrantIds, standingId, standingTag } from './compute.mjs';
 
 // a year's character shares only mean something with enough games reported. two picks a game
 const MIN_YEAR_PICKS = 100;
+
+// who ran these nights on start.gg, most events first. an owner is whoever made the tournament there, so a co-TO
+// without one doesn't show up
+export function tosSentence(nightIds, organizers) {
+  const events = {};
+  for (const id of new Set(nightIds.map(String))) if (organizers[id]) events[organizers[id]] = (events[organizers[id]] ?? 0) + 1;
+  const names = Object.keys(events).sort((a, b) => events[b] - events[a] || a.localeCompare(b));
+  if (!names.length) return null;
+  if (names.length === 1) return `The TO who ran these events on start.gg is ${names[0]}.`;
+  return `The TOs who ran these events on start.gg are ${names.slice(0, -1).join(', ')} and ${names.at(-1)}.`;
+}
 
 const common = (list) => {
   const seen = {};
@@ -163,7 +174,7 @@ export function changedAndStayed(over, labelOf) {
 // typed, so a repeated #3 stays a repeated #3. a new series nobody has a def for shows up on its own once two nights
 // share a name but for the number
 export function numberedRuns(tournaments, defs) {
-  const day = (t) => new Date(t.startAt * 1000).toISOString().slice(0, 10);
+  const day = (t) => dstr(t.startAt);
   const runs = defs.map((def) => ({ ...def, nights: [] }));
   const unclaimed = new Map();
   for (const t of [...tournaments].sort((a, b) => a.startAt - b.startAt)) {
@@ -233,7 +244,7 @@ export function numberChart(runs, { width = 900, height = 320, dot = 3.5 } = {})
     before.set(night.s, night);
   }
   for (const night of nights) {
-    const date = new Date(night.startAt * 1000).toISOString().slice(0, 10);
+    const date = dstr(night.startAt);
     const position = /melee/i.test(night.series)
       ? `rect x="${(x(night.startAt) - dot).toFixed(1)}" y="${(y(night.number) - dot).toFixed(1)}" width="${dot * 2}" height="${dot * 2}"`
       : `circle cx="${x(night.startAt).toFixed(1)}" cy="${y(night.number).toFixed(1)}" r="${dot}"`;

@@ -45,8 +45,8 @@ test('extracts all 13 saved NASB brackets without inventing results or attendanc
     assert.equal(row.status, row.entrants < 2 ? 'Fewer than 2 entrants listed' : 'Results not collected');
   }
   const html = miscCard(rows);
-  assert.match(html, /13 listed brackets/);
-  assert.match(html, /0 with verified results/);
+  assert.match(html, /13 brackets listed/);
+  assert.match(html, /0 with results saved/);
   assert.doesNotMatch(html, /<svg\b|<img\b|<canvas\b|attendance\.svg|data-chart/);
 });
 
@@ -111,9 +111,9 @@ test('adds a winner only from supplied standings for the same event', () => {
   assert.equal(Object.hasOwn(rows[2], 'winner'), false);
   assert.deepEqual(results, before);
   const html = miscCard(rows);
-  assert.match(html, /3 listed brackets/);
-  assert.match(html, /1 with verified results/);
-  assert.match(html, /Verified result: Winner &lt;A&gt;/);
+  assert.match(html, /3 brackets listed/);
+  assert.match(html, /1 with results saved/);
+  assert.match(html, /Winner: Winner &lt;A&gt;/);
   assert.doesNotMatch(html, /Runner-up|Other event|Embedded guess|Not a winner/);
 });
 
@@ -124,7 +124,7 @@ test('does not treat projected, unnamed or ambiguous first places as verified re
     { eventId: 3, standings: [{ placement: 1, name: 'A' }, { placement: 1, name: 'B' }] },
   ]);
   assert.ok(rows.every((row) => !Object.hasOwn(row, 'winner')));
-  assert.match(miscCard(rows), /0 with verified results/);
+  assert.match(miscCard(rows), /0 with results saved/);
 });
 
 test('renders escaped event and tournament links with games and the NASB-only inclusion note', () => {
@@ -140,9 +140,9 @@ test('renders escaped event and tournament links with games and the NASB-only in
   assert.match(html, /Entrants listed/);
   // a phone drops the entrant count and keeps the result, so the row fits without scrolling sideways
   assert.match(html, /<th class="lo">Entrants listed<\/th>/);
-  assert.match(html, /only on the NASB page/);
-  assert.match(html, /never in Ultimate or Melee totals/);
-  assert.match(html, /not attendance or proof that a bracket was played/);
+  assert.match(html, /only show up on this page/);
+  assert.match(html, /never count toward Ultimate or Melee/);
+  assert.match(html, /don't prove a bracket actually ran/);
 });
 
 test('renders missing slugs as text rather than broken or guessed links', () => {
@@ -164,8 +164,7 @@ test('NASB numbers count only played brackets, with winners from saved standings
   assert.equal(stats.listedOnly, 2);
   assert.equal(stats.entries, 24);
   assert.equal(stats.biggest.entrants, 12);
-  assert.equal(stats.leader.tag, 'Derk');
-  assert.equal(stats.leader.wins, 2);
+  assert.deepEqual(stats.leaders.map((p) => [p.tag, p.wins]), [['Derk', 2]]);
   // the same person on two ids counts once, and a bracket that never ran names nobody
   assert.deepEqual(stats.board.map((p) => p.tag), ['Derk', 'Drip']);
   const html = nasbCard(stats);
@@ -178,7 +177,7 @@ test('empty inputs render an explicit empty bracket list without charts', () => 
   assert.deepEqual(miscBrackets([]), []);
   assert.deepEqual(miscBrackets([night(undefined)]), []);
   const html = miscCard([]);
-  assert.match(html, /0 listed brackets/);
+  assert.match(html, /0 brackets listed/);
   assert.match(html, /No saved NASB brackets listed/);
   assert.doesNotMatch(html, /<svg\b|<img\b|<canvas\b/);
 });

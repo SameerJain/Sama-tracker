@@ -58,6 +58,8 @@ test('the list shows at most ten sets under 30%, and fewer when that is all ther
   assert.equal(rows(upsetTable(report(0.1, 0.2, 0.29, 0.3, 0.31, 0.45))), 3);
   // nothing worth showing says so plainly
   assert.match(upsetTable(report(0.3, 0.4, 0.7)), /No upsets to show here yet/);
+  // the source wraps at phone width, or it pushes the opponent off the screen
+  assert.match(upsetTable(report(0.1)), /<table class="wr-2 tx-3 tx-4"/);
   assert.match(upsetTable({ coverage: { evaluated: 3 }, top: [] }), /No upsets to show here yet/);
 });
 

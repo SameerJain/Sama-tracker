@@ -249,7 +249,6 @@ export default {
     '**start.gg:** no responde desde <t:{0}:R>. Los comandos que lo necesitan lo avisan enseguida hasta que vuelva',
   '-# Was down from <t:{0}:f> until it started': '-# Estuvo apagado desde <t:{0}:f> hasta que arrancó',
   '-# Sets from then until <t:{0}:f> didn\'t get posted': '-# Los sets de ese tiempo, hasta <t:{0}:f>, no se publicaron',
-  '-# [GitHub](https://github.com/SameerJain/Sama-tracker)': '-# [GitHub](https://github.com/SameerJain/Sama-tracker)',
   Status: 'Estado',
   'about {0}': 'unos {0}',
   '**Down:** <t:{0}:f> to <t:{1}:f>, {2}': '**Apagado:** de <t:{0}:f> a <t:{1}:f>, {2}',

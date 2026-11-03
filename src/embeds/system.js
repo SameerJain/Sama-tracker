@@ -151,7 +151,6 @@ export function status(info) {
   if (info.startggDownSince) lines.push(t`**start.gg:** not answering since <t:${info.startggDownSince}:R>. Commands that need it say so right away until it's back`);
   if (info.downSince) lines.push(t`-# Was down from <t:${info.downSince}:f> until it started`);
   if (info.skippedBefore) lines.push(t`-# Sets from then until <t:${info.skippedBefore}:f> didn't get posted`);
-  lines.push(t('-# [GitHub](https://github.com/SameerJain/Sama-tracker)'));
 
   return baseEmbed(colors.system).setTitle(t('Status')).setThumbnail(info.avatar).setDescription(lines.join('\n'));
 }

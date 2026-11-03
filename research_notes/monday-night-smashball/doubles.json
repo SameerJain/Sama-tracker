@@ -5864,6 +5864,34 @@
           }
         }
       ]
+    },
+    {
+      "id": 970508,
+      "name": "Monday Night SmashBall 185 @ Heart Of The Game",
+      "slug": "tournament/monday-night-smashball-185-heart-of-the-game",
+      "city": "Buffalo",
+      "addrState": "NY",
+      "venueName": null,
+      "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+      "numAttendees": 22,
+      "startAt": 1793662200,
+      "endAt": 1793681940,
+      "isOnline": false,
+      "owner": {
+        "id": 629994
+      },
+      "events": [
+        {
+          "id": 1746376,
+          "name": "Ultimate Singles",
+          "slug": "tournament/monday-night-smashball-185-heart-of-the-game/event/ultimate-singles",
+          "numEntrants": 22,
+          "videogame": {
+            "id": 1386,
+            "displayName": "Ultimate"
+          }
+        }
+      ]
     }
   ],
   "events": [
@@ -6048,21 +6076,21 @@
           "id": "62502889",
           "wPlayers": [
             {
-              "id": 180890,
+              "id": "180890",
               "tag": "Legion"
             },
             {
-              "id": 585248,
+              "id": "585248",
               "tag": "magnumgunn3r"
             }
           ],
           "lPlayers": [
             {
-              "id": 216922,
+              "id": "216922",
               "tag": "Shrek 2 on VHS"
             },
             {
-              "id": 2308594,
+              "id": "2308594",
               "tag": "Plum"
             }
           ],
@@ -6074,21 +6102,21 @@
           "id": "62502887",
           "wPlayers": [
             {
-              "id": 180890,
+              "id": "180890",
               "tag": "Legion"
             },
             {
-              "id": 585248,
+              "id": "585248",
               "tag": "magnumgunn3r"
             }
           ],
           "lPlayers": [
             {
-              "id": 2454881,
+              "id": "2454881",
               "tag": "Squeegee"
             },
             {
-              "id": 3208968,
+              "id": "3208968",
               "tag": "Logarithm"
             }
           ],
@@ -6100,21 +6128,21 @@
           "id": "62502888",
           "wPlayers": [
             {
-              "id": 18633,
+              "id": "18633",
               "tag": "Deleted user"
             },
             {
-              "id": 1442352,
+              "id": "1442352",
               "tag": "BK_Rib"
             }
           ],
           "lPlayers": [
             {
-              "id": 216922,
+              "id": "216922",
               "tag": "Shrek 2 on VHS"
             },
             {
-              "id": 2308594,
+              "id": "2308594",
               "tag": "Plum"
             }
           ],
@@ -6126,21 +6154,21 @@
           "id": "62502891",
           "wPlayers": [
             {
-              "id": 180890,
+              "id": "180890",
               "tag": "Legion"
             },
             {
-              "id": 585248,
+              "id": "585248",
               "tag": "magnumgunn3r"
             }
           ],
           "lPlayers": [
             {
-              "id": 18633,
+              "id": "18633",
               "tag": "Deleted user"
             },
             {
-              "id": 1442352,
+              "id": "1442352",
               "tag": "BK_Rib"
             }
           ],
@@ -6152,21 +6180,21 @@
           "id": "62502892",
           "wPlayers": [
             {
-              "id": 216922,
+              "id": "216922",
               "tag": "Shrek 2 on VHS"
             },
             {
-              "id": 2308594,
+              "id": "2308594",
               "tag": "Plum"
             }
           ],
           "lPlayers": [
             {
-              "id": 2454881,
+              "id": "2454881",
               "tag": "Squeegee"
             },
             {
-              "id": 3208968,
+              "id": "3208968",
               "tag": "Logarithm"
             }
           ],
@@ -6294,21 +6322,21 @@
           "id": "63055853",
           "wPlayers": [
             {
-              "id": 216922,
+              "id": "216922",
               "tag": "Shrek 2 on VHS"
             },
             {
-              "id": 2161187,
+              "id": "2161187",
               "tag": "BigRigBlues"
             }
           ],
           "lPlayers": [
             {
-              "id": 316097,
+              "id": "316097",
               "tag": "bbeanLI"
             },
             {
-              "id": 2308594,
+              "id": "2308594",
               "tag": "Plum"
             }
           ],
@@ -6490,21 +6518,21 @@
           "id": "96751495",
           "wPlayers": [
             {
-              "id": 1423851,
+              "id": "1423851",
               "tag": "CAT"
             },
             {
-              "id": 2194631,
+              "id": "2194631",
               "tag": "yeehaw"
             }
           ],
           "lPlayers": [
             {
-              "id": 297614,
+              "id": "297614",
               "tag": "MRW"
             },
             {
-              "id": 989934,
+              "id": "989934",
               "tag": "KingCoreyFTW"
             }
           ],
@@ -6516,21 +6544,21 @@
           "id": "96751494",
           "wPlayers": [
             {
-              "id": 297614,
+              "id": "297614",
               "tag": "MRW"
             },
             {
-              "id": 989934,
+              "id": "989934",
               "tag": "KingCoreyFTW"
             }
           ],
           "lPlayers": [
             {
-              "id": 148134,
+              "id": "148134",
               "tag": "SWISH"
             },
             {
-              "id": 155979,
+              "id": "155979",
               "tag": "PolarChan"
             }
           ],
@@ -6542,21 +6570,21 @@
           "id": "96751493",
           "wPlayers": [
             {
-              "id": 1423851,
+              "id": "1423851",
               "tag": "CAT"
             },
             {
-              "id": 2194631,
+              "id": "2194631",
               "tag": "yeehaw"
             }
           ],
           "lPlayers": [
             {
-              "id": 861679,
+              "id": "861679",
               "tag": "Dook"
             },
             {
-              "id": 2530077,
+              "id": "2530077",
               "tag": "Bishop"
             }
           ],
@@ -6568,21 +6596,21 @@
           "id": "96751491",
           "wPlayers": [
             {
-              "id": 148134,
+              "id": "148134",
               "tag": "SWISH"
             },
             {
-              "id": 155979,
+              "id": "155979",
               "tag": "PolarChan"
             }
           ],
           "lPlayers": [
             {
-              "id": 179750,
+              "id": "179750",
               "tag": "Dagel"
             },
             {
-              "id": 424918,
+              "id": "424918",
               "tag": "Mirror Magic"
             }
           ],
@@ -6594,21 +6622,21 @@
           "id": "96751489",
           "wPlayers": [
             {
-              "id": 1423851,
+              "id": "1423851",
               "tag": "CAT"
             },
             {
-              "id": 2194631,
+              "id": "2194631",
               "tag": "yeehaw"
             }
           ],
           "lPlayers": [
             {
-              "id": 1285997,
+              "id": "1285997",
               "tag": "Tone"
             },
             {
-              "id": 2025333,
+              "id": "2025333",
               "tag": "Playmaker"
             }
           ],
@@ -6620,21 +6648,21 @@
           "id": "96751482",
           "wPlayers": [
             {
-              "id": 1285997,
+              "id": "1285997",
               "tag": "Tone"
             },
             {
-              "id": 2025333,
+              "id": "2025333",
               "tag": "Playmaker"
             }
           ],
           "lPlayers": [
             {
-              "id": 2283224,
+              "id": "2283224",
               "tag": "Liam1283"
             },
             {
-              "id": 3686579,
+              "id": "3686579",
               "tag": "Antslayer01"
             }
           ],
@@ -6646,21 +6674,21 @@
           "id": "96751490",
           "wPlayers": [
             {
-              "id": 861679,
+              "id": "861679",
               "tag": "Dook"
             },
             {
-              "id": 2530077,
+              "id": "2530077",
               "tag": "Bishop"
             }
           ],
           "lPlayers": [
             {
-              "id": 404287,
+              "id": "404287",
               "tag": "Phaethon"
             },
             {
-              "id": 3331431,
+              "id": "3331431",
               "tag": "lucipawz"
             }
           ],
@@ -6672,21 +6700,21 @@
           "id": "96751492",
           "wPlayers": [
             {
-              "id": 297614,
+              "id": "297614",
               "tag": "MRW"
             },
             {
-              "id": 989934,
+              "id": "989934",
               "tag": "KingCoreyFTW"
             }
           ],
           "lPlayers": [
             {
-              "id": 1055253,
+              "id": "1055253",
               "tag": "Clibs"
             },
             {
-              "id": 1584208,
+              "id": "1584208",
               "tag": "Links"
             }
           ],
@@ -6698,21 +6726,21 @@
           "id": "96751486",
           "wPlayers": [
             {
-              "id": 179750,
+              "id": "179750",
               "tag": "Dagel"
             },
             {
-              "id": 424918,
+              "id": "424918",
               "tag": "Mirror Magic"
             }
           ],
           "lPlayers": [
             {
-              "id": 997342,
+              "id": "997342",
               "tag": "winters"
             },
             {
-              "id": 4114317,
+              "id": "4114317",
               "tag": "Grilled Cheese"
             }
           ],
@@ -6724,21 +6752,21 @@
           "id": "96751488",
           "wPlayers": [
             {
-              "id": 1055253,
+              "id": "1055253",
               "tag": "Clibs"
             },
             {
-              "id": 1584208,
+              "id": "1584208",
               "tag": "Links"
             }
           ],
           "lPlayers": [
             {
-              "id": 2676871,
+              "id": "2676871",
               "tag": "Eliminate"
             },
             {
-              "id": 3512075,
+              "id": "3512075",
               "tag": "DragonEmperorLuke"
             }
           ],
@@ -6753,11 +6781,11 @@
           "name": "winters / Grilled Cheese",
           "players": [
             {
-              "id": 997342,
+              "id": "997342",
               "tag": "winters"
             },
             {
-              "id": 4114317,
+              "id": "4114317",
               "tag": "Grilled Cheese"
             }
           ]
@@ -6766,11 +6794,11 @@
           "name": "Links / Clibs",
           "players": [
             {
-              "id": 1055253,
+              "id": "1055253",
               "tag": "Clibs"
             },
             {
-              "id": 1584208,
+              "id": "1584208",
               "tag": "Links"
             }
           ]
@@ -6779,11 +6807,11 @@
           "name": "Liam1283 / Antslayer01",
           "players": [
             {
-              "id": 2283224,
+              "id": "2283224",
               "tag": "Liam1283"
             },
             {
-              "id": 3686579,
+              "id": "3686579",
               "tag": "Antslayer01"
             }
           ]
@@ -6792,11 +6820,11 @@
           "name": "KingCoreyFTW / MRW",
           "players": [
             {
-              "id": 297614,
+              "id": "297614",
               "tag": "MRW"
             },
             {
-              "id": 989934,
+              "id": "989934",
               "tag": "KingCoreyFTW"
             }
           ]
@@ -6805,11 +6833,11 @@
           "name": "Mirror Magic / Dagel",
           "players": [
             {
-              "id": 179750,
+              "id": "179750",
               "tag": "Dagel"
             },
             {
-              "id": 424918,
+              "id": "424918",
               "tag": "Mirror Magic"
             }
           ]
@@ -6818,11 +6846,11 @@
           "name": "Dook / Bishop",
           "players": [
             {
-              "id": 861679,
+              "id": "861679",
               "tag": "Dook"
             },
             {
-              "id": 2530077,
+              "id": "2530077",
               "tag": "Bishop"
             }
           ]
@@ -6831,11 +6859,11 @@
           "name": "Eliminate / DragonEmperorLuke",
           "players": [
             {
-              "id": 2676871,
+              "id": "2676871",
               "tag": "Eliminate"
             },
             {
-              "id": 3512075,
+              "id": "3512075",
               "tag": "DragonEmperorLuke"
             }
           ]
@@ -6844,11 +6872,11 @@
           "name": "Phaethon / liakk",
           "players": [
             {
-              "id": 404287,
+              "id": "404287",
               "tag": "Phaethon"
             },
             {
-              "id": 3331431,
+              "id": "3331431",
               "tag": "lucipawz"
             }
           ]
@@ -6857,11 +6885,11 @@
           "name": "CAT / yeehaw",
           "players": [
             {
-              "id": 1423851,
+              "id": "1423851",
               "tag": "CAT"
             },
             {
-              "id": 2194631,
+              "id": "2194631",
               "tag": "yeehaw"
             }
           ]
@@ -6870,11 +6898,11 @@
           "name": "SWISH / PolarChan",
           "players": [
             {
-              "id": 148134,
+              "id": "148134",
               "tag": "SWISH"
             },
             {
-              "id": 155979,
+              "id": "155979",
               "tag": "PolarChan"
             }
           ]
@@ -6883,11 +6911,11 @@
           "name": "Tone / Playmaker",
           "players": [
             {
-              "id": 1285997,
+              "id": "1285997",
               "tag": "Tone"
             },
             {
-              "id": 2025333,
+              "id": "2025333",
               "tag": "Playmaker"
             }
           ]

@@ -47,18 +47,27 @@ const reply = (text) => Object.fromEntries([...text.matchAll(/p(\d+): player\(id
   return [`p${m[1]}`, { id: m[1], user: { slug: `user/account-${m[1]}` } }];
 }));
 
+test('a shown aliases list goes by its group\'s kept id, and a build without the file still loads', (t) => {
+  const { root, write } = fixture(t);
+  assert.equal(loadPlayerAliases(root).shownAliases.size, 0);
+  write('series/player-shown-aliases.json', { KingCoreyFTW: ['KingCoreyFTW', 'Corey', 'AnneHathawayFan'] });
+  const { shownAliases } = loadPlayerAliases(root);
+  assert.deepEqual(shownAliases.get('989934'), ['KingCoreyFTW', 'Corey', 'AnneHathawayFan']);
+  assert.equal(shownAliases.has('2982999'), false);
+});
+
 test('reviewed guest groups fold to their established first id without merging Corey, CoreyIsHot or CGK', (t) => {
   const { root } = fixture(t);
   const { folded, ghostsOf } = loadPlayerAliases(root);
   const expected = {
-    KingCoreyFTW: ['989934', '2568017', '2723056'],
+    KingCoreyFTW: ['989934', '2568017', '2723056', '2982999', '3703656'],
     CGK: ['1696867', '2555360', '2949971', '3031009', '3043336', '3054716'],
     CoreyIsHot: ['3907470', '5568564'],
     Tone: ['1285997', '1706422', '3330677'], Samatron: ['1176894', '3320911'],
     magnumgunn3r: ['585248', '1735742'], SWISH: ['148134', '3118760'],
     Playmaker: ['2025333', '2091218'], ShockFire101: ['1997837', '5010722'],
     Dook: ['861679', '1652111'], Jank: ['14579', '4029828'],
-    Jacy: ['4115776', '4359792'], WoJo: ['2976929', '5039467'],
+    Jacy: ['4115776', '4281156', '4359792'], WoJo: ['2976929', '5039467'],
     DG: ['2450682', '3975956'], Vital: ['1693519', '3480773', '4392069', '4953334'], C: ['234080', '2649169'],
   };
   for (const [name, group] of Object.entries(expected)) assert.deepEqual(reviewed[name], group);
@@ -184,6 +193,44 @@ test('guests with one name fold together, or into the account they played most o
   assert.equal(guessed.has('2'), false);
   assert.equal(guessed.has('5'), false);
   assert.equal(guessed.has('6'), false);
+});
+
+test('accounts checked as one person merge and keep their name, and ones that failed the check stay apart', () => {
+  const ids = Object.values(reviewed).flat();
+  // start.gg shows them on one day at different tournaments, or their profiles list different states
+  for (const id of ['806441', '1428028', '3661659', '1127634', '1203489', '3173673', '3980868']) assert.equal(ids.includes(id), false, id);
+  // common first names, and a name proven to be two people by a shared bracket
+  for (const id of ['1720800', '2003294', '2269469', '26447', '1723234', '1891889', '1154930', '1554621', '1307871', '3006994']) assert.equal(ids.includes(id), false, id);
+  for (const name of ['lucipawz', 'Tomodachi Wife', 'Szadubiii', 'Rinn', 'Exho', 'Uddin']) assert.ok(reviewed[name]?.length >= 2, name);
+  // typos and the same guest in both series join, and a near-miss that start.gg shows as two people doesn't
+  const together = (...group) => Object.values(reviewed).some((list) => group.every((id) => list.includes(id)));
+  for (const pair of [['1513480', '1706413'], ['3208968', '3648910'], ['4968016', '5597541'], ['1256102', '1328115'], ['4240984', '4384886']]) assert.ok(together(...pair), pair.join('+'));
+  for (const pair of [['2460007', '3728791'], ['226686', '1085224'], ['1633523', '4955361'], ['1990254', '1569873'], ['2197843', '2428334']]) assert.ok(!together(...pair), pair.join('+'));
+  for (const page of ['ub-smash-royale/index.html', 'monday-night-smashball/index.html']) {
+    const html = readFileSync(page, 'utf8');
+    const start = html.indexOf('id="attended-tbl"');
+    const table = html.slice(start, html.indexOf('</table>', start));
+    // a merged account's longer tag must not rename the person
+    assert.doesNotMatch(table, />(Liakk at home|Welcome2TheYungle|Wormy|Tommy D)</, page);
+    assert.match(table, />lucipawz</, page);
+    assert.match(table, /<td>lucipawz \/ Liakk \/ Liakk at home<\/td>/, page);
+    assert.match(table, /<td>Jacy \/ Wormy<\/td>/, page);
+  }
+});
+
+test('a guest joins an account that entered under their name, even after it changed its tag', () => {
+  const profiles = { 1: 'user/renamed', 2: null, 3: null, 4: 'user/other', 5: null };
+  const row = (eventId, id, tag, name) => ({ eventId, entrants: [{ name, players: [{ id, tag }] }] });
+  const guessed = guessGuests([[
+    row(10, 1, 'BlxckGnarly', '716 | DJ Sean'), row(11, 2, 'DJSean', 'DJSean'),
+    // beside that account in one bracket, it's someone else
+    { eventId: 12, entrants: [{ name: 'Old Name', players: [{ id: 4, tag: 'New Name' }] }, { name: 'Old Name', players: [{ id: 3, tag: 'Old Name' }] }] },
+    // a team's name says nothing about either player
+    { eventId: 13, entrants: [{ name: 'Duo', players: [{ id: 1, tag: 'BlxckGnarly' }, { id: 4, tag: 'New Name' }] }] }, row(14, 5, 'Duo', 'Duo'),
+  ]], { profiles });
+  assert.equal(guessed.get('2'), '1');
+  assert.equal(guessed.has('3'), false);
+  assert.equal(guessed.has('5'), false);
 });
 
 test('a name guess never merges two people in one bracket, placeholders, or across series', () => {

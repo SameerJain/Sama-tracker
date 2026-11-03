@@ -32,6 +32,13 @@
     "skipGames": [
       "Street Fighter 6"
     ],
+    "extraGames": [
+      {
+        "id": 43868,
+        "name": "Street Fighter 6",
+        "folder": "sf6"
+      }
+    ],
     "charEventsRes": [
       "ultimate singles",
       "melee singles",

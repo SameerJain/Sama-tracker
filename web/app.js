@@ -1,9 +1,9 @@
 // samatracker reads the bundle web/build.mjs makes, so it needs no discord or start.gg token. slippi
 // lookups go from the browser straight to slippi.gg, which needs no login. lib/ is the bot's own code,
 // copied in by the build, so ranks, connect codes and plurals read the same here as in discord
-import { count } from './lib/format.js';
+import { count, tiedNames } from './lib/format.js';
 import { API_URL, PROFILE_FIELDS, profileUrl, rankFile, rankOf, readCode, toProfile } from './lib/slippi.js';
-import { finalsBetween, recentWins, searchPlayers, setRecord, sharedEvents } from './stats.js';
+import { finalsBetween, largestDates, mostWins, recentWins, searchPlayers, setRecord, sharedEvents } from './stats.js';
 import { openLinksInNewTabs } from './lib/browser-links.js';
 
 openLinksInNewTabs();
@@ -19,6 +19,8 @@ const byId = (id) => BUNDLE?.players.find((p) => p.id === canonicalId(id)) ?? nu
 const source = (type, id, text, scope = '') => `<button type="button" class="sourcecell" data-source="${esc([type, id, scope].join('|'))}">${esc(text)}</button>`;
 const playerName = (p) => p?.profile ? `<a href="https://www.start.gg/${esc(p.profile)}">${esc(p.tag)}</a>` : esc(p?.tag);
 const sourceLinks = (ids) => [...new Set(ids)].map((id) => `<div>${tlink(id)}</div>`).join('');
+
+const placementRow = (r) => `<div>${esc(r.d)} · <a href="${esc(r.u)}">${esc(BUNDLE.tmap[r.t]?.n ?? r.n)} · ${esc(r.n)}</a> · ${r.p}${r.p === 1 ? 'st' : r.p === 2 ? 'nd' : r.p === 3 ? 'rd' : 'th'}</div>`;
 
 function showSources(key) {
   const [type, id, scope] = key.split('|');
@@ -36,8 +38,12 @@ function showSources(key) {
       + BUNDLE.players.filter((p) => !ids || ids.has(p.id)).map((p) => `<div>${playerName(p)} · ${source('entered', p.id, count(p.totalEvents, 'event'))}</div>`).join('');
   } else if (type === 'largest') {
     title = 'Largest Attendance';
-    const largest = group.map((s) => s.largest).filter(Boolean).sort((a, b) => (b.numAttendees ?? b.attendees) - (a.numAttendees ?? a.attendees))[0];
-    html = largest ? `<p>${largest.numAttendees ?? largest.attendees} attendees</p>` + sourceLinks(group.flatMap((s) => s.tids).filter((tid) => BUNDLE.tmap[tid]?.d === new Date(largest.startAt * 1000).toLocaleDateString('en-CA', { timeZone: 'America/New_York' }))) : '<p>No saved attendance.</p>';
+    const { best, dates } = largestDates(group);
+    html = best ? `<p>${best} attendees</p>` + sourceLinks(group.flatMap((s) => s.tids).filter((tid) => dates.has(BUNDLE.tmap[tid]?.d))) : '<p>No saved attendance.</p>';
+  } else if (type === 'most-wins') {
+    const champs = mostWins(BUNDLE.players);
+    title = `${champs.length} tied · ${count(champs[0]?.totalWins ?? 0, 'win')} each`;
+    html = champs.map((p) => `<h3>${playerName(p)}</h3>` + (p.placements ?? []).filter((r) => r.p === 1).map(placementRow).join('')).join('');
   } else if (type === 'entered') {
     title = `${person?.tag} · events attended`;
     html = sourceLinks(person?.tids ?? []);
@@ -53,7 +59,7 @@ function showSources(key) {
   } else if (person) {
     const places = (person.placements ?? []).filter((r) => (!scope || r.s === scope) && (type === 'top8' || r.p === Number(type)));
     title = `${person.tag} · ${type === 'top8' ? 'top 8s' : 'placement ' + type}`;
-    html = places.map((r) => `<div>${esc(r.d)} · <a href="${esc(r.u)}">${esc(BUNDLE.tmap[r.t]?.n ?? r.n)} · ${esc(r.n)}</a> · ${r.p}${r.p === 1 ? 'st' : r.p === 2 ? 'nd' : r.p === 3 ? 'rd' : 'th'}</div>`).join('');
+    html = places.map(placementRow).join('');
   }
   $('sources-title').textContent = title;
   $('sources-list').innerHTML = html || '<p>No source results saved.</p>';
@@ -82,7 +88,7 @@ async function load() {
     return;
   }
   $('built').textContent = ` (built ${BUNDLE.built})`;
-  $('series-summary').textContent = BUNDLE.series.map((s) => `${s.name}: ${count(s.nights, 'event')}${s.distinctPlayers ? `, ${count(s.distinctPlayers, 'player')}` : ''}`).join(' · ');
+  $('series-summary').textContent = BUNDLE.series.map((s) => `${s.name}: ${count(s.nights, 'event')}${s.distinctPlayers ? `, ~${count(s.distinctPlayers, 'player')}` : ''}`).join(' · ');
   renderStatus();
   renderOverview();
   renderBoth();
@@ -98,17 +104,17 @@ async function load() {
 
 function renderOverview() {
   const events = BUNDLE.series.reduce((n, s) => n + s.nights, 0);
-  const champ = [...BUNDLE.players].sort((a, b) => b.totalWins - a.totalWins)[0];
-  const largest = BUNDLE.series.map((s) => s.largest).filter(Boolean).sort((a, b) => (b.numAttendees ?? b.attendees) - (a.numAttendees ?? a.attendees))[0];
+  const champs = mostWins(BUNDLE.players);
+  const { best: largest } = largestDates(BUNDLE.series);
   const tile = (label, value, type, id) => `<button type="button" class="viewtile" data-source="${esc(type + '|' + id)}"><span>${esc(label)}</span><b>${esc(value)}</b></button>`;
   $('overview').innerHTML = tile('Events', events, 'events', 'all') + tile('Unique lifetime players', `~${BUNDLE.players.length.toLocaleString('en-US')}`, 'players', 'all')
-    + tile('Most wins', champ ? `${champ.tag} (${champ.totalWins})` : '—', '1', champ?.id ?? '')
-    + tile('Largest Attendance', largest?.numAttendees ?? largest?.attendees ?? '—', 'largest', 'all');
+    + tile('Most wins', champs.length ? `${tiedNames(champs.map((p) => p.tag))} (${champs[0].totalWins})` : '—', champs.length > 1 ? 'most-wins' : '1', champs.length > 1 ? 'all' : champs[0]?.id ?? '')
+    + tile('Largest Attendance', largest || '—', 'largest', 'all');
 }
 
 function renderStatus() {
   const events = BUNDLE.series.reduce((s, x) => s + x.nights, 0);
-  const counts = `${count(events, 'event')} · ${count(BUNDLE.players.length, 'player')} · ${count(BUNDLE.events.length, 'final')} recorded`;
+  const counts = `${count(events, 'event')} · ~${count(BUNDLE.players.length, 'player')} · ${count(BUNDLE.events.length, 'final')} recorded`;
   $('status-line').innerHTML = `<small>Cached ${esc(BUNDLE.built)} · ${counts}. New tournaments join the next scrape; everything else on this page is instant.</small>`;
 }
 
@@ -167,12 +173,12 @@ function renderPlayer(id) {
   const chars = p.topChars.length ? p.topChars.map((c) => source('char', c.n, `${c.n} (${c.g})`)).join(' · ') : 'no reported characters';
   const c = p.characterCoverage;
   const gameCoverage = c?.games ? `${(c.reportedGames / c.games * 100).toFixed(1)}% of scored games (${c.reportedGames.toLocaleString()} of ${c.games.toLocaleString()}) have both characters reported.` : 'Game coverage unavailable: no scored games cached.';
-  const setCoverage = c?.sets ? `${(c.reportedSets / c.sets * 100).toFixed(1)}% of sets (${c.reportedSets.toLocaleString()} of ${c.sets.toLocaleString()}) have at least one game with both characters reported.` : 'Set coverage unavailable: no completed sets cached.';
+  const setCoverage = c?.sets ? `Only ${(c.fullSets / c.sets * 100).toFixed(1)}% of sets (${c.fullSets.toLocaleString()} of ${c.sets.toLocaleString()}) have both characters reported for every game.` : 'Set coverage unavailable: no completed sets cached.';
   const aka = (p.aliases ?? []).filter((a) => a !== p.tag).slice(0, 3);
   const wins = recentWins(p.id, BUNDLE.events, 5).map((e) => `<div>${tlink(e.t)}</div>`).join('');
   $('player').innerHTML = `<p><b>${playerName(p)}</b>${me ? ' <span class="pill u">you</span>' : ''}${aka.length ? `<br><small>aka ${aka.map(esc).join(' · ')}</small>` : ''}</p>`
     + `<p>${per}<br><small>Combined: ${source('entered', p.id, count(p.totalEvents, 'event'))}, ${source('1', p.id, count(p.totalWins, 'win'))}, ${source('top8', p.id, count(p.totalTop8, 'top 8'))} (${source('1', p.id, '1st ' + p.totalWins)} · ${source('2', p.id, '2nd ' + p.seconds)} · ${source('3', p.id, '3rd ' + p.thirds)} · ${source('4', p.id, '4th ' + p.fourths)} · ${source('5', p.id, '5th ' + p.fifths)} · ${source('7', p.id, '7th ' + p.sevenths)}). Wins and top 8s are singles only. Cached, not live.</small></p>`
-    + `<p><b>Character coverage</b><br>${gameCoverage}<br>${setCoverage}<br><small>Unscored games are outside the game total. One reported game does not mean a whole set is reported.<br>Characters: ${chars}<br>First: ${esc(p.first ?? '—')} · Last: ${esc(p.last ?? '—')}</small></p>`
+    + `<p><b>Character coverage. Reporting is VERY THIN.</b><br>${gameCoverage}<br>${setCoverage}<br><small>Characters: ${chars}<br>First: ${esc(p.first ?? '—')} · Last: ${esc(p.last ?? '—')}</small></p>`
     + (wins ? `<p><small>Latest tournament wins:</small>${wins}</p>` : '')
     + `<p><button type="button" id="sel-follow">${following ? 'Unfollow' : 'Follow'}</button>`
     + ` <button type="button" id="sel-me">${me ? 'Not me' : 'This is me'}</button>`

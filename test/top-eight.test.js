@@ -9,6 +9,17 @@ import { hubBundle } from '../web/build.mjs';
 
 const person = (id) => ({ id, tag: 'Player ' + id });
 const standing = (id, placement) => ({ name: 'Player ' + id, placement, players: [person(id)] });
+
+test('a win streak tied with the 5th longest stays on the list, but 2 in a row only fills it', () => {
+  const nights = (winners) => winners.map((id, i) => ({ eventId: i, tournamentId: i, startAt: i * 100, eventName: 'Ultimate Singles', standings: [standing(id, 1)] }));
+  // six runs of 3, split up by someone who only won once
+  const threes = [1, 1, 1, 9, 2, 2, 2, 9, 3, 3, 3, 9, 4, 4, 4, 9, 5, 5, 5, 9, 6, 6, 6];
+  assert.equal(streaksFromStandings(nights(threes)).length, 6);
+  const twos = [1, 1, 9, 2, 2, 9, 3, 3, 9, 4, 4, 9, 5, 5, 9, 6, 6];
+  assert.equal(streaksFromStandings(nights(twos)).length, 5);
+  // a long one still comes first, and a 2 doesn't push anything out
+  assert.deepEqual(streaksFromStandings(nights([1, 1, 1, 1, 9, 2, 2])).map((r) => r.n), [4, 2]);
+});
 const result = (eventId, startAt, ids = [1, 2]) => ({
   eventId, tournamentId: eventId, eventName: 'Ultimate Singles', game: 'Ultimate', startAt,
   standings: ids.map((id, i) => standing(id, i + 1)),
@@ -89,14 +100,19 @@ test('character game coverage uses only the same scored non-DQ sets, with raw sa
   const row = { gamesPlayed: 999, gamesReported: 999, totalSets: 999, setsWithChars: 999,
     sets: [set(1), set(2, 1, 2, { wScore: null, lScore: null }), set(3, 1, 2, { dq: true, wScore: 0, lScore: -1 }), set(4)], games };
   const coverage = characterCoverage([row]);
-  assert.deepEqual(coverage, { games: 6, reportedGames: 2, sampleGames: 8, sets: 3, reportedSets: 2, gamePercent: 2 / 6 * 100, setPercent: 2 / 3 * 100 });
+  assert.deepEqual(coverage, { games: 6, reportedGames: 2, sampleGames: 8, sets: 3, fullSets: 0, gamePercent: 2 / 6 * 100, setPercent: 0 });
 });
 
-test('missing scores fall back to set coverage with a null game percentage, never game guesses', () => {
+test('a set is only full with every scored game reported, so a missing score never counts as one', () => {
+  const full = characterCoverage([{ sets: [set(1, 1, 2, { wScore: 2, lScore: 1 }), set(2, 1, 2, { wScore: 2, lScore: 1 })], games: [game(1), game(1), game(1), game(2), game(2)] }]);
+  assert.deepEqual([full.sets, full.fullSets, full.setPercent], [2, 1, 50]);
+});
+
+test('missing scores give a null game percentage, never game guesses', () => {
   const coverage = characterCoverage([{ sets: [set(1, 1, 2, { wScore: null, lScore: null })], games: [game(1), game(1)] }]);
-  assert.deepEqual(coverage, { games: 0, reportedGames: 0, sampleGames: 2, sets: 1, reportedSets: 1, gamePercent: null, setPercent: 100 });
+  assert.deepEqual(coverage, { games: 0, reportedGames: 0, sampleGames: 2, sets: 1, fullSets: 0, gamePercent: null, setPercent: 0 });
   const legacy = characterCoverage([{ totalSets: 2, setsWithChars: 1, games: [game(1)] }]);
-  assert.deepEqual(legacy, { games: 0, reportedGames: 0, sampleGames: 1, sets: 2, reportedSets: 1, gamePercent: null, setPercent: 50 });
+  assert.deepEqual(legacy, { games: 0, reportedGames: 0, sampleGames: 1, sets: 2, fullSets: 0, gamePercent: null, setPercent: 0 });
   assert.equal(characterCoverage([]).gamePercent, null);
 });
 
@@ -114,6 +130,6 @@ test('hub and series game coverage use the same scored non-DQ population', () =>
   assert.equal(p.characterCoverage.games, coverage.games);
   assert.equal(p.characterCoverage.reportedGames, coverage.reportedGames);
   assert.equal(p.characterCoverage.sets, coverage.sets);
-  assert.equal(p.characterCoverage.reportedSets, coverage.reportedSets);
+  assert.equal(p.characterCoverage.fullSets, coverage.fullSets);
   assert.equal(p.characterCoverage.sampleGames, 3);
 });

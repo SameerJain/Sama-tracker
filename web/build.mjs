@@ -4,13 +4,15 @@
 import { copyFileSync, readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { charCounts, crossSeries, headToHeadSets, isDoubles } from '../series/shared/compute.mjs';
+import { topOf, topWithTies } from '../src/format.js';
+import { charCounts, crossSeries, dstr, headToHeadSets, isDoubles } from '../series/shared/compute.mjs';
 import { loadPlayerIdentities } from '../series/shared/players.mjs';
 import { loadSeriesPlayers } from '../series/shared/player-data.mjs';
 import { loadSeriesDoubles, doublesCard } from '../series/shared/doubles.mjs';
 import { rankGlobalUpsets } from '../series/shared/global-upsets.mjs';
 import { upsetTable } from '../series/shared/upset-card.mjs';
 import { wholeSeries } from '../series/shared/totals.mjs';
+import { LINK_PREVIEWS, previewPage, savePreview } from '../series/shared/preview.mjs';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const REG = JSON.parse(readFileSync(path.join(ROOT, 'series', 'series.json'), 'utf8'));
@@ -142,14 +144,16 @@ export function hubBundle(entries, { folded = new Map(), profiles = {}, built = 
       entered: entered.map((p) => ({ id: String(p.id), tag: p.tag, events: p.eventsEntered, names: [p.tag] })),
       winners: winners.map((w) => ({ id: String(w.id), tag: w.tag, wins: w.wins, top8: w.top8, names: w.aliases ?? [w.tag] })),
     });
+    const largestOf = topOf(data.crowds ?? tournaments, (t) => t.numAttendees ?? t.attendees);
     series.push({
       slug, name: reg.name, short: reg.short ?? reg.name, url: reg.url ?? null,
       tournaments: nights.length,
       distinctPlayers: whole ? entered.length : retention.distinctPlayers ?? null,
       playerIds: entered.map((p) => String(p.id)), tids: nights.map((t) => String(t.id)),
       nights: whole?.totals.nights ?? data.crowds?.length ?? tournaments.length,
-      largest: [...(data.crowds ?? tournaments)].sort((a, b) => (b.numAttendees ?? b.attendees) - (a.numAttendees ?? a.attendees))[0] ?? null,
-      topWinners: winners.slice(0, 10).map((w) => ({ id: w.id, tag: w.tag, wins: w.wins, top8: w.top8, seconds: w.seconds, thirds: w.thirds, fourths: w.fourths, fifths: w.fifths, sevenths: w.sevenths })),
+      largest: largestOf[0] ?? null,
+      largestDates: largestOf.map((t) => dstr(t.startAt)),
+      topWinners: topWithTies(winners, 10, (w) => w.wins).map((w) => ({ id: w.id, tag: w.tag, wins: w.wins, top8: w.top8, seconds: w.seconds, thirds: w.thirds, fourths: w.fourths, fifths: w.fifths, sevenths: w.sevenths })),
       doubles: data.doubles ?? null, upsets: data.upsets ?? null,
       recent: [...tournaments].slice(-8).reverse().map((t) => ({
         date: t.date, name: t.name, url: t.url, attendees: t.attendees,
@@ -172,12 +176,12 @@ export function hubBundle(entries, { folded = new Map(), profiles = {}, built = 
     seenSets.add(String(s.id));
     const scored = Number.isInteger(s.wScore) && Number.isInteger(s.lScore) && s.wScore >= 0 && s.lScore >= 0;
     for (const id of new Set([...(s.wPlayers ?? []), ...(s.lPlayers ?? [])].map((p) => String(p.id)))) {
-      const c = playerCoverage.get(id) ?? { sets: 0, reportedSets: 0, games: 0, reportedGames: 0, sampleGames: 0 };
+      const c = playerCoverage.get(id) ?? { sets: 0, fullSets: 0, games: 0, reportedGames: 0, sampleGames: 0 };
       c.sets++;
       const reported = reports.get(String(s.id))?.get(id) ?? 0;
       c.sampleGames += reported;
-      if (reported) c.reportedSets++;
       if (scored) { c.games += s.wScore + s.lScore; c.reportedGames += Math.min(reported, s.wScore + s.lScore); }
+      if (scored && s.wScore + s.lScore && reported >= s.wScore + s.lScore) c.fullSets++;
       playerCoverage.set(id, c);
     }
   }
@@ -212,7 +216,7 @@ export function hubBundle(entries, { folded = new Map(), profiles = {}, built = 
     const flip = r.b.id < r.a.id;
     const [lo, hi] = flip ? [r.b, r.a] : [r.a, r.b];
     const [loSets, hiSets, loGames, hiGames] = flip ? [r.bSets, r.aSets, r.bGames, r.aGames] : [r.aSets, r.bSets, r.aGames, r.bGames];
-    h2h[`${lo.id}|${hi.id}`] = [loSets, hiSets, loGames, hiGames, r.scoredSets, r.last ? new Date(r.last * 1000).toISOString().slice(0, 10) : null];
+    h2h[`${lo.id}|${hi.id}`] = [loSets, hiSets, loGames, hiGames, r.scoredSets, r.last ? dstr(r.last) : null];
   }
   const bundle = {
     built,
@@ -233,15 +237,15 @@ export function hubBundle(entries, { folded = new Map(), profiles = {}, built = 
 }
 
 export function buildHub() {
-  const { folded, guessed, profiles: everyProfile, mainProfiles } = loadPlayerIdentities();
+  const { folded, guessed, dqNights, profiles: everyProfile, mainProfiles } = loadPlayerIdentities();
   // a merged person links to the account they use most, like on the series pages
   const profiles = { ...everyProfile, ...Object.fromEntries(mainProfiles) };
   const historyFile = path.join(ROOT, 'research_notes/global-player-history.json');
   const history = (() => { try { return JSON.parse(readFileSync(historyFile, 'utf8')); } catch (err) { if (err.code === 'ENOENT') return null; throw err; } })();
   const entries = Object.entries(REG).map(([slug, reg]) => {
     const dir = path.join(ROOT, reg.researchDir);
-    const data = loadSeriesPlayers(dir, { folded });
-    data.whole = wholeSeries(dir, { folded, dayOf: (ts) => new Date(ts * 1000).toLocaleDateString('en-CA', { timeZone: reg.schedule?.tz ?? 'America/New_York' }) });
+    const data = loadSeriesPlayers(dir, { folded, dqNights });
+    data.whole = wholeSeries(dir, { folded, dqNights, dayOf: (ts) => new Date(ts * 1000).toLocaleDateString('en-CA', { timeZone: reg.schedule?.tz ?? 'America/New_York' }) });
     data.doubles =doublesCard(loadSeriesDoubles(dir, { folded })).replace('id="doubles"', `id="doubles-${slug}"`);
     const profileLink = (id, tag) => {
       const safe = String(tag ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -256,6 +260,11 @@ export function buildHub() {
   const out = path.join(ROOT, 'web', 'data');
   mkdirSync(out, { recursive: true });
   writeFileSync(path.join(out, 'buffalo.json'), JSON.stringify(bundle));
+  const icon = `data:image/svg+xml;base64,${readFileSync(path.join(ROOT, 'ub-smash-royale', 'favicon.svg')).toString('base64')}`;
+  const number = (value) => value.toLocaleString('en-US');
+  if (LINK_PREVIEWS) savePreview('web-hub', 'index.html', previewPage({ name: 'Samatracker', sub: 'Buffalo Smash player lookup, results and Slippi ranks', color: '#1e40af', icon, host: 'samatracker.vercel.app', source: 'From start.gg and slippi.gg', tiles: [
+    ['Players', `~${number(bundle.players.length)}`], ['Events', number(bundle.series.reduce((sum, s) => sum + s.nights, 0))], ['Head-to-heads', number(Object.keys(bundle.h2h).length)], ['Series', bundle.series.length],
+  ] }));
   console.log('hub bundle built:', path.join('web', 'data', 'buffalo.json'));
   console.log('series', bundle.series.map((s) => `${s.slug}:${s.tournaments}`).join(' '), '| players', bundle.players.length, '| finals', bundle.events.length);
   return bundle;

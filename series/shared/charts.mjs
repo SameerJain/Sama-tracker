@@ -1,4 +1,5 @@
 // the svg charts on the series pages
+import { monthOf, yearOf } from './compute.mjs';
 import { esc } from './page.mjs';
 
 const trunc = (s, n) => { s = String(s ?? ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
@@ -80,9 +81,7 @@ export function multiline(series, years, { width = 640, height = 260 } = {}) {
 
 // academic year (Aug 1 to Jun 1) starting year for a timestamp; Jun/Jul counts as the year just ended
 export function academicStartYear(ts) {
-  const d = new Date(ts * 1000);
-  const y = d.getUTCFullYear(), m = d.getUTCMonth();
-  return m >= 7 ? y : y - 1;
+  return monthOf(ts) >= 7 ? yearOf(ts) : yearOf(ts) - 1;
 }
 
 // least-squares line through the attendance, as attendees = a + b * (startAt - from). denom is 0 when every
@@ -176,7 +175,7 @@ export function line(data, { width = 900, height = 360, period = 'calendar', com
   s += '<g class="s-year">';
   const byYear = {};
   for (const d of data) {
-    const y = period === 'academic' ? academicStartYear(d.startAt) : new Date(d.startAt * 1000).getUTCFullYear();
+    const y = period === 'academic' ? academicStartYear(d.startAt) : yearOf(d.startAt);
     (byYear[y] ??= []).push(d);
   }
   for (const [yr, pts] of Object.entries(byYear)) {

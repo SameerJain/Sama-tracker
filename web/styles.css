@@ -46,6 +46,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #4c78a8;outline-offset:3p
   th,td{padding:3px 6px}
   th{white-space:normal}
   #recent-tbl td:nth-child(2),#both-tbl td:nth-child(2),#leaders-tbls td:nth-child(2),#help td:nth-child(2){white-space:normal;min-width:100px;overflow-wrap:anywhere}
+  #help td{white-space:normal}
   #h2h-a,#h2h-b{margin-bottom:6px}
   .viewtiles{grid-template-columns:repeat(2,minmax(0,1fr))}
   .watch-row{flex-wrap:wrap}

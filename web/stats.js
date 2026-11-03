@@ -1,4 +1,5 @@
 // the bundle math with no dom, for app.js and the tests
+import { topOf } from './lib/format.js';
 
 // tournament ids both entered, newest first (tmap gives each id its date)
 export function sharedEvents(a, b, tmap) {
@@ -16,6 +17,17 @@ export function finalsBetween(aId, bId, events) {
 // latest tournament wins for one player, newest first, capped
 export function recentWins(id, events, n = 5) {
   return events.filter((e) => e.w === id).slice(-n).reverse();
+}
+
+// everyone tied for the most wins, none when nobody has won
+export const mostWins = (players) => topOf(players.filter((p) => p.totalWins > 0), (p) => p.totalWins);
+
+// the tournaments behind a largest attendance, on any date level with it. rows are each series' largest and the dates
+// it happened on
+export function largestDates(series) {
+  const sizeOf = (s) => s.largest?.numAttendees ?? s.largest?.attendees ?? 0;
+  const best = Math.max(0, ...series.map(sizeOf));
+  return { best, dates: new Set(series.filter((s) => best > 0 && sizeOf(s) === best).flatMap((s) => s.largestDates ?? [])) };
 }
 
 // tag search over unified players, exact then starts-with then contains

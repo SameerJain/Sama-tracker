@@ -2377,5 +2377,21 @@
     "startAt": 1793053800,
     "endAt": 1793073540,
     "isOnline": false
+  },
+  {
+    "id": 970508,
+    "name": "Monday Night SmashBall 185 @ Heart Of The Game",
+    "slug": "tournament/monday-night-smashball-185-heart-of-the-game",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 22,
+    "startAt": 1793662200,
+    "endAt": 1793681940,
+    "isOnline": false,
+    "owner": {
+      "id": 629994
+    }
   }
 ]

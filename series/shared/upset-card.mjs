@@ -14,9 +14,11 @@ export function upsetTable(report, { game = 'Ultimate', nameOf = (id, tag) => es
   if (!ranked.length) return '<p>No upsets to show here yet.</p>';
   const rows = ranked.slice(0, MOST).map((r, i) => {
     const set = setUrl(r.eventId, r.setId);
-    return `<tr><td>${i + 1}</td><td>${set ? `<a href="${esc(set)}">${dstr(r.completedAt)}</a>` : dstr(r.completedAt)}${r.tournamentName ? `<br><small>${esc(r.tournamentName)}</small>` : ''}</td>`
+    // the night it happened, the date the rest of the page has, not when a late set got reported
+    const date = dstr(r.startAt ?? r.completedAt);
+    return `<tr><td>${i + 1}</td><td>${set ? `<a href="${esc(set)}">${date}</a>` : date}${r.tournamentName ? `<br><small>${esc(r.tournamentName)}</small>` : ''}</td>`
       + `<td>${nameOf(r.winner.playerId, r.winner.tag)}</td>`
       + `<td>${nameOf(r.loser.playerId, r.loser.tag)}</td></tr>`;
   }).join('');
-  return scrollTable('<th>#</th><th>Date / set source</th><th class="tx">Winner</th><th class="tx">Opponent</th>', rows);
+  return scrollTable('<th>#</th><th class="wr">Date / set source</th><th class="tx">Winner</th><th class="tx">Opponent</th>', rows);
 }
