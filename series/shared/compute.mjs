@@ -622,7 +622,8 @@ export function top8Trend(standings, rows, periodOf) {
 
 // retention from one period to the next. new is a first event ever, retained also played the period
 // before, back played earlier but skipped the last one, and lapsed played the last one but not this
-export function periodRetention(rows, startAtOf, periodOf) {
+// who each period's retention numbers are, for the popups behind them
+export function retentionLists(rows, startAtOf, periodOf) {
   const byPeriod = new Map();
   for (const r of rows) {
     const k = periodOf(startAtOf(r));
@@ -634,18 +635,24 @@ export function periodRetention(rows, startAtOf, periodOf) {
   let prev = null;
   return keys.map((k) => {
     const cur = byPeriod.get(k);
-    let fresh = 0, retained = 0, back = 0;
+    const fresh = [], retained = [], back = [];
     for (const pid of cur) {
-      if (!ever.has(pid)) fresh++;
-      else if (prev?.has(pid)) retained++;
-      else back++;
+      if (!ever.has(pid)) fresh.push(pid);
+      else if (prev?.has(pid)) retained.push(pid);
+      else back.push(pid);
     }
-    const lapsed = prev ? [...prev].filter((pid) => !cur.has(pid)).length : 0;
-    const row = { period: k, active: cur.size, new: fresh, retained, back, lapsed, prevActive: prev?.size ?? 0, retention: prev?.size ? retained / prev.size : null };
+    const row = { period: k, active: [...cur], new: fresh, retained, back, lapsed: prev ? [...prev].filter((pid) => !cur.has(pid)) : [], prevActive: prev?.size ?? 0 };
     for (const pid of cur) ever.add(pid);
     prev = cur;
     return row;
   });
+}
+
+export function periodRetention(rows, startAtOf, periodOf) {
+  return retentionLists(rows, startAtOf, periodOf).map((r) => ({
+    period: r.period, active: r.active.length, new: r.new.length, retained: r.retained.length, back: r.back.length, lapsed: r.lapsed.length,
+    prevActive: r.prevActive, retention: r.prevActive ? r.retained.length / r.prevActive : null,
+  }));
 }
 
 

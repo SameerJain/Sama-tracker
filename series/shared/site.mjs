@@ -9,7 +9,7 @@ import {
   winnersFromStandings, streaksFromStandings, attendanceRanking, charStats, mostUsedChars, validateSeries,
   attendanceHistogram, attendanceFlow, returnRates, matchupMatrix, cumulativePlayers, crossSeries,
   seasonality, ULTIMATE_ROSTER, MELEE_ROSTER, wilson, charUsers, headToHead, headToHeadSets, hasTop8, top8Rates, top8Trend,
-  periodRetention, favourites, winSpread, attendanceNights, entrantIds, standingId, firstTournamentWins, characterCoverage, isDoubles,
+  periodRetention, retentionLists, favourites, winSpread, attendanceNights, entrantIds, standingId, firstTournamentWins, characterCoverage, isDoubles,
 } from './compute.mjs';
 import { count, ordinal } from '../../src/format.js';
 import { CSS, CSS_EXTRA, esc, dstr, trunc, csv, pill, card, scrollTable, seriesSwitcher, filterInput, pageFooter, coverageNote, charHead, aboutCount, PLAYER_COUNT_NOTE, CLIENT_JS_SORT, CLIENT_JS_UI, CLIENT_JS_NAV, MODAL_HTML, clientModal } from './page.mjs';
@@ -396,6 +396,16 @@ export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, ht
   // a date for page html: the year rides bold so year-first dates scan faster. downloads and tooltips keep plain dstr
   const dhtml = (ts) => `<b>${dstr(ts).slice(0, 4)}</b>${dstr(ts).slice(4)}`;
   const tLink = (t) => ({ n: esc(t.name), d: dhtml(t.startAt), u: 'https://www.start.gg/' + t.slug });
+  // an event is a date, so two tournaments on one date share a row and neither loses its link
+  const eventLinks = (list) => {
+    const rows = new Map();
+    for (const t of list) {
+      const day = dayOf(t.startAt);
+      if (rows.has(day)) (rows.get(day).also ??= []).push({ n: esc(t.name), u: 'https://www.start.gg/' + t.slug });
+      else rows.set(day, tLink(t));
+    }
+    return [...rows.values()];
+  };
   const anyNight = new Map(counted.tournaments.map((t) => [String(t.id), t]));
   const nightOfRow = (s) => tById.get(s.tournamentId) ?? anyNight.get(String(s.tournamentId));
   const resultLink = (s, place) => ({ n: esc(`${s.tournamentName ?? nightOfRow(s)?.name ?? s.eventName} · ${s.eventName}${place ? ' · ' + ordinal(place) : ''}`), d: dhtml(s.startAt), u: 'https://www.start.gg/' + (s.eventSlug ?? s.slug ?? nightOfRow(s)?.slug) });
@@ -528,11 +538,11 @@ export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, ht
     return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" style="max-width:100%;height:auto;display:block;margin:4px 0 8px" role="img"><polyline fill="none" stroke="#4c78a8" stroke-width="2" points="${pts}"/>${dots}<text x="${pad}" y="${h - 2}" font-size="10" fill="#666">${dstr(ns[0].startAt)} → ${dstr(ns.at(-1).startAt)}</text></svg>`;
   };
   for (const r of yearRows) {
-    const links = byDate.filter((t) => new Date(t.startAt * 1000).getUTCFullYear() === Number(r.key)).map((t) => tLink(t));
+    const links = eventLinks(byDate.filter((t) => new Date(t.startAt * 1000).getUTCFullYear() === Number(r.key)));
     if (links.length) winInfo['y:' + r.key] = { title: `${r.year} · ${count(r.editions, 'event')}`, html: minisvg(byDate.filter((t) => new Date(t.startAt * 1000).getUTCFullYear() === Number(r.key))), links };
   }
   if (acadRows) for (const r of acadRows) {
-    const links = byDate.filter((t) => academicStartYear(t.startAt) === Number(r.key)).map((t) => tLink(t));
+    const links = eventLinks(byDate.filter((t) => academicStartYear(t.startAt) === Number(r.key)));
     if (links.length) winInfo['ya:' + r.key] = { title: `${r.year} academic year · ${count(r.editions, 'event')}`, html: minisvg(byDate.filter((t) => academicStartYear(t.startAt) === Number(r.key))), links };
   }
   // a year's champion cells open who won that year and which tournaments, counted the way the table's own numbers are
@@ -558,6 +568,30 @@ export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, ht
   };
   champPopups(yearRows, 'y:', (ts) => new Date(ts * 1000).getUTCFullYear());
   if (acadRows) champPopups(acadRows, 'ya:', academicStartYear);
+  // a number that stands for a list of people opens it. names only, since these lists add up across a page
+  const nameOfId = (id) => (String(id).startsWith('name:') ? String(id).slice(5) : String(tagOf(id)));
+  const peopleCell = (key, value, title, ids, note) => {
+    if (!value || !ids?.length) return `<td>${value}</td>`;
+    const ordered = [...ids].sort((a, b) => (eventsOf.get(String(b)) ?? 0) - (eventsOf.get(String(a)) ?? 0) || nameOfId(a).localeCompare(nameOfId(b)));
+    winInfo[key] = { title, items: [...(note ? [`<small>${esc(note)}</small>`] : []), ...ordered.map((id) => esc(nameOfId(id)))] };
+    return `<td>${sourceButton(key, value)}</td>`;
+  };
+  // who was there on a date. start.gg's attendee count can differ from the saved bracket lists, and the popup says so
+  const listOfDate = new Map(attendanceRows.map((r) => [r.date, r]));
+  const attendeesCell = (t, value) => {
+    const date = dayOf(t.startAt);
+    const ids = [...(listOfDate.get(date) ? entrantIds(listOfDate.get(date)).keys() : [])];
+    const note = ids.length !== Number(value) ? `The number in the table is ${value}. These are the ${ids.length} people on this date's saved bracket lists.` : null;
+    return peopleCell(`att:${date}:${value}`, value, `${date} · ${count(ids.length, 'player')}`, ids, note);
+  };
+  const reachedCell = (s) => {
+    const who = Object.entries(flow.counts).filter(([, events]) => events >= s.stage).sort((a, b) => b[1] - a[1] || nameOfId(a[0]).localeCompare(nameOfId(b[0])));
+    if (!who.length) return `<td>${s.players}</td>`;
+    winInfo[`reached:${s.stage}`] = { title: `Reached a ${ordinal(s.stage)} event · ${count(who.length, 'player')}`, items: who.map(([id, events]) => `${esc(nameOfId(id))} · ${count(events, 'event')}`) };
+    return `<td>${sourceButton(`reached:${s.stage}`, s.players)}</td>`;
+  };
+  const retentionPeople = new Map(retentionLists(attendanceRows, startAtOfRow, periodOf).map((r) => [r.period, r]));
+  const retentionCell2 = (r, field, label) => peopleCell(`ret:${field}:${r.period}`, r[field], `${periodLabel(r.period)} · ${label} · ${count(r[field], 'player')}`, retentionPeople.get(r.period)?.[field]);
 
   // the images/ files stay svg. the page draws its bars as html rows and gives each line chart a
   // compact phone version
@@ -575,7 +609,7 @@ export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, ht
   // a month's popup lists every tournament that ran in it, across all years
   for (const r of season) {
     if (!r.tournaments) continue;
-    const links = byDate.filter((t) => new Date(t.startAt * 1000).getUTCMonth() === r.month).map((t) => tLink(t));
+    const links = eventLinks(byDate.filter((t) => new Date(t.startAt * 1000).getUTCMonth() === r.month));
     if (links.length) winInfo['m:' + r.month] = { title: `${r.name} · ${count(r.tournaments, 'event')}, avg ${Math.round(r.avgAttendees)}`, links };
   }
   const seasonItems = season.map((r) => ({ label: r.short, value: r.avgAttendees == null ? 0 : Math.round(r.avgAttendees), color: r.tournaments ? '#4c78a8' : '#cccccc', key: r.month }));
@@ -883,17 +917,17 @@ export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, ht
   const bigMonth = playedMonths.reduce((a, b) => (!a || b.avgAttendees > a.avgAttendees ? b : a), null);
   const quietMonth = playedMonths.reduce((a, b) => (!a || b.avgAttendees < a.avgAttendees ? b : a), null);
   const darkMonths = season.filter((r) => r.tournaments === 0).map((r) => r.name);
-  const seasonTbl = season.map((r) => `<tr><td>${r.name}</td><td>${r.tournaments}</td><td>${r.avgAttendees == null ? '—' : Math.round(r.avgAttendees)}</td><td>${r.tournaments ? r.totalAttendees : '—'}</td></tr>`).join('\n');
+  const seasonTbl = season.map((r) => `<tr><td>${r.name}</td><td>${winInfo['m:' + r.month] ? sourceButton('m:' + r.month, r.tournaments) : r.tournaments}</td><td>${r.avgAttendees == null ? '—' : Math.round(r.avgAttendees)}</td><td>${r.tournaments ? r.totalAttendees : '—'}</td></tr>`).join('\n');
   if (bigMonth && quietMonth) add('season', 'Seasonality', card('season', 'Seasonality (average attendance by month of year)',
     `<p>Biggest month: <b>${esc(bigMonth.name)}</b>, ${Math.round(bigMonth.avgAttendees)} average over ${count(bigMonth.tournaments, 'event')}. `
     + `Quietest month with any: <b>${esc(quietMonth.name)}</b>, ${Math.round(quietMonth.avgAttendees)} over ${quietMonth.tournaments}.`
     + `${darkMonths.length ? ` No events at all in ${esc(darkMonths.join(', '))}.` : ''}</p>`
     + '<p><small>Click a bar to see every tournament that ran that month, across all years. Grey months never ran an event. Pooled over all years.</small></p>'
     + `<div class="scroll">${seasonChart}</div>${scrollTable('<th>Month</th><th>Events</th><th>Avg att.</th><th class="lo">Total att.</th>', seasonTbl)}`));
-  const crowTop = top10.map((t, i) => `<tr><td>${i + 1}</td><td>${t.date}</td><td><a href="https://www.start.gg/${esc(t.slug)}">${esc(trunc(t.name, 55))}</a></td><td>${t.attendees}</td></tr>`).join('\n');
+  const crowTop = top10.map((t, i) => `<tr><td>${i + 1}</td><td>${t.date}</td><td><a href="https://www.start.gg/${esc(t.slug)}">${esc(trunc(t.name, 55))}</a></td>${attendeesCell(t, t.attendees)}</tr>`).join('\n');
   if (top) add('crowds', 'Crowds', card('crowds', `Largest Attendance: ${top.attendees}`,
     `<p><a href="https://www.start.gg/${esc(top.slug)}">${esc(top.name)}</a> · ${top.date}</p><h3>Top 10 crowds</h3>${scrollTable('<th>#</th><th>Date</th><th class="tx">Tournament</th><th>Att.</th>', crowTop)}`));
-  const latestRows = latest10.map((t) => `<tr><td>${dhtml(t.startAt)}</td><td><a href="https://www.start.gg/${esc(t.slug)}">${esc(trunc(t.name, 45))}</a></td><td>${t.numAttendees}</td><td>${t.entrants}</td><td>${t.winner ? (t.winner.id != null ? profileOf(t.winner.id, t.winner.tag) : esc(t.winner.tag)) : t.offweek ? '<i>off week</i>' : '<i>unknown</i>'}</td></tr>`).join('\n');
+  const latestRows = latest10.map((t) => `<tr><td>${dhtml(t.startAt)}</td><td><a href="https://www.start.gg/${esc(t.slug)}">${esc(trunc(t.name, 45))}</a></td>${attendeesCell(t, t.numAttendees)}<td>${t.entrants}</td><td>${t.winner ? (t.winner.id != null ? profileOf(t.winner.id, t.winner.tag) : esc(t.winner.tag)) : t.offweek ? '<i>off week</i>' : '<i>unknown</i>'}</td></tr>`).join('\n');
   add('recent', 'Recent', card('recent', 'Last 10 events', scrollTable(`<th>Date</th><th class="tx">Tournament</th><th>Att.</th><th class="lo">${gameTag} entrants</th><th class="tx">Winner</th>`, latestRows, false, 'class="wrap2"')));
   // the winner's name goes to start.gg: one link for one account, or a popup listing each account
   // when early start.gg days split them across several. slugs come from player-slugs.json, filled by
@@ -1009,10 +1043,10 @@ export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, ht
     + scrollTable(`<th>#</th><th class="tx">Player</th><th>Events</th><th>${gameTag} wins</th><th class="lo">Aliases</th>`, enteredTbl, false, 'id="attended-tbl"')));
   if (enteredList.length) {
     // as far as anyone has gone, however many events that is
-    const funnelTbl = rates.stages.filter((s) => s.players > 0).map((s) => `<tr><td>${ordinal(s.stage)} event</td><td>${s.players}</td><td>${pct1(s.pctOfFirst)}</td><td>${s.conversion == null ? '—' : pct1(s.conversion)}</td></tr>`).join('\n');
+    const funnelTbl = rates.stages.filter((s) => s.players > 0).map((s) => `<tr><td>${ordinal(s.stage)} event</td>${reachedCell(s)}<td>${pct1(s.pctOfFirst)}</td><td>${s.conversion == null ? '—' : pct1(s.conversion)}</td></tr>`).join('\n');
     // each count next to its share of that year's entries
-    const shareOf = (r, count) => `<td>${count}</td><td>${pct1(r.entrants ? count / r.entrants : 0)}</td>`;
-    const flowYearTbl = yearRowsShown.map((r) => `<tr><td>${r.year}</td><td>${r.entrants}</td>${shareOf(r, r.first)}${shareOf(r, r.second)}${shareOf(r, r.returning)}</tr>`).join('\n');
+    const shareOf = (r, count, key) => `<td>${key && winInfo[key] ? sourceButton(key, count) : count}</td><td>${pct1(r.entrants ? count / r.entrants : 0)}</td>`;
+    const flowYearTbl = yearRowsShown.map((r) => `<tr><td>${r.year}</td><td>${r.entrants}</td>${shareOf(r, r.first, 'nw:' + r.year)}${shareOf(r, r.second)}${shareOf(r, r.returning)}</tr>`).join('\n');
     const secondRate = rates.stages.find((s) => s.stage === 2)?.conversion ?? 0;
     const thirdRate = rates.stages.find((s) => s.stage === 3)?.conversion ?? 0;
     add('returns', 'Return visits', card('returns', `Growth and return rates (${aboutCount(rates.distinct)} ${whole ? 'players at on-week and off-week events' : 'unique lifetime players'})`,
@@ -1035,7 +1069,7 @@ export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, ht
     const nowPeriod = periodOf(Math.floor(Date.now() / 1000));
     const retentionCell = (r) => (r.retention == null ? '<td data-v="">—</td>' : `<td data-v="${r.retention.toFixed(4)}">${pct0(r.retention)}</td>`);
     const retTbl = retention.map((r) => `<tr><td>${periodLabel(r.period)}${r.period === nowPeriod ? ' <small>so far</small>' : ''}</td>`
-      + `<td>${r.active}</td><td>${r.new}</td><td>${r.retained}</td><td>${r.back}</td><td>${r.lapsed}</td>${retentionCell(r)}</tr>`).join('\n');
+      + `${retentionCell2(r, 'active', 'Active')}${retentionCell2(r, 'new', 'New')}${retentionCell2(r, 'retained', 'Kept')}${retentionCell2(r, 'back', 'Back')}${retentionCell2(r, 'lapsed', 'Lapsed')}${retentionCell(r)}</tr>`).join('\n');
     // the last year that's over, unless every year with a rate is the running one
     const withRate = [...retention].reverse().filter((r) => r.retention != null);
     const lastFull = withRate.find((r) => r.period !== nowPeriod) ?? withRate[0];
@@ -1251,15 +1285,16 @@ showPick();</script>`;
       winInfo['v:' + venue] = { title: `${venue} · ${count(links.length, 'event')}`, links };
     }
     const venueRows = Object.entries(venueNights).sort((a, b) => b[1] - a[1])
-      .map(([venue, nights]) => `<tr><td>${sourceButton('v:' + venue, venue)}</td><td>${nights}</td></tr>`).join('\n');
+      .map(([venue, nights]) => `<tr><td>${sourceButton('v:' + venue, venue)}</td><td>${sourceButton('v:' + venue, nights)}</td></tr>`).join('\n');
     // one home every year makes a year-by-year table one repeated row, so it stays off and the venue list speaks
     const homes = new Set(over.years.map((y) => y.home));
+    const yearKey = cfg.academic ? 'ya:' : 'y:';
     const yearRows = over.years.map((y) => {
       const key = `vy:${y.period}:${y.home ?? ''}`;
       const links = y.home ? atVenue(y.home, y.period).map((t) => tLink(t)) : [];
       if (links.length) winInfo[key] = { title: `${y.home} · ${periodLabel(y.period)} · ${count(links.length, 'event')}`, links };
       return `<tr><td>${periodLabel(y.period)}${y.period === nowYear ? ' <small>so far</small>' : ''}</td>`
-        + `<td>${y.nights}</td><td>${links.length ? sourceButton(key, y.home) : esc(y.home ?? '—')}</td><td>${Math.round(y.avgAttendance)}</td></tr>`;
+        + `<td>${winInfo[yearKey + y.period] ? sourceButton(yearKey + y.period, y.nights) : y.nights}</td><td>${links.length ? sourceButton(key, y.home) : esc(y.home ?? '—')}</td><td>${Math.round(y.avgAttendance)}</td></tr>`;
     }).join('\n');
     const moveLine = over.first && over.last && over.first !== over.last
       ? (over.first.home !== over.last.home
@@ -1294,7 +1329,8 @@ showPick();</script>`;
     // a new series is the first night of a run. series can overlap, so a lower number than the night before isn't one
     const steps = nights.map((night, i) => [night.series, night.number, dstr(night.startAt), night.attendees, i > 0 && night.id === runs[night.s].nights[0].id, runColor(night.s, night.series)]);
     const numbers = (run) => (run.lowest === run.highest ? `#${run.lowest}` : `#${run.lowest} to #${run.highest}`);
-    const runRows = runs.map((run, s) => `<tr><td><span class="swatch ${meleeRun(run) ? 'square' : 'round'}" style="background:${runColor(s, run.name)}"></span> ${esc(run.name)}</td><td>${esc(run.season)}</td><td>${run.count}</td><td>${numbers(run)}</td>`
+    runs.forEach((run, s) => { winInfo[`run:${s}`] = { title: `${run.name}, ${run.season} · ${count(run.nights.length, 'event')}`, links: run.nights.map((night) => ({ n: esc(night.name), d: dhtml(night.startAt), u: 'https://www.start.gg/' + night.slug })) }; });
+    const runRows = runs.map((run, s) => `<tr><td><span class="swatch ${meleeRun(run) ? 'square' : 'round'}" style="background:${runColor(s, run.name)}"></span> ${esc(run.name)}</td><td>${esc(run.season)}</td><td>${sourceButton(`run:${s}`, run.count)}</td><td>${numbers(run)}</td>`
       + `<td>${Math.round(run.avgAttendance)}</td><td>${run.peak}</td><td>${dhtml(run.from)}</td><td>${esc(runBy(run))}</td></tr>`).join('\n');
     const extraStandings = meleeSeries.length ? readJson('melee/standings.json', []) : [];
     for (const s of extraStandings) for (const p of s.standings) for (const pl of p.players ?? []) pl.id = foldId(pl.id);
@@ -1362,7 +1398,7 @@ showPick();</script>`;
       everyEvent && place === 'both' ? (onlineNight(t) ? pill('r', 'online') : pill('off', 'Offline')) : null,
     ].flat().filter(Boolean);
     const meleeN = meleeCount.get(t.id)?.size > 1 ? `<td>${meleeCount.get(t.id).size}</td>` : '<td></td>';
-    let row = `<tr><td>${dhtml(t.startAt)}</td><td><a href="https://www.start.gg/${esc(t.slug)}">${esc(t.name)}</a>${marks.map((mark) => ' ' + mark).join('')}</td><td>${t.numAttendees}</td><td>${entrantsOf.get(t.id) ?? u.entrants}</td>${meleeColumn ? meleeN : ''}`;
+    let row = `<tr><td>${dhtml(t.startAt)}</td><td><a href="https://www.start.gg/${esc(t.slug)}">${esc(t.name)}</a>${marks.map((mark) => ' ' + mark).join('')}</td>${attendeesCell(t, t.numAttendees)}<td>${entrantsOf.get(t.id) ?? u.entrants}</td>${meleeColumn ? meleeN : ''}`;
     for (const k of allCols) {
       const name = k === 'ultimate' ? night?.tag ?? u.tag : winnerTag(t.id, k === 'redemption' ? /redemption/i : /melee/i).tag;
       row += `<td>${name ? `<a href="https://www.start.gg/${esc(t.slug)}">${esc(name)}</a>` : ''}${k === 'ultimate' && night?.bracket ? ` <small>${esc(night.bracket)}</small>` : ''}</td>`;

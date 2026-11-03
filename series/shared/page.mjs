@@ -181,6 +181,11 @@ export const pageFooter = (built, rangeText, dataPath = 'data') =>
 // charts swap to a compact svg and low-value columns drop. the matchup matrix is the one thing left
 // to scroll sideways
 export const CSS_EXTRA = [
+  // nothing behind a popup moves, and a scroll that reaches the end of its list stops there
+  'html{scrollbar-gutter:stable}',
+  'html.popup-open,html.popup-open body{overflow:hidden}',
+  '#winmodal{touch-action:none}',
+  '#winmodal>div{overscroll-behavior:contain;touch-action:pan-y}',
   '.series-switch{font-size:13px;margin:6px 0 0;color:#888}',
   '.pagehead h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:30px;line-height:1.2;margin:8px 0 4px}',
   '.lede{font-size:15px;margin:0;color:#666}',
@@ -369,10 +374,10 @@ document.addEventListener('click', (event) => {
       return '<div style="padding:3px 0"><a href="' + l.u + (id ? '/set/' + id : '') + '">' + l.n + '</a> <small>' + l.d + ' \\u00b7 ' + text + '</small></div>';
     }).join(''));
     document.getElementById('winmodal').style.display = 'block';
-    document.body.style.overflow = 'hidden';
+    document.documentElement.classList.add('popup-open');
     document.getElementById('winmodal-x').focus();
 });
-const closeModal = () => { document.getElementById('winmodal').style.display = 'none'; document.body.style.overflow = ''; modalFrom?.focus(); };
+const closeModal = () => { document.getElementById('winmodal').style.display = 'none'; document.documentElement.classList.remove('popup-open'); modalFrom?.focus(); };
 document.getElementById('winmodal-x').onclick = closeModal;
 document.getElementById('winmodal').onclick = (e) => { if (e.target.id === 'winmodal') closeModal(); };
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.getElementById('winmodal').style.display !== 'none') closeModal(); });</script>`;
