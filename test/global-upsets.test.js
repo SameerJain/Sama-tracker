@@ -385,6 +385,6 @@ test('melee upsets reach the melee list, from melee history only, and not the ul
   assert.deepEqual(report.top[0].winner.record, { wins: 0, losses: 8, total: 8 });
   assert.deepEqual(report.top[0].h2h, { wins: 0, losses: 8, total: 8 });
   assert.ok(report.top[0].botPrediction.probability < 0.5);
-  assert.match(upsetTable(report, { game: 'Melee' }), /The biggest upsets out of 1 singles sets/);
+  assert.match(upsetTable(report, { game: 'Melee' }), /<td>1<\/td>/);
   assert.match(upsetTable(report), /No upsets to show here yet/);
 });

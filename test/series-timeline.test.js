@@ -180,14 +180,15 @@ test('renders the required labels and the top five winners per game, with no sea
 
 test('the speed picker sets how fast Play runs, even while it is playing', () => {
   const html = timelinePlayer(playerFixture());
-  for (const speed of ['0.5x', '1x', '2x', '4x']) assert.ok(html.includes(`>${speed}</option>`), speed);
+  for (const speed of ['0.25x', '0.5x', '1x', '2x']) assert.ok(html.includes(`>${speed}</option>`), speed);
+  assert.doesNotMatch(html, />4x</);
   assert.match(html, /<option value="1" selected>1x/);
   const { ids, delay, running } = mount(html);
   ids['runs-play'].listeners.click();
   assert.equal(delay(), 140);
-  ids['runs-speed'].value = '4';
+  ids['runs-speed'].value = '0.25';
   ids['runs-speed'].listeners.change();
-  assert.equal(delay(), 35);
+  assert.equal(delay(), 560);
   assert.equal(running(), true);
   // changing it while stopped doesn't start anything
   ids['runs-play'].listeners.click();
@@ -197,11 +198,14 @@ test('the speed picker sets how fast Play runs, even while it is playing', () =>
 });
 
 test('attendance shows the whole chart until Play, then reveals it by date and ends back on the whole chart', () => {
-  const html = attendancePlayer({ chartId: 'attchart', steps: [[100, '1970-01-01', 10, 'One'], [200, '1970-01-02', 30, 'Two'], [300, '1970-01-03', 20, 'Three']] });
+  const html = attendancePlayer({ chartId: 'attchart', steps: [[100, '1970-01-01', 10, 'One', 10], [200, '1970-01-02', 30, 'Two', 35], [300, '1970-01-03', 20, 'Three', 40]] });
+  // the numbers start on the whole chart's, and only move once someone plays or drags
+  for (const shown of ['>3<', '>60<', '>20<', '>30<', '>~40<']) assert.ok(html.includes(shown), shown);
   assert.match(html, /id="att-slider" min="0" max="2" value="2"/);
   assert.match(html, /id="att-speed"/);
   const element = () => ({ listeners: {}, textContent: '', value: '', addEventListener(event, fn) { this.listeners[event] = fn; } });
-  const ids = { 'att-slider': element(), 'att-play': element(), 'att-speed': element(), 'att-now': element() };
+  const stats = ['events', 'total', 'average', 'biggest', 'players'].map((stat) => ({ dataset: { stat }, textContent: '' }));
+  const ids = { 'att-slider': element(), 'att-play': element(), 'att-speed': element(), 'att-now': element(), 'att-tally': { querySelectorAll: () => stats } };
   ids['att-slider'].value = '2';
   ids['att-speed'].value = '1';
   const rect = { width: null, setAttribute(key, value) { this[key] = value; } };
@@ -218,15 +222,18 @@ test('attendance shows the whole chart until Play, then reveals it by date and e
   assert.equal(rect.width, String(55), 'starts on the first event');
   assert.equal(delay, 100);
   assert.match(ids['att-now'].textContent, /1970-01-01 · One · 10 attendees/);
+  assert.deepEqual(stats.map((node) => node.textContent), ['1', '10', '10', '10', '~10']);
   tick();
   assert.equal(rect.width, String(455));
   tick();
   assert.equal(rect.width, String(900), 'ends on the whole chart');
+  assert.deepEqual(stats.map((node) => node.textContent), ['3', '60', '20', '30', '~40']);
   assert.equal(tick, null);
   assert.equal(ids['att-play'].textContent, 'Play');
   ids['att-slider'].value = '1';
   ids['att-slider'].listeners.input();
   assert.equal(rect.width, String(455));
+  assert.deepEqual(stats.map((node) => node.textContent), ['2', '40', '20', '30', '~35']);
 });
 
 test('slider updates marks, all cumulative stats and both top-five boards', () => {

@@ -18,6 +18,5 @@ export function upsetTable(report, { game = 'Ultimate', nameOf = (id, tag) => es
       + `<td>${nameOf(r.winner.playerId, r.winner.tag)}</td>`
       + `<td>${nameOf(r.loser.playerId, r.loser.tag)}</td></tr>`;
   }).join('');
-  return `<p><small>The biggest upsets out of ${report.coverage.evaluated.toLocaleString('en-US')} singles sets, lowest first.</small></p>`
-    + scrollTable('<th>#</th><th>Date / set source</th><th class="tx">Winner</th><th class="tx">Opponent</th>', rows);
+  return scrollTable('<th>#</th><th>Date / set source</th><th class="tx">Winner</th><th class="tx">Opponent</th>', rows);
 }

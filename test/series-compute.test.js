@@ -702,7 +702,7 @@ test('all of UB Smash has a by-the-numbers card, and brackets pass events since 
   assert.match(card, /Unique lifetime players<\/span><b>~/);
   for (const view of ROYALE_VIEWS.filter((each) => each !== 'index.html')) assert.equal(await royaleCard(view, 'numbers'), null, view);
   // the running count on the series chart goes by the same rule
-  const tally = Object.fromEntries([...html.matchAll(/<dt>([^<]+)<\/dt><dd data-stat="[^"]+">([^<]*)</g)].map((m) => [m[1], Number(m[2].replace(/[^\d]/g, ''))]));
+  const tally = Object.fromEntries([...html.slice(html.indexOf('id="runs-tally"'), html.indexOf('</dl>', html.indexOf('id="runs-tally"'))).matchAll(/<dt>([^<]+)<\/dt><dd data-stat="[^"]+">([^<]*)</g)].map((m) => [m[1], Number(m[2].replace(/[^\d]/g, ''))]));
   assert.ok(tally.Brackets > tally.Events, 'brackets pass events on the timeline');
   // the same count as the chart's totals, which finish on all of it, nights off the chart too
   assert.deepEqual([tally.Events, tally.Brackets, tally['Recorded sets'], tally['Games played'], tally['Unique lifetime players']],
@@ -718,7 +718,7 @@ test('every view\'s running totals finish on the numbers at the top of it', asyn
   let checked = 0;
   for (const view of ROYALE_VIEWS) {
     const html = await royalePage(view);
-    const tally = Object.fromEntries([...html.matchAll(/<dt>([^<]+)<\/dt><dd data-stat="[^"]+">([^<]*)</g)].map((m) => [m[1], number(m[2])]));
+    const tally = Object.fromEntries([...html.slice(html.indexOf('id="runs-tally"'), html.indexOf('</dl>', html.indexOf('id="runs-tally"'))).matchAll(/<dt>([^<]+)<\/dt><dd data-stat="[^"]+">([^<]*)</g)].map((m) => [m[1], number(m[2])]));
     if (!Object.keys(tally).length) continue;
     checked++;
     const banner = bannerTiles(html);
@@ -861,18 +861,18 @@ test('the about card states the source without repeating biggest-event or winner
 test('the page groups its cards under sections in the menu and on the page, in the same order', async () => {
   const html = await royalePage('index.html');
   const nav = html.match(/<nav class="side">([\s\S]*?)<\/nav>/)[1];
-  assert.deepEqual([...nav.matchAll(/<span class="navhead">([^<]+)/g)].map((m) => m[1]), ['By the numbers', 'Winners', 'Attendance', 'History', 'Characters', 'Competition', 'Community', 'Full List', 'About']);
+  assert.deepEqual([...nav.matchAll(/<span class="navhead">([^<]+)/g)].map((m) => m[1]), ['By the numbers', 'History', 'Attendance', 'Winners', 'Characters', 'Competition', 'Community', 'Full List', 'About']);
   // no two links read the same
   const labels = [...nav.matchAll(/<a href="#\w+">([^<]+)/g)].map((m) => m[1]);
   assert.equal(new Set(labels).size, labels.length);
-  assert.deepEqual([...html.matchAll(/<div class="sectionhead">([^<]+)/g)].map((m) => m[1]), ['Winners', 'Attendance', 'History', 'Characters', 'Competition', 'Community', 'Full List', 'About']);
+  assert.deepEqual([...html.matchAll(/<div class="sectionhead">([^<]+)/g)].map((m) => m[1]), ['History', 'Attendance', 'Winners', 'Characters', 'Competition', 'Community', 'Full List', 'About']);
   // the whole-history card sits above the view options, outside the sections, with its menu link intact
   assert.ok(html.indexOf('id="numbers"') !== -1 && html.indexOf('id="numbers"') < html.indexOf('id="viewswitch"'), 'numbers above the controls');
   assert.match(nav, /Viewing<\/small>All of UB Smash · On and off weeks/);
   const inNav = [...nav.matchAll(/<a href="#(\w+)">/g)].map((m) => m[1]);
   const onPage = [...html.matchAll(/<div class="card" id="(\w+)"/g)].map((m) => m[1]);
   assert.deepEqual(inNav, onPage);
-  assert.match(nav, /navhead">History<\/span>\s*<a href="#runs">[^<]+<\/a>\s*<span class="navhead">Characters<\/span>[\s\S]*href="#charhistory"[\s\S]*navhead">Competition/);
+  assert.match(nav, /navhead">History<\/span>\s*<a href="#runs">[^<]+<\/a>\s*<span class="navhead">Attendance<\/span>[\s\S]*navhead">Characters<\/span>[\s\S]*href="#charhistory"[\s\S]*navhead">Competition/);
   assert.equal(new Set(inNav).size, inNav.length);
 });
 
@@ -885,7 +885,7 @@ test('rivalries sit at the top of Competition, above Consistency, ranked by tota
     const comp = nav.slice(nav.indexOf('>Competition<'));
     assert.ok(comp.indexOf('#rivals') !== -1 && comp.indexOf('#rivals') < comp.indexOf('#form') && comp.indexOf('#form') < comp.indexOf('#upsets'), `${page} nav`);
     // winners keeps no rivalries link anymore
-    assert.doesNotMatch(nav.slice(nav.indexOf('>Winners<'), nav.indexOf('>Attendance<')), /#rivals/, `${page} winners`);
+    assert.doesNotMatch(nav.slice(nav.indexOf('>Winners<'), nav.indexOf('>Characters<')), /#rivals/, `${page} winners`);
     // same order on the page
     const head = html.indexOf('>Competition</div>');
     assert.ok(head !== -1 && head < html.indexOf('id="rivals"') && html.indexOf('id="rivals"') < html.indexOf('id="form"'), `${page} order`);
@@ -1110,7 +1110,7 @@ test('built pages expose global-history coverage and rank lower pregame chances 
       assert.match(table, /<h3>Notable upsets<\/h3><p>No upsets to show here yet\.<\/p>/, page);
       continue;
     }
-    assert.match(table, /The biggest upsets out of [\d,]+ singles sets, lowest first/, page);
+    assert.doesNotMatch(table, /The biggest upsets out of|first main-bracket win|Redemption brackets do not count/, page);
     assert.doesNotMatch(table.slice(0, table.indexOf('<h3>First tournament wins')), /API-accessible|cached|snapshots|usual pregame model/, page);
     // winners and opponents only: no records, head-to-heads or pregame chances on the rows
     assert.match(table, /<th class="tx">Winner<\/th><th class="tx">Opponent<\/th>/, page);

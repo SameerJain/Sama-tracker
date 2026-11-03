@@ -59,7 +59,7 @@ Charts are static SVGs in \`images/\`, raw numbers in \`data/\` (JSON + CSV).
   Attendance counts a person once per date, with no attendance tiers. Character
   cards show reporting percentages with counts and denominators. The character
   timeline has searchable roster selections and a user-set display cap.
-- The attendance chart shows every event by default, with an optional Play and speed control.
+- The attendance chart shows every event by default, with an optional Play and speed control, and numbers that build up as it plays.
 - Page also has most played H2Hs from every singles set (a checkbox narrows them
   to sets with characters reported), top-8 consistency, notable upsets and
   upsets, year-over-year retention, seasonality, character
@@ -329,7 +329,7 @@ Charts are static SVGs in \`images/\`, raw numbers in \`data/\` (JSON + CSV).
 - First tournament wins exclude redemption brackets, including their win totals.
   Timeline playback has a speed control, shows the top 5 winners per game and keeps cumulative
   brackets, nights, Unique lifetime players, recorded sets and games played.
-- The attendance chart shows every event by default, with an optional Play and speed control.
+- The attendance chart shows every event by default, with an optional Play and speed control, and numbers that build up as it plays.
 - Redemption bracket, another nickname for an amateur bracket, ranked separately (${c.redemptionEvents} events).
 - Page also has most played H2Hs from every singles set (a switch narrows them
   to sets with characters reported), top-8 consistency and

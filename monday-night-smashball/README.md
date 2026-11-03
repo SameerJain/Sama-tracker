@@ -20,7 +20,7 @@ Charts are static SVGs in `images/`, raw numbers in `data/` (JSON + CSV).
   Attendance counts a person once per date, with no attendance tiers. Character
   cards show reporting percentages with counts and denominators. The character
   timeline has searchable roster selections and a user-set display cap.
-- The attendance chart shows every event by default, with an optional Play and speed control.
+- The attendance chart shows every event by default, with an optional Play and speed control, and numbers that build up as it plays.
 - Page also has most played H2Hs from every singles set (a checkbox narrows them
   to sets with characters reported), top-8 consistency, notable upsets and
   upsets, year-over-year retention, seasonality, character
