@@ -174,8 +174,6 @@ export const CLIENT_JS_NAV = `if ('IntersectionObserver' in window) {
   document.querySelectorAll('.card[id]').forEach((c) => watcher.observe(c));
 }`;
 
-export const pageFooter = (built, rangeText, dataPath = 'data') =>
-  `<footer class="pagefoot">Built ${esc(built)} · ${esc(rangeText)} · raw numbers in <code>${esc(dataPath)}/</code> (JSON + CSV)</footer>`;
 
 // on top of the base css: the switcher, footer, search boxes and the phone rules. on a phone the line
 // charts swap to a compact svg and low-value columns drop. the matchup matrix is the one thing left
@@ -229,7 +227,6 @@ export const CSS_EXTRA = [
   '.playspeed select{font:inherit;font-size:13px;padding:3px 4px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--fg)}',
   '.resetflag{display:inline-block;padding:0 8px;border-radius:3px;background:#e45756;color:#fff;font-size:12px;font-weight:600}',
   '.hub-link{font-weight:bold}',
-  'footer.pagefoot{font-size:12px;color:#888;margin:24px 0 8px}',
   '.filterrow{margin:6px 0}',
   '.tablefilter{font:inherit;font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--fg);width:min(320px,100%);box-sizing:border-box}',
   // charts fill their card and shrink to it, so a phone never scrolls sideways to see one

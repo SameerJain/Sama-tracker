@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import test from 'node:test';
 import { aliasMap, attendanceFlow, attendanceHistogram, attendanceRanking, charUsers, cumulativePlayers, crossSeries, favourites, headToHead, headToHeadSets, histogramBuckets, matchupMatrix, nightsAttended, periodRetention, top8Rates, returnRates, seasonality, winSpread, ULTIMATE_ROSTER, wilson, winnersFromStandings } from '../series/shared/compute.mjs';
 import { growthLine, hbars, line } from '../series/shared/charts.mjs';
-import { clientModal, CLIENT_JS_UI, CLIENT_JS_SORT, CSS_EXTRA, filterInput, pageFooter, scrollTable, seriesSwitcher } from '../series/shared/page.mjs';
+import { clientModal, CLIENT_JS_UI, CLIENT_JS_SORT, CSS_EXTRA, filterInput, scrollTable, seriesSwitcher } from '../series/shared/page.mjs';
 import { unifyPlayers } from '../web/build.mjs';
 
 // 55MB and gitignored, so CI builds the pages without it. the logic behind those cards is tested in global-upsets.test.js
@@ -395,8 +395,6 @@ test('page extras: mobile rules, table search and footer', () => {
   assert.match(CSS_EXTRA, /\.card,\.viewswitch,\.character-picker\{min-width:0\}/);
   assert.match(CLIENT_JS_UI, /input\.tablefilter/);
   assert.match(filterInput('q', 'tbl', 'Search players…'), /data-table="tbl"/);
-  const foot = pageFooter('2026-01-01', '2 tournaments, 2024-01-01 → 2024-01-08');
-  assert.ok(foot.includes('Built 2026-01-01') && foot.includes('2024-01-01 → 2024-01-08'));
   const table = scrollTable('<th class="tx">Player</th><th class="lo">Old detail</th><th class="wr">Result</th>', '<tr><td>Ann</td><td>x</td><td>2 - 1</td></tr>');
   assert.match(table, /class="tx-1 lo-2 wr-3"/);
 });
@@ -440,7 +438,7 @@ async function royaleCard(view, id) {
   const start = html.indexOf(`id="${id}"`);
   if (start < 0) return null;
   const rest = html.slice(start + 1);
-  const next = rest.search(/<div class="card"|<div class="sectionhead"|<footer/);
+  const next = rest.search(/<div class="card"|<div class="sectionhead"|<\/body>/);
   return rest.slice(0, next).replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 }
 async function royaleRows(view) {
@@ -736,7 +734,6 @@ test('a page counts events and never a separate number of tournaments', async ()
     assert.deepEqual([...shown.matchAll(/\b[\d,]+ (?:source )?tournaments?\b/g)].map((m) => m[0]), [], file);
     const events = Number(bannerTiles(readFileSync(file, 'utf8')).Events.replace(/[^\d]/g, ''));
     assert.ok(shown.includes(`(${events} event`), `${file} tab title`);
-    assert.ok(shown.includes(`Built ${shown.match(/Built (\S+)/)[1]} · ${events} event`), `${file} footer`);
   }
 });
 
@@ -773,6 +770,12 @@ test('the upsets card keeps notable upsets and first wins, without the favourite
     assert.match(card, /First tournament wins/, view);
     assert.doesNotMatch(card, /Favourites, upsets|The favourite won|favourite is whoever|Tournament-win spread|Top share|First-time champs/, view);
   }
+});
+
+test('the series pages have no built-on line at the bottom', async () => {
+  for (const view of ROYALE_VIEWS) assert.doesNotMatch(await royalePage(view), /Built \d{4}-\d{2}-\d{2}|raw numbers in <code>|class="pagefoot"/, view);
+  const { readFileSync } = await import('node:fs');
+  for (const file of ['monday-night-smashball/index.html', 'monday-night-smashball/melee.html']) assert.doesNotMatch(readFileSync(file, 'utf8'), /Built \d{4}-\d{2}-\d{2}|raw numbers in <code>/, file);
 });
 
 test('the redemption card says what redemption means', async () => {

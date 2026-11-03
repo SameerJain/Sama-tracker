@@ -12,7 +12,7 @@ import {
   periodRetention, retentionLists, favourites, winSpread, attendanceNights, entrantIds, standingId, firstTournamentWins, characterCoverage, isDoubles,
 } from './compute.mjs';
 import { count, ordinal } from '../../src/format.js';
-import { CSS, CSS_EXTRA, esc, dstr, trunc, csv, pill, card, scrollTable, seriesSwitcher, filterInput, pageFooter, coverageNote, charHead, aboutCount, PLAYER_COUNT_NOTE, CLIENT_JS_SORT, CLIENT_JS_UI, CLIENT_JS_NAV, MODAL_HTML, clientModal } from './page.mjs';
+import { CSS, CSS_EXTRA, esc, dstr, trunc, csv, pill, card, scrollTable, seriesSwitcher, filterInput, coverageNote, charHead, aboutCount, PLAYER_COUNT_NOTE, CLIENT_JS_SORT, CLIENT_JS_UI, CLIENT_JS_NAV, MODAL_HTML, clientModal } from './page.mjs';
 import { VIEWER, HUB, BOTH_SERIES } from '../configs.mjs';
 import { MAIN_BRACKET_RE } from './nights.mjs';
 import { loadPlayerIdentities } from './players.mjs';
@@ -872,8 +872,6 @@ export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, ht
   const nasb = nasbOnly ? nasbStats(miscRows, nasbResults, foldId) : null;
   const allSeries = JSON.parse(readFileSync(path.join(ROOT, 'series', 'series.json'), 'utf8'));
   const switcher = seriesSwitcher(slug, allSeries, HUB);
-  const builtDay = new Date().toISOString().slice(0, 10);
-  const rangeText = nasbOnly ? `${miscRows.length} NASB brackets` : n ? `${count(shown.nights, 'event')}, ${dstr(countedNights[0].startAt)} → ${dstr(countedNights.at(-1).startAt)}` : count(shown.nights, 'event');
   const cards = [];
   const add = (id, label, html) => cards.push({ id, label, html });
   // the source and what this view includes
@@ -1557,7 +1555,6 @@ ${numbersTop}${viewBox}
 <div id="toolbar"><button id="navtoggle" aria-label="toggle menu">Menu</button> <button id="darkbtn">Dark</button></div>
 <nav class="side">${viewing ? `<a class="navnow" href="#viewswitch"><small>Viewing</small>${esc(viewing)}</a>\n<a class="navtop" href="#viewswitch">Options</a>\n` : ''}${navSections}</nav>
 ${sections.map(([name, list]) => `<div class="sectionhead">${esc(name)}</div>\n${list.map((c) => c.html).join('\n')}`).join('\n')}
-${pageFooter(builtDay, rangeText, dataPath)}
 </body>
 <script>${CLIENT_JS_SORT}</script>
 <script>${CLIENT_JS_UI}</script>
