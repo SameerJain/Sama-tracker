@@ -121,7 +121,7 @@ function timelinePlayer({ nights, steps, snapshots }) {
   return `<div class="playbar" style="max-width:100%;min-width:0"><button type="button" id="runs-play"${length ? '' : ' disabled'}>Play</button>`
     + `<input type="range" id="runs-slider" min="0" max="${Math.max(0, length - 1)}" value="${Math.max(0, length - 1)}" aria-label="Move through the events"${length ? '' : ' disabled'}>${speedPicker('runs-speed')}<span id="runs-now" aria-live="polite"></span></div>`
     + '<h3>Running totals, all games</h3>'
-    + `<dl id="runs-tally" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(110px,100%),1fr));gap:8px 16px;margin:12px 0">${tally}</dl>`
+    + `<dl id="runs-tally" class="tally">${tally}</dl>`
     + '<h3>Top winners so far</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:0 24px">'
     + board('Ultimate') + board('Melee') + '</div>'
     + `<script>(()=>{
@@ -209,7 +209,7 @@ function attendancePlayer({ chartId, steps }) {
     .map(([key, label]) => `<div><dt>${label}</dt><dd data-stat="${key}">${number(key, end[key])}</dd></div>`).join('');
   return `<div class="playbar" style="max-width:100%;min-width:0"><button type="button" class="playbtn" id="att-play"${off}>Play</button>`
     + `<input type="range" class="playrange" id="att-slider" min="0" max="${Math.max(0, last)}" value="${Math.max(0, last)}" aria-label="Move through the events"${off}>${speedPicker('att-speed')}<span class="playnow" id="att-now" aria-live="polite"></span></div>`
-    + `<dl id="att-tally" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(110px,100%),1fr));gap:8px 16px;margin:12px 0">${numbers}</dl>`
+    + `<dl id="att-tally" class="tally">${numbers}</dl>`
     + `<script>(()=>{
       const steps=${json(steps)},running=${json(running)},last=${last};
       const init=()=>{
