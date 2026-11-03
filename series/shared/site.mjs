@@ -1077,8 +1077,7 @@ export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, ht
     + `<td>${aliasText(p)}</td></tr>`).join('\n');
   const enteredFrom = otherGame ? `${game} events` : folder ? 'Ultimate events' : offweekRows.length ? 'Ultimate and Melee events + off-week brackets' : 'Ultimate and Melee events';
   add('attended', 'Most events', card('attended', `Most events attended (${enteredFrom}, ${attendanceRows.length} events with entrant lists)`,
-    '<p><small>Click a bar to see every tournament that person came to. Playing more than one bracket on the same day counts once. A night someone only got DQed on doesn\'t count, unless they made a top 8 that night.</small></p>'
-    + `<p><small>${esc(PLAYER_COUNT_NOTE)}</small></p>`
+    '<p><small>Click a bar to see every tournament that person came to. Playing more than one bracket on the same day counts once.</small></p>'
     + '<p><label><input type="checkbox" id="fewtoggle"> hide players with 1–2 events</label></p>'
     + `<div class="scroll" id="attp-all">${attPChart}</div><div class="scroll" id="attp-regular" style="display:none">${attPChartRegular}</div>`
     + filterInput('attended-q', 'attended-tbl', 'Search players…')
@@ -1093,8 +1092,7 @@ export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, ht
     const thirdRate = rates.stages.find((s) => s.stage === 3)?.conversion ?? 0;
     add('returns', 'Return visits', card('returns', `Growth and return rates (${aboutCount(rates.distinct)} ${whole ? 'players at on-week and off-week events' : 'unique lifetime players'})`,
       `<p><b>${pct1(secondRate)}</b> of first-timers came back for a 2nd event, and <b>${pct1(thirdRate)}</b> of those came back for a 3rd.</p>`
-      + `<p><small>${esc(PLAYER_COUNT_NOTE)}</small></p>`
-      + '<h3>Cumulative unique players (best guess)</h3><p><small>Click a dot for its date and how many different people had played by then. It only goes up, since each event adds its first-timers.</small></p>'
+      + '<h3>Cumulative unique players</h3><p><small>Click a dot for its date and how many different people had played by then. It only goes up, since each event adds its first-timers.</small></p>'
       + `<div class="scroll">${lineCharts(growthChart, growthChartNarrow)}</div>`
       + `<h3>Newcomers per year</h3><p><small>Click a bar to see who played their first event that year.</small></p><div class="scroll">${newcomersChart}</div>`
       + '<h3>Events attended</h3><p><small>How many people came to each number of events. Click a bar to see who.</small></p>'
@@ -1157,10 +1155,8 @@ export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, ht
     }).join('');
     const crossTbl = bothSeries.map((r, i) => `<tr><td>${i + 1}</td><td>${profileOf(r.id, r.tag)}</td><td>${crossTotal(r, 'events', r.totalEvents)}</td>${perSeriesCells(r, 'events')}`
       + `<td>${crossTotal(r, 'wins', r.totalWins)}</td><td>${crossTotal(r, 'top8', r.totalTop8)}</td></tr>`).join('\n');
-    const dualOnly = bothSeries.filter((r) => r.totalWins > 0).length;
     add('cross', 'Both series', card('cross', `Buffalo overall: plays both series (${bothSeries.length} players)`,
-      `<p><small>Everyone who's played both ${esc(BOTH_SERIES)}, matched by start.gg account. Wins and top 8s are Ultimate Singles. Events count every night they came, sorted by total events. `
-      + `${dualOnly} of them have won an event in either one. The data is in <code>${dataPath}/cross-series.json</code>.</small></p>`
+      `<p><small>Everyone who's played both ${esc(BOTH_SERIES)}, matched by start.gg account.</small></p>`
       + filterInput('cross-q', 'cross-tbl', 'Search players…')
       + scrollTable('<th>#</th><th class="tx">Player</th><th>Total events</th>' + crossEventHeads + '<th>Total wins</th><th class="lo">Total top 8s</th>', crossTbl, false, 'id="cross-tbl"'),
       '#e45756'));

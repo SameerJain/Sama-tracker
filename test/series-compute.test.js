@@ -654,7 +654,9 @@ test('unique lifetime players read as a best guess everywhere they show', async 
   const { readFileSync } = await import('node:fs');
   for (const file of ['monday-night-smashball/index.html', 'monday-night-smashball/melee.html', ...ROYALE_VIEWS.map((view) => `ub-smash-royale/${view}`)]) {
     const html = readFileSync(file, 'utf8');
+    // the explanation lives on the popup, and the page itself only shows the ~
     assert.match(html, /The player count is a best guess/, file);
+    assert.doesNotMatch(html.replace(/<script[\s\S]*?<\/script>/g, ''), /best guess/, file);
     const [, value] = Object.entries(bannerTiles(html)).find(([label]) => /unique/i.test(label));
     assert.match(value, /^~[\d,]+$/, file);
   }
@@ -664,6 +666,11 @@ test('unique lifetime players read as a best guess everywhere they show', async 
   assert.match(await royalePage('on-weeks.html'), /Growth and return rates \(~[\d,]+ unique lifetime players\)/);
   assert.match(index, /data-stat="uniqueEntrants">~[\d,]+</);
   assert.match(readFileSync('web/app.js', 'utf8'), /tile\('Unique lifetime players', `~\$\{/);
+  assert.match(readFileSync('web/app.js', 'utf8'), /The player count is a best guess/);
+  assert.doesNotMatch(readFileSync('web/index.html', 'utf8'), /best guess/);
+  // the both-series card only says who's on it
+  assert.match(index, /matched by start\.gg account\.<\/small>/);
+  assert.doesNotMatch(index, /Wins and top 8s are Ultimate Singles|have won an event in either one|cross-series\.json<\/code>/);
   assert.match(readFileSync('ub-smash-royale/README.md', 'utf8'), /Unique lifetime players: ~[\d,]+, a best guess/);
   assert.match(readFileSync('monday-night-smashball/README.md', 'utf8'), /Unique lifetime players: ~[\d,]+, a best guess/);
 });
