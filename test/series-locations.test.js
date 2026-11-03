@@ -199,6 +199,13 @@ test('per-player locations stay out of git, and every built page maps its own pe
       const heads = nav.split('<span class="navhead">');
       assert.ok(heads.find((part) => part.startsWith('Attendance<')).includes('href="#map">Player map'), `${dir}/${file}`);
       assert.ok(!heads.find((part) => part.startsWith('Community<'))?.includes('#map'), `${dir}/${file}`);
+      // on a page with the whole section, it sits right under the chart and seasonality closes it
+      const attendance = [...heads.find((part) => part.startsWith('Attendance<')).matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
+      if (attendance.includes('att')) {
+        assert.deepEqual(attendance.slice(0, 2), ['att', 'map'], `${dir}/${file}`);
+        assert.equal(attendance.at(-1), 'season', `${dir}/${file}`);
+        assert.ok(html.indexOf('id="att"') < start && start < html.indexOf('id="crowds"') && html.indexOf('id="crowds"') < html.indexOf('id="season"'), `${dir}/${file}`);
+      }
     }
     assert.ok(maps.size > 1, `${dir} maps change with the options`);
     // nothing saved under the data folder or in a page ties an account to a place
