@@ -19,7 +19,7 @@ export function charHead(game, name) {
 
 // a count of people is a best guess, so it always reads as one
 export const aboutCount = (n) => `~${n.toLocaleString('en-US')}`;
-export const PLAYER_COUNT_NOTE = 'The player count is a best guess. Some people make a new start.gg account for less serious events so those results don\'t touch their main account\'s stats, and unless we know it\'s them they count twice. When a TO types someone in as a guest they usually get a new id, so guests with the same name count as one person, and join the start.gg account that\'s played under that name if there is one. Two accounts with the same name only count as one person once we\'ve checked they never played on the same day. Otherwise they stay separate, since they could be two people. Someone who signed up and only ever got DQed doesn\'t count, unless they made a top 8.';
+export const PLAYER_COUNT_NOTE = 'The player count is a best guess. Some people make a new start.gg account for less serious events so those results don\'t touch their main account\'s stats, and unless we know it\'s them they count twice. When a TO types someone in as a guest they usually get a new id, so guests with the same name count as one person, and join the start.gg account that\'s played under that name if there is one. Two accounts with the same name only count as one person once we\'ve checked they never played on the same day. Otherwise they stay separate, since they could be two people. Someone who signed up and only ever got DQed doesn\'t count, unless they made a top 8, and a night someone only got DQed on doesn\'t count toward their events.';
 
 export const CSS = [
   ':root{--bg:#fff;--fg:#222;--line:#ddd;--head:#f2f2f2;--headhov:#e2e2e2;--card:#fff}',

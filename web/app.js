@@ -34,7 +34,7 @@ function showSources(key) {
   } else if (type === 'players') {
     title = `Unique lifetime players · ~${(series ? series.playerIds.length : BUNDLE.players.length).toLocaleString('en-US')}`;
     const ids = series ? new Set(series.playerIds) : null;
-    html = '<p><small>The player count is a best guess. A guest a TO typed in gets a new id almost every time, so guests with the same name count as one person, joined to a start.gg account with that name if there is one. Two accounts with the same name stay separate, since they could be two people, and one person on two differently named accounts counts twice.</small></p>'
+    html = '<p><small>The player count is a best guess. Some people make a new start.gg account for less serious events so those results don\'t touch their main account\'s stats, and they count twice. A guest a TO typed in gets a new id almost every time, so guests with the same name count as one person, joined to a start.gg account with that name if there is one. Two accounts with the same name stay separate unless we\'ve checked they\'re one person. Someone who signed up and only ever got DQed doesn\'t count, unless they made a top 8, and a night someone only got DQed on doesn\'t count toward their events.</small></p>'
       + BUNDLE.players.filter((p) => !ids || ids.has(p.id)).map((p) => `<div>${playerName(p)} · ${source('entered', p.id, count(p.totalEvents, 'event'))}</div>`).join('');
   } else if (type === 'largest') {
     title = 'Largest Attendance';
