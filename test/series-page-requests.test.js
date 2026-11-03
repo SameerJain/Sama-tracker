@@ -180,6 +180,49 @@ test('each year\'s champion cells open who won and which tournaments', () => {
   }
 });
 
+test('numbers that stand for a list open a list that long', () => {
+  const lengthOf = (entry) => entry.links?.length ?? entry.items.filter((item) => !item.startsWith('<small>')).length;
+  for (const file of ['monday-night-smashball/index.html', 'ub-smash-royale/index.html', 'ub-smash-royale/royale.html', 'ub-smash-royale/melee.html']) {
+    const page = html(file);
+    const info = popups(page);
+    const cells = [...page.matchAll(/data-k="((?:ret:[a-z]+|reached|run|nw|m|y|ya):[^"]*)">([\d,]+)</g)];
+    for (const kind of ['ret:active', 'ret:new', 'ret:retained', 'reached:', 'nw:', 'm:']) assert.ok(cells.some((m) => m[1].startsWith(kind)), `${file}: ${kind}`);
+    for (const [, key, value] of cells) {
+      assert.ok(info[key], `${file}: ${key}`);
+      assert.equal(lengthOf(info[key]), Number(value.replaceAll(',', '')), `${file}: ${info[key].title}`);
+    }
+    // who came on a date, saying so when start.gg's own number differs from the saved lists
+    const dates = [...page.matchAll(/data-k="(att:[^"]+)">(\d+)</g)];
+    assert.ok(dates.length >= 10, file);
+    for (const [, key, value] of dates) {
+      const entry = info[key];
+      assert.ok(entry.items.length > 0, `${file}: ${key}`);
+      if (lengthOf(entry) !== Number(value)) assert.match(entry.items[0], /^<small>The number in the table is/, `${file}: ${key}`);
+    }
+  }
+  // the all-of-UB page has its numbered runs and venues too
+  const page = html('ub-smash-royale/index.html');
+  const info = popups(page);
+  const runs = [...page.matchAll(/data-k="(run:\d+)">(\d+)</g)];
+  assert.ok(runs.length > 1);
+  for (const [, key, value] of runs) assert.equal(info[key].links.length, Number(value), key);
+  for (const [, key, value] of page.matchAll(/<td><button[^>]*data-k="(v:[^"]+)">[^<]+<\/button><\/td><td><button[^>]*data-k="v:[^"]+">(\d+)</g)) {
+    assert.ok(info[key], key);
+    assert.ok(info[key].links.length >= Number(value), key);
+  }
+});
+
+test('nothing behind a popup scrolls, and its own list stops at its end', () => {
+  const page = html('ub-smash-royale/index.html');
+  assert.match(page, /html\.popup-open,html\.popup-open body\{overflow:hidden\}/);
+  assert.match(page, /#winmodal>div\{overscroll-behavior:contain/);
+  assert.match(page, /classList\.add\('popup-open'\)/);
+  assert.match(page, /classList\.remove\('popup-open'\)/);
+  const hub = html('web/styles.css');
+  assert.match(hub, /html:has\(dialog\[open\]\)\{overflow:hidden\}/);
+  assert.match(hub, /dialog\{overscroll-behavior:contain\}/);
+});
+
 test('the winners table ends at the most used character', () => {
   const head = html('ub-smash-royale/index.html').match(/id="winners-tbl"[^>]*><tr>(.*?)<\/tr>/)?.[1] ?? '';
   assert.match(head, /Most used character<\/th>$/);

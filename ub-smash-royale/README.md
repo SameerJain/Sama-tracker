@@ -87,7 +87,7 @@ Charts are static SVGs in `images/`, raw numbers in `data/` (JSON + CSV).
 ## Sources and coverage
 
 The overview's Events, Unique lifetime players, Most wins and Largest Attendance
-boxes open their source lists. Placement counts link to their brackets, and each year's champion cells open who won and which tournaments. Character
+boxes open their source lists. Placement counts link to their brackets, and each year's champion cells open who won and which tournaments. Attendance, retention, return rates and event counts open who or what they count. Character
 popups list the actual players, with start.gg profiles where available, and source
 tournaments. All links except same-page menu anchors open a new tab.
 
