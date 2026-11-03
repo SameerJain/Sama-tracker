@@ -1,3 +1,4 @@
+import { topOf } from '../../src/format.js';
 import { card, dstr, esc, scrollTable } from './page.mjs';
 
 const NASB = 'Nickelodeon All-Star Brawl';
@@ -54,7 +55,7 @@ function nasbStats(rows, results = [], foldId = (id) => id) {
     for (const standing of result.standings ?? []) {
       const player = standing.players?.[0];
       const key = player?.id != null ? String(foldId(player.id)) : 'name:' + standing.name;
-      if (!people.has(key)) people.set(key, { tag: player?.tag ?? standing.name, wins: 0, podiums: 0, brackets: 0, won: [] });
+      if (!people.has(key)) people.set(key, { id: key, tag: player?.tag ?? standing.name, wins: 0, podiums: 0, brackets: 0, won: [] });
       const person = people.get(key);
       person.brackets++;
       if (standing.placement <= 3) person.podiums++;
@@ -66,10 +67,11 @@ function nasbStats(rows, results = [], foldId = (id) => id) {
   }
   const board = [...people.values()].sort((a, b) => b.wins - a.wins || b.podiums - a.podiums || b.brackets - a.brackets || String(a.tag).localeCompare(String(b.tag)));
   const dates = played.map((row) => row.startAt).filter((at) => at != null);
+  const biggestTied = topOf(played, (row) => row.entrants);
   return {
-    played, listedOnly: rows.length - played.length, board, leader: board[0]?.wins ? board[0] : null,
+    played, listedOnly: rows.length - played.length, board, leaders: topOf(board.filter((person) => person.wins > 0), (person) => person.wins),
     entries: played.reduce((sum, row) => sum + row.entrants, 0),
-    biggest: played.reduce((best, row) => (!best || row.entrants > best.entrants ? row : best), null),
+    biggest: biggestTied[0] ?? null, biggestTied,
     first: dates.length ? Math.min(...dates) : null, last: dates.length ? Math.max(...dates) : null,
     withResults: played.filter((row) => row.winner).length,
   };
@@ -96,12 +98,12 @@ function miscCard(rows) {
     + `<td>${link(row.eventSlug, row.eventName)}</td>`
     + `<td>${esc(row.game)}</td>`
     + `<td>${row.entrants == null ? 'Not listed' : esc(row.entrants)}</td>`
-    + `<td>${row.winner ? `Verified result: ${esc(row.winner)}` : esc(row.status)}</td>`
+    + `<td>${row.winner ? `Winner: ${esc(row.winner)}` : esc(row.status)}</td>`
     + `</tr>`).join('');
   return card('misc-brackets', 'NASB side brackets',
-    '<p>Saved Nickelodeon All-Star Brawl (NASB) side brackets from UB club nights are included here, even when no results were collected. They appear only on the NASB page and never in Ultimate or Melee totals.</p>'
-    + `<p>${rows.length} listed bracket${rows.length === 1 ? '' : 's'}${span}; ${verified} with verified results from collected standings. Entrant counts are saved listings, not attendance or proof that a bracket was played.</p>`
-    + (rows.length ? scrollTable('<th>Date</th><th class="tx">Tournament</th><th class="tx">Bracket</th><th class="wr">Game</th><th class="lo">Entrants listed</th><th class="wr">Result</th>', body) : '<p>No saved NASB brackets listed.</p>'));
+    '<p>These are the Nickelodeon All-Star Brawl (NASB) side brackets from UB club nights, including ones with no results saved. They only show up on this page and never count toward Ultimate or Melee.</p>'
+    + `<p>${rows.length} bracket${rows.length === 1 ? '' : 's'} listed${span}, and ${verified} with results saved. Entrant counts are whoever signed up on start.gg, so they don't prove a bracket actually ran.</p>`
+    + (rows.length ? scrollTable('<th>Date</th><th class="tx">Tournament</th><th class="tx">Bracket</th><th class="lo">Game</th><th class="lo">Entrants listed</th><th class="wr">Result</th>', body) : '<p>No saved NASB brackets listed.</p>'));
 }
 
 export { miscBrackets, miscCard, nasbStats, nasbCard };

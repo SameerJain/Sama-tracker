@@ -5,6 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { LINK_PREVIEWS, renderPreviews } from './shared/preview.mjs';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const REG = JSON.parse(readFileSync(path.join(ROOT, 'series', 'series.json'), 'utf8'));
@@ -20,4 +21,8 @@ for (const [slug, cfg] of Object.entries(REG)) {
   run(cfg.build);
 }
 run(path.join('web', 'build.mjs'));
+if (LINK_PREVIEWS) {
+  for (const [slug, cfg] of Object.entries(REG)) renderPreviews(slug, path.join(ROOT, cfg.outDir));
+  renderPreviews('web-hub', path.join(ROOT, 'web'));
+}
 console.log('all built. redeploy with: node series/refresh.mjs --deploy-only');

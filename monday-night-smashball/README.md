@@ -5,22 +5,26 @@ Charts are static SVGs in `images/`, raw numbers in `data/` (JSON + CSV).
 
 ## What's inside
 
-- 182 events at the Buffalo local, Heart of the Game, 85 S Rossler Ave, Buffalo, NY (series numbers 1–184).
-  The Ultimate | Melee toggle at the top switches the whole page between games:
-  `index.html` is Ultimate brackets only, `melee.html` is Melee brackets only.
+- 183 events at the Buffalo local, Heart of the Game, 85 S Rossler Ave, Buffalo, NY (series numbers 1–185).
+  The Ultimate | Melee | Street Fighter 6 toggle at the top switches the whole page between games:
+  `index.html` has Ultimate results, with the whole night in its events, players, attendance and sets total.
+  `melee.html` is Melee brackets only.
 - Largest Attendance: Monday Night SmashBall 100 $100 POT BONUS @ Heart Of The Game, 58 attendees, 2025-02-03.
-- Ultimate only: 182 Ultimate Singles events, 8,138 sets, 4,420 games with
-  reported characters, 85 distinct characters. Plus Melee brackets from 57 events, with their own page.
+- Ultimate only: 183 Ultimate Singles events, 8,180 sets, 4,474 games with
+  reported characters, 85 distinct characters. Plus Melee brackets from 54 events, with their own page.
 - Winners merged by start.gg player id across alias/sponsor changes. Singles and doubles wins
   stay separate; each partner gets credit for a doubles win.
-  Events-attended ranking from full Ultimate and Melee entrant lists, one per player per event
-  (Unique lifetime players: ~410, a best guess).
+  Events-attended ranking from full Ultimate, side bracket and Melee entrant lists, one per player per event
+  (Unique lifetime players: ~397, a best guess).
 - Known multiple accounts share the same identity mapping as UB Smash and the hub, and
-  guests with the same name count as one person.
+  guests with the same name count as one person. A night someone only got DQed on doesn't count for them, unless they
+  made a top 8 that night, and someone with nothing but those isn't counted.
   Attendance counts a person once per date, with no attendance tiers. Character
   cards show reporting percentages with counts and denominators. The character
-  timeline has searchable roster selections and a user-set display cap.
+  timeline lets you pick up to 5 characters at once.
 - The attendance chart shows every event by default, with an optional Play and speed control, and numbers that build up as it plays.
+- The player map on every page shows totals per place, from the locations people put on their start.gg profile. A city with
+  fewer than 3 people counts toward its region or state, and no per-player location is saved in this repo or on the pages.
 - Page also has most played H2Hs from every singles set (a checkbox narrows them
   to sets with characters reported), top-8 consistency, notable upsets and
   upsets, year-over-year retention, seasonality, character

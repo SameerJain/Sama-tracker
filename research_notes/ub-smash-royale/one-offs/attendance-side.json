@@ -1,0 +1,180 @@
+[
+  {
+    "eventId": 888867,
+    "tournamentId": 537228,
+    "eventName": "Redemption Bracket",
+    "entrants": [
+      {
+        "name": "Samatron",
+        "players": [
+          {
+            "id": 1176894,
+            "tag": "Samatron"
+          }
+        ]
+      },
+      {
+        "name": "TTD | SWISH",
+        "players": [
+          {
+            "id": 148134,
+            "tag": "SWISH"
+          }
+        ]
+      },
+      {
+        "name": "Sled",
+        "players": [
+          {
+            "id": 416407,
+            "tag": "Sled"
+          }
+        ]
+      },
+      {
+        "name": "Hoss",
+        "players": [
+          {
+            "id": 1442417,
+            "tag": "Blake DW"
+          }
+        ]
+      },
+      {
+        "name": "ZoloftEnjoyer",
+        "players": [
+          {
+            "id": 414895,
+            "tag": "ZoloftEnjoyer"
+          }
+        ]
+      },
+      {
+        "name": "Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      },
+      {
+        "name": "UpTilted",
+        "players": [
+          {
+            "id": 1214510,
+            "tag": "UpTilted"
+          }
+        ]
+      },
+      {
+        "name": "716 | Zambo",
+        "players": [
+          {
+            "id": 181296,
+            "tag": "Zambo"
+          }
+        ]
+      },
+      {
+        "name": "C",
+        "players": [
+          {
+            "id": 2649169,
+            "tag": "C"
+          }
+        ]
+      },
+      {
+        "name": "Mr.Mudkip",
+        "players": [
+          {
+            "id": 793599,
+            "tag": "Mr.Mudkip"
+          }
+        ]
+      },
+      {
+        "name": "Budokai",
+        "players": [
+          {
+            "id": 2343948,
+            "tag": "GokusBigLeftToe"
+          }
+        ]
+      },
+      {
+        "name": "Smelvin",
+        "players": [
+          {
+            "id": 2994432,
+            "tag": "Smelvin"
+          }
+        ]
+      },
+      {
+        "name": "King David",
+        "players": [
+          {
+            "id": 1075630,
+            "tag": "King David"
+          }
+        ]
+      },
+      {
+        "name": "BlxckGnarly",
+        "players": [
+          {
+            "id": 1803603,
+            "tag": "BlxckGnarly"
+          }
+        ]
+      },
+      {
+        "name": "DNY | Scrimblo",
+        "players": [
+          {
+            "id": 2348185,
+            "tag": "Drew"
+          }
+        ]
+      },
+      {
+        "name": "QBrawl",
+        "players": [
+          {
+            "id": 2899697,
+            "tag": "QBrawl"
+          }
+        ]
+      },
+      {
+        "name": "BG | Spyro",
+        "players": [
+          {
+            "id": 752946,
+            "tag": "Spyro"
+          }
+        ]
+      },
+      {
+        "name": "flipflop",
+        "players": [
+          {
+            "id": 1393083,
+            "tag": "flipflop"
+          }
+        ]
+      },
+      {
+        "name": "GrayGhost110",
+        "players": [
+          {
+            "id": 2427518,
+            "tag": "GrayGhost110"
+          }
+        ]
+      }
+    ]
+  }
+]

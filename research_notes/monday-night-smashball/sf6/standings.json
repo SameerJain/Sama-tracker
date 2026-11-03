@@ -1,0 +1,916 @@
+[
+  {
+    "tournamentId": 593017,
+    "tournamentName": "Monday Night Smashball @ Heart of The Game #32",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-32",
+    "startAt": 1695679200,
+    "numAttendees": 24,
+    "eventId": 990372,
+    "eventName": "Street Fighter 6",
+    "numEntrants": 5,
+    "game": "Street Fighter 6",
+    "eventSlug": "tournament/monday-night-smashball-heart-of-the-game-32/event/street-fighter-6",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "716 | Zambo",
+        "players": [
+          {
+            "id": 181296,
+            "tag": "Zambo"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "King Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "PPB | Tone",
+        "players": [
+          {
+            "id": 1285997,
+            "tag": "Tone"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "DG",
+        "players": [
+          {
+            "id": 2450682,
+            "tag": "DG"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 602810,
+    "tournamentName": "Monday Night SmashBall @ Heart of The Game 36",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-36",
+    "startAt": 1698098400,
+    "numAttendees": 21,
+    "eventId": 1008853,
+    "eventName": "Street",
+    "numEntrants": 6,
+    "game": "Street Fighter 6",
+    "eventSlug": "tournament/monday-night-smashball-heart-of-the-game-36/event/street",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "PG | Blackstar",
+        "players": [
+          {
+            "id": 3545305,
+            "tag": "Blackstar"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "TZ | Pawn",
+        "players": [
+          {
+            "id": 1231014,
+            "tag": "Mayummi"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "716 | Zambo",
+        "players": [
+          {
+            "id": 181296,
+            "tag": "Zambo"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "PPB | Tone",
+        "players": [
+          {
+            "id": 1285997,
+            "tag": "Tone"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Playmaker",
+        "players": [
+          {
+            "id": 2025333,
+            "tag": "Playmaker"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 608253,
+    "tournamentName": "Monday Night Smashball @ Heart of The Game 38",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-38",
+    "startAt": 1699311600,
+    "numAttendees": 20,
+    "eventId": 1019411,
+    "eventName": "Street",
+    "numEntrants": 5,
+    "game": "Street Fighter 6",
+    "eventSlug": "tournament/monday-night-smashball-heart-of-the-game-38/event/street",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "716 | Zambo",
+        "players": [
+          {
+            "id": 181296,
+            "tag": "Zambo"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "King Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Firework",
+        "players": [
+          {
+            "id": 3480773,
+            "tag": "vital"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "DG",
+        "players": [
+          {
+            "id": 2450682,
+            "tag": "DG"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 620327,
+    "tournamentName": "Monday Night Smashball @ Heart of The Game 43 Christmas Game Night Edition",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-43-christmas-game",
+    "startAt": 1702940400,
+    "numAttendees": 41,
+    "eventId": 1042286,
+    "eventName": "Street",
+    "numEntrants": 8,
+    "game": "Street Fighter 6",
+    "eventSlug": "tournament/monday-night-smashball-heart-of-the-game-43-christmas-game/event/street",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "PG | Anima",
+        "players": [
+          {
+            "id": 1382067,
+            "tag": "Anima"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "THE HEAD RIPPEROFFER",
+        "players": [
+          {
+            "id": 496484,
+            "tag": "THE HEAD RIPPEROFFER"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "716 | Zambo",
+        "players": [
+          {
+            "id": 181296,
+            "tag": "Zambo"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "FERN | Jboss",
+        "players": [
+          {
+            "id": 490956,
+            "tag": "Jboss"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Firework",
+        "players": [
+          {
+            "id": 3480773,
+            "tag": "vital"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "King Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "DNY | ManA$S",
+        "players": [
+          {
+            "id": 1082864,
+            "tag": "Mr. BIG BU$INES$"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "DG",
+        "players": [
+          {
+            "id": 2450682,
+            "tag": "DG"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 641115,
+    "tournamentName": "Monday Night Smashball @ Heart of The Game 50 ft. Street Fighter 6",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-50-ft-street",
+    "startAt": 1708988400,
+    "numAttendees": 22,
+    "eventId": 1083643,
+    "eventName": "Street",
+    "numEntrants": 4,
+    "game": "Street Fighter 6",
+    "eventSlug": "tournament/monday-night-smashball-heart-of-the-game-50-ft-street/event/street",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "MonkeyBizness",
+        "players": [
+          {
+            "id": 154587,
+            "tag": "MonkeyBizness"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "716 | Zambo",
+        "players": [
+          {
+            "id": 181296,
+            "tag": "Zambo"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "PRZM | Winds",
+        "players": [
+          {
+            "id": 134119,
+            "tag": "Winds"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "King Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 651199,
+    "tournamentName": "Monday Night Smashball @ Heart of The Game 54 ft Ult,Melee,SF6",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-54-ft-ult",
+    "startAt": 1711404000,
+    "numAttendees": 33,
+    "eventId": 1103560,
+    "eventName": "Street Fighter 6",
+    "numEntrants": 12,
+    "game": "Street Fighter 6",
+    "eventSlug": "tournament/monday-night-smashball-heart-of-the-game-54-ft-ult/event/street-fighter-6",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Station",
+        "players": [
+          {
+            "id": 154526,
+            "tag": "Station"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "MonkeyBizness",
+        "players": [
+          {
+            "id": 154587,
+            "tag": "MonkeyBizness"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "BFGC | DongleDingus",
+        "players": [
+          {
+            "id": 510318,
+            "tag": "DongleDingus"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "PG | Blackstar",
+        "players": [
+          {
+            "id": 3545305,
+            "tag": "Blackstar"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Lobo Loco",
+        "players": [
+          {
+            "id": 3966985,
+            "tag": "Lobo Loco"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "BFGC | Rebrand",
+        "players": [
+          {
+            "id": 3850380,
+            "tag": "Rebrand"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "BFGC | Nooneman",
+        "players": [
+          {
+            "id": 158071,
+            "tag": "Nooneman"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Quazimojoe",
+        "players": [
+          {
+            "id": 545129,
+            "tag": "Quazimojoe"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 654080,
+    "tournamentName": "Monday Night SmashBall @ Heart of The Game 55",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-55",
+    "startAt": 1712008800,
+    "numAttendees": 25,
+    "eventId": 1109044,
+    "eventName": "Street",
+    "numEntrants": 5,
+    "game": "Street Fighter 6",
+    "eventSlug": "tournament/monday-night-smashball-heart-of-the-game-55/event/street",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "MonkeyBizness",
+        "players": [
+          {
+            "id": 154587,
+            "tag": "MonkeyBizness"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "716 | Flowmar Billiams",
+        "players": [
+          {
+            "id": 3980855,
+            "tag": "Flowmar Billiams"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "PRZM | Winds",
+        "players": [
+          {
+            "id": 134119,
+            "tag": "Winds"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "reverse",
+        "players": [
+          {
+            "id": 3563797,
+            "tag": "reverse"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 666260,
+    "tournamentName": "Monday Night Smashball @ Heart of The Game 61",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-61",
+    "startAt": 1715032800,
+    "numAttendees": 27,
+    "eventId": 1132875,
+    "eventName": "Street Fighter 6",
+    "numEntrants": 4,
+    "game": "Street Fighter 6",
+    "eventSlug": "tournament/monday-night-smashball-heart-of-the-game-61/event/street-fighter-6",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "716 | Zambo",
+        "players": [
+          {
+            "id": 181296,
+            "tag": "Zambo"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "reverse",
+        "players": [
+          {
+            "id": 3563797,
+            "tag": "reverse"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "icactusdog",
+        "players": [
+          {
+            "id": 7929,
+            "tag": "icactusdog"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 669553,
+    "tournamentName": "Monday Night Smashball 62 @ Heart of The Game ft. Ultimate&SF6",
+    "slug": "tournament/monday-night-smashball-62-heart-of-the-game-ft-ultimate",
+    "startAt": 1715637600,
+    "numAttendees": 24,
+    "eventId": 1138984,
+    "eventName": "Street Fighter 6",
+    "numEntrants": 6,
+    "game": "Street Fighter 6",
+    "eventSlug": "tournament/monday-night-smashball-62-heart-of-the-game-ft-ultimate/event/street-fighter-6",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "716 | Zambo",
+        "players": [
+          {
+            "id": 181296,
+            "tag": "Zambo"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "DNY/Akbros | Genghis John",
+        "players": [
+          {
+            "id": 3353422,
+            "tag": "Tomodachi Wife"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "reverse",
+        "players": [
+          {
+            "id": 3563797,
+            "tag": "reverse"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      },
+      {
+        "placement": 6,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 670359,
+    "tournamentName": "Monday Night Smashball 63 @ Heart of The Game ft. Ult, Melee, SF6",
+    "slug": "tournament/monday-night-smashball-63-heart-of-the-game-ft-ult",
+    "startAt": 1716242400,
+    "numAttendees": 29,
+    "eventId": 1140534,
+    "eventName": "Street Fighter 6",
+    "numEntrants": 6,
+    "game": "Street Fighter 6",
+    "eventSlug": "tournament/monday-night-smashball-63-heart-of-the-game-ft-ult/event/street-fighter-6",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "716 | Zambo",
+        "players": [
+          {
+            "id": 181296,
+            "tag": "Zambo"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "reverse",
+        "players": [
+          {
+            "id": 3563797,
+            "tag": "reverse"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "PRZM | Winds",
+        "players": [
+          {
+            "id": 134119,
+            "tag": "Winds"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | WoJo",
+        "players": [
+          {
+            "id": 2976929,
+            "tag": "WoJo"
+          }
+        ]
+      },
+      {
+        "placement": 6,
+        "name": "DNY | Mr. BIG BU$INES$",
+        "players": [
+          {
+            "id": 1082864,
+            "tag": "Mr. BIG BU$INES$"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 678150,
+    "tournamentName": "Monday Night Smashball 66 ft. Ult, Melee,SF6",
+    "slug": "tournament/monday-night-smashball-66-ft-ult-melee-sf6",
+    "startAt": 1718056800,
+    "numAttendees": 27,
+    "eventId": 1155052,
+    "eventName": "Street Fighter 6",
+    "numEntrants": 8,
+    "game": "Street Fighter 6",
+    "eventSlug": "tournament/monday-night-smashball-66-ft-ult-melee-sf6/event/street-fighter-6",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "THE HEAD RIPPEROFFER",
+        "players": [
+          {
+            "id": 496484,
+            "tag": "THE HEAD RIPPEROFFER"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "716 | Zambo",
+        "players": [
+          {
+            "id": 181296,
+            "tag": "Zambo"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "PRZM | Winds",
+        "players": [
+          {
+            "id": 134119,
+            "tag": "Winds"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "DNY/Akbros | Genghis John",
+        "players": [
+          {
+            "id": 3353422,
+            "tag": "Tomodachi Wife"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | WoJo",
+        "players": [
+          {
+            "id": 2976929,
+            "tag": "WoJo"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "DNY | Mr. BIG BU$INES$",
+        "players": [
+          {
+            "id": 1082864,
+            "tag": "Mr. BIG BU$INES$"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "ILOVEYURI98",
+        "players": [
+          {
+            "id": 3864386,
+            "tag": "MKUltra Instinct"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 682418,
+    "tournamentName": "Monday Night Smashball @Heart of The Game 68 ft. Ult,Melee,SF6",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-68-ft-ult",
+    "startAt": 1719266400,
+    "numAttendees": 26,
+    "eventId": 1163121,
+    "eventName": "Street Fighter 6",
+    "numEntrants": 7,
+    "game": "Street Fighter 6",
+    "eventSlug": "tournament/monday-night-smashball-heart-of-the-game-68-ft-ult/event/street-fighter-6",
+    "standings": []
+  },
+  {
+    "tournamentId": 686463,
+    "tournamentName": "Monday Night smashBall 69.0+1.0 You Will (Not) Enter Street Fighter",
+    "slug": "tournament/monday-night-smashball-69-0-1-0-you-will-not",
+    "startAt": 1720476000,
+    "numAttendees": 29,
+    "eventId": 1171085,
+    "eventName": "Street Fighter 6",
+    "numEntrants": 7,
+    "game": "Street Fighter 6",
+    "eventSlug": "tournament/monday-night-smashball-69-0-1-0-you-will-not/event/street-fighter-6",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "716 | Zambo",
+        "players": [
+          {
+            "id": 181296,
+            "tag": "Zambo"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "jamajaro",
+        "players": [
+          {
+            "id": 57414,
+            "tag": "jamajaro"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "THE HEAD RIPPEROFFER",
+        "players": [
+          {
+            "id": 496484,
+            "tag": "THE HEAD RIPPEROFFER"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "reverse",
+        "players": [
+          {
+            "id": 3563797,
+            "tag": "reverse"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Scup | Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
+          }
+        ]
+      },
+      {
+        "placement": 6,
+        "name": "DG",
+        "players": [
+          {
+            "id": 2450682,
+            "tag": "DG"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 694403,
+    "tournamentName": "Monday Night SmashBall @ Heart of The Game 74 ft. Ult, Melee, SF6",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-74-ft-ult",
+    "startAt": 1722895200,
+    "numAttendees": 29,
+    "eventId": 1186407,
+    "eventName": "Street Fighter 6",
+    "numEntrants": 4,
+    "game": "Street Fighter 6",
+    "eventSlug": "tournament/monday-night-smashball-heart-of-the-game-74-ft-ult/event/street-fighter-6",
+    "standings": []
+  }
+]

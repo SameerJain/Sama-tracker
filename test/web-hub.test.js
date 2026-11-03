@@ -13,6 +13,13 @@ const { commands } = await import('../src/commands/definitions.js');
 const { hubBundle, unifyPlayers } = await import('../web/build.mjs');
 const { loadSeriesPlayers } = await import('../series/shared/player-data.mjs');
 const { loadPlayerAliases } = await import('../series/shared/players.mjs');
+test('every player count on the hub says it is a best guess', () => {
+  const app = readFileSync(new URL('../web/app.js', import.meta.url), 'utf8');
+  const counted = app.match(/.?\$\{count\([^)]*'player'\)\}/g);
+  assert.ok(counted.length >= 2);
+  for (const shown of counted) assert.ok(shown.startsWith('~'), shown);
+});
+
 const registry = JSON.parse(readFileSync(new URL('../series/series.json', import.meta.url), 'utf8'));
 const { folded } = loadPlayerAliases();
 const savedEntries = Object.entries(registry).map(([slug, reg]) => ({ slug, reg, data: loadSeriesPlayers(reg.researchDir, { folded }) }));

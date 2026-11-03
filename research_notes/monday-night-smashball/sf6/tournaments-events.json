@@ -1,0 +1,352 @@
+[
+  {
+    "id": 593017,
+    "name": "Monday Night Smashball @ Heart of The Game #32",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-32",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 5,
+    "startAt": 1695679200,
+    "endAt": 1695693600,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 990372,
+        "name": "Street Fighter 6",
+        "slug": "tournament/monday-night-smashball-heart-of-the-game-32/event/street-fighter-6",
+        "numEntrants": 5,
+        "videogame": {
+          "id": 43868,
+          "displayName": "Street Fighter 6"
+        }
+      }
+    ]
+  },
+  {
+    "id": 602810,
+    "name": "Monday Night SmashBall @ Heart of The Game 36",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-36",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 6,
+    "startAt": 1698098400,
+    "endAt": 1698112800,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1008853,
+        "name": "Street",
+        "slug": "tournament/monday-night-smashball-heart-of-the-game-36/event/street",
+        "numEntrants": 6,
+        "videogame": {
+          "id": 43868,
+          "displayName": "Street Fighter 6"
+        }
+      }
+    ]
+  },
+  {
+    "id": 608253,
+    "name": "Monday Night Smashball @ Heart of The Game 38",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-38",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 5,
+    "startAt": 1699311600,
+    "endAt": 1699326000,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1019411,
+        "name": "Street",
+        "slug": "tournament/monday-night-smashball-heart-of-the-game-38/event/street",
+        "numEntrants": 5,
+        "videogame": {
+          "id": 43868,
+          "displayName": "Street Fighter 6"
+        }
+      }
+    ]
+  },
+  {
+    "id": 620327,
+    "name": "Monday Night Smashball @ Heart of The Game 43 Christmas Game Night Edition",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-43-christmas-game",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 8,
+    "startAt": 1702940400,
+    "endAt": 1702954800,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1042286,
+        "name": "Street",
+        "slug": "tournament/monday-night-smashball-heart-of-the-game-43-christmas-game/event/street",
+        "numEntrants": 8,
+        "videogame": {
+          "id": 43868,
+          "displayName": "Street Fighter 6"
+        }
+      }
+    ]
+  },
+  {
+    "id": 641115,
+    "name": "Monday Night Smashball @ Heart of The Game 50 ft. Street Fighter 6",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-50-ft-street",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 4,
+    "startAt": 1708988400,
+    "endAt": 1709002800,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1083643,
+        "name": "Street",
+        "slug": "tournament/monday-night-smashball-heart-of-the-game-50-ft-street/event/street",
+        "numEntrants": 4,
+        "videogame": {
+          "id": 43868,
+          "displayName": "Street Fighter 6"
+        }
+      }
+    ]
+  },
+  {
+    "id": 651199,
+    "name": "Monday Night Smashball @ Heart of The Game 54 ft Ult,Melee,SF6",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-54-ft-ult",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 12,
+    "startAt": 1711404000,
+    "endAt": 1711418400,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1103560,
+        "name": "Street Fighter 6",
+        "slug": "tournament/monday-night-smashball-heart-of-the-game-54-ft-ult/event/street-fighter-6",
+        "numEntrants": 12,
+        "videogame": {
+          "id": 43868,
+          "displayName": "Street Fighter 6"
+        }
+      }
+    ]
+  },
+  {
+    "id": 654080,
+    "name": "Monday Night SmashBall @ Heart of The Game 55",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-55",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 5,
+    "startAt": 1712008800,
+    "endAt": 1712023200,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1109044,
+        "name": "Street",
+        "slug": "tournament/monday-night-smashball-heart-of-the-game-55/event/street",
+        "numEntrants": 5,
+        "videogame": {
+          "id": 43868,
+          "displayName": "Street Fighter 6"
+        }
+      }
+    ]
+  },
+  {
+    "id": 666260,
+    "name": "Monday Night Smashball @ Heart of The Game 61",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-61",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 4,
+    "startAt": 1715032800,
+    "endAt": 1715047200,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1132875,
+        "name": "Street Fighter 6",
+        "slug": "tournament/monday-night-smashball-heart-of-the-game-61/event/street-fighter-6",
+        "numEntrants": 4,
+        "videogame": {
+          "id": 43868,
+          "displayName": "Street Fighter 6"
+        }
+      }
+    ]
+  },
+  {
+    "id": 669553,
+    "name": "Monday Night Smashball 62 @ Heart of The Game ft. Ultimate&SF6",
+    "slug": "tournament/monday-night-smashball-62-heart-of-the-game-ft-ultimate",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 6,
+    "startAt": 1715637600,
+    "endAt": 1715652000,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1138984,
+        "name": "Street Fighter 6",
+        "slug": "tournament/monday-night-smashball-62-heart-of-the-game-ft-ultimate/event/street-fighter-6",
+        "numEntrants": 6,
+        "videogame": {
+          "id": 43868,
+          "displayName": "Street Fighter 6"
+        }
+      }
+    ]
+  },
+  {
+    "id": 670359,
+    "name": "Monday Night Smashball 63 @ Heart of The Game ft. Ult, Melee, SF6",
+    "slug": "tournament/monday-night-smashball-63-heart-of-the-game-ft-ult",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 6,
+    "startAt": 1716242400,
+    "endAt": 1716256800,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1140534,
+        "name": "Street Fighter 6",
+        "slug": "tournament/monday-night-smashball-63-heart-of-the-game-ft-ult/event/street-fighter-6",
+        "numEntrants": 6,
+        "videogame": {
+          "id": 43868,
+          "displayName": "Street Fighter 6"
+        }
+      }
+    ]
+  },
+  {
+    "id": 678150,
+    "name": "Monday Night Smashball 66 ft. Ult, Melee,SF6",
+    "slug": "tournament/monday-night-smashball-66-ft-ult-melee-sf6",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 8,
+    "startAt": 1718056800,
+    "endAt": 1718071200,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1155052,
+        "name": "Street Fighter 6",
+        "slug": "tournament/monday-night-smashball-66-ft-ult-melee-sf6/event/street-fighter-6",
+        "numEntrants": 8,
+        "videogame": {
+          "id": 43868,
+          "displayName": "Street Fighter 6"
+        }
+      }
+    ]
+  },
+  {
+    "id": 682418,
+    "name": "Monday Night Smashball @Heart of The Game 68 ft. Ult,Melee,SF6",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-68-ft-ult",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 7,
+    "startAt": 1719266400,
+    "endAt": 1719280800,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1163121,
+        "name": "Street Fighter 6",
+        "slug": "tournament/monday-night-smashball-heart-of-the-game-68-ft-ult/event/street-fighter-6",
+        "numEntrants": 7,
+        "videogame": {
+          "id": 43868,
+          "displayName": "Street Fighter 6"
+        }
+      }
+    ]
+  },
+  {
+    "id": 686463,
+    "name": "Monday Night smashBall 69.0+1.0 You Will (Not) Enter Street Fighter",
+    "slug": "tournament/monday-night-smashball-69-0-1-0-you-will-not",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 7,
+    "startAt": 1720476000,
+    "endAt": 1720490400,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1171085,
+        "name": "Street Fighter 6",
+        "slug": "tournament/monday-night-smashball-69-0-1-0-you-will-not/event/street-fighter-6",
+        "numEntrants": 7,
+        "videogame": {
+          "id": 43868,
+          "displayName": "Street Fighter 6"
+        }
+      }
+    ]
+  },
+  {
+    "id": 694403,
+    "name": "Monday Night SmashBall @ Heart of The Game 74 ft. Ult, Melee, SF6",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-74-ft-ult",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 4,
+    "startAt": 1722895200,
+    "endAt": 1722909600,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1186407,
+        "name": "Street Fighter 6",
+        "slug": "tournament/monday-night-smashball-heart-of-the-game-74-ft-ult/event/street-fighter-6",
+        "numEntrants": 4,
+        "videogame": {
+          "id": 43868,
+          "displayName": "Street Fighter 6"
+        }
+      }
+    ]
+  }
+]

@@ -1,5 +1,9 @@
 // the numbers behind every series page. no files read or written here, the builder does that
-export const dstr = (ts) => new Date(ts * 1000).toISOString().slice(0, 10);
+// a night's date where it happened. a 7pm start is already the next day in utc, which showed 63 UB nights a day late
+const BUFFALO_DATE = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' });
+export const dstr = (ts) => BUFFALO_DATE.format(ts * 1000);
+export const yearOf = (ts) => Number(dstr(ts).slice(0, 4));
+export const monthOf = (ts) => Number(dstr(ts).slice(5, 7)) - 1;
 
 // a mislabeled bracket can still reveal its teams in the entrants or set sides
 export function isDoubles(row) {
@@ -55,7 +59,10 @@ export function streaksFromStandings(rows) {
     else { if (cur) runs.push(cur); cur = { pid: s.pid, tag: s.tag, n: 1, from: s.startAt, to: s.startAt }; }
   }
   if (cur) runs.push(cur);
-  return runs.filter((r) => r.n >= 2).sort((a, b) => b.n - a.n).slice(0, 5);
+  const ranked = runs.filter((r) => r.n >= 2).sort((a, b) => b.n - a.n);
+  // a run tied with the 5th stays, or someone's real 3-win streak goes missing. 2 in a row is too common to list every one
+  const shortest = Math.max(3, ranked[4]?.n ?? 3);
+  return ranked.filter((r, i) => i < 5 || r.n >= shortest);
 }
 
 // nights per player from entrant lists, once per row. rows: [{ entrants: [{ name, players: [{ id, tag }] }] }]
@@ -175,7 +182,7 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 export function seasonality(tournaments) {
   const rows = MONTHS.map((name, month) => ({ month, name, short: name.slice(0, 3), tournaments: 0, totalAttendees: 0, avgAttendees: null }));
   for (const t of tournaments) {
-    const r = rows[new Date(t.startAt * 1000).getUTCMonth()];
+    const r = rows[monthOf(t.startAt)];
     r.tournaments++;
     r.totalAttendees += t.numAttendees ?? 0;
   }
@@ -204,7 +211,7 @@ export function attendanceFlow(rows, startAtOf) {
       else row.returning++;
     }
     perEvent.push(row);
-    const year = new Date(startAt * 1000).getUTCFullYear();
+    const year = yearOf(startAt);
     perYear[year] ??= { year, entrants: 0, first: 0, second: 0, returning: 0 };
     perYear[year].entrants += row.entrants;
     perYear[year].first += row.first;
@@ -290,8 +297,14 @@ export const MELEE_ROSTER = [
   'Link', 'Luigi', 'Mario', 'Marth', 'Mewtwo', 'Mr. Game & Watch', 'Ness', 'Peach', 'Pichu', 'Pikachu',
   'Roy', 'Samus', 'Sheik', 'Yoshi', 'Young Link', 'Zelda',
 ];
+// start.gg's names for game 43868. it also lists Random, which isn't anyone
+export const SF6_ROSTER = [
+  'A.K.I.', 'Akuma', 'Alex', 'Arjun', 'Blanka', 'C. Viper', 'Cammy', 'Chun-Li', 'Dee Jay', 'Dhalsim', 'E. Honda', 'Ed', 'Elena', 'Guile', 'Ingrid', 'JP',
+  'Jamie', 'Juri', 'Ken', 'Kimberly', 'Lily', 'Luke', 'M. Bison', 'Mai', 'Manon', 'Marisa', 'Rashid', 'Ryu', 'Sagat', 'Terry', 'Yasmine', 'Zangief',
+];
+export const ROSTERS = { Ultimate: ULTIMATE_ROSTER, Melee: MELEE_ROSTER, 'Street Fighter 6': SF6_ROSTER };
 // not a character: a random pick from the roster, so its "matchups" say nothing
-const NOT_CHARACTERS = new Set(['Random Character']);
+const NOT_CHARACTERS = new Set(['Random Character', 'Random']);
 
 // character matchups from games with both characters reported: [{ wChar, lChar }]. rows and columns
 // are the most played, the top `limit` or everyone with { minGames }. a cell is the row character's
@@ -487,7 +500,7 @@ export const standingTag = (p) => p.players?.[0]?.tag ?? p.name;
 
 // game totals need scores; set totals include unscored sets too
 export function characterCoverage(rows) {
-  const total = { games: 0, reportedGames: 0, sampleGames: 0, sets: 0, reportedSets: 0 };
+  const total = { games: 0, reportedGames: 0, sampleGames: 0, sets: 0, fullSets: 0 };
   for (const row of rows) {
     if (isDoubles(row)) continue;
     const games = (row.games ?? []).filter((g) => !g.dq && g.wChar && g.lChar);
@@ -499,19 +512,19 @@ export function characterCoverage(rows) {
         if (set.dq || isDoubles(set)) continue;
         total.sets++;
         const reported = reports.get(String(set.id)) ?? 0;
-        if (reported) total.reportedSets++;
+        // without a score nobody knows how many games a set had, so it can't be called full
         if (!Number.isInteger(set.wScore) || !Number.isInteger(set.lScore) || set.wScore < 0 || set.lScore < 0) continue;
         const scored = set.wScore + set.lScore;
         total.games += scored;
         total.reportedGames += Math.min(reported, scored);
+        if (scored && reported >= scored) total.fullSets++;
       }
     } else {
-      // old aggregates cannot tie character games to scored sets
+      // old aggregates cannot tie character games to scored sets, so none of them can be called full
       total.sets += row.totalSets ?? 0;
-      total.reportedSets += row.setsWithChars ?? new Set(games.filter((g) => g.setId != null).map((g) => String(g.setId))).size;
     }
   }
-  return { ...total, gamePercent: total.games ? total.reportedGames / total.games * 100 : null, setPercent: total.sets ? total.reportedSets / total.sets * 100 : null };
+  return { ...total, gamePercent: total.games ? total.reportedGames / total.games * 100 : null, setPercent: total.sets ? total.fullSets / total.sets * 100 : null };
 }
 
 export function firstTournamentWins(standings) {

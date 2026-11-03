@@ -130,6 +130,26 @@ test('a night start.gg no longer has keeps what was saved', async (t) => {
   assert.deepEqual(read('tournaments.json'), [early]);
 });
 
+test('a side bracket saves everyone in it, except the filler a TO added so it would run', async (t) => {
+  process.env.STARTGG_TOKEN = 'test-token';
+  const { isSideBracket, savesSideResults, sideRow } = await import('../series/shared/nights.mjs');
+  setRequestGap(0);
+  const entrant = (name) => ({ id: name, name, participants: [{ player: { id: name.length, gamerTag: name } }] });
+  globalThis.fetch = async () => ({ ok: true, status: 200, json: async () => ({ data: { event: { entrants: { pageInfo: { totalPages: 1 }, nodes: [entrant('Real'), entrant('filler'), entrant('filler2')] } } } }) });
+  const row = await sideRow({ id: 1 }, { id: 2, name: 'Amateur Bracket' });
+  assert.deepEqual(row.entrants.map((e) => e.name), ['Real']);
+  assert.deepEqual([row.eventId, row.tournamentId, row.eventName], [2, 1, 'Amateur Bracket']);
+  const ultimateBracket = { id: 3, name: 'Redemption Bracket', numEntrants: 6, videogame: { id: 1386 } };
+  assert.equal(isSideBracket(ultimateBracket, new Set(['9'])), true);
+  assert.equal(isSideBracket(ultimateBracket, new Set(['3'])), false);
+  assert.equal(isSideBracket({ ...ultimateBracket, videogame: { id: 1 } }, new Set()), false);
+  // results are kept however few played, as long as somebody could win
+  assert.equal(savesSideResults(ultimateBracket), true);
+  assert.equal(savesSideResults({ ...ultimateBracket, numEntrants: 1 }), false);
+  assert.equal(savesSideResults({ ...ultimateBracket, name: 'The Bull Pen' }), false);
+  assert.equal(savesSideResults({ ...ultimateBracket, name: 'Melee Singles', videogame: { id: 1 } }), true);
+});
+
 test('a night from before the rebrand saves like the refresh saves one, by whether it was an on or off week', async (t) => {
   t.mock.method(console, 'log', () => {});
   process.env.STARTGG_TOKEN = 'test-token';
@@ -153,7 +173,7 @@ test('a night from before the rebrand saves like the refresh saves one, by wheth
     }
     throw new Error(`no fake for ${query.slice(0, 60)}`);
   };
-  const empty = () => ({ nights: [], standings: [], attendance: [], melee: [], chars: [], offNights: [], offAttendance: [], offChars: [], offStandings: [] });
+  const empty = () => ({ nights: [], standings: [], attendance: [], melee: [], side: [], chars: [], offNights: [], offAttendance: [], offChars: [], offStandings: [] });
   const event = (id, name, numEntrants, videogame = ultimate) => ({ id, name, numEntrants, slug: `event/${id}`, videogame });
   const night = (id, events) => ({ id, name: `Night ${id}`, slug: `tournament/${id}`, startAt: 1000, numAttendees: 30, events });
 
@@ -166,11 +186,13 @@ test('a night from before the rebrand saves like the refresh saves one, by wheth
   assert.deepEqual(on.attendance.map((row) => row.eventId), [1]);
   assert.deepEqual(on.chars.map((row) => row.eventId), [1]);
   assert.deepEqual(on.melee.map((row) => row.eventId), [4]);
+  // the night's other ultimate brackets count toward who came, and nothing else
+  assert.deepEqual(on.side.map((row) => [row.eventId, row.tournamentId]), [[2, 100], [3, 100]]);
   assert.deepEqual([on.offNights.length, on.offAttendance.length, on.offChars.length], [0, 0, 0]);
-  // a tiny online night still crowned someone, while a side bracket that size stays out
+  // a tiny online night still crowned someone, and a redemption bracket that size has a winner too
   const tiny = empty();
-  await scrapeOnWeek(night(101, [event(13, 'Ultimate Singles', 4), event(14, 'Redemption Bracket', 3)]), tiny);
-  assert.deepEqual(tiny.standings.map((row) => row.eventId), [13]);
+  await scrapeOnWeek(night(101, [event(13, 'Ultimate Singles', 4), event(14, 'Redemption Bracket', 3), event(17, 'Redemption Bracket', 1)]), tiny);
+  assert.deepEqual(tiny.standings.map((row) => row.eventId), [13, 14]);
 
   // everyone counts toward attendance, and only a real singles bracket joins the rivalries layer
   const off = empty();

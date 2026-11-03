@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { aliasMap } from './compute.mjs';
+import { loadDqNights } from './no-shows.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 export function loadPlayerAliases(root = ROOT) {
@@ -19,7 +20,16 @@ export function loadPlayerAliases(root = ROOT) {
     }
   }
   const confirmed = JSON.parse(readFileSync(path.join(root, 'series/player-aliases.json'), 'utf8'));
-  return { ...aliasMap(profiles, Object.values(confirmed)), profiles };
+  const merged = aliasMap(profiles, Object.values(confirmed));
+  // start.gg only keeps an account's current tag, so a name someone went by for a while is only in the brackets they
+  // entered under it. player-shown-aliases.json lists what their Aliases cell says, by the same name as their group
+  const shownFile = path.join(root, 'series/player-shown-aliases.json');
+  const shown = existsSync(shownFile) ? JSON.parse(readFileSync(shownFile, 'utf8')) : {};
+  const shownAliases = new Map(Object.entries(shown).map(([name, names]) => {
+    const first = String(confirmed[name][0]);
+    return [merged.folded.get(first) ?? first, names];
+  }));
+  return { ...merged, profiles, shownAliases };
 }
 
 // start.gg's name for an account that's gone, and what TOs type when they don't know, say nothing about who it was
@@ -44,8 +54,13 @@ export function guessGuests(series, { folded = new Map(), ghostsOf = new Map(), 
       const id = rootOf(p.id);
       if (!people.has(id)) people.set(id, { id, names: new Set(), brackets: new Set() });
       const person = people.get(id);
-      const key = nameKey(p.tag ?? entry.name);
-      if (key && !PLACEHOLDER.test(key)) person.names.add(key);
+      // start.gg only keeps an account's current tag, so the names it entered brackets under say who it's been.
+      // a team's name is both players', so it says nothing
+      const typed = entry.players.length === 1 ? entry.name?.split('|').pop() : null;
+      for (const name of [p.tag ?? entry.name, typed]) {
+        const key = nameKey(name);
+        if (key && !PLACEHOLDER.test(key)) person.names.add(key);
+      }
       // an off week's pooled list covers the whole night, so it can't say two ids were two people
       if (row.eventId != null) person.brackets.add(String(row.eventId));
     }
@@ -74,15 +89,15 @@ export function guessGuests(series, { folded = new Map(), ghostsOf = new Map(), 
 }
 
 // every saved list that names players, for one series
-function savedLists(dir) {
+export function savedLists(dir) {
   const read = (file) => {
     if (!existsSync(file)) return [];
     const saved = JSON.parse(readFileSync(file, 'utf8'));
     return Array.isArray(saved) ? saved : saved.events ?? [];
   };
-  const lists = ['attendance-ultimate.json', 'attendance-melee.json', 'attendance-offweek.json', 'standings.json', 'offweek-standings.json'];
+  const lists = ['attendance-ultimate.json', 'attendance-melee.json', 'attendance-offweek.json', 'attendance-side.json', 'standings.json', 'offweek-standings.json'];
   return [
-    ...['', 'pre-rebrand', 'melee', 'one-offs'].flatMap((folder) => lists.flatMap((file) => read(path.join(dir, folder, file)))),
+    ...['', 'pre-rebrand', 'melee', 'one-offs', 'sf6'].flatMap((folder) => lists.flatMap((file) => read(path.join(dir, folder, file)))),
     ...read(path.join(dir, 'misc-standings.json')), ...read(path.join(dir, 'doubles.json')),
   ];
 }
@@ -94,7 +109,9 @@ export function loadPlayerIdentities(root = ROOT) {
   const registry = JSON.parse(readFileSync(path.join(root, 'series/series.json'), 'utf8'));
   const lists = Object.values(registry).map((series) => savedLists(path.join(root, series.researchDir)));
   const guessed = guessGuests(lists, aliases);
-  return { ...aliases, guessed, mainProfiles: mainAccounts(lists, aliases), folded: new Map([...aliases.folded, ...guessed]) };
+  const folded = new Map([...aliases.folded, ...guessed]);
+  const dqNights = loadDqNights(root, Object.values(registry).map((series) => path.join(root, series.researchDir)), folded);
+  return { ...aliases, guessed, mainProfiles: mainAccounts(lists, aliases), folded, dqNights };
 }
 
 // a merge keeps the oldest id, which is often an account someone used once. their name links to the one they use most

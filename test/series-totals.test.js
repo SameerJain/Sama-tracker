@@ -5,7 +5,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { hubBundle } from '../web/build.mjs';
 import { loadSeriesPlayers } from '../series/shared/player-data.mjs';
-import { totalsOf, wholeSeries } from '../series/shared/totals.mjs';
+import { peopleSums, totalsOf, wholeSeries } from '../series/shared/totals.mjs';
 
 const dayOf = (ts) => new Date(ts * 1000).toISOString().slice(0, 10);
 const at = (date) => Date.parse(`${date}T23:00:00Z`) / 1000;
@@ -42,6 +42,32 @@ const series = {
   'melee/chars-by-event.jsonl': [chars(31, 3, '2024-02-01', 'Melee', [set('f')], 3), chars(41, 4, '2024-03-01', 'Melee', [set('g')], 2)],
   'one-offs/chars-by-event.jsonl': [chars(51, 5, '2024-04-01', 'Ultimate', [set('h')], 3)],
 };
+
+test('player sums show what each game adds and how many ids became one person', () => {
+  const list = (game, ...ids) => ({ game, entrants: ids.map((id) => entrant(id)) });
+  const sums = peopleSums([list('Ultimate', 1, 2, 3, 4, 5), list('Melee', 1, 6), list('NASB', 7, 2), list('Melee', 8)], {
+    // 2 and 3 are one account, 4 is a guest with the name of 5, and 7 is a guest with the name of 1
+    folded: new Map([['3', '2'], ['4', '5'], ['7', '1']]), guessed: new Map([['4', '5'], ['7', '1']]), profiles: { 1: 'user/a', 2: 'user/b', 3: 'user/b', 4: null, 5: 'user/c', 6: null, 7: null, 8: null },
+  });
+  assert.deepEqual(sums.byGame, [{ game: 'Ultimate', people: 3, adds: 3 }, { game: 'Melee', people: 3, adds: 2 }, { game: 'NASB', people: 2, adds: 0 }]);
+  assert.equal(sums.total, 5);
+  assert.equal(sums.byGame.reduce((sum, g) => sum + g.adds, 0), sums.total);
+  assert.equal(sums.ids - sums.sameAccount - sums.guessedGuests, sums.total);
+  assert.deepEqual([sums.ids, sums.sameAccount, sums.guessedGuests], [8, 1, 2]);
+  assert.equal(sums.withAccount, 3);
+});
+
+test('the sums add to the same people as the count on a whole series, and a side bracket adds its people', (t) => {
+  const withSide = { ...series, 'attendance-side.json': [{ tournamentId: 1, eventId: 15, eventName: 'Redemption Bracket', entrants: [entrant(1), entrant(8)] }] };
+  const whole = wholeSeries(fixture(t, withSide), { dayOf });
+  assert.equal(whole.totals.uniqueEntrants, 8);
+  assert.equal(whole.sums.total, 8);
+  assert.deepEqual(whole.sums.byGame.map((g) => g.game), ['Ultimate', 'Melee', 'NASB']);
+  assert.equal(whole.sums.byGame.reduce((sum, g) => sum + g.adds, 0), 8);
+  // it isn't a second night for someone already on that night's list, and it is a night for someone who wasn't
+  assert.equal(whole.everyone.find((p) => p.id === '1').events, wholeSeries(fixture(t, series), { dayOf }).everyone.find((p) => p.id === '1').events);
+  assert.equal(whole.everyone.find((p) => p.id === '8').events, 1);
+});
 
 test('the whole of a series counts each date, bracket, set and person once', (t) => {
   const whole = wholeSeries(fixture(t, series), { dayOf });

@@ -13,10 +13,15 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { searchTournaments, getEvents, getTournament, getTop8, getEntrants, getSetResults, OFFWEEK_SINGLES_RE } from './shared/scrape.mjs';
-import { charRow, dropNight, offWeekMain, readNights, saveNights, scrapeMeleeNight, scrapeOneOff, standingsRow } from './shared/nights.mjs';
+import { charRow, dropNight, isSideBracket, offWeekMain, readNights, savesSideResults, saveNights, scrapeMeleeNight, scrapeOneOff, sideRow, standingsRow, scrapeExtraGame } from './shared/nights.mjs';
 import { HUB } from './configs.mjs';
 import { miscBrackets } from './shared/misc.mjs';
 import { backfillDoubles } from './backfill-doubles.mjs';
+import { backfillSlugs } from './backfill-slugs.mjs';
+import { backfillLocations } from './backfill-locations.mjs';
+import { backfillOrganizers } from './backfill-organizers.mjs';
+import { backfillNoShows } from './backfill-no-shows.mjs';
+import { LINK_PREVIEWS, renderPreviews } from './shared/preview.mjs';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const REG = JSON.parse(fs.readFileSync(path.join(ROOT, 'series', 'series.json'), 'utf8'));
@@ -36,6 +41,7 @@ const dateIn = (ms, tz) => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year
 function deploy(slug, cfg, { dryRun = false, noDeploy = false } = {}) {
   if (dryRun) { console.log(`[${slug}] deploy: skipped (dry run), would run npx vercel --prod in ${cfg.outDir}`); return; }
   if (noDeploy) { console.log(`[${slug}] deploy: skipped (--no-deploy)`); return; }
+  if (LINK_PREVIEWS) renderPreviews(slug, path.join(ROOT, cfg.outDir));
   console.log(`[${slug}] deploy: npx vercel --prod in ${cfg.outDir}`);
   const res = spawnSync('npx', ['-y', 'vercel', '--prod', '--yes'], { cwd: path.join(ROOT, cfg.outDir), stdio: 'inherit', shell: true });
   if (res.status !== 0) throw new Error(`deploy failed for ${slug}`);
@@ -134,7 +140,7 @@ export async function runSeries(slug, cfg, { dryRun, noDeploy, lastRunMs = null 
   let added = 0;
   const adding = (t, kind) => { added++; console.log('  +', new Date(t.startAt * 1000).toISOString().slice(0, 10), t.id, t.name, `(${kind})`); };
 
-  const newTourEvents = [], newStandings = [], newAttendance = [], newMelee = [], newChars = [], newOffweekTournaments = [], newOffweekAttendance = [], newOffweekChars = [], newOffweekStandings = [];
+  const newTourEvents = [], newStandings = [], newAttendance = [], newMelee = [], newSide = [], newChars = [], newOffweekTournaments = [], newOffweekAttendance = [], newOffweekChars = [], newOffweekStandings = [];
   // everyone in a night's melee events, so melee players count toward attendance too. picked by game, not name,
   // since TOs call them Melee Singles, Melee, Melee Stampede or an amateur bracket
   const meleeAttendance = async (t, events) => {
@@ -149,13 +155,16 @@ export async function runSeries(slug, cfg, { dryRun, noDeploy, lastRunMs = null 
     await captureMisc(t);
     for (const e of t.events) {
       if (cfg.skipGames.includes(e.videogame?.displayName ?? '')) continue;
-      if ((e.numEntrants ?? 0) >= (cfg.standingsMinEntrants ?? 0)) newStandings.push(standingsRow(t, e, await getTop8(e.id)));
+      if ((e.numEntrants ?? 0) >= (cfg.standingsMinEntrants ?? 0) || savesSideResults(e)) newStandings.push(standingsRow(t, e, await getTop8(e.id)));
     }
+    const mainIds = new Set();
     for (const e of t.events) {
       if (mainEventRe.test(e.name) && cfg.entrantsEventsRes.some((re) => new RegExp(re, 'i').test(e.name))) {
         newAttendance.push({ eventId: e.id, tournamentId: t.id, entrants: await getEntrants(e.id) });
+        mainIds.add(String(e.id));
       }
     }
+    for (const e of t.events) if (isSideBracket(e, mainIds)) newSide.push(await sideRow(t, e));
     for (const e of t.events) {
       if (cfg.charEventsRes.some((re) => new RegExp(re, 'i').test(e.name))) newChars.push(await charRow(t, e));
     }
@@ -298,6 +307,10 @@ export async function runSeries(slug, cfg, { dryRun, noDeploy, lastRunMs = null 
     const meleeFile = path.join(dir, 'attendance-melee.json');
     writeJSON(meleeFile, byId([...readJSON(meleeFile, []), ...newMelee], 'eventId'));
   }
+  if (newSide.length) {
+    const sideFile = path.join(dir, 'attendance-side.json');
+    writeJSON(sideFile, byId([...readJSON(sideFile, []), ...newSide], 'eventId'));
+  }
   if (newOffweekTournaments.length || offweekDirty) {
     writeJSON(path.join(dir, 'offweek-tournaments.json'), byId([...offweekTournaments, ...newOffweekTournaments], 'id').sort((a, b) => a.startAt - b.startAt));
     writeJSON(path.join(dir, 'attendance-offweek.json'), byId([...offweekAttendance, ...newOffweekAttendance], 'tournamentId'));
@@ -320,6 +333,12 @@ export async function runSeries(slug, cfg, { dryRun, noDeploy, lastRunMs = null 
     api: { getEvents, getTop8, getSetResults, getEntrants },
     refreshIds: new Set([...newTourEvents, ...newOffweekTournaments, ...(oneOffs?.nights ?? []), ...(melees?.nights ?? [])].filter((t) => t.startAt >= cutoff).map((t) => String(t.id))),
   });
+
+  for (const game of cfg.extraGames ?? []) {
+    // a finished bracket doesn't change, so only the last week's nights get asked again, not the 45 days smash gets
+    const { checked, brackets } = await scrapeExtraGame(dir, game, { recheckDays: 7 });
+    console.log(`[${slug}] ${game.name}: ${checked} checked, ${brackets} saved`);
+  }
 
   // the build runs the data checks too
   console.log(`[${slug}] rebuild: node ${cfg.build}`);
@@ -363,6 +382,18 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     } catch (err) {
       console.error(`[${slug}] refresh failed, trying again next tick:`, err);
       process.exitCode = 1;
+    }
+  }
+  // who's new since the last run. each only asks about what it doesn't know yet, or a location over a month old, so most
+  // runs cost a few requests. a failure just leaves the merges and the map one run behind
+  if (ran && !dryRun && !deployOnly) {
+    try {
+      await backfillSlugs();
+      await backfillLocations();
+      await backfillOrganizers();
+      await backfillNoShows();
+    } catch (err) {
+      console.error('[players] lookups failed, trying again next run:', err);
     }
   }
   // the hub bundle reads the rebuilt series data, so it rebuilds with them, and deploys with the rest once

@@ -194,7 +194,7 @@ function doublesTeams(rows) {
 }
 
 // existing rows must be dated; the caller chooses which views and nights join this list
-function doublesAttendance(rows, otherRows = [], { folded = new Map(), dayOf = dateOf } = {}) {
+function doublesAttendance(rows, otherRows = [], { folded = new Map(), dayOf = dateOf, leaveOut = new Map() } = {}) {
   const nights = new Map();
   for (const row of [...otherRows, ...rows.filter((r) => r.entrants?.length)]) {
     const date = row.startAt == null ? null : dayOf(row.startAt);
@@ -209,7 +209,7 @@ function doublesAttendance(rows, otherRows = [], { folded = new Map(), dayOf = d
     }
     for (const entrant of row.entrants ?? []) for (const p of canonicalPlayers(entrant.players, folded)) {
       const id = p.id ?? `name:${p.tag}`;
-      if (night.people.has(id)) continue;
+      if (night.people.has(id) || leaveOut.get(id)?.has(date)) continue;
       night.people.add(id);
       night.entrants.push({ name: p.tag ?? p.id, players: [p] });
     }
@@ -248,7 +248,7 @@ function doublesTables(rows) {
     partners.set(p.id, record);
   }
   const credited = [...partners.values()].sort((a, b) => b.wins.length - a.wins.length || String(a.tag).localeCompare(String(b.tag))).map((p) => `<tr><td>${esc(p.tag)}</td><td>${p.wins.length}</td><td>${p.wins.map((r) => result(r, `${dated(r)} · ${r.winners[0].name}`)).join('<br>')}</td></tr>`).join('');
-  return scrollTable('<th>Date</th><th class="tx">Tournament</th><th class="tx">Event</th><th class="tx">Winning team</th><th class="wr">Saved placements (top 8)</th><th class="lo">Recorded sets</th>', events)
+  return scrollTable('<th>Date</th><th class="tx">Tournament</th><th class="lo">Event</th><th class="tx">Winning team</th><th class="lo">Saved placements (top 8)</th><th class="lo">Recorded sets</th>', events)
     + (teams ? '<h4>Team wins and set records</h4>' + scrollTable('<th class="tx">Team</th><th>Team wins</th><th class="lo">Events recorded</th><th>Set W–L</th><th class="lo">Recorded sets</th><th class="wr">Sources</th>', teams) : '')
     + (credited ? '<h4>Doubles wins by partner</h4>' + scrollTable('<th class="tx">Player</th><th>Doubles wins</th><th class="wr">Winning teams / sources</th>', credited) : '');
 }
@@ -256,8 +256,8 @@ function doublesTables(rows) {
 function doublesCard(rows) {
   const games = ['Ultimate', 'Melee'].map((game) => [game, rows.filter((r) => r.game === game)]).filter(([, list]) => list.length);
   return card('doubles', 'Doubles',
-    '<p>Doubles results are separate from singles. Wins belong to the team, not to either player’s singles record. A new partner is a different team.</p>'
-    + '<p>Only saved standings and sets appear below. A listed event or entrant count does not prove a bracket was played. Team set records exclude DQs; recorded set counts include them. Teams without both player IDs are shown in placements but are not merged into team records.</p>'
+    '<p>Doubles stays separate from singles. A win goes to the team and not to either player’s singles record, and a new partner counts as a new team.</p>'
+    + '<p>Only brackets with saved results show up here, since a bracket being listed on start.gg doesn’t mean it actually ran. Team records leave out DQs, but the set counts include them. A team missing one of its players still shows in placements, but doesn’t get a team record.</p>'
     + (games.length ? games.map(([game, list]) => `<h3>${game} doubles</h3>${doublesTables(list)}`).join('') : '<p>No saved doubles events listed.</p>'));
 }
 

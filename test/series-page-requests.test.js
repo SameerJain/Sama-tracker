@@ -16,16 +16,20 @@ const popups = (page) => {
   }
   return info;
 };
+// the people on a player popup, after its note and sums
+const everyoneIn = (items) => items.slice(items.indexOf('<b>Everyone</b>') + 1);
 
 test('character coverage uses scored games and completed sets as explicit denominators', () => {
   const sets = Array.from({ length: 15 }, (_, i) => ({ id: i + 1, wScore: 2, lScore: i < 10 ? 1 : 0 }));
   const games = [1, 1, 1, 2, 2, 2, 3, 3].map((setId) => ({ setId, wChar: 'Fox', lChar: 'Mario' }));
   const coverage = characterCoverage([{ sets, games }]);
   assert.equal(coverage.gamePercent, 20);
-  assert.equal(coverage.setPercent, 20);
+  // only sets 1 and 2 had all three games reported
+  assert.equal(coverage.setPercent, 2 / 15 * 100);
   const note = coverageNote(coverage);
   assert.match(note, /20\.0%.*8 of 40 scored games/);
-  assert.match(note, /20\.0%.*3 of 15 sets/);
+  assert.match(note, /13\.3%.*Only 2 of 15 sets have both characters reported for every game/);
+  assert.match(note, /Character reporting is VERY THIN/);
   assert.match(coverageNote(characterCoverage([])), /Game coverage: unavailable/);
 });
 
@@ -100,7 +104,7 @@ test('every number on by-the-numbers opens what it counts, and how it adds up', 
   for (const [label, { key }] of Object.entries(tiles)) assert.match(info[key]?.items?.[0] ?? '', /^<small>.+<\/small>$/, label);
   const popup = (label) => info[tiles[label].key];
   // each of these says how its number breaks down, and the parts add up to it
-  for (const label of ['Events held', 'Brackets run', 'Sets played', 'Games played', 'Unique lifetime players']) {
+  for (const label of ['Events held', 'Brackets run', 'Sets played', 'Games played']) {
     const parts = popup(label).items[0].match(/([\d,]+) from on and off weeks, ([\d,]+) more from Melee-only events and ([\d,]+) more from Misc\. Events\./);
     assert.ok(parts, label);
     assert.equal(parts.slice(1).reduce((sum, part) => sum + Number(part.replace(/,/g, '')), 0), tiles[label].value, label);
@@ -122,7 +126,86 @@ test('every number on by-the-numbers opens what it counts, and how it adds up', 
   assert.equal(years.length, tiles['School years'].value);
   assert.equal(years.reduce((sum, line) => sum + Number(line.match(/· (\d+) event/)[1]), 0), tiles['Events held'].value);
   // someone only at a Melee-only event or a Misc. Event still has their events behind them
-  assert.ok(popup('Unique lifetime players').items.slice(1).every((item) => info[item.match(/data-k="([^"]+)"/)[1]]?.links.length));
+  const players = popup('Unique lifetime players').items;
+  assert.ok(everyoneIn(players).every((item) => info[item.match(/data-k="([^"]+)"/)[1]]?.links.length));
+  // every list of sums on it ends on the number on the tile, and its rows add up to it
+  const lists = players.filter((item) => item.includes('class="sumlist"'));
+  assert.equal(lists.length, 3);
+  for (const list of lists) {
+    const values = [...list.matchAll(/<td>([^<]+)<\/td><td>([^<]+)<\/td>/g)].map((m) => [m[1], Number(m[2].replace(/[^\d]/g, ''))]);
+    const total = values.pop()[1];
+    assert.equal(total, tiles['Unique lifetime players'].value);
+    assert.equal(values.reduce((sum, [label, value]) => sum + (label.startsWith('−') ? -value : value), 0), total, list);
+  }
+});
+
+test('the sums on a player popup add up on every view, and a view with one game skips that list', () => {
+  for (const file of ['monday-night-smashball/index.html', 'monday-night-smashball/melee.html', 'ub-smash-royale/on-weeks.html', 'ub-smash-royale/royale.html', 'ub-smash-royale/online.html', 'ub-smash-royale/melee.html']) {
+    const info = popups(html(file));
+    const items = info['metric:players'].items;
+    const lists = items.filter((item) => item.includes('class="sumlist"'));
+    if (file.endsWith('melee.html')) assert.ok(!lists.some((item) => item.startsWith('<b>By game')), file);
+    for (const list of lists) {
+      const values = [...list.matchAll(/<td>([^<]+)<\/td><td>([^<]+)<\/td>/g)].map((m) => [m[1], Number(m[2].replace(/[^\d]/g, ''))]);
+      const total = values.pop()[1];
+      assert.equal(total, everyoneIn(items).length, file);
+      assert.equal(values.reduce((sum, [label, value]) => sum + (label.startsWith('−') ? -value : value), 0), total, file);
+    }
+  }
+});
+
+test('only someone whose one trace is a DQ leaves the player count, on the page as well as the tile', () => {
+  const page = html('ub-smash-royale/index.html');
+  const start = page.indexOf('id="attended-tbl"');
+  const table = page.slice(start, page.indexOf('</table>', start));
+  const listed = (name) => table.includes(`>${name}<`);
+  // nothing but DQs across 3 nights
+  assert.ok(!listed('Mossy'));
+  // only DQs too, but a winner of a bracket, and kept for that
+  assert.ok(listed('Prismech'));
+  // DQed on one account and played on another
+  assert.ok(listed('Tibarn'));
+  const players = popups(page)['metric:players'].items;
+  assert.ok(players.some((item) => /signed up but only ever got DQed<\/td><td>\d+/.test(item)));
+});
+
+test('nobody\'s singles events pass their total events, now that a DQ-only night counts for neither', () => {
+  const cells = (page, id) => {
+    const start = page.indexOf(`id="${id}"`);
+    return page.slice(start, page.indexOf('</table>', start)).split('<tr').slice(2).map((row) => row.split('</td>').map((cell) => cell.replace(/<[^>]+>/g, '').replace(/^[^>]*>/, '').trim()));
+  };
+  for (const file of ['monday-night-smashball/index.html', 'ub-smash-royale/index.html', 'ub-smash-royale/royale.html']) {
+    const page = html(file);
+    const events = new Map(cells(page, 'attended-tbl').map((row) => [row[1], Number(row[2])]));
+    const rows = cells(page, 'form-tbl');
+    assert.ok(rows.length > 0, file);
+    for (const row of rows) assert.ok(Number(row[2]) <= events.get(row[1]), `${file}: ${row[1]} has ${row[2]} singles events and ${events.get(row[1])} in all`);
+  }
+});
+
+test('a melee page goes by melee brackets, never the ultimate one the same night', () => {
+  const page = html('monday-night-smashball/melee.html');
+  const nights = JSON.parse(readFileSync('research_notes/monday-night-smashball/tournaments-events.json', 'utf8'));
+  const start = page.indexOf('id="all-tbl"');
+  const rows = page.slice(start, page.indexOf('</table>', start)).split('<tr>').slice(2);
+  assert.ok(rows.length > 0);
+  for (const row of rows) {
+    const slug = row.match(/href="https:\/\/www\.start\.gg\/([^"]+)"/)[1];
+    const shown = row.split('</td><td')[3].replace(/^[^>]*>/, '').replace(/<[^>]+>/g, '');
+    const brackets = nights.find((t) => t.slug === slug).events.filter((e) => e.videogame?.id === 1);
+    assert.ok(brackets.some((e) => String(e.numEntrants) === shown), `${slug}: ${shown}`);
+  }
+});
+
+test('a night reads the date it happened in Buffalo, whatever the time in utc', () => {
+  // UB runs on wednesdays and Monday Night SmashBall on mondays, evenings included
+  for (const [file, weekdays] of [['monday-night-smashball/index.html', [1]], ['ub-smash-royale/royale-on-weeks.html', [3, 5]]]) {
+    const page = html(file);
+    const start = page.indexOf('id="all-tbl"');
+    const dates = [...page.slice(start, page.indexOf('</table>', start)).matchAll(/<tr><td><b>(\d{4})<\/b>(-\d\d-\d\d)<\/td>/g)].map((m) => m[1] + m[2]);
+    assert.ok(dates.length > 0, file);
+    for (const date of dates) assert.ok(weekdays.includes(new Date(`${date}T12:00:00Z`).getUTCDay()), `${file}: ${date}`);
+  }
 });
 
 test('shared overview and top-8 result cells have source lists, and character popups name actual players', () => {
@@ -138,10 +221,10 @@ test('shared overview and top-8 result cells have source lists, and character po
     const players = info['metric:players'].items;
     // why the count is a guess comes first, above the long list
     assert.match(players[0], /The player count is a best guess/, file);
-    assert.ok(players.slice(1).every((item) => /data-k="(?:all-)?e:/.test(item)), file);
+    assert.ok(everyoneIn(players).every((item) => /data-k="(?:all-)?e:/.test(item)), file);
     // the list is as long as the number on the tile
-    const tiles = Object.fromEntries([...page.slice(page.indexOf('class="viewtiles"')).matchAll(/data-k="([^"]+)"><span>[^<]+<\/span><b>([^<]*)<\/b>/g)].map((m) => [m[1], m[2]]));
-    assert.equal(players.length - 1, Number(tiles['metric:players'].replace(/[^\d]/g, '')), file);
+    const tiles = Object.fromEntries([...page.slice(page.indexOf('class="viewtiles')).matchAll(/data-k="([^"]+)"><span>[^<]+<\/span><b>([^<]*)<\/b>/g)].map((m) => [m[1], m[2]]));
+    assert.equal(everyoneIn(players).length, Number(tiles['metric:players'].replace(/[^\d]/g, '')), file);
     const top8 = Object.values(info).find((r) => /top 8/.test(r.title) && r.links?.length);
     assert.ok(top8?.links.every((l) => l.u.startsWith('https://www.start.gg/')), file);
     const characters = Object.entries(info).filter(([key]) => key.startsWith('c:'));
@@ -173,9 +256,11 @@ test('each year\'s champion cells open who won and which tournaments', () => {
     assert.ok(tops.length > 0, file);
     for (const [, year, tag, wins] of tops) {
       const entry = info[`top:${prefix}${year}`];
-      // the popup is the same person and count the cell names, ties included
-      assert.equal(entry.links.length, Number(wins), `${file} ${year}`);
-      assert.ok(entry.title.startsWith(tag.replaceAll('&amp;', '&')), `${file} ${year}: ${entry.title}`);
+      // the popup is the same people and count the cell names, everyone level when it's a tie
+      const people = new Set(entry.links.map((link) => link.g ?? tag));
+      assert.equal(entry.links.length, Number(wins) * people.size, `${file} ${year}`);
+      if (people.size === 1) assert.ok(entry.title.startsWith(tag.replaceAll('&amp;', '&')), `${file} ${year}: ${entry.title}`);
+      else assert.match(entry.title, new RegExp(`^${people.size} players tied · ${wins} tournament wins? each in `), `${file} ${year}`);
     }
   }
 });

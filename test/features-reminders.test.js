@@ -68,7 +68,8 @@ test('/status shows when the latest version was deployed, and a local run shows 
   const lines = (more) => embeds.status({ ...info, ...more }).data.description.split('\n');
   assert.deepEqual(lines({ host: null, deployedAt: 90 }).slice(0, 2), ['**Started:** <t:100:R>', '**Latest version deployed:** <t:90:R>']);
   assert.deepEqual(lines({ host: 'DESKTOP-1', deployedAt: null }).slice(0, 2), ['**Started:** <t:100:R> on DESKTOP-1', '**Last set check:** <t:200:R>']);
-  assert.equal(lines({}).at(-1), '-# [GitHub](https://github.com/SameerJain/Sama-tracker)');
+  // the repo is private, so a link to it would only show people a 404
+  assert.doesNotMatch(lines({}).join('\n'), /github\.com/);
 });
 
 test('/help is one short card by default, and verbose lists every command', () => {

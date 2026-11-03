@@ -18,7 +18,7 @@ test('UB offers an off-weeks-only view for all events, offline events and Royale
     assert.ok(view, file);
     assert.deepEqual({ events: view.events, nights: view.nights, where: view.where }, { events, nights, where });
     assert.match(view.note, /Every card counts/);
-    assert.match(view.note, /winners, characters, matchups and most played H2Hs/);
+    assert.match(view.note, /Every card counts just these/);
     assert.match(view.listNote, /off week/);
   }
 });

@@ -11,11 +11,11 @@ export const VIEWER = {
       { label: 'Smash 4', cls: 's', re: 'smash 4' },
     ],
     allWinners: ['ultimate'],
-    allNote: 'Every tournament analyzed, with a link to its start.gg page. Click any header to sort.',
-    meleeNote: 'Melee brackets rarely report per-game characters on start.gg, so there is no character table here, only standings.',
-    sidesNote: "Everything that isn't Ultimate or Melee singles. Street Fighter 6 brackets (50 of them) aren't covered here, since this is Smash only.",
+    allNote: 'Every tournament, with a link to its start.gg page. Click any header to sort.',
+    meleeNote: 'Melee brackets hardly ever report characters on start.gg, so there\'s no character table here, just standings.',
+    sidesNote: "Everything that isn't Ultimate or Melee singles. Street Fighter 6 has its own page.",
     about: [
-      'Every number here comes from start.gg, and only start.gg: Monday Night SmashBall, a Buffalo local at Heart of the Game, from series #1 to today.',
+      'Every number here comes from start.gg. This is Monday Night SmashBall, a Buffalo local at Heart of the Game, from #1 to today.',
     ],
     viewAxes: {
       events: {
@@ -23,18 +23,24 @@ export const VIEWER = {
         options: {
           ultimate: { label: 'Ultimate' },
           melee: { label: 'Melee' },
+          sf6: { label: 'Street Fighter 6' },
         },
       },
     },
     views: [
       {
         file: 'index.html', events: 'ultimate',
-        note: 'Every Monday Night SmashBall, Ultimate brackets only. Every card counts just these. Melee has its own page.',
+        note: 'Every Monday Night SmashBall. Winners, characters and head-to-heads are Ultimate only. Events, players, attendance and the sets total count the whole night, Melee included. Melee and Street Fighter 6 have their own pages.',
       },
       {
         file: 'melee.html', events: 'melee',
         note: 'Only the Melee brackets at Monday Night SmashBall. Every card counts Melee only.',
         listNote: 'Every night with a Melee bracket, with a link to its start.gg page. Click any header to sort.',
+      },
+      {
+        file: 'sf6.html', events: 'sf6',
+        note: 'Only the Street Fighter 6 brackets at Monday Night SmashBall that have sets on start.gg. Every card counts Street Fighter 6 only.',
+        listNote: 'Every night with a Street Fighter 6 bracket that was played, with a link to its start.gg page. Click any header to sort.',
       },
     ],
     readme: (c) => `# Monday Night SmashBall @ Heart of the Game: Ultimate stats
@@ -45,21 +51,25 @@ Charts are static SVGs in \`images/\`, raw numbers in \`data/\` (JSON + CSV).
 ## What's inside
 
 - ${c.events} events at the Buffalo local, Heart of the Game, 85 S Rossler Ave, Buffalo, NY (series numbers 1–${c.highest(/smashball (\d+)/i)}).
-  The Ultimate | Melee toggle at the top switches the whole page between games:
-  \`index.html\` is Ultimate brackets only, \`melee.html\` is Melee brackets only.
+  The Ultimate | Melee | Street Fighter 6 toggle at the top switches the whole page between games:
+  \`index.html\` has Ultimate results, with the whole night in its events, players, attendance and sets total.
+  \`melee.html\` is Melee brackets only.
 - Largest Attendance: ${c.top.name}, ${c.top.attendees} attendees, ${c.top.date}.
 - Ultimate only: ${c.ultEvents} Ultimate Singles events, ${c.totalSets.toLocaleString('en-US')} sets, ${c.totalGames.toLocaleString('en-US')} games with
   reported characters, ${c.charCount} distinct characters. Plus Melee brackets from ${c.meleeEvents} events, with their own page.
 - Winners merged by start.gg player id across alias/sponsor changes. Singles and doubles wins
   stay separate; each partner gets credit for a doubles win.
-  Events-attended ranking from full Ultimate and Melee entrant lists, one per player per event
+  Events-attended ranking from full Ultimate, side bracket and Melee entrant lists, one per player per event
   (Unique lifetime players: ~${c.enteredCount.toLocaleString('en-US')}, a best guess).
 - Known multiple accounts share the same identity mapping as UB Smash and the hub, and
-  guests with the same name count as one person.
+  guests with the same name count as one person. A night someone only got DQed on doesn't count for them, unless they
+  made a top 8 that night, and someone with nothing but those isn't counted.
   Attendance counts a person once per date, with no attendance tiers. Character
   cards show reporting percentages with counts and denominators. The character
-  timeline has searchable roster selections and a user-set display cap.
+  timeline lets you pick up to 5 characters at once.
 - The attendance chart shows every event by default, with an optional Play and speed control, and numbers that build up as it plays.
+- The player map on every page shows totals per place, from the locations people put on their start.gg profile. A city with
+  fewer than 3 people counts toward its region or state, and no per-player location is saved in this repo or on the pages.
 - Page also has most played H2Hs from every singles set (a checkbox narrows them
   to sets with characters reported), top-8 consistency, notable upsets and
   upsets, year-over-year retention, seasonality, character
@@ -139,17 +149,17 @@ events, standings, character games).
     allWinners: ['ultimate', 'redemption'],
     meleePage: true,
     allNote: 'Every tournament in this view, with a link to its start.gg page. Click any header to sort.',
-    viewHelp: 'Source: start.gg only. On weeks are the more legit tournaments: the traditional competitive 1v1 ranked events, today\'s Smash Royales. Off weeks are the fun events in between, with extra modes like doubles, squad strike and randoms.',
+    viewHelp: 'Everything here is from start.gg. On weeks are the more legit tournaments, the regular competitive 1v1 ranked events, like today\'s Smash Royales. Off weeks are the fun events in between, with stuff like doubles, squad strike and randoms.',
     about: [
-      'Every number on this page comes from start.gg, and only start.gg. UB has been running Smash events in some capacity, on and off, since the release of the original Smash 64 in 1999, long before start.gg existed, so this is the start.gg era only, not the full club history. The count starts at UB Smash Ultimate Singles Fall 2019 #6 on 2019-10-30, the first UB event on start.gg.',
-      'New events are checked every 2 days. A Royale name is an on week; a recognized club-event name is an off week; a Melee-only event goes to Melee. Other UB events go to Misc. Events. Who organized an event does not decide its category.',
+      'Every number on this page comes from start.gg. UB has been running Smash on and off since the original Smash 64 came out in 1999, long before start.gg existed, so this only covers the start.gg years and not the whole history of the club. It starts at UB Smash Ultimate Singles Fall 2019 #6 on 2019-10-30, the first UB event on start.gg.',
+      'New events get added every 2 days. If it has Royale in the name it\'s an on week, and if it\'s named like a club event it\'s an off week. Melee-only events go to Melee and any other UB event goes to Misc. Events. It doesn\'t matter who ran it.',
     ],
     viewAxes: {
       events: {
         label: 'Events',
         options: {
           all: { label: 'All of UB Smash', hint: 'since 2019' },
-          royale: { label: 'Smash Royale', hint: 'since fall 2023' },
+          royale: { label: 'Smash Royale Series', hint: 'since fall 2023' },
           melee: { label: 'Melee' },
           oneoffs: { label: 'Misc. Events' },
           nasb: { label: 'NASB' },
@@ -175,33 +185,33 @@ events, standings, character games).
     views: [
       {
         file: 'index.html', events: 'all', nights: 'both', where: 'both', numbers: true,
-        note: 'The numbers here count every UB tournament once: on and off weeks, Melee-only events and Misc. Events. The cards below count on and off weeks, before and after the rebrand and consolidation into Smash Royale: winners, characters, matchups and most played H2Hs too. Melee and Misc. Events have their own pages.',
-        listNote: 'Every on-week and off-week event, with a link to its start.gg page and its own attendance. Click any header to sort. An off week\'s winner is its main bracket\'s, with the format beside it.',
+        note: 'The numbers up top count every UB tournament once, including Melee-only events and Misc. Events. The cards below count on and off weeks, from before and after the club became the Smash Royale Series. Melee and Misc. Events have their own pages.',
+        listNote: 'Every on-week and off-week event, with a link to its start.gg page and its own attendance. Click any header to sort. For an off week, the winner is from its main bracket, with the format next to it.',
       },
       {
         file: 'on-weeks.html', events: 'all', nights: 'on', where: 'both',
-        note: 'Only the regular numbered events, before and after the rebrand and consolidation into Smash Royale. Every card counts just these.',
+        note: 'Only the regular numbered events, from before and after the club became the Smash Royale Series. Every card counts just these.',
         listNote: 'Every on week, with a link to its start.gg page. Click any header to sort.',
       },
       {
         file: 'off-weeks.html', events: 'all', nights: 'off', where: 'both',
-        note: 'Only off-week club events, before and after the rebrand and consolidation into Smash Royale. Every card counts just these: winners, characters, matchups and most played H2Hs too. Singles and doubles wins stay separate.',
-        listNote: 'Every off week, with a link to its start.gg page and its main bracket\'s winner, with the format beside it. Click any header to sort.',
+        note: 'Only off-week club events, from before and after the club became the Smash Royale Series. Every card counts just these. Singles and doubles wins stay separate.',
+        listNote: 'Every off week, with a link to its start.gg page and the winner of its main bracket, with the format next to it. Click any header to sort.',
       },
       {
         file: 'offline.html', events: 'all', nights: 'both', where: 'offline',
-        note: 'Every tournament played in person, on and off weeks, before and after the rebrand and consolidation into Smash Royale. Every card counts just these.',
-        listNote: 'Every in-person tournament, with a link to its start.gg page. Click any header to sort. An off week\'s winner is its main bracket\'s, with the format beside it.',
+        note: 'Every tournament played in person, on and off weeks, from before and after the club became the Smash Royale Series. Every card counts just these.',
+        listNote: 'Every in-person tournament, with a link to its start.gg page. Click any header to sort. For an off week, the winner is from its main bracket, with the format next to it.',
       },
       {
         file: 'offline-on-weeks.html', events: 'all', nights: 'on', where: 'offline',
-        note: 'Only the regular numbered events played in person, before and after the rebrand and consolidation into Smash Royale. Every card counts just these.',
+        note: 'Only the regular numbered events played in person, from before and after the club became the Smash Royale Series. Every card counts just these.',
         listNote: 'Every in-person on week, with a link to its start.gg page. Click any header to sort.',
       },
       {
         file: 'offline-off-weeks.html', events: 'all', nights: 'off', where: 'offline',
-        note: 'Only off-week club events played in person, before and after the rebrand and consolidation into Smash Royale. Every card counts just these: winners, characters, matchups and most played H2Hs too. Singles and doubles wins stay separate.',
-        listNote: 'Every in-person off week, with a link to its start.gg page and its main bracket\'s winner, with the format beside it. Click any header to sort.',
+        note: 'Only off-week club events played in person, from before and after the club became the Smash Royale Series. Every card counts just these. Singles and doubles wins stay separate.',
+        listNote: 'Every in-person off week, with a link to its start.gg page and the winner of its main bracket, with the format next to it. Click any header to sort.',
       },
       {
         file: 'online.html', events: 'all', where: 'online',
@@ -210,31 +220,31 @@ events, standings, character games).
       },
       {
         file: 'royale.html', events: 'royale', nights: 'both',
-        note: 'Since the rebrand and consolidation, on and off weeks together. Every card counts all of them: winners, characters, matchups and most played H2Hs too.',
-        listNote: 'Every tournament since the rebrand and consolidation, with a link to its start.gg page. Click any header to sort. An off week\'s winner is its main bracket\'s, with the format beside it.',
+        note: 'Since the club became the Smash Royale Series, on and off weeks together. Every card counts all of them.',
+        listNote: 'Every tournament since the Smash Royale Series started, with a link to its start.gg page. Click any header to sort. For an off week, the winner is from its main bracket, with the format next to it.',
       },
       {
         file: 'royale-on-weeks.html', events: 'royale', nights: 'on',
-        note: 'Just the numbered Smash Royales, since the rebrand and consolidation.',
+        note: 'Just the numbered Smash Royales.',
         listNote: 'Every numbered Smash Royale, with a link to its start.gg page. Click any header to sort.',
       },
       {
         file: 'royale-off-weeks.html', events: 'royale', nights: 'off', everyEvent: false,
-        note: 'Only off-week club events since the rebrand and consolidation into Smash Royale. Every card counts just these: winners, characters, matchups and most played H2Hs too. Singles and doubles wins stay separate.',
-        listNote: 'Every off week since the rebrand and consolidation, with a link to its start.gg page and its main bracket\'s winner, with the format beside it. Click any header to sort.',
+        note: 'Only off-week club events since the club became the Smash Royale Series. Every card counts just these. Singles and doubles wins stay separate.',
+        listNote: 'Every off week since the Smash Royale Series started, with a link to its start.gg page and the winner of its main bracket, with the format next to it. Click any header to sort.',
       },
       {
         file: 'melee.html', events: 'melee',
-        note: 'Every Melee bracket at UB on start.gg: UB Playing Melee, Midweek Melee at UB and the Melee brackets at Smash Royale. Every card counts Melee only.',
+        note: 'Every Melee bracket at UB on start.gg: UB Playing Melee, Midweek Melee at UB and the Melee brackets in the Smash Royale Series. Every card counts Melee only.',
         listNote: 'Every UB Melee tournament, with a link to its start.gg page. Click any header to sort. At a Smash Royale the attendance is the Melee bracket\'s entrants.',
       },
       {
         file: 'one-offs.html', events: 'oneoffs',
-        note: 'One-off tournaments other groups ran at UB, including SGA, UBCon and other student-group events. They are neither on weeks nor off weeks. No attendance charts are shown here.',
+        note: 'One-off tournaments other groups ran at UB, like SGA, UBCon and other student groups. They aren\'t on weeks or off weeks, and there are no attendance charts here.',
         about: [
-          'Source: start.gg only. This page includes the saved casual Ultimate tournaments at UB.',
-          'The tournament tables cover SGA events, UBCon, Lambda Theta Phi, UB Esports Welcome Week and the joint student-group tournament. A listing alone does not mean a bracket was played.',
-          'These casual tournaments do not join the competitive Ultimate or Melee views. Attendance charts are omitted on this page.',
+          'Everything here comes from start.gg. This page has the saved casual Ultimate tournaments at UB.',
+          'The tournament tables cover SGA events, UBCon, Lambda Theta Phi, UB Esports Welcome Week and the joint student-group tournament. A bracket being listed doesn\'t mean it actually ran.',
+          'These casual tournaments don\'t count toward the competitive Ultimate or Melee views, and there are no attendance charts here.',
         ],
         listNote: 'Every one-off, with a link to its start.gg page. Click any header to sort.',
       },
@@ -242,8 +252,8 @@ events, standings, character games).
         file: 'nasb.html', events: 'nasb',
         note: 'Only the Nickelodeon All-Star Brawl side brackets from UB club nights. Every number here counts just these, and none of them count toward Ultimate or Melee.',
         about: [
-          'Saved Nickelodeon All-Star Brawl (NASB) side brackets from UB club nights on start.gg. NASB brackets never count toward Ultimate or Melee stats.',
-          'A listing alone does not mean a bracket was played. Entrant counts are saved listings, not attendance.',
+          'The Nickelodeon All-Star Brawl (NASB) side brackets from UB club nights on start.gg. They never count toward Ultimate or Melee stats.',
+          'A bracket being listed doesn\'t mean it actually ran, and entrant counts are sign-ups, not who showed up.',
         ],
       },
     ],
@@ -260,7 +270,7 @@ events, standings, character games).
       { name: 'UB Smash Club', season: 'Fall 2021', re: /ub smash club/i, from: '2021-08-01', to: '2022-01-01' },
       { name: 'UB Smash Club', season: 'Spring 2022', re: /ub smash club/i, from: '2022-01-01', to: '2022-08-01' },
       { name: 'UB Smash Club', season: '2022 to 2023', re: /ub smash club/i, from: '2022-08-01', to: '2023-08-01' },
-      { name: 'Smash Royale', season: 'Since fall 2023', re: /smash royale #\d+/i },
+      { name: 'Smash Royale Series', season: 'Since fall 2023', re: /smash royale #\d+/i },
       { name: 'UB Playing Melee', season: '2023 to 2024', re: /ub playing melee/i },
       { name: 'Melee @ UB Smash Club', season: '2025', re: /melee @ ub/i },
       { name: 'Midweek Melee at UB', season: 'Since fall 2025', re: /midweek melee/i },
@@ -285,7 +295,7 @@ Charts are static SVGs in \`images/\`, raw numbers in \`data/\` (JSON + CSV).
     Melee-only events are on the Melee page instead.
   - \`on-weeks.html\`: the same, only the regular numbered events.
   - \`off-weeks.html\`: the same, only off-week club events.
-  - \`royale.html\`: the nights since the fall 2023 rebrand and consolidation into Smash Royale, on
+  - \`royale.html\`: the nights since the fall 2023 rebrand and consolidation into the Smash Royale Series, on
     and off weeks together. These are the numbers below.
   - \`royale-on-weeks.html\`: just the numbered Royales.
   - \`royale-off-weeks.html\`: just the off-week club events since the rebrand and consolidation.
@@ -315,21 +325,23 @@ Charts are static SVGs in \`images/\`, raw numbers in \`data/\` (JSON + CSV).
   research folder lists every event and why.
 - Largest Attendance: ${c.top.name}, ${c.top.attendees} attendees, ${c.top.date}.
 - Winners merged by start.gg player id across alias/sponsor changes.
-- Events-attended ranking from full Ultimate and Melee entrant lists plus the
+- Events-attended ranking from full Ultimate, side bracket and Melee entrant lists plus the
   off-week brackets, once per person per date (Unique lifetime players: ~${c.enteredCount.toLocaleString('en-US')}, a best guess).
   Two tournaments on one date share a night. Aliases merge by player id, saved
-  profile links or the confirmed guest ids in \`series/player-aliases.json\`. Guests with the
+  profile links or the confirmed ids in \`series/player-aliases.json\`. Guests with the
   same name count as one person, joined to a start.gg account with that name if there is one.
-  Two real accounts with one name stay separate, since they could be two people.
+  A night someone only got DQed on doesn't count for them, unless they made a top 8 that night, and someone with nothing but those isn't counted.
+  Two real accounts with one name stay separate unless a check of their start.gg sets says they're one person.
 - Character cards, matchups and character history show the percentage and counts
   of scored games with both characters reported, and the percentage of sets with
-  at least one reported character game. Unscored games stay outside the game total.
-  The over-time chart offers the full Ultimate roster, searchable selections and
-  a display cap from one character to the whole roster.
-- First tournament wins exclude redemption brackets, including their win totals.
+  both characters reported for every game. Unscored games stay outside the game total.
+  The over-time chart lets you pick from the full Ultimate roster, up to 5 characters at once.
+- First tournament wins exclude redemption brackets.
   Timeline playback has a speed control, shows the top 5 winners per game and keeps cumulative
   brackets, nights, Unique lifetime players, recorded sets and games played.
 - The attendance chart shows every event by default, with an optional Play and speed control, and numbers that build up as it plays.
+- The player map on every page shows totals per place, from the locations people put on their start.gg profile. A city with
+  fewer than 3 people counts toward its region or state, and no per-player location is saved in this repo or on the pages.
 - Redemption bracket, another nickname for an amateur bracket, ranked separately (${c.redemptionEvents} events).
 - Page also has most played H2Hs from every singles set (a switch narrows them
   to sets with characters reported), top-8 consistency and

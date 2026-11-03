@@ -18,7 +18,7 @@ Charts are static SVGs in `images/`, raw numbers in `data/` (JSON + CSV).
     Melee-only events are on the Melee page instead.
   - `on-weeks.html`: the same, only the regular numbered events.
   - `off-weeks.html`: the same, only off-week club events.
-  - `royale.html`: the nights since the fall 2023 rebrand and consolidation into Smash Royale, on
+  - `royale.html`: the nights since the fall 2023 rebrand and consolidation into the Smash Royale Series, on
     and off weeks together. These are the numbers below.
   - `royale-on-weeks.html`: just the numbered Royales.
   - `royale-off-weeks.html`: just the off-week club events since the rebrand and consolidation.
@@ -48,22 +48,24 @@ Charts are static SVGs in `images/`, raw numbers in `data/` (JSON + CSV).
   research folder lists every event and why.
 - Largest Attendance: Smash Royale #1 - UB Smash Club, 65 attendees, 2023-09-06.
 - Winners merged by start.gg player id across alias/sponsor changes.
-- Events-attended ranking from full Ultimate and Melee entrant lists plus the
-  off-week brackets, once per person per date (Unique lifetime players: ~347, a best guess).
+- Events-attended ranking from full Ultimate, side bracket and Melee entrant lists plus the
+  off-week brackets, once per person per date (Unique lifetime players: ~330, a best guess).
   Two tournaments on one date share a night. Aliases merge by player id, saved
-  profile links or the confirmed guest ids in `series/player-aliases.json`. Guests with the
+  profile links or the confirmed ids in `series/player-aliases.json`. Guests with the
   same name count as one person, joined to a start.gg account with that name if there is one.
-  Two real accounts with one name stay separate, since they could be two people.
+  A night someone only got DQed on doesn't count for them, unless they made a top 8 that night, and someone with nothing but those isn't counted.
+  Two real accounts with one name stay separate unless a check of their start.gg sets says they're one person.
 - Character cards, matchups and character history show the percentage and counts
   of scored games with both characters reported, and the percentage of sets with
-  at least one reported character game. Unscored games stay outside the game total.
-  The over-time chart offers the full Ultimate roster, searchable selections and
-  a display cap from one character to the whole roster.
-- First tournament wins exclude redemption brackets, including their win totals.
+  both characters reported for every game. Unscored games stay outside the game total.
+  The over-time chart lets you pick from the full Ultimate roster, up to 5 characters at once.
+- First tournament wins exclude redemption brackets.
   Timeline playback has a speed control, shows the top 5 winners per game and keeps cumulative
   brackets, nights, Unique lifetime players, recorded sets and games played.
 - The attendance chart shows every event by default, with an optional Play and speed control, and numbers that build up as it plays.
-- Redemption bracket, another nickname for an amateur bracket, ranked separately (33 events).
+- The player map on every page shows totals per place, from the locations people put on their start.gg profile. A city with
+  fewer than 3 people counts toward its region or state, and no per-player location is saved in this repo or on the pages.
+- Redemption bracket, another nickname for an amateur bracket, ranked separately (35 events).
 - Page also has most played H2Hs from every singles set (a switch narrows them
   to sets with characters reported), top-8 consistency and
   notable upsets, school-year retention, seasonality, character usage
