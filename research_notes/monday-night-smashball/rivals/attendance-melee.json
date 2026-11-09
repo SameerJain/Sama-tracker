@@ -1,0 +1,596 @@
+[
+  {
+    "eventId": 875588,
+    "tournamentId": 529971,
+    "entrants": [
+      {
+        "name": "Stu",
+        "players": [
+          {
+            "id": 3318196,
+            "tag": "Stu"
+          }
+        ]
+      },
+      {
+        "name": "DNY | Scrimblo",
+        "players": [
+          {
+            "id": 2348185,
+            "tag": "Drew"
+          }
+        ]
+      },
+      {
+        "name": "BK_Rib",
+        "players": [
+          {
+            "id": 1442352,
+            "tag": "BK_Rib"
+          }
+        ]
+      },
+      {
+        "name": "ItsOpenMikeNight",
+        "players": [
+          {
+            "id": 1364314,
+            "tag": "ItsOpenMikeNight"
+          }
+        ]
+      },
+      {
+        "name": "LB | DerkDurski",
+        "players": [
+          {
+            "id": 1010035,
+            "tag": "DerkDurski"
+          }
+        ]
+      },
+      {
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "name": "DNY | ManA$S",
+        "players": [
+          {
+            "id": 1082864,
+            "tag": "Mr. BIG BU$INES$"
+          }
+        ]
+      },
+      {
+        "name": "Sled",
+        "players": [
+          {
+            "id": 416407,
+            "tag": "Sled"
+          }
+        ]
+      },
+      {
+        "name": "716 | Interstellar",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "eventId": 883391,
+    "tournamentId": 534246,
+    "entrants": [
+      {
+        "name": "Dagel",
+        "players": [
+          {
+            "id": 179750,
+            "tag": "Dagel"
+          }
+        ]
+      },
+      {
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "name": "LB | DerkDurski",
+        "players": [
+          {
+            "id": 1010035,
+            "tag": "DerkDurski"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "eventId": 891839,
+    "tournamentId": 538899,
+    "entrants": [
+      {
+        "name": "stu",
+        "players": [
+          {
+            "id": 2684986,
+            "tag": "stu"
+          }
+        ]
+      },
+      {
+        "name": "LB | ItsOpenMikeNight",
+        "players": [
+          {
+            "id": 1364314,
+            "tag": "ItsOpenMikeNight"
+          }
+        ]
+      },
+      {
+        "name": "LB | DerkDurski",
+        "players": [
+          {
+            "id": 1010035,
+            "tag": "DerkDurski"
+          }
+        ]
+      },
+      {
+        "name": "Dagel",
+        "players": [
+          {
+            "id": 179750,
+            "tag": "Dagel"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "eventId": 908095,
+    "tournamentId": 547689,
+    "entrants": [
+      {
+        "name": "LB | ItsOpenMikeNight",
+        "players": [
+          {
+            "id": 1364314,
+            "tag": "ItsOpenMikeNight"
+          }
+        ]
+      },
+      {
+        "name": "Liakk",
+        "players": [
+          {
+            "id": 3331431,
+            "tag": "lucipawbz"
+          }
+        ]
+      },
+      {
+        "name": "GLO | sosa wilt chamberlain",
+        "players": [
+          {
+            "id": 257901,
+            "tag": "Heavyy"
+          }
+        ]
+      },
+      {
+        "name": "stu",
+        "players": [
+          {
+            "id": 2684986,
+            "tag": "stu"
+          }
+        ]
+      },
+      {
+        "name": "Crisis",
+        "players": [
+          {
+            "id": 2208017,
+            "tag": "Crisis87"
+          }
+        ]
+      },
+      {
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "name": "LB | DerkDurski",
+        "players": [
+          {
+            "id": 1010035,
+            "tag": "DerkDurski"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "eventId": 915479,
+    "tournamentId": 551789,
+    "entrants": [
+      {
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "name": "BMFD | Tomahawk",
+        "players": [
+          {
+            "id": 424918,
+            "tag": "Mirror Magic"
+          }
+        ]
+      },
+      {
+        "name": "DNY | Scrimblo",
+        "players": [
+          {
+            "id": 2348185,
+            "tag": "Drew"
+          }
+        ]
+      },
+      {
+        "name": "Deron",
+        "players": [
+          {
+            "id": 257901,
+            "tag": "Heavyy"
+          }
+        ]
+      },
+      {
+        "name": "DNY | ManA$S",
+        "players": [
+          {
+            "id": 1082864,
+            "tag": "Mr. BIG BU$INES$"
+          }
+        ]
+      },
+      {
+        "name": "Crisis",
+        "players": [
+          {
+            "id": 2208017,
+            "tag": "Crisis87"
+          }
+        ]
+      },
+      {
+        "name": "LB | DerkDurski",
+        "players": [
+          {
+            "id": 1010035,
+            "tag": "DerkDurski"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "eventId": 923209,
+    "tournamentId": 556166,
+    "entrants": [
+      {
+        "name": "BK_Rib",
+        "players": [
+          {
+            "id": 1442352,
+            "tag": "BK_Rib"
+          }
+        ]
+      },
+      {
+        "name": "BUF | Deron",
+        "players": [
+          {
+            "id": 257901,
+            "tag": "Heavyy"
+          }
+        ]
+      },
+      {
+        "name": "DNY | ManA$S",
+        "players": [
+          {
+            "id": 1082864,
+            "tag": "Mr. BIG BU$INES$"
+          }
+        ]
+      },
+      {
+        "name": "Crisis",
+        "players": [
+          {
+            "id": 2208017,
+            "tag": "Crisis87"
+          }
+        ]
+      },
+      {
+        "name": "LB | DerkDurski",
+        "players": [
+          {
+            "id": 1010035,
+            "tag": "DerkDurski"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "eventId": 930679,
+    "tournamentId": 560617,
+    "entrants": [
+      {
+        "name": "Crisis",
+        "players": [
+          {
+            "id": 2208017,
+            "tag": "Crisis87"
+          }
+        ]
+      },
+      {
+        "name": "Dagel",
+        "players": [
+          {
+            "id": 179750,
+            "tag": "Dagel"
+          }
+        ]
+      },
+      {
+        "name": "BUF | Deron",
+        "players": [
+          {
+            "id": 257901,
+            "tag": "Heavyy"
+          }
+        ]
+      },
+      {
+        "name": "BMFD | Tomahawk",
+        "players": [
+          {
+            "id": 424918,
+            "tag": "Mirror Magic"
+          }
+        ]
+      },
+      {
+        "name": "DNY | ManA$S",
+        "players": [
+          {
+            "id": 1082864,
+            "tag": "Mr. BIG BU$INES$"
+          }
+        ]
+      },
+      {
+        "name": "Phoenix",
+        "players": [
+          {
+            "id": 2354935,
+            "tag": "Phoenix"
+          }
+        ]
+      },
+      {
+        "name": "Slovv",
+        "players": [
+          {
+            "id": 351803,
+            "tag": "Slovv"
+          }
+        ]
+      },
+      {
+        "name": "BK_Rib",
+        "players": [
+          {
+            "id": 1442352,
+            "tag": "BK_Rib"
+          }
+        ]
+      },
+      {
+        "name": "LB | DerkDurski",
+        "players": [
+          {
+            "id": 1010035,
+            "tag": "DerkDurski"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "eventId": 942012,
+    "tournamentId": 566812,
+    "entrants": [
+      {
+        "name": "BUF | Deron",
+        "players": [
+          {
+            "id": 257901,
+            "tag": "Heavyy"
+          }
+        ]
+      },
+      {
+        "name": "DNY | ManA$S",
+        "players": [
+          {
+            "id": 1082864,
+            "tag": "Mr. BIG BU$INES$"
+          }
+        ]
+      },
+      {
+        "name": "Crisis",
+        "players": [
+          {
+            "id": 2208017,
+            "tag": "Crisis87"
+          }
+        ]
+      },
+      {
+        "name": "Phoenix",
+        "players": [
+          {
+            "id": 2354935,
+            "tag": "Phoenix"
+          }
+        ]
+      },
+      {
+        "name": "BK_Rib",
+        "players": [
+          {
+            "id": 1442352,
+            "tag": "BK_Rib"
+          }
+        ]
+      },
+      {
+        "name": "LB | DerkDurski",
+        "players": [
+          {
+            "id": 1010035,
+            "tag": "DerkDurski"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "eventId": 1132887,
+    "tournamentId": 666260,
+    "entrants": [
+      {
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
+      },
+      {
+        "name": "benny",
+        "players": [
+          {
+            "id": 1990254,
+            "tag": "benny"
+          }
+        ]
+      },
+      {
+        "name": "carpe diem | liakk",
+        "players": [
+          {
+            "id": 3331431,
+            "tag": "lucipawbz"
+          }
+        ]
+      },
+      {
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "name": "716 | Plum",
+        "players": [
+          {
+            "id": 2308594,
+            "tag": "Plum"
+          }
+        ]
+      },
+      {
+        "name": "Crisis87",
+        "players": [
+          {
+            "id": 2208017,
+            "tag": "Crisis87"
+          }
+        ]
+      },
+      {
+        "name": "Squeegee",
+        "players": [
+          {
+            "id": 2454881,
+            "tag": "Squeegee"
+          }
+        ]
+      },
+      {
+        "name": "Samatron",
+        "players": [
+          {
+            "id": 1176894,
+            "tag": "Samatron"
+          }
+        ]
+      },
+      {
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      },
+      {
+        "name": "Dagel",
+        "players": [
+          {
+            "id": 179750,
+            "tag": "Dagel"
+          }
+        ]
+      }
+    ]
+  }
+]
