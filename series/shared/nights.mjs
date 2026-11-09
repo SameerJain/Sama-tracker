@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { getCharGames, getEntrants, getTop8, OFFWEEK_SINGLES_RE } from './scrape.mjs';
+import { writeAtomic } from './files.mjs';
 
 const ULTIMATE = 1386;
 const MELEE = 1;
@@ -73,11 +74,11 @@ export function saveNights(dir, out) {
   for (const [key, name] of Object.entries(FILES)) {
     if (!out[key]?.length && !fs.existsSync(path.join(dir, name))) continue;
     const rows = ['melee', 'attendance', 'side', 'offAttendance'].includes(key) ? out[key] : out[key].sort(byDate);
-    fs.writeFileSync(path.join(dir, name), JSON.stringify(rows, null, 2));
+    writeAtomic(path.join(dir, name), JSON.stringify(rows, null, 2));
   }
   for (const [key, name] of Object.entries(LINES)) {
     if (!out[key]?.length && !fs.existsSync(path.join(dir, name))) continue;
-    fs.writeFileSync(path.join(dir, name), out[key].sort(byDate).map((row) => JSON.stringify(row)).join('\n') + '\n');
+    writeAtomic(path.join(dir, name), out[key].sort(byDate).map((row) => JSON.stringify(row)).join('\n') + '\n');
   }
 }
 
@@ -151,10 +152,12 @@ export async function scrapeExtraGame(dir, { id, folder }, { recheckDays = 0, no
   const drop = (rows, eventId) => rows.filter((row) => String(row.eventId) !== String(eventId));
   for (const [t, e] of todo) {
     const chars = await charRow(t, e);
+    const played = chars.sets.some((set) => !set.dq);
+    // start.gg can answer short, and a bracket that was played can't stop having been
+    if (!played && done[e.id] === 'played') continue;
     out.standings = drop(out.standings, e.id);
     out.melee = drop(out.melee, e.id);
     out.chars = drop(out.chars, e.id);
-    const played = chars.sets.some((set) => !set.dq);
     if (played) {
       // start.gg ties everyone at last place in a bracket nobody finished, so those placements say nothing
       const top = await getTop8(e.id);
@@ -172,7 +175,7 @@ export async function scrapeExtraGame(dir, { id, folder }, { recheckDays = 0, no
     return events.length ? [{ ...t, numAttendees: Math.max(...events.map((e) => e.numEntrants)), events }] : [];
   });
   saveNights(gameDir, out);
-  fs.writeFileSync(doneFile, JSON.stringify(done, null, 2));
+  writeAtomic(doneFile, JSON.stringify(done, null, 2));
   return { checked: todo.length, brackets: out.standings.length };
 }
 

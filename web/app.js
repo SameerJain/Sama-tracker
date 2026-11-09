@@ -76,7 +76,8 @@ $('sources').onclick = (event) => { if (event.target === $('sources')) { const b
 const meKey = 'samatracker-me', followKey = 'samatracker-followed';
 const readMe = () => { try { return canonicalId(localStorage.getItem(meKey)); } catch { return null; } };
 const readFollowed = () => { try { return [...new Set((JSON.parse(localStorage.getItem(followKey)) ?? []).map(canonicalId))]; } catch { return []; } };
-const writeFollowed = (ids) => localStorage.setItem(followKey, JSON.stringify(ids));
+// some in-app browsers block storage, and a press shouldn't throw there. it just won't be remembered
+const writeFollowed = (ids) => { try { localStorage.setItem(followKey, JSON.stringify(ids)); } catch {} };
 
 async function load() {
   try {
@@ -320,7 +321,7 @@ $('lookup').onclick = async () => {
 
 const watchKey = 'samatracker-slippi-watch';
 const readWatch = () => { try { return JSON.parse(localStorage.getItem(watchKey)) ?? []; } catch { return []; } };
-const writeWatch = (w) => localStorage.setItem(watchKey, JSON.stringify(w));
+const writeWatch = (w) => { try { localStorage.setItem(watchKey, JSON.stringify(w)); } catch {} };
 
 function addWatch({ code, name, rank, rating }) {
   const w = readWatch().filter((e) => e.code !== code);

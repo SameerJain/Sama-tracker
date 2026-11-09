@@ -4,4 +4,5 @@
 import { buildSite } from '../series/shared/site.mjs';
 buildSite('monday-night-smashball', { game: 'Melee', htmlFile: 'melee.html', writeFiles: false, dataFolder: 'melee' });
 buildSite('monday-night-smashball', { folder: 'sf6', game: 'Street Fighter 6', countOffweeks: false, htmlFile: 'sf6.html', writeFiles: false, dataFolder: 'sf6' });
+buildSite('monday-night-smashball', { folder: 'rivals', game: 'Rivals of Aether', countOffweeks: false, htmlFile: 'rivals.html', writeFiles: false, dataFolder: 'rivals' });
 buildSite('monday-night-smashball');

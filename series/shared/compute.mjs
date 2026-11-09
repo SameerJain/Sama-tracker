@@ -302,7 +302,11 @@ export const SF6_ROSTER = [
   'A.K.I.', 'Akuma', 'Alex', 'Arjun', 'Blanka', 'C. Viper', 'Cammy', 'Chun-Li', 'Dee Jay', 'Dhalsim', 'E. Honda', 'Ed', 'Elena', 'Guile', 'Ingrid', 'JP',
   'Jamie', 'Juri', 'Ken', 'Kimberly', 'Lily', 'Luke', 'M. Bison', 'Mai', 'Manon', 'Marisa', 'Rashid', 'Ryu', 'Sagat', 'Terry', 'Yasmine', 'Zangief',
 ];
-export const ROSTERS = { Ultimate: ULTIMATE_ROSTER, Melee: MELEE_ROSTER, 'Street Fighter 6': SF6_ROSTER };
+// start.gg's names for game 24
+export const RIVALS_ROSTER = [
+  'Absa', 'Clairen', 'Elliana', 'Etalus', 'Forsburn', 'Hodan', 'Kragg', 'Maypul', 'Mollo', 'Olympia', 'Orcane', 'Ori', 'Pomme', 'Ranno', 'Shovel Knight', 'Sylvanos', 'Wrastor', 'Zetterburn',
+];
+export const ROSTERS = { Ultimate: ULTIMATE_ROSTER, Melee: MELEE_ROSTER, 'Street Fighter 6': SF6_ROSTER, 'Rivals of Aether': RIVALS_ROSTER };
 // not a character: a random pick from the roster, so its "matchups" say nothing
 const NOT_CHARACTERS = new Set(['Random Character', 'Random']);
 

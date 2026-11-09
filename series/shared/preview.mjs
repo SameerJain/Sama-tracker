@@ -42,11 +42,11 @@ export function previewPage({ name, sub, tiles, host, color, icon, source = 'All
 html,body{width:${WIDTH}px;height:${HEIGHT}px;overflow:hidden}
 body{background:${color};color:#fff;font-family:"Segoe UI",system-ui,sans-serif;padding:40px 52px 32px;display:flex;flex-direction:column}
 header{display:flex;align-items:center;gap:26px}
-img{width:96px;height:96px;flex:none;border-radius:18px;background:#fff;padding:8px}
+img{width:96px;height:96px;flex:none;border-radius:2px;background:#fff;padding:8px}
 h1{font-size:${name.length > 30 ? 46 : 68}px;line-height:1.05;font-weight:800}
 p{font-size:30px;margin-top:6px}
 .tiles{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0 20px}
-.tile{background:rgba(255,255,255,.15);border-radius:14px;padding:12px 28px;display:flex;flex-direction:column;justify-content:center}
+.tile{background:rgba(255,255,255,.15);border-radius:2px;padding:12px 28px;display:flex;flex-direction:column;justify-content:center}
 .tile b{font-size:78px;line-height:1.05;font-weight:800}
 .tile span{font-size:30px}
 footer{display:flex;justify-content:space-between;font-size:25px}

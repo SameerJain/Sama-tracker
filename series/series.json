@@ -18,7 +18,7 @@
       "venues": [
         "Rossler"
       ],
-      "nameRe": "monday.*smash"
+      "nameRe": "monday.*smash|^smashball\\b"
     },
     "mainEventRe": "ultimate singles|^smash ultimate$",
     "sideEventRes": [
@@ -30,13 +30,19 @@
     ],
     "standingsMinEntrants": 0,
     "skipGames": [
-      "Street Fighter 6"
+      "Street Fighter 6",
+      "Rivals of Aether"
     ],
     "extraGames": [
       {
         "id": 43868,
         "name": "Street Fighter 6",
         "folder": "sf6"
+      },
+      {
+        "id": 24,
+        "name": "Rivals of Aether",
+        "folder": "rivals"
       }
     ],
     "charEventsRes": [

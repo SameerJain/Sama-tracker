@@ -81,7 +81,20 @@ their folders). A Windows task runs `node series/refresh.mjs`, which refreshes
 each series every 2 days and deploys this with them, straight from disk with no
 commit or push. `node series/refresh.mjs --deploy-only` redeploys all three as
 they are. Its address lives in `HUB.url` in
-`series/configs.mjs`, which the series switchers link at.
+`series/configs.mjs`, which the series switchers link at. `linked: false` next to
+it takes it off both series pages. That's how it is for now, since this page is
+behind them. It still deploys and still works at its address, and taking `linked`
+out brings the link back.
+
+## Security
+
+The build writes `vercel.json` and `.vercelignore` into each site's folder, from
+`series/shared/security.mjs`, so every deploy sends the headers. Change them
+there, since a build overwrites both files. A script can only run from this site,
+and the only other site the page can ask anything is Slippi. Nothing can put the
+page in a frame. A new script, style or outside request has to fit that policy, so
+keep scripts in `.js` files and styles in `styles.css`, with no `onclick=` or
+`style=` in the HTML, including HTML that `app.js` writes.
 
 ## More analysis ideas (not built yet)
 

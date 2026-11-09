@@ -9,7 +9,6 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
-      - run: npm run check
-      # the hub tests read each page's data folder, which .gitignore keeps out, so it's built from the committed scrape
-      - run: node series/build-all.mjs
-      - run: npm test
+      # the lint, the page build from the committed scrape, since the hub tests read a data folder .gitignore keeps out, and
+      # the whole suite. it fails if any file got less covered than test/coverage-baseline.json, or a new file isn't whole
+      - run: npm run coverage

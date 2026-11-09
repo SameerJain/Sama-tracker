@@ -388,6 +388,10 @@ test('series switcher links every other viewer plus the hub, generically', () =>
   assert.ok(html.includes('../web/index.html'), 'an undeployed hub falls back to a relative link');
   assert.ok(seriesSwitcher('b', reg, { short: 'Hub', url: 'https://hub.example' }).includes('https://hub.example'), 'a deployed hub links straight at it');
   assert.ok(seriesSwitcher('__hub__', reg, { short: 'Hub', url: 'https://hub.example' }).includes('<span class="pill s">Hub</span>'), 'the hub marks itself current');
+  const off = seriesSwitcher('a', reg, { short: 'Hub', url: 'https://hub.example', outDir: 'web', linked: false });
+  assert.ok(!off.includes('Hub'), 'a hub with its link off is absent');
+  assert.ok(!off.includes('https://hub.example') && !off.includes('../web/'), 'a hidden hub has nothing to click');
+  assert.ok(off.includes('../b/index.html'), 'the other series keep their link');
 });
 
 test('charts carry a viewBox so small screens scale them instead of scrolling', () => {
@@ -628,7 +632,9 @@ test('the slim misc page keeps its explainer and bracket lists without attendanc
     assert.doesNotMatch(html, new RegExp(`id="${id}"`), id);
   }
   const nav = html.match(/<nav class="side">([\s\S]*?)<\/nav>/)[1];
-  assert.deepEqual([...nav.matchAll(/<span class="navhead">([^<]+)/g)].map((m) => m[1]), ['Tournaments', 'Attendance', 'About']);
+  // the map is the only thing under Attendance here, and its data is gitignored, so a checkout without it has no map
+  const mapped = existsSync('research_notes/player-locations.json') ? ['Attendance'] : [];
+  assert.deepEqual([...nav.matchAll(/<span class="navhead">([^<]+)/g)].map((m) => m[1]), ['Tournaments', ...mapped, 'About']);
 });
 
 test('the NASB page keeps its own numbers, explainer and bracket list, without the other sections', async () => {
@@ -647,7 +653,8 @@ test('the NASB page keeps its own numbers, explainer and bracket list, without t
   assert.match(html, /<span class="on" style="background:#c2410c;border-color:#c2410c" aria-current="page">NASB<\/span>/);
   assert.doesNotMatch(html, /On weeks|off weeks/i);
   const nav = html.match(/<nav class="side">([\s\S]*?)<\/nav>/)[1];
-  assert.deepEqual([...nav.matchAll(/<span class="navhead">([^<]+)/g)].map((m) => m[1]), ['NASB brackets', 'Attendance', 'About']);
+  const mapped = existsSync('research_notes/player-locations.json') ? ['Attendance'] : [];
+  assert.deepEqual([...nav.matchAll(/<span class="navhead">([^<]+)/g)].map((m) => m[1]), ['NASB brackets', ...mapped, 'About']);
 });
 
 test('unique lifetime players read as a best guess everywhere they show', async () => {
@@ -943,7 +950,7 @@ test('dropped columns stay off every page, and each table\'s rows still line up 
     return { heads: [...table.matchAll(/<th\b[^>]*>([^<]*)/g)].map((m) => m[1]), rows: [...table.matchAll(/<tr[^>]*><td[\s\S]*?<\/tr>/g)].map((m) => m[0].match(/<td\b/g).length) };
   };
   const tables = [
-    ['id="form-tbl"', ['#', 'Player', 'Events', 'Top 8s', 'Top-8 rate', 'Wins']],
+    ['id="form-tbl"', ['#', 'Player', 'Events', 'Top 8s', 'Top-8 rate']],
     ['<h3>First tournament wins</h3>', ['Date', 'Champion']],
     ['id="attended-tbl"', ['#', 'Player', 'Events', 'Aliases']],
     ['<div class="card" id="redemption"', ['#', 'Player', 'Redemption wins', 'Top 8s']],

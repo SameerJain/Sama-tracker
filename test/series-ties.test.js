@@ -81,7 +81,7 @@ test('month averages show one decimal, and only months exactly level are named t
     const start = page.indexOf('id="season"');
     return page.slice(start, page.indexOf('</table>', start));
   };
-  for (const file of ['monday-night-smashball/index.html', 'monday-night-smashball/melee.html', 'monday-night-smashball/sf6.html', 'ub-smash-royale/index.html', 'ub-smash-royale/offline.html', 'ub-smash-royale/on-weeks.html', 'ub-smash-royale/melee.html']) {
+  for (const file of ['monday-night-smashball/index.html', 'monday-night-smashball/melee.html', 'monday-night-smashball/sf6.html', 'monday-night-smashball/rivals.html', 'ub-smash-royale/index.html', 'ub-smash-royale/offline.html', 'ub-smash-royale/on-weeks.html', 'ub-smash-royale/melee.html']) {
     const card = seasonOf(file);
     const months = [...card.matchAll(/<tr><td>([A-Z][a-z]+)<\/td><td>(?:<button[^>]*>)?(\d+)(?:<\/button>)?<\/td><td>([\d.]+)<\/td><td[^>]*>(\d+)<\/td>/g)].map((m) => ({ name: m[1], events: Number(m[2]), shown: m[3], total: Number(m[4]) }));
     assert.ok(months.length > 0, file);

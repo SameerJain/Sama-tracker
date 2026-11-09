@@ -121,6 +121,8 @@ test('the TOs sentence goes most events first and counts each night once', () =>
   assert.equal(tosSentence([2, 1], organizers), 'The TOs who ran these events on start.gg are A and B.');
   // a night with no known owner leaves the sentence out
   assert.equal(tosSentence([5, 6], organizers), null);
+  // the page hands in the links, which still go most events first
+  assert.equal(tosSentence([1, 2, 3], organizers, (tag) => `<a>${tag}</a>`), 'The TOs who ran these events on start.gg are <a>B</a> and <a>A</a>.');
 });
 
 function organizerRoot(known = {}) {
@@ -146,13 +148,15 @@ const fakeApi = (answer) => {
 
 test('the organizer backfill asks about every saved night once, and saves who nobody owns', async () => {
   const { root, file } = organizerRoot({ 1: 'Known' });
-  const api = fakeApi((id) => (id === '2' ? { owner: { player: { gamerTag: 'Two' } } } : id === '3' ? { owner: null } : null));
+  const api = fakeApi((id) => (id === '2' ? { owner: { slug: 'user/two', player: { gamerTag: 'Two' } } } : id === '3' ? { owner: null } : null));
   assert.equal(await backfillOrganizers(root, { api }), 3);
-  assert.deepEqual(api.asked, [['2', '3', '4']]);
+  // then one night for each TO, for the link on their name
+  assert.deepEqual(api.asked, [['2', '3', '4'], ['1', '2']]);
   assert.deepEqual(JSON.parse(readFileSync(file, 'utf8')), { 1: 'Known', 2: 'Two', 3: null, 4: null });
+  assert.deepEqual(JSON.parse(readFileSync(file.replace('organizers.json', 'organizer-profiles.json'), 'utf8')), { Known: null, Two: 'user/two' });
   // nothing left to ask, so nothing costs a request
   assert.equal(await backfillOrganizers(root, { api }), 0);
-  assert.equal(api.asked.length, 1);
+  assert.equal(api.asked.length, 2);
   assert.ok(!existsSync(`${file}.tmp`));
 });
 

@@ -7,7 +7,7 @@ import { loadPlayerAliases } from './shared/players.mjs';
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const BATCH_SIZE = 20;
 const REQUEST_GAP = 4000;
-const FOLDERS = ['', 'pre-rebrand', 'melee', 'one-offs', 'sf6'];
+const FOLDERS = ['', 'pre-rebrand', 'melee', 'one-offs', 'sf6', 'rivals'];
 const SOURCE_FILE = /^(?:doubles\.json|attendance(?:-.*)?\.json|(?:.*-)?standings\.json|(?:.*-)?chars-by-event\.jsonl)$/;
 
 function readJson(file, fallback) {

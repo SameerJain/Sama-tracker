@@ -2,18 +2,24 @@
 export const VIEWER = {
   'monday-night-smashball': {
     title: 'Monday Night SmashBall @ Heart of the Game',
+    formalTitle: 'Monday Night SmashBall Competitive History and Data Analysis on Start.gg',
+    lede: 'Every Monday Night SmashBall tournament on start.gg, from #1 in January 2023 to today.',
     short: 'MNSB',
     extras: ['melee', 'sides'],
+    sinceNote: 'The first Monday Night SmashBall on start.gg.',
+    numbersNote: 'This is every Monday Night SmashBall on start.gg. Each game or format at an event is its own bracket, which is why there are more brackets than events. Sets and games come from the Ultimate and Melee brackets. Click a number to see what\'s in it.',
+    // start.gg's names put the number after SmashBall, with or without a #
+    numberedSeries: [{ name: 'Monday Night SmashBall', season: 'Since 2023', re: /smash\s*ball/i, numberRe: /smash\s*ball\D*(\d+)/i }],
     sideGroups: [
       { label: 'Randoms & Squad Strike', cls: 's', re: 'random' },
-      { label: 'Rivals of Aether', cls: 'r', re: 'rival' },
+      { label: 'Rivals of Aether II', cls: 'r', re: 'rival' },
       { label: 'Amateur bracket', cls: 'u', re: 'amature|amateur' },
       { label: 'Smash 4', cls: 's', re: 'smash 4' },
     ],
     allWinners: ['ultimate'],
     allNote: 'Every tournament, with a link to its start.gg page. Click any header to sort.',
     meleeNote: 'Melee brackets hardly ever report characters on start.gg, so there\'s no character table here, just standings.',
-    sidesNote: "Everything that isn't Ultimate or Melee singles. Street Fighter 6 has its own page.",
+    sidesNote: "Everything that isn't Ultimate or Melee singles. Street Fighter 6 and Rivals of Aether have their own pages.",
     about: [
       'Every number here comes from start.gg. This is Monday Night SmashBall, a Buffalo local at Heart of the Game, from #1 to today.',
     ],
@@ -24,13 +30,14 @@ export const VIEWER = {
           ultimate: { label: 'Ultimate' },
           melee: { label: 'Melee' },
           sf6: { label: 'Street Fighter 6' },
+          rivals: { label: 'Rivals of Aether' },
         },
       },
     },
     views: [
       {
-        file: 'index.html', events: 'ultimate',
-        note: 'Every Monday Night SmashBall. Winners, characters and head-to-heads are Ultimate only. Events, players, attendance and the sets total count the whole night, Melee included. Melee and Street Fighter 6 have their own pages.',
+        file: 'index.html', events: 'ultimate', totals: true,
+        note: 'Every Monday Night SmashBall. Winners, characters and head-to-heads are Ultimate only. Events, players, attendance and the sets total count the whole night, Melee included. Melee, Street Fighter 6 and Rivals of Aether have their own pages.',
       },
       {
         file: 'melee.html', events: 'melee',
@@ -42,6 +49,11 @@ export const VIEWER = {
         note: 'Only the Street Fighter 6 brackets at Monday Night SmashBall that have sets on start.gg. Every card counts Street Fighter 6 only.',
         listNote: 'Every night with a Street Fighter 6 bracket that was played, with a link to its start.gg page. Click any header to sort.',
       },
+      {
+        file: 'rivals.html', events: 'rivals',
+        note: 'Only the Rivals of Aether brackets at Monday Night SmashBall that have sets on start.gg. Every card counts Rivals of Aether only.',
+        listNote: 'Every night with a Rivals of Aether bracket that was played, with a link to its start.gg page. Click any header to sort.',
+      },
     ],
     readme: (c) => `# Monday Night SmashBall @ Heart of the Game: Ultimate stats
 
@@ -51,7 +63,7 @@ Charts are static SVGs in \`images/\`, raw numbers in \`data/\` (JSON + CSV).
 ## What's inside
 
 - ${c.events} events at the Buffalo local, Heart of the Game, 85 S Rossler Ave, Buffalo, NY (series numbers 1–${c.highest(/smashball (\d+)/i)}).
-  The Ultimate | Melee | Street Fighter 6 toggle at the top switches the whole page between games:
+  The Ultimate | Melee | Street Fighter 6 | Rivals of Aether toggle at the top switches the whole page between games:
   \`index.html\` has Ultimate results, with the whole night in its events, players, attendance and sets total.
   \`melee.html\` is Melee brackets only.
 - Largest Attendance: ${c.top.name}, ${c.top.attendees} attendees, ${c.top.date}.
@@ -145,6 +157,8 @@ events, standings, character games).
     lede: 'Every University at Buffalo Super Smash Bros. tournament on start.gg, from the earliest in fall 2019 to today.',
     short: 'UB Smash',
     academic: true,
+    sinceNote: "The first UB tournament on start.gg. UB ran Smash events before that, going back to Smash 64 in 1999, and those aren't counted here.",
+    numbersNote: 'This is every UB event on start.gg: Ultimate, Melee, NASB and the casual ones on the Misc. page. Two tournaments on the same date count as one event. Each game or format at an event is its own bracket, which is why there are more brackets than events. The cards further down only count on and off weeks, so their numbers are lower. Click a number to see what\'s in it.',
     extras: ['redemption'],
     allWinners: ['ultimate', 'redemption'],
     meleePage: true,
@@ -414,10 +428,11 @@ export const BOTH_SERIES = 'University at Buffalo Smash and Monday Night SmashBa
 // the third link in every series switcher: Samatracker, a static page with
 // both series plus web versions of the bot's lookup commands. url is its
 // Vercel address; empty means the switcher links at the hub relatively
-// (works for local double-click viewing)
+// (works for local double-click viewing). linked: false hides it from the series pages while the hub stays private
 export const HUB = {
   title: 'Samatracker',
   short: 'Samatracker',
   url: 'https://samatracker.vercel.app',
   outDir: 'web',
+  linked: false,
 };

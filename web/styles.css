@@ -7,19 +7,19 @@ input,select,button,textarea{max-width:100%}
 table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}
 th,td{border:1px solid var(--line);padding:4px 8px;text-align:left;min-width:0}
 th{background:var(--head)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;margin:16px 0;overflow:hidden;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:12px;margin:16px 0;overflow:hidden;min-width:0}
 .banner{border-left:4px solid #f28e2b}
 small{color:#888}
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
 #help td:nth-child(2){white-space:normal;overflow-wrap:anywhere;min-width:200px}
 .series-switch{font-size:14px;margin:2px 0 0}
-.pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;color:#fff;white-space:nowrap}
+.pill{display:inline-block;padding:1px 8px;border-radius:2px;font-size:11px;color:#fff;white-space:nowrap}
 .pill.u{background:#4c78a8}.pill.s{background:#9467bd}
 .biglinks{display:flex;gap:8px;flex-wrap:wrap}
-.biglink{display:inline-block;padding:10px 16px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--fg);font-weight:bold}
+.biglink{display:inline-block;padding:10px 16px;border:1px solid var(--line);border-radius:2px;text-decoration:none;color:var(--fg);font-weight:bold}
 .biglink:hover{background:var(--head)}
-.tablefilter{font:inherit;font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--fg);width:min(320px,100%)}
-button{font-size:13px;padding:5px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--fg);cursor:pointer}
+.tablefilter{font:inherit;font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:2px;background:var(--card);color:var(--fg);width:min(320px,100%)}
+button{font-size:13px;padding:5px 12px;border:1px solid var(--line);border-radius:2px;background:var(--card);color:var(--fg);cursor:pointer}
 button:hover{background:var(--head)}
 #toolbar{display:flex;gap:6px;margin:0 0 4px}
 footer.pagefoot{font-size:12px;color:#888;margin:24px 0 8px}
@@ -29,12 +29,12 @@ footer.pagefoot{font-size:12px;color:#888;margin:24px 0 8px}
 .rank{font-weight:bold}
 .rank-badge{vertical-align:middle}
 .viewtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}
-.viewtile{text-align:left;border-radius:4px;min-width:0;padding:10px}
+.viewtile{text-align:left;border-radius:2px;min-width:0;padding:10px}
 .viewtile span,.viewtile b{display:block;overflow-wrap:anywhere}
 .viewtile span{font-size:12px}.viewtile b{font-size:17px;margin-top:4px}
 .sourcecell{font:inherit;color:#286297;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:2px}
 body.dark .sourcecell,body.dark a{color:#a4c7ee}
-dialog{color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;width:min(560px,calc(100vw - 32px));max-height:80vh;box-sizing:border-box;padding:16px;overflow:auto}
+dialog{color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:2px;width:min(560px,calc(100vw - 32px));max-height:80vh;box-sizing:border-box;padding:16px;overflow:auto}
 dialog::backdrop{background:#0008}.dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.dialog-head h2{margin:0 0 12px;font-size:20px}
 #sources-list>div{margin:6px 0;overflow-wrap:anywhere}
 button:focus-visible,a:focus-visible{outline:2px solid #4c78a8;outline-offset:3px}
@@ -56,6 +56,11 @@ button:focus-visible,a:focus-visible{outline:2px solid #4c78a8;outline-offset:3p
   .tx-1 tr>:nth-child(1),.tx-2 tr>:nth-child(2),.tx-3 tr>:nth-child(3),.tx-4 tr>:nth-child(4),.tx-5 tr>:nth-child(5),.tx-6 tr>:nth-child(6),.tx-7 tr>:nth-child(7),.tx-8 tr>:nth-child(8){white-space:normal;overflow-wrap:anywhere;min-width:7em}
   .wr-1 tr>:nth-child(1),.wr-2 tr>:nth-child(2),.wr-3 tr>:nth-child(3),.wr-4 tr>:nth-child(4),.wr-5 tr>:nth-child(5),.wr-6 tr>:nth-child(6),.wr-7 tr>:nth-child(7),.wr-8 tr>:nth-child(8){white-space:normal}
 }
+
+/* iOS zooms the page into a box under 16px whatever the screen's width, so a phone on its side and an iPad need this too */
+@media (pointer:coarse){.tablefilter{font-size:16px}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body.dark{color-scheme:dark}
 
 /* nothing behind a popup moves, and a scroll that reaches the end of its list stops there */
 html{scrollbar-gutter:stable}

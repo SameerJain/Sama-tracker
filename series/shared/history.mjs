@@ -6,10 +6,10 @@ const MIN_YEAR_PICKS = 100;
 
 // who ran these nights on start.gg, most events first. an owner is whoever made the tournament there, so a co-TO
 // without one doesn't show up
-export function tosSentence(nightIds, organizers) {
+export function tosSentence(nightIds, organizers, nameOf = (tag) => tag) {
   const events = {};
   for (const id of new Set(nightIds.map(String))) if (organizers[id]) events[organizers[id]] = (events[organizers[id]] ?? 0) + 1;
-  const names = Object.keys(events).sort((a, b) => events[b] - events[a] || a.localeCompare(b));
+  const names = Object.keys(events).sort((a, b) => events[b] - events[a] || a.localeCompare(b)).map(nameOf);
   if (!names.length) return null;
   if (names.length === 1) return `The TO who ran these events on start.gg is ${names[0]}.`;
   return `The TOs who ran these events on start.gg are ${names.slice(0, -1).join(', ')} and ${names.at(-1)}.`;
@@ -194,7 +194,7 @@ export function numberedRuns(tournaments, defs) {
   return runs.filter((run) => run.nights.length).map((run) => {
     let last = 0;
     const nights = run.nights.map((t) => {
-      const found = t.name.match(/#\s*(\d+)/) ?? t.name.match(/\bweek (\d+)/i);
+      const found = (run.numberRe && t.name.match(run.numberRe)) ?? t.name.match(/#\s*(\d+)/) ?? t.name.match(/\bweek (\d+)/i);
       const number = found ? Number(found[1]) : last + 1;
       last = number;
       return { id: t.id, name: t.name, slug: t.slug, startAt: t.startAt, attendees: t.numAttendees ?? 0, number };
@@ -210,8 +210,9 @@ export function numberedRuns(tournaments, defs) {
 
 const RUN_COLORS = ['#2563eb', '#0284c7', '#1d4ed8', '#0891b2', '#3b82f6', '#0e7490', '#1e40af', '#0369a1', '#60a5fa', '#155e75'];
 const MELEE_COLORS = ['#9333ea', '#a855f7', '#7c3aed', '#c084fc'];
+const SMASHBALL_COLORS = ['#15803d'];
 export const runColor = (i, name = '') => {
-  const pool = /melee/i.test(name) ? MELEE_COLORS : RUN_COLORS;
+  const pool = /melee/i.test(name) ? MELEE_COLORS : /smashball/i.test(name) ? SMASHBALL_COLORS : RUN_COLORS;
   return pool[i % pool.length];
 };
 
