@@ -1,4 +1,5 @@
 import { isDoubles } from './compute.mjs';
+import { TRUSTED } from './page.mjs';
 
 const dated = (value) => typeof value === 'number' && Number.isFinite(value);
 const recorded = (value) => typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : 0;
@@ -124,7 +125,7 @@ function timelinePlayer({ nights, steps, snapshots }) {
     + `<dl id="runs-tally" class="tally">${tally}</dl>`
     + '<h3>Top winners so far</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:0 24px">'
     + board('Ultimate') + board('Melee') + '</div>'
-    + `<script>(()=>{
+    + `<script>${TRUSTED}(()=>{
       const steps=${json(steps)},snapshots=${json(snapshots)},length=${length};
       const init=()=>{
         const box=document.getElementById('runs-chart');
@@ -210,7 +211,7 @@ function attendancePlayer({ chartId, steps }) {
   return `<div class="playbar" style="max-width:100%;min-width:0"><button type="button" class="playbtn" id="att-play"${off}>Play</button>`
     + `<input type="range" class="playrange" id="att-slider" min="0" max="${Math.max(0, last)}" value="${Math.max(0, last)}" aria-label="Move through the events"${off}>${speedPicker('att-speed')}<span class="playnow" id="att-now" aria-live="polite"></span></div>`
     + `<dl id="att-tally" class="tally">${numbers}</dl>`
-    + `<script>(()=>{
+    + `<script>${TRUSTED}(()=>{
       const steps=${json(steps)},running=${json(running)},last=${last};
       const init=()=>{
         const charts=[...document.querySelectorAll(${json('#' + chartId + ' svg')})].map((svg)=>({rect:svg.querySelector('clipPath rect'),x0:Number(svg.dataset.x0),x1:Number(svg.dataset.x1),left:Number(svg.dataset.padl),right:Number(svg.dataset.padr),width:svg.viewBox.baseVal.width}));

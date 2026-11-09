@@ -13,7 +13,8 @@ import {
   periodRetention, retentionLists, favourites, winSpread, attendanceNights, entrantIds, standingId, firstTournamentWins, characterCoverage, isDoubles, monthOf, yearOf,
 } from './compute.mjs';
 import { count, ordinal, tiedNames, topOf, topWithTies } from '../../src/format.js';
-import { CSS, CSS_EXTRA, esc, dstr, trunc, csv, pill, fold, card, scrollTable, seriesSwitcher, filterInput, coverageNote, charHead, aboutCount, PLAYER_COUNT_NOTE, CLIENT_JS_SORT, CLIENT_JS_UI, CLIENT_JS_NAV, MODAL_HTML, clientModal } from './page.mjs';
+import { CSS, CSS_EXTRA, esc, scriptJson, TRUSTED, dstr, trunc, csv, pill, fold, card, scrollTable, seriesSwitcher, filterInput, coverageNote, charHead, aboutCount, PLAYER_COUNT_NOTE, CLIENT_JS_SORT, CLIENT_JS_UI, CLIENT_JS_NAV, MODAL_HTML, clientModal, nextEventCard } from './page.mjs';
+import { IMAGES_POLICY, SERIES_HEADER_POLICY, withPolicy, writeDeployFiles } from './security.mjs';
 import { VIEWER, HUB, BOTH_SERIES } from '../configs.mjs';
 import { MAIN_BRACKET_RE } from './nights.mjs';
 import { loadPlayerIdentities } from './players.mjs';
@@ -364,6 +365,7 @@ export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, ht
   const { all: rivalries, sets: rivalSets, scored: rivalScored } = mainRivals;
   // top-8 rates overall and by period for player details
   const MIN_NIGHTS = 10;
+  const FEW_NIGHTS = 3;
   const top8Rows = top8Rates(soloStandings, playedRows);
   const trend = top8Trend(soloStandings, playedRows, periodOf);
   const favResults = favourites(soloStandings, playedRows);
@@ -439,7 +441,7 @@ export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, ht
   };
   const anyNight = new Map(counted.tournaments.map((t) => [String(t.id), t]));
   const nightOfRow = (s) => tById.get(s.tournamentId) ?? anyNight.get(String(s.tournamentId));
-  const resultLink = (s, place) => ({ n: esc(`${s.tournamentName ?? nightOfRow(s)?.name ?? s.eventName} · ${s.eventName}${place ? ' · ' + ordinal(place) : ''}`), d: dhtml(s.startAt), u: 'https://www.start.gg/' + (s.eventSlug ?? s.slug ?? nightOfRow(s)?.slug) });
+  const resultLink = (s, place) => ({ n: esc(`${s.tournamentName ?? nightOfRow(s)?.name ?? s.eventName} · ${s.eventName}${place ? ' · ' + ordinal(place) : ''}`), d: dhtml(s.startAt), u: 'https://www.start.gg/' + (s.eventSlug ?? s.slug ?? eventSlugs.get(String(s.eventId)) ?? nightOfRow(s)?.slug) });
   const sourceButton = (key, value) => `<button type="button" class="sourcecell clickable" data-k="${esc(key)}">${esc(value)}</button>`;
   // a set's page only opens under its event's path. start.gg sends a bare /set/id to a 404
   // off-week tournaments keep no events list, so theirs come from the standings
@@ -910,10 +912,12 @@ export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, ht
   const add = (id, label, html) => cards.push({ id, label, html });
   // the source, what this view includes and who ran it
   const organizers = readJson('organizers.json', {});
-  const tosLine = tosSentence(nasb ? nasb.played.map((r) => r.tournamentId) : countedNights.map((t) => t.id), organizers);
+  const organizerProfiles = readJson('organizer-profiles.json', {});
+  const toLink = (tag) => linked(organizerProfiles[tag], tag);
+  const tosLine = tosSentence(nasb ? nasb.played.map((r) => r.tournamentId) : countedNights.map((t) => t.id), organizers, toLink);
   if (cfg.about) {
     add('about', 'About', card('about', nasbOnly ? 'What is on this page' : 'Where the numbers come from',
-      [...(view?.about ?? cfg.about), ...(tosLine ? [tosLine] : [])].map((p) => `<p>${esc(p)}</p>`).join('')));
+      [...(view?.about ?? cfg.about).map(esc), ...(tosLine ? [tosLine] : [])].map((p) => `<p>${p}</p>`).join('')));
   }
   if (nasbOnly) {
     add('nasb-stats', 'The numbers', nasbCard(nasb));
@@ -1007,13 +1011,16 @@ export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, ht
 
   // consistency: top-8 rates over events entered
   const rateCell = (f) => `<td data-v="${(f ?? 0).toFixed(4)}">${pct0(f)}</td>`;
-  const steady = top8Rows.filter((p) => p.entered >= MIN_NIGHTS && p.top8 > 0);
+  // a game with few events can have nobody at the usual minimum, and a table of nobody says nothing
+  const steadyAt = (least) => top8Rows.filter((p) => p.entered >= least && p.top8 > 0);
+  const minEvents = steadyAt(MIN_NIGHTS).length ? MIN_NIGHTS : FEW_NIGHTS;
+  const steady = steadyAt(minEvents);
   const steadyTbl = steady.map((p, i) => `<tr><td>${i + 1}</td><td>${profileOf(p.id, tagOf(p.id, p.tag))}</td><td>${scopedResults(p.id, p.entered, 'Singles events entered', soloStandings.filter(hasTop8))}</td>${top8Cell(p.id, p.top8)}`
-    + `${rateCell(p.top8Rate)}${placementCell(p.id, 1, p.wins)}</tr>`).join('\n');
-  if (top8Rows.length) {
+    + `${rateCell(p.top8Rate)}</tr>`).join('\n');
+  if (steady.length) {
     add('form', 'Consistency', card('form', everyNight ? 'Consistency (top 8s per event entered, on and off weeks)' : `Consistency (${singlesName} top 8s per event entered)`,
-      `<h3>Most consistent (${MIN_NIGHTS}+ events entered)</h3>${filterInput('form-q', 'form-tbl', 'Search players…')}`
-      + scrollTable('<th>#</th><th class="tx">Player</th><th>Events</th><th>Top 8s</th><th>Top-8 rate</th><th>Wins</th>', steadyTbl, false, 'id="form-tbl"'), '#54a24b'));
+      `<h3>Most consistent (${minEvents}+ events entered)</h3>${filterInput('form-q', 'form-tbl', 'Search players…')}`
+      + scrollTable('<th>#</th><th class="tx">Player</th><th>Events</th><th>Top 8s</th><th>Top-8 rate</th>', steadyTbl, false, 'id="form-tbl"'), '#54a24b'));
   }
 
   const firstWins = firstTournamentWins(soloStandings).map((r) => ({ ...soloStandings.find((s) => s.startAt === r.startAt && s.standings.some((p) => p.placement === 1 && p.players?.some((pl) => String(pl.id) === r.id))), ...r, winner: { id: r.id, tag: r.tag } }));
@@ -1164,7 +1171,7 @@ export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, ht
   // the long view, for movers and venues: what each year looked like, from full years only
   const nowYear = periodOf(Math.floor(Date.now() / 1000));
   // nobody has reported a character for this game on start.gg, so the roster stands in until someone does
-  if (!charList.length && game === 'Street Fighter 6') {
+  if (!charList.length && reg.extraGames?.some((each) => each.name === game)) {
     add('characters', 'Characters', card('characters', 'Characters',
       '<p><small>Nobody has reported characters for these brackets on start.gg, so there\'s nothing to count yet.</small></p>'
       + `<div class="rostergrid">${[...ROSTERS[game]].sort((a, b) => a.localeCompare(b)).map((name) => `<span>${charHead(game, name)} ${esc(name)}</span>`).join('')}</div>`));
@@ -1203,7 +1210,7 @@ export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, ht
       fullCells[a] = {};
       for (const [b, c] of Object.entries(bs)) if (a !== b) fullCells[a][b] = [c.games, c.wins];
     }
-    const matrixScript = `<script>const FULLCELLS = ${JSON.stringify(fullCells).replace(/<\//g, '<\\/')};
+    const matrixScript = `<script>${TRUSTED}const FULLCELLS =${scriptJson(fullCells)};
 const mesc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 // one character's matchups as a short list, the phone-sized way to read a row
 const mpick = document.getElementById('mu-pick');
@@ -1307,14 +1314,15 @@ showPick();</script>`;
   // all ult first, then all melee, each in chronology, so the two games read as two blocks
   // melee's own series stay on this chart as part of the history, and nowhere else on an ultimate page
   const meleeSeries = (everyEvent || offweeksOnly) && countOffweeks && place !== 'online' ? stripped(readJson('melee/tournaments-events.json', [])) : [];
-  const runs = cfg.numberedSeries ? numberedRuns([...tournaments, ...meleeSeries], cfg.numberedSeries) : [];
+  // a series with one long run shows it only on the view that has the numbers card
+  const runs = cfg.numberedSeries && (cfg.academic || view?.totals) ? numberedRuns([...tournaments, ...meleeSeries], cfg.numberedSeries) : [];
   const meleeRun = (run) => /melee/i.test(run.name);
   runs.sort((a, b) => (meleeRun(a) - meleeRun(b)) || (a.from - b.from));
-  if (runs.length >= 2) {
+  if (runs.length >= (view?.totals ? 1 : 2)) {
     const runBy = (run) => {
       const counts = {};
       for (const night of run.nights) if (organizers[night.id]) counts[organizers[night.id]] = (counts[organizers[night.id]] ?? 0) + 1;
-      return Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([tag]) => tag).join(', ');
+      return Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([tag]) => toLink(tag)).join(', ');
     };
     const { svg, nights } = numberChart(runs);
     // bigger dots on the phone one, since they get tapped
@@ -1325,23 +1333,23 @@ showPick();</script>`;
     const numbers = (run) => (run.lowest === run.highest ? `#${run.lowest}` : `#${run.lowest} to #${run.highest}`);
     runs.forEach((run, s) => { winInfo[`run:${s}`] = { title: `${run.name}, ${run.season} · ${count(run.nights.length, 'event')}`, links: run.nights.map((night) => ({ n: esc(night.name), d: dhtml(night.startAt), u: 'https://www.start.gg/' + night.slug })) }; });
     const runRows = runs.map((run, s) => `<tr><td><span class="swatch ${meleeRun(run) ? 'square' : 'round'}" style="background:${runColor(s, run.name)}"></span> ${esc(run.name)}</td><td>${esc(run.season)}</td><td>${sourceButton(`run:${s}`, run.count)}</td><td>${numbers(run)}</td>`
-      + `<td>${Math.round(run.avgAttendance)}</td><td>${run.peak}</td><td>${dhtml(run.from)}</td><td>${esc(runBy(run))}</td></tr>`).join('\n');
+      + `<td>${Math.round(run.avgAttendance)}</td><td>${run.peak}</td><td>${dhtml(run.from)}</td><td>${runBy(run)}</td></tr>`).join('\n');
     const extraStandings = meleeSeries.length ? readJson('melee/standings.json', []) : [];
     for (const s of extraStandings) for (const p of s.standings) for (const pl of p.players ?? []) pl.id = foldId(pl.id);
     // the chart's last step has all of the page's count, so the totals finish on the numbers at the top, even with a
     // night off the chart after it. melee's own nights on a narrower view's chart reach its winners and none of its counts
     const snapshots = cumulativeSnapshots({ ...counted, moments: nights.map((night, i) => (i === nights.length - 1 ? ALL_OF_IT : night.startAt)),
       standings: [...ultStandings, ...allStandings.filter((s) => s.game === 'Melee')], boardOnly: extraStandings });
-    add('runs', 'The series', card('runs', `The series: ${runs.length} numbered runs as students came and went`,
+    add('runs', 'The series', card('runs', runs.length > 1 ? `The series: ${runs.length} numbered runs as students came and went` : `The series: ${numbers(runs[0])}`,
       timelinePlayer({ nights, steps, snapshots })
       + `<div class="scroll" id="runs-chart">${lineCharts(svg, svgNarrow)}</div>`
       + scrollTable('<th class="tx">Series</th><th class="wr">Season</th><th class="lo">Events</th><th>Numbers</th><th>Avg att.</th><th class="lo">Peak</th><th class="lo">First event</th><th class="lo">Run on start.gg by</th>', runRows)
-      + `<h3>Average attendance by series</h3><div class="scroll">${barList(runs.map((run, s) => ({ label: `${run.name}, ${run.season}`, value: Math.round(run.avgAttendance), color: runColor(s, run.name) })), { labelW: 260, valueFn: (it) => String(it.value) })}</div>`
+      + (runs.length > 1 ? `<h3>Average attendance by series</h3><div class="scroll">${barList(runs.map((run, s) => ({ label: `${run.name}, ${run.season}`, value: Math.round(run.avgAttendance), color: runColor(s, run.name) })), { labelW: 260, valueFn: (it) => String(it.value) })}</div>` : '')
       , '#f58518'));
   }
   // win and streak popups group their tournaments by numbered series, in the series colors, so a long
-  // list reads as blocks. tournaments outside every run land under no header
-  if (runs.length) {
+  // list reads as blocks. tournaments outside every run land under no header, and one run has no blocks to tell apart
+  if (runs.length && !view?.totals) {
     const seriesOf = new Map();
     runs.forEach((run, s) => { for (const night of run.nights) seriesOf.set(night.id, { name: esc(run.name), color: runColor(s, run.name) }); });
     const slugToId = new Map(tournaments.map((t) => [t.slug, t.id]));
@@ -1400,36 +1408,38 @@ showPick();</script>`;
   // the NASB page keeps only its numbers, explainer and bracket list, none of the other sections
   const NASB_KEEP = new Set(NASB_SECTIONS.flatMap(([, ids]) => ids));
   const tile = (label, value, key) => `<button type="button" class="viewtile clickable" data-k="${esc(key)}"><span>${esc(label)}</span><b>${esc(value)}</b></button>`;
-  // how long the club's been at it, on the view with all of UB Smash in it
-  if (whole) {
+  // how long the series has been at it, on the view that has the numbers card
+  const hasNumbers = Boolean(whole || view?.totals);
+  if (hasNumbers) {
     const first = countedNights[0];
     const started = dstr(first.startAt);
     const years = new Map();
     for (const t of countedNights) {
-      const year = academicStartYear(t.startAt);
+      const year = periodOf(t.startAt);
       if (!years.has(year)) years.set(year, new Set());
       years.get(year).add(dayOf(t.startAt));
     }
     const number = (value) => value.toLocaleString('en-US');
+    // only the view counting several folders has parts to add up
+    const partsOf = (key) => (whole ? ` ${addsUp(key)}` : '');
     const bracketLinks = new Map();
-    for (const t of countedNights) for (const e of t.events ?? []) bracketLinks.set(String(e.id), { n: esc(`${t.name} · ${e.name}`), d: dhtml(e.startAt ?? t.startAt), u: 'https://www.start.gg/' + (e.slug ?? t.slug) });
+    for (const t of whole ? countedNights : tourEvents) for (const e of t.events ?? []) bracketLinks.set(String(e.id), { n: esc(`${t.name} · ${e.name}`), d: dhtml(e.startAt ?? t.startAt), u: 'https://www.start.gg/' + (e.slug ?? t.slug) });
     const ran = [...new Map(counted.brackets.map((b) => [String(b.eventId), b])).values()].sort((a, b) => a.startAt - b.startAt);
     winInfo['numbers:brackets'] = { title: `${number(shown.brackets)} brackets run`,
-      items: [`<small>Each game or format at an event is its own bracket, so brackets pass events. One with fewer than 2 entrants never ran and isn't counted. A bracket counts once, however many pages show it. ${addsUp('brackets')}</small>`],
+      items: [`<small>Each game or format at an event is its own bracket, so brackets pass events. One with fewer than 2 entrants never ran and isn't counted. A bracket counts once, however many pages show it.${partsOf('brackets')}</small>`],
       links: ran.map((b) => bracketLinks.get(String(b.eventId)) ?? resultLink(b)) };
     winInfo['numbers:games'] = { title: `${number(shown.games)} games played`,
-      items: [`<small>Games from the set scores in saved singles brackets. A set with no reported score adds none, and doubles brackets save no game scores. ${addsUp('games')}</small>`],
+      items: [`<small>Games from the set scores in saved singles brackets. A set with no reported score adds none, and doubles brackets save no game scores.${partsOf('games')}</small>`],
       links: counted.charRows.filter((r) => r.gamesPlayed > 0).sort((a, b) => a.startAt - b.startAt).map((r) => resultLink(r)) };
-    winInfo['numbers:years'] = { title: `${count(years.size, 'school year')}`,
-      items: ['<small>A school year starts in August. June and July count toward the year just ended.</small>', ...[...years].map(([year, days]) => `${periodLabel(year)} · ${count(days.size, 'event')}`)] };
+    winInfo['numbers:years'] = { title: `${count(years.size, cfg.academic ? 'school year' : 'year')}`,
+      items: [...(cfg.academic ? ['<small>A school year starts in August. June and July count toward the year just ended.</small>'] : []), ...[...years].map(([year, days]) => `${periodLabel(year)} · ${count(days.size, 'event')}`)] };
     winInfo['numbers:since'] = { title: `Running since ${started.slice(0, 4)}`,
-      items: ["<small>The first UB tournament on start.gg. UB ran Smash events before that, going back to Smash 64 in 1999, and those aren't counted here.</small>"], links: [tLink(first)] };
+      items: [`<small>${esc(cfg.sinceNote)}</small>`], links: [tLink(first)] };
     const tiles = [['Events held', shown.nights, 'metric:events'], ['Brackets run', number(shown.brackets), 'numbers:brackets'], ['Sets played', number(shown.sets), 'metric:sets'], ['Games played', number(shown.games), 'numbers:games'],
-      ['Unique lifetime players', aboutCount(shown.uniqueEntrants), 'metric:players'], ['School years', years.size, 'numbers:years'], ['Running since', started.slice(0, 4), 'numbers:since']];
+      ['Unique lifetime players', aboutCount(shown.uniqueEntrants), 'metric:players'], [cfg.academic ? 'School years' : 'Years', years.size, 'numbers:years'], ['Running since', started.slice(0, 4), 'numbers:since']];
     add('numbers', 'By the numbers', card('numbers', `${esc(cfg.short)} by the numbers`,
       `<div class="viewtiles numbertiles">${tiles.map(([label, value, key]) => tile(label, value, key)).join('')}</div>`
-      + `<p><small>This is every UB event on start.gg: Ultimate, Melee, NASB and the casual ones on the Misc. page. Two tournaments on the same date count as one event. Each game or format at an event is its own bracket, which is why there are more brackets than events. `
-      + 'The cards further down only count on and off weeks, so their numbers are lower. Click a number to see what\'s in it.</small></p>'));
+      + `<p><small>${esc(cfg.numbersNote)}</small></p>`));
   }
   // the people these options count, each view its own. the map's minimum holds on every one of them
   const mapPeople = nasb ? nasb.board : whole ? whole.everyone : enteredList;
@@ -1450,7 +1460,7 @@ showPick();</script>`;
   // so the numbers card sits above the controls, not in the sections below.
   // the menu keeps its link, which lands on the card up top
   let numbersTop = '';
-  if (view?.numbers) {
+  if (hasNumbers) {
     const at = sections.findIndex(([name]) => name === 'By the numbers');
     if (at >= 0 && sections[at][1].length === 1 && sections[at][1][0].id === 'numbers') {
       numbersTop = sections[at][1][0].html;
@@ -1468,7 +1478,7 @@ showPick();</script>`;
   const axes = cfg.viewAxes ?? {};
   const shownAxes = view ? Object.keys(axes).filter((key) => view[key] !== undefined) : [];
   // the selected pill is tinted by game, so the events row reads at a glance. other rows stay blue
-  const ON_TINT = { all: '#1e40af', royale: '#0284c7', melee: '#7c3aed', sf6: '#b0185c', oneoffs: '#b45309', nasb: '#c2410c' };
+  const ON_TINT = { all: '#1e40af', royale: '#0284c7', ultimate: '#166534', melee: '#7c3aed', sf6: '#b0185c', rivals: '#a8560a', oneoffs: '#b45309', nasb: '#c2410c' };
   const viewRow = (key) => {
     const buttons = Object.entries(axes[key].options).map(([value, option]) => {
       const text = `${esc(option.label)}${option.hint ? `<small>${esc(option.hint)}</small>` : ''}`;
@@ -1537,7 +1547,8 @@ showPick();</script>`;
   // every set saved at these nights in any game, singles and doubles alike, so a doubles night moves the number too
   winInfo['metric:sets'] = { title: `${shown.sets.toLocaleString('en-US')} completed sets · source brackets`,
     ...(whole ? { items: [`<small>Completed sets saved from singles and doubles brackets. A DQ was never played, so it isn't counted. A side bracket with no saved sets adds none. ${addsUp('sets')}</small>`] } : {}),
-    links: [...counted.charRows, ...counted.brackets.filter((r) => r.recordedSets)].map((r) => resultLink(r)) };
+    // a bracket with nobody in it has no sets to open, and no page either
+    links: [...counted.charRows.filter((r) => r.sets?.length), ...counted.brackets.filter((r) => r.recordedSets)].map((r) => resultLink(r)) };
   const viewing = shownAxes.map((key) => axes[key].options[view[key]].label).join(' · ');
   // the NASB page has its own numbers: the night's other brackets say nothing about it
   if (nasb) {
@@ -1555,7 +1566,7 @@ showPick();</script>`;
       + tile('Most wins', nasb.leaders.length ? `${tiedNames(nasb.leaders.map((p) => p.tag))} (${nasb.leaders[0].wins})` : '—', 'nasb:wins') + tile('Biggest bracket', nasb.biggest?.entrants ?? '—', 'nasb:biggest')
       + tile('Dates', nasb.played.length ? `${dstr(nasb.first).slice(0, 7)} to ${dstr(nasb.last).slice(0, 7)}` : '—', 'nasb:brackets')
     // the numbers card right above already says the first three, on the view that has one
-    : (view?.numbers ? '' : tile('Events', shown.nights, 'metric:events') + tile('Unique lifetime players', aboutCount(shown.uniqueEntrants), 'metric:players') + tile('Sets', shown.sets.toLocaleString('en-US'), 'metric:sets'))
+    : (hasNumbers ? '' : tile('Events', shown.nights, 'metric:events') + tile('Unique lifetime players', aboutCount(shown.uniqueEntrants), 'metric:players') + tile('Sets', shown.sets.toLocaleString('en-US'), 'metric:sets'))
       + tile('Most wins', topWinner ? `${tiedNames(topWinners.map((w) => w.tag))} (${topWinner.wins})` : '—', topWinners.length > 1 ? 'metric:wins' : topWinner ? 'p1:' + topWinner.id : 'metric:events') + tile('Largest Attendance', top?.attendees ?? '—', 'metric:attendance')
       + (inPersonRecord ? tile('Largest in person', inPersonRecord.attendees, 'metric:inperson') : '')
       + tile('Dates', n ? `${dstr(countedNights[0].startAt).slice(0, 7)} to ${dstr(countedNights.at(-1).startAt).slice(0, 7)}` : '—', 'metric:events');
@@ -1583,23 +1594,24 @@ showPick();</script>`;
       ? [['Brackets', nasb.played.length], ['Players', sharePlayers], ['Entries', nasb.entries], ['Biggest bracket', nasb.biggest?.entrants ?? '—']]
       : [['Events', shown.nights], ['Players', sharePlayers], ['Sets', shown.sets.toLocaleString('en-US')], [inPersonRecord ? 'Biggest in-person crowd' : 'Biggest crowd', crowd?.attendees ?? '—']] }));
   const html = `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${ON_TINT[view?.events] ? `<meta name="theme-color" content="${ON_TINT[view.events]}">` : ''}
 <title>${esc(shareTitle)}</title>${shareTags}${favicon}
 <style>${CSS}${CSS_EXTRA}</style>
 </head><body${view ? ` data-view="${view.events}"` : ''}>
 <header class="pagehead"><h1>${esc(headline)}</h1>${cfg.lede ? `<p class="lede">${esc(cfg.lede)}</p>` : ''}${switcher}</header>
-${numbersTop}${viewBox}
+${nextEventCard(readJson('next-event.json', null))}${numbersTop}${viewBox}
 <div id="toolbar"><button id="navtoggle" aria-label="toggle menu">Menu</button> <button id="darkbtn">Dark</button></div>
 <nav class="side">${viewing ? `<a class="navnow" href="#viewswitch"><small>Viewing</small>${esc(viewing)}</a>\n<a class="navtop" href="#viewswitch">Options</a>\n` : ''}${navSections}</nav>
 ${sections.map(([name, list]) => `<div class="sectionhead">${esc(name)}</div>\n${list.map((c) => c.html).join('\n')}`).join('\n')}
 </body>
-<script>${CLIENT_JS_SORT}</script>
-<script>${CLIENT_JS_UI}</script>
-<script>${CLIENT_JS_NAV}</script>
+<script>${TRUSTED}${CLIENT_JS_SORT}</script>
+<script>${TRUSTED}${CLIENT_JS_UI}</script>
+<script>${TRUSTED}${CLIENT_JS_NAV}</script>
 ${MODAL_HTML}
 ${clientModal(winInfo)}
 </html>`;
-  writeRetrying(path.join(OUT, htmlFile), html);
+  writeRetrying(path.join(OUT, htmlFile), withPolicy(html));
+  writeDeployFiles(OUT, SERIES_HEADER_POLICY, IMAGES_POLICY);
   // the newest night's number, which a new night moves, so nobody has to keep it up by hand
   const highest = (numberRe) => Math.max(0, ...tournaments.map((t) => Number(t.name.match(numberRe)?.[1] ?? 0)));
   writeOut(`${OUT}/README.md`, cfg.readme({ n, events: crowds.length, highest, numbered: numberedTournaments.length, offweeks: offweekTournaments.length, top: { ...top, name: tops.map((t) => t.name).join(' and '), date: tops.map((t) => t.date).join(' and ') }, ultEvents: ultStandings.length, meleeEvents: meleeStandings.length, redemptionEvents: withWinner(redStandings), totalSets, totalGames, charCount: charList.length, enteredCount: enteredList.length }));

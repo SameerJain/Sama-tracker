@@ -18,7 +18,7 @@ function ask(text, variables) {
 const TOURN_Q = `query ($page: Int!, $perPage: Int!, $filter: TournamentPageFilter) {
   tournaments(query: { page: $page, perPage: $perPage, filter: $filter, sortBy: "startAt" }) {
     pageInfo { total totalPages }
-    nodes { id name slug city addrState venueName venueAddress numAttendees startAt endAt isOnline owner { id } }
+    nodes { id name slug city addrState venueName venueAddress numAttendees startAt endAt isOnline owner { id slug } }
   }
 }`;
 

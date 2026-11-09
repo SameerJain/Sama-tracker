@@ -1,5 +1,5 @@
 import { multiline } from './charts.mjs';
-import { esc } from './page.mjs';
+import { esc, TRUSTED } from './page.mjs';
 
 // more lines than this on one chart can't be told apart
 const MAX_SHOWN = 5;
@@ -7,7 +7,7 @@ const CSS = `
 .character-picker{min-width:0;max-width:100%;color:var(--fg,#222);overflow-wrap:anywhere}
 .character-picker *{box-sizing:border-box}
 .character-picker .character-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
-.character-picker button,.character-picker input{font:inherit;color:inherit;background:var(--card,#fff);border:1px solid var(--line,#ddd);border-radius:3px;max-width:100%}
+.character-picker button,.character-picker input{font:inherit;color:inherit;background:var(--card,#fff);border:1px solid var(--line,#ddd);border-radius:2px;max-width:100%}
 .character-picker button{padding:5px 9px;cursor:pointer;white-space:normal;text-align:left;overflow-wrap:anywhere}
 .character-picker button:focus-visible,.character-picker input:focus-visible,.character-picker summary:focus-visible{outline:2px solid var(--accent,#2563eb);outline-offset:2px}
 .character-picker details{border:1px solid var(--line,#ddd);padding:8px;min-width:0}
@@ -119,5 +119,5 @@ export function characterPicker({ roster, characters, periods, labels, selected 
 <div class="character-chart character-desktop" role="group" aria-label="Character shares over time">${multiline(series, axisLabels, { width: 900, height: 280 })}</div>
 <div class="character-chart character-mobile" role="group" aria-label="Character shares over time">${multiline(series, axisLabels, { width: 380, height: 260 })}</div>
 ${periods.length ? '' : '<p>No periods have enough reported picks yet.</p>'}
-<script>(${wirePicker.toString()})(document.currentScript.parentElement, ${json}, ${MAX_SHOWN});</script></div>`;
+<script>${TRUSTED}(${wirePicker.toString()})(document.currentScript.parentElement, ${json}, ${MAX_SHOWN});</script></div>`;
 }

@@ -212,7 +212,8 @@ test('accounts checked as one person merge and keep their name, and ones that fa
     const table = html.slice(start, html.indexOf('</table>', start));
     // a merged account's longer tag must not rename the person
     assert.doesNotMatch(table, />(Liakk at home|Welcome2TheYungle|Wormy|Tommy D)</, page);
-    assert.match(table, />lucipawz</, page);
+    // they went by lucipawz, then renamed on start.gg to lucipawbz
+    assert.match(table, />lucipawb?z</, page);
     assert.match(table, /<td>lucipawz \/ Liakk \/ Liakk at home<\/td>/, page);
     assert.match(table, /<td>Jacy \/ Wormy<\/td>/, page);
   }

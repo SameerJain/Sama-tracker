@@ -1,11 +1,12 @@
 // the player map: pins with a number on them, a row of stats and a plain list. the map itself comes from outside the page,
 // Leaflet and map tiles, so it only loads once someone scrolls near it, and the list still works if it never does
 import { tiedNames, topOf, topWithTies } from '../../src/format.js';
-import { aboutCount, esc, scrollTable } from './page.mjs';
+import { aboutCount, esc, scrollTable, TRUSTED } from './page.mjs';
 
-const OUTSIDE = {
+export const OUTSIDE = {
   css: 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', cssHash: 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=',
   js: 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js', jsHash: 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=',
+  tiles: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
 };
 // close enough to see the suburbs, and no closer: a pin is a whole town, so the street map would only suggest otherwise
 const MAX_ZOOM = 11;
@@ -20,14 +21,15 @@ const AREAS = {
 };
 
 const CSS = `
-.player-map .pmap{height:460px;border:1px solid var(--line,#ddd);border-radius:8px;background:var(--head,#f2f2f2);position:relative;z-index:0;isolation:isolate;display:flex;align-items:center;justify-content:center;text-align:center}
+.player-map .pmap{height:460px;border:1px solid var(--line,#ddd);border-radius:2px;background:var(--head,#f2f2f2);position:relative;z-index:0;isolation:isolate;display:flex;align-items:center;justify-content:center;text-align:center}
 .player-map .leaflet-container{font:inherit}
+.player-map .leaflet-bar,.player-map .leaflet-bar a,.player-map .leaflet-popup-content-wrapper{border-radius:2px!important}
 .player-map .leaflet-container:focus,.player-map .pmap-pin:focus,.player-map path.leaflet-interactive:focus{outline:none}
 .player-map .pmap-pin:focus-visible .pmap-dot{outline:2px solid var(--accent,#2563eb);outline-offset:2px}
 .player-map .leaflet-tile-pane{filter:saturate(.55) contrast(.92) brightness(1.02)}
 body.dark .player-map .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) saturate(.5) brightness(.9) contrast(.9)}
 .player-map .pmap-zoom{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.player-map .pmap-zoom button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--line,#ddd);border-radius:3px;background:var(--card,#fff);color:var(--fg,#222);cursor:pointer}
+.player-map .pmap-zoom button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--line,#ddd);border-radius:2px;background:var(--card,#fff);color:var(--fg,#222);cursor:pointer}
 .player-map .pmap-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0;font-size:13px}
 .player-map .pmap-legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--area)}
 .player-map .pmap-pin{background:none;border:0}
@@ -55,7 +57,7 @@ function wireMap(root, { pins, areas, home, outside, maxZoom }) {
     box.addEventListener('mouseleave', () => map.scrollWheelZoom.disable());
     map.attributionControl.setPrefix(false);
     // openstreetmap wants a referrer, and needs no key. the CSS above calms it down and flips it for dark mode
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    L.tileLayer(outside.tiles, {
       maxZoom, referrerPolicy: 'strict-origin-when-cross-origin', attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     }).addTo(map);
     const size = (count) => Math.round(Math.min(58, 24 + Math.sqrt(count) * 2.6));
@@ -154,6 +156,6 @@ export function playerMap(places) {
 <div class="pmap-legend">${legend}</div>
 <div class="pmap" role="group" aria-label="Map of how many players are in each place">Loading the map…</div>
 <details><summary>Every place on the map (${shown.length})</summary>${scrollTable('<th class="tx">Place</th><th>Players</th>', rows)}</details>
-<script>(${wireMap.toString()})(document.currentScript.parentElement, ${json(data)});</script></div>`,
+<script>${TRUSTED}(${wireMap.toString()})(document.currentScript.parentElement, ${json(data)});</script></div>`,
   };
 }

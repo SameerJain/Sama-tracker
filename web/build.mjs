@@ -13,6 +13,7 @@ import { rankGlobalUpsets } from '../series/shared/global-upsets.mjs';
 import { upsetTable } from '../series/shared/upset-card.mjs';
 import { wholeSeries } from '../series/shared/totals.mjs';
 import { LINK_PREVIEWS, previewPage, savePreview } from '../series/shared/preview.mjs';
+import { HUB_HEADER_POLICY, writeDeployFiles } from '../series/shared/security.mjs';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const REG = JSON.parse(readFileSync(path.join(ROOT, 'series', 'series.json'), 'utf8'));
@@ -260,6 +261,7 @@ export function buildHub() {
   const out = path.join(ROOT, 'web', 'data');
   mkdirSync(out, { recursive: true });
   writeFileSync(path.join(out, 'buffalo.json'), JSON.stringify(bundle));
+  writeDeployFiles(path.join(ROOT, 'web'), HUB_HEADER_POLICY);
   const icon = `data:image/svg+xml;base64,${readFileSync(path.join(ROOT, 'ub-smash-royale', 'favicon.svg')).toString('base64')}`;
   const number = (value) => value.toLocaleString('en-US');
   if (LINK_PREVIEWS) savePreview('web-hub', 'index.html', previewPage({ name: 'Samatracker', sub: 'Buffalo Smash player lookup, results and Slippi ranks', color: '#1e40af', icon, host: 'samatracker.vercel.app', source: 'From start.gg and slippi.gg', tiles: [

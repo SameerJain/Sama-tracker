@@ -97,7 +97,7 @@ export function savedLists(dir) {
   };
   const lists = ['attendance-ultimate.json', 'attendance-melee.json', 'attendance-offweek.json', 'attendance-side.json', 'standings.json', 'offweek-standings.json'];
   return [
-    ...['', 'pre-rebrand', 'melee', 'one-offs', 'sf6'].flatMap((folder) => lists.flatMap((file) => read(path.join(dir, folder, file)))),
+    ...['', 'pre-rebrand', 'melee', 'one-offs', 'sf6', 'rivals'].flatMap((folder) => lists.flatMap((file) => read(path.join(dir, folder, file)))),
     ...read(path.join(dir, 'misc-standings.json')), ...read(path.join(dir, 'doubles.json')),
   ];
 }

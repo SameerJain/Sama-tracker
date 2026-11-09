@@ -1,12 +1,26 @@
 // the page shell every series shares: css, cards, tables and the browser js
+import { randomBytes } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { openLinksInNewTabs } from './browser-links.mjs';
+
+// starts every inline script the builder writes. tags are saved before this build picks it, so a script that slipped into
+// a page through one can't carry it, and only a script that does gets a hash in the page's policy. withPolicy strips it
+export const TRUSTED = `/*${randomBytes(16).toString('hex')}*/`;
 
 export const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export { dstr } from './compute.mjs';
 export const trunc = (s, n) => { s = String(s ?? ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
-export const csv = (rows) => rows.map((r) => r.map((c) => `"${String(c ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+// a spreadsheet runs a cell starting with one of these as a formula, and a tag can start with anything. a plain number stays as it is
+const plainCell = (c) => { const text = String(c ?? ''); return /^[=@\t\r]|^[+-](?![\d.,]+%?$)/.test(text) ? `'${text}` : text; };
+export const csv = (rows) => rows.map((r) => r.map((c) => `"${plainCell(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+// data going inside a <script>. <!-- would stop the next </script> closing it, so nothing in it can look like html
+export const scriptJson = (value) => JSON.stringify(value).replace(/[<>&]|\p{Zl}|\p{Zp}/gu, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
 export const pill = (cls, text) => `<span class="pill ${cls}">${esc(text)}</span>`;
+// the series' next event, just its link. no link means no card, and one that's started comes off when the page opens,
+// since a page can sit for two days between builds
+export const nextEventCard = (next, now = Date.now() / 1000) => (next?.slug && next.startAt > now
+  ? `<div class="card nextevent" data-until="${Number(next.startAt)}"><b>Next event:</b> <a href="https://www.start.gg/${esc(next.slug)}">${esc(next.name)}</a></div>`
+  : '');
 // detail most readers skip, one click away
 export const fold = (label, html) => `<details class="fold"><summary>${esc(label)}</summary>${html}</details>`;
 // start.gg character icons, fetched once into series/shared/char-icons: game|name -> file.
@@ -32,15 +46,23 @@ export const CSS = [
   'body[data-view="melee"].dark{--bg:#1d112e;--fg:#f0e3ff;--line:#53366e;--head:#3a224e;--headhov:#4b2e63;--card:#2a193d;--accent:#d0a3ff}',
   'body[data-view="sf6"]{--bg:#fdeef3;--fg:#4f1530;--line:#ecbdd0;--head:#fadbe7;--headhov:#f5c6d9;--card:#fff8fb;--accent:#b0185c}',
   'body[data-view="sf6"].dark{--bg:#260a18;--fg:#ffe1ee;--line:#6a2c48;--head:#431729;--headhov:#572036;--card:#321020;--accent:#ff8fc0}',
+  'body[data-view="ultimate"]{--bg:#ecf6ee;--fg:#14361f;--line:#b4d8bd;--head:#d9eedf;--headhov:#c6e5cf;--card:#f7fcf8;--accent:#166534}',
+  'body[data-view="ultimate"].dark{--bg:#0a1f12;--fg:#dcf5e3;--line:#2b5a3a;--head:#173a24;--headhov:#1f4a2f;--card:#102a1a;--accent:#86efac}',
+  'body[data-view="rivals"]{--bg:#fdf3e3;--fg:#4a2e08;--line:#e9cf9f;--head:#fbe7c4;--headhov:#f7d9a3;--card:#fffaf0;--accent:#a8560a}',
+  'body[data-view="rivals"].dark{--bg:#241505;--fg:#ffe9c7;--line:#6a4a1c;--head:#3f2a0e;--headhov:#523714;--card:#2e1d09;--accent:#fbbf6b}',
   'body[data-view="oneoffs"]{--bg:#fff6d5;--fg:#493b12;--line:#ddca86;--head:#f9eab5;--headhov:#f0da8a;--card:#fffcef;--accent:#87610a}',
   'body[data-view="oneoffs"].dark{--bg:#29220c;--fg:#fff1be;--line:#695a29;--head:#44391a;--headhov:#584a22;--card:#352c12;--accent:#f3d66c}',
   'body[data-view="nasb"]{--bg:#fff1e6;--fg:#5b2c0e;--line:#e8c39a;--head:#ffe0c2;--headhov:#ffd0a3;--card:#fffaf3;--accent:#c2410c}',
   'body[data-view="nasb"].dark{--bg:#231105;--fg:#ffddba;--line:#6b3d17;--head:#3d2410;--headhov:#4e2f14;--card:#2c1a0b;--accent:#fb923c}',
   'body[data-view] a,body[data-view] nav.side a.active{color:var(--accent)}',
+  'body[data-view] .series-switch .pill{background:var(--accent)}',
+  'body[data-view].dark .series-switch .pill{color:var(--bg)}',
   'body[data-view] .viewseg .on{background:#1e40af;border-color:#1e40af}',
   'body[data-view="royale"] .viewseg .on{background:#0369a1;border-color:#0369a1}',
   'body[data-view="melee"] .viewseg .on{background:#7134b5;border-color:#7134b5}',
   'body[data-view="sf6"] .viewseg .on{background:#b0185c;border-color:#b0185c}',
+  'body[data-view="ultimate"] .viewseg .on{background:#166534;border-color:#166534}',
+  'body[data-view="rivals"] .viewseg .on{background:#a8560a;border-color:#a8560a}',
   'body[data-view="oneoffs"] .viewseg .on{background:#87610a;border-color:#87610a}',
   'body[data-view="nasb"] .viewseg .on{background:#c2410c;border-color:#c2410c}',
   // override inline card accents only on UB views, keeping their view palettes
@@ -55,14 +77,14 @@ export const CSS = [
   'body[data-view].dark .scroll svg{filter:none}',
   'body[data-view].dark svg text{fill:var(--fg)}',
   'body[data-view].dark svg line:not([class]){stroke:var(--line)}',
-  '.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;margin:16px 0;overflow:hidden}',
+  '.card{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:12px;margin:16px 0;overflow:hidden}',
   'small{color:#888}',
   '.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}',
   '.toggles{font-size:13px;margin:6px 0}',
   '.toggles label{margin-right:12px;white-space:nowrap}',
   'nav{font-size:14px;margin:8px 0;display:flex;flex-wrap:wrap;column-gap:12px}',
   'nav a{margin-right:12px}',
-  '.pill{display:inline-block;padding:1px 8px;border-radius:3px;font-size:11px;color:#fff;white-space:nowrap}',
+  '.pill{display:inline-block;padding:1px 8px;border-radius:2px;font-size:11px;color:#fff;white-space:nowrap}',
   '.pill.u{background:#4c78a8}',
   '.pill.m{background:#7c3aed}',
   '.pill.r{background:#8c564b}',
@@ -71,7 +93,7 @@ export const CSS = [
   '.pill.onw{background:#0e7c7b}',
   '.pill.off{background:#555}',
   '#toolbar{position:fixed;top:10px;left:10px;z-index:70;display:flex;gap:6px}',
-  '#toolbar button{font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--fg);cursor:pointer}',
+  '#toolbar button{font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:2px;background:var(--card);color:var(--fg);cursor:pointer}',
   'body.nav-hidden nav{display:none}',
   'rect.clickable:hover{opacity:.7}',
   '.dot{cursor:pointer}',
@@ -82,7 +104,7 @@ export const CSS = [
   '.matrix table tr>th:first-child{position:sticky;left:0;z-index:2}',
   '.matrix table tr:first-child th{position:sticky;top:0;z-index:1}',
   '.matrix table tr:first-child th:first-child{z-index:3}',
-  '#linetip{position:fixed;z-index:80;pointer-events:none;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:12px;line-height:1.5;display:none;box-shadow:0 2px 8px rgba(0,0,0,.25);white-space:pre-line;max-width:calc(100vw - 16px);box-sizing:border-box;overflow-wrap:anywhere}',
+  '#linetip{position:fixed;z-index:80;pointer-events:none;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:2px;padding:6px 8px;font-size:12px;line-height:1.5;display:none;box-shadow:0 2px 8px rgba(0,0,0,.25);white-space:pre-line;max-width:calc(100vw - 16px);box-sizing:border-box;overflow-wrap:anywhere}',
   '.matrix td{cursor:pointer}',
   '.matrix .hl-line{box-shadow:inset 0 0 0 100px rgba(255,196,0,.30)}',
   '.matrix td.hl-cell{box-shadow:inset 0 0 0 100px rgba(255,160,0,.55);outline:3px solid #e65100;outline-offset:-3px;font-weight:700}',
@@ -90,7 +112,7 @@ export const CSS = [
   'body{box-sizing:border-box;max-width:1308px;padding-left:208px}',
   'body.nav-hidden{padding-left:16px}',
   '#toolbar{left:max(10px,calc(50% - 646px))}',
-  'nav.side{flex-direction:column;flex-wrap:nowrap;scrollbar-width:thin;position:fixed;left:max(8px,calc(50% - 646px));top:56px;width:150px;max-height:calc(100vh - 72px);overflow:hidden auto;box-sizing:border-box;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}',
+  'nav.side{flex-direction:column;flex-wrap:nowrap;scrollbar-width:thin;position:fixed;left:max(8px,calc(50% - 646px));top:56px;width:150px;max-height:calc(100vh - 72px);overflow:hidden auto;box-sizing:border-box;background:var(--card);border:1px solid var(--line);border-radius:2px;padding:10px 12px}',
   'nav.side a{display:block;margin:0 0 8px;flex:none}',
   'nav.side .navhead{flex:none}',
   'nav.side a.navtop{display:none}',
@@ -146,8 +168,9 @@ export function seriesSwitcher(current, registry, hub) {
   if (hub) {
     const label = esc(hub.short ?? hub.title ?? 'Hub');
     const href = hub.url || (hub.outDir ? `../${hub.outDir}/index.html` : null);
-    if (href && current !== '__hub__') links.push(`<a class="series-link hub-link" href="${esc(href)}">${label}</a>`);
-    else if (href) links.push(`<span class="pill s">${label}</span>`);
+    if (href && current === '__hub__') links.push(`<span class="pill s">${label}</span>`);
+    else if (href && hub.linked === false) { /* hidden from series pages */ }
+    else if (href) links.push(`<a class="series-link hub-link" href="${esc(href)}">${label}</a>`);
   }
   return `<p class="series-switch">More: ${links.join(' · ')}</p>`;
 }
@@ -193,17 +216,17 @@ export const CSS_EXTRA = [
   '.pagehead h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:30px;line-height:1.2;margin:8px 0 4px}',
   '.lede{font-size:15px;margin:0;color:#666}',
   'body.dark .lede{color:#aaa}',
-  '.viewswitch{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:14px 0}',
+  '.viewswitch{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:12px 14px;margin:14px 0}',
   '.viewrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 8px}',
   '.viewlabel{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#888;width:56px;flex:none}',
   '.viewseg{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 auto}',
-  '.viewseg a,.viewseg span{display:block;font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:3px;color:var(--fg);text-decoration:none;line-height:1.25}',
+  '.viewseg a,.viewseg span{display:block;font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:2px;color:var(--fg);text-decoration:none;line-height:1.25}',
   '.viewseg a:hover{border-color:#4c78a8;background:var(--head)}',
   '.viewseg .on{background:#4c78a8;border-color:#4c78a8;color:#fff;font-weight:600}',
   '.viewseg small{display:block;font-size:11px;font-weight:400}',
   '.viewseg .on small{color:#e6edf5}',
   '.viewtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin:12px 0 8px}',
-  '.viewtile{font:inherit;text-align:left;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:4px;padding:8px 10px;min-width:0}',
+  '.viewtile{font:inherit;text-align:left;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:2px;padding:8px 10px;min-width:0}',
   'button.viewtile{cursor:pointer}button.viewtile:hover{background:var(--head)}',
   '.viewtile span{display:block;font-size:12px;color:var(--fg)}',
   '.sourcecell{font:inherit;color:var(--accent,#286297);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:2px;cursor:pointer}',
@@ -225,15 +248,15 @@ export const CSS_EXTRA = [
   '.swatch.round{border-radius:50%}',
   '.swatch.square{border-radius:0}',
   '.playbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:8px 0;font-size:13px}',
-  '#runs-play,.playbtn{font:inherit;font-size:13px;padding:5px 16px;border:1px solid #f58518;border-radius:3px;background:#f58518;color:#fff;font-weight:600;cursor:pointer}',
+  '#runs-play,.playbtn{font:inherit;font-size:13px;padding:5px 16px;border:1px solid #f58518;border-radius:2px;background:#f58518;color:#fff;font-weight:600;cursor:pointer}',
   '#runs-slider,.playrange{flex:1 1 180px;min-width:120px}',
   '#runs-now,.playnow{flex:1 1 100%;min-height:1.4em}',
   '.playspeed{white-space:nowrap}',
-  '.playspeed select{font:inherit;font-size:13px;padding:3px 4px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--fg)}',
-  '.resetflag{display:inline-block;padding:0 8px;border-radius:3px;background:#e45756;color:#fff;font-size:12px;font-weight:600}',
+  '.playspeed select{font:inherit;font-size:13px;padding:3px 4px;border:1px solid var(--line);border-radius:2px;background:var(--card);color:var(--fg)}',
+  '.resetflag{display:inline-block;padding:0 8px;border-radius:2px;background:#e45756;color:#fff;font-size:12px;font-weight:600}',
   '.hub-link{font-weight:bold}',
   '.filterrow{margin:6px 0}',
-  '.tablefilter{font:inherit;font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--fg);width:min(320px,100%);box-sizing:border-box}',
+  '.tablefilter{font:inherit;font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:2px;background:var(--card);color:var(--fg);width:min(320px,100%);box-sizing:border-box}',
   // charts fill their card and shrink to it, so a phone never scrolls sideways to see one
   '.scroll{min-width:0;max-width:100%}',
   '.scroll svg{width:100%;max-width:100%;height:auto;display:block}',
@@ -241,9 +264,9 @@ export const CSS_EXTRA = [
   'input,select,button,textarea{max-width:100%}',
   '.switches{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}',
   '.switches .seg{margin:0}',
-  '.seg-toggle{font:inherit;font-size:13px;padding:6px 14px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--fg);cursor:pointer}',
+  '.seg-toggle{font:inherit;font-size:13px;padding:6px 14px;border:1px solid var(--line);border-radius:2px;background:var(--card);color:var(--fg);cursor:pointer}',
   '.seg-toggle.on{background:#f28e2b;border-color:#f28e2b;color:#fff;font-weight:600}',
-  '.seg{display:inline-flex;border:1px solid var(--line);border-radius:3px;overflow:hidden;margin:6px 0}',
+  '.seg{display:inline-flex;border:1px solid var(--line);border-radius:2px;overflow:hidden;margin:6px 0}',
   '.seg button{font:inherit;font-size:13px;padding:6px 14px;border:0;background:var(--card);color:var(--fg);cursor:pointer}',
   '.seg button+button{border-left:1px solid var(--line)}',
   '.seg button.on{background:#f28e2b;color:#fff;font-weight:600}',
@@ -251,8 +274,8 @@ export const CSS_EXTRA = [
   '.bar{display:grid;grid-template-columns:var(--lw) minmax(0,1fr);align-items:center;column-gap:8px;margin:0 0 5px}',
   '.bar-l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
   '.bar-t{position:relative;display:flex;align-items:center;gap:6px;min-width:0}',
-  '.bar-f{display:block;flex:none;height:18px;width:var(--w);min-width:2px;border-radius:3px}',
-  '.bar-h{position:absolute;left:0;top:50%;transform:translateY(-50%);height:26px;width:max(var(--w),var(--hit,44px));border-radius:3px;cursor:pointer}',
+  '.bar-f{display:block;flex:none;height:18px;width:var(--w);min-width:2px;border-radius:2px}',
+  '.bar-h{position:absolute;left:0;top:50%;transform:translateY(-50%);height:26px;width:max(var(--w),var(--hit,44px));border-radius:2px;cursor:pointer}',
   '.bar-h:hover{background:rgba(0,0,0,.08)}',
   '.bar-v{white-space:nowrap}',
   '.rostergrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:10px 0}',
@@ -274,7 +297,7 @@ export const CSS_EXTRA = [
   '.sumlist td:last-child{text-align:right;padding-right:0;font-variant-numeric:tabular-nums;white-space:nowrap}',
   '.sumlist .sumtotal td{border-top:1px solid var(--line);font-weight:600}',
   '.tally>div,.viewtile{display:flex;flex-direction:column;justify-content:space-between}',
-  '.rowsbtn{font:inherit;font-size:13px;margin:0 0 6px;padding:4px 10px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--fg);cursor:pointer}',
+  '.rowsbtn{font:inherit;font-size:13px;margin:0 0 6px;padding:4px 10px;border:1px solid var(--line);border-radius:2px;background:var(--card);color:var(--fg);cursor:pointer}',
   // the history box is long, so it runs tighter than other cards to fit more on a screen
   '#runs h2{margin:4px 0 6px}',
   '#runs h3{margin:10px 0 4px}',
@@ -285,7 +308,7 @@ export const CSS_EXTRA = [
   '#runs .bar{margin:0 0 2px}',
   '#runs .bar-f{height:14px}',
   '#runs .bar-h{height:16px}',
-  '.picker{font:inherit;font-size:14px;padding:4px 8px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--fg);max-width:100%}',
+  '.picker{font:inherit;font-size:14px;padding:4px 8px;border:1px solid var(--line);border-radius:2px;background:var(--card);color:var(--fg);max-width:100%}',
 ].join('')
   + '@media (max-width:640px){' + [
     'body{padding:10px;overflow-x:clip}',
@@ -335,12 +358,16 @@ export const CSS_EXTRA = [
   ].join('')
   + nthRule('lo', 'display:none') + nthRule('tx', 'white-space:normal;overflow-wrap:anywhere;min-width:7em') + nthRule('wr', 'white-space:normal') + '}'
   // iOS only sends a tap to the page from something that looks clickable
-  + '@media (pointer:coarse){svg:has(.dot){cursor:pointer}}';
+  + '@media (pointer:coarse){svg:has(.dot){cursor:pointer}}'
+  // and zooms the page into a box under 16px whatever the screen's width, so a phone on its side and an iPad need this too
+  + '@media (pointer:coarse){.tablefilter,.picker,.playspeed select,.character-picker input,.character-picker select{font-size:16px}}'
+  // a phone on its side doesn't blow the text up, and native controls and scrollbars follow dark mode
+  + 'html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body.dark{color-scheme:dark}';
 
 export const MODAL_HTML = '<div id="winmodal" role="dialog" aria-modal="true" aria-labelledby="winmodal-title" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:90">'
-  + '<div style="background:var(--card);color:var(--fg);width:min(520px,92vw);box-sizing:border-box;margin:8vh auto;padding:16px;border-radius:10px;max-height:76vh;overflow:auto">'
+  + '<div style="background:var(--card);color:var(--fg);width:min(520px,92vw);box-sizing:border-box;margin:8vh auto;padding:16px;border-radius:2px;max-height:76vh;overflow:auto">'
   + '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 id="winmodal-title" style="margin:0"></h3>'
-  + '<button id="winmodal-x" aria-label="close" style="font-size:16px;padding:2px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);cursor:pointer">✕</button></div>'
+  + '<button id="winmodal-x" aria-label="close" style="font-size:16px;padding:2px 10px;border:1px solid var(--line);border-radius:2px;background:var(--card);color:var(--fg);cursor:pointer">✕</button></div>'
   + '<div id="winmodal-list" style="margin-top:8px"></div></div></div>';
 
 // the click popup for a page's WININFO map: a bar or dot's X and Y, an optional mini chart,
@@ -358,9 +385,8 @@ export function clientModal(winInfo) {
     ...(links ? { links: links.map(numbered) } : {}),
     ...(sets ? { sets: sets.map((set) => [numbered(set.link), set.id, set.text]) } : {}),
   }]));
-  const json = (value) => JSON.stringify(value).replace(/<\//g, '<\\/');
-  return `<script>const WINLINKS = ${json(table)};
-const WININFO = ${json(compact)};
+  return `<script>${TRUSTED}const WINLINKS = ${scriptJson(table)};
+const WININFO = ${scriptJson(compact)};
 let modalFrom = null;
 // a finger can't land on a dot a few pixels wide, so on a touch screen a tap takes the nearest one
 const TAP_PX = 24;
@@ -463,6 +489,8 @@ document.querySelectorAll('table').forEach(makeSortable);`;
 
 export const CLIENT_JS_UI = `
 (${openLinksInNewTabs.toString()})();
+// the next event comes off once it's started, since the page can be up to two days old
+document.querySelectorAll('[data-until]').forEach((el) => { if (Number(el.dataset.until) * 1000 <= Date.now()) el.remove(); });
 // chart layer toggles
 document.querySelectorAll('.toggles input').forEach((cb) => {
   cb.onchange = () => document.querySelectorAll('.attchart .' + cb.dataset.t).forEach((el) => { el.style.display = cb.checked ? '' : 'none'; });

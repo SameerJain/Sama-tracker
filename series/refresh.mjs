@@ -1,10 +1,12 @@
 // keeps each series' scrape current on its own schedule, then rebuilds and deploys its page.
-// Usage: node series/refresh.mjs [slug] [--now] [--dry-run] [--no-deploy] [--deploy-only]
+// Usage: node series/refresh.mjs [slug] [--now] [--dry-run] [--no-deploy] [--deploy-only] [--force] [--status]
 //   no slug       -> every series whose schedule is due
 //   --now         -> run regardless of schedule (optionally one slug)
 //   --dry-run     -> print the plan, change nothing, fetch nothing
 //   --no-deploy   -> refresh and rebuild, but skip the Vercel deploy
 //   --deploy-only -> deploy the current build as-is (no scrape, no rebuild)
+//   --force       -> deploy even though the build counts far fewer events than the live site
+//   --status      -> print what the last runs did and whether anything's failing
 // schedules are in series.json as { everyDays, tz }. a Windows task ticks this every few hours and each series runs on
 // the first tick once that many days have gone by, see "Series pages" in AGENTS.md. deploys upload the built folders
 // straight to Vercel, so a new night reaches the pages with no commit or push
@@ -22,29 +24,42 @@ import { backfillLocations } from './backfill-locations.mjs';
 import { backfillOrganizers } from './backfill-organizers.mjs';
 import { backfillNoShows } from './backfill-no-shows.mjs';
 import { LINK_PREVIEWS, renderPreviews } from './shared/preview.mjs';
+import { readJSON, takeLock, writeAtomic, writeJSON } from './shared/files.mjs';
+import { checkBuilt, checkNotShrunk, deployFolder, VERCEL_CLI } from './shared/deploy.mjs';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const REG = JSON.parse(fs.readFileSync(path.join(ROOT, 'series', 'series.json'), 'utf8'));
 const STATE_FILE = path.join(ROOT, 'series', 'refresh-state.json');
-const readJSON = (f, fb) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return fb; } };
-const writeJSON = (f, v) => fs.writeFileSync(f, JSON.stringify(v, null, 2));
-// one event per line, by date. a freshly scraped event replaces its old line
-function mergeJsonl(file, rows) {
+const LOCK_FILE = path.join(ROOT, 'series', 'refresh.lock');
+const BUILD_TIMEOUT_MS = 20 * 60_000;
+// start.gg can answer short or empty, so a fresh row with nothing in it never replaces a saved one that had something
+const hasResults = (row) => (row?.standings ?? row?.entrants ?? row?.sets ?? []).length > 0;
+export function mergeRows(saved, fresh, key) {
+  const rows = new Map(saved.map((row) => [row[key], row]));
+  for (const row of fresh) if (hasResults(row) || !hasResults(rows.get(row[key]))) rows.set(row[key], row);
+  return [...rows.values()];
+}
+// one event per line, by date. a freshly scraped event replaces its old line, unless it came back with no sets
+export function mergeJsonl(file, rows) {
   const prev = fs.existsSync(file) ? fs.readFileSync(file, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : [];
-  const all = [...prev.filter((r) => !rows.some((n) => n.eventId === r.eventId)), ...rows].sort((a, b) => a.startAt - b.startAt || a.eventId - b.eventId);
-  fs.writeFileSync(file, all.map((o) => JSON.stringify(o)).join('\n') + '\n');
+  const all = mergeRows(prev, rows, 'eventId').sort((a, b) => a.startAt - b.startAt || a.eventId - b.eventId);
+  writeAtomic(file, all.map((o) => JSON.stringify(o)).join('\n') + '\n');
 }
 
 // the date a moment falls on in a time zone, as YYYY-MM-DD
 const dateIn = (ms, tz) => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(ms);
-// upload the built viewer folder to its Vercel project
-function deploy(slug, cfg, { dryRun = false, noDeploy = false } = {}) {
-  if (dryRun) { console.log(`[${slug}] deploy: skipped (dry run), would run npx vercel --prod in ${cfg.outDir}`); return; }
-  if (noDeploy) { console.log(`[${slug}] deploy: skipped (--no-deploy)`); return; }
-  if (LINK_PREVIEWS) renderPreviews(slug, path.join(ROOT, cfg.outDir));
-  console.log(`[${slug}] deploy: npx vercel --prod in ${cfg.outDir}`);
-  const res = spawnSync('npx', ['-y', 'vercel', '--prod', '--yes'], { cwd: path.join(ROOT, cfg.outDir), stdio: 'inherit', shell: true });
-  if (res.status !== 0) throw new Error(`deploy failed for ${slug}`);
+// upload the built viewer folder to its Vercel project, unless it's lost too many events. gives back how many it counts
+async function deploy(slug, cfg, { dryRun = false, noDeploy = false, before = null } = {}) {
+  if (dryRun) { console.log(`[${slug}] deploy: skipped (dry run), would run npx ${VERCEL_CLI} --prod in ${cfg.outDir}`); return null; }
+  if (noDeploy) { console.log(`[${slug}] deploy: skipped (--no-deploy)`); return null; }
+  const folder = path.resolve(ROOT, cfg.outDir);
+  if (LINK_PREVIEWS) renderPreviews(slug, folder);
+  checkBuilt(folder);
+  const events = checkNotShrunk(folder, before);
+  console.log(`[${slug}] deploy: npx ${VERCEL_CLI} --prod in ${cfg.outDir}`);
+  const seen = await deployFolder(slug, folder, cfg.url);
+  console.log(`[${slug}] deploy: ${seen === 'live' ? `${cfg.url} is serving this build` : seen}`);
+  return events;
 }
 
 // counts calendar days, not hours. a run that starts a few minutes later than the one two days before would be short
@@ -77,9 +92,27 @@ export function belongsToSeries(t, cfg) {
   return Boolean(t.isOnline && d.knownOnlineNameRe && new RegExp(d.knownOnlineNameRe, 'i').test(t.name));
 }
 
+// how far ahead the next event card looks. TOs rarely post a local further out than this
+const NEXT_EVENT_DAYS = 60;
+// the soonest event still to come. a venue hosts other games too, so it needs a Smash bracket, and one with no brackets up
+// yet waits for the next run. anyone can make a tournament with any name at any venue, and this sits at the top of every
+// page, so it has to be from someone who's run the series on start.gg. a new TO's first event just gets no card
+export async function findNextEvent(cfg, nowSec, knownOwners = new Set()) {
+  const before = nowSec + NEXT_EVENT_DAYS * 86400;
+  const all = [];
+  for (const search of [{ after: nowSec, before }, ...(cfg.discover.names ?? []).map((name) => ({ state: null, name, after: nowSec, before }))]) all.push(...await searchTournaments(search));
+  const upcoming = [...new Map(all.filter((t) => t.startAt > nowSec && belongsToSeries(t, cfg) && knownOwners.has(t.owner?.slug)).map((t) => [t.id, t])).values()].sort((a, b) => a.startAt - b.startAt);
+  for (const t of upcoming) {
+    const events = await getEvents(t.id);
+    if (events.some((e) => [1386, 1].includes(e.videogame?.id))) return { id: t.id, name: t.name, slug: t.slug, startAt: t.startAt };
+  }
+  return null;
+}
+
 // one series: discover new nights, recheck recent ones, save, rebuild and deploy. researchDir and build resolve from
-// the repo root, so an absolute path works too
-export async function runSeries(slug, cfg, { dryRun, noDeploy, lastRunMs = null }) {
+// the repo root, so an absolute path works too. beforeBuild is the lookups a new night's cards need, onBuilt hears once
+// the scrape and build are safe, so a failed deploy doesn't scrape again, and before is the live site's event count
+export async function runSeries(slug, cfg, { dryRun, noDeploy, lastRunMs = null, beforeBuild = null, onBuilt = null, before = null }) {
   const dir = path.resolve(ROOT, cfg.researchDir);
   const tourEvents = readJSON(path.join(dir, 'tournaments-events.json'), []);
   // a series without tournaments.json gets its list from tournaments-events
@@ -258,7 +291,7 @@ export async function runSeries(slug, cfg, { dryRun, noDeploy, lastRunMs = null 
       const fresh = await getTournament(saved.id);
       // gone from start.gg, so what was saved stays
       if (!fresh) continue;
-      const night = { ...saved, ...fresh, id: saved.id, events: fresh.events ?? [] };
+      const night = { ...saved, ...fresh, id: saved.id, events: fresh.events?.length ? fresh.events : saved.events ?? [] };
       newTourEvents.push(night);
       await scrapeNight(night);
       refreshed++;
@@ -267,7 +300,8 @@ export async function runSeries(slug, cfg, { dryRun, noDeploy, lastRunMs = null 
     for (const [out, scrape] of [[oneOffs, scrapeOneOff], [melees, scrapeMeleeNight]]) {
       for (const saved of (out?.nights ?? []).filter((t) => t.startAt >= cutoff)) {
         const fresh = await getTournament(saved.id);
-        if (!fresh) continue;
+        // no brackets in the answer would drop the night and put nothing back
+        if (!fresh?.events?.length) continue;
         dropNight(out, saved.id);
         await scrape(fresh, out);
         refreshed++;
@@ -277,7 +311,7 @@ export async function runSeries(slug, cfg, { dryRun, noDeploy, lastRunMs = null 
     for (const t of offweekTournaments.filter((x) => x.startAt >= cutoff)) {
       const fresh = await getTournament(t.id);
       if (!fresh) continue;
-      const night = { ...t, ...fresh, events: fresh.events ?? [] };
+      const night = { ...t, ...fresh, events: fresh.events?.length ? fresh.events : t.events ?? [] };
       const row = await scrapeOffweek(night, night.events);
       if (!row) continue;
       newOffweekTournaments.push(night);
@@ -287,7 +321,7 @@ export async function runSeries(slug, cfg, { dryRun, noDeploy, lastRunMs = null 
     }
   }
 
-  if (dryRun) { console.log(`[${slug}] dry run: no writes`); deploy(slug, cfg, { dryRun, noDeploy }); return { newTournaments: 0, refreshed: 0 }; }
+  if (dryRun) { console.log(`[${slug}] dry run: no writes`); await deploy(slug, cfg, { dryRun, noDeploy }); return { newTournaments: 0, refreshed: 0 }; }
 
   // a freshly scraped row replaces the saved one
   const byId = (rows, key) => [...new Map(rows.map((r) => [r[key], r])).values()];
@@ -295,25 +329,24 @@ export async function runSeries(slug, cfg, { dryRun, noDeploy, lastRunMs = null 
   const nights = new Map(newTourEvents.map(({ events, ...t }) => [t.id, t]));
   const mergedT = byId([...nights.values(), ...tournaments, ...mainFound], 'id').map((t) => ({ ...t, ...nights.get(t.id) })).sort((a, b) => a.startAt - b.startAt);
   const mergedTE = byId([...tourEvents, ...newTourEvents], 'id').sort((a, b) => a.startAt - b.startAt);
-  const mergedS = byId([...standings, ...newStandings], 'eventId').sort((a, b) => a.startAt - b.startAt);
+  const mergedS = mergeRows(standings, newStandings, 'eventId').sort((a, b) => a.startAt - b.startAt);
   writeJSON(path.join(dir, 'tournaments.json'), mergedT);
   writeJSON(path.join(dir, 'tournaments-events.json'), mergedTE);
   writeJSON(path.join(dir, 'standings.json'), mergedS);
   if (newAttendance.length) {
-    const mergedA = byId([...attendance, ...newAttendance], 'eventId');
-    writeJSON(path.join(dir, 'attendance-ultimate.json'), mergedA);
+    writeJSON(path.join(dir, 'attendance-ultimate.json'), mergeRows(attendance, newAttendance, 'eventId'));
   }
   if (newMelee.length) {
     const meleeFile = path.join(dir, 'attendance-melee.json');
-    writeJSON(meleeFile, byId([...readJSON(meleeFile, []), ...newMelee], 'eventId'));
+    writeJSON(meleeFile, mergeRows(readJSON(meleeFile, []), newMelee, 'eventId'));
   }
   if (newSide.length) {
     const sideFile = path.join(dir, 'attendance-side.json');
-    writeJSON(sideFile, byId([...readJSON(sideFile, []), ...newSide], 'eventId'));
+    writeJSON(sideFile, mergeRows(readJSON(sideFile, []), newSide, 'eventId'));
   }
   if (newOffweekTournaments.length || offweekDirty) {
     writeJSON(path.join(dir, 'offweek-tournaments.json'), byId([...offweekTournaments, ...newOffweekTournaments], 'id').sort((a, b) => a.startAt - b.startAt));
-    writeJSON(path.join(dir, 'attendance-offweek.json'), byId([...offweekAttendance, ...newOffweekAttendance], 'tournamentId'));
+    writeJSON(path.join(dir, 'attendance-offweek.json'), mergeRows(offweekAttendance, newOffweekAttendance, 'tournamentId'));
   }
   if (newChars.length) {
     mergeJsonl(path.join(dir, 'chars-by-event.jsonl'), newChars);
@@ -323,87 +356,201 @@ export async function runSeries(slug, cfg, { dryRun, noDeploy, lastRunMs = null 
   }
   if (newOffweekStandings.length) {
     const standingsFile = path.join(dir, 'offweek-standings.json');
-    writeJSON(standingsFile, byId([...readJSON(standingsFile, []), ...newOffweekStandings], 'tournamentId').sort((a, b) => a.startAt - b.startAt));
+    writeJSON(standingsFile, mergeRows(readJSON(standingsFile, []), newOffweekStandings, 'tournamentId').sort((a, b) => a.startAt - b.startAt));
   }
   if (oneOffs) saveNights(oneOffDir, oneOffs);
   if (melees) saveNights(meleeDir, melees);
   // off-week singles stay in a file of their own, so they reach the rivalries layer and never the character stats
   if (newOffweekChars.length) mergeJsonl(path.join(dir, 'offweek-chars-by-event.jsonl'), newOffweekChars);
-  await backfillDoubles(dir, {
+  // the main nights are saved by now, so none of these extras can cost them. each one asks again next run about whatever
+  // it missed, and the page goes up with what it has
+  const extra = async (name, work) => {
+    try {
+      await work();
+    } catch (err) {
+      console.error(`[${slug}] ${name} failed, trying again next run:`, err);
+    }
+  };
+  await extra('doubles', () => backfillDoubles(dir, {
     api: { getEvents, getTop8, getSetResults, getEntrants },
     refreshIds: new Set([...newTourEvents, ...newOffweekTournaments, ...(oneOffs?.nights ?? []), ...(melees?.nights ?? [])].filter((t) => t.startAt >= cutoff).map((t) => String(t.id))),
-  });
-
+  }));
   for (const game of cfg.extraGames ?? []) {
     // a finished bracket doesn't change, so only the last week's nights get asked again, not the 45 days smash gets
-    const { checked, brackets } = await scrapeExtraGame(dir, game, { recheckDays: 7 });
-    console.log(`[${slug}] ${game.name}: ${checked} checked, ${brackets} saved`);
+    await extra(game.name, async () => {
+      const { checked, brackets } = await scrapeExtraGame(dir, game, { recheckDays: 7 });
+      console.log(`[${slug}] ${game.name}: ${checked} checked, ${brackets} saved`);
+    });
   }
+  // what's saved stands if this fails, and an event that's started never shows anyway
+  await extra('next event', async () => {
+    const next = await findNextEvent(cfg, nowSec, new Set(Object.values(readJSON(path.join(dir, 'organizer-profiles.json'), {})).filter(Boolean)));
+    writeJSON(path.join(dir, 'next-event.json'), next);
+    console.log(`[${slug}] next event: ${next?.name ?? 'none posted'}`);
+  });
+  if (beforeBuild) await beforeBuild();
 
   // the build runs the data checks too
   console.log(`[${slug}] rebuild: node ${cfg.build}`);
-  const res = spawnSync(process.execPath, [path.resolve(ROOT, cfg.build)], { cwd: ROOT, stdio: 'inherit' });
-  if (res.status !== 0) throw new Error(`build failed for ${slug}`);
-  deploy(slug, cfg, { noDeploy });
-  return { newTournaments: added, refreshed };
+  const res = spawnSync(process.execPath, [path.resolve(ROOT, cfg.build)], { cwd: ROOT, stdio: 'inherit', timeout: BUILD_TIMEOUT_MS });
+  if (res.status !== 0) throw new Error(`build failed for ${slug}${res.error ? `: ${res.error.message}` : ''}`);
+  const stats = { newTournaments: added, refreshed };
+  onBuilt?.(stats);
+  const events = await deploy(slug, cfg, { noDeploy, before });
+  return { ...stats, ...(events == null ? {} : { events }) };
+}
+
+// a laptop waking up can run this before its wifi is back. any answer at all means the network's up
+export async function waitForNetwork({ fetchPage = fetch, wait = (ms) => new Promise((done) => setTimeout(done, ms)), tries = 10, gap = 30_000 } = {}) {
+  for (let attempt = 1; attempt <= tries; attempt++) {
+    try {
+      await fetchPage('https://api.start.gg/gql/alpha', { method: 'HEAD', signal: AbortSignal.timeout(15_000) });
+      return true;
+    } catch { /* not back yet */ }
+    if (attempt < tries) await wait(gap);
+  }
+  return false;
+}
+
+// what the last runs did, for checking on it: node series/refresh.mjs --status
+function printStatus(state) {
+  const day = (ms) => (ms ? new Date(ms).toLocaleString('en-US', { timeZone: 'America/New_York' }) : 'never');
+  for (const slug of [...Object.keys(REG), 'web-hub']) {
+    const row = state[slug] ?? {};
+    console.log(`${slug}: last run ${day(row.lastRun)}${row.events ? `, ${row.events} events live` : ''}${row.pendingDeploy ? ', DEPLOY PENDING' : ''}`);
+    if (row.failures) console.log(`  ${row.failures} failed in a row, last at ${day(row.lastError?.at)}: ${row.lastError?.message}`);
+  }
+}
+
+async function main(args) {
+  const slugArg = args.find((a) => !a.startsWith('--'));
+  if (slugArg && !REG[slugArg]) { console.error(`unknown series "${slugArg}" (known: ${Object.keys(REG).join(', ')})`); process.exitCode = 1; return; }
+  const force = args.includes('--now');
+  const dryRun = args.includes('--dry-run');
+  const noDeploy = args.includes('--no-deploy');
+  const deployOnly = args.includes('--deploy-only');
+  // a broken state file only costs a scrape that wasn't due, so it never stops a run
+  let state = {};
+  try {
+    state = readJSON(STATE_FILE, {});
+  } catch (err) {
+    console.error('starting over on refresh-state.json:', err.message);
+  }
+  if (args.includes('--status')) { printStatus(state); return; }
+  const save = () => writeJSON(STATE_FILE, state);
+  const failed = (slug, err) => {
+    const row = state[slug] ?? {};
+    state[slug] = { ...row, failures: (row.failures ?? 0) + 1, lastError: { at: Date.now(), message: err.message } };
+    if (!dryRun) save();
+    console.error(`[${slug}] failed, ${state[slug].failures} in a row, trying again next tick:`, err);
+    process.exitCode = 1;
+  };
+  const worked = (slug, more = {}) => {
+    const { failures, lastError, ...row } = state[slug] ?? {};
+    state[slug] = { ...row, ...more };
+    if (!dryRun) save();
+  };
+  const before = (slug) => (args.includes('--force') ? null : state[slug]?.events ?? null);
+  const slugs = slugArg ? [slugArg] : Object.keys(REG);
+  let ran = false;
+  // who's new since the last run, before each build, so a new night's cards have its names, TOs and map pins the run that
+  // finds it. each only asks about what it doesn't know yet, or a location over a month old, so most runs cost a few
+  // requests. each stands alone, and a failure just leaves that one a run behind
+  const lookups = async () => {
+    for (const [name, work] of [['profile links', backfillSlugs], ['locations', backfillLocations], ['organizers', backfillOrganizers], ['no-shows', backfillNoShows]]) {
+      try {
+        await work();
+      } catch (err) {
+        console.error(`[players] ${name} failed, trying again next run:`, err);
+      }
+    }
+  };
+  console.log(`--- ${new Date().toISOString()} refresh ${args.join(' ')}`);
+  const plans = slugs.map((slug) => ({ slug, cfg: REG[slug], ...(force ? { due: true, why: '--now' } : dueNow(REG[slug], state[slug]?.lastRun ?? null)) }));
+  if (!deployOnly && !dryRun && plans.some((plan) => plan.due)) {
+    if (!process.env.STARTGG_TOKEN) { failed(plans[0].slug, new Error('no STARTGG_TOKEN, run it with --env-file=.env')); return; }
+    if (!await waitForNetwork()) { console.error('no network, trying again next tick'); process.exitCode = 1; return; }
+  }
+  for (const { slug, cfg, due, why } of plans) {
+    if (deployOnly) {
+      try {
+        const events = await deploy(slug, cfg, { dryRun, noDeploy, before: before(slug) });
+        worked(slug, { pendingDeploy: false, ...(events == null ? {} : { events }) });
+        ran = true;
+      } catch (err) {
+        failed(slug, err);
+      }
+      continue;
+    }
+    console.log(`[${slug}] schedule: ${due ? 'DUE' : 'skip'} (${why})`);
+    if (!due) {
+      // the data's saved and the page is built, so a deploy that failed last tick only needs the deploy
+      if (state[slug]?.pendingDeploy && !dryRun && !noDeploy) {
+        try {
+          const events = await deploy(slug, cfg, { before: before(slug) });
+          worked(slug, { pendingDeploy: false, ...(events == null ? {} : { events }) });
+        } catch (err) {
+          failed(slug, err);
+        }
+      }
+      continue;
+    }
+    // one series failing leaves the other's page and the hub to go ahead, and the failed one tries again next tick.
+    // the start time is what's saved, so a run going past midnight doesn't push the next one back a day
+    const startedAt = Date.now();
+    try {
+      const { events } = await runSeries(slug, cfg, {
+        dryRun, noDeploy, lastRunMs: state[slug]?.lastRun ?? null, before: before(slug), beforeBuild: dryRun ? null : lookups,
+        onBuilt: (stats) => {
+          ran = true;
+          state[slug] = { ...state[slug], lastRun: startedAt, ...stats, pendingDeploy: !noDeploy };
+          save();
+        },
+      });
+      if (dryRun) ran = true;
+      else worked(slug, { pendingDeploy: false, ...(events == null ? {} : { events }) });
+    } catch (err) {
+      failed(slug, err);
+    }
+  }
+  // the hub bundle reads the rebuilt series data, so it rebuilds with them, and deploys with the rest once
+  // HUB.url names its Vercel project. its own trouble never touches the series pages, and a failed deploy waits for next tick
+  let hubBuilt = true;
+  if (ran && !dryRun && !deployOnly) {
+    console.log('[web-hub] rebuild: node web/build.mjs');
+    const res = spawnSync(process.execPath, [path.join(ROOT, 'web', 'build.mjs')], { cwd: ROOT, stdio: 'inherit', timeout: BUILD_TIMEOUT_MS });
+    hubBuilt = res.status === 0;
+    if (!hubBuilt) failed('web-hub', new Error(`build failed for web-hub${res.error ? `: ${res.error.message}` : ''}`));
+  }
+  if ((ran || (state['web-hub']?.pendingDeploy && !dryRun && !noDeploy)) && HUB?.url && hubBuilt) {
+    if (!dryRun && !noDeploy) { state['web-hub'] = { ...state['web-hub'], lastRun: Date.now(), pendingDeploy: true }; save(); }
+    try {
+      await deploy('web-hub', HUB, { dryRun, noDeploy });
+      worked('web-hub', { pendingDeploy: false });
+    } catch (err) {
+      failed('web-hub', err);
+    }
+  } else if (ran && !HUB?.url) console.log('[web-hub] deploy: skipped (no HUB.url yet. link the web/ Vercel project first, see web/README.md)');
+  if (!ran && !process.exitCode) console.log('nothing due. use --now to force, --dry-run to preview.');
 }
 
 // run as a script. a test imports runSeries without running anything
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2);
-  const slugArg = args.find((a) => !a.startsWith('--'));
-  if (slugArg && !REG[slugArg]) { console.error(`unknown series "${slugArg}" (known: ${Object.keys(REG).join(', ')})`); process.exit(1); }
-  const only = slugArg;
-  const force = args.includes('--now');
-  const dryRun = args.includes('--dry-run');
-  const noDeploy = args.includes('--no-deploy');
-  const deployOnly = args.includes('--deploy-only');
-  const state = readJSON(STATE_FILE, {});
-  const slugs = only ? [only] : Object.keys(REG);
-  let ran = false;
-  console.log(`--- ${new Date().toISOString()} refresh ${args.join(' ')}`);
-  for (const slug of slugs) {
-    const cfg = REG[slug];
-    if (deployOnly) { deploy(slug, cfg, { dryRun, noDeploy }); ran = true; continue; }
-    const lastRun = state[slug]?.lastRun ?? null;
-    const { due, why } = force ? { due: true, why: '--now' } : dueNow(cfg, lastRun);
-    console.log(`[${slug}] schedule: ${due ? 'DUE' : 'skip'} (${why})`);
-    if (!due) continue;
-    // one series failing leaves the other's page and the hub to go ahead, and the failed one tries again next tick.
-    // the start time is what's saved, so a run going past midnight doesn't push the next one back a day
-    const startedAt = Date.now();
+  // only what can write takes the lock, so checking on a run never stops it
+  const readOnly = args.includes('--dry-run') || args.includes('--status');
+  const release = readOnly ? () => {} : takeLock(LOCK_FILE);
+  if (!release) {
+    console.log(`--- ${new Date().toISOString()} refresh: another run is going, leaving it to finish`);
+  } else {
+    process.once('exit', release);
     try {
-      const stats = await runSeries(slug, cfg, { dryRun, noDeploy, lastRunMs: lastRun });
-      ran = true;
-      if (!dryRun) {
-        state[slug] = { lastRun: startedAt, ...stats };
-        writeJSON(STATE_FILE, state);
-      }
+      await main(args);
     } catch (err) {
-      console.error(`[${slug}] refresh failed, trying again next tick:`, err);
+      console.error('refresh stopped, trying again next tick:', err);
       process.exitCode = 1;
+    } finally {
+      release();
     }
   }
-  // who's new since the last run. each only asks about what it doesn't know yet, or a location over a month old, so most
-  // runs cost a few requests. a failure just leaves the merges and the map one run behind
-  if (ran && !dryRun && !deployOnly) {
-    try {
-      await backfillSlugs();
-      await backfillLocations();
-      await backfillOrganizers();
-      await backfillNoShows();
-    } catch (err) {
-      console.error('[players] lookups failed, trying again next run:', err);
-    }
-  }
-  // the hub bundle reads the rebuilt series data, so it rebuilds with them, and deploys with the rest once
-  // HUB.url names its Vercel project
-  if (ran && !dryRun && !deployOnly) {
-    console.log('[web-hub] rebuild: node web/build.mjs');
-    const res = spawnSync(process.execPath, [path.join(ROOT, 'web', 'build.mjs')], { cwd: ROOT, stdio: 'inherit' });
-    if (res.status !== 0) throw new Error('build failed for web-hub');
-  }
-  if (ran && HUB?.url) deploy('web-hub', HUB, { dryRun, noDeploy });
-  else if (ran) console.log('[web-hub] deploy: skipped (no HUB.url yet. link the web/ Vercel project first, see web/README.md)');
-  if (!ran && !process.exitCode) console.log('nothing due. use --now to force, --dry-run to preview.');
 }

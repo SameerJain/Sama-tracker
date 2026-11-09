@@ -6,7 +6,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { dstr } from './compute.mjs';
 
-const FOLDERS = ['', 'pre-rebrand', 'melee', 'one-offs', 'sf6'];
+const FOLDERS = ['', 'pre-rebrand', 'melee', 'one-offs', 'sf6', 'rivals'];
 const LISTS = ['attendance-ultimate.json', 'attendance-melee.json', 'attendance-offweek.json', 'attendance-side.json'];
 const STANDINGS = ['standings.json', 'offweek-standings.json'];
 const SETS = ['chars-by-event.jsonl', 'offweek-chars-by-event.jsonl'];

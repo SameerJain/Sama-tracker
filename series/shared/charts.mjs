@@ -22,7 +22,7 @@ export function hbars(items, { width = 640, barH = 20, gap = 7, labelW = 170, va
     const key = keyFn ? keyFn(it) : null;
     const shown = valueFn ? valueFn(it) : String(it.value);
     s += `<g class="hbar" data-v="${it.value}"><text x="0" y="${y + barH - 5}">${esc(it.label)}</text>`;
-    s += `<rect x="${labelW}" y="${y}" width="${w}" height="${barH}" rx="3" fill="${it.color || '#4c78a8'}"`
+    s += `<rect x="${labelW}" y="${y}" width="${w}" height="${barH}" rx="2" fill="${it.color || '#4c78a8'}"`
       + ` data-x="${esc(it.label)}" data-y="${esc(shown)}"${key ? ` data-k="${esc(key)}"` : ''} class="clickable" style="cursor:pointer">`
       + `<title>${esc(it.label)} — ${esc(shown)}</title></rect>`;
     s += `<text x="${labelW + w + 6}" y="${y + barH - 5}" fill="#222">${esc(shown)}</text></g>`;
