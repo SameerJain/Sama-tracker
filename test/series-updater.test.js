@@ -140,17 +140,34 @@ test('it waits for the network after a laptop wakes, and gives up instead of han
   assert.equal(await waitForNetwork({ fetchPage: async () => { throw new Error('offline'); }, wait, tries: 2 }), false);
 });
 
-test('the next event card is just a link, and nothing at all without one', () => {
-  const next = { id: 1, name: 'Monday Night SmashBall 186', slug: 'tournament/mnsb-186', startAt: 2000 };
-  const card = nextEventCard(next, 1000);
-  assert.match(card, /<a href="https:\/\/www\.start\.gg\/tournament\/mnsb-186">Monday Night SmashBall 186<\/a>/);
-  assert.match(card, /data-until="2000"/);
-  assert.equal(nextEventCard(null, 1000), '');
-  assert.equal(nextEventCard({ ...next, slug: '' }, 1000), '');
+test('the next event card says what, when and where, and nothing at all without a link', () => {
+  // 2026-11-09 7pm in Buffalo
+  const startAt = 1794268800;
+  const now = startAt - 1000;
+  const next = { id: 1, name: 'Monday Night SmashBall 186', slug: 'tournament/mnsb-186', startAt, venueName: null, venueAddress: '85 S Rossler Ave, Buffalo, NY 14206, USA' };
+  const card = nextEventCard(next, { now });
+  assert.match(card, /<p class="nextevent-name">Monday Night SmashBall 186<\/p>/);
+  assert.match(card, /Monday, November 9, 2026/);
+  assert.match(card, /7:00 PM EST/);
+  assert.match(card, /<a href="https:\/\/www\.google\.com\/maps\/search\/\?api=1&amp;query=85%20S%20Rossler[^"]*">85 S Rossler Ave, Buffalo, NY 14206, USA<\/a>/);
+  assert.match(card, /<a class="nextevent-go" href="https:\/\/www\.start\.gg\/tournament\/mnsb-186">Register on start\.gg<\/a>/);
+  assert.match(card, new RegExp(`data-until="${startAt}"`));
+  assert.equal(nextEventCard(null, { now }), '');
+  assert.equal(nextEventCard({ ...next, slug: '' }, { now }), '');
   // already started
-  assert.equal(nextEventCard(next, 2000), '');
-  // anyone can name a tournament anything
-  assert.doesNotMatch(nextEventCard({ ...next, name: '<script>alert(1)</script>' }, 1000), /<script>/);
+  assert.equal(nextEventCard(next, { now: startAt }), '');
+  // a room's name goes above its address, from start.gg or the series' own list, and N/A means it doesn't know
+  assert.match(nextEventCard({ ...next, venueName: ' The Hall ' }, { now }), /<b>The Hall<\/b><br><a /);
+  const leeRd = { ...next, venueAddress: '45 Lee Rd, Amherst' };
+  assert.match(nextEventCard(leeRd, { now, homeNames: { '45 Lee Rd': 'Clemens Hall' } }), /<b>Clemens Hall<\/b>/);
+  assert.doesNotMatch(nextEventCard(leeRd, { now, homeNames: { '45 Lee Rd': 'N/A' } }), /N\/A/);
+  // online says so, a city is better than nothing, and knowing nothing leaves the row off
+  assert.match(nextEventCard({ ...next, isOnline: true }, { now }), /<dd>Online<\/dd>/);
+  assert.match(nextEventCard({ ...next, venueAddress: null, city: 'Buffalo', addrState: 'NY' }, { now }), />Buffalo, NY<\/a>/);
+  assert.doesNotMatch(nextEventCard({ ...next, venueAddress: null }, { now }), /Location/);
+  // anyone can name a tournament or a venue anything
+  const hostile = nextEventCard({ ...next, name: '<script>alert(1)</script>', venueName: '<img src=x>', venueAddress: '"><script>' }, { now });
+  assert.doesNotMatch(hostile, /<script>|<img/);
 });
 
 const upcoming = (id, startAt, name = `Smash Royale ${id}`, owner = 'user/to') => ({ id, name, slug: `tournament/${id}`, startAt, venueAddress: '45 Lee Rd, Clemens Hall', owner: { id: 1, slug: owner } });
@@ -176,7 +193,7 @@ test('the next event is the soonest of the series with a Smash bracket up', asyn
     // already started, somewhere else, a venue's other game, and a stranger's name that fits the series
     upcoming(1, 500), { ...upcoming(5, 1500), venueAddress: 'Elsewhere' }, upcoming(2, 2000), upcoming(6, 1200, 'Smash Royale FREE PRIZES at scam.example', 'user/stranger'),
   ], (id) => (id === 2 ? [{ id: 8, videogame: { id: 43868 } }] : smash));
-  assert.deepEqual(await findNextEvent(cfg, 1000, known), { id: 3, name: 'Smash Royale 3', slug: 'tournament/3', startAt: 3000 });
+  assert.deepEqual(await findNextEvent(cfg, 1000, known), { id: 3, name: 'Smash Royale 3', slug: 'tournament/3', startAt: 3000, isOnline: false, venueName: null, venueAddress: '45 Lee Rd, Clemens Hall', city: null, addrState: null });
   // nobody known means nothing shows, however good it looks
   assert.equal(await findNextEvent(cfg, 1000), null);
   // nothing posted yet means nothing to show

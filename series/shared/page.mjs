@@ -16,11 +16,22 @@ export const csv = (rows) => rows.map((r) => r.map((c) => `"${plainCell(c).repla
 // data going inside a <script>. <!-- would stop the next </script> closing it, so nothing in it can look like html
 export const scriptJson = (value) => JSON.stringify(value).replace(/[<>&]|\p{Zl}|\p{Zp}/gu, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
 export const pill = (cls, text) => `<span class="pill ${cls}">${esc(text)}</span>`;
-// the series' next event, just its link. no link means no card, and one that's started comes off when the page opens,
-// since a page can sit for two days between builds
-export const nextEventCard = (next, now = Date.now() / 1000) => (next?.slug && next.startAt > now
-  ? `<div class="card nextevent" data-until="${Number(next.startAt)}"><b>Next event:</b> <a href="https://www.start.gg/${esc(next.slug)}">${esc(next.name)}</a></div>`
-  : '');
+// the series' next event: its name, when and where, and a way to sign up. no link means no card, and one that's started
+// comes off when the page opens, since a page can sit for two days between builds
+export function nextEventCard(next, { now = Date.now() / 1000, tz = 'America/New_York', homeNames = {} } = {}) {
+  if (!next?.slug || !(next.startAt > now)) return '';
+  const at = next.startAt * 1000;
+  const date = new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).format(at);
+  const time = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(at);
+  const address = next.venueAddress?.trim() || [next.city, next.addrState].filter(Boolean).join(', ');
+  const known = homeNames[address.split(',')[0].trim()];
+  const venue = next.venueName?.trim() || (known && known !== 'N/A' ? known : '');
+  const where = next.isOnline ? 'Online' : [venue && `<b>${esc(venue)}</b>`, address && `<a href="https://www.google.com/maps/search/?api=1&amp;query=${esc(encodeURIComponent(address))}">${esc(address)}</a>`].filter(Boolean).join('<br>');
+  const row = (label, value) => `<div><dt>${label}</dt><dd>${value}</dd></div>`;
+  return `<div class="card nextevent" data-until="${Number(next.startAt)}"><h2>Next event</h2><p class="nextevent-name">${esc(next.name)}</p>`
+    + `<dl class="nextevent-facts">${row('Date', esc(date))}${row('Time', esc(time))}${where ? row('Location', where) : ''}</dl>`
+    + `<a class="nextevent-go" href="https://www.start.gg/${esc(next.slug)}">Register on start.gg</a></div>`;
+}
 // detail most readers skip, one click away
 export const fold = (label, html) => `<details class="fold"><summary>${esc(label)}</summary>${html}</details>`;
 // start.gg character icons, fetched once into series/shared/char-icons: game|name -> file.
@@ -362,7 +373,11 @@ export const CSS_EXTRA = [
   // and zooms the page into a box under 16px whatever the screen's width, so a phone on its side and an iPad need this too
   + '@media (pointer:coarse){.tablefilter,.picker,.playspeed select,.character-picker input,.character-picker select{font-size:16px}}'
   // a phone on its side doesn't blow the text up, and native controls and scrollbars follow dark mode
-  + 'html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body.dark{color-scheme:dark}';
+  + 'html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body.dark{color-scheme:dark}'
+  + '.nextevent{padding:18px 20px;border-left:4px solid var(--accent,#4c78a8)}.nextevent h2{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}'
+  + '.nextevent-name{font-family:Georgia,"Times New Roman",serif;font-size:26px;line-height:1.25;font-weight:600;margin:6px 0 14px;overflow-wrap:anywhere}'
+  + '.nextevent-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px 24px;margin:0 0 16px}.nextevent-facts dt{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#888}.nextevent-facts dd{margin:3px 0 0;font-size:16px;overflow-wrap:anywhere}'
+  + 'a.nextevent-go,body[data-view] a.nextevent-go{display:inline-block;padding:9px 18px;font-weight:600;text-decoration:none;border-radius:2px;background:var(--accent,#4c78a8);color:var(--card)}';
 
 export const MODAL_HTML = '<div id="winmodal" role="dialog" aria-modal="true" aria-labelledby="winmodal-title" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:90">'
   + '<div style="background:var(--card);color:var(--fg);width:min(520px,92vw);box-sizing:border-box;margin:8vh auto;padding:16px;border-radius:2px;max-height:76vh;overflow:auto">'

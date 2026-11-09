@@ -105,7 +105,7 @@ export async function findNextEvent(cfg, nowSec, knownOwners = new Set()) {
   const upcoming = [...new Map(all.filter((t) => t.startAt > nowSec && belongsToSeries(t, cfg) && knownOwners.has(t.owner?.slug)).map((t) => [t.id, t])).values()].sort((a, b) => a.startAt - b.startAt);
   for (const t of upcoming) {
     const events = await getEvents(t.id);
-    if (events.some((e) => [1386, 1].includes(e.videogame?.id))) return { id: t.id, name: t.name, slug: t.slug, startAt: t.startAt };
+    if (events.some((e) => [1386, 1].includes(e.videogame?.id))) return { id: t.id, name: t.name, slug: t.slug, startAt: t.startAt, isOnline: Boolean(t.isOnline), venueName: t.venueName ?? null, venueAddress: t.venueAddress ?? null, city: t.city ?? null, addrState: t.addrState ?? null };
   }
   return null;
 }
