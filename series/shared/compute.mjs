@@ -124,35 +124,6 @@ export function attendanceNights(tournaments, rows, dayOf) {
   }).sort((a, b) => a.startAt - b.startAt);
 }
 
-// newcomers per edition + first/last dates per player. needs startAt per row
-export function newcomers(rows, startAtOf) {
-  const first = {};
-  for (const r of rows) {
-    const seen = new Set();
-    for (const e of r.entrants) for (const p of e.players ?? []) {
-      const pid = p.id != null ? String(p.id) : 'name:' + (p.tag ?? e.name);
-      if (seen.has(pid)) continue;
-      seen.add(pid);
-      const ts = startAtOf(r);
-      if (first[pid] == null || ts < first[pid]) first[pid] = ts;
-    }
-  }
-  const perEdition = {};
-  for (const r of rows) {
-    const ts = startAtOf(r);
-    let n = 0;
-    const seen = new Set();
-    for (const e of r.entrants) for (const p of e.players ?? []) {
-      const pid = p.id != null ? String(p.id) : 'name:' + (p.tag ?? e.name);
-      if (seen.has(pid)) continue;
-      seen.add(pid);
-      if (first[pid] === ts) n++;
-    }
-    perEdition[r.eventId ?? r.tournamentId] = n;
-  }
-  return { first, perEdition };
-}
-
 // histogram sections come from the data: one per count up to 5, then wider bands that grow with the
 // biggest attendance, the last ending at that max
 export function histogramBuckets(maxEvents = 0) {

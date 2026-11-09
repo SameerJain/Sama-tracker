@@ -133,7 +133,9 @@ export async function backfillSets(root = ROOT, only = null, { saveEvery = SAVE_
   console.log('backfill done');
 }
 
-asScript(import.meta.url, ([only]) => {
+export function run([only], root = ROOT) {
   setRequestGap(1500);
-  return backfillSets(ROOT, only);
-});
+  return backfillSets(root, only);
+}
+
+asScript(import.meta.url, run);

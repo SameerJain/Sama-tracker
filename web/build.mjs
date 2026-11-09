@@ -12,7 +12,7 @@ import { loadSeriesDoubles, doublesCard } from '../series/shared/doubles.mjs';
 import { rankGlobalUpsets } from '../series/shared/global-upsets.mjs';
 import { upsetTable } from '../series/shared/upset-card.mjs';
 import { wholeSeries } from '../series/shared/totals.mjs';
-import { LINK_PREVIEWS, previewPage, savePreview } from '../series/shared/preview.mjs';
+import { hubTiles, LINK_PREVIEWS, previewPage, savePreview } from '../series/shared/preview.mjs';
 import { HUB_HEADER_POLICY, writeDeployFiles } from '../series/shared/security.mjs';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -263,10 +263,7 @@ export function buildHub() {
   writeFileSync(path.join(out, 'buffalo.json'), JSON.stringify(bundle));
   writeDeployFiles(path.join(ROOT, 'web'), HUB_HEADER_POLICY);
   const icon = `data:image/svg+xml;base64,${readFileSync(path.join(ROOT, 'ub-smash-royale', 'favicon.svg')).toString('base64')}`;
-  const number = (value) => value.toLocaleString('en-US');
-  if (LINK_PREVIEWS) savePreview('web-hub', 'index.html', previewPage({ name: 'Samatracker', sub: 'Buffalo Smash player lookup, results and Slippi ranks', color: '#1e40af', icon, host: 'samatracker.vercel.app', source: 'From start.gg and slippi.gg', tiles: [
-    ['Players', `~${number(bundle.players.length)}`], ['Events', number(bundle.series.reduce((sum, s) => sum + s.nights, 0))], ['Head-to-heads', number(Object.keys(bundle.h2h).length)], ['Series', bundle.series.length],
-  ] }));
+  if (LINK_PREVIEWS) savePreview('web-hub', 'index.html', previewPage({ name: 'Samatracker', sub: 'Buffalo Smash player lookup, results and Slippi ranks', color: '#1e40af', icon, host: 'samatracker.vercel.app', source: 'From start.gg and slippi.gg', tiles: hubTiles(bundle) }));
   console.log('hub bundle built:', path.join('web', 'data', 'buffalo.json'));
   console.log('series', bundle.series.map((s) => `${s.slug}:${s.tournaments}`).join(' '), '| players', bundle.players.length, '| finals', bundle.events.length);
   return bundle;

@@ -49,9 +49,9 @@ export const writeJSON = (file, value) => writeAtomic(file, JSON.stringify(value
 // one run at a time. the Windows task won't start a second, but a run by hand can land on top of it. a lock whose run has
 // died, or is older than the task's 2 hour limit, gets replaced. gives back the release, or null if a run is going
 const LOCK_LIMIT_MS = 3 * 3600_000;
-const stillRunning = (pid) => {
+export const stillRunning = (pid, kill = process.kill) => {
   try {
-    process.kill(pid, 0);
+    kill(pid, 0);
     return true;
   } catch (err) {
     return err.code === 'EPERM';

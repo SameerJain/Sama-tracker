@@ -3,8 +3,9 @@
 // and only ever read by shared/locations.mjs, which turns it into totals per place
 import { readFileSync, writeFileSync, renameSync } from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import { backfillPlan } from './backfill-slugs.mjs';
+import { asScript } from './shared/script.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 // three small objects an account, so 50 stays far under start.gg's 1000
@@ -63,15 +64,12 @@ export async function backfillLocations(root = ROOT, { api, onProgress = () => {
   return { checked: due.length };
 }
 
-async function main() {
-  const args = process.argv.slice(2);
+export async function run(args, root = ROOT) {
   if (args.some((arg) => arg !== '--plan')) throw new Error('usage: backfill-locations.mjs [--plan]');
-  const { accounts, due, batches } = locationPlan();
+  const { accounts, due, batches } = locationPlan(root);
   console.log(`${accounts.length} accounts, ${due.length} to check in ${batches} requests`);
   if (args.includes('--plan')) return;
-  await backfillLocations(ROOT, { onProgress: ({ completed, total }) => console.log(`Locations checked: ${completed}/${total}`) });
+  await backfillLocations(root, { onProgress: ({ completed, total }) => console.log(`Locations checked: ${completed}/${total}`) });
 }
 
-if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {
-  main().catch((err) => { console.error(err); process.exitCode = 1; });
-}
+asScript(import.meta.url, run);

@@ -45,15 +45,15 @@ export function checkNotShrunk(folder, before) {
 }
 
 // windows runs npx through a shell, and killing the shell would leave vercel itself running
-function killTree(child) {
-  if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(child.pid), '/T', '/F'], { stdio: 'ignore' });
+export function killTree(child, platform = process.platform, run = spawnSync) {
+  if (platform === 'win32') run('taskkill', ['/pid', String(child.pid), '/T', '/F'], { stdio: 'ignore' });
   else child.kill('SIGKILL');
 }
 
-function runVercel(folder) {
+export function runVercel(folder, { start = spawn, kill = killTree, limit = DEPLOY_TIMEOUT_MS } = {}) {
   return new Promise((resolve, reject) => {
-    const child = spawn('npx', ['-y', VERCEL_CLI, '--prod', '--yes'], { cwd: folder, stdio: 'inherit', shell: true });
-    const timer = setTimeout(() => { killTree(child); reject(new Error(`vercel still going after ${DEPLOY_TIMEOUT_MS / 60_000} minutes`)); }, DEPLOY_TIMEOUT_MS);
+    const child = start('npx', ['-y', VERCEL_CLI, '--prod', '--yes'], { cwd: folder, stdio: 'inherit', shell: true });
+    const timer = setTimeout(() => { kill(child); reject(new Error(`vercel still going after ${limit / 60_000} minutes`)); }, limit);
     child.on('error', (err) => { clearTimeout(timer); reject(err); });
     child.on('exit', (code) => { clearTimeout(timer); if (code === 0) resolve(); else reject(new Error(`vercel exited with ${code}`)); });
   });

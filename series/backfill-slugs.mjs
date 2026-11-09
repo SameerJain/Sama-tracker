@@ -3,6 +3,7 @@ import { readFileSync, readdirSync, writeFileSync, renameSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { loadPlayerAliases } from './shared/players.mjs';
+import { asScript } from './shared/script.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const BATCH_SIZE = 20;
@@ -95,8 +96,7 @@ async function backfillSlugs(root = ROOT, { api, onProgress = () => {} } = {}) {
   return plan;
 }
 
-async function main() {
-  const args = process.argv.slice(2);
+export async function run(args, root = ROOT) {
   if (args.some((arg) => arg !== '--plan')) throw new Error('usage: backfill-slugs.mjs [--plan]');
   const plan = backfillPlan();
   for (const entry of plan.series) {
@@ -104,14 +104,9 @@ async function main() {
   }
   console.log(`${plan.ids.length} unique players; ${plan.missing.length} uncached; ${plan.batches} batches of up to ${BATCH_SIZE} (${Math.ceil(plan.seconds / 60)} minutes at ${REQUEST_GAP / 1000}s/request, plus response time and retries)`);
   if (args.includes('--plan')) return;
-  await backfillSlugs(ROOT, { onProgress: ({ completed, total }) => console.log(`Profiles saved: ${completed}/${total}`) });
+  await backfillSlugs(root, { onProgress: ({ completed, total }) => console.log(`Profiles saved: ${completed}/${total}`) });
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
-  main().catch((err) => {
-    console.error(err.message);
-    process.exitCode = 1;
-  });
-}
+asScript(import.meta.url, run);
 
 export { collectPlayerIds, savedPlayerIds, backfillPlan, backfillSlugs };

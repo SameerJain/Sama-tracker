@@ -13,7 +13,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
+import { asScript } from './shared/script.mjs';
 import { searchTournaments, getEvents, getTournament, getTop8, getEntrants, getSetResults, OFFWEEK_SINGLES_RE } from './shared/scrape.mjs';
 import { charRow, dropNight, isSideBracket, offWeekMain, readNights, savesSideResults, saveNights, scrapeMeleeNight, scrapeOneOff, sideRow, standingsRow, scrapeExtraGame } from './shared/nights.mjs';
 import { HUB } from './configs.mjs';
@@ -49,7 +50,7 @@ export function mergeJsonl(file, rows) {
 // the date a moment falls on in a time zone, as YYYY-MM-DD
 const dateIn = (ms, tz) => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(ms);
 // upload the built viewer folder to its Vercel project, unless it's lost too many events. gives back how many it counts
-async function deploy(slug, cfg, { dryRun = false, noDeploy = false, before = null } = {}) {
+export async function deploy(slug, cfg, { dryRun = false, noDeploy = false, before = null, send = deployFolder } = {}) {
   if (dryRun) { console.log(`[${slug}] deploy: skipped (dry run), would run npx ${VERCEL_CLI} --prod in ${cfg.outDir}`); return null; }
   if (noDeploy) { console.log(`[${slug}] deploy: skipped (--no-deploy)`); return null; }
   const folder = path.resolve(ROOT, cfg.outDir);
@@ -57,7 +58,7 @@ async function deploy(slug, cfg, { dryRun = false, noDeploy = false, before = nu
   checkBuilt(folder);
   const events = checkNotShrunk(folder, before);
   console.log(`[${slug}] deploy: npx ${VERCEL_CLI} --prod in ${cfg.outDir}`);
-  const seen = await deployFolder(slug, folder, cfg.url);
+  const seen = await send(slug, folder, cfg.url);
   console.log(`[${slug}] deploy: ${seen === 'live' ? `${cfg.url} is serving this build` : seen}`);
   return events;
 }
@@ -412,19 +413,27 @@ export async function waitForNetwork({ fetchPage = fetch, wait = (ms) => new Pro
   return false;
 }
 
+// who's new since the last run, before each build, so a new night's cards have its names, TOs and map pins the run that
+// finds it. each only asks about what it doesn't know yet, or a location over a month old, so most runs cost a few
+// requests. each stands alone, and a failure just leaves that one a run behind
+const LOOKUPS = [['profile links', () => backfillSlugs()], ['locations', () => backfillLocations()], ['organizers', () => backfillOrganizers()], ['no-shows', () => backfillNoShows()]];
+const rebuildHub = () => spawnSync(process.execPath, [path.join(ROOT, 'web', 'build.mjs')], { cwd: ROOT, stdio: 'inherit', timeout: BUILD_TIMEOUT_MS });
+
 // what the last runs did, for checking on it: node series/refresh.mjs --status
-function printStatus(state) {
+function printStatus(state, registry) {
   const day = (ms) => (ms ? new Date(ms).toLocaleString('en-US', { timeZone: 'America/New_York' }) : 'never');
-  for (const slug of [...Object.keys(REG), 'web-hub']) {
+  for (const slug of [...Object.keys(registry), 'web-hub']) {
     const row = state[slug] ?? {};
     console.log(`${slug}: last run ${day(row.lastRun)}${row.events ? `, ${row.events} events live` : ''}${row.pendingDeploy ? ', DEPLOY PENDING' : ''}`);
     if (row.failures) console.log(`  ${row.failures} failed in a row, last at ${day(row.lastError?.at)}: ${row.lastError?.message}`);
   }
 }
 
-async function main(args) {
+// one tick: what's due gets scraped, built and deployed, and what's left from a failed deploy goes again. gives back the
+// exit code, so a failure of any one series still lets the others run
+export async function main(args, { registry = REG, hub = HUB, stateFile = STATE_FILE, run = runSeries, ship = deploy, steps = LOOKUPS, network = waitForNetwork, buildHub = rebuildHub } = {}) {
   const slugArg = args.find((a) => !a.startsWith('--'));
-  if (slugArg && !REG[slugArg]) { console.error(`unknown series "${slugArg}" (known: ${Object.keys(REG).join(', ')})`); process.exitCode = 1; return; }
+  if (slugArg && !registry[slugArg]) { console.error(`unknown series "${slugArg}" (known: ${Object.keys(registry).join(', ')})`); return 1; }
   const force = args.includes('--now');
   const dryRun = args.includes('--dry-run');
   const noDeploy = args.includes('--no-deploy');
@@ -432,18 +441,19 @@ async function main(args) {
   // a broken state file only costs a scrape that wasn't due, so it never stops a run
   let state = {};
   try {
-    state = readJSON(STATE_FILE, {});
+    state = readJSON(stateFile, {});
   } catch (err) {
     console.error('starting over on refresh-state.json:', err.message);
   }
-  if (args.includes('--status')) { printStatus(state); return; }
-  const save = () => writeJSON(STATE_FILE, state);
+  if (args.includes('--status')) { printStatus(state, registry); return 0; }
+  let status = 0;
+  const save = () => writeJSON(stateFile, state);
   const failed = (slug, err) => {
     const row = state[slug] ?? {};
     state[slug] = { ...row, failures: (row.failures ?? 0) + 1, lastError: { at: Date.now(), message: err.message } };
     if (!dryRun) save();
     console.error(`[${slug}] failed, ${state[slug].failures} in a row, trying again next tick:`, err);
-    process.exitCode = 1;
+    status = 1;
   };
   const worked = (slug, more = {}) => {
     const { failures, lastError, ...row } = state[slug] ?? {};
@@ -451,13 +461,10 @@ async function main(args) {
     if (!dryRun) save();
   };
   const before = (slug) => (args.includes('--force') ? null : state[slug]?.events ?? null);
-  const slugs = slugArg ? [slugArg] : Object.keys(REG);
+  const slugs = slugArg ? [slugArg] : Object.keys(registry);
   let ran = false;
-  // who's new since the last run, before each build, so a new night's cards have its names, TOs and map pins the run that
-  // finds it. each only asks about what it doesn't know yet, or a location over a month old, so most runs cost a few
-  // requests. each stands alone, and a failure just leaves that one a run behind
   const lookups = async () => {
-    for (const [name, work] of [['profile links', backfillSlugs], ['locations', backfillLocations], ['organizers', backfillOrganizers], ['no-shows', backfillNoShows]]) {
+    for (const [name, work] of steps) {
       try {
         await work();
       } catch (err) {
@@ -466,16 +473,17 @@ async function main(args) {
     }
   };
   console.log(`--- ${new Date().toISOString()} refresh ${args.join(' ')}`);
-  const plans = slugs.map((slug) => ({ slug, cfg: REG[slug], ...(force ? { due: true, why: '--now' } : dueNow(REG[slug], state[slug]?.lastRun ?? null)) }));
+  const plans = slugs.map((slug) => ({ slug, cfg: registry[slug], ...(force ? { due: true, why: '--now' } : dueNow(registry[slug], state[slug]?.lastRun ?? null)) }));
   if (!deployOnly && !dryRun && plans.some((plan) => plan.due)) {
-    if (!process.env.STARTGG_TOKEN) { failed(plans[0].slug, new Error('no STARTGG_TOKEN, run it with --env-file=.env')); return; }
-    if (!await waitForNetwork()) { console.error('no network, trying again next tick'); process.exitCode = 1; return; }
+    if (!process.env.STARTGG_TOKEN) { failed(plans[0].slug, new Error('no STARTGG_TOKEN, run it with --env-file=.env')); return status; }
+    if (!await network()) { console.error('no network, trying again next tick'); return 1; }
   }
+  const eventsOf = (events) => (events == null ? {} : { events });
   for (const { slug, cfg, due, why } of plans) {
     if (deployOnly) {
       try {
-        const events = await deploy(slug, cfg, { dryRun, noDeploy, before: before(slug) });
-        worked(slug, { pendingDeploy: false, ...(events == null ? {} : { events }) });
+        const events = await ship(slug, cfg, { dryRun, noDeploy, before: before(slug) });
+        worked(slug, { pendingDeploy: false, ...eventsOf(events) });
         ran = true;
       } catch (err) {
         failed(slug, err);
@@ -487,8 +495,8 @@ async function main(args) {
       // the data's saved and the page is built, so a deploy that failed last tick only needs the deploy
       if (state[slug]?.pendingDeploy && !dryRun && !noDeploy) {
         try {
-          const events = await deploy(slug, cfg, { before: before(slug) });
-          worked(slug, { pendingDeploy: false, ...(events == null ? {} : { events }) });
+          const events = await ship(slug, cfg, { before: before(slug) });
+          worked(slug, { pendingDeploy: false, ...eventsOf(events) });
         } catch (err) {
           failed(slug, err);
         }
@@ -499,7 +507,7 @@ async function main(args) {
     // the start time is what's saved, so a run going past midnight doesn't push the next one back a day
     const startedAt = Date.now();
     try {
-      const { events } = await runSeries(slug, cfg, {
+      const { events } = await run(slug, cfg, {
         dryRun, noDeploy, lastRunMs: state[slug]?.lastRun ?? null, before: before(slug), beforeBuild: dryRun ? null : lookups,
         onBuilt: (stats) => {
           ran = true;
@@ -508,49 +516,51 @@ async function main(args) {
         },
       });
       if (dryRun) ran = true;
-      else worked(slug, { pendingDeploy: false, ...(events == null ? {} : { events }) });
+      else worked(slug, { pendingDeploy: false, ...eventsOf(events) });
     } catch (err) {
       failed(slug, err);
     }
   }
   // the hub bundle reads the rebuilt series data, so it rebuilds with them, and deploys with the rest once
-  // HUB.url names its Vercel project. its own trouble never touches the series pages, and a failed deploy waits for next tick
+  // its address is set. its own trouble never touches the series pages, and a failed deploy waits for next tick
   let hubBuilt = true;
   if (ran && !dryRun && !deployOnly) {
     console.log('[web-hub] rebuild: node web/build.mjs');
-    const res = spawnSync(process.execPath, [path.join(ROOT, 'web', 'build.mjs')], { cwd: ROOT, stdio: 'inherit', timeout: BUILD_TIMEOUT_MS });
+    const res = buildHub();
     hubBuilt = res.status === 0;
     if (!hubBuilt) failed('web-hub', new Error(`build failed for web-hub${res.error ? `: ${res.error.message}` : ''}`));
   }
-  if ((ran || (state['web-hub']?.pendingDeploy && !dryRun && !noDeploy)) && HUB?.url && hubBuilt) {
+  if ((ran || (state['web-hub']?.pendingDeploy && !dryRun && !noDeploy)) && hub?.url && hubBuilt) {
     if (!dryRun && !noDeploy) { state['web-hub'] = { ...state['web-hub'], lastRun: Date.now(), pendingDeploy: true }; save(); }
     try {
-      await deploy('web-hub', HUB, { dryRun, noDeploy });
+      await ship('web-hub', hub, { dryRun, noDeploy });
       worked('web-hub', { pendingDeploy: false });
     } catch (err) {
       failed('web-hub', err);
     }
-  } else if (ran && !HUB?.url) console.log('[web-hub] deploy: skipped (no HUB.url yet. link the web/ Vercel project first, see web/README.md)');
-  if (!ran && !process.exitCode) console.log('nothing due. use --now to force, --dry-run to preview.');
+  } else if (ran && !hub?.url) console.log('[web-hub] deploy: skipped (no HUB.url yet. link the web/ Vercel project first, see web/README.md)');
+  if (!ran && !status) console.log('nothing due. use --now to force, --dry-run to preview.');
+  return status;
 }
 
-// run as a script. a test imports runSeries without running anything
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const args = process.argv.slice(2);
-  // only what can write takes the lock, so checking on a run never stops it
+// one run at a time, and only what can write takes the lock, so checking on a run never stops it
+export async function entry(args, { lockFile = LOCK_FILE, ...deps } = {}) {
   const readOnly = args.includes('--dry-run') || args.includes('--status');
-  const release = readOnly ? () => {} : takeLock(LOCK_FILE);
+  const release = readOnly ? () => {} : takeLock(lockFile);
   if (!release) {
     console.log(`--- ${new Date().toISOString()} refresh: another run is going, leaving it to finish`);
-  } else {
-    process.once('exit', release);
-    try {
-      await main(args);
-    } catch (err) {
-      console.error('refresh stopped, trying again next tick:', err);
-      process.exitCode = 1;
-    } finally {
-      release();
-    }
+    return 0;
+  }
+  process.once('exit', release);
+  try {
+    return await main(args, deps);
+  } catch (err) {
+    console.error('refresh stopped, trying again next tick:', err);
+    return 1;
+  } finally {
+    process.removeListener('exit', release);
+    release();
   }
 }
+
+asScript(import.meta.url, async (args) => { process.exitCode = await entry(args); });

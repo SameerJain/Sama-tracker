@@ -121,9 +121,8 @@ function sameShape(value, fallback, key) {
   if (key === 'channelId') return value === null || typeof value === 'string';
   if (Array.isArray(fallback)) return Array.isArray(value);
   if (isPlainObject(fallback)) return isPlainObject(value);
-  // null defaults like weeklyRecap and deploy are null or an object
-  if (fallback === null) return value === null || isPlainObject(value);
-  return true;
+  // what's left are null defaults like weeklyRecap and deploy, which are null or an object
+  return value === null || isPlainObject(value);
 }
 
 // a valid file with the wrong shape shouldn't stick: one bad key falls back to its default instead of
@@ -263,23 +262,28 @@ let backedUpAt = 0;
 // a backup every hour at most, so a corrupt main file falls back to something recent
 const BACKUP_HOURS = 1;
 
+// best effort: windows temp files refuse this, the rename after it is the real safety. the file is fully written either way
+export function syncToDisk(file, sync = fs.fsyncSync) {
+  try {
+    const fd = fs.openSync(file, 'r');
+    try {
+      sync(fd);
+    } finally {
+      fs.closeSync(fd);
+    }
+  } catch {
+    return false;
+  }
+  return true;
+}
+
 // write + fsync + rename so a crash can't leave it half written. 0600 so ids in it aren't world readable.
 // stringifies the raw file, not the guild-scoped proxy, so saving inside one server keeps the others
 export function save() {
   fs.mkdirSync(stateDir, { recursive: true });
   const text = JSON.stringify(raw, null, 2);
   fs.writeFileSync(`${FILE}.tmp`, text, { mode: 0o600 });
-  // best effort: windows temp files refuse this, the rename below is the real safety
-  try {
-    const fd = fs.openSync(`${FILE}.tmp`, 'r');
-    try {
-      fs.fsyncSync(fd);
-    } finally {
-      fs.closeSync(fd);
-    }
-  } catch {
-    // keep going, the tmp file is fully written either way
-  }
+  syncToDisk(`${FILE}.tmp`);
   fs.renameSync(`${FILE}.tmp`, FILE);
   saveCount++;
   if (Date.now() - backedUpAt > BACKUP_HOURS * 60 * 60 * 1000) {
