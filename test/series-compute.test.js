@@ -726,7 +726,8 @@ test('all of UB Smash has a by-the-numbers card, and brackets pass events since 
   // why they don't match each other, or the cards below, in the note under them
   assert.match(card, /Two tournaments on the same date count as one event/);
   assert.match(card, /which is why there are more brackets than events/);
-  assert.match(card, /The cards further down only count on and off weeks, so their numbers are lower\. Click a number to see what's in it\./);
+  assert.match(card, /Click a number to see what's in it\./);
+  assert.doesNotMatch(card, /further down only count/);
   assert.match(card, /Unique lifetime players<\/span><b>~/);
   for (const view of ROYALE_VIEWS.filter((each) => each !== 'index.html')) assert.equal(await royaleCard(view, 'numbers'), null, view);
   // the running count on the series chart goes by the same rule

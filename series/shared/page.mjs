@@ -78,7 +78,7 @@ export const CSS = [
   'body[data-view="nasb"] .viewseg .on{background:#c2410c;border-color:#c2410c}',
   // override inline card accents only on UB views, keeping their view palettes
   'body[data-view] .card{border-top:1px solid var(--line)!important}',
-  'body{font-family:system-ui,sans-serif;max-width:1100px;margin:0 auto;padding:16px;color:var(--fg);background:var(--bg)}',
+  'body{font-family:Arial,Helvetica,sans-serif;max-width:1100px;margin:0 auto;padding:16px;color:var(--fg);background:var(--bg)}',
   'table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}',
   'th,td{border:1px solid var(--line);padding:4px 8px;text-align:left}',
   'th{background:var(--head)}',
@@ -224,7 +224,7 @@ export const CSS_EXTRA = [
   '#winmodal{touch-action:none}',
   '#winmodal>div{overscroll-behavior:contain;touch-action:pan-y}',
   '.series-switch{font-size:13px;margin:6px 0 0;color:#888}',
-  '.pagehead h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:30px;line-height:1.2;margin:8px 0 4px}',
+  '.pagehead h1{font-weight:600;font-size:30px;line-height:1.2;margin:8px 0 4px}',
   '.lede{font-size:15px;margin:0;color:#666}',
   'body.dark .lede{color:#aaa}',
   '.viewswitch{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:12px 14px;margin:14px 0}',
@@ -245,7 +245,7 @@ export const CSS_EXTRA = [
   '.viewtile b{display:block;font-size:15px;overflow-wrap:anywhere}',
   '.numbertiles .viewtile b{font-size:22px}',
   '.viewnote{font-size:14px;margin:8px 0 4px}',
-  '.sectionhead{font-family:Georgia,"Times New Roman",serif;font-size:21px;margin:28px 0 -4px;padding-bottom:4px;border-bottom:2px solid var(--line)}',
+  '.sectionhead{font-size:21px;margin:28px 0 -4px;padding-bottom:4px;border-bottom:2px solid var(--line)}',
   '.navtop{display:none}',
   '.morebars summary,.fold summary{cursor:pointer;font-size:13px;color:#4c78a8;padding:4px 0 10px}',
   '.navhead{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#888;margin:10px 0 6px}',
@@ -374,8 +374,8 @@ export const CSS_EXTRA = [
   + '@media (pointer:coarse){.tablefilter,.picker,.playspeed select,.character-picker input,.character-picker select{font-size:16px}}'
   // a phone on its side doesn't blow the text up, and native controls and scrollbars follow dark mode
   + 'html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body.dark{color-scheme:dark}'
-  + '.nextevent{padding:18px 20px;border-left:4px solid var(--accent,#4c78a8)}.nextevent h2{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}'
-  + '.nextevent-name{font-family:Georgia,"Times New Roman",serif;font-size:26px;line-height:1.25;font-weight:600;margin:6px 0 14px;overflow-wrap:anywhere}'
+  + '.nextevent{padding:18px 20px}.nextevent h2{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}'
+  + '.nextevent-name{font-size:26px;line-height:1.25;font-weight:600;margin:6px 0 14px;overflow-wrap:anywhere}'
   + '.nextevent-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px 24px;margin:0 0 16px}.nextevent-facts dt{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#888}.nextevent-facts dd{margin:3px 0 0;font-size:16px;overflow-wrap:anywhere}'
   + 'a.nextevent-go,body[data-view] a.nextevent-go{display:inline-block;padding:9px 18px;font-weight:600;text-decoration:none;border-radius:2px;background:var(--accent,#4c78a8);color:var(--card)}';
 

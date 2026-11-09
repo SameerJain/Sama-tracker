@@ -158,7 +158,7 @@ events, standings, character games).
     short: 'UB Smash',
     academic: true,
     sinceNote: "The first UB tournament on start.gg. UB ran Smash events before that, going back to Smash 64 in 1999, and those aren't counted here.",
-    numbersNote: 'This is every UB event on start.gg: Ultimate, Melee, NASB and the casual ones on the Misc. page. Two tournaments on the same date count as one event. Each game or format at an event is its own bracket, which is why there are more brackets than events. The cards further down only count on and off weeks, so their numbers are lower. Click a number to see what\'s in it.',
+    numbersNote: 'This is every UB event on start.gg: Ultimate, Melee, NASB and the casual ones on the Misc. page. Two tournaments on the same date count as one event. Each game or format at an event is its own bracket, which is why there are more brackets than events. Click a number to see what\'s in it.',
     extras: ['redemption'],
     allWinners: ['ultimate', 'redemption'],
     meleePage: true,
