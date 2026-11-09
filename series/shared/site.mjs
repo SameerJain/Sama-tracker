@@ -1588,7 +1588,7 @@ showPick();</script>`;
 <style>${CSS}${CSS_EXTRA}</style>
 </head><body${view ? ` data-view="${view.events}"` : ''}>
 <header class="pagehead"><h1>${esc(headline)}</h1>${cfg.lede ? `<p class="lede">${esc(cfg.lede)}</p>` : ''}${switcher}</header>
-${nextEventCard(readJson('next-event.json', null))}${numbersTop}${viewBox}
+${nextEventCard(readJson('next-event.json', null), { tz: reg.schedule?.tz, homeNames: cfg.homeNames })}${numbersTop}${viewBox}
 <div id="toolbar"><button id="navtoggle" aria-label="toggle menu">Menu</button> <button id="darkbtn">Dark</button></div>
 <nav class="side">${viewing ? `<a class="navnow" href="#viewswitch"><small>Viewing</small>${esc(viewing)}</a>\n<a class="navtop" href="#viewswitch">Options</a>\n` : ''}${navSections}</nav>
 ${sections.map(([name, list]) => `<div class="sectionhead">${esc(name)}</div>\n${list.map((c) => c.html).join('\n')}`).join('\n')}

@@ -34,5 +34,6 @@
   "src/tracker/slippi.js": 10,
   "src/tracker/streams.js": 14,
   "src/tracker/threads.js": 21,
-  "src/tracker/tournaments.js": 41
+  "src/tracker/tournaments.js": 41,
+  "web/build.mjs": 2
 }
