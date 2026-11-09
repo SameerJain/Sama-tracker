@@ -7,14 +7,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readJSON as readJson, writeAtomic } from './shared/files.mjs';
 import { getCharGames, getEntrants, getEvents, getSetResults, OFFWEEK_SINGLES_RE } from './shared/scrape.mjs';
+import { asScript } from './shared/script.mjs';
 import { setRequestGap } from '../src/startgg/queue.js';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const REG = JSON.parse(fs.readFileSync(path.join(ROOT, 'series', 'series.json'), 'utf8'));
 const SAVE_EVERY = 5;
 const DAY = 86400;
-setRequestGap(1500);
 
 // scored means a set list saved since scores were, so an event from the first pass without them goes again.
 // one with no sets goes again until it's been looked at after the night, since the refresh can find a
@@ -23,29 +23,14 @@ const done = (row) => Array.isArray(row.sets) && row.sets.every((set) => 'wScore
   && (row.sets.length > 0 || (row.setsCheckedAt ?? 0) > row.startAt + DAY);
 
 const readJsonl = (file) => (fs.existsSync(file) ? fs.readFileSync(file, 'utf8').trim().split('\n').filter(Boolean).map((line) => JSON.parse(line)) : []);
-const readJson = (file, fallback) => (fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : fallback);
 const day = (row) => new Date(row.startAt * 1000).toISOString().slice(0, 10);
 
-// windows refuses to rename over a file another process has open, like a build reading it, so that waits a bit
-async function writeFile(file, text) {
-  fs.writeFileSync(`${file}.tmp`, text);
-  for (let tries = 1; ; tries++) {
-    try {
-      fs.renameSync(`${file}.tmp`, file);
-      return;
-    } catch (err) {
-      if (!['EPERM', 'EBUSY', 'EACCES'].includes(err.code) || tries >= 20) throw err;
-      await new Promise((resolve) => setTimeout(resolve, 500));
-    }
-  }
-}
-
-const save = (file, rows) => writeFile(file, rows.map((row) => JSON.stringify(row)).join('\n') + '\n');
+const save = (file, rows) => writeAtomic(file, rows.map((row) => JSON.stringify(row)).join('\n') + '\n');
 // the same layout the refresh writes its json in
-const saveJson = (file, value) => writeFile(file, JSON.stringify(value, null, 2));
+const saveJson = (file, value) => writeAtomic(file, JSON.stringify(value, null, 2));
 
-async function backfill(slug) {
-  const file = path.join(ROOT, REG[slug].researchDir, 'chars-by-event.jsonl');
+async function backfill(slug, dir, saveEvery) {
+  const file = path.join(dir, 'chars-by-event.jsonl');
   const rows = readJsonl(file);
   const todo = rows.filter((row) => !done(row));
   console.log(`[${slug}] ${todo.length} of ${rows.length} events need set results`);
@@ -57,14 +42,13 @@ async function backfill(slug) {
     // the set count from the first scrape should match, short of sets reset since
     const gap = row.totalSets != null && row.sets.length !== row.totalSets ? ` (first scrape had ${row.totalSets})` : '';
     console.log(`[${slug}] ${fetched}/${todo.length} ${day(row)} ${row.eventName}: ${row.sets.length} sets${gap}`);
-    if (fetched % SAVE_EVERY === 0) await save(file, rows);
+    if (fetched % saveEvery === 0) await save(file, rows);
   }
   await save(file, rows);
 }
 
 // each off-week night's singles bracket, the same row shape as chars-by-event.jsonl, in a file of its own
-async function backfillOffweeks(slug) {
-  const dir = path.join(ROOT, REG[slug].researchDir);
+async function backfillOffweeks(slug, dir, saveEvery) {
   const nights = readJson(path.join(dir, 'offweek-tournaments.json'), []);
   if (!nights.length) return;
   const file = path.join(dir, 'offweek-chars-by-event.jsonl');
@@ -94,15 +78,14 @@ async function backfillOffweeks(slug) {
     if (at >= 0) rows[at] = row; else rows.push(row);
     fetched++;
     console.log(`[${slug}] off week ${fetched}/${todo.length} ${day(row)} ${t.name} · ${eventName}: ${sets.length} sets, ${games.length} games with characters`);
-    if (fetched % SAVE_EVERY === 0) await save(file, rows.sort((a, b) => a.startAt - b.startAt || a.eventId - b.eventId));
+    if (fetched % saveEvery === 0) await save(file, rows.sort((a, b) => a.startAt - b.startAt || a.eventId - b.eventId));
   }
   if (fetched) await save(file, rows.sort((a, b) => a.startAt - b.startAt || a.eventId - b.eventId));
 }
 
 // melee entrants for attendance. main nights have their events saved, so it's every melee event without a list
 // yet. off weeks don't, so each gets asked about once, then marked with meleeCheckedAt. both skip what's done
-async function backfillMelee(slug) {
-  const dir = path.join(ROOT, REG[slug].researchDir);
+async function backfillMelee(slug, dir, saveEvery) {
   const file = path.join(dir, 'attendance-melee.json');
   const rows = readJson(file, []);
   const have = new Set(rows.map((row) => row.eventId));
@@ -122,13 +105,13 @@ async function backfillMelee(slug) {
 
   for (const [i, { t, e }] of mains.entries()) {
     await add(t, e);
-    if ((i + 1) % SAVE_EVERY === 0) await saveJson(file, rows);
+    if ((i + 1) % saveEvery === 0) await saveJson(file, rows);
   }
   for (const [i, row] of unchecked.entries()) {
     const t = offNights.get(row.tournamentId);
     for (const e of (await getEvents(t.id)).filter(isMelee)) await add(t, e);
     row.meleeCheckedAt = Math.floor(Date.now() / 1000);
-    if ((i + 1) % SAVE_EVERY === 0) {
+    if ((i + 1) % saveEvery === 0) {
       await saveJson(file, rows);
       await saveJson(offFile, offRows);
     }
@@ -139,11 +122,18 @@ async function backfillMelee(slug) {
   }
 }
 
-const only = process.argv[2];
-for (const slug of Object.keys(REG)) {
-  if (only && slug !== only) continue;
-  await backfill(slug);
-  await backfillOffweeks(slug);
-  await backfillMelee(slug);
+export async function backfillSets(root = ROOT, only = null, { saveEvery = SAVE_EVERY } = {}) {
+  for (const [slug, { researchDir }] of Object.entries(readJson(path.join(root, 'series', 'series.json'), {}))) {
+    if (only && slug !== only) continue;
+    const dir = path.join(root, researchDir);
+    await backfill(slug, dir, saveEvery);
+    await backfillOffweeks(slug, dir, saveEvery);
+    await backfillMelee(slug, dir, saveEvery);
+  }
+  console.log('backfill done');
 }
-console.log('backfill done');
+
+asScript(import.meta.url, ([only]) => {
+  setRequestGap(1500);
+  return backfillSets(ROOT, only);
+});

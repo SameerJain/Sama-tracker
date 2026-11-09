@@ -4,7 +4,7 @@ import fs from 'node:fs';
 
 const LOCKED = new Set(['UNKNOWN', 'EPERM', 'EBUSY', 'EACCES']);
 // windows antivirus or sync can hold a file it just saw written for a moment. those wait 200ms and try again, up to 2 seconds
-function retrying(work) {
+export function retrying(work) {
   for (let tries = 1; ; tries++) {
     try {
       return work();

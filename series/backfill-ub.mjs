@@ -8,24 +8,22 @@
 // it also fills in the main bracket's top 4 for off weeks saved before those were kept.
 // usage: node --env-file=.env series/backfill-ub.mjs
 // it skips what's done, so it's fine to rerun. requests go 1.5s apart, since the deployed bot shares the token
-import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
+import { readJSON, writeJSON } from './shared/files.mjs';
 import { getEvents, getTop8, getTournament } from './shared/scrape.mjs';
 import { offWeekMain, readNights, saveNights, scrapeMeleeNight, scrapeOffWeek, scrapeOneOff, scrapeOnWeek, standingsRow } from './shared/nights.mjs';
+import { asScript } from './shared/script.mjs';
 import { setRequestGap } from '../src/startgg/queue.js';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const BASE = path.join(ROOT, 'research_notes', 'ub-smash-royale');
 export const FOLDERS = ['pre-rebrand', 'melee', 'one-offs'];
 const SCRAPES = { on: scrapeOnWeek, off: scrapeOffWeek, melee: scrapeMeleeNight, oneoff: scrapeOneOff };
-const readJson = (file, fallback) => (fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : fallback);
 
-async function scrapeFolder(folder) {
-  const dir = path.join(BASE, folder);
-  const nights = readJson(path.join(dir, 'nights.json'), []);
+async function scrapeFolder(dir, folder) {
+  const nights = readJSON(path.join(dir, 'nights.json'), []);
   const doneFile = path.join(dir, 'done.json');
-  const done = readJson(doneFile, {});
+  const done = readJSON(doneFile, {});
   const out = readNights(dir);
   const todo = nights.filter((night) => !done[night.id]);
   console.log(`[${folder}] ${todo.length} of ${nights.length} nights to scrape`);
@@ -40,7 +38,7 @@ async function scrapeFolder(folder) {
     console.log(`${i + 1}/${todo.length} ${new Date(t.startAt * 1000).toISOString().slice(0, 10)} ${week} ${t.name}${kept ? '' : ': nothing to save'}`);
     // a save per night, so stopping it loses one at most
     saveNights(dir, out);
-    fs.writeFileSync(doneFile, JSON.stringify(done, null, 2));
+    writeJSON(doneFile, done);
   }
 }
 
@@ -57,11 +55,15 @@ async function fillOffWeekWinners(dir) {
   }
 }
 
-// run as a script. a test imports it without running anything
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  setRequestGap(1500);
-  for (const folder of FOLDERS) await scrapeFolder(folder);
-  await fillOffWeekWinners(BASE);
-  await fillOffWeekWinners(path.join(BASE, 'pre-rebrand'));
+export async function backfillUb(root = ROOT) {
+  const base = path.join(root, 'research_notes', 'ub-smash-royale');
+  for (const folder of FOLDERS) await scrapeFolder(path.join(base, folder), folder);
+  await fillOffWeekWinners(base);
+  await fillOffWeekWinners(path.join(base, 'pre-rebrand'));
   console.log('UB backfill done');
 }
+
+asScript(import.meta.url, () => {
+  setRequestGap(1500);
+  return backfillUb();
+});
