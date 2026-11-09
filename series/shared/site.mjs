@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { hbars, barList, line, growthLine, academicStartYear } from './charts.mjs';
 import { overTime, numberedRuns, numberChart, runColor, movers, tosSentence } from './history.mjs';
-import { LINK_PREVIEWS, previewPage, previewTags, savePreview } from './preview.mjs';
+import { pageTiles, LINK_PREVIEWS, previewPage, previewTags, savePreview } from './preview.mjs';
 import {
   winnersFromStandings, streaksFromStandings, attendanceRanking, charStats, mostUsedChars, validateSeries,
   attendanceHistogram, attendanceFlow, returnRates, matchupMatrix, cumulativePlayers, crossSeries,
@@ -13,6 +13,7 @@ import {
   periodRetention, retentionLists, favourites, winSpread, attendanceNights, entrantIds, standingId, firstTournamentWins, characterCoverage, isDoubles, monthOf, yearOf,
 } from './compute.mjs';
 import { count, ordinal, tiedNames, topOf, topWithTies } from '../../src/format.js';
+import { retrying } from './files.mjs';
 import { CSS, CSS_EXTRA, esc, scriptJson, TRUSTED, dstr, trunc, csv, pill, fold, card, scrollTable, seriesSwitcher, filterInput, coverageNote, charHead, aboutCount, PLAYER_COUNT_NOTE, CLIENT_JS_SORT, CLIENT_JS_UI, CLIENT_JS_NAV, MODAL_HTML, clientModal, nextEventCard } from './page.mjs';
 import { IMAGES_POLICY, SERIES_HEADER_POLICY, withPolicy, writeDeployFiles } from './security.mjs';
 import { VIEWER, HUB, BOTH_SERIES } from '../configs.mjs';
@@ -36,7 +37,7 @@ const PRE_REBRAND = 'pre-rebrand';
 // start.gg's flag is right, even for the 2020 UB Smash Offline nights: their own pages call them online tournaments
 const onlineNight = (t) => Boolean(t.isOnline);
 // reading every saved list takes a moment and a build runs a dozen views, so it happens once
-let identities = null;
+let repoIdentities = null;
 // the page's sections, in order, and the cards in each. the side menu goes by these too.
 // most interesting first for a casual reader, the competitive deep cuts last
 const SECTIONS = [
@@ -67,27 +68,17 @@ const NASB_SECTIONS = [
 
 // windows antivirus or sync can hold a file it just saw written for a moment, which fails the whole build.
 // those errors wait 200ms and try again, up to 2 seconds
-const LOCKED = ['UNKNOWN', 'EPERM', 'EBUSY', 'EACCES'];
-function writeRetrying(file, content) {
-  for (let tries = 1; ; tries++) {
-    try {
-      return writeFileSync(file, content);
-    } catch (err) {
-      if (!LOCKED.includes(err.code) || tries >= 10) throw err;
-      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 200);
-    }
-  }
-}
+const writeRetrying = (file, content) => retrying(() => writeFileSync(file, content));
 
 // a view is one of cfg.views, or the only one a series without views has. everyEvent brings in the nights from before a
 // rebrand and has every card count off weeks, place keeps only its online or offline nights, and folder reads a
 // separate set of nights instead of the series' own. dataFolder gives its downloads a folder under data/
-export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, htmlFile = 'index.html', writeFiles = true, everyEvent = false, place = 'both', folder = null, game = 'Ultimate', dataFolder = null, slim = false, nasbOnly = false } = {}) {
-  const reg = JSON.parse(readFileSync(path.join(ROOT, 'series', 'series.json'), 'utf8'))[slug];
+export function buildSite(slug, { root = ROOT, countOffweeks = true, offweeksOnly = false, htmlFile = 'index.html', writeFiles = true, everyEvent = false, place = 'both', folder = null, game = 'Ultimate', dataFolder = null, slim = false, nasbOnly = false } = {}) {
+  const reg = JSON.parse(readFileSync(path.join(root, 'series', 'series.json'), 'utf8'))[slug];
   const cfg = VIEWER[slug];
   if (!reg || !cfg) throw new Error('unknown series ' + slug);
-  const SRC = path.join(ROOT, reg.researchDir);
-  const OUT = path.join(ROOT, reg.outDir);
+  const SRC = path.join(root, reg.researchDir);
+  const OUT = path.join(root, reg.outDir);
   // where this view's downloads go, the way the page names them
   const dataPath = dataFolder ? `data/${dataFolder}` : 'data';
   const DATA = `${OUT}/${dataPath}`;
@@ -96,8 +87,8 @@ export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, ht
   // character heads, fetched once into series/shared/char-icons and copied per page; missing files only
   mkdirSync(OUT + '/images/chars', { recursive: true });
   try {
-    for (const file of readdirSync(path.join(ROOT, 'series', 'shared', 'char-icons'))) {
-      if (!existsSync(path.join(OUT, 'images', 'chars', file))) copyFileSync(path.join(ROOT, 'series', 'shared', 'char-icons', file), path.join(OUT, 'images', 'chars', file));
+    for (const file of readdirSync(path.join(root, 'series', 'shared', 'char-icons'))) {
+      if (!existsSync(path.join(OUT, 'images', 'chars', file))) copyFileSync(path.join(root, 'series', 'shared', 'char-icons', file), path.join(OUT, 'images', 'chars', file));
     }
   } catch { /* no icons saved yet; names render as plain text */ }
   const readJson = (f, fb) => { try { return JSON.parse(readFileSync(path.join(SRC, f), 'utf8')); } catch { return fb; } };
@@ -186,7 +177,8 @@ export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, ht
     if (!appearances.has(id)) appearances.set(id, new Set());
     appearances.get(id).add(s.tournamentId);
   }
-  identities ??= loadPlayerIdentities();
+  // the same people for every view of a build, so it's only worked out once
+  const identities = root === ROOT ? (repoIdentities ??= loadPlayerIdentities()) : loadPlayerIdentities(root);
   const { folded: ghostFold, ghostsOf, profiles, mainProfiles } = identities;
   const foldId = (id) => (id == null ? id : ghostFold.get(String(id)) ?? id);
   const linked = (account, tag) => (account ? `<a href="https://www.start.gg/${esc(account)}">${esc(tag)}</a>` : esc(tag));
@@ -379,13 +371,13 @@ export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, ht
 
   // cross-series: the same player ids entered in every other series too.
   // reads the other series' research data straight from its folder
-  const registry = JSON.parse(readFileSync(path.join(ROOT, 'series', 'series.json'), 'utf8'));
+  const registry = JSON.parse(readFileSync(path.join(root, 'series', 'series.json'), 'utf8'));
   const seriesData = [{ slug, entered: enteredList, winners }];
   // the same people's events and results in the other series, for the popups on the both-series card
   const otherSeries = [];
   for (const [otherSlug, otherReg] of Object.entries(registry)) {
     if (otherSlug === slug) continue;
-    const otherDir = path.join(ROOT, otherReg.researchDir);
+    const otherDir = path.join(root, otherReg.researchDir);
     const other = loadSeriesPlayers(otherDir, { folded: ghostFold, dqNights: identities.dqNights });
     otherSeries.push({ slug: otherSlug, ...other });
     seriesData.push({ slug: otherSlug, entered: other.attendance.map((p) => ({ id: p.id, tag: p.tag, events: p.eventsEntered })), winners: other.winners.map((w) => ({ ...w, names: w.aliases })) });
@@ -906,7 +898,7 @@ export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, ht
   const nasbResults = nasbOnly ? readJson('misc-standings.json', []) : [];
   const miscRows = nasbOnly ? miscBrackets([...['', 'pre-rebrand/', 'one-offs/'].flatMap((dir) => readJson(dir + 'tournaments-events.json', [])), ...readJson('misc-tournaments.json', [])], nasbResults) : [];
   const nasb = nasbOnly ? nasbStats(miscRows, nasbResults, foldId) : null;
-  const allSeries = JSON.parse(readFileSync(path.join(ROOT, 'series', 'series.json'), 'utf8'));
+  const allSeries = JSON.parse(readFileSync(path.join(root, 'series', 'series.json'), 'utf8'));
   const switcher = seriesSwitcher(slug, allSeries, HUB);
   const cards = [];
   const add = (id, label, html) => cards.push({ id, label, html });
@@ -1025,7 +1017,7 @@ export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, ht
 
   const firstWins = firstTournamentWins(soloStandings).map((r) => ({ ...soloStandings.find((s) => s.startAt === r.startAt && s.standings.some((p) => p.placement === 1 && p.players?.some((pl) => String(pl.id) === r.id))), ...r, winner: { id: r.id, tag: r.tag } }));
   const placeText = (p) => (p == null ? 'outside top 8' : ordinal(p));
-  const historyFile = path.join(ROOT, 'research_notes/global-player-history.json');
+  const historyFile = path.join(root, 'research_notes/global-player-history.json');
   const globalHistory = existsSync(historyFile) ? JSON.parse(readFileSync(historyFile, 'utf8')) : null;
   const globalUpsets = globalHistory && !slim ? rankGlobalUpsets(charRows, { ...globalHistory, aliases: Object.fromEntries(ghostFold), guessed: [...identities.guessed.keys()] }) : null;
   writeData('global-upsets.json', globalUpsets);
@@ -1443,7 +1435,7 @@ showPick();</script>`;
   }
   // the people these options count, each view its own. the map's minimum holds on every one of them
   const mapPeople = nasb ? nasb.board : whole ? whole.everyone : enteredList;
-  const places = seriesPlaces(SRC, { root: ROOT, people: identities, only: mapPeople.map((p) => p.id) });
+  const places = seriesPlaces(SRC, { root, people: identities, only: mapPeople.map((p) => p.id) });
   if (places) {
     const { html, info } = playerMap(places);
     Object.assign(winInfo, info);
@@ -1468,7 +1460,7 @@ showPick();</script>`;
     }
   }
   // inline the icon so saved pages keep it, including every view of a series
-  const faviconPath = cfg.favicon ? path.join(OUT, cfg.favicon) : path.join(ROOT, 'series', 'shared', 'favicon.png');
+  const faviconPath = cfg.favicon ? path.join(OUT, cfg.favicon) : path.join(root, 'series', 'shared', 'favicon.png');
   const faviconType = path.extname(faviconPath) === '.svg' ? 'image/svg+xml' : 'image/png';
   const icon = existsSync(faviconPath) ? `data:${faviconType};base64,${readFileSync(faviconPath).toString('base64')}` : null;
   const favicon = icon ? `<link rel="icon" type="${faviconType}" href="${icon}">` : '';
@@ -1589,10 +1581,7 @@ showPick();</script>`;
     siteName: reg.name, siteUrl: reg.url, file: htmlFile, version: shareAmount.replace(/\D/g, '') });
   const crowd = inPersonRecord ?? top;
   const shareSub = [...narrowed, since].filter(Boolean).join(' · ');
-  if (LINK_PREVIEWS) savePreview(slug, htmlFile, previewPage({ name: cfg.title, sub: shareSub.charAt(0).toUpperCase() + shareSub.slice(1), icon, color: ON_TINT[view?.events] ?? ON_TINT.all, host: reg.url ? new URL(reg.url).host : reg.name,
-    tiles: nasb
-      ? [['Brackets', nasb.played.length], ['Players', sharePlayers], ['Entries', nasb.entries], ['Biggest bracket', nasb.biggest?.entrants ?? '—']]
-      : [['Events', shown.nights], ['Players', sharePlayers], ['Sets', shown.sets.toLocaleString('en-US')], [inPersonRecord ? 'Biggest in-person crowd' : 'Biggest crowd', crowd?.attendees ?? '—']] }));
+  if (LINK_PREVIEWS) savePreview(slug, htmlFile, previewPage({ name: cfg.title, sub: shareSub.charAt(0).toUpperCase() + shareSub.slice(1), icon, color: ON_TINT[view?.events] ?? ON_TINT.all, host: reg.url ? new URL(reg.url).host : reg.name, tiles: pageTiles({ nasb, shown, players: sharePlayers, inPerson: inPersonRecord, crowd }) }));
   const html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${ON_TINT[view?.events] ? `<meta name="theme-color" content="${ON_TINT[view.events]}">` : ''}
 <title>${esc(shareTitle)}</title>${shareTags}${favicon}

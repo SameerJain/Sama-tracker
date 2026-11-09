@@ -42,7 +42,9 @@ export async function backfillGames(root = ROOT, args = []) {
   }
 }
 
-asScript(import.meta.url, (args) => {
+export function run(args, root = ROOT) {
   setRequestGap(900);
-  return backfillGames(ROOT, args);
-});
+  return backfillGames(root, args);
+}
+
+asScript(import.meta.url, run);

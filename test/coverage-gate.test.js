@@ -119,6 +119,15 @@ test('a finished file comes off the baseline with --update, and any failed step 
   assert.match(said.at(-1), /failed, so coverage wasn't checked/);
 });
 
+test('--list says exactly which lines are left, so they can be found', (t) => {
+  const root = fakeRepo(t);
+  writeFileSync(join(root, 'test', 'coverage-baseline.json'), JSON.stringify({ 'src/never.js': 2 }));
+  const said = [];
+  assert.equal(main(['--list'], { root, run: fakeRun(root), log: (line) => said.push(line) }), 0);
+  assert.ok(said.includes('src/never.js: 1, 2'));
+  assert.ok(!said.some((line) => line.startsWith('src/a.js:')));
+});
+
 test('every line in the repo covered reads as done', (t) => {
   const root = fakeRepo(t);
   rmSync(join(root, 'src', 'never.js'));

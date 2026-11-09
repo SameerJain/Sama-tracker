@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
-import { pathToFileURL } from 'node:url';
 import { predict } from '../src/predict.js';
 import { singles } from '../src/startgg.js';
+import { asScript } from '../series/shared/script.mjs';
 
 // replays /predict on sets the tracked players already played against each other, each one with only what
 // happened before it, and says how well the odds held up. run it after changing a constant in predict.js:
@@ -97,7 +97,7 @@ export function report({ n, logLoss, brier, favouriteWon, buckets }) {
 }
 
 // tracked players from a state file, every server's in a multi-server one, once each
-function trackedPlayers(file) {
+export function trackedPlayers(file) {
   const saved = JSON.parse(readFileSync(file, 'utf8'));
   const lists = [saved.players ?? {}, ...Object.values(saved.guilds ?? {}).map((guild) => guild.players ?? {})];
   const players = new Map();
@@ -109,7 +109,7 @@ function trackedPlayers(file) {
   return [...players.values()];
 }
 
-async function fetchHistories(players) {
+export async function fetchHistories(players) {
   const startgg = await import('../src/startgg.js');
   const histories = new Map();
   for (const player of players) {
@@ -127,7 +127,7 @@ async function fetchHistories(players) {
   return histories;
 }
 
-async function main(args) {
+export async function main(args) {
   const option = (name) => {
     const at = args.indexOf(`--${name}`);
     return at === -1 ? null : args[at + 1];
@@ -146,9 +146,4 @@ async function main(args) {
   console.log(report(score(backtest(histories))));
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  main(process.argv.slice(2)).catch((err) => {
-    console.error(err.message);
-    process.exit(1);
-  });
-}
+asScript(import.meta.url, main);

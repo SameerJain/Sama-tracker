@@ -27,7 +27,7 @@ const CSS = `
 `;
 
 // this function is embedded in the fragment; keep it independent of module imports
-function wirePicker(root, initial, cap) {
+export function wirePicker(root, initial, cap) {
   const choices = Array.from(root.querySelectorAll('input[type="checkbox"]'));
   const groups = Array.from(root.querySelectorAll('.character-series'));
   const byName = new Map(choices.map((input) => [input.value, input]));

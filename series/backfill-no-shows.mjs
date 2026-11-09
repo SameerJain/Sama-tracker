@@ -31,7 +31,7 @@ export function unsavedBrackets(activity, checks, now) {
   return [...todo.values()];
 }
 
-export async function backfillNoShows(root = ROOT, { api = { getSetResults }, now = Math.floor(Date.now() / 1000) } = {}) {
+export async function backfillNoShows(root = ROOT, { api = { getSetResults }, now = Math.floor(Date.now() / 1000), saveEvery = SAVE_EVERY } = {}) {
   const registry = JSON.parse(readFileSync(path.join(root, 'series/series.json'), 'utf8'));
   const activity = Object.values(registry).map((series) => savedActivity(path.join(root, series.researchDir)));
   const checks = readChecks(root);
@@ -46,7 +46,7 @@ export async function backfillNoShows(root = ROOT, { api = { getSetResults }, no
     const sets = await api.getSetResults(eventId);
     if (sets.length) checks.setRows.push({ eventId, tournamentId, sets: sets.map((set) => ({ wPlayers: idsOnly(set.wPlayers), lPlayers: idsOnly(set.lPlayers), dq: Boolean(set.dq) })) });
     checks.checkedEvents.push(eventId);
-    if ((i + 1) % SAVE_EVERY === 0) {
+    if ((i + 1) % saveEvery === 0) {
       save();
       console.log(`no-show checks: ${i + 1} of ${brackets.length} brackets`);
     }

@@ -63,7 +63,9 @@ export async function backfillUb(root = ROOT) {
   console.log('UB backfill done');
 }
 
-asScript(import.meta.url, () => {
+export function run(_args, root = ROOT) {
   setRequestGap(1500);
-  return backfillUb();
-});
+  return backfillUb(root);
+}
+
+asScript(import.meta.url, run);

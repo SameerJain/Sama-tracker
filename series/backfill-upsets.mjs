@@ -6,13 +6,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { writeAtomic } from './shared/files.mjs';
+import { asScript } from './shared/script.mjs';
 import { getSetHistory, setRequestGap } from '../src/startgg.js';
 import { isDoubles } from './shared/compute.mjs';
 import { loadPlayerAliases, loadPlayerIdentities } from './shared/players.mjs';
 import { collectLocalCandidates, rankGlobalUpsets } from './shared/global-upsets.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
-const CACHE_FILE = path.join(ROOT, 'research_notes/global-player-history.json');
+const CACHE_FILE = 'research_notes/global-player-history.json';
 const GAP_MS = 1500;
 const GAMES = { ultimate: 'Ultimate', melee: 'Melee' };
 const readJson = (file, fallback) => fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : fallback;
@@ -135,17 +137,7 @@ export async function fetchPlayerHistory(playerId, cache, { fetchPage = getSetHi
   return entry;
 }
 
-async function saveJson(file, value, pretty = false) {
-  const temp = `${file}.tmp`;
-  fs.writeFileSync(temp, JSON.stringify(value, null, pretty ? 2 : undefined) + '\n');
-  for (let tries = 1; ; tries++) {
-    try { fs.renameSync(temp, file); return; }
-    catch (err) {
-      if (!['EPERM', 'EBUSY', 'EACCES'].includes(err.code) || tries >= 20) throw err;
-      await new Promise((resolve) => setTimeout(resolve, 500));
-    }
-  }
-}
+const saveJson = (file, value, pretty = false) => writeAtomic(file, `${JSON.stringify(value, null, pretty ? 2 : undefined)}\n`);
 
 function describe(slug, plan, options) {
   const batch = plan.pendingPlayerIds.slice(0, options.players);
@@ -159,24 +151,26 @@ function describe(slug, plan, options) {
   };
 }
 
-export async function main(args = process.argv.slice(2)) {
+export async function main(args = [], root = ROOT) {
+  let status = 0;
+  const cacheFile = path.join(root, CACHE_FILE);
   const options = parseArgs(args);
   if (options.help) {
     console.log('node series/backfill-upsets.mjs [slug] [--estimate | --offline | --probe | --fetch] [--game ultimate|melee] [--players N] [--candidates N]\nDefault: estimate only, Ultimate, all candidates and players. --game melee selects the sets the melee pages rank and writes global-upsets-melee.json, in the same history cache. --players bounds newly attempted player histories, never their pages. --candidates is an explicitly labeled frequency-prioritized set sample. --probe fetches only missing first pages to learn totalPages, leaving multi-page histories incomplete. --offline writes cached reports; --fetch resumes every remaining page and writes reports.');
-    return;
+    return status;
   }
-  const registry = readJson(path.join(ROOT, 'series/series.json'), {});
+  const registry = readJson(path.join(root, 'series/series.json'), {});
   if (options.slug && !registry[options.slug]) throw new Error(`Unknown series: ${options.slug}`);
   const slugs = options.slug ? [options.slug] : Object.keys(registry);
-  const cache = readJson(CACHE_FILE, { schemaVersion: 1, players: {}, jobs: {} });
+  const cache = readJson(cacheFile, { schemaVersion: 1, players: {}, jobs: {} });
   if (cache.schemaVersion !== 1) throw new Error('Unsupported global player history cache version');
   // the melee pages count people by these ids, so a guest's set waits on the account it joined and that account gets fetched
-  const people = options.game === 'Melee' ? loadPlayerIdentities() : loadPlayerAliases();
+  const people = options.game === 'Melee' ? loadPlayerIdentities(root) : loadPlayerAliases(root);
   cache.aliases = Object.fromEntries(people.folded);
   cache.guessed = [...(people.guessed?.keys() ?? [])];
   cache.jobs ??= {};
   const jobOf = (slug) => outputsOf(slug, options.game).job;
-  const rows = new Map(slugs.map((slug) => [slug, loadLocalRows(path.join(ROOT, registry[slug].researchDir), options.game)]));
+  const rows = new Map(slugs.map((slug) => [slug, loadLocalRows(path.join(root, registry[slug].researchDir), options.game)]));
   const plans = slugs.map((slug) => makePlan(rows.get(slug), cache, options));
   for (const [i, slug] of slugs.entries()) console.log(JSON.stringify(describe(slug, plans[i], options), null, 2));
   if (slugs.length > 1) {
@@ -193,8 +187,8 @@ export async function main(args = process.argv.slice(2)) {
       minimumRemainingRequests: knownPages + unknown.length,
     }, null, 2));
   }
-  if (!options.fetch && !options.probe && !options.offline) return;
-  const checkpoint = () => saveJson(CACHE_FILE, cache);
+  if (!options.fetch && !options.probe && !options.offline) return status;
+  const checkpoint = () => saveJson(cacheFile, cache);
   for (const slug of slugs) cache.jobs[jobOf(slug)] = makePlan(rows.get(slug), cache, options);
   if (options.fetch || options.probe) {
     if (!process.env.STARTGG_TOKEN) throw new Error('STARTGG_TOKEN is required for --fetch or --probe');
@@ -213,7 +207,7 @@ export async function main(args = process.argv.slice(2)) {
         cache.players[id].lastError = { at: epoch(), message: err.message };
         await checkpoint();
         console.error(`player ${id}: ${err.message}; saved progress, stopping this batch`);
-        process.exitCode = 1;
+        status = 1;
         break;
       }
     }
@@ -236,12 +230,11 @@ export async function main(args = process.argv.slice(2)) {
       file: 'research_notes/global-player-history.json', immutable: false,
       note: 'Completed player snapshots are reused, not refreshed. Paging is resumable but start.gg pagination is not transactional. Cache expansion can change rankings; never use these estimates as official reputation.',
     };
-    await saveJson(path.join(ROOT, registry[slug].researchDir, outputsOf(slug, options.game).report), report, true);
+    await saveJson(path.join(root, registry[slug].researchDir, outputsOf(slug, options.game).report), report, true);
     console.log(`${slug}: evaluated ${report.coverage.evaluated}/${plan.totalCandidateSets} saved candidate sets; ${report.top.length} displayed upsets`);
   }
   await checkpoint();
+  return status;
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  main().catch((err) => { console.error(err.message); process.exitCode = 1; });
-}
+asScript(import.meta.url, async (args) => { process.exitCode = await main(args); });

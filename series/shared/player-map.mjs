@@ -42,7 +42,7 @@ body.dark .player-map .pmap-dot,body.dark .player-map .pmap-legend i{background:
 `;
 
 // this function is embedded in the page, so it can't use anything from the module around it
-function wireMap(root, { pins, areas, home, outside, maxZoom }) {
+export function wireMap(root, { pins, areas, home, outside, maxZoom }) {
   const box = root.querySelector('.pmap');
   function failed() { box.textContent = 'The map could not load. Every place is in the list below.'; }
   const playerWord = (count) => `${count} ${count === 1 ? 'player' : 'players'}`;

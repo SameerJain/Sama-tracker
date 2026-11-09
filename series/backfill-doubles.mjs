@@ -1,7 +1,9 @@
 // usage: node --env-file=.env series/backfill-doubles.mjs [slug] [--plan]
-import { writeFileSync, renameSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
+import { writeAtomic } from './shared/files.mjs';
+import { asScript } from './shared/script.mjs';
 import { extractDoubles, readDoublesSources } from './shared/doubles.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
@@ -46,18 +48,7 @@ function backfillPlan(sources, now = Math.floor(Date.now() / 1000)) {
   return { events: rows.length, metadata, missing, minimumRequests, minimumSeconds: minimumRequests * 1.5 };
 }
 
-async function save(file, value) {
-  writeFileSync(`${file}.tmp`, JSON.stringify(value, null, 2) + '\n');
-  for (let tries = 0; ; tries++) {
-    try {
-      renameSync(`${file}.tmp`, file);
-      return;
-    } catch (err) {
-      if (!['EPERM', 'EBUSY', 'EACCES'].includes(err.code) || tries >= 19) throw err;
-      await new Promise((resolve) => setTimeout(resolve, 500));
-    }
-  }
-}
+const save = (file, value) => writeAtomic(file, `${JSON.stringify(value, null, 2)}\n`);
 
 async function backfillDoubles(dir, { api, now = () => Math.floor(Date.now() / 1000), onProgress = () => {}, refreshIds = new Set() } = {}) {
   const sources = readDoublesSources(dir);
@@ -102,14 +93,14 @@ async function backfillDoubles(dir, { api, now = () => Math.floor(Date.now() / 1
   return { tournaments, events: [...saved.values()] };
 }
 
-async function main() {
-  const args = process.argv.slice(2), planOnly = args.includes('--plan');
+export async function run(args, root = ROOT) {
+  const planOnly = args.includes('--plan');
   const slug = args.find((arg) => !arg.startsWith('--'));
-  const registry = JSON.parse(readFileSync(path.join(ROOT, 'series/series.json'), 'utf8'));
+  const registry = JSON.parse(readFileSync(path.join(root, 'series/series.json'), 'utf8'));
   if (slug && !registry[slug]) throw new Error(`unknown series: ${slug}`);
   for (const [name, config] of Object.entries(registry)) {
     if (slug && name !== slug) continue;
-    const dir = path.join(ROOT, config.researchDir), plan = backfillPlan(readDoublesSources(dir));
+    const dir = path.join(root, config.researchDir), plan = backfillPlan(readDoublesSources(dir));
     console.log(`[${name}] ${plan.events} known doubles events; ${plan.metadata} tournaments need event metadata; missing standings/sets/entrants: ${plan.missing.standings}/${plan.missing.sets}/${plan.missing.entrants}`);
     console.log(`[${name}] at least ${plan.minimumRequests} requests (${Math.ceil(plan.minimumSeconds / 60)} minutes at 1.5s/request), plus pagination, retries and newly discovered doubles`);
     if (planOnly) continue;
@@ -117,11 +108,6 @@ async function main() {
   }
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
-  main().catch((err) => {
-    console.error(`doubles backfill failed: ${err.message}`);
-    process.exitCode = 1;
-  });
-}
+asScript(import.meta.url, run);
 
 export { backfillDoubles, backfillPlan };

@@ -3,7 +3,8 @@
 // usage: node --env-file=.env series/backfill-organizers.mjs
 import { readFileSync, writeFileSync, renameSync } from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
+import { asScript } from './shared/script.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const BATCH_SIZE = 20;
@@ -71,11 +72,8 @@ async function backfillOrganizers(root = ROOT, { api, onProgress = () => {} } = 
   return asked;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
-  backfillOrganizers(ROOT, { onProgress: ({ slug, completed, total }) => console.log(`[${slug}] organizers: ${completed}/${total}`) }).catch((err) => {
-    console.error(err.message);
-    process.exitCode = 1;
-  });
-}
+export const run = (_args, root = ROOT) => backfillOrganizers(root, { onProgress: ({ slug, completed, total }) => console.log(`[${slug}] organizers: ${completed}/${total}`) });
+
+asScript(import.meta.url, run);
 
 export { savedNightIds, backfillOrganizers };

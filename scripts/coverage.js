@@ -1,7 +1,7 @@
 // every line gets a test. this runs the page build and the whole suite under V8's own coverage, so it counts what they
 // launch too, and fails if a file got less covered than test/coverage-baseline.json says or a new file isn't whole. a file
 // nothing loads counts as all uncovered. the baseline is what was left when this started, and it can only come down:
-// run with --update after covering something. usage: npm run coverage [-- --update]
+// run with --update after covering something, or --list to see which lines are left. usage: npm run coverage [-- --update]
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -121,6 +121,7 @@ export function main(args, { root = ROOT, run = runStep, log = console.log, step
     for (const { path: file, was, now, lines } of worse) log(`${file}: ${now} lines not covered, was ${was}. lines ${lines.join(', ')}`);
     if (worse.length) return 1;
     for (const { path: file, was, now } of better) log(`${file}: ${was} down to ${now}`);
+    if (args.includes('--list')) for (const [file, lines] of Object.entries(current)) if (lines.length) log(`${file}: ${lines.join(', ')}`);
     if (args.includes('--update')) writeFileSync(baselineFile, `${JSON.stringify(updatedBaseline(current, baseline), null, 2)}\n`);
     log(remaining ? `${remaining} lines left to cover, none got worse` : 'every line is covered');
     return 0;

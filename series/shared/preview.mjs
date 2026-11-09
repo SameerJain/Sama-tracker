@@ -67,6 +67,22 @@ export function savePreview(slug, file, html, dir = SOURCES) {
 
 // makes the pictures whose numbers changed. a picture is never why a build or deploy fails: one that won't render
 // logs, keeps the old png and gets tried again next time
+// the same tiles a page's picture shows, whichever page it is
+export const pageTiles = ({ nasb, shown, players, inPerson, crowd }) => (nasb
+  ? [['Brackets', nasb.played.length], ['Players', players], ['Entries', nasb.entries], ['Biggest bracket', nasb.biggest?.entrants ?? '—']]
+  : [['Events', shown.nights], ['Players', players], ['Sets', shown.sets.toLocaleString('en-US')], [inPerson ? 'Biggest in-person crowd' : 'Biggest crowd', crowd?.attendees ?? '—']]);
+
+export const hubTiles = (bundle) => {
+  const number = (value) => value.toLocaleString('en-US');
+  return [['Players', `~${number(bundle.players.length)}`], ['Events', number(bundle.series.reduce((sum, s) => sum + s.nights, 0))], ['Head-to-heads', number(Object.keys(bundle.h2h).length)], ['Series', bundle.series.length]];
+};
+
+// every site's pictures, once they've all built
+export function renderAllPreviews(registry, root, options) {
+  for (const [slug, cfg] of Object.entries(registry)) renderPreviews(slug, path.join(root, cfg.outDir), options);
+  renderPreviews('web-hub', path.join(root, 'web'), options);
+}
+
 export function renderPreviews(slug, outDir, { dir = SOURCES, browsers = BROWSERS, run = spawnSync } = {}) {
   const from = path.join(dir, slug);
   if (!existsSync(from)) return 0;
