@@ -15,7 +15,7 @@ export function hbars(items, { width = 640, barH = 20, gap = 7, labelW = 170, va
   const bw = width - labelW - 70;
   // viewBox plus the .scroll svg CSS lets small screens scale the chart
   // down instead of scrolling sideways; the width/height stay for desktop
-  let s = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${H}" viewBox="0 0 ${width} ${H}" font-family="system-ui,sans-serif" font-size="12">`;
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${H}" viewBox="0 0 ${width} ${H}" font-family="Arial,Helvetica,sans-serif" font-size="12">`;
   items.forEach((it, i) => {
     const y = 8 + i * (barH + gap);
     const w = Math.max(2, (it.value / max) * bw);
@@ -59,7 +59,7 @@ export function multiline(series, years, { width = 640, height = 260 } = {}) {
   const X = (i) => padL + (i / Math.max(1, years.length - 1)) * (width - padL - padR);
   const Y = (v) => padT + (1 - v / max) * (height - padT - padB);
   const pct = (v) => `${(v * 100).toFixed(v < 0.1 ? 1 : 0)}%`;
-  let s = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" font-family="system-ui,sans-serif" font-size="11">`;
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" font-family="Arial,Helvetica,sans-serif" font-size="11">`;
   for (let g = 0; g <= 4; g++) {
     const v = (max * g) / 4;
     s += `<line x1="${padL}" y1="${Y(v)}" x2="${width - padR}" y2="${Y(v)}" stroke="#ddd"/><text x="4" y="${Y(v) + 4}" fill="#666">${pct(v)}</text>`;
@@ -106,7 +106,7 @@ export function line(data, { width = 900, height = 360, period = 'calendar', com
   const Y = (y) => padT + (1 - y / y1) * (height - padT - padB);
   // the axis scale rides on the svg so the page can turn a hover position
   // back into an X (date) and Y (value) for its line tooltip
-  let s = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" font-family="system-ui,sans-serif" font-size="${compact ? 12 : 11}"`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" font-family="Arial,Helvetica,sans-serif" font-size="${compact ? 12 : 11}"`
     + ` data-x0="${x0}" data-x1="${x1}" data-ymax="${y1}" data-padl="${padL}" data-padr="${padR}" data-padt="${padT}" data-padb="${padB}"`
     + ` viewBox="0 0 ${width} ${height}">`;
   for (let g = 0; g <= 4; g++) {
@@ -218,7 +218,7 @@ export function growthLine(points, { width = 900, height = 240, compact = false 
   const Y = (y) => padT + (1 - y / y1) * (height - padT - padB);
   // the axis scale rides on the svg so the page can turn a hover position
   // back into an X (date) and Y (value) for its line tooltip
-  let s = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" font-family="system-ui,sans-serif"`
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" font-family="Arial,Helvetica,sans-serif"`
     + ` font-size="${compact ? 12 : 11}" data-x0="${x0}" data-x1="${x1}" data-ymax="${y1}" data-padl="${padL}" data-padr="${padR}" data-padt="${padT}" data-padb="${padB}">`;
   for (let g = 0; g <= 4; g++) {
     const v = Math.round((y1 * g) / 4);
