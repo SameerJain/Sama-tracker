@@ -1,0 +1,688 @@
+[
+  {
+    "tournamentId": 529971,
+    "tournamentName": "Monday Night SmashBall @ Heart of The Game #7",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-7",
+    "startAt": 1678744800,
+    "numAttendees": 42,
+    "eventId": 875588,
+    "eventName": "Rivals of Aether Singles",
+    "numEntrants": 9,
+    "game": "Rivals of Aether",
+    "eventSlug": "tournament/monday-night-smashball-heart-of-the-game-7/event/rivals-of-aether-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Sled",
+        "players": [
+          {
+            "id": 416407,
+            "tag": "Sled"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "DNY | ManA$S",
+        "players": [
+          {
+            "id": 1082864,
+            "tag": "Mr. BIG BU$INES$"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Stu",
+        "players": [
+          {
+            "id": 3318196,
+            "tag": "Stu"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "LB | DerkDurski",
+        "players": [
+          {
+            "id": 1010035,
+            "tag": "DerkDurski"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "ItsOpenMikeNight",
+        "players": [
+          {
+            "id": 1364314,
+            "tag": "ItsOpenMikeNight"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | Interstellar",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "BK_Rib",
+        "players": [
+          {
+            "id": 1442352,
+            "tag": "BK_Rib"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 534246,
+    "tournamentName": "Monday Night SmashBall @ Heart of The Game #9",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-9",
+    "startAt": 1679932800,
+    "numAttendees": 33,
+    "eventId": 883391,
+    "eventName": "Rivals of Aether Singles",
+    "numEntrants": 3,
+    "game": "Rivals of Aether",
+    "eventSlug": "tournament/monday-night-smashball-heart-of-the-game-9/event/rivals-of-aether-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "LB | DerkDurski",
+        "players": [
+          {
+            "id": 1010035,
+            "tag": "DerkDurski"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Dagel",
+        "players": [
+          {
+            "id": 179750,
+            "tag": "Dagel"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 538899,
+    "tournamentName": "Monday Night SmashBall @ Heart of The Game #11",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-11",
+    "startAt": 1681164000,
+    "numAttendees": 39,
+    "eventId": 891839,
+    "eventName": "Rivals of Aether Singles",
+    "numEntrants": 4,
+    "game": "Rivals of Aether",
+    "eventSlug": "tournament/monday-night-smashball-heart-of-the-game-11/event/rivals-of-aether-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "LB | DerkDurski",
+        "players": [
+          {
+            "id": 1010035,
+            "tag": "DerkDurski"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "stu",
+        "players": [
+          {
+            "id": 2684986,
+            "tag": "stu"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Dagel",
+        "players": [
+          {
+            "id": 179750,
+            "tag": "Dagel"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "LB | ItsOpenMikeNight",
+        "players": [
+          {
+            "id": 1364314,
+            "tag": "ItsOpenMikeNight"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 547689,
+    "tournamentName": "Monday Night Smash Ball @ heart of The Game #15",
+    "slug": "tournament/monday-night-smash-ball-heart-of-the-game-15",
+    "startAt": 1683583260,
+    "numAttendees": 44,
+    "eventId": 908095,
+    "eventName": "Rivals of Aether Singles",
+    "numEntrants": 7,
+    "game": "Rivals of Aether",
+    "eventSlug": "tournament/monday-night-smash-ball-heart-of-the-game-15/event/rivals-of-aether-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "GLO | sosa wilt chamberlain",
+        "players": [
+          {
+            "id": 257901,
+            "tag": "Heavyy"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "LB | DerkDurski",
+        "players": [
+          {
+            "id": 1010035,
+            "tag": "DerkDurski"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "stu",
+        "players": [
+          {
+            "id": 2684986,
+            "tag": "stu"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "LB | ItsOpenMikeNight",
+        "players": [
+          {
+            "id": 1364314,
+            "tag": "ItsOpenMikeNight"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Crisis",
+        "players": [
+          {
+            "id": 2208017,
+            "tag": "Crisis87"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Liakk",
+        "players": [
+          {
+            "id": 3331431,
+            "tag": "lucipawbz"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 551789,
+    "tournamentName": "Monday Night Smashball @ Heart of the Game #17: Me When It's Corey's Birthday",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-17-me-when",
+    "startAt": 1684792800,
+    "numAttendees": 57,
+    "eventId": 915479,
+    "eventName": "Rivals of Aether Singles",
+    "numEntrants": 7,
+    "game": "Rivals of Aether",
+    "eventSlug": "tournament/monday-night-smashball-heart-of-the-game-17-me-when/event/rivals-of-aether-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Deron",
+        "players": [
+          {
+            "id": 257901,
+            "tag": "Heavyy"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "DNY | ManA$S",
+        "players": [
+          {
+            "id": 1082864,
+            "tag": "Mr. BIG BU$INES$"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "LB | DerkDurski",
+        "players": [
+          {
+            "id": 1010035,
+            "tag": "DerkDurski"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "BMFD | Tomahawk",
+        "players": [
+          {
+            "id": 424918,
+            "tag": "Mirror Magic"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "DNY | Scrimblo",
+        "players": [
+          {
+            "id": 2348185,
+            "tag": "Drew"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Crisis",
+        "players": [
+          {
+            "id": 2208017,
+            "tag": "Crisis87"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 556166,
+    "tournamentName": "Monday Night Smashball @ Heart of The Game 18",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-18",
+    "startAt": 1686002400,
+    "numAttendees": 39,
+    "eventId": 923209,
+    "eventName": "Rivals of Aether Singles",
+    "numEntrants": 5,
+    "game": "Rivals of Aether",
+    "eventSlug": "tournament/monday-night-smashball-heart-of-the-game-18/event/rivals-of-aether-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "BUF | Deron",
+        "players": [
+          {
+            "id": 257901,
+            "tag": "Heavyy"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "BK_Rib",
+        "players": [
+          {
+            "id": 1442352,
+            "tag": "BK_Rib"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "DNY | ManA$S",
+        "players": [
+          {
+            "id": 1082864,
+            "tag": "Mr. BIG BU$INES$"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "LB | DerkDurski",
+        "players": [
+          {
+            "id": 1010035,
+            "tag": "DerkDurski"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Crisis",
+        "players": [
+          {
+            "id": 2208017,
+            "tag": "Crisis87"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 560617,
+    "tournamentName": "Monday Night Smashball @ Heart of The Game #20",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-20",
+    "startAt": 1687212000,
+    "numAttendees": 43,
+    "eventId": 930679,
+    "eventName": "Rivals of Aether Singles",
+    "numEntrants": 9,
+    "game": "Rivals of Aether",
+    "eventSlug": "tournament/monday-night-smashball-heart-of-the-game-20/event/rivals-of-aether-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Slovv",
+        "players": [
+          {
+            "id": 351803,
+            "tag": "Slovv"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "LB | DerkDurski",
+        "players": [
+          {
+            "id": 1010035,
+            "tag": "DerkDurski"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "BK_Rib",
+        "players": [
+          {
+            "id": 1442352,
+            "tag": "BK_Rib"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "BMFD | Tomahawk",
+        "players": [
+          {
+            "id": 424918,
+            "tag": "Mirror Magic"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "DNY | ManA$S",
+        "players": [
+          {
+            "id": 1082864,
+            "tag": "Mr. BIG BU$INES$"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Phoenix",
+        "players": [
+          {
+            "id": 2354935,
+            "tag": "Phoenix"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "BUF | Deron",
+        "players": [
+          {
+            "id": 257901,
+            "tag": "Heavyy"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Crisis",
+        "players": [
+          {
+            "id": 2208017,
+            "tag": "Crisis87"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 566812,
+    "tournamentName": "Monday Night Smashball @ Heart of The Game #22",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-22",
+    "startAt": 1689026400,
+    "numAttendees": 41,
+    "eventId": 942012,
+    "eventName": "Rivals of Aether Singles",
+    "numEntrants": 6,
+    "game": "Rivals of Aether",
+    "eventSlug": "tournament/monday-night-smashball-heart-of-the-game-22/event/rivals-of-aether-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "BUF | Deron",
+        "players": [
+          {
+            "id": 257901,
+            "tag": "Heavyy"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "BK_Rib",
+        "players": [
+          {
+            "id": 1442352,
+            "tag": "BK_Rib"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "DNY | ManA$S",
+        "players": [
+          {
+            "id": 1082864,
+            "tag": "Mr. BIG BU$INES$"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "LB | DerkDurski",
+        "players": [
+          {
+            "id": 1010035,
+            "tag": "DerkDurski"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Crisis",
+        "players": [
+          {
+            "id": 2208017,
+            "tag": "Crisis87"
+          }
+        ]
+      },
+      {
+        "placement": 6,
+        "name": "Phoenix",
+        "players": [
+          {
+            "id": 2354935,
+            "tag": "Phoenix"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 666260,
+    "tournamentName": "Monday Night Smashball @ Heart of The Game 61",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-61",
+    "startAt": 1715032800,
+    "numAttendees": 27,
+    "eventId": 1132887,
+    "eventName": "Rivals Singles",
+    "numEntrants": 10,
+    "game": "Rivals of Aether",
+    "eventSlug": "tournament/monday-night-smashball-heart-of-the-game-61/event/rivals-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "Dagel",
+        "players": [
+          {
+            "id": 179750,
+            "tag": "Dagel"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Crisis87",
+        "players": [
+          {
+            "id": 2208017,
+            "tag": "Crisis87"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "Squeegee",
+        "players": [
+          {
+            "id": 2454881,
+            "tag": "Squeegee"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "benny",
+        "players": [
+          {
+            "id": 1990254,
+            "tag": "benny"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Samatron",
+        "players": [
+          {
+            "id": 1176894,
+            "tag": "Samatron"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "carpe diem | liakk",
+        "players": [
+          {
+            "id": 3331431,
+            "tag": "lucipawbz"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,227 @@
+[
+  {
+    "id": 529971,
+    "name": "Monday Night SmashBall @ Heart of The Game #7",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-7",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 9,
+    "startAt": 1678744800,
+    "endAt": 1678762800,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 875588,
+        "name": "Rivals of Aether Singles",
+        "slug": "tournament/monday-night-smashball-heart-of-the-game-7/event/rivals-of-aether-singles",
+        "numEntrants": 9,
+        "videogame": {
+          "id": 24,
+          "displayName": "Rivals of Aether"
+        }
+      }
+    ]
+  },
+  {
+    "id": 534246,
+    "name": "Monday Night SmashBall @ Heart of The Game #9",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-9",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 3,
+    "startAt": 1679932800,
+    "endAt": 1679954400,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 883391,
+        "name": "Rivals of Aether Singles",
+        "slug": "tournament/monday-night-smashball-heart-of-the-game-9/event/rivals-of-aether-singles",
+        "numEntrants": 3,
+        "videogame": {
+          "id": 24,
+          "displayName": "Rivals of Aether"
+        }
+      }
+    ]
+  },
+  {
+    "id": 538899,
+    "name": "Monday Night SmashBall @ Heart of The Game #11",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-11",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 4,
+    "startAt": 1681164000,
+    "endAt": 1681180200,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 891839,
+        "name": "Rivals of Aether Singles",
+        "slug": "tournament/monday-night-smashball-heart-of-the-game-11/event/rivals-of-aether-singles",
+        "numEntrants": 4,
+        "videogame": {
+          "id": 24,
+          "displayName": "Rivals of Aether"
+        }
+      }
+    ]
+  },
+  {
+    "id": 547689,
+    "name": "Monday Night Smash Ball @ heart of The Game #15",
+    "slug": "tournament/monday-night-smash-ball-heart-of-the-game-15",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 7,
+    "startAt": 1683583260,
+    "endAt": 1683599400,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 908095,
+        "name": "Rivals of Aether Singles",
+        "slug": "tournament/monday-night-smash-ball-heart-of-the-game-15/event/rivals-of-aether-singles",
+        "numEntrants": 7,
+        "videogame": {
+          "id": 24,
+          "displayName": "Rivals of Aether"
+        }
+      }
+    ]
+  },
+  {
+    "id": 551789,
+    "name": "Monday Night Smashball @ Heart of the Game #17: Me When It's Corey's Birthday",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-17-me-when",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 7,
+    "startAt": 1684792800,
+    "endAt": 1684809000,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 915479,
+        "name": "Rivals of Aether Singles",
+        "slug": "tournament/monday-night-smashball-heart-of-the-game-17-me-when/event/rivals-of-aether-singles",
+        "numEntrants": 7,
+        "videogame": {
+          "id": 24,
+          "displayName": "Rivals of Aether"
+        }
+      }
+    ]
+  },
+  {
+    "id": 556166,
+    "name": "Monday Night Smashball @ Heart of The Game 18",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-18",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 5,
+    "startAt": 1686002400,
+    "endAt": 1686016800,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 923209,
+        "name": "Rivals of Aether Singles",
+        "slug": "tournament/monday-night-smashball-heart-of-the-game-18/event/rivals-of-aether-singles",
+        "numEntrants": 5,
+        "videogame": {
+          "id": 24,
+          "displayName": "Rivals of Aether"
+        }
+      }
+    ]
+  },
+  {
+    "id": 560617,
+    "name": "Monday Night Smashball @ Heart of The Game #20",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-20",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 9,
+    "startAt": 1687212000,
+    "endAt": 1687226400,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 930679,
+        "name": "Rivals of Aether Singles",
+        "slug": "tournament/monday-night-smashball-heart-of-the-game-20/event/rivals-of-aether-singles",
+        "numEntrants": 9,
+        "videogame": {
+          "id": 24,
+          "displayName": "Rivals of Aether"
+        }
+      }
+    ]
+  },
+  {
+    "id": 566812,
+    "name": "Monday Night Smashball @ Heart of The Game #22",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-22",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 6,
+    "startAt": 1689026400,
+    "endAt": 1689040800,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 942012,
+        "name": "Rivals of Aether Singles",
+        "slug": "tournament/monday-night-smashball-heart-of-the-game-22/event/rivals-of-aether-singles",
+        "numEntrants": 6,
+        "videogame": {
+          "id": 24,
+          "displayName": "Rivals of Aether"
+        }
+      }
+    ]
+  },
+  {
+    "id": 666260,
+    "name": "Monday Night Smashball @ Heart of The Game 61",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-61",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 10,
+    "startAt": 1715032800,
+    "endAt": 1715047200,
+    "isOnline": false,
+    "events": [
+      {
+        "id": 1132887,
+        "name": "Rivals Singles",
+        "slug": "tournament/monday-night-smashball-heart-of-the-game-61/event/rivals-singles",
+        "numEntrants": 10,
+        "videogame": {
+          "id": 24,
+          "displayName": "Rivals of Aether"
+        }
+      }
+    ]
+  }
+]

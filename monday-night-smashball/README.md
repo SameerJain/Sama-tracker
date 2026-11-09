@@ -6,7 +6,7 @@ Charts are static SVGs in `images/`, raw numbers in `data/` (JSON + CSV).
 ## What's inside
 
 - 183 events at the Buffalo local, Heart of the Game, 85 S Rossler Ave, Buffalo, NY (series numbers 1–185).
-  The Ultimate | Melee | Street Fighter 6 toggle at the top switches the whole page between games:
+  The Ultimate | Melee | Street Fighter 6 | Rivals of Aether toggle at the top switches the whole page between games:
   `index.html` has Ultimate results, with the whole night in its events, players, attendance and sets total.
   `melee.html` is Melee brackets only.
 - Largest Attendance: Monday Night SmashBall 100 $100 POT BONUS @ Heart Of The Game, 58 attendees, 2025-02-03.
