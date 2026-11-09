@@ -149,7 +149,7 @@ test('side brackets and small results fill in once, and a rerun asks nothing', a
 
 test('NASB results save once each, and a bracket that never ran is skipped', async (t) => {
   const { root, put, read } = repo(t);
-  const nasb = { id: 34230, displayName: 'Nickelodeon All-Star Brawl' };
+  const nasb = { id: 39281, displayName: 'Nickelodeon All-Star Brawl' };
   const event = (id, numEntrants) => ({ id, name: 'NASB Singles', numEntrants, videogame: nasb, slug: `e/${id}` });
   put('research_notes/ub-smash-royale/tournaments-events.json', [{ id: 1, name: 'A', startAt: 1, events: [event(1, 4), event(2, 1)] }]);
   put('research_notes/ub-smash-royale/pre-rebrand/tournaments-events.json', [{ id: 2, name: 'B', startAt: 2, events: [event(3, 4)] }]);
