@@ -9,7 +9,7 @@ const directory = mkdtempSync(join(tmpdir(), 'sama-features-reminders-'));
 process.env.STATE_DIR = directory;
 // the fun posts would call Claude on import
 delete process.env.ANTHROPIC_API_KEY;
-const { state } = await import('../src/store.js');
+const { state, flushSave } = await import('../src/store.js');
 const { commands } = await import('../src/commands/index.js');
 const embeds = await import('../src/embeds/index.js');
 const tracker = await import('../src/tracker.js');
@@ -23,6 +23,7 @@ test('a new deploy saves when it first started, and a restart of the same one ke
   t.mock.timers.enable({ apis: ['Date'], now: 1_000_000_000 });
   assert.deepEqual(tracker.recordDeploy({ RAILWAY_DEPLOYMENT_ID: 'd1' }), { id: 'd1', at: 1_000_000 });
   assert.deepEqual(state.deploy, { id: 'd1', at: 1_000_000 });
+  flushSave();
   assert.equal(JSON.parse(readFileSync(join(directory, 'state.json'), 'utf8')).deploy.id, 'd1');
 
   t.mock.timers.tick(60_000);

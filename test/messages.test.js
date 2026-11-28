@@ -9,7 +9,7 @@ const directory = mkdtempSync(join(tmpdir(), 'sama-messages-'));
 process.env.STATE_DIR = directory;
 // the fun posts would call Claude on import
 delete process.env.ANTHROPIC_API_KEY;
-const { state } = await import('../src/store.js');
+const { state, flushSave } = await import('../src/store.js');
 const { commands, handleCommand } = await import('../src/commands/index.js');
 const { postWeeklyRecap, postMatchCalls } = await import('../src/tracker.js');
 const { mockApi } = await import('./fixtures.js');
@@ -102,6 +102,7 @@ test('message switches and recap schedule save immediately and answer privately'
   assert.deepEqual(reply.allowedMentions, { parse: [] });
   assert.match(reply.content, /Set results:\*\* off/);
   assert.match(reply.content, /Sunday 18:30 PST/);
+  flushSave();
   const saved = JSON.parse(readFileSync(join(directory, 'state.json'), 'utf8')).messages;
   assert.equal(saved.sets, false);
   assert.equal(saved.results, undefined);

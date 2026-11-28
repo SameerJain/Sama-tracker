@@ -10,7 +10,7 @@ const directory = mkdtempSync(join(tmpdir(), 'sama-next-'));
 process.env.STATE_DIR = directory;
 // the fun posts would call Claude on import
 delete process.env.ANTHROPIC_API_KEY;
-const { state } = await import('../src/store.js');
+const { state, flushSave } = await import('../src/store.js');
 const tracker = await import('../src/tracker.js');
 const { colors } = await import('../src/embeds/shared.js');
 const startgg = await import('../src/startgg.js');
@@ -264,6 +264,7 @@ test('the same check twice posts once', async () => {
   await run(channel);
   assert.equal(channel.sent.length, 2);
   // saved, so a restart doesn't post them again either
+  flushSave();
   const saved = JSON.parse(readFileSync(join(directory, 'state.json'), 'utf8'));
   assert.deepEqual(saved.nextPosted, ['651:10:99', '652:20:30']);
   assert.deepEqual(saved.nextPosts.map(({ key }) => key), ['651:10:99', '652:20:30']);
