@@ -324,7 +324,7 @@ export function help(verbose = false) {
     [
       t('**Slippi ranked**'),
       t('`/slippi add` add your connect code to the watchlist, or leave it out to find yours on your start.gg. TOs can add anyone\'s, and `user:` says whose it is'),
-      t('`/slippi remove` take yourself off the watchlist, or anyone if you\'re a TO'),
+      t('`/slippi remove` take yourself off the watchlist, or anyone if you\'re a TO, with an Undo button for a minute'),
       t('`/slippi rank` rank, rating, record, characters and past seasons. Takes any connect code, and left out finds the code you added in any server'),
       t('`/slippi leaderboard` everyone on the watchlist, best rank first'),
       t('-# Cards show the rank badge and their most played character. Tracked players get added on their own once their code turns up in a start.gg netplay registration. Ranks come from slippi.gg, which has no public API, so this can break if Slippi changes it'),

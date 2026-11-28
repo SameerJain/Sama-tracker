@@ -6,19 +6,21 @@ import {
   currentChannel, secondsNow, health, BILLS_BASELINE_HOURS, BILLS_GAMEDAY_MINUTES, BILLS_PREGAME_HOURS, BILLS_POSTGAME_HOURS, HOUR,
 } from './shared.js';
 
-// 15 minutes from an hour before kickoff until 8 hours after, daily otherwise.
-// a live game keeps its kickoff as the next date until it's final, so the tight
-// polling covers the whole game plus any OT or ESPN delay
+// 15 minutes from an hour before kickoff until 8 hours after, daily otherwise, but never past the hour before
+// kickoff: a check the morning before a 1pm game slept a whole day and posted the final the next morning.
+// a live game keeps its kickoff as the next date until it's final, so the tight polling covers the whole game
+// plus any OT or ESPN delay
 export function billsDelay(nextDate, now = secondsNow()) {
-  if (nextDate != null && now >= nextDate - BILLS_PREGAME_HOURS * HOUR && now <= nextDate + BILLS_POSTGAME_HOURS * HOUR) {
-    return BILLS_GAMEDAY_MINUTES * 60 * 1000;
-  }
-  return BILLS_BASELINE_HOURS * HOUR * 1000;
+  const daily = BILLS_BASELINE_HOURS * HOUR * 1000;
+  if (nextDate == null || now > nextDate + BILLS_POSTGAME_HOURS * HOUR) return daily;
+  const opensIn = (nextDate - BILLS_PREGAME_HOURS * HOUR - now) * 1000;
+  return opensIn > 0 ? Math.min(daily, opensIn) : BILLS_GAMEDAY_MINUTES * 60 * 1000;
 }
 
 // Bills finals, one request for the schedule and one per new final for quarters
 // and yards. off by default, and anything final while it was off stays skipped.
-// returns when to check again so the loop stays daily except near kickoff
+// returns when to check again so the loop stays daily except near kickoff. a failed check tries again
+// in 15 minutes, since without the schedule it can't tell a game isn't on right now
 export async function postBillsResults(postChannel = currentChannel()) {
   const checkedAt = secondsNow();
   try {
@@ -48,5 +50,5 @@ export async function postBillsResults(postChannel = currentChannel()) {
     health.billsError = err.message;
   }
   save();
-  return BILLS_BASELINE_HOURS * HOUR * 1000;
+  return BILLS_GAMEDAY_MINUTES * 60 * 1000;
 }

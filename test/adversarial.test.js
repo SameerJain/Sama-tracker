@@ -118,6 +118,9 @@ test('/socials_edit goes by discord, so a role handed it can use it without Mana
 
   const handedRemove = await new Promise((resolve) => {
     settings.socialsRemove({
+      id: 'handed-remove',
+      user: { id: 'handed' },
+      editReply: async () => {},
       memberPermissions: { has: () => false },
       options: { getString: () => 'https://example.com/good' },
       reply: async (payload) => resolve(payload),

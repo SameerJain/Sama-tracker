@@ -90,6 +90,9 @@ export default {
   'Added {0} under {1}.': 'Agregué {0} bajo {1}.',
   'That link isn\'t in `/socials`. Pick one from the list.': 'Ese enlace no está en `/socials`. Elige uno de la lista.',
   'Removed {0} from {1}.': 'Quité {0} de {1}.',
+  'That link is back in `/socials` already.': 'Ese enlace ya volvió a `/socials`.',
+  'Put {0} back under {1}.': 'Volví a poner {0} en {1}.',
+  'Too late to undo. `/socials_edit add` it again.': 'Ya es tarde para deshacer. Agrégalo otra vez con `/socials_edit add`.',
   // /track posts
   'Set results on': 'Resultados de sets activados',
   'Set results off': 'Resultados de sets desactivados',

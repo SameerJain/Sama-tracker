@@ -8327,5 +8327,569 @@
         ]
       }
     ]
+  },
+  {
+    "tournamentId": 973159,
+    "tournamentName": "SMASH ROYALE #51",
+    "slug": "tournament/smash-royale-51",
+    "startAt": 1794616200,
+    "numAttendees": 41,
+    "eventId": 1751938,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 31,
+    "game": "Ultimate",
+    "eventSlug": "tournament/smash-royale-51/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Balls | CAT",
+        "players": [
+          {
+            "id": 1423851,
+            "tag": "CAT"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "MBS | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "DrkF | yeehaw",
+        "players": [
+          {
+            "id": 2194631,
+            "tag": "yeehaw"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "DrkF. | lucipawbz",
+        "players": [
+          {
+            "id": 3331431,
+            "tag": "lucipawbz"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TTD | PolarChan",
+        "players": [
+          {
+            "id": 155979,
+            "tag": "PolarChan"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "lmao | BORP!",
+        "players": [
+          {
+            "id": 3379702,
+            "tag": "BORP!"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "DrkF. | felix",
+        "players": [
+          {
+            "id": 1256236,
+            "tag": "felix"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "716 | winters",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "winters"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 973159,
+    "tournamentName": "SMASH ROYALE #51",
+    "slug": "tournament/smash-royale-51",
+    "startAt": 1794616200,
+    "numAttendees": 41,
+    "eventId": 1751939,
+    "eventName": "Redemption Bracket",
+    "numEntrants": 20,
+    "game": "Ultimate",
+    "eventSlug": "tournament/smash-royale-51/event/redemption-bracket",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "YorzTruly | Links",
+        "players": [
+          {
+            "id": 1584208,
+            "tag": "Links"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "DrkF | Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "716 | KingCoreyFTW",
+        "players": [
+          {
+            "id": 989934,
+            "tag": "KingCoreyFTW"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Rockstar",
+        "players": [
+          {
+            "id": 2042112,
+            "tag": "Rockstar"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Samatron",
+        "players": [
+          {
+            "id": 1176894,
+            "tag": "Samatron"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Neptun3",
+        "players": [
+          {
+            "id": 4955680,
+            "tag": "Neptun3"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "reverse",
+        "players": [
+          {
+            "id": 3563797,
+            "tag": "reverse"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 973159,
+    "tournamentName": "SMASH ROYALE #51",
+    "slug": "tournament/smash-royale-51",
+    "startAt": 1794616200,
+    "numAttendees": 41,
+    "eventId": 1751945,
+    "eventName": "Melee Singles",
+    "numEntrants": 11,
+    "game": "Melee",
+    "eventSlug": "tournament/smash-royale-51/event/melee-singles-1",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "fLc | Jank",
+        "players": [
+          {
+            "id": 14579,
+            "tag": "Jank"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "yungrick",
+        "players": [
+          {
+            "id": 1997639,
+            "tag": "yungrick"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Squeegee",
+        "players": [
+          {
+            "id": 2454881,
+            "tag": "Squeegee"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "RedPikmin64",
+        "players": [
+          {
+            "id": 5655866,
+            "tag": "RedPikmin64"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "TommyDee",
+        "players": [
+          {
+            "id": 4955361,
+            "tag": "TommyDee"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Samatron",
+        "players": [
+          {
+            "id": 1176894,
+            "tag": "Samatron"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Plankton",
+        "players": [
+          {
+            "id": 5598873,
+            "tag": "Plankton"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 975640,
+    "tournamentName": "SMASH ROYALE #52",
+    "slug": "tournament/smash-royale-52",
+    "startAt": 1795221000,
+    "numAttendees": 41,
+    "eventId": 1757337,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 34,
+    "game": "Ultimate",
+    "eventSlug": "tournament/smash-royale-52/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "716 | Kabayeezy",
+        "players": [
+          {
+            "id": 1256099,
+            "tag": "Kabayeezy"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "MBS | MEGA CHAD",
+        "players": [
+          {
+            "id": 997249,
+            "tag": "MEGA CHAD"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Balls | CAT",
+        "players": [
+          {
+            "id": 1423851,
+            "tag": "CAT"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "585Z | Clibs",
+        "players": [
+          {
+            "id": 1055253,
+            "tag": "Clibs"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "DrkF | yeehaw",
+        "players": [
+          {
+            "id": 2194631,
+            "tag": "yeehaw"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "DrkF. | felix",
+        "players": [
+          {
+            "id": 1256236,
+            "tag": "felix"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 975640,
+    "tournamentName": "SMASH ROYALE #52",
+    "slug": "tournament/smash-royale-52",
+    "startAt": 1795221000,
+    "numAttendees": 41,
+    "eventId": 1757339,
+    "eventName": "Melee Singles",
+    "numEntrants": 13,
+    "game": "Melee",
+    "eventSlug": "tournament/smash-royale-52/event/melee-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "yungrick",
+        "players": [
+          {
+            "id": 1997639,
+            "tag": "yungrick"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "FlaagrasMiddleNut2",
+        "players": [
+          {
+            "id": 5597541,
+            "tag": "FlaagrasMiddleNut2"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "Squeegee",
+        "players": [
+          {
+            "id": 2454881,
+            "tag": "Squeegee"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "585Z | Clibs",
+        "players": [
+          {
+            "id": 1055253,
+            "tag": "Clibs"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Samatron",
+        "players": [
+          {
+            "id": 1176894,
+            "tag": "Samatron"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "716 | Plum",
+        "players": [
+          {
+            "id": 2308594,
+            "tag": "Plum"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": 975640,
+    "tournamentName": "SMASH ROYALE #52",
+    "slug": "tournament/smash-royale-52",
+    "startAt": 1795221000,
+    "numAttendees": 41,
+    "eventId": 1757338,
+    "eventName": "Redemption Bracket",
+    "numEntrants": 21,
+    "game": "Ultimate",
+    "eventSlug": "tournament/smash-royale-52/event/redemption-bracket",
+    "standings": [
+      {
+        "placement": 2,
+        "name": "Mistyc",
+        "players": [
+          {
+            "id": 5553682,
+            "tag": "Mistyc"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "YorzTruly | Links",
+        "players": [
+          {
+            "id": 1584208,
+            "tag": "Links"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "DrkF | MysticArts",
+        "players": [
+          {
+            "id": 2463667,
+            "tag": "MysticArts"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "DrkF | Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "dr perky",
+        "players": [
+          {
+            "id": 3645381,
+            "tag": "dr perky"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "SC | King David",
+        "players": [
+          {
+            "id": 1075630,
+            "tag": "King David"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "EMW ESPORTS | EMW",
+        "players": [
+          {
+            "id": 1466524,
+            "tag": "EMW"
+          }
+        ]
+      }
+    ]
   }
 ]

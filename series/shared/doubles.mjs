@@ -257,7 +257,7 @@ function doublesCard(rows) {
   const games = ['Ultimate', 'Melee'].map((game) => [game, rows.filter((r) => r.game === game)]).filter(([, list]) => list.length);
   return card('doubles', 'Doubles',
     '<p>Doubles stays separate from singles. A win goes to the team and not to either player’s singles record, and a new partner counts as a new team.</p>'
-    + '<p>Only brackets with saved results show up here, since a bracket being listed on start.gg doesn’t mean it actually ran. Team records leave out DQs, but the set counts include them. A team missing one of its players still shows in placements, but doesn’t get a team record.</p>'
+    + '<p>Team records leave out DQs, but the set counts include them. A team missing one of its players still shows in placements, but doesn’t get a team record.</p>'
     + (games.length ? games.map(([game, list]) => `<h3>${game} doubles</h3>${doublesTables(list)}`).join('') : '<p>No saved doubles events listed.</p>'));
 }
 

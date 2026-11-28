@@ -7,6 +7,11 @@ import { openLinksInNewTabs } from './browser-links.mjs';
 // a page through one can't carry it, and only a script that does gets a hash in the page's policy. withPolicy strips it
 export const TRUSTED = `/*${randomBytes(16).toString('hex')}*/`;
 
+// vercel web analytics on plain html, which has no package to install: its queue, then its script. vercel only serves
+// that path once analytics is enabled on the project and it's deployed again. the page's policy has to allow both
+export const ANALYTICS_PATH = '/_vercel/insights/';
+export const ANALYTICS_TAGS = `<script>${TRUSTED}window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script><script defer src="${ANALYTICS_PATH}script.js"></script>`;
+
 export const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export { dstr } from './compute.mjs';
 export const trunc = (s, n) => { s = String(s ?? ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; };

@@ -48,17 +48,15 @@ export function toGame(event) {
   };
 }
 
-export async function getFinals(season = seasonYear()) {
-  return (await getScheduleState(season)).finals;
-}
-
 // finals plus the next kickoff in one schedule request, so the tracker can
-// poll daily and only go tight on game day. nextDate is null with no game left
-export async function getScheduleState(season = seasonYear()) {
+// poll daily and only go tight on game day. nextDate is null with no game left. a game a day past its kickoff
+// and still not final was canceled or postponed, and ESPN can leave it like that all season, which held every
+// later game back to the daily check
+export async function getScheduleState(season = seasonYear(), now = Date.now() / 1000) {
   const data = await getJson(SCHEDULE(season));
   const games = (data.events ?? []).map(toGame).filter(Boolean);
   const finals = games.filter((game) => game.completed && game.billsScore != null);
-  const nextDate = games.filter((game) => !game.completed).map((game) => game.date).sort((a, b) => a - b)[0] ?? null;
+  const nextDate = games.filter((game) => !game.completed && game.date > now - 24 * 60 * 60).map((game) => game.date).sort((a, b) => a - b)[0] ?? null;
   return { finals, nextDate };
 }
 

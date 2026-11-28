@@ -4,7 +4,7 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { clientModal, csv, scriptJson, TRUSTED } from '../series/shared/page.mjs';
+import { ANALYTICS_TAGS, clientModal, csv, scriptJson, TRUSTED } from '../series/shared/page.mjs';
 import { OUTSIDE } from '../series/shared/player-map.mjs';
 import { HUB_HEADER_POLICY, IMAGES_POLICY, SERIES_HEADER_POLICY, inlineScriptHashes, pagePolicy, withPolicy, writeDeployFiles } from '../series/shared/security.mjs';
 
@@ -167,6 +167,52 @@ const builtPages = Object.values(REG).flatMap(({ outDir }) => readdirSync(outDir
 
 test('every series has built pages to check', () => {
   assert.ok(builtPages.length >= Object.keys(REG).length);
+});
+
+test('analytics allows its one file and where it reports, on the site\'s own address', () => {
+  const site = 'https://ub.example';
+  const html = withPolicy(page(ANALYTICS_TAGS), { analytics: site });
+  const policy = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/)[1];
+  const scripts = directive(policy, 'script-src');
+  assert.ok(scripts.includes(`${site}/_vercel/insights/script.js`));
+  assert.equal(directive(policy, 'connect-src'), `connect-src ${site}/_vercel/insights/`);
+  // the file and not the whole site, and vercel's little queue goes through the same hash as every other script
+  assert.doesNotMatch(scripts, ALLOWS_ANY_SCRIPT);
+  assert.doesNotMatch(scripts, /'self'/);
+  const [, queue] = html.match(/<script>([\s\S]*?)<\/script>/);
+  assert.ok(scripts.includes(sha(queue)));
+  assert.match(queue, /window\.vaq/);
+  assert.ok(html.indexOf('Content-Security-Policy') < html.indexOf('<script'));
+});
+
+test('a page only saying the path gets no analytics allowed, since anyone can type into a tag', () => {
+  const policy = pagePolicy(page('<script defer src="https://evil.example/_vercel/insights/script.js"></script>'));
+  assert.equal(directive(policy, 'script-src'), "script-src 'none'");
+  assert.equal(directive(policy, 'connect-src'), '');
+});
+
+const ANALYTICS_TAG = '<script defer src="/_vercel/insights/script.js"></script>';
+
+test('every page of both series has analytics, reporting only to its own site', () => {
+  for (const { outDir, url } of Object.values(REG)) {
+    const pages = builtPages.filter((file) => file.startsWith(`${outDir}${path.sep}`));
+    assert.ok(pages.length, outDir);
+    for (const file of pages) {
+      const html = readFileSync(file, 'utf8');
+      assert.ok(html.includes(ANALYTICS_TAG), file);
+      const policy = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/)[1];
+      assert.ok(directive(policy, 'script-src').split(' ').includes(`${url}/_vercel/insights/script.js`), file);
+      assert.equal(directive(policy, 'connect-src'), `connect-src ${url}/_vercel/insights/`, file);
+    }
+  }
+});
+
+test('the hub has analytics too, with its queue in a file since its policy allows no inline script', () => {
+  assert.ok(readFileSync('web/index.html', 'utf8').includes(ANALYTICS_TAG));
+  assert.match(readFileSync('web/app.js', 'utf8'), /globalThis\.va = globalThis\.va \|\|/);
+  // its own files and its own address are already allowed, so nothing about the policy had to loosen
+  assert.equal(directive(HUB_HEADER_POLICY, 'script-src'), "script-src 'self'");
+  assert.ok(directive(HUB_HEADER_POLICY, 'connect-src').split(' ').includes("'self'"));
 });
 
 for (const file of builtPages) {

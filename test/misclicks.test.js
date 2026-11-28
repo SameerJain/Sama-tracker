@@ -372,6 +372,66 @@ test('/unlink has an Undo that brings the link back, unless they linked someone 
   assert.equal(nobody.calls[0][1].components, undefined);
 });
 
+// /slippi add would start them over, without the rank the next change gets posted from or last season's numbers
+test('/slippi remove has an Undo that brings back their rank history and lets the code search find them again', async () => {
+  const entry = { uid: 'fan-uid', code: 'FAN#1', name: 'FAN', rank: 'Gold 2', season: 's9', lastSeason: { name: 'Season 8', rating: 1700 }, discordId: 'runner' };
+  state.slippi = { 'fan-uid': entry };
+  state.slippiSkipped = [];
+  const remove = async () => {
+    const run = command('slippi', { subcommand: 'remove', values: { player: 'fan-uid' } });
+    await handleCommand(run);
+    return run.calls[0][1];
+  };
+
+  let reply = await remove();
+  assert.equal(reply.content, 'Took FAN (FAN#1) off the Slippi watchlist.');
+  assert.deepEqual(labels(reply), ['Undo']);
+  assert.equal(state.slippi['fan-uid'], undefined);
+  assert.deepEqual(state.slippiSkipped, ['fan-uid']);
+
+  // someone else can't put a TO's removal back
+  const stranger = await press(reply, 'Undo', 'someone-else');
+  assert.equal(stranger.calls[0][1].content, 'Only whoever ran `/slippi remove` can press this.');
+  assert.equal(state.slippi['fan-uid'], undefined);
+
+  assert.equal((await press(reply, 'Undo')).calls[0][1].content, 'Put FAN (FAN#1) back on the Slippi watchlist, with the same rank history as before.');
+  assert.deepEqual(state.slippi['fan-uid'], entry);
+  assert.deepEqual(state.slippiSkipped, []);
+
+  // added back some other way in the minute, so Undo leaves that one alone
+  reply = await remove();
+  const readded = { ...entry, rank: 'Silver 1' };
+  state.slippi['fan-uid'] = readded;
+  assert.equal((await press(reply, 'Undo')).calls[0][1].content, 'FAN is already back on the Slippi watchlist.');
+  assert.equal(state.slippi['fan-uid'], readded);
+});
+
+test('/socials_edit remove has an Undo that puts a link back where it was, once', async () => {
+  // a link long enough that it couldn't go in the button id
+  const long = `https://example.com/${'a'.repeat(78)}`;
+  state.socials = [{ name: 'Twitch', url: 'https://twitch.tv/a' }, { name: 'Site', url: long }, { name: 'X', url: 'https://x.com/a' }];
+  const run = command('socials_edit', { subcommand: 'remove', values: { link: long } });
+  await handleCommand(run);
+  const reply = run.calls[0][1];
+  assert.equal(reply.content, `Removed ${long} from Site.`);
+  assert.equal(reply.flags, MessageFlags.Ephemeral);
+  assert.deepEqual(labels(reply), ['Undo']);
+  assert.ok(reply.components[0].toJSON().components[0].custom_id.length <= 100);
+  assert.deepEqual(state.socials.map((each) => each.name), ['Twitch', 'X']);
+
+  assert.equal((await press(reply, 'Undo')).calls[0][1].content, `Put ${long} back under Site.`);
+  assert.deepEqual(state.socials.map((each) => each.name), ['Twitch', 'Site', 'X']);
+  assert.match((await press(reply, 'Undo')).calls[1][1].content, /^Too late to undo\. `\/socials_edit add` it again\.$/);
+  assert.equal(state.socials.length, 3);
+
+  // added again by hand within the minute, so Undo doesn't list it twice
+  const again = command('socials_edit', { subcommand: 'remove', values: { link: long } });
+  await handleCommand(again);
+  state.socials.push({ name: 'Site', url: long });
+  assert.equal((await press(again.calls[0][1], 'Undo')).calls[0][1].content, 'That link is back in `/socials` already.');
+  assert.equal(state.socials.filter((each) => each.url === long).length, 1);
+});
+
 test('/t-o settings asks before turning off two or more kinds of post, and one at a time goes straight through', async () => {
   const settings = (values) => {
     const run = command('t-o', { subcommand: 'settings', values });

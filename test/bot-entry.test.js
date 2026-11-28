@@ -1,0 +1,211 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+// the real src/index.js in its own process, so its exits and its signal handlers are the real ones. discord and
+// every website are faked by helpers/fake-discord.mjs, and the env is only what's here, so no real token can get in
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const FLAGS = ['--import', new URL('./helpers/fake-discord.mjs', import.meta.url).href, 'src/index.js'];
+const TOKENS = { DISCORD_TOKEN: 'test-discord', STARTGG_TOKEN: 'test-startgg' };
+const SINGLE = { ...TOKENS, GUILD_ID: 'guild', CHANNEL_ID: 'posts' };
+
+function runBot(t, env, scenario = {}) {
+  const dir = mkdtempSync(join(tmpdir(), 'sama-bot-entry-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const inherited = Object.fromEntries(['PATH', 'Path', 'SystemRoot', 'TEMP', 'TMP', 'NODE_V8_COVERAGE'].filter((name) => process.env[name]).map((name) => [name, process.env[name]]));
+  const { status, stdout, stderr } = spawnSync(process.execPath, FLAGS, {
+    cwd: ROOT, encoding: 'utf8', timeout: 60_000,
+    env: { ...inherited, STATE_DIR: dir, PORT: String(30000 + Math.floor(Math.random() * 20000)), FAKE_BOT: JSON.stringify(scenario), ...env },
+  });
+  return { status, out: stdout, err: stderr };
+}
+
+for (const name of ['DISCORD_TOKEN', 'STARTGG_TOKEN']) {
+  test(`with no ${name} it says so and stops`, (t) => {
+    const { [name]: _left, ...env } = TOKENS;
+    const { status, err } = runBot(t, env);
+    assert.equal(status, 1);
+    assert.match(err, new RegExp(`${name} isn't set`));
+  });
+}
+
+for (const name of ['GUILD_ID', 'CHANNEL_ID']) {
+  test(`a single-server build with no ${name} says so and stops`, (t) => {
+    const { [name]: _left, ...env } = SINGLE;
+    const { status, err } = runBot(t, env);
+    assert.equal(status, 1);
+    assert.match(err, new RegExp(`${name} isn't set`));
+  });
+}
+
+test('a token start.gg turns down stops it, and start.gg being down only gets logged', (t) => {
+  const bad = runBot(t, SINGLE, { startgg: 'bad-token' });
+  assert.equal(bad.status, 1);
+  assert.match(bad.err, /bad STARTGG_TOKEN/);
+  const down = runBot(t, SINGLE, { startgg: 'down', settle: 10 });
+  assert.equal(down.status, 0);
+  assert.match(down.err, /couldn't check STARTGG_TOKEN .*starting anyway/);
+  assert.match(down.out, /logged in as Bot#0, posting in #posts/);
+});
+
+test('a login discord turns down stops it', (t) => {
+  const { status, err } = runBot(t, SINGLE, { login: { message: 'An invalid token was provided' } });
+  assert.equal(status, 1);
+  assert.match(err, /discord login failed: An invalid token was provided/);
+});
+
+test('a single-server start says what\'s wrong with the server or channel, and stops', (t) => {
+  const cases = [
+    [{ guildFetch: { code: 10004, message: 'Unknown Guild' } }, /bot isn't in server guild/],
+    [{ guildFetch: { message: 'Discord is out' } }, /couldn't load server guild from Discord \(Discord is out\)/],
+    [{ register: { code: 50001, message: 'Missing Access' } }, /re-invite the bot with the applications\.commands scope/],
+    [{ register: { message: 'Invalid Form Body' } }, /couldn't register the commands \(Invalid Form Body\)/],
+    [{ channelFetch: { code: 10003, message: 'Unknown Channel' } }, /can't see a text channel with id posts/],
+    [{ channelFetch: { message: 'Discord is out' } }, /couldn't load channel posts from Discord \(Discord is out\)/],
+    [{ channels: [{ id: 'posts', text: false }] }, /can't see a text channel with id posts/],
+    [{ channels: [{ id: 'posts', denied: ['SendMessages'] }] }, /missing permissions in #posts: SendMessages/],
+  ];
+  for (const [scenario, message] of cases) {
+    const { status, err } = runBot(t, SINGLE, scenario);
+    assert.equal(status, 1, String(message));
+    assert.match(err, message);
+  }
+});
+
+test('a good start warns about what posts can\'t do, goes live, and a shutdown saves and signs off once', (t) => {
+  const { status, out, err } = runBot(t, SINGLE, { channels: [{ id: 'posts', denied: ['AttachFiles'], noThreads: true }] });
+  assert.equal(status, 0, err);
+  assert.match(err, /missing Attach Files in #posts/);
+  assert.match(out, /FAKE registered \d+/);
+  assert.match(out, /logged in as Bot#0, posting in #posts/);
+  assert.equal(out.match(/got \w+, saving and signing off/g).length, 1);
+  assert.match(out, /FAKE destroyed/);
+});
+
+test('a save that fails on the way out is logged and it still signs off', (t) => {
+  const { status, out, err } = runBot(t, SINGLE, { saveFails: true });
+  assert.equal(status, 0, err);
+  assert.match(err, /couldn't save state on shutdown/);
+  assert.match(out, /FAKE destroyed/);
+});
+
+test('threads on with no way to start them gets a warning at startup', async (t) => {
+  // saved settings come in through the state file, so a first run saves them
+  const { writeFileSync, mkdirSync } = await import('node:fs');
+  const dir = mkdtempSync(join(tmpdir(), 'sama-bot-threads-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, 'state.json'), JSON.stringify({ messages: { threads: 'tournament' } }));
+  const denied = runBot(t, { ...SINGLE, STATE_DIR: dir }, { channels: [{ id: 'posts', denied: ['CreatePublicThreads'] }] });
+  assert.match(denied.err, /threads are on but can't be started in #posts, missing/);
+  const none = runBot(t, { ...SINGLE, STATE_DIR: dir }, { channels: [{ id: 'posts', noThreads: true }] });
+  assert.match(none.err, /threads are on but can't be started in #posts\n/);
+});
+
+test('anything from outside a server gets no answer, and neither does what isn\'t a command', (t) => {
+  const { status, out } = runBot(t, SINGLE, { interactions: [{ inGuild: false }, { kind: 'modal' }] });
+  assert.equal(status, 0);
+  assert.doesNotMatch(out, /FAKE (reply|defer|edit|followUp)/);
+});
+
+test('a command gets its answer, autocomplete gets choices, and a button runs its report', (t) => {
+  const { status, out } = runBot(t, SINGLE, {
+    interactions: [
+      { command: 'help', wait: 60 },
+      { kind: 'autocomplete', command: 'stats', wait: 60 },
+      { kind: 'button', customId: 'choice:nothing', wait: 60 },
+    ],
+  });
+  assert.equal(status, 0);
+  assert.match(out, /FAKE (reply|edit|defer)/);
+  assert.match(out, /FAKE respond/);
+});
+
+test('a command that fails hears why however far it got, and a button goes back the way it was', (t) => {
+  // discord refusing the answer is what makes each of these fail, so the error reply has somewhere else to go
+  const { status, out, err } = runBot(t, SINGLE, {
+    interactions: [
+      // nothing went out yet, so it replies
+      { command: 'help', failing: ['reply'], wait: 40 },
+      // deferred, so it edits the thinking reply. replied, so it follows up. those being refused too only gets logged
+      { command: 'help', failing: ['reply', 'edit', 'followUp'], deferred: true, wait: 40 },
+      { command: 'help', failing: ['reply', 'edit', 'followUp'], replied: true, wait: 40 },
+      { kind: 'button', customId: 'more:stats:nobody::::', failing: ['defer'], wait: 60 },
+    ],
+  });
+  assert.equal(status, 0, err);
+  assert.equal(err.match(/\/help failed:/g).length, 3);
+  assert.match(err, /\/stats button failed:/);
+  assert.match(out, /FAKE edit/);
+  assert.match(out, /FAKE followUp/);
+});
+
+test('a command that spends a lot of start.gg\'s requests gets a line in the logs', (t) => {
+  const { status, out } = runBot(t, { ...SINGLE }, {
+    pages: 30,
+    interactions: [{ command: 'stats', booleans: { verbose: true }, strings: { player: 'user/deadbeef' }, untilLogged: 'start.gg requests in' }],
+  });
+  assert.equal(status, 0);
+  assert.match(out, /\/stats verbose: \d+ start\.gg requests in \d+s/);
+});
+
+const MULTI = { ...TOKENS, MULTI_GUILD: 'true' };
+
+test('a multi-server start with no servers yet says to invite it, and still goes live', (t) => {
+  const { status, out, err } = runBot(t, MULTI);
+  assert.equal(status, 0, err);
+  assert.match(err, /bot isn't in any server yet/);
+  assert.match(out, /FAKE registered \d+/);
+});
+
+test('a multi-server start goes through each server\'s channel, skipping what it can\'t use', async (t) => {
+  const { writeFileSync } = await import('node:fs');
+  const dir = mkdtempSync(join(tmpdir(), 'sama-bot-multi-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const saved = (channelId) => ({ channelId });
+  writeFileSync(join(dir, 'state.json'), JSON.stringify({
+    guilds: { none: {}, broken: saved('c-broken'), gone: saved('c-gone'), voice: saved('c-voice'), locked: saved('c-locked'), good: saved('c-good') },
+  }));
+  const { status, out, err } = runBot(t, { ...MULTI, STATE_DIR: dir }, {
+    guilds: [
+      { id: 'none', name: 'No Channel' }, { id: 'broken', name: 'Broken' }, { id: 'gone', name: 'Gone' },
+      { id: 'voice', name: 'Voice' }, { id: 'locked', name: 'Locked' }, { id: 'good', name: 'Good' },
+    ],
+    channels: [
+      { id: 'c-broken', fails: { message: 'Discord is out' } }, { id: 'c-gone', fails: { code: 10003, message: 'Unknown Channel' } },
+      { id: 'c-voice', text: false }, { id: 'c-locked', name: 'locked', denied: ['SendMessages'] }, { id: 'c-good', name: 'good' },
+    ],
+    joins: [{ id: 'new', name: 'New Server' }],
+    leaves: [{ id: 'good', name: 'Good' }, { id: 'nameless', name: null }],
+    settle: 60,
+  });
+  assert.equal(status, 0, err);
+  assert.match(err, /no posts channel set in No Channel/);
+  assert.match(err, /couldn't load posts channel for Broken \(Discord is out\)/);
+  // a channel that's just gone isn't worth a second line
+  assert.doesNotMatch(err, /couldn't load posts channel for Gone/);
+  assert.match(err, /no posts channel set in Gone/);
+  assert.match(err, /can't see a text channel for Voice/);
+  assert.match(err, /missing permissions in #locked \(Locked\): SendMessages/);
+  assert.match(out, /posting in #good \(Good\)/);
+  assert.match(out, /joined New Server, run \/t-o settings/);
+  assert.match(out, /left Good, keeping its saved entry/);
+  assert.match(out, /left nameless, keeping its saved entry/);
+});
+
+test('switching to multi-server keeps the old server\'s data, moved over on its first start', async (t) => {
+  const { readFileSync, writeFileSync } = await import('node:fs');
+  const dir = mkdtempSync(join(tmpdir(), 'sama-bot-migrate-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  writeFileSync(join(dir, 'state.json'), JSON.stringify({ players: { 1: { userId: 1, playerId: 10, tag: 'Kept', slug: 'user/kept' } } }));
+  const { status, err } = runBot(t, { ...MULTI, STATE_DIR: dir, GUILD_ID: 'old', CHANNEL_ID: 'c-old' }, {
+    guilds: [{ id: 'old', name: 'Old' }], channels: [{ id: 'c-old', name: 'old' }],
+  });
+  assert.equal(status, 0, err);
+  const saved = JSON.parse(readFileSync(join(dir, 'state.json'), 'utf8'));
+  assert.equal(saved.guilds.old.players[1].tag, 'Kept');
+});

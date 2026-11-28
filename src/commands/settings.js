@@ -10,7 +10,7 @@ import { switchFunLanguage } from '../fun/index.js';
 import { count } from '../embeds/shared.js';
 import { commandsFor, LANGUAGES, language, listOf, permissionList, t } from '../i18n.js';
 import { isSelf, linkedPlayer, readTracked, replyEphemeral, replyInParts, replyNotTracked } from './shared.js';
-import { askFirst, confirmable } from './confirm.js';
+import { askFirst, confirmable, undoRow } from './confirm.js';
 import { isTO, notTO } from './to.js';
 
 // remove autocompletes with the link as the value, which discord caps at 100
@@ -240,10 +240,29 @@ function socialsRemove(interaction) {
   const social = state.socials.find((each) => each.url === url);
   if (!social) return replyEphemeral(interaction, t('That link isn\'t in `/socials`. Pick one from the list.'));
 
+  const at = state.socials.indexOf(social);
   state.socials = state.socials.filter((each) => each !== social);
   save();
-  return replyEphemeral(interaction, t`Removed ${social.url} from ${escapeMarkdown(social.name)}.`);
+  // the link can be too long for a button id, so the button goes by this command instead
+  return interaction.reply({
+    content: t`Removed ${social.url} from ${escapeMarkdown(social.name)}.`,
+    components: undoRow(interaction, 'social', String(interaction.id), { social, at }),
+    flags: MessageFlags.Ephemeral,
+    allowedMentions: { parse: [] },
+  });
 }
+
+// back where it was in the list, so /socials reads the same as before
+confirmable('social', {
+  command: '/socials_edit remove',
+  undo: ({ social, at }) => {
+    if (state.socials.some((each) => each.url === social.url)) return t('That link is back in `/socials` already.');
+    state.socials.splice(at, 0, social);
+    save();
+    return t`Put ${social.url} back under ${escapeMarkdown(social.name)}.`;
+  },
+  tooLate: () => t('Too late to undo. `/socials_edit add` it again.'),
+});
 
 // /track posts switches and the player field each one sets. onAt saves when set results went from off to on,
 // since the set check never asked start.gg about sets from while they were off

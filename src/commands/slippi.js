@@ -6,6 +6,7 @@ import { state, save } from '../store.js';
 import { slippiEntry } from '../tracker.js';
 import { didYouMean, linkedPlayer, replyEphemeral, replyEphemeralAfterDefer, sendEmbeds, t } from './shared.js';
 import { isTO, notTO } from './to.js';
+import { confirmable, undoRow } from './confirm.js';
 
 const NOT_A_CODE = 'That isn\'t a connect code. Use the one Slippi Launcher shows, like ABCD#123.';
 
@@ -151,12 +152,29 @@ function slippiRemove(interaction) {
   return takeOff(interaction, entry);
 }
 
+// an Undo button puts them back for a minute after, with the saved rank and season that /slippi add would start over
 function takeOff(interaction, entry) {
   delete state.slippi[entry.uid];
   state.slippiSkipped.push(entry.uid);
   save();
-  return interaction.reply({ content: t`Took ${escapeMarkdown(entry.name)} (${entry.code}) off the Slippi watchlist.`, allowedMentions: { parse: [] } });
+  return interaction.reply({
+    content: t`Took ${escapeMarkdown(entry.name)} (${entry.code}) off the Slippi watchlist.`,
+    components: undoRow(interaction, 'slippi_remove', entry.uid, entry),
+    allowedMentions: { parse: [] },
+  });
 }
+
+confirmable('slippi_remove', {
+  command: '/slippi remove',
+  undo: (entry) => {
+    if (state.slippi[entry.uid]) return t`${escapeMarkdown(entry.name)} is already back on the Slippi watchlist.`;
+    state.slippi[entry.uid] = entry;
+    state.slippiSkipped = state.slippiSkipped.filter((uid) => uid !== entry.uid);
+    save();
+    return t`Put ${escapeMarkdown(entry.name)} (${entry.code}) back on the Slippi watchlist, with the same rank history as before.`;
+  },
+  tooLate: () => t('Too late to undo. `/slippi add` them again.'),
+});
 
 // someone on the watchlist, any connect code, or whoever ran it: the code they're on the watchlist with, here or in
 // another server, then the one on their start.gg

@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { API_URL } from '../../src/slippi/shared.js';
-import { TRUSTED } from './page.mjs';
+import { ANALYTICS_PATH, TRUSTED } from './page.mjs';
 import { OUTSIDE } from './player-map.mjs';
 
 // browsers turn every line ending into \n before hashing a script, and Function.toString() keeps a checkout's \r\n
@@ -19,13 +19,15 @@ export function inlineScriptHashes(html) {
 
 const inlineScriptCount = (html) => [...html.matchAll(/<script\b(?![^>]*\bsrc\s*=)/gi)].length;
 
-// the exact Leaflet files rather than all of unpkg, which serves every package on npm
-export function pagePolicy(html) {
+// the exact Leaflet files rather than all of unpkg, which serves every package on npm. analytics is the site's own
+// address when it has vercel analytics on. that comes from the config and not the page, since a tag could say anything
+export function pagePolicy(html, { analytics = null } = {}) {
   const map = html.includes(OUTSIDE.js);
-  const scripts = [...inlineScriptHashes(html), ...(map ? [OUTSIDE.js] : [])];
+  const scripts = [...inlineScriptHashes(html), ...(map ? [OUTSIDE.js] : []), ...(analytics ? [`${analytics}${ANALYTICS_PATH}script.js`] : [])];
   return [
     "default-src 'none'",
     `script-src ${scripts.join(' ') || "'none'"}`,
+    ...(analytics ? [`connect-src ${analytics}${ANALYTICS_PATH}`] : []),
     // thousands of style="" attributes, and a style can't run anything
     `style-src 'unsafe-inline'${map ? ` ${OUTSIDE.css}` : ''}`,
     // data: is the favicon
@@ -36,13 +38,13 @@ export function pagePolicy(html) {
 }
 
 // after the charset, which has to stay in the first 1024 bytes, and ahead of anything the policy should cover
-export function withPolicy(html) {
+export function withPolicy(html, options) {
   const charset = /<meta charset="utf-8">/i;
   if (!charset.test(html)) throw new Error('page has no charset to put its content security policy after');
   // the browser blocks these either way. this says why, since it's either a tag getting past the escaping or a new script missing TRUSTED
   const unmarked = inlineScriptCount(html) - [...html.matchAll(MARKED_SCRIPT)].length;
   if (unmarked) console.error(`[security] ${unmarked} inline script(s) without the build's mark left out of the page's policy`);
-  return html.replace(charset, (tag) => `${tag}<meta http-equiv="Content-Security-Policy" content="${pagePolicy(html)}">`).replaceAll(TRUSTED, '');
+  return html.replace(charset, (tag) => `${tag}<meta http-equiv="Content-Security-Policy" content="${pagePolicy(html, options)}">`).replaceAll(TRUSTED, '');
 }
 
 // frame-ancestors only works as a header, and the rest of a series page's policy is in the page, next to what it hashes

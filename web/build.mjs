@@ -237,10 +237,17 @@ export function hubBundle(entries, { folded = new Map(), profiles = {}, built = 
   return bundle;
 }
 
+// someone's name, linked to their start.gg when they have one. tags are anyone's to pick, so they get escaped
+export const profileLinker = (profiles) => (id, tag) => {
+  const safe = String(tag ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  return profiles[id] ? `<a href="https://www.start.gg/${profiles[id]}">${safe}</a>` : safe;
+};
+
 export function buildHub() {
   const { folded, guessed, dqNights, profiles: everyProfile, mainProfiles } = loadPlayerIdentities();
   // a merged person links to the account they use most, like on the series pages
   const profiles = { ...everyProfile, ...Object.fromEntries(mainProfiles) };
+  const profileLink = profileLinker(profiles);
   const historyFile = path.join(ROOT, 'research_notes/global-player-history.json');
   const history = (() => { try { return JSON.parse(readFileSync(historyFile, 'utf8')); } catch (err) { if (err.code === 'ENOENT') return null; throw err; } })();
   const entries = Object.entries(REG).map(([slug, reg]) => {
@@ -248,11 +255,7 @@ export function buildHub() {
     const data = loadSeriesPlayers(dir, { folded, dqNights });
     data.whole = wholeSeries(dir, { folded, dqNights, dayOf: (ts) => new Date(ts * 1000).toLocaleDateString('en-CA', { timeZone: reg.schedule?.tz ?? 'America/New_York' }) });
     data.doubles =doublesCard(loadSeriesDoubles(dir, { folded })).replace('id="doubles"', `id="doubles-${slug}"`);
-    const profileLink = (id, tag) => {
-      const safe = String(tag ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-      return profiles[id] ? `<a href="https://www.start.gg/${profiles[id]}">${safe}</a>` : safe;
-    };
-    const setUrl = (eventId, setId) => (data.eventSlugs[eventId] ? `https://www.start.gg/${data.eventSlugs[eventId][0]}/set/${setId}` : null);
+    const setUrl =(eventId, setId) => (data.eventSlugs[eventId] ? `https://www.start.gg/${data.eventSlugs[eventId][0]}/set/${setId}` : null);
     data.upsets = upsetTable(history ? rankGlobalUpsets(data.charRows, { ...history, aliases: Object.fromEntries(folded), guessed: [...guessed.keys()] }) : null, { nameOf: profileLink, setUrl });
     return { slug, reg, data };
   });

@@ -17,7 +17,10 @@ async function run(commandName, subcommand, values = {}) {
   let reply;
   await handleCommand({
     commandName,
+    id: 'command-1',
+    user: { id: 'manager' },
     memberPermissions: { has: () => true },
+    editReply: async () => {},
     options: { getSubcommand: () => subcommand, getString: name => values[name] ?? null },
     reply: async result => { reply = result; },
   });

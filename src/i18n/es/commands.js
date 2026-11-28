@@ -279,6 +279,9 @@ export default {
   'take someone else off the watchlist. Leave out `player` to take yourself off':
     'quitar a otra persona de la lista de Slippi. Deja `player` vacío para quitarte tú',
   'Took {0} ({1}) off the Slippi watchlist.': 'Quité a {0} ({1}) de la lista de Slippi.',
+  '{0} is already back on the Slippi watchlist.': '{0} ya volvió a la lista de Slippi.',
+  'Put {0} ({1}) back on the Slippi watchlist, with the same rank history as before.': 'Volví a poner a {0} ({1}) en la lista de Slippi, con el mismo historial de rango.',
+  'Too late to undo. `/slippi add` them again.': 'Ya es tarde para deshacer. Agrégalo otra vez con `/slippi add`.',
   'Nobody on the watchlist goes by that.{0}': 'No hay nadie con ese nombre en la lista de Slippi.{0}',
   ' Pick someone from the list, or type a connect code like ABCD#123.':
     ' Elige a alguien de la lista, o escribe un código de conexión como ABCD#123.',
@@ -335,7 +338,6 @@ export default {
     'Ni {0} ni {1} han jugado singles de {2} en start.gg con esos filtros.',
   '{0} hasn\'t played {1} singles on start.gg.': '{0} no ha jugado singles de {1} en start.gg.',
   '{0} hasn\'t played {1} singles on start.gg matching those filters.': '{0} no ha jugado singles de {1} en start.gg con esos filtros.',
-  'There\'s nothing on start.gg to go on for {0} and {1} in {2}.': 'start.gg no tiene nada con qué calcular {0} contra {1} en {2}.',
   '\n-# Leave out `melee` for Ultimate odds': '\n-# Quita `melee` para ver las probabilidades en Ultimate',
   '\n-# Add `melee:True` for Melee odds': '\n-# Agrega `melee:True` para ver las probabilidades en Melee',
   'Going through {0} and {1}\'s sets': 'Revisando los sets de {0} y {1}',

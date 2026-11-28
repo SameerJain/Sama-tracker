@@ -14,7 +14,7 @@ import {
 } from './compute.mjs';
 import { count, ordinal, tiedNames, topOf, topWithTies } from '../../src/format.js';
 import { retrying } from './files.mjs';
-import { CSS, CSS_EXTRA, esc, scriptJson, TRUSTED, dstr, trunc, csv, pill, fold, card, scrollTable, seriesSwitcher, filterInput, coverageNote, charHead, aboutCount, PLAYER_COUNT_NOTE, CLIENT_JS_SORT, CLIENT_JS_UI, CLIENT_JS_NAV, MODAL_HTML, clientModal, nextEventCard } from './page.mjs';
+import { ANALYTICS_TAGS, CSS, CSS_EXTRA, esc, scriptJson, TRUSTED, dstr, trunc, csv, pill, fold, card, scrollTable, seriesSwitcher, filterInput, coverageNote, charHead, aboutCount, PLAYER_COUNT_NOTE, CLIENT_JS_SORT, CLIENT_JS_UI, CLIENT_JS_NAV, MODAL_HTML, clientModal, nextEventCard } from './page.mjs';
 import { IMAGES_POLICY, SERIES_HEADER_POLICY, withPolicy, writeDeployFiles } from './security.mjs';
 import { VIEWER, HUB, BOTH_SERIES } from '../configs.mjs';
 import { MAIN_BRACKET_RE } from './nights.mjs';
@@ -1584,7 +1584,7 @@ showPick();</script>`;
   if (LINK_PREVIEWS) savePreview(slug, htmlFile, previewPage({ name: cfg.title, sub: shareSub.charAt(0).toUpperCase() + shareSub.slice(1), icon, color: ON_TINT[view?.events] ?? ON_TINT.all, host: reg.url ? new URL(reg.url).host : reg.name, tiles: pageTiles({ nasb, shown, players: sharePlayers, inPerson: inPersonRecord, crowd }) }));
   const html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${ON_TINT[view?.events] ? `<meta name="theme-color" content="${ON_TINT[view.events]}">` : ''}
-<title>${esc(shareTitle)}</title>${shareTags}${favicon}
+<title>${esc(shareTitle)}</title>${shareTags}${favicon}${cfg.analytics ? ANALYTICS_TAGS : ''}
 <style>${CSS}${CSS_EXTRA}</style>
 </head><body${view ? ` data-view="${view.events}"` : ''}>
 <header class="pagehead"><h1>${esc(headline)}</h1>${cfg.lede ? `<p class="lede">${esc(cfg.lede)}</p>` : ''}${switcher}</header>
@@ -1599,7 +1599,7 @@ ${sections.map(([name, list]) => `<div class="sectionhead">${esc(name)}</div>\n$
 ${MODAL_HTML}
 ${clientModal(winInfo)}
 </html>`;
-  writeRetrying(path.join(OUT, htmlFile), withPolicy(html));
+  writeRetrying(path.join(OUT, htmlFile), withPolicy(html, { analytics: cfg.analytics ? reg.url : null }));
   writeDeployFiles(OUT, SERIES_HEADER_POLICY, IMAGES_POLICY);
   // the newest night's number, which a new night moves, so nobody has to keep it up by hand
   const highest = (numberRe) => Math.max(0, ...tournaments.map((t) => Number(t.name.match(numberRe)?.[1] ?? 0)));
