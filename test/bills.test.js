@@ -193,6 +193,33 @@ test('an ESPN outage keeps old posts and shows on health', async () => {
   }
 });
 
+// ESPN's api isn't documented, so it can answer with a web page, or with games missing half their fields
+test('a web page instead of the schedule, or games missing their fields, posts nothing and tries again soon', async () => {
+  state.messages = { bills: true };
+  state.billsPosted = [];
+  const posts = channel();
+  globalThis.fetch = async () => ({ ok: true, json: async () => { throw new SyntaxError('Unexpected token < in JSON'); } });
+  try {
+    assert.equal(await postBillsResults(posts), 15 * 60 * 1000);
+    assert.match(health.billsError, /Unexpected token/);
+    scheduled = [
+      { id: 'x1' },
+      { id: 'x2', competitions: [{ competitors: [{ team: { abbreviation: 'BUF' } }] }] },
+      { ...event({ id: 'x3' }), date: 'not a date' },
+      { ...event({ id: 'x4', completed: false, billsScore: null, oppScore: null, winner: null }), date: 'not a date' },
+    ];
+    globalThis.fetch = async () => ({ ok: true, json: async () => ({ events: scheduled }) });
+    assert.equal(await postBillsResults(posts), BILLS_BASELINE_HOURS * 60 * 60 * 1000);
+    assert.equal(posts.sent.length, 0);
+    assert.equal(health.billsError, null);
+  } finally {
+    globalThis.fetch = async (url) => {
+      if (String(url).includes('/summary?event=')) return { ok: true, json: async () => summary };
+      return { ok: true, json: async () => ({ events: scheduled }) };
+    };
+  }
+});
+
 test('the schedule state carries the next kickoff with the finals', async () => {
   scheduled = [event({ id: '1' }), event({ id: '2', completed: false, billsScore: null, oppScore: null, winner: null })];
   const { finals, nextDate } = await bills.getScheduleState(2026, unix - 60);
