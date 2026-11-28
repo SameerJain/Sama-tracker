@@ -8,7 +8,7 @@ const directory = mkdtempSync(join(tmpdir(), 'sama-deploy-notices-'));
 process.env.STATE_DIR = directory;
 process.env.MULTI_GUILD = 'true';
 delete process.env.ANTHROPIC_API_KEY;
-const { state, forGuild, cleanState } = await import('../src/store.js');
+const { state, forGuild, cleanState, flushSave } = await import('../src/store.js');
 const { dropGuildChannel, postStartNotice, setBotClient } = await import('../src/tracker.js');
 const { setFallbackImage } = await import('../src/embeds/index.js');
 setFallbackImage('https://example.com/avatar.png');
@@ -46,6 +46,7 @@ test('each server gets one update in its own language, including after a restart
   assert.equal(second.sent.length, 1);
   assert.equal(first.sent[0].embeds[0].data.title, 'Bot updated');
   assert.notEqual(second.sent[0].embeds[0].data.title, 'Bot updated');
+  flushSave();
   state.guilds = cleanState(JSON.parse(readFileSync(join(directory, 'state.json'), 'utf8'))).guilds;
   await postStartNotice({ deploy });
   assert.equal(first.sent.length, 1);

@@ -277,9 +277,45 @@ export function syncToDisk(file, sync = fs.fsyncSync) {
   return true;
 }
 
-// write + fsync + rename so a crash can't leave it half written. 0600 so ids in it aren't world readable.
-// stringifies the raw file, not the guild-scoped proxy, so saving inside one server keeps the others
+// a check saves after every set it posts, so a crash can't post it again, and each save rewrites the whole file,
+// which took a few hundred ms with many servers. so a save writes now unless the last write was under a second
+// ago, and the saves in that second share one write at its end. a crash in that second can repost what it
+// covered. what's still waiting gets written at exit
+const SAVE_EVERY_MS = 1000;
+let lastWrite = 0;
+let waiting = null;
+
 export function save() {
+  const since = Date.now() - lastWrite;
+  // a clock that went backwards writes now instead of waiting it out
+  if (since >= SAVE_EVERY_MS || since < 0) return flushSave();
+  waiting ??= setTimeout(() => {
+    try {
+      flushSave();
+    } catch (err) {
+      // the next save tries again
+      console.error(`couldn't save state (${err.message})`);
+    }
+  }, SAVE_EVERY_MS - since);
+  waiting.unref?.();
+}
+
+process.on('exit', () => {
+  if (!waiting) return;
+  try {
+    flushSave();
+  } catch (err) {
+    console.error(`couldn't save state on exit (${err.message})`);
+  }
+});
+
+// write + fsync + rename so a crash can't leave it half written. 0600 so ids in it aren't world readable.
+// stringifies the raw file, not the guild-scoped proxy, so saving inside one server keeps the others.
+// writes now, with anything waiting, for shutdown and for tests that read the file
+export function flushSave() {
+  clearTimeout(waiting);
+  waiting = null;
+  lastWrite = Date.now();
   fs.mkdirSync(stateDir, { recursive: true });
   const text = JSON.stringify(raw, null, 2);
   fs.writeFileSync(`${FILE}.tmp`, text, { mode: 0o600 });

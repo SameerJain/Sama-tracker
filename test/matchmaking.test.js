@@ -9,7 +9,7 @@ const directory = mkdtempSync(join(tmpdir(), 'sama-matchmaking-'));
 process.env.STATE_DIR = directory;
 // the fun posts would call Claude on import
 delete process.env.ANTHROPIC_API_KEY;
-const { state } = await import('../src/store.js');
+const { state, flushSave } = await import('../src/store.js');
 const { commands, handleCommand } = await import('../src/commands/index.js');
 const { checkMatchmakingExpiry, expiryKey, forgetSearches, SEARCH_COOLDOWN_MINUTES } = await import('../src/commands/matchmaking.js');
 after(() => rmSync(directory, { recursive: true, force: true }));
@@ -162,6 +162,7 @@ test('the first toggle makes a mentionable role that grants nothing, saves its i
   assert.deepEqual(guild.made[0].permissions, []);
   assert.equal(guild.made[0].colors, undefined);
   assert.ok(member.held.has('made-1'));
+  flushSave();
   assert.equal(JSON.parse(readFileSync(join(directory, 'state.json'), 'utf8')).matchmaking.melee, 'made-1');
   assert.match(lastText(calls), /You have the \*\*Melee Matchmaking\*\* role now.*`\/matchmaking search game:Melee` pings it, and so does typing @Melee Matchmaking/);
 });
@@ -322,6 +323,7 @@ test('thread:True starts a thread on the ping, left out it sends none', async ()
   const today = new Date();
   assert.equal(withThread.threads[0].name, `Melee:Sam (${today.getUTCMonth() + 1}/${today.getUTCDate()})`);
   // discord archives it after a day, so nothing about it is saved
+  flushSave();
   assert.equal(JSON.parse(readFileSync(join(directory, 'state.json'), 'utf8')).matchmakingThreads, undefined);
 
   forgetSearches();
@@ -360,6 +362,7 @@ test('duration hands out the role and saves when it comes off', async () => {
   assert.ok(state.matchmakingExpiry[key] <= Math.floor(Date.now() / 1000) + 30 * 60);
   assert.match(lastText(calls), /You have the \*\*Melee Matchmaking\*\* role now for 30 minutes.*It comes off on its own after that/);
   // saved, so a restart doesn't cancel it
+  flushSave();
   assert.equal(JSON.parse(readFileSync(join(directory, 'state.json'), 'utf8')).matchmakingExpiry[key], state.matchmakingExpiry[key]);
 });
 
@@ -471,6 +474,7 @@ test('a TO sets, then clears, a game channel', async () => {
   assert.deepEqual(calls[0], ['defer', { flags: MessageFlags.Ephemeral }]);
   assert.match(lastText(calls), /\*\*Melee\*\* searches will post in <#lfg-melee>\./);
   assert.equal(state.matchmakingChannels.melee, 'lfg-melee');
+  flushSave();
   assert.equal(JSON.parse(readFileSync(join(directory, 'state.json'), 'utf8')).matchmakingChannels.melee, 'lfg-melee');
 
   const cleared = await run('matchmaking channel', { guild, member, values: { game: 'melee', clear: true } });

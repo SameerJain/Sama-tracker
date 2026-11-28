@@ -21,10 +21,14 @@ const json = (data, ok = true) => ({ ok, status: ok ? 200 : 500, json: async () 
 const settle = async () => { for (let i = 0; i < 100; i += 1) await new Promise((resolve) => setImmediate(resolve)); };
 
 // a folder where the temp file goes makes every save throw
+// a minute further on each time, past the second a save waits out after the last write, so the next one writes, and
+// fails, right away. the same minute twice would land the second test's save milliseconds after the first's
+let movedOn = 0;
 function savesFail(t) {
   const blocked = join(directory, 'state.json.tmp');
   mkdirSync(blocked);
   t.after(() => rmSync(blocked, { recursive: true, force: true }));
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() + 60_000 * ++movedOn });
 }
 
 function logs(t) {

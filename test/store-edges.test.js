@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test, { after } from 'node:test';
@@ -8,8 +8,74 @@ import test, { after } from 'node:test';
 const directory = mkdtempSync(join(tmpdir(), 'sama-store-'));
 process.env.STATE_DIR = directory;
 delete process.env.ANTHROPIC_API_KEY;
-const { guildLocal, state, syncToDisk, writeHeartbeat } = await import('../src/store.js');
+const store = await import('../src/store.js');
+const { guildLocal, save, state, syncToDisk, writeHeartbeat } = store;
 after(() => rmSync(directory, { recursive: true, force: true }));
+const onDisk = () => JSON.parse(readFileSync(join(directory, 'state.json'), 'utf8')).players;
+
+// a check posting twenty sets saved twenty times, each a whole rewrite of the file
+test('a save writes at once, saves under a second after it share one write, and a clock gone back writes at once', (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout', 'Date'], now: Date.now() + 60_000 });
+  const before = store.saveCount;
+  state.players = { first: 1 };
+  save();
+  assert.deepEqual(onDisk(), { first: 1 });
+  t.mock.timers.tick(200);
+  state.players = { second: 1 };
+  save();
+  state.players = { third: 1 };
+  save();
+  assert.deepEqual(onDisk(), { first: 1 });
+  assert.equal(store.saveCount, before + 1);
+  t.mock.timers.tick(800);
+  assert.deepEqual(onDisk(), { third: 1 });
+  assert.equal(store.saveCount, before + 2);
+  t.mock.timers.setTime(Date.now() - 10_000);
+  state.players = { back: 1 };
+  save();
+  assert.deepEqual(onDisk(), { back: 1 });
+});
+
+test('a waiting save that can\'t write is logged instead of taking the bot down, and the next one tries again', (t) => {
+  const said = [];
+  t.mock.method(console, 'error', (line) => said.push(line));
+  t.mock.timers.enable({ apis: ['setTimeout', 'Date'], now: Date.now() + 120_000 });
+  save();
+  // the temp file it writes before renaming can't be made
+  mkdirSync(join(directory, 'state.json.tmp'));
+  state.players = { stuck: 1 };
+  save();
+  t.mock.timers.tick(1000);
+  assert.match(said.join('\n'), /couldn't save state \(/);
+  rmSync(join(directory, 'state.json.tmp'), { recursive: true });
+  t.mock.timers.tick(1000);
+  save();
+  assert.deepEqual(onDisk(), { stuck: 1 });
+});
+
+test('whatever save is still waiting gets written at exit, and one that can\'t be is logged', () => {
+  const run = (setup) => {
+    const dir = mkdtempSync(join(tmpdir(), 'sama-store-exit-'));
+    const res = spawnSync(process.execPath, ['--input-type=module', '-e', `
+      const { mkdirSync } = await import('node:fs');
+      const { state, save } = await import('./src/store.js');
+      state.players = { a: 1 };
+      save();
+      ${setup}
+      state.players = { b: 2 };
+      save();
+    `], { encoding: 'utf8', env: { ...process.env, STATE_DIR: dir } });
+    const saved = JSON.parse(readFileSync(join(dir, 'state.json'), 'utf8')).players;
+    rmSync(dir, { recursive: true, force: true });
+    return { res, saved };
+  };
+  const written = run('');
+  assert.equal(written.res.status, 0, written.res.stderr);
+  assert.deepEqual(written.saved, { b: 2 });
+  const blocked = run(`mkdirSync(process.env.STATE_DIR + '/state.json.tmp');`);
+  assert.match(blocked.res.stderr, /couldn't save state on exit/);
+  assert.deepEqual(blocked.saved, { a: 1 });
+});
 
 test('state answers "in", keys and descriptors for the server it\'s in, and the root outside one', () => {
   state.players = { root: 1 };

@@ -10,7 +10,7 @@ process.env.STATE_DIR = directory;
 process.env.CHANNEL_ID = 'posts';
 // the fun posts would call Claude on import
 delete process.env.ANTHROPIC_API_KEY;
-const { state } = await import('../src/store.js');
+const { state, flushSave } = await import('../src/store.js');
 const { handleCommand } = await import('../src/commands/index.js');
 const tracker = await import('../src/tracker.js');
 const startgg = await import('../src/startgg.js');
@@ -121,6 +121,7 @@ test('one thread per tournament, started by a card in the channel and reused by 
   assert.equal(local.sent.length, 2);
   assert.equal(weekly.sent.length, 1);
   // saved, so a restart finds them
+  flushSave();
   const saved = JSON.parse(readFileSync(join(directory, 'state.json'), 'utf8')).threads;
   assert.equal(saved['tournament/local'].id, local.id);
   assert.equal(saved['tournament/weekly'].id, weekly.id);

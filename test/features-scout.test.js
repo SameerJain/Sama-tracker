@@ -9,7 +9,7 @@ const directory = mkdtempSync(join(tmpdir(), 'sama-features-scout-'));
 process.env.STATE_DIR = directory;
 // the fun posts would call Claude on import
 delete process.env.ANTHROPIC_API_KEY;
-const { state } = await import('../src/store.js');
+const { state, flushSave } = await import('../src/store.js');
 const { commands, handleCommand } = await import('../src/commands/index.js');
 const api = await import('../src/startgg.js');
 api.setRequestGap(0);
@@ -658,6 +658,7 @@ test('recap includes spanning-week finishes, excludes inactive players, and pers
   assert.match(text, /Best finish/);
   assert.doesNotMatch(text, /Inactive|DQ-only|Following week/);
   assert.deepEqual(histories.sort(), [10, 30]);
+  flushSave();
   state.weeklyRecap = JSON.parse(readFileSync(join(directory, 'state.json'), 'utf8')).weeklyRecap;
   mockApi(() => assert.fail('A completed recap must not be fetched again'));
   await postWeeklyRecap(channel, until + 60);

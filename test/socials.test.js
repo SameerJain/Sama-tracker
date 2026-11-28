@@ -9,7 +9,7 @@ const directory = mkdtempSync(join(tmpdir(), 'sama-socials-'));
 process.env.STATE_DIR = directory;
 // the fun posts would call Claude on import
 delete process.env.ANTHROPIC_API_KEY;
-const { state } = await import('../src/store.js');
+const { state, flushSave } = await import('../src/store.js');
 const { commands, handleAutocomplete, handleCommand } = await import('../src/commands/index.js');
 after(() => rmSync(directory, { recursive: true, force: true }));
 
@@ -49,6 +49,7 @@ test('links save without https and share a line under the first spelling of a na
   await add('716 esports', 'https://www.twitch.tv/716esports');
   await add('abbrchive', 'https://www.youtube.com/@abbrchive/featured');
 
+  flushSave();
   const saved = JSON.parse(readFileSync(join(directory, 'state.json'), 'utf8')).socials;
   assert.deepEqual(saved, [
     { name: '716 Esports', url: 'https://x.com/716esports' },
