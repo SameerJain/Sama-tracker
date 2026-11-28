@@ -5,11 +5,14 @@ export const VIEWER = {
     formalTitle: 'Monday Night SmashBall Competitive History and Data Analysis on Start.gg',
     lede: 'Every Monday Night SmashBall tournament on start.gg, from #1 in January 2023 to today.',
     short: 'MNSB',
+    // vercel web analytics, which also has to be enabled on the monday-night-smashball project
+    analytics: true,
     extras: ['melee', 'sides'],
     sinceNote: 'The first Monday Night SmashBall on start.gg.',
     numbersNote: 'This is every Monday Night SmashBall on start.gg. Each game or format at an event is its own bracket, which is why there are more brackets than events. Sets and games come from the Ultimate and Melee brackets. Click a number to see what\'s in it.',
-    // start.gg's names put the number after SmashBall, with or without a #
-    numberedSeries: [{ name: 'Monday Night SmashBall', season: 'Since 2023', re: /smash\s*ball/i, numberRe: /smash\s*ball\D*(\d+)/i }],
+    // start.gg's names put the number after SmashBall, with or without a #. a number joined to letters or a $ is
+    // something else, like SF6 or a $100 pot bonus. a title with no number is one past the night before
+    numberedSeries: [{ name: 'Monday Night SmashBall', season: 'Since 2023', re: /smash\s*ball/i, numberRe: /smash\s*ball.*?(?<![a-z\d$])(\d+)/i }],
     sideGroups: [
       { label: 'Randoms & Squad Strike', cls: 's', re: 'random' },
       { label: 'Rivals of Aether II', cls: 'r', re: 'rival' },
@@ -156,6 +159,8 @@ events, standings, character games).
     venues: Object.fromEntries([180082, 181357, 183062, 184187, 186087, 194153, 196005, 198608, 200016, 202082, 203347].map((id) => [id, 'Student Union'])),
     lede: 'Every University at Buffalo Super Smash Bros. tournament on start.gg, from the earliest in fall 2019 to today.',
     short: 'UB Smash',
+    // vercel web analytics, which also has to be enabled on the ub-smash project
+    analytics: true,
     academic: true,
     sinceNote: "The first UB tournament on start.gg. UB ran Smash events before that, going back to Smash 64 in 1999, and those aren't counted here.",
     numbersNote: 'This is every UB event on start.gg: Ultimate, Melee, NASB and the casual ones on the Misc. page. Two tournaments on the same date count as one event. Each game or format at an event is its own bracket, which is why there are more brackets than events. Click a number to see what\'s in it.',

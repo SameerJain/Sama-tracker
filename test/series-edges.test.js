@@ -56,10 +56,11 @@ test('anything but a missing file stops a read, instead of reading as empty', (t
   assert.throws(() => readJSON(join(root, 'a.json'), []), /EISDIR|EPERM|EACCES/);
   unreadable(root, 'notes/doubles.json');
   assert.throws(() => readDoublesSources(join(root, 'notes')));
-  unreadable(root, 'p/attendance-ultimate.json');
-  assert.throws(() => loadSeriesPlayers(join(root, 'p')));
-  unreadable(root, 'w/tournaments-events.json');
-  assert.throws(() => wholeSeries(join(root, 'w'), { dayOf: () => 'x' }));
+  // doubles.mjs reads most of the same files first, so these are ones only the file under test does
+  unreadable(root, 'p/tournaments-events.json');
+  assert.throws(() => loadSeriesPlayers(join(root, 'p')), /EISDIR|EPERM|EACCES/);
+  unreadable(root, 'w/attendance-side.json');
+  assert.throws(() => wholeSeries(join(root, 'w'), { dayOf: () => 'x' }), /EISDIR|EPERM|EACCES/);
   unreadable(root, 'research_notes/player-locations.json');
   put(root, 'series/series.json', {});
   assert.throws(() => locationPlan(root));

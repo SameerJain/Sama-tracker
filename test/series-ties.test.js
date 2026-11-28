@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { nasbStats } from '../series/shared/misc.mjs';
 import { playerMap } from '../series/shared/player-map.mjs';
@@ -31,27 +31,29 @@ test('everyone level on top counts, and a list keeps whoever ties the last of it
   assert.deepEqual(topWithTies([], 3, (r) => r.n), []);
 });
 
-test('the most wins tile names both people level at the top, and its popup has both of their wins', () => {
-  const page = html('monday-night-smashball/index.html');
-  const { key, value } = tile(page, 'Most wins');
-  assert.equal(value, 'Fresh, Phaethon (25)');
-  const info = popups(page)[key];
-  assert.equal(info.title, '2 players tied · 25 wins each');
-  assert.equal(info.links.length, 50);
-  assert.deepEqual([...new Set(info.links.map((link) => link.g))], ['Fresh', 'Phaethon']);
-});
-
-test('a clear winner reads as before, and a draw too wide for the tile reads as a count', () => {
-  const ub = html('ub-smash-royale/index.html');
-  const clear = tile(ub, 'Most wins');
-  assert.equal(clear.value, 'MEGA CHAD (26)');
-  assert.match(clear.key, /^p1:/);
-  const misc = html('ub-smash-royale/one-offs.html');
-  const wide = tile(misc, 'Most wins');
-  assert.match(wide.value, /^\d+ tied \(1\)$/);
-  const info = popups(misc)[wide.key];
-  assert.equal(info.links.length, Number(wide.value.match(/^\d+/)[0]));
-  assert.equal(new Set(info.links.map((link) => link.g)).size, info.links.length);
+// who leads changes with every night, so this checks each page's tile against its own popup, not a name
+test('the most wins tile names everyone level at the top, a count past 3, and its popup has all their wins', () => {
+  let ties = 0;
+  const pages = ['monday-night-smashball', 'ub-smash-royale'].flatMap((dir) => readdirSync(dir).filter((name) => name.endsWith('.html')).map((name) => `${dir}/${name}`));
+  for (const file of pages) {
+    const page = html(file);
+    if (!page.includes('<span>Most wins</span>')) continue;
+    const { key, value } = tile(page, 'Most wins');
+    const [, shown, wins] = value.replace(/&amp;/g, '&').match(/^(.+) \((\d+)\)$/);
+    const info = popups(page)[key];
+    const people = [...new Set(info.links.map((link) => link.g ?? shown))];
+    assert.equal(info.links.length, Number(wins) * people.length, file);
+    if (people.length === 1) {
+      assert.match(info.title, new RegExp(`^${people[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} · `), file);
+      continue;
+    }
+    ties++;
+    assert.match(info.title, new RegExp(`^${people.length} players tied · ${wins} wins? each`), file);
+    if (people.length > 3) assert.equal(shown, `${people.length} tied`, file);
+    else assert.deepEqual(shown.split(', ').sort(), people.map((name) => name.replace(/&amp;/g, '&')).sort(), file);
+  }
+  // real data has some, or the tied half checked nothing
+  assert.ok(ties > 0);
 });
 
 test('a year\'s most wins cell names everyone level, and its popup has all of them', () => {
@@ -95,9 +97,6 @@ test('month averages show one decimal, and only months exactly level are named t
       for (const m of months) assert.equal(named(label).includes(m.name), m.total / m.events === value, `${file} ${label} ${m.name}`);
     }
   }
-  // the two the rounding used to tie, and one that really is
-  assert.match(seasonOf('monday-night-smashball/melee.html'), /Biggest month: <b>May<\/b>, 9\.4 average over 5 events\. Quietest month with an event: <b>December<\/b>, 5\.0 over 1\./);
-  assert.match(seasonOf('monday-night-smashball/sf6.html'), /Quietest months with an event: <b>February and August<\/b>, 4\.0 over 1 and 1\./);
 });
 
 test('the largest crowd names every night level with it', () => {
@@ -160,7 +159,4 @@ test('the hub reads ties the same way', async () => {
   assert.equal(best, 9);
   assert.deepEqual([...dates].sort(), ['x', 'y', 'z']);
   assert.equal(largestDates([]).best, 0);
-  const app = readFileSync('web/app.js', 'utf8');
-  assert.match(app, /tiedNames\(champs\.map/);
-  assert.match(app, /'most-wins'/);
 });

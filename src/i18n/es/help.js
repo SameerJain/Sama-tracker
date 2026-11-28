@@ -124,8 +124,8 @@ export default {
   '**Slippi ranked**': '**Slippi ranked**',
   '`/slippi add` add your connect code to the watchlist, or leave it out to find yours on your start.gg. TOs can add anyone\'s, and `user:` says whose it is':
     '`/slippi add` agrega tu código de conexión a la lista de Slippi, o déjalo vacío para encontrar el tuyo en tu start.gg. Los TOs pueden agregar el de cualquiera, y `user:` dice de quién es',
-  '`/slippi remove` take yourself off the watchlist, or anyone if you\'re a TO':
-    '`/slippi remove` quítate de la lista de Slippi, o a cualquiera si eres TO',
+  '`/slippi remove` take yourself off the watchlist, or anyone if you\'re a TO, with an Undo button for a minute':
+    '`/slippi remove` quítate de la lista de Slippi, o a cualquiera si eres TO, con un botón para deshacer durante un minuto',
   '`/slippi rank` rank, rating, record, characters and past seasons. Takes any connect code, and left out finds the code you added in any server':
     '`/slippi rank` rango, rating, récord, personajes y temporadas pasadas. Acepta cualquier código de conexión, y vacío encuentra el código que agregaste en cualquier servidor',
   '`/slippi leaderboard` everyone on the watchlist, best rank first': '`/slippi leaderboard` todos en la lista de Slippi, el mejor rango primero',

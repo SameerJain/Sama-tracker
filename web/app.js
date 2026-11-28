@@ -8,6 +8,9 @@ import { openLinksInNewTabs } from './lib/browser-links.js';
 
 openLinksInNewTabs();
 
+// vercel analytics' queue, the way their plain html setup has it. it's here since the hub's policy allows no inline scripts
+globalThis.va = globalThis.va || function () { (globalThis.vaq = globalThis.vaq || []).push(arguments); };
+
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // the same badge a /slippi card shows

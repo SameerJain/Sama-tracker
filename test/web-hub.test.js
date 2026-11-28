@@ -10,9 +10,18 @@ process.env.STATE_DIR = directory;
 delete process.env.ANTHROPIC_API_KEY;
 const { dataPages } = await import('../src/embeds/system.js');
 const { commands } = await import('../src/commands/definitions.js');
-const { hubBundle, unifyPlayers } = await import('../web/build.mjs');
+const { hubBundle, profileLinker, unifyPlayers } = await import('../web/build.mjs');
 const { loadSeriesPlayers } = await import('../series/shared/player-data.mjs');
 const { loadPlayerAliases } = await import('../series/shared/players.mjs');
+
+test('a name links to its start.gg when it has one, and a tag can\'t get markup into the page either way', () => {
+  const link = profileLinker({ 7: 'user/abcd1234' });
+  assert.equal(link(7, 'Crew'), '<a href="https://www.start.gg/user/abcd1234">Crew</a>');
+  assert.equal(link(8, 'Guest'), 'Guest');
+  assert.equal(link(7, '<img src=x onerror="a&b">'), '<a href="https://www.start.gg/user/abcd1234">&lt;img src=x onerror=&quot;a&amp;b&quot;></a>');
+  assert.equal(link(8, null), '');
+});
+
 test('every player count on the hub says it is a best guess', () => {
   const app = readFileSync(new URL('../web/app.js', import.meta.url), 'utf8');
   const counted = app.match(/.?\$\{count\([^)]*'player'\)\}/g);

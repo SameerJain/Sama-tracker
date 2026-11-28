@@ -1,0 +1,211 @@
+import assert from 'node:assert/strict';
+import test, { after, afterEach } from 'node:test';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+// starting the tracker in a single-server build: what it fills in, what it notices about the time it was off, and
+// every loop it leaves running. the repeating timers are kept here so a test can fire them itself
+const directory = mkdtempSync(join(tmpdir(), 'sama-tracker-start-'));
+process.env.STATE_DIR = directory;
+process.env.CHANNEL_ID = 'posts';
+delete process.env.MULTI_GUILD;
+delete process.env.GUILD_ID;
+delete process.env.RAILWAY_DEPLOYMENT_ID;
+delete process.env.RAILWAY_GIT_COMMIT_MESSAGE;
+delete process.env.ANTHROPIC_API_KEY;
+const { state, readHeartbeat, writeHeartbeat } = await import('../src/store.js');
+const tracker = await import('../src/tracker.js');
+const startgg = await import('../src/startgg.js');
+startgg.setRequestGap(0);
+const originalFetch = globalThis.fetch;
+const realTimeout = globalThis.setTimeout;
+after(() => { globalThis.fetch = originalFetch; rmSync(directory, { recursive: true, force: true }); });
+afterEach(() => { tracker.stopTracking(); delete process.env.RAILWAY_DEPLOYMENT_ID; delete process.env.RAILWAY_GIT_COMMIT_MESSAGE; });
+
+const now = () => Math.floor(Date.now() / 1000);
+const HOUR_MS = 3600 * 1000;
+
+// start.gg knows one of the two people, under a new tag. anything else it has nothing for
+function startggAnswers(answer = {}) {
+  globalThis.fetch = async (url, options) => {
+    if (!String(url).includes('start.gg')) return { ok: true, status: 200, json: async () => ({ events: [] }) };
+    const { query } = JSON.parse(options.body);
+    const data = query.includes('authorizations') ? answer : {};
+    return { ok: true, status: 200, json: async () => ({ data }) };
+  };
+}
+const profile = { slug: 'user/new', images: [{ url: 'https://example.com/new.png' }], player: { gamerTag: 'New tag' }, authorizations: [{ externalId: 'new-discord' }] };
+
+function timers(t) {
+  const repeating = [];
+  const bills = [];
+  t.mock.method(globalThis, 'setInterval', (fn, ms) => { repeating.push({ fn, ms }); return {}; });
+  // only the bills' wait is this long, and the start.gg queue still needs real timers
+  t.mock.method(globalThis, 'setTimeout', (fn, ms, ...rest) => {
+    if (ms < HOUR_MS) return realTimeout(fn, ms, ...rest);
+    bills.push({ fn, ms });
+    return {};
+  });
+  return { repeating, bills };
+}
+
+function fakeChannel({ failures = 0 } = {}) {
+  const channel = {
+    id: 'posts', sent: [], failures, client: { user: { id: 'bot', setPresence: () => {} } }, guild: null,
+    isTextBased: () => true,
+    permissionsFor: () => ({ has: () => true }),
+    async send(message) {
+      if (channel.failures > 0) {
+        channel.failures -= 1;
+        throw new Error('Discord said no');
+      }
+      channel.sent.push(message);
+      return { id: `m${channel.sent.length}`, channelId: 'posts' };
+    },
+  };
+  return channel;
+}
+
+async function until(ready, what) {
+  for (let i = 0; i < 2000 && !ready(); i += 1) await new Promise((resolve) => realTimeout(resolve, 5));
+  assert.ok(ready(), `never saw: ${what}`);
+}
+
+function fresh() {
+  Object.assign(state, { players: {}, links: {}, tournaments: {}, messages: {}, posted: [], deploy: null, deployNotice: null, billsPosted: [] });
+  Object.assign(tracker.health, { downSince: null, skippedBefore: null });
+}
+
+test('a start fills in old saves, says how long it was off and runs every check', async (t) => {
+  t.mock.method(console, 'error', () => {});
+  const { repeating, bills } = timers(t);
+  fresh();
+  const longAgo = now() - 100 * 3600;
+  state.players = {
+    1: { userId: 1, playerId: 10, tag: 'Old tag', slug: 'user/old', lastCheck: longAgo, lastSetAt: longAgo },
+    2: { userId: 2, playerId: 20, tag: 'Gone', slug: 'user/gone' },
+  };
+  state.tournaments = { 9: { id: 9, name: 'Old save', slug: 'tournament/old', startAt: now() + 86400, endAt: now() + 90000 } };
+  const heartbeat = now() - 3600;
+  writeHeartbeat(heartbeat);
+  process.env.RAILWAY_DEPLOYMENT_ID = 'deploy-1';
+  process.env.RAILWAY_GIT_COMMIT_MESSAGE = 'Say hello\nand more';
+  startggAnswers({ u1: profile });
+  const channel = fakeChannel();
+
+  tracker.startTracking(null, channel);
+
+  // saved from before these existed
+  assert.deepEqual(state.tournaments[9].entries, []);
+  assert.deepEqual(state.tournaments[9].userIds, []);
+  assert.equal(state.players[1].trackedAt, longAgo);
+  assert.ok(state.players[2].trackedAt >= now() - 5);
+  // the heartbeat knows when it went down better than the oldest set check
+  assert.equal(tracker.health.downSince, heartbeat);
+  assert.ok(tracker.health.skippedBefore > longAgo);
+  assert.ok(readHeartbeat() >= now() - 5);
+  assert.equal(state.deploy.message, 'Say hello');
+
+  await until(() => state.deployNotice?.id === 'deploy-1', 'the bot update posting');
+  assert.equal(channel.sent.length, 1);
+  await until(() => state.players[1].tag === 'New tag', 'the profiles refreshing');
+  assert.equal(state.players[1].discordId, 'new-discord');
+  // nothing came back for this one, so it keeps what it had
+  assert.equal(state.players[2].tag, 'Gone');
+  await until(() => bills.length === 1, 'the bills loop waiting');
+  assert.equal(bills[0].ms, 24 * HOUR_MS);
+
+  // the schedule the docs give: heartbeat and notices, then each check's own
+  const every = repeating.map(({ ms }) => ms / 1000);
+  for (const seconds of [30, 60, 120, 15 * 60, 30 * 60, 3600, 86400]) assert.ok(every.includes(seconds), `nothing runs every ${seconds}s`);
+});
+
+test('every loop can fire again, and a shutdown leaves the bills waiting on nothing', async (t) => {
+  t.mock.method(console, 'error', () => {});
+  const { repeating, bills } = timers(t);
+  fresh();
+  state.players = { 1: { userId: 1, playerId: 10, tag: 'Old tag', slug: 'user/old', lastCheck: now() } };
+  startggAnswers({ u1: profile });
+  const channel = fakeChannel();
+  tracker.startTracking(null, channel);
+  // checked just now, so nothing says it was down
+  assert.equal(tracker.health.downSince, null);
+  await until(() => bills.length === 1, 'the first bills check');
+
+  writeHeartbeat(1);
+  // fired twice in a row a check still only queues one more run
+  for (const { fn } of [...repeating, ...repeating]) fn();
+  assert.ok(readHeartbeat() >= now() - 5);
+  // two rounds at once only checks once
+  await Promise.all([bills[0].fn(), bills[0].fn()]);
+  assert.equal(bills.length, 3);
+
+  // a round still running when the bot stops doesn't start another
+  const last = bills[0].fn();
+  tracker.stopTracking();
+  await last;
+  assert.equal(bills.length, 3);
+});
+
+test('a start with nothing saved says nothing, and with no deploy id there\'s no bot update', async (t) => {
+  t.mock.method(console, 'error', () => {});
+  const { repeating } = timers(t);
+  fresh();
+  writeHeartbeat(now());
+  startggAnswers();
+  const channel = fakeChannel();
+  tracker.startTracking(null, channel);
+  assert.equal(tracker.health.downSince, null);
+  assert.equal(tracker.health.skippedBefore, null);
+  const notices = repeating.filter(({ ms }) => ms === 60000);
+  for (const { fn } of notices) fn();
+  await new Promise((resolve) => realTimeout(resolve, 20));
+  assert.deepEqual(channel.sent, []);
+});
+
+test('a bot update discord turned down tries again on the next minute\'s notice', async (t) => {
+  const said = [];
+  t.mock.method(console, 'error', (...line) => said.push(line.join(' ')));
+  const { repeating } = timers(t);
+  fresh();
+  writeHeartbeat(now());
+  process.env.RAILWAY_DEPLOYMENT_ID = 'deploy-2';
+  startggAnswers();
+  const channel = fakeChannel({ failures: 1 });
+  tracker.startTracking(null, channel);
+  await until(() => said.join('\n').includes('posting the bot update failed'), 'the failure logged');
+  assert.equal(state.deployNotice, null);
+  for (const { fn, ms } of repeating) if (ms === 60000) fn();
+  await until(() => state.deployNotice?.id === 'deploy-2', 'the second try posting');
+  assert.equal(channel.sent.length, 1);
+});
+
+test('a profile refresh start.gg won\'t answer is logged and keeps what\'s saved', async (t) => {
+  const said = [];
+  t.mock.method(console, 'error', (...line) => said.push(line.join(' ')));
+  timers(t);
+  fresh();
+  state.players = { 1: { userId: 1, playerId: 10, tag: 'Kept', slug: 'user/kept', lastCheck: now() } };
+  writeHeartbeat(now());
+  globalThis.fetch = async () => ({ ok: true, status: 200, json: async () => ({ errors: [{ message: 'start.gg says no' }] }) });
+  tracker.startTracking(null, fakeChannel());
+  await until(() => said.join('\n').includes('refreshing profiles failed'), 'the failure logged');
+  assert.equal(state.players[1].tag, 'Kept');
+});
+
+test('a status discord won\'t take is logged, and only a change gets sent', (t) => {
+  const said = [];
+  t.mock.method(console, 'error', (...line) => said.push(line.join(' ')));
+  const sent = [];
+  const client = { user: { setPresence: (presence) => { sent.push(presence); throw new Error('gateway hiccup'); } } };
+  tracker.updatePresence(client, 1000);
+  assert.equal(sent[0].status, 'idle');
+  assert.match(said.join('\n'), /changing the bot's status failed/);
+  tracker.updatePresence(client, 1000);
+  assert.equal(sent.length, 1);
+  said.length = 0;
+  tracker.updatePresence({ user: { setPresence: (presence) => sent.push(presence) } }, null);
+  assert.deepEqual(sent[1], { status: 'online', activities: [] });
+  assert.deepEqual(said, []);
+});

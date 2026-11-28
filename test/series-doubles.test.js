@@ -130,6 +130,8 @@ test('renders escaped linked events, dates, games, ordered top 8 and team totals
   assert.match(html, /<th class="lo">Recorded sets<\/th>/);
   assert.match(html, /<th class="lo">Events recorded<\/th>/);
   assert.match(doublesCard([]), /No saved doubles events listed/);
+  assert.match(html, /<p>Team records leave out DQs, but the set counts include them\./);
+  assert.doesNotMatch(html, /Only brackets with saved results|actually ran/);
 });
 
 test('each game gets its own tables, with no game column to tell them apart', () => {

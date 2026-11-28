@@ -779,5 +779,39 @@
     "startAt": 1793403000,
     "endAt": 1793415600,
     "isOnline": false
+  },
+  {
+    "id": 973159,
+    "name": "SMASH ROYALE #51",
+    "slug": "tournament/smash-royale-51",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Clemens Hall, Buffalo, NY 14228, USA",
+    "numAttendees": 41,
+    "startAt": 1794616200,
+    "endAt": 1794628800,
+    "isOnline": false,
+    "owner": {
+      "id": 792375,
+      "slug": "user/17eb61f6"
+    }
+  },
+  {
+    "id": 975640,
+    "name": "SMASH ROYALE #52",
+    "slug": "tournament/smash-royale-52",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Clemens Hall, Buffalo, NY 14228, USA",
+    "numAttendees": 41,
+    "startAt": 1795221000,
+    "endAt": 1795237140,
+    "isOnline": false,
+    "owner": {
+      "id": 792375,
+      "slug": "user/17eb61f6"
+    }
   }
 ]

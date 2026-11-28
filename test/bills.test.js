@@ -105,7 +105,7 @@ test('schedule games keep Buffalo first with the other team and records', () => 
 
 test('only completed games with a score count as finals', async () => {
   scheduled = [event({ id: '1' }), event({ id: '2', completed: false, billsScore: null, oppScore: null }), event({ id: '3', billsScore: 20, oppScore: 27, winner: false })];
-  assert.deepEqual((await bills.getFinals(2026)).map((game) => game.id), ['1', '3']);
+  assert.deepEqual((await bills.getScheduleState(2026)).finals.map((game) => game.id), ['1', '3']);
 });
 
 test('the final card is green for a win and red for a loss, with the other team\'s logo', () => {
@@ -181,7 +181,8 @@ test('an ESPN outage keeps old posts and shows on health', async () => {
   state.billsPosted = ['1'];
   globalThis.fetch = async () => ({ ok: false, status: 500 });
   try {
-    await postBillsResults(channel());
+    // tried again soon, since a day's wait could skip a whole game
+    assert.equal(await postBillsResults(channel()), 15 * 60 * 1000);
     assert.match(health.billsError, /ESPN returned 500/);
     assert.deepEqual(state.billsPosted, ['1']);
   } finally {
@@ -194,9 +195,19 @@ test('an ESPN outage keeps old posts and shows on health', async () => {
 
 test('the schedule state carries the next kickoff with the finals', async () => {
   scheduled = [event({ id: '1' }), event({ id: '2', completed: false, billsScore: null, oppScore: null, winner: null })];
-  const { finals, nextDate } = await bills.getScheduleState(2026);
+  const { finals, nextDate } = await bills.getScheduleState(2026, unix - 60);
   assert.deepEqual(finals.map((game) => game.id), ['1']);
   assert.equal(nextDate, unix);
+});
+
+// ESPN can leave a canceled or postponed game unfinished for the rest of the season, which held every later game
+// to the daily check
+test('a game a day past its kickoff and still not final isn\'t the next one', async () => {
+  const unplayed = { completed: false, billsScore: null, oppScore: null, winner: null };
+  const later = new Date((unix + 7 * 24 * 60 * 60) * 1000).toISOString();
+  scheduled = [{ ...event({ id: '1', ...unplayed }) }, { ...event({ id: '2', ...unplayed }), date: later }];
+  assert.equal((await bills.getScheduleState(2026, unix + 6 * 60 * 60)).nextDate, unix);
+  assert.equal((await bills.getScheduleState(2026, unix + 25 * 60 * 60)).nextDate, unix + 7 * 24 * 60 * 60);
 });
 
 test('game day polls every 15 minutes, otherwise daily', () => {
@@ -209,6 +220,14 @@ test('game day polls every 15 minutes, otherwise daily', () => {
   assert.equal(billsDelay(kickoff, kickoff - 30 * 60), gameday);
   assert.equal(billsDelay(kickoff, kickoff + 4 * 60 * 60), gameday);
   assert.equal(billsDelay(kickoff, kickoff + 9 * 60 * 60), baseline);
+});
+
+// a check the morning before a 1pm game used to sleep a whole day, past the game, and post the final the next morning
+test('a game less than a day off wakes the check when its window opens, not a day later', () => {
+  const hour = 60 * 60;
+  const kickoff = 1_000_000;
+  assert.equal(billsDelay(kickoff, kickoff - 20 * hour), 19 * hour * 1000);
+  assert.equal(billsDelay(kickoff, kickoff - hour - 60), 60 * 1000);
 });
 
 test('the next check is tight when a game is near and daily otherwise', async () => {

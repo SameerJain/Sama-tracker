@@ -441,16 +441,15 @@ function noOdds(a, b, historyA, historyB, melee, filters = {}) {
   const filtered = Boolean(filters.since || filters.venue);
   const game = oddsGame(melee);
   const played = (name) => [a, b].filter((player, i) => gameSets(i ? historyB : historyA, player, name).length);
+  // the odds only come back empty when someone has no sets in the game, so there's always someone to name
   const missing = [a, b].filter((player) => !played(game).includes(player)).map((player) => escapeMarkdown(player.tag));
   let none;
   if (missing.length === 2) {
     none = filtered
       ? t`Neither ${tagA} nor ${tagB} has played ${game} singles on start.gg matching those filters.`
       : t`Neither ${tagA} nor ${tagB} has played ${game} singles on start.gg.`;
-  } else if (missing.length === 1) {
-    none = filtered ? t`${missing[0]} hasn't played ${game} singles on start.gg matching those filters.` : t`${missing[0]} hasn't played ${game} singles on start.gg.`;
   } else {
-    none = t`There's nothing on start.gg to go on for ${tagA} and ${tagB} in ${game}.`;
+    none = filtered ? t`${missing[0]} hasn't played ${game} singles on start.gg matching those filters.` : t`${missing[0]} hasn't played ${game} singles on start.gg.`;
   }
   if (played(oddsGame(!melee)).length < 2) return none;
   return `${none}${melee ? t('\n-# Leave out `melee` for Ultimate odds') : t('\n-# Add `melee:True` for Melee odds')}`;
@@ -559,4 +558,4 @@ const reports = {
   progress: progressReport, scout: scoutReport, h2h: headToHeadReport, stats: statsReport, doubles: doublesReport, characters: charactersReport, predict: predictReport,
 };
 
-export { progress, scout, headToHead, stats, doubles, characters, predict, memberHeadToHead, memberScout, reports, NOT_LINKED };
+export { progress, scout, headToHead, stats, doubles, characters, predict, oddsWithSlippi, memberHeadToHead, memberScout, reports, NOT_LINKED };

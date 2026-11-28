@@ -1203,6 +1203,14 @@ test('over time compares the first real year with the newest and says what held'
     { id: 1, name: 'New Weekly #1', startAt: when(2027), numAttendees: 10 }, { id: 2, name: 'New Weekly #2', startAt: when(2027), numAttendees: 20 }, { id: 3, name: 'Lonely #9', startAt: when(2027), numAttendees: 5 },
   ], []);
   assert.deepEqual(fresh.map((run) => [run.name, run.season, run.nights.map((each) => each.number)]), [['New Weekly', '2027', [1, 2]]]);
+  // a game's name or a pot bonus in a title isn't the night's number. SF6 once read as #6, which dropped the MNSB chart for a night
+  const { VIEWER } = await import('../series/configs.mjs');
+  const titles = [
+    'Monday Night Smashball @ Heart of The Game 66', 'Monday Night Smashball @ Heart of The Game ft. Ult, SF6', 'Monday Night Smashball @Heart of The Game 68 ft. Ult,Melee,SF6',
+    'Monday Night SmashBall @HOTG #85 ft. Ult&SF6', 'SmashBall 146 Holiday Party $250 pot bonus!!!!', 'Monday Night SmashBall $100 pot bonus', 'Monday Night Smash Ball ft. SF6 148',
+  ];
+  const [smashball] = numberedRuns(titles.map((name, i) => ({ id: i, name, startAt: when(2024) + i, numAttendees: 10 })), VIEWER['monday-night-smashball'].numberedSeries);
+  assert.deepEqual(smashball.nights.map((each) => each.number), [66, 67, 68, 85, 146, 147, 148]);
 });
 
 test('the built rivalries cards show only the ten most-played pairs with summed records', async () => {

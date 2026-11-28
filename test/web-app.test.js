@@ -56,6 +56,13 @@ async function openPage(t, { data = bundle(), storage = fakeStorage(), slippi = 
 const profile = (code, more = {}) => ({ fbUid: `uid-${code}`, displayName: 'Mango', connectCode: { code }, rankedNetplayProfile: { ratingOrdinal: 2000, ratingUpdateCount: 40, wins: 30, losses: 10, dailyGlobalPlacement: null, dailyRegionalPlacement: null, continent: 'NORTH_AMERICA', characters: [{ character: 'FOX', gameCount: 9 }] }, ...more });
 const opts = { skip: built ? false : 'not built here' };
 
+test('analytics calls wait in a queue until vercel\'s script loads', opts, async (t) => {
+  t.after(() => { delete globalThis.va; delete globalThis.vaq; });
+  await openPage(t);
+  globalThis.va('event', { name: 'lookup' });
+  assert.deepEqual([...globalThis.vaq[0]], ['event', { name: 'lookup' }]);
+});
+
 test('a page with no bundle says so and everything still answers', opts, async (t) => {
   const { $ } = await openPage(t, { status: 404 });
   assert.match($('series-summary').textContent, /No cached bundle yet/);
