@@ -232,6 +232,7 @@ async function run(commandName, user, { group = null, subcommand = null, values 
     options: {
       getSubcommandGroup: () => group, getSubcommand: () => subcommand,
       getString: (name) => values[name] ?? null, getBoolean: (name) => values[name] ?? null,
+      getInteger: (name) => values[name] ?? null, getChannel: (name) => values[name] ?? null,
     },
     reply: async (result) => calls.push(['reply', result]),
     deferReply: async () => calls.push(['defer']),
@@ -261,11 +262,32 @@ test('/t-o tournament posts with nothing picked marks the kinds following the se
   trackedLocal();
   state.tournaments[7].tracked.posts = { calls: false };
   const content = said(await run('t-o', to, { group: 'tournament', subcommand: 'posts', values: { tournament: 'local' } }));
-  assert.match(content, /\*\*Match calls:\*\* off(?! \(default\))/);
+  // its own setting is why it differs from the server, so it says so
+  assert.match(content, /\*\*Match calls:\*\* off \(default is on\)/);
   assert.match(content, /\*\*Stream alerts:\*\* on \(default\)/);
   assert.match(content, /default follows \/t-o settings/);
-  state.messages = { next: false };
-  assert.match(said(await run('t-o', to, { group: 'tournament', subcommand: 'posts', values: { tournament: 'local' } })), /\*\*Next opponents:\*\* off \(default\)/);
+  state.messages = { next: false, calls: false };
+  const later = said(await run('t-o', to, { group: 'tournament', subcommand: 'posts', values: { tournament: 'local' } }));
+  assert.match(later, /\*\*Next opponents:\*\* off \(default\)/);
+  // its own setting now matches the server's, so there's no why to give
+  assert.match(later, /\*\*Match calls:\*\* off ·/);
+  state.tournaments[7].tracked.posts = { calls: true };
+  assert.match(said(await run('t-o', to, { group: 'tournament', subcommand: 'posts', values: { tournament: 'local' } })), /\*\*Match calls:\*\* on \(default is off\)/);
+});
+
+// turning a switch off there while a tournament's own setting keeps it on used to look like the switch did nothing
+test('/t-o settings names the tracked tournaments set the other way, and finished ones drop off', async () => {
+  trackedLocal();
+  state.tournaments[8] = { ...state.tournaments[7], id: 8, name: 'Weekly *2*', slug: 'tournament/weekly', tracked: { by: 'manual', at: now, posts: { sets: true, streams: false } } };
+  state.tournaments[9] = { ...state.tournaments[7], id: 9, name: 'Done', slug: 'tournament/done', resultsPosted: true, tracked: { by: 'manual', at: now, posts: { sets: true } } };
+  state.messages = { sets: false };
+  const shown = (await run('t-o', to, { subcommand: 'settings' })).filter(([kind]) => kind !== 'defer').map(([, result]) => result.content).join('\n');
+  assert.match(shown, /\*\*Set results:\*\* off · on for Weekly \\\*2\\\*\n/);
+  assert.match(shown, /\*\*Stream alerts:\*\* on · off for Weekly \\\*2\\\*\n/);
+  assert.match(shown, /\*\*Match call pings:\*\* on\n/);
+  // only the six a tournament can change get named, so a switch like rollcall never lists one
+  assert.match(shown, /\*\*Tournament roll calls:\*\* on\n/);
+  assert.doesNotMatch(shown, /Done/);
 });
 
 test('turning sets on for one tournament starts from now, through either level', async () => {

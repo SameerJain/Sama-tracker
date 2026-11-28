@@ -26,6 +26,8 @@ export default {
   '**{0}:** {1} · reminders {2}': '**{0}:** {1} · recordatorios {2}',
   'on (default)': 'sí (por defecto)',
   'off (default)': 'no (por defecto)',
+  'on (default is off)': 'sí (por defecto es no)',
+  'off (default is on)': 'no (por defecto es sí)',
   '-# default follows /t-o settings, which every tournament without its own setting goes by':
     '-# por defecto sigue /t-o settings, que rige a todo torneo sin ajuste propio',
   'Couldn\'t read `{0}` as a date. Use YYYY-MM-DD, like 2026-01-01.': 'No pude leer `{0}` como fecha. Usa AAAA-MM-DD, como 2026-01-01.',

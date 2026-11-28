@@ -260,7 +260,7 @@ export function help(verbose = false) {
     ],
     [
       t('**TO settings**'),
-      t('`/t-o settings` automatic posts, which are also the default for every tournament, threads, set result colors, Discord event length, weekly recap schedule, language and the one bot channel. Turning off two or more posts at once asks first'),
+      t('`/t-o settings` automatic posts, which are also the default for every tournament, threads, set result colors, Discord event length, weekly recap schedule, language and the one bot channel. It names any tracked tournament set the other way. Turning off two or more posts at once asks first'),
       t('`channel:` picks the one channel for bot replies and automatic posts, with its threads. Settings work privately anywhere; matchmaking can use another channel'),
       t('-# Leave every option blank to see the current settings. Only TOs can change them'),
     ],

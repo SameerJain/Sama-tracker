@@ -428,18 +428,18 @@ test('/t-o tournament posts sets, shows and clears a custom reminder schedule', 
   // the new schedule starts from its next one still to come
   assert.equal(state.tournaments[5].reminder.next, undefined);
   const [, reply] = run.calls.at(-1);
-  assert.match(reply.content, /\*\*Reg reminders:\*\* on · reminders 2d, 6h/);
+  assert.match(reply.content, /\*\*Reg reminders:\*\* on \(default is off\) · reminders 2d, 6h/);
   assert.match(reply.content, /Reg reminders go out 2 days and 6 hours before registration ends/);
 
   // with nothing to change it says what's on, schedule included
   const status = interaction('t-o', { tournament: 'local' }, undefined, undefined, { group: 'tournament', subcommand: 'posts' });
   await handleCommand(status);
-  assert.match(status.calls.at(-1)[1].content, /\*\*Reg reminders:\*\* on · reminders 2d, 6h/);
+  assert.match(status.calls.at(-1)[1].content, /\*\*Reg reminders:\*\* on \(default is off\) · reminders 2d, 6h/);
 
   const reset = interaction('t-o', { tournament: 'local', schedule: 'default' }, undefined, undefined, { group: 'tournament', subcommand: 'posts' });
   await handleCommand(reset);
   assert.equal(state.tournaments[5].tracked.schedule, undefined);
-  assert.match(reset.calls.at(-1)[1].content, /Reg reminders:\*\* on\n/);
+  assert.match(reset.calls.at(-1)[1].content, /Reg reminders:\*\* on \(default is off\)\n/);
   assert.match(reset.calls.at(-1)[1].content, /usual 7 days, 3 days, 1 day and 6 hours/);
 
   const bad = interaction('t-o', { tournament: 'local', schedule: '100d' }, undefined, undefined, { group: 'tournament', subcommand: 'posts' });
