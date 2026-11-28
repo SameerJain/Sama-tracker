@@ -3,7 +3,7 @@ import { isMultiGuild, postsChannelId, state, save } from '../store.js';
 import { currentChannel, missingThreadPermissions, secondsNow } from '../tracker.js';
 import { POSTING_PERMISSIONS, setChannel } from '../tracker/shared.js';
 import {
-  MAX_EVENT_LENGTH_HOURS, MESSAGE_TYPES, MIN_EVENT_LENGTH_HOURS, REG_ROLE, THREAD_MODES, WEEKDAYS, messageSettings, postsOn,
+  MAX_EVENT_LENGTH_HOURS, MESSAGE_TYPES, MIN_EVENT_LENGTH_HOURS, REG_ROLE, SWITCHES, THREAD_MODES, WEEKDAYS, messageSettings, postsOn,
 } from '../message-settings.js';
 import { cantMakeEvents } from '../discord-events.js';
 import { switchFunLanguage } from '../fun/index.js';
@@ -179,9 +179,14 @@ function settingsLines() {
   const settings = messageSettings();
   const onOff = (on) => (on ? t('on') : t('off'));
   const lines = [t('**Automatic posts**')];
-  for (const [key, label] of Object.entries(MESSAGE_TYPES)) {
+  // a tournament with its own setting doesn't follow this one, so say which, or turning one off here looks broken
+  const live = Object.values(state.tournaments).filter((tournament) => tournament.tracked && !tournament.resultsPosted);
+  for (const [key, { label, tournament }] of Object.entries(SWITCHES)) {
     if (key === 'recap') continue;
-    lines.push(t`**${t(label)}:** ${onOff(settings[key])}`);
+    const differ = tournament ? live.filter((each) => postsOn(key, each) !== settings[key]).map((each) => escapeMarkdown(each.name)) : [];
+    let except = '';
+    if (differ.length) except = settings[key] ? t` · off for ${listOf(differ)}` : t` · on for ${listOf(differ)}`;
+    lines.push(t`**${t(label)}:** ${onOff(settings[key])}${except}`);
   }
   lines.push(t`**Threads:** ${t(THREAD_MODES[settings.threads])}`);
   lines.push(t`**Event length:** ${settings.eventLength} hours`);

@@ -1,29 +1,37 @@
 import { state } from './store.js';
 import { DEFAULT_RECAP_SCHEDULE } from './reports.js';
 
-export const MESSAGE_TYPES = {
-  sets: 'Set results', streams: 'Stream alerts', calls: 'Match call pings', next: 'Next opponents', rollcall: 'Tournament roll calls',
-  results: 'Tournament placements', top8: 'Top 8s', registration: 'Registration reminders', events: 'Discord events for tracked tournaments',
-  slippi: 'Slippi rank changes and season wrap-ups', recap: 'Weekly crew recap', bills: 'Bills final results',
+// every /t-o settings switch, in the order it lists them. tournament means /t-o tournament posts can change it for
+// one tracked tournament, which then follows this switch until it does. discord events show in the server's event
+// list, so a server asks for them, and bills is a buffalo thing
+export const SWITCHES = {
+  sets: { label: 'Set results', tournament: true },
+  streams: { label: 'Stream alerts', tournament: true },
+  calls: { label: 'Match call pings', tournament: true },
+  next: { label: 'Next opponents', tournament: true },
+  rollcall: { label: 'Tournament roll calls' },
+  results: { label: 'Tournament placements' },
+  top8: { label: 'Top 8s', tournament: true },
+  registration: { label: 'Registration reminders', tournament: true },
+  events: { label: 'Discord events for tracked tournaments', startsOff: true },
+  slippi: { label: 'Slippi rank changes and season wrap-ups' },
+  recap: { label: 'Weekly crew recap' },
+  bills: { label: 'Bills final results', startsOff: true },
 };
+export const MESSAGE_TYPES = Object.fromEntries(Object.entries(SWITCHES).map(([type, { label }]) => [type, label]));
+// the kinds a tracked tournament can override, in the order /t-o tournament posts lists them
+export const TOURNAMENT_POSTS = Object.keys(SWITCHES).filter((type) => SWITCHES[type].tournament);
 // where set results, stream alerts, match calls and next opponents go, named the way /t-o settings lists them
 export const THREAD_MODES = { off: 'Off, post in the channel', tournament: 'One thread per tournament', event: 'One thread per event' };
 export const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-// only an explicit on counts for these, everything else starts on, tracked tournaments' posts included, since
-// they follow these switches until /t-o tournament posts overrides one. discord events show in the server's
-// event list, so a server asks for them
-const OFF_BY_DEFAULT = ['bills', 'events'];
 
 // dueAt is when it would have gone out. something that came due while it was off stays skipped
-// after it's turned back on, even if no check ran in between to skip it then
+// after it's turned back on, even if no check ran in between to skip it then. a switch never saved is at its start
 export function messageEnabled(type, dueAt) {
   const { messages } = state;
-  if (OFF_BY_DEFAULT.includes(type) ? messages[type] !== true : messages[type] === false) return false;
+  if (SWITCHES[type]?.startsOff ? messages[type] !== true : messages[type] === false) return false;
   return dueAt == null || dueAt >= (messages.enabledAt?.[type] ?? 0);
 }
-
-// the kinds a tracked tournament can override, in the order /t-o tournament posts lists them
-export const TOURNAMENT_POSTS = ['sets', 'streams', 'calls', 'next', 'top8', 'registration'];
 
 // whether a post of this kind goes out, for a tracked tournament when one is given. its own override beats the
 // server switch either way, and one turned on skips what came due before then, the way the server switch does
@@ -48,7 +56,7 @@ export const BIG_EVENT_ATTENDEES = 128;
 export const BIG_EVENT_BRACKETS = 5;
 
 export function messageSettings() {
-  const defaults = Object.fromEntries(Object.keys(MESSAGE_TYPES).map((type) => [type, !OFF_BY_DEFAULT.includes(type)]));
+  const defaults = Object.fromEntries(Object.entries(SWITCHES).map(([type, { startsOff }]) => [type, !startsOff]));
   const saved = state.messages.threads;
   // saved as true or false before there were three modes
   const threads = saved === true ? 'tournament' : Object.hasOwn(THREAD_MODES, saved) ? saved : 'off';

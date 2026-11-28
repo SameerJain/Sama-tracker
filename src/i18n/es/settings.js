@@ -11,6 +11,9 @@ export default {
   // settingsLines
   '**Automatic posts**': '**Publicaciones automáticas**',
   '**{0}:** {1}': '**{0}:** {1}',
+  '**{0}:** {1}{2}': '**{0}:** {1}{2}',
+  ' · off for {0}': ' · no en {0}',
+  ' · on for {0}': ' · sí en {0}',
   '**Threads:** {0}': '**Hilos:** {0}',
   '**Event length:** {0} hours': '**Duración de eventos:** {0} horas',
   '**Set result colors:** {0}': '**Colores en resultados de sets:** {0}',

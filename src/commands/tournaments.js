@@ -2,7 +2,7 @@ import { escapeMarkdown } from 'discord.js';
 import * as startgg from '../startgg.js';
 import { postsChannelId, state, save } from '../store.js';
 import { ensureDiscordEvent } from '../discord-events.js';
-import { TOURNAMENT_POSTS, postsOn } from '../message-settings.js';
+import { TOURNAMENT_POSTS, messageEnabled, postsOn } from '../message-settings.js';
 import {
   MAX_REMINDER_HOURS, MAX_REMINDERS, REG_REMINDER_HOURS, RUNS_LATE_HOURS, checkRegReminders, checkTournaments, endTime, missingThreadPermissions, nextRegReminder, regDeadline,
   reminderSchedule, secondsNow, trackTournament,
@@ -52,14 +52,16 @@ function trackedPick(interaction) {
     ?? lookup(Object.fromEntries(tracked.map((tournament) => [String(tournament.id), tournament])), value, 'name');
 }
 
-// what a tracked tournament posts, on one line. a kind with its own setting reads on or off, one following
-// /t-o settings reads on (default) or off (default). a custom reminder schedule shows with reg reminders
+// what a tracked tournament posts, on one line. a kind following /t-o settings reads on (default) or off (default),
+// and one with its own setting says so when that's why it differs. a custom reminder schedule shows with reg reminders
 function postsText(tournament) {
   const { posts, schedule } = tournament.tracked;
   const lines = TOURNAMENT_POSTS.map((kind) => {
     const on = postsOn(kind, tournament);
-    const own = posts?.[kind] !== undefined;
-    const word = on ? (own ? t('on') : t('on (default)')) : (own ? t('off') : t('off (default)'));
+    let word;
+    if (posts?.[kind] === undefined) word = on ? t('on (default)') : t('off (default)');
+    else if (on === messageEnabled(kind)) word = on ? t('on') : t('off');
+    else word = on ? t('on (default is off)') : t('off (default is on)');
     if (kind === 'registration' && on && schedule) return t`**${POSTS[kind]()}:** ${word} · reminders ${shortSchedule(schedule)}`;
     return t`**${POSTS[kind]()}:** ${word}`;
   });
