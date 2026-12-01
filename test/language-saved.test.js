@@ -11,11 +11,13 @@ process.env.STATE_DIR = directory;
 // the fun posts would call Claude on import
 delete process.env.ANTHROPIC_API_KEY;
 delete process.env.MULTI_GUILD;
-const { state, save } = await import('../src/store.js');
+const { state, flushSave } = await import('../src/store.js');
 after(() => rmSync(directory, { recursive: true, force: true }));
 
-// a new process on the same state folder, the way a new railway deploy starts on the volume
+// a new process on the same state folder, the way a new railway deploy starts on the volume. the old one writes
+// what it has on its way out, so this does too
 function startAgain() {
+  flushSave();
   const script = `
     const { registeredCommands } = await import('./src/commands/index.js');
     const { language } = await import('./src/i18n.js');
@@ -32,13 +34,11 @@ function startAgain() {
 
 test('the language a TO picks is saved, so the next deploy starts in it and registers the commands in it', () => {
   state.messages = { ...state.messages, sets: false, language: 'es' };
-  save();
   const after = startAgain();
   assert.equal(after.language, 'es');
   assert.match(after.help, /^Lista corta/);
 
   state.messages = { ...state.messages, language: 'en' };
-  save();
   const back = startAgain();
   assert.equal(back.language, 'en');
   assert.match(back.help, /^Short command list/);

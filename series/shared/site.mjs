@@ -1168,7 +1168,7 @@ export function buildSite(slug, { root = ROOT, countOffweeks = true, offweeksOnl
       '<p><small>Nobody has reported characters for these brackets on start.gg, so there\'s nothing to count yet.</small></p>'
       + `<div class="rostergrid">${[...ROSTERS[game]].sort((a, b) => a.localeCompare(b)).map((name) => `<span>${charHead(game, name)} ${esc(name)}</span>`).join('')}</div>`));
   }
-  const over = overTime({ tournaments: crowds, rows: attendanceRows, standings: soloStandings, charRows, periodOf, startAtOf: startAtOfRow, homeNames: cfg.homeNames, nowPeriod: nowYear });
+  const over = overTime({ tournaments: crowds, charRows, periodOf, homeNames: cfg.homeNames });
   if (charList.length) {
     // the movers: characters that rose then fell, and ones that held steady, as a small chart instead of
     // the whole table. the full year-by-year table lives in History, further down
