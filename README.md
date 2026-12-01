@@ -30,8 +30,8 @@ Made by Samatron. See it running in [this Discord server](https://discord.gg/VuM
 
 | Option | What it does |
 | --- | --- |
-| `profile` | A start.gg profile link or its final ID, like `start.gg/user/f64a83c8` or `f64a83c8`. `/scout` also takes a tracked or linked player. |
-| `player`, `opponent` | A tracked or linked player. Leave an optional `player` blank to look yourself up. `/track remove` and `/track posts` take tracked players only, and only TOs can pick someone else to change. |
+| `profile` | On `/track add` and `/link`, a start.gg profile link or its final ID, like `start.gg/user/f64a83c8` or `f64a83c8`. |
+| `player`, `opponent` | A tracked or linked player. The stat commands also take a profile link or ID here, for anyone. Leave an optional `player` blank to look yourself up. `/track remove` and `/track posts` take tracked players only, and only TOs can pick someone else to change. |
 | `player:all` | Everyone tracked, on `/upcoming`, `/recent`, `/track posts` and `/notify`. Changing everyone's posts or pings takes a TO. |
 | `verbose:True` | The longer report in the stats table below. Short reports with anything to show, other than `/progress` and `/predict`, have a **Full report** button that swaps in the verbose one. |
 | `melee:True` | Limits `/stats`, `/h2h`, `/predict`, `/scout`, `/progress` and `/doubles` to Melee. All but `/doubles` add [Slippi ranked](#slippi-ranked) info. Slippi ranked is singles, so `/doubles` leaves it out. `/characters` uses `game:Melee` or `game:Ultimate` instead. |
@@ -59,7 +59,7 @@ Player pickers start with the last 5 people you picked. Once you type, names tha
 
 Anyone can track, untrack and change posts for themselves. Yourself means the start.gg you `/link`ed, or the one whose Discord is yours. Only TOs can do it for someone else. New players start with both off. Players with no reported sets in 6 months come off the track list on their own.
 
-`/track remove`, `/track posts player:all sets:off`, `/notify player:all`, `/t-o cleanup` and `/t-o tournament remove` ask "Are you sure?" with buttons first, unless there'd be nothing to change. Only whoever ran the command can press them.
+`/track remove`, `/track posts player:all sets:off`, `/notify player:all`, `/t-o cleanup`, `/t-o tournament remove` and a `/t-o settings` that turns off two or more posts ask "Are you sure?" with buttons first, unless there'd be nothing to change. Only whoever ran the command can press them.
 
 ### TOs
 
@@ -119,7 +119,7 @@ Add `player:` to look up someone else, like `/h2h opponent:Sparg0 player:Leo`. `
 `/h2h` runs the same prediction as `/predict` but keeps it to one line, even with `verbose:True`. Both give Ultimate odds unless `melee:True`, even for two players who mostly play Melee, and say so when one of them has never played that game. Run `/predict` for the reasoning behind the odds, and add `verbose:True` for the full breakdown with bars and model numbers. `/scout` always compares the opponent with you, replies privately, and needs you tracked or linked, with Discord connected on start.gg.
 
 > [!TIP]
-> On a phone, skip the typing. Long-press a server member (right-click on desktop), open **Apps**, and pick **H2H with me** for `/h2h` or **Scout them** for `/scout`. Both find the member's start.gg the way `/profile` does, so the member has to be tracked, linked, or registered for a tournament the bot checks. **H2H with me** needs you tracked or linked too, and so does **Scout them**.
+> On a phone, skip the typing. Long-press a server member (right-click on desktop), open **Apps**, and pick **H2H with me** for `/h2h` or **Scout them** for `/scout`. Both find the member's start.gg the way `/profile` does, so the member has to be tracked, linked, or registered for a tournament the bot checks. Both also need you tracked or linked.
 
 These reports count singles and leave DQs out of set records. `/scout`'s game 3 rate counts best-of-3 sets that went to game 3, and its game 5 rate best-of-5 sets that went to game 5, by the final score, so a best-of-5's game 3 never counts as a game 3. Sets without a reported score stay out. `/doubles` counts 2v2 sets only, for one player, with whoever they teamed with. Its placements come from the events those sets were in, so an event where they never played a set doesn't show. Characters and stages appear only when the TO reports them. `/characters` picks whichever of Ultimate or Melee has more reported games, or more sets if neither has reported characters.
 
@@ -132,7 +132,7 @@ These reports count singles and leave DQs out of set records. `/scout`'s game 3 
 | `/slippi rank` | Rank, rating, this season's record, daily leaderboard placement, top 3 characters and the last 3 seasons. `player:` takes someone on the watchlist or any connect code. Left out, it's the code you're on the watchlist with, in this server or another, then the one on your start.gg. |
 | `/slippi leaderboard` | The watchlist by rank, then rating, with each player's most played character. Shows the top 50. |
 
-Rank cards and rank change posts show slippi.gg's rank badge and start.gg's icon for the player's most played ranked character. The leaderboard shows the leader's badge. Slippi cards with no badge to show, like an empty leaderboard, show the Slippi logo. Every day, the bot checks tracked players not yet on the watchlist, each at most once a week, in their 8 newest finished online singles sets for a connect code and looks that code up on Slippi. `/link` alone does not do this.
+Rank cards and rank change posts show slippi.gg's rank badge and start.gg's icon for the player's most played ranked character. The leaderboard shows the leader's badge. Slippi cards with no badge to show, like an empty leaderboard, show the Slippi logo.
 
 Melee reports add Slippi ranked info for players on the watchlist. That covers reports run with `melee:True` and reports where everything found is Melee anyway. Players who aren't on the watchlist get the same report as always, with no extra lookups.
 
@@ -145,7 +145,7 @@ Melee reports add Slippi ranked info for players on the watchlist. That covers r
 
 `/predict melee:True` gives Slippi odds even when neither player has Melee sets on start.gg, so netplay-only players can compare. With only one of them ranked, it shows the ranks and no odds.
 
-Netplay tournaments on start.gg ask for a connect code at registration, and start.gg keeps it. Once a day the bot looks for the codes of tracked players not yet on the watchlist, in their 8 newest online singles sets, checking each player at most once a week. Anyone found goes on the watchlist under their start.gg tag. Linked players can use `/slippi add` themselves. Offline-only players and people who play other games online have no code there, so add them with `code:`.
+Netplay tournaments on start.gg ask for a connect code at registration, and start.gg keeps it. Once a day the bot looks for the codes of tracked players not yet on the watchlist, in their 8 newest finished online singles sets, checking each player at most once a week. Anyone found goes on the watchlist under their start.gg tag. Linking alone doesn't get someone searched, so linked players use `/slippi add` themselves. Offline-only players and people who play other games online have no code there, so add them with `code:`.
 
 Ranks use slippi.gg's cutoffs: Bronze 1 through Master 3 by rating, and Grandmaster for a Master rating with a placement on Slippi's daily leaderboards. A player with fewer than 5 ranked sets in the season is Pending. Slippi doesn't share ranked match results, so posts show the new rank and rating change, not who they played.
 
@@ -198,21 +198,14 @@ Connect Discord on start.gg so the bot recognizes your registration and skips yo
 | --- | --- |
 | `/help` | Short command list. `verbose:True` lists every command with the details. |
 | `/t-o settings` | Every server setting in one command: automatic posts, threads, set colors, Discord event length, weekly recap schedule, language, the one bot channel for replies and automatic posts. Settings replies are private and work anywhere. Anyone can view them; only TOs can change them. Each of the six tournament switches names any tracked tournament set the other way with `/t-o tournament posts`. |
-| `/status` | Uptime, when the latest version was deployed plus its message, the last start.gg and Slippi checks, how many players and tournaments are tracked, requests waiting on start.gg, whether start.gg is down right now, any downtime before the last start, why a post last missed its thread, and a link to the GitHub repo. A copy run on another computer also shows that computer's name. |
+| `/status` | Uptime, when the latest version was deployed plus its message, the last start.gg and Slippi checks, how many players and tournaments are tracked, requests waiting on start.gg, whether start.gg is down right now, any downtime before the last start and which sets it skipped, and why a post last missed its thread. A copy run on another computer also shows that computer's name. |
 | `/profile` | Someone's start.gg profile. They need `/track add` or `/link` with their profile link first. Then pick a server member with `user:` or a tracked or linked player with `player:`. Leave both blank for yourself. |
 | `/data` | Links to [Samatracker](https://samatracker.vercel.app), the web companion with cached player lookup, recent results and Slippi ranks, and both series data pages: the [Monday Night SmashBall data page](https://monday-night-smashball.vercel.app) and the [University at Buffalo Smash history and data page](https://ub-smash.vercel.app), with every tournament's attendance, winners, who came to the most nights, counting Ultimate and Melee, and characters. |
 | `/socials` | Saved streams and social links. |
 | `/socials_edit add name:<who> link:<url>` | Save a link. `https://` is optional, and links with the same name share a line. |
 | `/socials_edit remove link:<url>` | Remove a saved link, with an **Undo** button for a minute. |
 
-The data pages share account consolidation and singles top-8 totals with Samatracker.
-Doubles have separate team and partner-win records for Ultimate and Melee; attendance
-counts each person once per date. UB offers off-weeks-only views. Overview boxes and
-placement counts open source lists, and character popups name the players with
-start.gg profiles where available. Links open a new tab, except same-page menu anchors.
-Global-history upsets use only pre-set cached results, with evaluated coverage shown;
-the cache is partial, not all of start.gg. MNSB is the Buffalo city local, and UB means
-the University at Buffalo.
+The data pages and Samatracker merge accounts the same way, so someone with two start.gg accounts counts once, and they count singles top 8s the same way too. Doubles keep their own team records and partner wins, for Ultimate and Melee. Attendance counts each person once per date, and the UB page has views for off weeks alone. The overview numbers and placement counts open the list behind them, and character popups name the players, linked to start.gg where they have a profile. Links open in a new tab, except the page's own menu. Notable upsets go by what both players had done before each set, from saved start.gg histories. Those cover only some players, so each list says how many sets it could check. MNSB is Monday Night SmashBall, the Buffalo city local, and UB is the University at Buffalo.
 
 `/profile` checks the Discord connected on start.gg against accounts the bot has already seen: tracked players, people who used `/link`, and people registered for a tournament the bot checks. With `MULTI_GUILD=true` that's in any server the bot is in, and any server's tracked tournaments, so a new server finds people another one already knows, and `/track add` and `/link` with no link find you the same way. A `/link`, or being tracked with Discord connected on start.gg, counts in every server too: leaving the player out of `/stats`, `/scout` or `/slippi rank`, H2H with me and your `/notify` pings all find you in a server you never linked in. That server's own link or tracking comes first, and `/unlink` only takes off the link in the server it runs in. It reads registration lists again at most every 10 minutes. If it can't find you, connect Discord on start.gg and run `/track add` or `/link` with your profile link first. `/track add` takes the same profile links, IDs and automatic lookup as `/link`, and TOs can also pick someone else with `user:`. To find someone else with `/profile @them`, they have to be on that list first. Or pick them from the tracked and linked list with `player:`, which needs no Discord matching.
 
@@ -282,7 +275,7 @@ Some TOs tag an event with the wrong game, like a "Melee Singles" tagged as Ulti
 
 ### Turning posts on and off
 
-Run `/t-o settings` without options to see every setting privately. TOs can change any of the twelve switches: `sets`, `streams`, `calls`, `next`, `rollcall`, `results`, `top8`, `registration`, `events`, `slippi`, `recap` and `bills`, plus the thread mode, event length, set colors, recap schedule, language and the bot channel. Six of them, `sets`, `streams`, `calls`, `next`, `top8` and `registration`, are the default for every tournament, and `/t-o tournament posts` beats them for one. Only Bills finals and Discord events start off server-wide. `set_colors` colors set result cards green for a tracked win, red for a loss, gold when two tracked players meet and blue when nobody tracked played, and starts off. Turning `events` on checks for Manage Events first, and it makes events for upcoming tournaments already tracked. The `/notify` DMs go by each person's own setting and the tournament's `registration`, which follows this switch unless `/t-o tournament posts` changed it. Match calls only ping people who turned on `/notify calls`, next opponents only ping people with `/notify next` on, stream alerts only ping whoever is playing with `/notify streams` on, and top 8s only come from tracked tournaments.
+Run `/t-o settings` without options to see every setting privately. TOs can change any of the twelve switches: `sets`, `streams`, `calls`, `next`, `rollcall`, `results`, `top8`, `registration`, `events`, `slippi`, `recap` and `bills`, plus the thread mode, event length, set colors, recap schedule, language and the bot channel. Six of them, `sets`, `streams`, `calls`, `next`, `top8` and `registration`, are the default for every tournament, and `/t-o tournament posts` beats them for one. Only Bills finals and Discord events start off server-wide, and `set_colors`, described under [Automatic posts](#automatic-posts), starts off too. Turning `events` on checks for Manage Events first, and it makes events for upcoming tournaments already tracked. The `/notify` DMs go by each person's own setting and the tournament's `registration`, which follows this switch unless `/t-o tournament posts` changed it. Match calls only ping people who turned on `/notify calls`, next opponents only ping people with `/notify next` on, stream alerts only ping whoever is playing with `/notify streams` on, and top 8s only come from tracked tournaments.
 
 Turning off two or more switches that are on, in one command, asks first, the way `/t-o cleanup` does. Only whoever ran it can press **Turn them off** or **Cancel**, the buttons work for 5 minutes, and Cancel changes nothing. Everything else in the same command goes through with the press. One switch at a time, or ones already off, change right away.
 
@@ -349,7 +342,7 @@ You need Node.js 22.9 or newer, a Discord bot and a start.gg API token.
 
 The bot quits at startup only when start.gg turns down `STARTGG_TOKEN`. If start.gg is down or slow when it starts, it logs that and starts anyway, and every check picks back up once start.gg answers.
 
-Keep `state.json` on persistent storage so tracking and settings survive redeploys. With `MULTI_GUILD=true` one file holds every server under `state.guilds[guildId]`, each with its own players, tournaments, settings and posts channel. Every save also refreshes an hourly `state.json.bak`, which the bot falls back to if the main file ever reads corrupt. The bot stores it in `STATE_DIR`, else Railway's `RAILWAY_VOLUME_MOUNT_PATH` if set, else `data/` in the project folder. Every push to master redeploys, same as before.
+Keep `state.json` on persistent storage so tracking and settings survive redeploys. With `MULTI_GUILD=true` one file holds every server under `state.guilds[guildId]`, each with its own players, tournaments, settings and posts channel. Every save also refreshes an hourly `state.json.bak`, which the bot falls back to if the main file ever reads corrupt. The bot stores it in `STATE_DIR`, else Railway's `RAILWAY_VOLUME_MOUNT_PATH` if set, else `data/` in the project folder.
 
 **Node host.** Use systemd or pm2 to keep `npm start` running.
 
