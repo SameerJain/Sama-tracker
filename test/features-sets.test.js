@@ -47,6 +47,31 @@ test('every message gets a picture, the bot avatar on its first card when nothin
   }
 });
 
+// a netplay player needs the other's connect code to play, which used to mean opening start.gg
+test('a match call shows each side\'s slippi connect code from their registration, and leaves out typos', async () => {
+  const asked = [];
+  const called = { ...node('netplay-call', null), state: 6, updatedAt: Math.floor(Date.now() / 1000) };
+  called.slots[0].entrant.participants[0].connectedAccounts = { slippi: { value: 'act#1' } };
+  called.slots[1].entrant.participants[0].connectedAccounts = { slippi: { value: 'not a code' } };
+  mockApi(({ query }) => {
+    asked.push(query);
+    return query.includes('event(id') ? { e5: { sets: { pageInfo: { totalPages: 1 }, nodes: [called] } } } : { p10: { sets: { nodes: [called] } } };
+  });
+  const [byPlayer] = await startgg.getCalledSets([10]);
+  const [byEvent] = await startgg.getCalledEventSets([5]);
+  assert.ok(asked.every((query) => query.includes('connectedAccounts')));
+  assert.deepEqual(byPlayer.sides.map((side) => side.codes), [['act#1'], ['not a code']]);
+  assert.deepEqual(byEvent.sides.map((side) => side.codes), [['act#1'], ['not a code']]);
+
+  const players = { 1: crewPlayer };
+  const shown = (set) => embeds.matchCall(set, players).data.description;
+  assert.match(shown(byPlayer), /\n\*\*Connect codes:\*\* Active `ACT#1`$/);
+  byPlayer.sides[1].codes = ['OPP#22'];
+  assert.match(shown(byPlayer), /\*\*Connect codes:\*\* Active `ACT#1` · Opponent `OPP#22`$/);
+  // offline events never ask, so there's no line at all
+  assert.doesNotMatch(shown({ ...byPlayer, sides: byPlayer.sides.map((side) => ({ ...side, codes: [] })) }), /Connect codes/);
+});
+
 test('set result cards link the VOD when the TO added one, and skip it otherwise', () => {
   const players = { 1: { userId: 1, playerId: 10, tag: 'Active', slug: 'user/active' } };
   const sides = [[10, 'Active', 9], [99, 'Opponent', 2]];

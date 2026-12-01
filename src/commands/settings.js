@@ -341,7 +341,9 @@ function trackPosts(interaction) {
     const value = interaction.options.getString(name);
     if (value) changes[name] = value === 'on';
   }
-  if (!Object.keys(changes).length) return interaction.reply({ content: postsText(choice), flags: MessageFlags.Ephemeral, allowedMentions: { parse: [] } });
+  // off here still shows up at a tracked tournament, which reads as the switch not working without this
+  const covers = t('-# These only cover tournaments nobody tracks. A tracked tournament posts every set and stream alert whoever plays, following `/t-o tournament posts`');
+  if (!Object.keys(changes).length) return interaction.reply({ content: `${postsText(choice)}\n${covers}`, flags: MessageFlags.Ephemeral, allowedMentions: { parse: [] } });
   if (choice === 'all' && !isTO(interaction)) return notTO(interaction, t('change everyone\'s posts'));
   if (choice !== 'all' && !isSelf(interaction, choice) && !isTO(interaction)) return notTO(interaction, t('change someone else\'s posts. Leave out `player` to change yours'));
 

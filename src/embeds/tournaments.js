@@ -1,5 +1,6 @@
 import { EmbedBuilder, escapeMarkdown } from 'discord.js';
 import { fromSide, startggUrl } from '../startgg.js';
+import { readCode } from '../slippi/shared.js';
 import {
   colors, FOOTER, baseEmbed, split, withLines, playerLink, setUrl, vodLink, ordinal, medal, scoreText, upsetFactor, MAJOR_UPSET, shortRecord, count, venueText, mapUrl, bold, t, listOf,
 } from './shared.js';
@@ -112,7 +113,19 @@ export function matchCall(set, players) {
   const card = setEmbed(set, colors.live, trackedA ?? findTracked(b, players))
     .setTitle(t`Match call · ${escapeMarkdown(me.name)} vs ${escapeMarkdown(them.name)}`)
     .setURL(setUrl(set));
-  return onFirstLine(card, stationText(set));
+  onFirstLine(card, stationText(set));
+  const codes = connectCodes(me, them);
+  return codes ? card.setDescription(`${card.data.description ?? ''}\n${t`**Connect codes:** ${codes}`}`) : card;
+}
+
+// the slippi connect codes from each side's netplay registration, so they can add each other without opening
+// start.gg. typed by hand, so only ones that read as codes
+function connectCodes(...sides) {
+  return sides
+    .map((side) => [side, (side.codes ?? []).map(readCode).filter(Boolean)])
+    .filter(([, codes]) => codes.length)
+    .map(([side, codes]) => `${escapeMarkdown(side.name)} ${codes.map((code) => `\`${code}\``).join(' ')}`)
+    .join(' · ');
 }
 
 // a set with both players known that hasn't started, for /notify next and tracked tournaments. the tracked side

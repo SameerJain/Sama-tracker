@@ -291,7 +291,7 @@ const runs = [
   ['predict', { values: { user: { id: 'rival-discord', bot: false, displayName: 'Rival' } } }, /Crew \d+% · \d+% Rival/],
   ['predict', { values: { opponent: '2', user: { id: 'rival-discord', bot: false, displayName: 'Rival' } } }, /Pick either `opponent` or `user`, not both/],
   // crew has no set results field, which counts as on
-  ['track', { subcommand: 'posts', values: { player: '1' } }, /Crew: set results on, stream alerts on\./],
+  ['track', { subcommand: 'posts', values: { player: '1' } }, /Crew: set results on, stream alerts on\.\\n-# These only cover tournaments nobody tracks\. A tracked tournament posts every set/],
   ['track', { subcommand: 'posts', values: { player: 'all', stream: 'off' } }, /Stream alerts off for everyone\./],
   ['track', { subcommand: 'posts', values: { player: 'all', sets: 'off' }, press: 'Turn off' }, /Turn set results off for all 2 tracked players\?.*"update",\{"content":"Set results off for everyone\."/],
   // everyone tracked has their discord in the fake server

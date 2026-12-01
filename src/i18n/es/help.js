@@ -5,7 +5,8 @@ export default {
   '**Start here**': '**Empieza aquí**',
   '`/link` tie your Discord to your start.gg, nothing gets posted. Leaving `player` out looks you up':
     '`/link` vincula tu Discord con tu start.gg, sin publicar nada. Dejar `player` vacío te busca a ti',
-  '`/track add` post your placements here. TOs can add anyone': '`/track add` publica aquí tus posiciones. Los TOs pueden agregar a cualquiera',
+  '`/track add` post your placements here · `/track posts` your set results and stream alerts too':
+    '`/track add` publica aquí tus posiciones · `/track posts` también tus resultados de sets y avisos de stream',
   '`/notify` pings for match calls, next opponents, streams, reg reminders and 1-hour DMs':
     '`/notify` pings de llamados de partida, próximos rivales, streams, recordatorios de inscripción y DMs 1 hora antes',
   '`/help verbose:True` the full list with the details': '`/help verbose:True` la lista completa con los detalles',
@@ -16,25 +17,25 @@ export default {
     '`/h2h opponent:` historial y probabilidades en una línea · `/predict opponent:` probabilidades y por qué',
   '`/scout opponent:` form and habits · `/progress` last 30 days vs the 30 before':
     '`/scout opponent:` forma y hábitos · `/progress` últimos 30 días contra los 30 anteriores',
-  '`/characters` reported characters · `/doubles` 2v2 record · `/upcoming` tournaments':
-    '`/characters` personajes reportados · `/doubles` récord en 2v2 · `/upcoming` torneos',
+  '`/characters` reported characters · `/doubles` 2v2 record':
+    '`/characters` personajes reportados · `/doubles` récord en 2v2',
   '**TOs**': '**TOs**',
+  '`/t-o tournament add tournament:` post every set, stream, call and top 8 from it · `/t-o tournament posts` change what one posts':
+    '`/t-o tournament add tournament:` publica cada set, stream, llamado y top 8 de un torneo · `/t-o tournament posts` cambia lo que publica uno',
   '`/t-o role add user:` hand out the TO role · `/t-o role set role:` use an existing role':
     '`/t-o role add user:` da el rol TO · `/t-o role set role:` usa un rol que ya existe',
-  '`/t-o tournament event tournament:` make a Discord event · `/track posts` results and alerts on or off':
-    '`/t-o tournament event tournament:` crea un evento de Discord · `/track posts` enciende o apaga resultados y avisos',
   '-# TOs can use `/t-o settings`, track, untrack, change posts and set pings for anyone. Until the server has a TO role, Manage Server counts as one':
     '-# Los TOs pueden usar `/t-o settings`, seguir y dejar de seguir, y cambiar publicaciones y pings de cualquiera. Mientras el servidor no tenga rol TO, Gestionar servidor cuenta como uno',
   '**Tournaments**': '**Torneos**',
   '`/registered tournament:` who\'s here · `/reg_warn tournament: user:` nudge the unregistered':
     '`/registered tournament:` quién de aquí va · `/reg_warn tournament: user:` avisa a quien no se ha inscrito',
-  '`/bracket` bracket links · `/stream_link` stream links · `/slippi leaderboard` netplay ranks':
-    '`/bracket` enlaces de brackets · `/stream_link` enlaces de streams · `/slippi leaderboard` rangos de netplay',
-  '`/data` Samatracker and both series data pages': '`/data` Samatracker y las páginas de datos de ambas series',
-  '`/t-o settings` what posts here and when · `/status` uptime and last checks':
-    '`/t-o settings` qué se publica aquí y cuándo · `/status` tiempo encendido y últimas revisiones',
-  '`/matchmaking role game:` get game pings · `/matchmaking search game:` find games':
-    '`/matchmaking role game:` recibe pings para jugar · `/matchmaking search game:` busca partidas',
+  '`/upcoming` tournaments the crew is in · `/bracket` bracket links · `/stream_link` stream links':
+    '`/upcoming` torneos donde juega la crew · `/bracket` enlaces de brackets · `/stream_link` enlaces de streams',
+  '**More**': '**Más**',
+  '`/slippi leaderboard` netplay ranks · `/matchmaking role game:` get game pings · `/matchmaking search game:` find games':
+    '`/slippi leaderboard` rangos de netplay · `/matchmaking role game:` recibe pings para jugar · `/matchmaking search game:` busca partidas',
+  '`/data` Samatracker and both series data pages · `/t-o settings` what posts here · `/status` uptime and last checks':
+    '`/data` Samatracker y las páginas de datos de ambas series · `/t-o settings` qué se publica aquí · `/status` tiempo encendido y últimas revisiones',
   '-# `/socials` saved links · `/profile` start.gg profiles · `/view_pfp` my picture · `/64` `/melee` `/brawl` `/sm4sh` `/ult` `/pplus` `/bills` for fun':
     '-# `/socials` enlaces guardados · `/profile` perfiles de start.gg · `/view_pfp` mi foto · `/64` `/melee` `/brawl` `/sm4sh` `/ult` `/pplus` `/bills` para divertirse',
   // the full list
@@ -169,8 +170,8 @@ export default {
     '**Resultados de sets.** Cada set terminado en un torneo seguido, y en cualquier otro lado los sets de jugadores seguidos con resultados de sets activados, más el primer DQ de un jugador seguido en un evento. Durante una hora después, si el TO corrige el ganador o el marcador se edita, y un set reiniciado se marca. `/t-o settings set_colors` los pinta de verde si ganan, rojo si pierden, dorado si se enfrenta la crew y azul si no jugó nadie seguido',
   '**Stream alerts.** Sets on stream or up next in the stream queue for 30 seconds, at tracked tournaments and for tracked players with stream alerts on, pinging whoever is playing with `/notify streams` on':
     '**Avisos de stream.** Sets en stream o siguientes en la cola del stream por 30 segundos, en torneos seguidos y de jugadores seguidos con avisos de stream activados, con ping a quien juegue y tenga `/notify streams` activado',
-  '**Match call pings.** Called sets with someone who has `/notify calls` on, pinging them with You\'re up and the station when start.gg has one, all four in one message for doubles. At a tracked tournament every called set posts, pinged or not. A call the TO takes back gets crossed out, and calling it again pings again':
-    '**Pings de llamados de partida.** Sets llamados con alguien que tenga `/notify calls` activado, con ping y Te toca y la estación cuando start.gg la tiene, los cuatro en un mensaje en dobles. En un torneo seguido se publica cada set llamado, con ping o sin él. Si el TO quita un llamado se tacha, y si lo vuelve a llamar hay ping otra vez',
+  '**Match call pings.** Called sets with someone who has `/notify calls` on, pinging them with You\'re up and the station when start.gg has one, all four in one message for doubles. At a tracked tournament every called set posts, pinged or not. A call the TO takes back gets crossed out, and calling it again pings again. At a netplay event it shows each side\'s Slippi connect code from their registration':
+    '**Pings de llamados de partida.** Sets llamados con alguien que tenga `/notify calls` activado, con ping y Te toca y la estación cuando start.gg la tiene, los cuatro en un mensaje en dobles. En un torneo seguido se publica cada set llamado, con ping o sin él. Si el TO quita un llamado se tacha, y si lo vuelve a llamar hay ping otra vez. En un evento de netplay muestra el código de conexión de Slippi de cada lado, de su inscripción',
   '**Next opponents.** A set that hasn\'t started with both players known, once it\'s the soonest either of them has left in the event: called, queued, ready, then waiting, then by round. Every one at a tracked tournament except round 1, and anywhere else the ones with someone who has `/notify next` on, pinging them, round 1 included. Shows the station and scheduled time when the TO sets them. If the TO puts someone else in the set within the hour, the card gets crossed out':
     '**Próximos rivales.** Un set que no ha empezado y ya tiene a los dos jugadores, cuando es el más próximo que le queda a alguno de ellos en el evento: llamado, en cola, listo y luego en espera, y después por ronda. Todos en un torneo seguido salvo la ronda 1, y en otros los que tengan a alguien con `/notify next` activado, con ping, ronda 1 incluida. Muestra la estación y la hora programada cuando el TO las pone. Si el TO pone a otra persona en el set dentro de la hora, la tarjeta se tacha',
   '**Tournament roll calls.** An hour before a tournament with 3+ of the crew, with the streams from its start.gg page. At a tracked tournament that counts tracked players and anyone registered whose start.gg Discord is in this server':
