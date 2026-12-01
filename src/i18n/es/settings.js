@@ -12,6 +12,8 @@ export default {
   '**Automatic posts**': '**Publicaciones automáticas**',
   '**{0}:** {1}': '**{0}:** {1}',
   '**{0}:** {1}{2}': '**{0}:** {1}{2}',
+  '-# These only cover tournaments nobody tracks. A tracked tournament posts every set and stream alert whoever plays, following `/t-o tournament posts`':
+    '-# Esto solo aplica a torneos que nadie sigue. Un torneo seguido publica cada set y aviso de stream sin importar quién juegue, según `/t-o tournament posts`',
   ' · off for {0}': ' · no en {0}',
   ' · on for {0}': ' · sí en {0}',
   '**Threads:** {0}': '**Hilos:** {0}',

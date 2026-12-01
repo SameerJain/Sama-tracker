@@ -262,6 +262,7 @@ export default {
     'No puedo publicar en <#{0}>. Dame Ver canal y Enviar mensajes ahí primero.',
   '**{0}** searches will post in <#{1}>.': 'Las búsquedas de **{0}** se publicarán en <#{1}>.',
   // slippi.js
+  '**Connect codes:** {0}': '**Códigos de conexión:** {0}',
   'That isn\'t a connect code. Use the one Slippi Launcher shows, like ABCD#123.':
     'Eso no es un código de conexión. Usa el que muestra Slippi Launcher, como ABCD#123.',
   'Add a connect code, like `/slippi add code:ABCD#123`. Left out, it looks for yours on your start.gg, so `/link` that first.':

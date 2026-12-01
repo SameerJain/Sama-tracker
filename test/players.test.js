@@ -452,9 +452,9 @@ test('/track posts changes one or both switches, and with none says where they\'
   // anyone can look
   const shown = await run('track', 'someone', { player: '1' }, 'posts');
   assert.ok(shown.flags);
-  assert.equal(shown.content, 'Crew: set results off, stream alerts off.');
+  assert.equal(shown.content, 'Crew: set results off, stream alerts off.\n-# These only cover tournaments nobody tracks. A tracked tournament posts every set and stream alert whoever plays, following `/t-o tournament posts`');
   // saved before either started off, so both count as on
-  assert.equal((await run('track', 'someone', { player: 'all' }, 'posts')).content, 'Set results are on for 1 and stream alerts for 1 of the 2 tracked players.');
+  assert.equal((await run('track', 'someone', { player: 'all' }, 'posts')).content, 'Set results are on for 1 and stream alerts for 1 of the 2 tracked players.\n-# These only cover tournaments nobody tracks. A tracked tournament posts every set and stream alert whoever plays, following `/t-o tournament posts`');
 
   assert.equal((await run('track', 'to-discord', { player: '1', sets: 'on', stream: 'on' }, 'posts')).content, 'Set results and stream alerts on for Crew.');
   assert.ok(state.players[1].setResultsOnAt > 0);

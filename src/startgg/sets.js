@@ -33,6 +33,10 @@ const SET_FIELDS = `
   }
 `;
 
+// match calls also read the connect code a netplay registration asks for, so players can add each other.
+// connectedAccounts is plain JSON, which start.gg doesn't count against its object limit
+const CALLED_FIELDS = SET_FIELDS.replace('participants { player { id } }', 'participants { player { id } connectedAccounts }');
+
 // for sets that haven't been played: no games, VOD or scores, so they stay small. round is the number,
 // negative in losers, and the tournament's times tell a live one from an abandoned one
 const UNPLAYED_FIELDS = `
@@ -73,6 +77,8 @@ function toSet(node) {
     playerIds: (slot.entrant.participants ?? []).map((participant) => participant.player?.id),
     // only the doubles history asks for tags, to name partners
     tags: (slot.entrant.participants ?? []).map((participant) => participant.player?.gamerTag ?? null),
+    // only match calls ask for these, the slippi connect codes typed in at registration
+    codes: (slot.entrant.participants ?? []).map((participant) => participant.connectedAccounts?.slippi?.value).filter(Boolean),
     score: slot.standing?.stats?.score?.value ?? null,
     characters: charactersPlayed(node.games, slot.entrant.id),
   }));
@@ -139,10 +145,10 @@ export function singles(sets, player) {
 export const isMelee = (entry) => ((entry.set ?? entry).event?.videogame ?? entry.videogame)?.id === MELEE;
 
 // set states: 1 waiting, 2 in progress, 3 done, 6 called
-export async function getSets(playerIds, { since, perPage = 10, states = [3] } = {}) {
+export async function getSets(playerIds, { since, perPage = 10, states = [3], fields = SET_FIELDS } = {}) {
   const data = await lookupMany(playerIds, (group) => `
     query ($perPage: Int!, $filters: SetFilters) {
-      ${aliases(group, 'p', 'player', `sets(perPage: $perPage, page: 1, filters: $filters) { nodes { ${SET_FIELDS} } }`)}
+      ${aliases(group, 'p', 'player', `sets(perPage: $perPage, page: 1, filters: $filters) { nodes { ${fields} } }`)}
     }
   `, { perPage, filters: { state: states, updatedAfter: since } });
 
@@ -340,7 +346,7 @@ export function getEventSets(eventIds, since) {
 
 // every called set in these events, for a tracked tournament with match calls on. last hour only, like getCalledSets
 export function getCalledEventSets(eventIds) {
-  return setsInEvents(eventIds, { state: [6], updatedAfter: lastHour(), showByes: false });
+  return setsInEvents(eventIds, { state: [6], updatedAfter: lastHour(), showByes: false }, { fields: CALLED_FIELDS });
 }
 
 // every unplayed set in these events, to find who is waiting on whom. an unplayed set is about 15 objects,
@@ -640,7 +646,7 @@ export async function getSetsById(setIds) {
 
 // called sets for match call pings. last hour only, since a set stays called until it starts
 export function getCalledSets(playerIds) {
-  return getSets(playerIds, { since: lastHour(), perPage: 3, states: [6] });
+  return getSets(playerIds, { since: lastHour(), perPage: 3, states: [6], fields: CALLED_FIELDS });
 }
 
 function charactersPlayed(games, entrantId) {
