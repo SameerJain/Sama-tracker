@@ -1159,38 +1159,21 @@ test('the series card lists each run of numbers and plays them in date order', a
   assert.equal(Number(card.match(/id="runs-slider" min="0" max="(\d+)"/)[1]), steps.length - 1);
 });
 
-test('over time compares the first real year with the newest and says what held', async () => {
-  const { overTime, changedAndStayed, numberedRuns } = await import('../series/shared/history.mjs');
+test('over time gives each year its events, average and usual home, and character shares only for years with enough games', async () => {
+  const { overTime, numberedRuns } = await import('../series/shared/history.mjs');
   const when = (year, month = 10) => Date.UTC(year, month - 1, 15, 23) / 1000;
   const night = (id, year, numAttendees, extra = {}) => ({ id, name: `Night #${id}`, startAt: when(year), numAttendees, venueAddress: 'Student Union, Buffalo', ...extra });
-  const tournaments = [night(1, 2020, 10), night(2, 2020, 20), night(3, 2020, 30), night(4, 2023, 40, { venueAddress: '45 Lee Rd, Amherst' }), night(5, 2023, 50, { venueAddress: '45 Lee Rd, Amherst' }), night(6, 2023, 60, { venueAddress: '45 Lee Rd, Amherst' })];
-  const list = (id, ...players) => ({ tournamentId: id, entrants: players.map((p) => ({ name: p, players: [{ id: p, tag: p }] })) });
-  const rows = [list(1, 'a', 'b'), list(2, 'a', 'c'), list(3, 'a'), list(4, 'a', 'd'), list(5, 'd'), list(6, 'e')];
-  const startAtOf = (r) => tournaments.find((t) => t.id === r.tournamentId).startAt;
-  const win = (id, tag) => ({ startAt: tournaments.find((t) => t.id === id).startAt, standings: [{ placement: 1, name: tag, players: [{ id: tag, tag }] }] });
+  const tournaments = [night(1, 2020, 10), night(2, 2020, 20), night(3, 2020, 30), night(4, 2023, 40, { venueAddress: '45 Lee Rd, Amherst' }), night(5, 2023, 50, { venueAddress: '45 Lee Rd, Amherst' }), night(6, 2023, 60, { isOnline: true })];
   const games = (name, count) => Array.from({ length: count }, () => ({ wChar: name, lChar: 'Mario' }));
-  const charRows = [{ startAt: when(2020), games: games('Fox', 60) }, { startAt: when(2023), games: games('Sora', 60) }];
+  // 2021 has a few games reported and no night, so it's a year with nothing to show and no character shares
+  const charRows = [{ startAt: when(2020), games: games('Fox', 60) }, { startAt: when(2021), games: games('Fox', 3) }, { startAt: when(2023), games: games('Sora', 60) }];
   const periodOf = (ts) => new Date(ts * 1000).getUTCFullYear();
-  const over = overTime({ tournaments, rows, standings: [win(1, 'a'), win(2, 'a'), win(4, 'a'), win(5, 'a'), win(6, 'd')], charRows, periodOf, startAtOf });
-  assert.deepEqual(over.years.map((y) => [y.period, y.nights, y.avgAttendance, y.players, y.newPlayers, y.topChamp.tag, y.home]), [
-    [2020, 3, 20, 3, 3, 'a', 'Student Union'], [2023, 3, 50, 3, 2, 'a', '45 Lee Rd'],
+  const over = overTime({ tournaments, charRows, periodOf, homeNames: { '45 Lee Rd': 'The Commons' } });
+  assert.deepEqual(over.years.map((y) => [y.period, y.nights, y.avgAttendance, y.home]), [
+    [2020, 3, 20, 'Student Union'], [2021, 0, 0, null], [2023, 3, 50, 'The Commons'],
   ]);
-  assert.deepEqual(over.stillHere.map((c) => c.id), ['a']);
-  assert.deepEqual(over.alwaysTop, ['Mario']);
-  assert.equal(over.longest[0].id, 'a');
-  const { changed, stayed } = changedAndStayed(over, String);
-  assert.ok(changed.includes('Average attendance went from 20.0 in 2020 to 50.0 in 2023.'));
-  assert.ok(changed.includes('The usual home moved from Student Union to 45 Lee Rd.'));
-  assert.ok(changed.some((line) => /Played more now: Sora/.test(line)));
-  assert.ok(stayed.includes('a won the most tournaments in 2 of 2 years.'));
-  assert.ok(stayed.some((line) => /^1 player from 2020 still played in 2023, including a\.$/.test(line)));
-  // one year has nothing to compare
-  assert.deepEqual(changedAndStayed(overTime({ tournaments: tournaments.slice(0, 3), rows: [], periodOf, startAtOf }), String), { changed: [], stayed: [] });
-  // a year still going isn't what the newest full one gets compared to, and a place can have a better name
-  const running = overTime({ tournaments: [...tournaments, night(7, 2026, 1), night(8, 2026, 1), night(9, 2026, 1)], rows, periodOf, startAtOf, nowPeriod: 2026, homeNames: { '45 Lee Rd': 'The Commons' } });
-  assert.equal(running.last.period, 2023);
-  assert.equal(running.last.home, 'The Commons');
-  assert.equal(running.years.at(-1).period, 2026);
+  assert.deepEqual(over.counted, [2020, 2023]);
+  assert.deepEqual(over.characters.map((c) => [c.name, c.shares]), [['Mario', { 2020: 0.5, 2023: 0.5 }], ['Fox', { 2020: 0.5, 2023: 0 }], ['Sora', { 2020: 0, 2023: 0.5 }]]);
 
   const runs = numberedRuns([
     { id: 1, name: 'Club #5', startAt: when(2020), numAttendees: 10 }, { id: 2, name: 'Club Finale', startAt: when(2021), numAttendees: 20 },

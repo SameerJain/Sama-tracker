@@ -1,5 +1,5 @@
-// the long view of a series: what each year looked like, what changed and what held, and each numbered run of nights
-import { dstr, entrantIds, standingId, standingTag } from './compute.mjs';
+// the long view of a series: each year's events, home and character shares, and each numbered run of nights
+import { dstr } from './compute.mjs';
 
 // a year's character shares only mean something with enough games reported. two picks a game
 const MIN_YEAR_PICKS = 100;
@@ -21,50 +21,20 @@ const common = (list) => {
   return Object.entries(seen).sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
 };
 
-// rows are the nights attended lists, standings the main brackets and charRows the character games
-export function overTime({ tournaments, rows, standings = [], charRows = [], periodOf, startAtOf, homeNames = {}, nowPeriod = null }) {
+// each year's events, average attendance and usual home for the venue card, and the character shares of each year
+// with enough games reported for the characters over time card. charRows are the character games
+export function overTime({ tournaments, charRows = [], periodOf, homeNames = {} }) {
   const periods = new Map();
   const at = (k) => {
-    if (!periods.has(k)) periods.set(k, { nights: 0, attendees: 0, peak: 0, online: 0, days: [], homes: [], months: {}, players: new Set(), champs: {}, chars: {}, picks: 0 });
+    if (!periods.has(k)) periods.set(k, { nights: 0, attendees: 0, homes: [], chars: {}, picks: 0 });
     return periods.get(k);
   };
   for (const t of tournaments) {
     const p = at(periodOf(t.startAt));
-    const attendees = t.numAttendees ?? 0;
     p.nights++;
-    p.attendees += attendees;
-    p.peak = Math.max(p.peak, attendees);
-    const when = new Date(t.startAt * 1000);
-    p.days.push(when.toLocaleDateString('en-US', { timeZone: 'America/New_York', weekday: 'long' }));
-    const online = Boolean(t.isOnline);
-    if (online) p.online++;
+    p.attendees += t.numAttendees ?? 0;
     const place = (t.venueAddress ?? '').split(',')[0].trim() || t.venueName || 'Unknown';
-    p.homes.push(online ? 'Online' : homeNames[place] ?? place);
-    (p.months[when.toLocaleDateString('en-US', { timeZone: 'America/New_York', month: 'long' })] ??= []).push(attendees);
-  }
-
-  const careers = new Map();
-  for (const r of rows) {
-    const startAt = startAtOf(r);
-    const p = at(periodOf(startAt));
-    for (const [pid, tag] of entrantIds(r)) {
-      p.players.add(pid);
-      const career = careers.get(pid) ?? { id: pid, tag, first: startAt, last: startAt, nights: 0, periods: new Set() };
-      if (tag && tag.length > (career.tag ?? '').length) career.tag = tag;
-      career.first = Math.min(career.first, startAt);
-      career.last = Math.max(career.last, startAt);
-      career.nights++;
-      career.periods.add(periodOf(startAt));
-      careers.set(pid, career);
-    }
-  }
-
-  for (const s of standings) {
-    const w = s.standings.find((x) => x.placement === 1);
-    if (!w) continue;
-    const { champs } = at(periodOf(s.startAt));
-    const id = standingId(w);
-    champs[id] = { tag: standingTag(w), wins: (champs[id]?.wins ?? 0) + 1 };
+    p.homes.push(t.isOnline ? 'Online' : homeNames[place] ?? place);
   }
 
   const allChars = {};
@@ -77,20 +47,9 @@ export function overTime({ tournaments, rows, standings = [], charRows = [], per
     }
   }
 
-  const ever = new Set();
   const years = [...periods.keys()].sort((a, b) => a - b).map((k) => {
     const p = periods.get(k);
-    const fresh = [...p.players].filter((pid) => !ever.has(pid)).length;
-    for (const pid of p.players) ever.add(pid);
-    const champs = Object.values(p.champs).sort((a, b) => b.wins - a.wins);
-    const chars = Object.entries(p.chars).sort((a, b) => b[1] - a[1]);
-    const months = Object.entries(p.months).map(([month, list]) => [month, list.reduce((sum, n) => sum + n, 0) / list.length]).sort((a, b) => b[1] - a[1]);
-    return {
-      period: k, nights: p.nights, avgAttendance: p.nights ? p.attendees / p.nights : 0, peak: p.peak, online: p.online,
-      players: p.players.size, newPlayers: fresh, champions: champs.length, topChamp: champs[0] ?? null,
-      topChar: chars[0]?.[0] ?? null, picks: p.picks, chars: p.chars, topTen: chars.slice(0, 10).map(([name]) => name),
-      day: common(p.days), home: common(p.homes), bestMonth: months[0]?.[0] ?? null,
-    };
+    return { period: k, nights: p.nights, avgAttendance: p.nights ? p.attendees / p.nights : 0, home: common(p.homes), picks: p.picks, chars: p.chars };
   });
 
   const counted = years.filter((y) => y.picks >= MIN_YEAR_PICKS);
@@ -98,25 +57,7 @@ export function overTime({ tournaments, rows, standings = [], charRows = [], per
   const characters = Object.entries(allChars).sort((a, b) => b[1] - a[1]).map(([name, picks]) => ({
     name, picks, shares: Object.fromEntries(counted.map((y) => [y.period, share(y, name)])),
   }));
-  const half = Math.floor(counted.length / 2);
-  const average = (list, name) => list.reduce((sum, y) => sum + share(y, name), 0) / (list.length || 1);
-  const moves = half ? Object.entries(allChars).filter(([, picks]) => picks >= 30).map(([name]) => {
-    const from = average(counted.slice(0, half), name), to = average(counted.slice(-half), name);
-    return { name, from, to, change: to - from };
-  }) : [];
-  const risers = moves.filter((m) => m.change > 0).sort((a, b) => b.change - a.change).slice(0, 3);
-  const fallers = moves.filter((m) => m.change < 0).sort((a, b) => a.change - b.change).slice(0, 3);
-  const alwaysTop = counted.length >= 2 ? counted[0].topTen.filter((name) => counted.every((y) => y.topTen.includes(name))) : [];
-
-  const longest = [...careers.values()].map(({ periods: played, ...career }) => ({ ...career, years: played.size }))
-    .sort((a, b) => (b.last - b.first) - (a.last - a.first) || b.nights - a.nights).slice(0, 15);
-  // a year with a couple of nights in it says little, and one still running would read as a collapse next to a whole
-  // one, so the comparison goes by the first and last full ones
-  const real = years.filter((y) => y.nights >= 3 && y.period !== nowPeriod);
-  const first = real[0] ?? null, last = real.at(-1) ?? null;
-  const stillHere = first && last && first !== last
-    ? [...careers.values()].filter((c) => c.periods.has(first.period) && c.periods.has(last.period)).sort((a, b) => b.nights - a.nights) : [];
-  return { years, real, counted: counted.map((y) => y.period), characters, risers, fallers, alwaysTop, longest, stillHere, first, last };
+  return { years, counted: counted.map((y) => y.period), characters };
 }
 
 // the interesting shapes in year-by-year character shares, for a small chart instead of the whole table:
@@ -137,36 +78,6 @@ export function movers(characters, counted, { upDown = 3, steady = 3 } = {}) {
     return { c, s, range: Math.max(...s) - Math.min(...s), avg: s.reduce((a, b) => a + b, 0) / s.length };
   }).filter((r) => r.avg >= 0.01).sort((a, b) => a.range - b.range || b.avg - a.avg).slice(0, steady);
   return { upDown: peaked.map((r) => r.c), steady: flat.map((r) => r.c) };
-}
-
-// the card's plain sentences, the first real year against the newest. stayed is what held across all of them
-export function changedAndStayed(over, labelOf) {
-  const { real, first: a, last: b, risers, fallers, alwaysTop, stillHere } = over;
-  const changed = [], stayed = [];
-  if (!a || !b || a === b) return { changed, stayed };
-  const A = labelOf(a.period), B = labelOf(b.period);
-  const pct = (x) => `${(x * 100).toFixed(1)}%`;
-  changed.push(`Average attendance went from ${a.avgAttendance.toFixed(1)} in ${A} to ${b.avgAttendance.toFixed(1)} in ${B}.`);
-  changed.push(`${a.players} different players came in ${A}, and ${b.players} in ${B}.`);
-  changed.push(`${A} ran ${a.nights} nights, and ${B} ran ${b.nights}.`);
-  if (a.day !== b.day) changed.push(`The usual night moved from ${a.day} to ${b.day}.`);
-  else stayed.push(`${a.day} is still the usual night.`);
-  if (a.home !== b.home) changed.push(`The usual home moved from ${a.home} to ${b.home}.`);
-  else stayed.push(`${a.home} is still the usual home.`);
-  if (a.topChar !== b.topChar && a.picks >= MIN_YEAR_PICKS && b.picks >= MIN_YEAR_PICKS) changed.push(`The most played character went from ${a.topChar} to ${b.topChar}.`);
-  if (risers.length) changed.push(`Played more now: ${risers.map((m) => `${m.name} (${pct(m.from)} to ${pct(m.to)})`).join(', ')}.`);
-  if (fallers.length) changed.push(`Played less now: ${fallers.map((m) => `${m.name} (${pct(m.from)} to ${pct(m.to)})`).join(', ')}.`);
-
-  if (alwaysTop.length) stayed.push(`${alwaysTop.slice(0, 5).join(', ')} stayed in the top 10 characters every year with enough games reported.`);
-  const mostOften = (values) => Object.entries(Object.groupBy(values.filter(Boolean), (each) => each)).sort((x, y) => y[1].length - x[1].length)[0];
-  const month = mostOften(real.map((y) => y.bestMonth));
-  if (month?.[1].length >= 2) stayed.push(`${month[0]} was the best attended month in ${month[1].length} of ${real.length} years.`);
-  const champ = mostOften(real.map((y) => y.topChamp?.tag));
-  if (champ?.[1].length >= 2) stayed.push(`${champ[0]} won the most tournaments in ${champ[1].length} of ${real.length} years.`);
-  const newShares = real.filter((y) => y.players).slice(1).map((y) => y.newPlayers / y.players);
-  if (newShares.length >= 2) stayed.push(`After the first year, new players made up ${pct(Math.min(...newShares))} to ${pct(Math.max(...newShares))} of each year's players.`);
-  if (stillHere.length) stayed.push(`${stillHere.length} ${stillHere.length === 1 ? 'player' : 'players'} from ${A} still played in ${B}, including ${stillHere.slice(0, 5).map((c) => c.tag).join(', ')}.`);
-  return { changed, stayed };
 }
 
 // each numbered series the club has run, from defs of { name, season, re, from, to } in order, first match taking a

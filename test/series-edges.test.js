@@ -11,7 +11,6 @@ import { setRequestGap } from '../src/startgg/queue.js';
 import { killTree, runVercel } from '../series/shared/deploy.mjs';
 import { readJSON, stillRunning, takeLock } from '../series/shared/files.mjs';
 import { collectLocalCandidates } from '../series/shared/global-upsets.mjs';
-import { changedAndStayed } from '../series/shared/history.mjs';
 import { placeTotals } from '../series/shared/locations.mjs';
 import { scrapeOffWeek } from '../series/shared/nights.mjs';
 import { hubTiles, pageTiles, renderAllPreviews } from '../series/shared/preview.mjs';
@@ -207,14 +206,6 @@ test('a set that can\'t be an upset, like a player against themself, stays out',
   const collected = collectLocalCandidates([row({ id: 1, wPlayers: [p(1)], lPlayers: [p(1)], wScore: 2, lScore: 0 }), row({ id: null, wPlayers: [p(1)], lPlayers: [p(2)], wScore: 2, lScore: 0 })]);
   assert.equal(collected.candidates.length, 0);
   assert.equal(collected.excluded.invalid, 2);
-});
-
-test('the same usual night and home read as what stayed', () => {
-  const year = (period, more = {}) => ({ period, avgAttendance: 10, players: 5, nights: 3, day: 'Monday', home: 'The Hall', topChar: 'Fox', picks: 1, ...more });
-  const { stayed, changed } = changedAndStayed({ real: [], first: year(2023), last: year(2024), risers: [], fallers: [], alwaysTop: [], stillHere: [] }, String);
-  assert.ok(stayed.includes('Monday is still the usual night.'));
-  assert.ok(stayed.includes('The Hall is still the usual home.'));
-  assert.equal(changed.some((line) => /usual/.test(line)), false);
 });
 
 test('a country the map has no spot for counts as too thin, not as a broken pin', () => {
