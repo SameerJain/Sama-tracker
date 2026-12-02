@@ -302,7 +302,9 @@ test('a scrape gets every part of a night, extras failing on their own included'
   globalThis.fetch = async (_url, options) => {
     const { query, variables } = JSON.parse(options.body);
     const reply = (data) => ({ ok: true, status: 200, json: async () => ({ data }) });
-    if (query.includes('tournaments(query')) return reply({ tournaments: { pageInfo: { totalPages: 1 }, nodes: variables.filter.beforeDate <= now + 86400 ? [off] : [] } });
+    // the night scan reaches a day ahead and the next-event search 60 days, so split them between. the refresh reads
+    // its own clock later than this test does, and an exact day ahead failed whenever a second ticked over between
+    if (query.includes('tournaments(query')) return reply({ tournaments: { pageInfo: { totalPages: 1 }, nodes: variables.filter.beforeDate < now + 2 * 86400 ? [off] : [] } });
     if (query.includes('numAttendees')) return reply({ tournament: variables.id === 6 ? { id: 6, startAt: now - 3 * 86400, events: [{ ...nasb, id: 71 }] } : variables.id === 5 ? { id: 5, name: 'Off again', events: [] } : { ...main1, events: [] } });
     if (query.includes('standings(query')) return reply({ event: { standings: { nodes: variables.id === 32 ? [] : placed('A') } } });
     if (query.includes('entrants(query')) return reply({ event: { entrants: { pageInfo: { totalPages: 1 }, nodes: [] } } });
