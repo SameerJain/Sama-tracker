@@ -297,9 +297,14 @@ test('the page builder makes a whole page from a small series, map and all', (t)
   const root = temp(t);
   quiet(t);
   const slug = smallSeries(root);
+  const real = join('series', '.previews', slug, 'index.html');
+  const realBefore = existsSync(real) ? readFileSync(real, 'utf8') : null;
   buildSite(slug, { root });
   const html = readFileSync(join(root, 'out/index.html'), 'utf8');
   assert.match(html, /<h1>Monday Night SmashBall Competitive History/);
+  // its link preview's numbers stay in its own folder. under the real slug they once replaced the real picture's
+  assert.match(readFileSync(join(root, real), 'utf8'), /<b>2<\/b><span>Events<\/span>/);
+  assert.equal(existsSync(real) ? readFileSync(real, 'utf8') : null, realBefore);
   // the map's own card, from locations only this test has
   assert.match(html, /id="map"/);
   assert.match(html, /Biggest city/);

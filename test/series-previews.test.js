@@ -24,6 +24,23 @@ test('while link previews are off, no page has anything for a shared link to sho
   }
 });
 
+// a link pasted in Discord shows the page's title, its words and a picture of its numbers
+test('while link previews are on, every page has its tags and the picture they point at is there', { skip: !LINK_PREVIEWS }, () => {
+  for (const dir of ['monday-night-smashball', 'ub-smash-royale', 'web']) {
+    const pages = readdirSync(dir).filter((file) => file.endsWith('.html'));
+    assert.ok(pages.length > 0, dir);
+    for (const file of pages) {
+      const html = readFileSync(path.join(dir, file), 'utf8');
+      const head = html.slice(0, html.indexOf('</head>'));
+      assert.match(head, /name="description" content="[^"]+"/, `${dir}/${file}`);
+      assert.match(head, /property="og:title" content="[^"]+"/, `${dir}/${file}`);
+      assert.match(head, /name="twitter:card" content="summary_large_image"/, `${dir}/${file}`);
+      const image = head.match(/property="og:image" content="https:\/\/[^/"]+\/([^"?]+)/)?.[1];
+      assert.ok(image && existsSync(path.join(dir, image)), `${dir}/${file} points at ${image}`);
+    }
+  }
+});
+
 test('link preview tags use full addresses, since a crawler has no page to resolve them against', () => {
   assert.match(tags(), /property="og:url" content="https:\/\/ub-smash\.vercel\.app\/"/);
   assert.match(tags(), /property="og:image" content="https:\/\/ub-smash\.vercel\.app\/images\/previews\/index\.png\?v=186"/);

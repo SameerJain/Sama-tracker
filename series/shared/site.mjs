@@ -1581,7 +1581,9 @@ showPick();</script>`;
     siteName: reg.name, siteUrl: reg.url, file: htmlFile, version: shareAmount.replace(/\D/g, '') });
   const crowd = inPersonRecord ?? top;
   const shareSub = [...narrowed, since].filter(Boolean).join(' · ');
-  if (LINK_PREVIEWS) savePreview(slug, htmlFile, previewPage({ name: cfg.title, sub: shareSub.charAt(0).toUpperCase() + shareSub.slice(1), icon, color: ON_TINT[view?.events] ?? ON_TINT.all, host: reg.url ? new URL(reg.url).host : reg.name, tiles: pageTiles({ nasb, shown, players: sharePlayers, inPerson: inPersonRecord, crowd }) }));
+  if (LINK_PREVIEWS) savePreview(slug, htmlFile, previewPage({ name: cfg.title, sub: shareSub.charAt(0).toUpperCase() + shareSub.slice(1), icon, color: ON_TINT[view?.events] ?? ON_TINT.all, host: reg.url ? new URL(reg.url).host : reg.name, tiles: pageTiles({ nasb, shown, players: sharePlayers, inPerson: inPersonRecord, crowd }) }),
+    // under the build's own root, or a test building a fixture under a real slug writes its numbers into the real picture
+    path.join(root, 'series', '.previews'));
   const html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${ON_TINT[view?.events] ? `<meta name="theme-color" content="${ON_TINT[view.events]}">` : ''}
 <title>${esc(shareTitle)}</title>${shareTags}${favicon}${cfg.analytics ? ANALYTICS_TAGS : ''}

@@ -8,8 +8,9 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { esc } from './page.mjs';
 
-// off for now, on the owner's word on 2026-11-03. true brings them back, along with the same tags in web/index.html
-export const LINK_PREVIEWS = false;
+// on again, on the owner's word on 2026-12-01, after being off from 2026-11-03. false takes the tags and pictures
+// back out, and web/index.html has the hub's tags by hand
+export const LINK_PREVIEWS = true;
 
 const SOURCES = fileURLToPath(new URL('../.previews/', import.meta.url));
 const WIDTH = 1200, HEIGHT = 630;
