@@ -13,7 +13,7 @@ import { readJSON, stillRunning, takeLock } from '../series/shared/files.mjs';
 import { collectLocalCandidates } from '../series/shared/global-upsets.mjs';
 import { placeTotals } from '../series/shared/locations.mjs';
 import { scrapeOffWeek } from '../series/shared/nights.mjs';
-import { hubTiles, pageTiles, renderAllPreviews } from '../series/shared/preview.mjs';
+import { pageTiles, renderAllPreviews } from '../series/shared/preview.mjs';
 import { readDoublesSources } from '../series/shared/doubles.mjs';
 import { loadSeriesPlayers } from '../series/shared/player-data.mjs';
 import { wholeSeries } from '../series/shared/totals.mjs';
@@ -242,13 +242,11 @@ test('a page\'s picture has the tiles that page is about', () => {
   assert.equal(pageTiles({ shown: { nights: 0, sets: 0 }, players: '~0', crowd: { attendees: 4 } })[3][0], 'Biggest crowd');
   assert.deepEqual(pageTiles({ nasb: { played: [1, 2], entries: 7, biggest: { entrants: 4 } }, players: '~3' }), [['Brackets', 2], ['Players', '~3'], ['Entries', 7], ['Biggest bracket', 4]]);
   assert.equal(pageTiles({ nasb: { played: [], entries: 0 }, players: '~0' })[3][1], '—');
-  assert.deepEqual(hubTiles({ players: [1, 2], series: [{ nights: 1000 }, { nights: 2 }], h2h: { a: 1 } }), [['Players', '~2'], ['Events', '1,002'], ['Head-to-heads', '1'], ['Series', 2]]);
 });
 
 test('previews render for every site, once they\'re asked for', (t) => {
   const root = temp(t);
   mkdirSync(join(root, 'a'));
-  mkdirSync(join(root, 'web'));
   // nothing saved to render means nothing runs
   const ran = [];
   renderAllPreviews({ s: { outDir: 'a' } }, root, { dir: join(root, 'none'), browsers: [], run: (...args) => ran.push(args) });

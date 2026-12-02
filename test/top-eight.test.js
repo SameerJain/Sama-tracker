@@ -5,7 +5,6 @@ import {
   hasTop8, headToHead, headToHeadSets, isDoubles, top8Rates, top8Trend,
   streaksFromStandings, winnersFromStandings,
 } from '../series/shared/compute.mjs';
-import { hubBundle } from '../web/build.mjs';
 
 const person = (id) => ({ id, tag: 'Player ' + id });
 const standing = (id, placement) => ({ name: 'Player ' + id, placement, players: [person(id)] });
@@ -121,15 +120,3 @@ test('overreported games cannot exceed a set score and unpaired character picks 
   assert.deepEqual([coverage.games, coverage.reportedGames, coverage.sampleGames, coverage.gamePercent], [3, 3, 4, 100]);
 });
 
-test('hub and series game coverage use the same scored non-DQ population', () => {
-  const row = { eventId: 1, startAt: 100, sets: [set(1), set(2, 1, 2, { wScore: null, lScore: null }), set(3, 1, 2, { dq: true })],
-    games: [game(1), game(2), game(2), game(3)] };
-  const data = { tournaments: [], tournamentRows: [], attendance: [{ id: '1', tag: 'One', eventsEntered: 1 }], retention: { distinctPlayers: 1 }, winners: [], standings: [], charRows: [row] };
-  const [p] = hubBundle([{ slug: 'club', reg: { name: 'Club' }, data }]).players;
-  const coverage = characterCoverage([row]);
-  assert.equal(p.characterCoverage.games, coverage.games);
-  assert.equal(p.characterCoverage.reportedGames, coverage.reportedGames);
-  assert.equal(p.characterCoverage.sets, coverage.sets);
-  assert.equal(p.characterCoverage.fullSets, coverage.fullSets);
-  assert.equal(p.characterCoverage.sampleGames, 3);
-});

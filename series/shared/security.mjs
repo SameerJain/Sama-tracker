@@ -53,18 +53,6 @@ export const SERIES_HEADER_POLICY = "frame-ancestors 'none'; base-uri 'none'; fo
 // the chart SVGs have player names in them, and an SVG opened by its link can run script on the site
 export const IMAGES_POLICY = "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'";
 
-// the hub has no inline scripts or styles, so one header covers it. Slippi is the only outside site it asks anything
-export const HUB_HEADER_POLICY = [
-  "default-src 'none'",
-  "script-src 'self'",
-  "style-src 'self'",
-  "img-src 'self' data:",
-  `connect-src 'self' ${new URL(API_URL).origin}`,
-  "frame-ancestors 'none'",
-  "base-uri 'none'",
-  "form-action 'none'",
-].join('; ');
-
 // Referrer-Policy stays at the default on purpose: OpenStreetMap turns away tile requests with no referrer.
 // no HSTS, since Vercel already sends it on every vercel.app site
 export const securityHeaders = (policy) => [

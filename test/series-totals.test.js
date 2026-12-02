@@ -3,7 +3,6 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { hubBundle } from '../web/build.mjs';
 import { loadSeriesPlayers } from '../series/shared/player-data.mjs';
 import { peopleSums, totalsOf, wholeSeries } from '../series/shared/totals.mjs';
 
@@ -120,23 +119,3 @@ test('totals read the same sources a running count does, whatever order they com
   assert.equal(totalsOf(backwards).uniqueEntrants, totals.uniqueEntrants);
 });
 
-test('the hub\'s headline numbers match the whole of each series, with a person on both counted once', (t) => {
-  const one = fixture(t, series);
-  const two = fixture(t, {
-    'tournaments-events.json': [night(9, '2024-05-01', [bracket(91, 'Ultimate Singles')])],
-    'attendance-ultimate.json': [{ tournamentId: 9, eventId: 91, entrants: [entrant(1), entrant(8)] }],
-  });
-  const load = (slug, dir) => ({ slug, reg: { name: slug }, data: { ...loadSeriesPlayers(dir), whole: wholeSeries(dir, { dayOf }) } });
-  const bundle = hubBundle([load('one', one), load('two', two)]);
-  const [first, second] = bundle.series;
-  assert.deepEqual([first.tournaments, first.nights, first.distinctPlayers], [5, 4, 7]);
-  assert.deepEqual([second.tournaments, second.nights, second.distinctPlayers], [1, 1, 2]);
-  // 7 + 2, less the one person on both
-  assert.equal(bundle.players.length, 8);
-  // a melee-only night and a misc-only person are on the hub too, with somewhere to link
-  assert.equal(bundle.tmap[4].u, 'https://www.start.gg/tournament/night-4');
-  assert.ok(bundle.players.some((p) => p.id === '7'));
-  assert.ok(bundle.players.find((p) => p.id === '5').tids.includes('4'));
-  // results stay with the competitive nights
-  assert.deepEqual(bundle.players.find((p) => p.id === '6').placements, []);
-});

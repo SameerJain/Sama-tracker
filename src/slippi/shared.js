@@ -1,5 +1,4 @@
-// what slippi.gg's profiles mean, without asking slippi.gg anything. nothing here imports anything, so the web
-// hub loads this same file for its own lookups, see web/build.mjs
+// what slippi.gg's profiles mean, without asking slippi.gg anything. nothing here imports anything
 
 // slippi.gg's own API. there's no public one: no docs, introspection off, and the host is called
 // internal. it already moved once, from gql-gateway-dot-slippi.uc.r.appspot.com, which now answers

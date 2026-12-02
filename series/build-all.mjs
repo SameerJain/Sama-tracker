@@ -1,4 +1,4 @@
-// rebuilds every series page in series.json, then the hub's bundle. a new series only needs its
+// rebuilds every series page in series.json. a new series only needs its
 // series.json entry and build script
 // usage: node series/build-all.mjs
 import { spawnSync } from 'node:child_process';
@@ -20,6 +20,5 @@ for (const [slug, cfg] of Object.entries(REG)) {
   if (!cfg.build) { console.log(`[${slug}] no build script, skipped`); continue; }
   run(cfg.build);
 }
-run(path.join('web', 'build.mjs'));
 if (LINK_PREVIEWS) renderAllPreviews(REG, ROOT);
 console.log('all built. redeploy with: node series/refresh.mjs --deploy-only');

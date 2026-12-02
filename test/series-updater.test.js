@@ -99,7 +99,7 @@ test('a build that lost a lot of events stays off the live site', (t) => {
   assert.equal(checkNotShrunk(site(t, tile(183)), null), 183);
   assert.equal(checkNotShrunk(site(t, tile(170)), 183), 170);
   assert.throws(() => checkNotShrunk(site(t, tile(100)), 183), /counts 100 events and the live site has 183/);
-  // the hub has no count to go by
+  // a page with no count has nothing to go by
   assert.equal(checkNotShrunk(site(t), 183), null);
 });
 
@@ -240,7 +240,7 @@ test('a saved file that can\'t be read stops the run before it saves over anythi
 });
 
 test('corners stay pointy everywhere, and only real circles and map pins are round', () => {
-  for (const file of ['series/shared/page.mjs', 'series/shared/player-map.mjs', 'series/shared/character-picker.mjs', 'series/shared/preview.mjs', 'web/styles.css']) {
+  for (const file of ['series/shared/page.mjs', 'series/shared/player-map.mjs', 'series/shared/character-picker.mjs', 'series/shared/preview.mjs']) {
     for (const [, value] of readFileSync(file, 'utf8').matchAll(/border-radius:([^;}'"!]+)/g)) {
       const px = value.match(/^(\d+)px$/);
       assert.ok(px ? Number(px[1]) <= 2 : /^(0|50%|50% 50% 50% 0)$/.test(value.trim()), `${file}: ${value}`);
@@ -270,15 +270,11 @@ test('a page shared anywhere stays readable and usable on every screen', (t) => 
     assert.doesNotMatch(html, /user-scalable|maximum-scale/, file);
     assert.match(html, /@media \(pointer:coarse\)\{\.tablefilter[^}]*font-size:16px\}/, file);
   }
-  // a browser with storage blocked, like some in-app ones, still gets to press Follow
-  const hub = readFileSync('web/app.js', 'utf8');
-  for (const line of hub.split('\n').filter((each) => each.includes('localStorage.setItem') && !/try \{/.test(each) && !/^\s*(if|else)/.test(each.trim()))) assert.fail(`unguarded: ${line.trim()}`);
 });
 
 test('the scripts on a page never read the address, so nothing in a shared link can reach the page', () => {
   const page = readFileSync('series/shared/page.mjs', 'utf8') + readFileSync('series/shared/site.mjs', 'utf8') + readFileSync('series/shared/timeline.mjs', 'utf8') + readFileSync('series/shared/player-map.mjs', 'utf8') + readFileSync('series/shared/character-picker.mjs', 'utf8');
   assert.doesNotMatch(page, /location\.(search|hash|href)|document\.(URL|referrer)/);
-  assert.doesNotMatch(readFileSync('web/app.js', 'utf8'), /location\.(search|hash)|document\.(URL|referrer)/);
 });
 
 test('MNSB opens like UB Smash, in its own colors, with its TOs linked', (t) => {

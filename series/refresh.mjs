@@ -17,7 +17,6 @@ import { fileURLToPath } from 'node:url';
 import { asScript } from './shared/script.mjs';
 import { searchTournaments, getEvents, getTournament, getTop8, getEntrants, getSetResults, OFFWEEK_SINGLES_RE } from './shared/scrape.mjs';
 import { charRow, dropNight, isSideBracket, offWeekMain, readNights, savesSideResults, saveNights, scrapeMeleeNight, scrapeOneOff, sideRow, standingsRow, scrapeExtraGame } from './shared/nights.mjs';
-import { HUB } from './configs.mjs';
 import { miscBrackets } from './shared/misc.mjs';
 import { backfillDoubles } from './backfill-doubles.mjs';
 import { backfillSlugs } from './backfill-slugs.mjs';
@@ -417,12 +416,11 @@ export async function waitForNetwork({ fetchPage = fetch, wait = (ms) => new Pro
 // finds it. each only asks about what it doesn't know yet, or a location over a month old, so most runs cost a few
 // requests. each stands alone, and a failure just leaves that one a run behind
 const LOOKUPS = [['profile links', () => backfillSlugs()], ['locations', () => backfillLocations()], ['organizers', () => backfillOrganizers()], ['no-shows', () => backfillNoShows()]];
-const rebuildHub = () => spawnSync(process.execPath, [path.join(ROOT, 'web', 'build.mjs')], { cwd: ROOT, stdio: 'inherit', timeout: BUILD_TIMEOUT_MS });
 
 // what the last runs did, for checking on it: node series/refresh.mjs --status
 function printStatus(state, registry) {
   const day = (ms) => (ms ? new Date(ms).toLocaleString('en-US', { timeZone: 'America/New_York' }) : 'never');
-  for (const slug of [...Object.keys(registry), 'web-hub']) {
+  for (const slug of Object.keys(registry)) {
     const row = state[slug] ?? {};
     console.log(`${slug}: last run ${day(row.lastRun)}${row.events ? `, ${row.events} events live` : ''}${row.pendingDeploy ? ', DEPLOY PENDING' : ''}`);
     if (row.failures) console.log(`  ${row.failures} failed in a row, last at ${day(row.lastError?.at)}: ${row.lastError?.message}`);
@@ -431,7 +429,7 @@ function printStatus(state, registry) {
 
 // one tick: what's due gets scraped, built and deployed, and what's left from a failed deploy goes again. gives back the
 // exit code, so a failure of any one series still lets the others run
-export async function main(args, { registry = REG, hub = HUB, stateFile = STATE_FILE, run = runSeries, ship = deploy, steps = LOOKUPS, network = waitForNetwork, buildHub = rebuildHub } = {}) {
+export async function main(args, { registry = REG, stateFile = STATE_FILE, run = runSeries, ship = deploy, steps = LOOKUPS, network = waitForNetwork } = {}) {
   const slugArg = args.find((a) => !a.startsWith('--'));
   if (slugArg && !registry[slugArg]) { console.error(`unknown series "${slugArg}" (known: ${Object.keys(registry).join(', ')})`); return 1; }
   const force = args.includes('--now');
@@ -503,7 +501,7 @@ export async function main(args, { registry = REG, hub = HUB, stateFile = STATE_
       }
       continue;
     }
-    // one series failing leaves the other's page and the hub to go ahead, and the failed one tries again next tick.
+    // one series failing leaves the other's page to go ahead, and the failed one tries again next tick.
     // the start time is what's saved, so a run going past midnight doesn't push the next one back a day
     const startedAt = Date.now();
     try {
@@ -521,24 +519,6 @@ export async function main(args, { registry = REG, hub = HUB, stateFile = STATE_
       failed(slug, err);
     }
   }
-  // the hub bundle reads the rebuilt series data, so it rebuilds with them, and deploys with the rest once
-  // its address is set. its own trouble never touches the series pages, and a failed deploy waits for next tick
-  let hubBuilt = true;
-  if (ran && !dryRun && !deployOnly) {
-    console.log('[web-hub] rebuild: node web/build.mjs');
-    const res = buildHub();
-    hubBuilt = res.status === 0;
-    if (!hubBuilt) failed('web-hub', new Error(`build failed for web-hub${res.error ? `: ${res.error.message}` : ''}`));
-  }
-  if ((ran || (state['web-hub']?.pendingDeploy && !dryRun && !noDeploy)) && hub?.url && hubBuilt) {
-    if (!dryRun && !noDeploy) { state['web-hub'] = { ...state['web-hub'], lastRun: Date.now(), pendingDeploy: true }; save(); }
-    try {
-      await ship('web-hub', hub, { dryRun, noDeploy });
-      worked('web-hub', { pendingDeploy: false });
-    } catch (err) {
-      failed('web-hub', err);
-    }
-  } else if (ran && !hub?.url) console.log('[web-hub] deploy: skipped (no HUB.url yet. link the web/ Vercel project first, see web/README.md)');
   if (!ran && !status) console.log('nothing due. use --now to force, --dry-run to preview.');
   return status;
 }

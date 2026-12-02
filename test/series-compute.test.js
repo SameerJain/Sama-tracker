@@ -5,7 +5,6 @@ import { aliasMap, attendanceFlow, attendanceHistogram, attendanceRanking, charU
 import { dstr, monthOf, yearOf } from '../series/shared/compute.mjs';
 import { academicStartYear, growthLine, hbars, line } from '../series/shared/charts.mjs';
 import { clientModal, CLIENT_JS_UI, CLIENT_JS_SORT, CSS_EXTRA, filterInput, scrollTable, seriesSwitcher } from '../series/shared/page.mjs';
-import { unifyPlayers } from '../web/build.mjs';
 
 // 55MB and gitignored, so CI builds the pages without it. the logic behind those cards is tested in global-upsets.test.js
 const HAS_UPSET_HISTORY = existsSync('research_notes/global-player-history.json');
@@ -376,22 +375,15 @@ test('retention, churn and favourites follow nights in date order', () => {
   assert.deepEqual(winSpread(results, () => 2026).map((r) => [r.nights, r.champions, r.firstWins, r.favourite, r.upset]), [[3, 2, 2, 1, 1]]);
 });
 
-test('series switcher links every other viewer plus the hub, generically', () => {
+test('series switcher links every other viewer, generically', () => {
   const reg = {
     a: { name: 'Aye', short: 'A', url: 'https://a.example', outDir: 'a' },
     b: { name: 'Bee', outDir: 'b' },
   };
-  const html = seriesSwitcher('a', reg, { title: 'Hub', short: 'Hub', url: '', outDir: 'web' });
+  const html = seriesSwitcher('a', reg);
   assert.ok(html.includes('<span class="pill u">A</span>'), 'current series is a pill, not a link');
   assert.ok(!html.includes('https://a.example'), 'current series is not linked');
   assert.ok(html.includes('../b/index.html'), 'a series with no url falls back to a relative link');
-  assert.ok(html.includes('../web/index.html'), 'an undeployed hub falls back to a relative link');
-  assert.ok(seriesSwitcher('b', reg, { short: 'Hub', url: 'https://hub.example' }).includes('https://hub.example'), 'a deployed hub links straight at it');
-  assert.ok(seriesSwitcher('__hub__', reg, { short: 'Hub', url: 'https://hub.example' }).includes('<span class="pill s">Hub</span>'), 'the hub marks itself current');
-  const off = seriesSwitcher('a', reg, { short: 'Hub', url: 'https://hub.example', outDir: 'web', linked: false });
-  assert.ok(!off.includes('Hub'), 'a hub with its link off is absent');
-  assert.ok(!off.includes('https://hub.example') && !off.includes('../web/'), 'a hidden hub has nothing to click');
-  assert.ok(off.includes('../b/index.html'), 'the other series keep their link');
 });
 
 test('charts carry a viewBox so small screens scale them instead of scrolling', () => {
@@ -416,19 +408,6 @@ test('page extras: mobile rules, table search and footer', () => {
   assert.match(filterInput('q', 'tbl', 'Search players…'), /data-table="tbl"/);
   const table = scrollTable('<th class="tx">Player</th><th class="lo">Old detail</th><th class="wr">Result</th>', '<tr><td>Ann</td><td>x</td><td>2 - 1</td></tr>');
   assert.match(table, /class="tx-1 lo-2 wr-3"/);
-});
-
-test('web hub unifies players across series by id', () => {
-  const data = [
-    { slug: 'a', entered: [{ id: '1', tag: 'Ann', events: 5, names: ['Ann'] }], winners: [{ id: '1', tag: 'Ann!', wins: 2, top8: 3, names: ['Ann!'] }] },
-    { slug: 'b', entered: [{ id: '1', tag: 'Ann', events: 3, names: ['Ann'] }, { id: 'name:X', tag: 'X', events: 9, names: ['X'] }], winners: [] },
-  ];
-  const all = unifyPlayers(data);
-  assert.equal(all.length, 1);
-  assert.equal(all[0].totalEvents, 8);
-  assert.equal(all[0].totalWins, 2);
-  assert.equal(all[0].tag, 'Ann!');
-  assert.deepEqual(all[0].per, { a: { events: 5, wins: 2, top8: 3 }, b: { events: 3, wins: 0, top8: 0 } });
 });
 
 test('cross-series merges only players entered in every series, by player id', () => {
@@ -672,7 +651,6 @@ test('unique lifetime players read as a best guess everywhere they show', async 
   assert.match(index, /Growth and return rates \(~[\d,]+ players at on-week and off-week events\)/);
   assert.match(await royalePage('on-weeks.html'), /Growth and return rates \(~[\d,]+ unique lifetime players\)/);
   assert.match(index, /data-stat="uniqueEntrants">~[\d,]+</);
-  assert.doesNotMatch(readFileSync('web/index.html', 'utf8'), /best guess/);
   // the both-series card only says who's on it
   assert.match(index, /matched by start\.gg account\.<\/small>/);
   assert.doesNotMatch(index, /Wins and top 8s are Ultimate Singles|have won an event in either one|cross-series\.json<\/code>/);
@@ -763,18 +741,6 @@ test('a page counts events and never a separate number of tournaments', async ()
     assert.deepEqual([...shown.matchAll(/\b[\d,]+ (?:source )?tournaments?\b/g)].map((m) => m[0]), [], file);
     const events = Number(bannerTiles(readFileSync(file, 'utf8')).Events.replace(/[^\d]/g, ''));
     assert.ok(shown.includes(`: ${events} event`), `${file} tab title`);
-  }
-});
-
-test('the hub says what each series\' home page says', async () => {
-  const { readFileSync } = await import('node:fs');
-  const number = (text) => Number(String(text).replace(/[^\d]/g, ''));
-  const bundle = JSON.parse(readFileSync('web/data/buffalo.json', 'utf8'));
-  for (const [slug, file] of [['ub-smash-royale', 'ub-smash-royale/index.html'], ['monday-night-smashball', 'monday-night-smashball/index.html']]) {
-    const series = bundle.series.find((each) => each.slug === slug);
-    const banner = bannerTiles(readFileSync(file, 'utf8'));
-    assert.equal(series.nights, number(banner.Events), `${slug} events`);
-    assert.equal(series.distinctPlayers, number(banner['Unique lifetime players']), `${slug} players`);
   }
 });
 
@@ -986,9 +952,6 @@ test('KingCoreyFTW keeps his name on every page, with AnneHathawayFan among his 
     assert.doesNotMatch(table, />(GetPlucked|AnneHathawayFan100)</, page);
     assert.doesNotMatch(html, /AnneHathawayFan100<\/a>/, page);
   }
-  const hub = JSON.parse(readFileSync('web/data/buffalo.json', 'utf8'));
-  const corey = hub.players.filter((p) => ['989934', '2982999', '3703656'].includes(String(p.id)));
-  assert.deepEqual(corey.map((p) => [String(p.id), p.tag]), [['989934', 'KingCoreyFTW']]);
 });
 
 test('the series that was renamed for not reading like a game says so wherever it names the series', async () => {
@@ -1250,12 +1213,6 @@ test('notable upsets stop at ten on every page, with no arrow to open more', { s
   }
 });
 
-test('the hub has the UB Smash tab icon', async () => {
-  const { readFileSync } = await import('node:fs');
-  assert.match(readFileSync('web/index.html', 'utf8'), /<link rel="icon" type="image\/svg\+xml" href="lib\/favicon\.svg">/);
-  assert.equal(readFileSync('web/lib/favicon.svg', 'utf8'), readFileSync('ub-smash-royale/favicon.svg', 'utf8'));
-});
-
 test('every UB view has its own blue tab icon while MNSB keeps the shared picture', async () => {
   const { readFileSync } = await import('node:fs');
   const icon = readFileSync('ub-smash-royale/favicon.svg', 'utf8');
@@ -1269,17 +1226,6 @@ test('every UB view has its own blue tab icon while MNSB keeps the shared pictur
   const shared = mnsb.match(/rel="icon" type="image\/png" href="data:image\/png;base64,([^"]+)"/);
   assert.ok(shared);
   assert.deepEqual(Buffer.from(shared[1], 'base64'), readFileSync('series/shared/favicon.png'));
-});
-
-test('the hub keeps a second series win when that series has no entrant list for the player', () => {
-  const players = unifyPlayers([
-    { slug: 'a', entered: [{ id: '1', tag: 'Ann', events: 2 }], winners: [{ id: '1', tag: 'Ann', wins: 1, top8: 1 }] },
-    { slug: 'b', entered: [], winners: [{ id: '1', tag: 'Ann', wins: 3, top8: 4 }] },
-  ]);
-  assert.equal(players.length, 1);
-  assert.equal(players[0].totalEvents, 2);
-  assert.equal(players[0].totalWins, 4);
-  assert.equal(players[0].per.b.wins, 3);
 });
 
 test('numbered-series marks distinguish Ultimate circles from Melee squares and keep their colors', async () => {

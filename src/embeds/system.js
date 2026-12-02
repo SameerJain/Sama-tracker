@@ -107,11 +107,10 @@ function socialLink(url) {
   return site ? `[${site}](${url})` : url;
 }
 
-// /data: the web hub and the series data pages on Vercel. the addresses are written out here because the bot's
+// /data: the series data pages on Vercel. the addresses are written out here because the bot's
 // image only has src/, so it can't read them from series/configs.mjs
 export function dataPages() {
   const lines = [
-    t('**Samatracker** · [Player lookup, recent results and Slippi ranks](https://samatracker.vercel.app)'),
     t('**Monday Night SmashBall** · [Data analysis](https://monday-night-smashball.vercel.app)'),
     t('**University at Buffalo Smash** · [History and data analysis](https://ub-smash.vercel.app)'),
     '',

@@ -150,13 +150,3 @@ test('two cities level at the top both read as the biggest', () => {
   assert.match(info['map:biggest'].title, /Rochester, NY/);
 });
 
-test('the hub reads ties the same way', async () => {
-  const { largestDates, mostWins } = await import('../web/stats.js');
-  const players = [{ tag: 'A', totalWins: 5 }, { tag: 'B', totalWins: 5 }, { tag: 'C', totalWins: 1 }, { tag: 'D', totalWins: 0 }];
-  assert.deepEqual(mostWins(players).map((p) => p.tag), ['A', 'B']);
-  assert.deepEqual(mostWins([{ tag: 'D', totalWins: 0 }]), []);
-  const { best, dates } = largestDates([{ largest: { numAttendees: 9 }, largestDates: ['x'] }, { largest: { attendees: 9 }, largestDates: ['y', 'z'] }, { largest: { numAttendees: 2 }, largestDates: ['w'] }, { largest: null }]);
-  assert.equal(best, 9);
-  assert.deepEqual([...dates].sort(), ['x', 'y', 'z']);
-  assert.equal(largestDates([]).best, 0);
-});

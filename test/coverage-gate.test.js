@@ -38,7 +38,7 @@ test('every source file is on the list, and what a build generates or a test its
     writeFileSync(join(root, file), '');
   }
   writeFileSync(join(root, 'series', 'series.json'), JSON.stringify({ s: { build: 'monday-night-smashball/build.mjs' } }));
-  assert.deepEqual(sourceFiles(root), ['monday-night-smashball/build.mjs', 'scripts/f.js', 'series/c.mjs', 'series/shared/d.mjs', 'src/a.js', 'src/deep/b.js', 'web/app.js']);
+  assert.deepEqual(sourceFiles(root), ['monday-night-smashball/build.mjs', 'scripts/f.js', 'series/c.mjs', 'series/shared/d.mjs', 'src/a.js', 'src/deep/b.js']);
 });
 
 test('reading a coverage folder keeps only this repo\'s files, without their query strings', (t) => {
