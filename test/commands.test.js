@@ -137,6 +137,7 @@ globalThis.fetch = async (url, options) => {
       imageinfo: [{ mime: 'image/jpeg', thumburl: 'https://images.example/bills.jpg', descriptionurl: 'https://commons.wikimedia.org/wiki/File:Bills_Mafia.jpg' }],
     }] } }),
   };
+  if (String(url).includes('sam-ai-olive.vercel.app')) return { ok: true, status: 200, text: async () => 'lucina, i just press A\n' };
   if (String(url).includes('internal.slippi.gg')) {
     const { variables } = JSON.parse(options.body);
     const data = Object.fromEntries(Object.entries(variables).map(([name, value]) => [name.replace('v', 'u'), ['CREW#1', 'crew-uid'].includes(value) ? slippiUser : null]));
@@ -339,6 +340,7 @@ const runs = [
   ['registered', { values: { tournament: 'start.gg/tournament/soon' } }, /Registered from this server · 1/],
   ['reg_warn', { values: { tournament: 'start.gg/tournament/soon', user: { id: 'someone', bot: false, displayName: 'Someone' } } }, /"content":"<@someone>"/],
   ['sm4sh'], ['melee'], ['ult'], ['64'], ['brawl'], ['pplus'], ['bills', {}, /Wikimedia Commons|Imgflip|GIPHY/], ['view_pfp', {}, /pfp\.png/],
+  ['samai', { values: { prompt: 'whats your main' } }, /> whats your main\\n\\nlucina, i just press A"/],
 ];
 
 test('every command and subcommand answers without throwing', async () => {

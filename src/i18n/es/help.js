@@ -36,8 +36,8 @@ export default {
     '`/slippi leaderboard` rangos de netplay · `/matchmaking role game:` recibe pings para jugar · `/matchmaking search game:` busca partidas',
   '`/data` Samatracker and both series data pages · `/t-o settings` what posts here · `/status` uptime and last checks':
     '`/data` Samatracker y las páginas de datos de ambas series · `/t-o settings` qué se publica aquí · `/status` tiempo encendido y últimas revisiones',
-  '-# `/socials` saved links · `/profile` start.gg profiles · `/view_pfp` my picture · `/64` `/melee` `/brawl` `/sm4sh` `/ult` `/pplus` `/bills` for fun':
-    '-# `/socials` enlaces guardados · `/profile` perfiles de start.gg · `/view_pfp` mi foto · `/64` `/melee` `/brawl` `/sm4sh` `/ult` `/pplus` `/bills` para divertirse',
+  '-# `/socials` saved links · `/profile` start.gg profiles · `/view_pfp` my picture · `/samai` ask sam.ai · `/64` `/melee` `/brawl` `/sm4sh` `/ult` `/pplus` `/bills` for fun':
+    '-# `/socials` enlaces guardados · `/profile` perfiles de start.gg · `/view_pfp` mi foto · `/samai` pregúntale a sam.ai · `/64` `/melee` `/brawl` `/sm4sh` `/ult` `/pplus` `/bills` para divertirse',
   // the full list
   '**General**': '**General**',
   '`/help` this list': '`/help` esta lista',
@@ -161,6 +161,8 @@ export default {
   '`/pplus` a Project+ player who wants you on netplay': '`/pplus` un jugador de Project+ que te quiere en netplay',
   '`/bills` Live pro-Bills photos and official Bills GIFs. Never sends the same image twice in a row':
     '`/bills` fotos a favor de los Bills en vivo y GIFs oficiales de los Bills. Nunca manda la misma imagen dos veces seguidas',
+  '`/samai` ask sam.ai, Samatron\'s AI, one question. It doesn\'t remember past ones, so each starts fresh. Answers in Spanish on a Spanish server':
+    '`/samai` hazle una pregunta a sam.ai, la IA de Samatron. No recuerda las anteriores, así que cada una empieza de cero. Responde en español en un servidor en español',
   '`/view_pfp` my profile picture, full size': '`/view_pfp` mi foto de perfil, en tamaño completo',
   '-# `/t-o settings bills:True` posts Bills final scores here after each game, green for a win and red for a loss':
     '-# `/t-o settings bills:True` publica aquí el marcador final de los Bills después de cada partido, en verde si ganan y en rojo si pierden',
