@@ -672,8 +672,6 @@ test('unique lifetime players read as a best guess everywhere they show', async 
   assert.match(index, /Growth and return rates \(~[\d,]+ players at on-week and off-week events\)/);
   assert.match(await royalePage('on-weeks.html'), /Growth and return rates \(~[\d,]+ unique lifetime players\)/);
   assert.match(index, /data-stat="uniqueEntrants">~[\d,]+</);
-  assert.match(readFileSync('web/app.js', 'utf8'), /tile\('Unique lifetime players', `~\$\{/);
-  assert.match(readFileSync('web/app.js', 'utf8'), /The player count is a best guess/);
   assert.doesNotMatch(readFileSync('web/index.html', 'utf8'), /best guess/);
   // the both-series card only says who's on it
   assert.match(index, /matched by start\.gg account\.<\/small>/);

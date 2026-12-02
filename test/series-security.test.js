@@ -209,7 +209,6 @@ test('every page of both series has analytics, reporting only to its own site', 
 
 test('the hub has analytics too, with its queue in a file since its policy allows no inline script', () => {
   assert.ok(readFileSync('web/index.html', 'utf8').includes(ANALYTICS_TAG));
-  assert.match(readFileSync('web/app.js', 'utf8'), /globalThis\.va = globalThis\.va \|\|/);
   // its own files and its own address are already allowed, so nothing about the policy had to loosen
   assert.equal(directive(HUB_HEADER_POLICY, 'script-src'), "script-src 'self'");
   assert.ok(directive(HUB_HEADER_POLICY, 'connect-src').split(' ').includes("'self'"));

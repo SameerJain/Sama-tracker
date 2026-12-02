@@ -56,6 +56,17 @@ async function openPage(t, { data = bundle(), storage = fakeStorage(), slippi = 
 const profile = (code, more = {}) => ({ fbUid: `uid-${code}`, displayName: 'Mango', connectCode: { code }, rankedNetplayProfile: { ratingOrdinal: 2000, ratingUpdateCount: 40, wins: 30, losses: 10, dailyGlobalPlacement: null, dailyRegionalPlacement: null, continent: 'NORTH_AMERICA', characters: [{ character: 'FOX', gameCount: 9 }] }, ...more });
 const opts = { skip: built ? false : 'not built here' };
 
+// someone can have two start.gg accounts, so every player count the hub shows reads as about that many
+test('the hub shows its player counts as a best guess, and the players popup says why', opts, async (t) => {
+  const { $ } = await openPage(t);
+  assert.match($('overview').innerHTML, /Unique lifetime players/);
+  assert.match($('overview').innerHTML, />~3</);
+  assert.match($('series-summary').textContent, /Series A: 2 events, ~3 players/);
+  $('overview').children.find((each) => each.dataset.source === 'players|all').click();
+  assert.equal($('sources-title').textContent, 'Unique lifetime players · ~3');
+  assert.match($('sources-list').innerHTML, /The player count is a best guess/);
+});
+
 test('analytics calls wait in a queue until vercel\'s script loads', opts, async (t) => {
   t.after(() => { delete globalThis.va; delete globalThis.vaq; });
   await openPage(t);
