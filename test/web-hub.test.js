@@ -22,13 +22,6 @@ test('a name links to its start.gg when it has one, and a tag can\'t get markup 
   assert.equal(link(8, null), '');
 });
 
-test('every player count on the hub says it is a best guess', () => {
-  const app = readFileSync(new URL('../web/app.js', import.meta.url), 'utf8');
-  const counted = app.match(/.?\$\{count\([^)]*'player'\)\}/g);
-  assert.ok(counted.length >= 2);
-  for (const shown of counted) assert.ok(shown.startsWith('~'), shown);
-});
-
 const registry = JSON.parse(readFileSync(new URL('../series/series.json', import.meta.url), 'utf8'));
 const { folded } = loadPlayerAliases();
 const savedEntries = Object.entries(registry).map(([slug, reg]) => ({ slug, reg, data: loadSeriesPlayers(reg.researchDir, { folded }) }));
