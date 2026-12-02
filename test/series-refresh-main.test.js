@@ -10,10 +10,9 @@ import { deploy, entry, main, runSeries } from '../series/refresh.mjs';
 
 const CFG = { outDir: 'nowhere', schedule: { everyDays: 2, tz: 'America/New_York' } };
 const registry = { a: CFG, b: CFG };
-const hub = { outDir: 'web', url: 'https://hub.example' };
 
 // a run that records what it was asked to do, with no network and no real series
-function harness(t, { state = {}, run, ship, buildStatus = 0, online = true } = {}) {
+function harness(t, { state = {}, run, ship, online = true } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'series-tick-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const stateFile = join(dir, 'state.json');
@@ -21,39 +20,36 @@ function harness(t, { state = {}, run, ship, buildStatus = 0, online = true } = 
   const log = [];
   t.mock.method(console, 'log', (...line) => log.push(line.join(' ')));
   t.mock.method(console, 'error', (...line) => log.push(line.map((each) => each?.message ?? each).join(' ')));
-  const calls = { run: [], ship: [], lookups: 0, hubBuilds: 0 };
+  const calls = { run: [], ship: [], lookups: 0 };
   const token = process.env.STARTGG_TOKEN;
   process.env.STARTGG_TOKEN = 'test-token';
   t.after(() => { if (token === undefined) delete process.env.STARTGG_TOKEN; else process.env.STARTGG_TOKEN = token; });
   const deps = {
-    registry, hub, stateFile,
+    registry, stateFile,
     run: run ?? (async (slug, cfg, options) => {
       calls.run.push({ slug, options });
       await options.beforeBuild?.();
       options.onBuilt?.({ newTournaments: 1, refreshed: 2 });
       return { newTournaments: 1, refreshed: 2, events: 10 };
     }),
-    ship: ship ?? (async (slug, cfg, options) => { calls.ship.push({ slug, options }); return slug === 'web-hub' ? null : 5; }),
+    ship: ship ?? (async (slug, cfg, options) => { calls.ship.push({ slug, options }); return 5; }),
     steps: [['one', async () => { calls.lookups++; }], ['two', async () => { calls.lookups++; throw new Error('lookup broke'); }]],
     network: async () => online,
-    buildHub: () => { calls.hubBuilds++; return { status: buildStatus, ...(buildStatus && buildStatus !== 3 ? {} : buildStatus === 3 ? { error: new Error('timed out') } : {}) }; },
   };
   const saved = () => JSON.parse(readFileSync(stateFile, 'utf8'));
   return { deps, calls, log, saved, stateFile, dir };
 }
 const justNow = Date.now();
 
-test('a tick with everything due scrapes each series, then the hub, and saves it all', async (t) => {
+test('a tick with everything due scrapes each series and saves it all', async (t) => {
   const { deps, calls, log, saved } = harness(t);
   assert.equal(await main([], deps), 0);
   assert.deepEqual(calls.run.map((each) => each.slug), ['a', 'b']);
-  assert.equal(calls.hubBuilds, 1);
-  assert.deepEqual(calls.ship.map((each) => each.slug), ['web-hub']);
+  assert.equal(calls.ship.length, 0);
   const state = saved();
   assert.equal(state.a.events, 10);
   assert.equal(state.a.pendingDeploy, false);
   assert.equal(state.a.newTournaments, 1);
-  assert.equal(state['web-hub'].pendingDeploy, false);
   // a lookup failing is logged and the rest still run
   assert.equal(calls.lookups, 4);
   assert.match(log.join('\n'), /\[players\] two failed, trying again next run: lookup broke/);
@@ -62,7 +58,7 @@ test('a tick with everything due scrapes each series, then the hub, and saves it
 test('nothing due is nothing done, and says how to force it', async (t) => {
   const { deps, calls, log } = harness(t, { state: { a: { lastRun: justNow }, b: { lastRun: justNow } } });
   assert.equal(await main([], deps), 0);
-  assert.equal(calls.run.length + calls.ship.length + calls.hubBuilds, 0);
+  assert.equal(calls.run.length + calls.ship.length, 0);
   assert.match(log.join('\n'), /nothing due\. use --now to force/);
   assert.match(log.join('\n'), /schedule: skip/);
 });
@@ -80,7 +76,7 @@ test('a series nobody\'s heard of stops before doing anything', async (t) => {
   assert.match(log.join('\n'), /unknown series "nope" \(known: a, b\)/);
 });
 
-test('one series failing leaves the other and the hub to go ahead, and counts in a row', async (t) => {
+test('one series failing leaves the other to go ahead, and counts in a row', async (t) => {
   const { deps, calls, log, saved } = harness(t, {
     state: { a: { failures: 2 } },
     run: async (slug, cfg, options) => {
@@ -96,7 +92,6 @@ test('one series failing leaves the other and the hub to go ahead, and counts in
   assert.equal(state.a.failures, 3);
   assert.equal(state.a.lastError.message, 'start.gg is down');
   assert.equal(state.b.failures, undefined);
-  assert.equal(calls.hubBuilds, 1);
   assert.match(log.join('\n'), /\[a\] failed, 3 in a row/);
 });
 const calls_ = [];
@@ -146,7 +141,7 @@ test('a deploy that fails again stays pending, and a dry run or --no-deploy leav
   assert.equal(saved().a.events, 9);
 });
 
-test('--no-deploy builds without anything left pending, and the hub still rebuilds', async (t) => {
+test('--no-deploy builds without anything left pending', async (t) => {
   const { deps, calls, saved } = harness(t, {
     run: async (slug, cfg, options) => {
       options.onBuilt?.({ newTournaments: 0, refreshed: 0 });
@@ -156,9 +151,6 @@ test('--no-deploy builds without anything left pending, and the hub still rebuil
   });
   assert.equal(await main(['--no-deploy'], deps), 0);
   assert.equal(saved().a.pendingDeploy, false);
-  assert.equal(calls.hubBuilds, 1);
-  assert.equal(calls.ship[0].options.noDeploy, true);
-  assert.equal(saved()['web-hub'].lastRun, undefined);
 });
 
 test('a dry run plans it all and writes nothing', async (t) => {
@@ -171,8 +163,6 @@ test('a dry run plans it all and writes nothing', async (t) => {
   assert.equal(await main(['--dry-run'], deps), 0);
   assert.deepEqual(calls_.splice(0), [null, null]);
   assert.deepEqual(saved(), {});
-  assert.equal(calls.hubBuilds, 0);
-  assert.equal(calls.ship[0].options.dryRun, true);
   // a failure in a dry run is reported and not saved
   deps.run = async () => { throw new Error('nope'); };
   deps.ship = async () => { throw new Error('nope'); };
@@ -180,12 +170,11 @@ test('a dry run plans it all and writes nothing', async (t) => {
   assert.deepEqual(saved(), {});
 });
 
-test('--deploy-only deploys what\'s built, with nothing scraped and the hub included', async (t) => {
+test('--deploy-only deploys what\'s built, with nothing scraped', async (t) => {
   const { deps, calls, saved } = harness(t, { state: { a: { pendingDeploy: true, events: 4 } } });
   assert.equal(await main(['--deploy-only'], deps), 0);
   assert.equal(calls.run.length, 0);
-  assert.equal(calls.hubBuilds, 0);
-  assert.deepEqual(calls.ship.map((each) => each.slug), ['a', 'b', 'web-hub']);
+  assert.deepEqual(calls.ship.map((each) => each.slug), ['a', 'b']);
   assert.equal(calls.ship[0].options.before, 4);
   assert.equal(saved().a.pendingDeploy, false);
   // one failing leaves the rest to go
@@ -215,35 +204,6 @@ test('with no token it stops right away, and with no network it waits for the ne
   assert.equal(offline.saved().a, undefined);
 });
 
-test('a hub that won\'t build fails without touching the series, and doesn\'t deploy', async (t) => {
-  const { deps, calls, saved, log } = harness(t, { buildStatus: 1 });
-  assert.equal(await main([], deps), 1);
-  assert.equal(calls.ship.length, 0);
-  assert.equal(saved().a.pendingDeploy, false);
-  assert.equal(saved()['web-hub'].lastError.message, 'build failed for web-hub');
-  assert.ok(log.length);
-  const timedOut = harness(t, { buildStatus: 3 });
-  assert.equal(await main([], timedOut.deps), 1);
-  assert.equal(timedOut.saved()['web-hub'].lastError.message, 'build failed for web-hub: timed out');
-});
-
-test('a hub deploy that failed goes again next tick on its own, and one with no address is only mentioned', async (t) => {
-  const { deps, calls, saved } = harness(t, {
-    state: { a: { lastRun: justNow }, b: { lastRun: justNow }, 'web-hub': { pendingDeploy: true } },
-    ship: async (slug) => { calls_.push(slug); throw new Error('hub deploy broke'); },
-  });
-  assert.equal(await main([], deps), 1);
-  assert.deepEqual(calls_.splice(0), ['web-hub']);
-  assert.equal(saved()['web-hub'].pendingDeploy, true);
-  assert.equal(saved()['web-hub'].failures, 1);
-  assert.equal(calls.hubBuilds, 0);
-  const noAddress = harness(t);
-  noAddress.deps.hub = { outDir: 'web' };
-  assert.equal(await main([], noAddress.deps), 0);
-  assert.match(noAddress.log.join('\n'), /no HUB\.url yet/);
-  assert.equal(noAddress.calls.ship.length, 0);
-});
-
 test('a broken state file only costs a scrape, and --status says what happened', async (t) => {
   const { deps, calls, log, stateFile } = harness(t);
   writeFileSync(stateFile, '{oops');
@@ -257,7 +217,6 @@ test('a broken state file only costs a scrape, and --status says what happened',
   assert.match(said, /a: last run 11\/14\/2023.*12 events live, DEPLOY PENDING/);
   assert.match(said, /2 failed in a row.*: it broke/);
   assert.match(said, /b: last run never/);
-  assert.match(said, /web-hub: last run never/);
 });
 
 test('only one run at a time gets the lock, and it\'s given back however the run ends', async (t) => {
@@ -286,7 +245,7 @@ test('only one run at a time gets the lock, and it\'s given back however the run
 test('it runs as a script', () => {
   const res = spawnSync(process.execPath, ['series/refresh.mjs', '--status'], { encoding: 'utf8' });
   assert.equal(res.status, 0, res.stderr);
-  assert.match(res.stdout, /web-hub: last run/);
+  assert.match(res.stdout, /: last run/);
   const bad = spawnSync(process.execPath, ['series/refresh.mjs', '--dry-run', 'nope'], { encoding: 'utf8' });
   assert.equal(bad.status, 1);
 });

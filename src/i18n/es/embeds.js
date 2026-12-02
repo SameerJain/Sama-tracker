@@ -223,8 +223,6 @@ export default {
     '-# Los TOs manejan las publicaciones automáticas, siguen y dejan de seguir, cambian publicaciones y pings de cualquiera, quitan a cualquiera de la lista de Slippi y usan `/t-o tournament` y `/t-o cleanup`. Los TOs se agregan y se quitan entre sí con `/t-o role add` y `/t-o role remove`',
   '-# Someone handed the {0} role in server settings shows up here once they use a command':
     '-# Si alguien recibe el rol {0} en los ajustes del servidor, aparece aquí cuando use un comando',
-  '**Samatracker** · [Player lookup, recent results and Slippi ranks](https://samatracker.vercel.app)':
-    '**Samatracker** · [Búsqueda de jugadores, resultados recientes y rangos de Slippi](https://samatracker.vercel.app)',
   '**Monday Night SmashBall** · [Data analysis](https://monday-night-smashball.vercel.app)':
     '**Monday Night SmashBall** · [Análisis de datos](https://monday-night-smashball.vercel.app)',
   '**University at Buffalo Smash** · [History and data analysis](https://ub-smash.vercel.app)':

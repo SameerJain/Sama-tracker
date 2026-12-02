@@ -6,7 +6,7 @@ export function openLinksInNewTabs(root = document) {
   const update = (link) => {
     const href = link.getAttribute('href').trim();
     // only links off our own sites get a new tab. a relative link is this site, and the series
-    // pages and samatracker all live on vercel.app, so moving between them stays in the tab
+    // pages all live on vercel.app, so moving between them stays in the tab
     const host = /^https?:\/\/([^/?#]+)/i.exec(href)?.[1].toLowerCase();
     if (!host || host.endsWith('.vercel.app')) return;
     link.setAttribute('target', '_blank');

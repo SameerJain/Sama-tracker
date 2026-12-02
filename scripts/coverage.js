@@ -10,7 +10,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const BASELINE = 'test/coverage-baseline.json';
-// made by a build or not code. web/lib is the bot's own code, copied in, and counted where it lives
+// made by a build or not code
 const NOT_SOURCE = new Set(['lib', 'data', 'images', 'assets', 'node_modules', 'char-icons']);
 const STEPS = [[process.execPath, ['scripts/check.js']], [process.execPath, ['series/build-all.mjs']], [process.execPath, ['--test']]];
 
@@ -53,7 +53,7 @@ export function sourceFiles(root) {
     });
   };
   const series = JSON.parse(readFileSync(path.join(root, 'series/series.json'), 'utf8'));
-  return [...['src', 'series', 'web', 'scripts'].flatMap(walk), ...Object.values(series).map((each) => each.build)].sort();
+  return [...['src', 'series', 'scripts'].flatMap(walk), ...Object.values(series).map((each) => each.build)].sort();
 }
 
 // one record per file per process, from a folder NODE_V8_COVERAGE wrote. a module imported with a query is the same file

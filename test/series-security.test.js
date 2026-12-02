@@ -6,7 +6,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { ANALYTICS_TAGS, clientModal, csv, scriptJson, TRUSTED } from '../series/shared/page.mjs';
 import { OUTSIDE } from '../series/shared/player-map.mjs';
-import { HUB_HEADER_POLICY, IMAGES_POLICY, SERIES_HEADER_POLICY, inlineScriptHashes, pagePolicy, withPolicy, writeDeployFiles } from '../series/shared/security.mjs';
+import { IMAGES_POLICY, SERIES_HEADER_POLICY, inlineScriptHashes, pagePolicy, withPolicy, writeDeployFiles } from '../series/shared/security.mjs';
 
 const REG = JSON.parse(readFileSync('series/series.json', 'utf8'));
 const sha = (text) => `'sha256-${createHash('sha256').update(text).digest('base64')}'`;
@@ -135,8 +135,6 @@ test('the deploy files carry the headers and keep the build script and tokens of
     assert.equal(images.headers[0].value, IMAGES_POLICY);
     const ignored = readFileSync(path.join(dir, '.vercelignore'), 'utf8').split('\n');
     for (const name of ['build.mjs', '.env*']) assert.ok(ignored.includes(name), name);
-    writeDeployFiles(dir, HUB_HEADER_POLICY);
-    assert.equal(JSON.parse(readFileSync(path.join(dir, 'vercel.json'), 'utf8')).headers.length, 1);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -145,22 +143,6 @@ test('the deploy files carry the headers and keep the build script and tokens of
 test('nothing on a chart SVG can run', () => {
   assert.ok(IMAGES_POLICY.startsWith("default-src 'none'"));
   assert.doesNotMatch(IMAGES_POLICY, /script-src/);
-});
-
-test('the hub runs only its own files and asks only Slippi', () => {
-  assert.equal(directive(HUB_HEADER_POLICY, 'script-src'), "script-src 'self'");
-  assert.equal(directive(HUB_HEADER_POLICY, 'style-src'), "style-src 'self'");
-  assert.equal(directive(HUB_HEADER_POLICY, 'connect-src'), "connect-src 'self' https://internal.slippi.gg");
-  assert.ok(HUB_HEADER_POLICY.includes("frame-ancestors 'none'"));
-  assert.doesNotMatch(HUB_HEADER_POLICY, /unsafe/);
-});
-
-test('the hub has nothing its policy would block', () => {
-  for (const file of ['web/index.html', 'web/app.js']) {
-    const text = readFileSync(file, 'utf8');
-    assert.doesNotMatch(text, /\sstyle="|<style|\son[a-z]+="/, file);
-  }
-  assert.doesNotMatch(readFileSync('web/index.html', 'utf8'), /<script(?![^>]*\bsrc=)/);
 });
 
 const builtPages = Object.values(REG).flatMap(({ outDir }) => readdirSync(outDir).filter((name) => name.endsWith('.html')).map((name) => path.join(outDir, name)));
@@ -207,13 +189,6 @@ test('every page of both series has analytics, reporting only to its own site', 
   }
 });
 
-test('the hub has analytics too, with its queue in a file since its policy allows no inline script', () => {
-  assert.ok(readFileSync('web/index.html', 'utf8').includes(ANALYTICS_TAG));
-  // its own files and its own address are already allowed, so nothing about the policy had to loosen
-  assert.equal(directive(HUB_HEADER_POLICY, 'script-src'), "script-src 'self'");
-  assert.ok(directive(HUB_HEADER_POLICY, 'connect-src').split(' ').includes("'self'"));
-});
-
 for (const file of builtPages) {
   test(`${file} carries a policy that fits it`, () => {
     const html = readFileSync(file, 'utf8');
@@ -233,7 +208,7 @@ for (const file of builtPages) {
   });
 }
 
-for (const outDir of [...Object.values(REG).map((cfg) => cfg.outDir), 'web']) {
+for (const outDir of Object.values(REG).map((cfg) => cfg.outDir)) {
   test(`${outDir} deploys with its headers`, () => {
     const { headers } = JSON.parse(readFileSync(path.join(outDir, 'vercel.json'), 'utf8'));
     const policy = headers[0].headers.find(({ key }) => key === 'Content-Security-Policy').value;

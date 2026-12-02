@@ -175,19 +175,12 @@ const nthRule = (cls, rule) => Array.from({ length: 16 }, (_, i) => `.${cls}-${i
 
 // every viewer links every other viewer, generated from the registry so a new
 // series only needs its series.json entry (plus its url) to join the switcher
-export function seriesSwitcher(current, registry, hub) {
+export function seriesSwitcher(current, registry) {
   const links = Object.entries(registry).map(([slug, reg]) => {
     const label = esc(reg.switchLabel ?? reg.short ?? reg.name ?? slug);
     if (slug === current) return `<span class="pill u">${label}</span>`;
     return `<a class="series-link" href="${esc(reg.url || `../${reg.outDir}/index.html`)}">${label}</a>`;
   });
-  if (hub) {
-    const label = esc(hub.short ?? hub.title ?? 'Hub');
-    const href = hub.url || (hub.outDir ? `../${hub.outDir}/index.html` : null);
-    if (href && current === '__hub__') links.push(`<span class="pill s">${label}</span>`);
-    else if (href && hub.linked === false) { /* hidden from series pages */ }
-    else if (href) links.push(`<a class="series-link hub-link" href="${esc(href)}">${label}</a>`);
-  }
   return `<p class="series-switch">More: ${links.join(' · ')}</p>`;
 }
 

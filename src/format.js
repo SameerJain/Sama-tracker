@@ -1,5 +1,5 @@
-// numbers and records the way the bot writes them. nothing here imports anything, so the web hub and the series
-// pages load this same file, see web/build.mjs
+// numbers and records the way the bot writes them. nothing here imports anything, so the series
+// pages load this same file
 
 // double elim placements: 1, 2, 3, 4, 5, 7, 9, 13, 17, 25...
 const PLACEMENTS = [1, 2];

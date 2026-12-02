@@ -16,7 +16,7 @@ import { count, ordinal, tiedNames, topOf, topWithTies } from '../../src/format.
 import { retrying } from './files.mjs';
 import { ANALYTICS_TAGS, CSS, CSS_EXTRA, esc, scriptJson, TRUSTED, dstr, trunc, csv, pill, fold, card, scrollTable, seriesSwitcher, filterInput, coverageNote, charHead, aboutCount, PLAYER_COUNT_NOTE, CLIENT_JS_SORT, CLIENT_JS_UI, CLIENT_JS_NAV, MODAL_HTML, clientModal, nextEventCard } from './page.mjs';
 import { IMAGES_POLICY, SERIES_HEADER_POLICY, withPolicy, writeDeployFiles } from './security.mjs';
-import { VIEWER, HUB, BOTH_SERIES } from '../configs.mjs';
+import { VIEWER, BOTH_SERIES } from '../configs.mjs';
 import { MAIN_BRACKET_RE } from './nights.mjs';
 import { loadPlayerIdentities } from './players.mjs';
 import { characterPicker } from './character-picker.mjs';
@@ -899,7 +899,7 @@ export function buildSite(slug, { root = ROOT, countOffweeks = true, offweeksOnl
   const miscRows = nasbOnly ? miscBrackets([...['', 'pre-rebrand/', 'one-offs/'].flatMap((dir) => readJson(dir + 'tournaments-events.json', [])), ...readJson('misc-tournaments.json', [])], nasbResults) : [];
   const nasb = nasbOnly ? nasbStats(miscRows, nasbResults, foldId) : null;
   const allSeries = JSON.parse(readFileSync(path.join(root, 'series', 'series.json'), 'utf8'));
-  const switcher = seriesSwitcher(slug, allSeries, HUB);
+  const switcher = seriesSwitcher(slug, allSeries);
   const cards = [];
   const add = (id, label, html) => cards.push({ id, label, html });
   // the source, what this view includes and who ran it

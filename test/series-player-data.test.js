@@ -5,7 +5,6 @@ import path from 'node:path';
 import test from 'node:test';
 import { loadSeriesPlayers } from '../series/shared/player-data.mjs';
 import { headToHead, headToHeadSets } from '../series/shared/compute.mjs';
-import { hubBundle } from '../web/build.mjs';
 
 const at = (date) => Date.parse(date) / 1000;
 const person = (id, tag) => ({ id, tag });
@@ -265,56 +264,6 @@ test('off-week sets get their event path from the standings, since those tournam
   assert.deepEqual(eventSlugs, { 10: ['tournament/club-1/event/singles', 1], 20: ['tournament/club-2/event/singles', 2] });
 });
 
-test('the hub\'s head-to-head sources link each set under its event', (t) => {
-  const { dir, write } = fixture(t);
-  const night = tournament(1, at('2026-01-07T23:00:00Z'));
-  const a = person(1, 'A'), b = person(2, 'B');
-  write('tournaments.json', [night]);
-  write('standings.json', [{ ...result(night, 10, 'Ultimate Singles', [a, b]), eventSlug: 'tournament/club-1/event/singles' }]);
-  write('attendance-ultimate.json', [{ tournamentId: 1, eventId: 10, entrants: [entrant(1, 'A'), entrant(2, 'B')] }]);
-  write('chars-by-event.jsonl', [chars(night, 10, 'Ultimate Singles', a, b)]);
-  const bundle = hubBundle([{ slug: 'club', reg: { name: 'Club' }, data: loadSeriesPlayers(dir) }]);
-  assert.deepEqual(bundle.h2hSources['1|2'], [['set-10', 10]]);
-  assert.deepEqual(bundle.eventSlugs[10], ['tournament/club-1/event/singles', 1]);
-});
-
-test('the hub\'s both-series rows carry the id their source lists open by', (t) => {
-  const load = (slug) => {
-    const { dir, write } = fixture(t);
-    const night = tournament(slug === 'one' ? 1 : 2, at('2026-01-07T23:00:00Z'));
-    write('tournaments.json', [night]);
-    write('attendance-ultimate.json', [{ tournamentId: night.id, eventId: 10, entrants: [entrant(1, 'A')] }]);
-    return { slug, reg: { name: slug }, data: loadSeriesPlayers(dir) };
-  };
-  assert.deepEqual(hubBundle([load('one'), load('two')]).bothSeries, [{ id: '1', tag: 'A', totalEvents: 2, totalWins: 0 }]);
-});
-
-test('hub membership keeps the original tournament while attendance merges the New York evening', (t) => {
-  const { dir, write } = fixture(t);
-  const first = tournament(1, at('2026-01-07T23:00:00Z'));
-  const second = tournament(2, at('2026-01-08T01:00:00Z'));
-  write('tournaments.json', [first, second]);
-  write('attendance-ultimate.json', [
-    { tournamentId: 1, eventId: 10, entrants: [entrant(1, 'A only'), entrant(900, 'Old shared')] },
-    { tournamentId: 2, eventId: 20, entrants: [entrant(2, 'B only'), entrant(100, 'Shared')] },
-  ]);
-  write('attendance-melee.json', [{ tournamentId: 2, eventId: 21, entrants: [entrant(3, 'B melee only')] }]);
-  const folded = new Map([['900', '100']]);
-  const data = loadSeriesPlayers(dir, { folded });
-  assert.equal(data.entrantRows.length, 1);
-  assert.ok(data.attendance.every((p) => p.eventsEntered === 1));
-  assert.deepEqual(data.tournamentRows.map((r) => [r.tournamentId, r.entrants.length]), [[1, 2], [2, 2], [2, 1]]);
-  assert.equal(data.tournamentRows[0].entrants[1].players[0].id, '100');
-  const bundle = hubBundle([{ slug: 'club', reg: { name: 'Club' }, data }], { folded });
-  const p = (id) => bundle.players.find((p) => p.id === id);
-  assert.deepEqual(p('1').tids, ['1']);
-  assert.deepEqual(p('2').tids, ['2']);
-  assert.deepEqual(p('3').tids, ['2']);
-  assert.deepEqual(p('100').tids, ['1', '2']);
-  assert.equal(p('100').totalEvents, 1);
-  assert.deepEqual(new Set(p('100').aliases), new Set(['Old shared', 'Shared']));
-});
-
 test('doubles attendance and canonical aliases survive without individual wins or character stats', (t) => {
   const { dir, write } = fixture(t);
   const night = tournament(1, at('2026-01-07T23:00:00Z'));
@@ -358,19 +307,3 @@ test('doubles evidence in event entrants or set sides excludes otherwise singles
   assert.equal(data.attendance.length, 2);
 });
 
-test('fifth and seventh finishes reach the hub as top 8s without becoming wins', (t) => {
-  const { dir, write } = fixture(t);
-  const night = tournament(1, at('2026-01-07T23:00:00Z'));
-  const row = result(night, 10, 'Ultimate Singles', [person(1, 'Winner'), person(2, 'Fifth'), person(3, 'Seventh')]);
-  row.standings[1].placement = 5;
-  row.standings[2].placement = 7;
-  write('tournaments.json', [night]);
-  write('standings.json', [row]);
-  write('attendance-ultimate.json', [{ tournamentId: 1, eventId: 10, entrants: row.standings }]);
-  const data = loadSeriesPlayers(dir);
-  const bundle = hubBundle([{ slug: 'club', reg: { name: 'Club' }, data }]);
-  assert.deepEqual(bundle.players.map((p) => [p.id, p.totalWins, p.totalTop8, p.fifths, p.sevenths]), [
-    ['1', 1, 1, 0, 0], ['2', 0, 1, 1, 0], ['3', 0, 1, 0, 1],
-  ]);
-  assert.deepEqual(bundle.series[0].topWinners.map((p) => p.top8), [1, 1, 1]);
-});

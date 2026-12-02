@@ -11,7 +11,7 @@ const tempDir = () => mkdtempSync(path.join(tmpdir(), 'series-preview-test-'));
 const tags = (overrides = {}) => previewTags({ title: 'UB Smash: 186 events since 2019', description: '186 events.', siteName: 'University at Buffalo Smash', siteUrl: 'https://ub-smash.vercel.app', file: 'index.html', version: '186', ...overrides });
 
 test('while link previews are off, no page has anything for a shared link to show but its title', { skip: LINK_PREVIEWS }, () => {
-  for (const dir of ['monday-night-smashball', 'ub-smash-royale', 'web']) {
+  for (const dir of ['monday-night-smashball', 'ub-smash-royale']) {
     const pages = readdirSync(dir).filter((file) => file.endsWith('.html'));
     assert.ok(pages.length > 0, dir);
     for (const file of pages) {
@@ -26,7 +26,7 @@ test('while link previews are off, no page has anything for a shared link to sho
 
 // a link pasted in Discord shows the page's title, its words and a picture of its numbers
 test('while link previews are on, every page has its tags and the picture they point at is there', { skip: !LINK_PREVIEWS }, () => {
-  for (const dir of ['monday-night-smashball', 'ub-smash-royale', 'web']) {
+  for (const dir of ['monday-night-smashball', 'ub-smash-royale']) {
     const pages = readdirSync(dir).filter((file) => file.endsWith('.html'));
     assert.ok(pages.length > 0, dir);
     for (const file of pages) {

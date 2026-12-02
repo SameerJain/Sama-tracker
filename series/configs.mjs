@@ -429,15 +429,3 @@ node ub-smash-royale/build.mjs
 
 // how the both-series card names the two, the same way round on each series' page
 export const BOTH_SERIES = 'University at Buffalo Smash and Monday Night SmashBall (Buffalo\'s current local tournament not affiliated with UB)';
-
-// the third link in every series switcher: Samatracker, a static page with
-// both series plus web versions of the bot's lookup commands. url is its
-// Vercel address; empty means the switcher links at the hub relatively
-// (works for local double-click viewing). linked: false hides it from the series pages while the hub stays private
-export const HUB = {
-  title: 'Samatracker',
-  short: 'Samatracker',
-  url: 'https://samatracker.vercel.app',
-  outDir: 'web',
-  linked: false,
-};

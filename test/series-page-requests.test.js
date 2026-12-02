@@ -4,21 +4,9 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { characterCoverage, firstTournamentWins } from '../series/shared/compute.mjs';
 import { coverageNote } from '../series/shared/page.mjs';
 import { loadPlayerAliases } from '../series/shared/players.mjs';
-import { HUB } from '../series/configs.mjs';
 
 const html = (name) => readFileSync(name, 'utf8');
 
-test('with the hub\'s link off, no series page links to it or names it in the switcher', () => {
-  if (HUB.linked !== false) return;
-  const registry = JSON.parse(readFileSync('series/series.json', 'utf8'));
-  for (const { outDir } of Object.values(registry)) {
-    for (const name of readdirSync(outDir).filter((file) => file.endsWith('.html'))) {
-      const page = html(`${outDir}/${name}`);
-      assert.ok(!page.includes(HUB.url), `${outDir}/${name} links to the hub`);
-      assert.ok(!page.match(/<p class="series-switch">.*?<\/p>/)[0].includes(HUB.short), `${outDir}/${name} still names the hub`);
-    }
-  }
-});
 // a built page's popups, with each list's link numbers put back as the links
 const popups = (page) => {
   const table = JSON.parse(page.match(/const WINLINKS = (.*?);\n/)[1]);
@@ -329,9 +317,6 @@ test('nothing behind a popup scrolls, and its own list stops at its end', () => 
   assert.match(page, /#winmodal>div\{overscroll-behavior:contain/);
   assert.match(page, /classList\.add\('popup-open'\)/);
   assert.match(page, /classList\.remove\('popup-open'\)/);
-  const hub = html('web/styles.css');
-  assert.match(hub, /html:has\(dialog\[open\]\)\{overflow:hidden\}/);
-  assert.match(hub, /dialog\{overscroll-behavior:contain\}/);
 });
 
 test('the winners table ends at the most used character', () => {
@@ -366,8 +351,6 @@ test('set links go under the event path, since start.gg sends a bare set link to
       assert.ok(s.id, `${file}: ${s.n}`);
     }
   }
-  assert.doesNotMatch(html('web/app.js'), /start\.gg\/set\//);
-  assert.doesNotMatch(html('web/data/buffalo.json'), /start\.gg\/set\//);
 });
 
 test('no download or popup carries a tier, a podium or a title field', () => {
