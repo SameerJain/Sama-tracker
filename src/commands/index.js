@@ -6,6 +6,7 @@ import { forGuild, guildLocal, isMultiGuild, postsChannelId, state } from '../st
 import { deployedAt, health } from '../tracker.js';
 import { funCommands, post } from '../fun/index.js';
 import { verifiedCaller } from '../accounts.js';
+import { askSamAi } from '../samai.js';
 import { trackAdd, trackRemove, trackCleanup, link, unlink, profile, upcoming, recent, run } from './players.js';
 import {
   progress, scout, headToHead, stats, doubles, characters, predict, memberHeadToHead, memberScout, reports, NOT_LINKED,
@@ -113,6 +114,7 @@ const handlers = new Map([
   ['registered', registered],
   ['reg_warn', regWarn],
   ['view_pfp', viewPfp],
+  ['samai', samAi],
   [MEMBER_H2H, memberHeadToHead],
   [MEMBER_SCOUT, memberScout],
   ...Object.values(funCommands).map((fun) => [fun.name, (interaction) => post(interaction, fun)]),
@@ -428,6 +430,12 @@ function status(interaction) {
     startggDownSince: startgg.startggDownSince(),
   };
   return interaction.reply({ embeds: [embeds.status(info)], allowedMentions: { parse: [] } });
+}
+
+async function samAi(interaction) {
+  const prompt = interaction.options.getString('prompt', true);
+  await interaction.deferReply();
+  await sendEmbeds(interaction, embeds.samAi(prompt, await askSamAi(prompt, interaction.id)));
 }
 
 // just the picture, as big as discord has it

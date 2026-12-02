@@ -1,6 +1,7 @@
 import { escapeMarkdown } from 'discord.js';
 import { startggUrl } from '../startgg.js';
 import { postsOn } from '../message-settings.js';
+import { SAM_AI } from '../samai.js';
 import { colors, FOOTER, baseEmbed, shortSchedule, withLines, withSections, playerLink, count, t } from './shared.js';
 import { locationText } from './tournaments.js';
 
@@ -211,6 +212,12 @@ export function funImage(title, image, page, name, source = 'Wikimedia Commons')
     .setImage(image);
 }
 
+// /samai: the question quoted on top and sam.ai's answer under it, with sam.ai's own picture
+export function samAi(prompt, answer) {
+  const card = baseEmbed(colors.samai, `${FOOTER} · sam.ai`).setTitle('sam.ai').setURL(SAM_AI).setThumbnail(`${SAM_AI}/pfp.jpg`);
+  return withLines(card, [`> ${prompt}`, '', ...answer.split('\n')]);
+}
+
 // the short card /help sends by default. one card, since it fits, with verbose:True for the full list
 function shortHelp() {
   const lines = [
@@ -239,7 +246,7 @@ function shortHelp() {
     t('**More**'),
     t('`/slippi leaderboard` netplay ranks · `/matchmaking role game:` get game pings · `/matchmaking search game:` find games'),
     t('`/data` Samatracker and both series data pages · `/t-o settings` what posts here · `/status` uptime and last checks'),
-    t('-# `/socials` saved links · `/profile` start.gg profiles · `/view_pfp` my picture · `/64` `/melee` `/brawl` `/sm4sh` `/ult` `/pplus` `/bills` for fun'),
+    t('-# `/socials` saved links · `/profile` start.gg profiles · `/view_pfp` my picture · `/samai` ask sam.ai · `/64` `/melee` `/brawl` `/sm4sh` `/ult` `/pplus` `/bills` for fun'),
   ];
   return [baseEmbed(colors.brand).setTitle(t('Sama-tracker')).setDescription(lines.join('\n'))];
 }
@@ -352,6 +359,7 @@ export function help(verbose = false) {
       t('`/ult` an Ultimate player who hates Ultimate'),
       t('`/pplus` a Project+ player who wants you on netplay'),
       t('`/bills` Live pro-Bills photos and official Bills GIFs. Never sends the same image twice in a row'),
+      t('`/samai` ask sam.ai, Samatron\'s AI, one question. It doesn\'t remember past ones, so each starts fresh. Answers in Spanish on a Spanish server'),
       t('`/view_pfp` my profile picture, full size'),
       t('-# `/t-o settings bills:True` posts Bills final scores here after each game, green for a win and red for a loss'),
     ],

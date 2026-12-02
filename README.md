@@ -219,6 +219,8 @@ The data pages and Samatracker merge accounts the same way, so someone with two 
 
 `/t-o settings bills:True` posts the Bills final score here within 15 minutes of each game ending, with the other team's logo, green for a win and red for a loss. Scores come from ESPN's public scoreboard, with quarters and yards. Off by default. It needs no AI or API keys.
 
+`/samai prompt:<question>` asks [sam.ai](https://sam-ai-olive.vercel.app), Samatron's AI chat, one question and posts its answer under the question. It's one message, not a conversation, so sam.ai doesn't see earlier questions. Answers can end with a few web sources. A question can be up to 4,000 characters, the most sam.ai reads, and the bot waits up to 2 minutes for the answer. sam.ai keeps a log of the questions it gets. On a Spanish server, Claude Haiku rewrites the answer in Spanish in the same voice when `ANTHROPIC_API_KEY` is set. Without the key, or if the rewrite fails, the answer stays in English.
+
 `/view_pfp` posts the bot's profile picture at full size, the meme image its avatar comes from.
 
 ## Automatic posts
@@ -331,7 +333,7 @@ You need Node.js 22.9 or newer, a Discord bot and a start.gg API token.
 | `GUILD_ID` | Single-server, or switching to multi-server | The server. Single-server commands register here. With `MULTI_GUILD=true` it's only used to move this server's track list and settings into its own entry, so keep it set when switching a single-server bot over, and leave it out of a new multi-server copy. |
 | `CHANNEL_ID` | Single-server, or switching to multi-server | The initial bot channel for replies and automatic posts. A TO can replace it with `/t-o settings channel:` in either mode. |
 | `MULTI_GUILD` | No | Set to `true` to serve every server the bot is invited to, each with its own track list, settings and `/t-o settings channel` posts channel. Its commands only work in servers, not in a DM with the bot. Off by default. Switching either way clears the other mode's commands at startup, so none show twice. |
-| `ANTHROPIC_API_KEY` | No | Claude Haiku writes the fun command posts. |
+| `ANTHROPIC_API_KEY` | No | Claude Haiku writes the fun command posts, and rewrites `/samai` answers in Spanish on Spanish servers. |
 | `YOUTUBE_API_KEY` | No | YouTube videos for fun posts. Enable YouTube Data API v3 in a Google Cloud project and create an API key. OAuth isn't needed. |
 | `STATE_DIR` | No | Where `state.json` lives. See [Hosting](#hosting). |
 
@@ -384,7 +386,7 @@ Your commands take turns with start.gg one at a time. A command sent while your 
 
 A public report that finishes more than a minute after you ran it goes out as a new message that pings you, and the loading reply is removed. Private answers, like `/scout`, stay private and don't ping.
 
-A command that fails says whose side it failed on: start.gg not answering, start.gg having trouble or limiting the bot, start.gg turning down the bot's token, Slippi, Discord missing a permission, or a bug in the bot itself. The details go in the bot's logs. A start.gg request that times out or gets a 5xx error is tried twice more before that.
+A command that fails says whose side it failed on: start.gg not answering, start.gg having trouble or limiting the bot, start.gg turning down the bot's token, Slippi, sam.ai, Discord missing a permission, or a bug in the bot itself. The details go in the bot's logs. A start.gg request that times out or gets a 5xx error is tried twice more before that.
 
 ### When something is down
 

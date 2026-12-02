@@ -42,6 +42,7 @@ export const colors = {
   brawl: 0x92400e, // dark bronze, so it never reads as the results yellow
   pplus: 0x14b8a6,
   bills: 0x00338d,
+  samai: 0x0b4a6b, // sam.ai's own navy, for /samai
 };
 
 // how many of each a card lists

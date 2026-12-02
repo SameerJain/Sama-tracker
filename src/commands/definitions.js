@@ -436,6 +436,12 @@ const commands = [
     ],
   },
   ...Object.values(funCommands).map((fun) => ({ name: fun.name, description: fun.description ?? fun.line })),
+  {
+    name: 'samai',
+    description: 'Ask sam.ai, Samatron\'s AI, one question. It doesn\'t remember past ones',
+    // the most sam.ai reads of a message
+    options: [{ type: Option.String, name: 'prompt', description: 'What to ask sam.ai', required: true, max_length: 4000 }],
+  },
   { name: 'view_pfp', description: 'My profile picture, full size' },
   // these don't count toward the 100, discord allows 5 more of them
   { type: ApplicationCommandType.User, name: MEMBER_H2H },
