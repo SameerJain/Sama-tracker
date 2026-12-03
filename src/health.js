@@ -1,4 +1,5 @@
 import http from 'node:http';
+import { handleMaster } from './master.js';
 
 // railway hits this before switching traffic to a new deploy, so it only answers
 // 200 once the bot is logged in and tracking. anything else is still starting or stopping
@@ -19,7 +20,7 @@ export function healthPort(env = process.env) {
 
 export function startHealth(port = healthPort()) {
   if (server) return server;
-  const created = http.createServer((req, res) => {
+  const created = http.createServer(async (req, res) => {
     // not new URL(): a path like //[ makes it throw, and a throw in here takes the whole bot down. this port is
     // public on railway, so anyone could send one
     const path = (req.url ?? '').split('?')[0];
@@ -29,6 +30,7 @@ export function startHealth(port = healthPort()) {
       res.end(JSON.stringify({ status: ready ? 'ok' : 'starting' }));
       return;
     }
+    if (await handleMaster(req, res).catch(() => false)) return;
     res.writeHead(404, { 'content-type': 'application/json' });
     res.end(JSON.stringify({ status: 'not found' }));
   });
