@@ -1,0 +1,374 @@
+import { guildLocal, isMultiGuild, state, save } from './store.js';
+import { MESSAGE_TYPES, THREAD_MODES, TOURNAMENT_POSTS, messageSettings } from './message-settings.js';
+import { getPlayer, getRegistration } from './startgg.js';
+import { checkDmReminders, checkRegReminders, checkTournaments, newTracked, trackTournament } from './tracker.js';
+import { secondsNow } from './tracker/shared.js';
+
+// closed master web view. same pattern as sam.ai's admin page: one password kept in the env,
+// sent as Authorization: Bearer, checked on every API call. the page itself holds no data.
+export const masterKey = (env = process.env) => env.MASTER_KEY ?? env.ADMIN_SECRET ?? '';
+
+export function masterAuthorized(req, env = process.env) {
+  const key = masterKey(env);
+  if (!key) return false;
+  return (req.headers?.authorization ?? '') === `Bearer ${key}`;
+}
+
+// read-only snapshot of one server. inside the guild so the state proxy reads that server's copy.
+// structuredClone so the page can't hold (or change) the live objects
+function readSnapshot() {
+  return structuredClone({
+    channelId: state.channelId,
+    settings: messageSettings(),
+    players: state.players,
+    links: state.links,
+    slippi: state.slippi,
+    tournaments: state.tournaments,
+    pings: {
+      calls: state.callPings,
+      next: state.nextPings,
+      streams: state.streamPings,
+      registration: state.regPings,
+      dm_registration: state.regDmPings,
+      dm_start: state.startDmPings,
+    },
+    toRole: state.toRole,
+    socials: state.socials,
+    threads: state.threads,
+    discordEvents: state.discordEvents,
+    buttons: state.buttons,
+    nextPosts: state.nextPosts,
+    resultPosts: state.resultPosts,
+    callPosts: state.callPosts,
+    deploy: state.deploy,
+  });
+}
+
+function withGuild(guildId, fn) {
+  if (isMultiGuild() && guildId) return guildLocal.run(guildId, fn);
+  return fn();
+}
+
+export function masterGuilds() {
+  return Object.keys(state.guilds);
+}
+
+export function masterSnapshot(guildId) {
+  const guilds = masterGuilds();
+  const current = guildId ?? guilds[0] ?? null;
+  const data = withGuild(current, readSnapshot);
+  return { guilds, current, multi: isMultiGuild(), ...data };
+}
+
+// start.gg/user/f64a83c8 or just f64a83c8
+const profileSlug = (input) => input.match(/user\/([\w-]+)/)?.[1] ?? input.trim();
+
+// start.gg/tournament/genesis-x/details, a short link like start.gg/genesis, or just the slug
+const tournamentSlug = (input) => {
+  const path = input.replace(/^(https?:\/\/)?(www\.)?(start|smash)\.gg\//, '');
+  return path.match(/tournament\/([\w-]+)/)?.[1] ?? path.split(/[/?#]/)[0];
+};
+
+const PING_LISTS = {
+  calls: 'callPings', next: 'nextPings', streams: 'streamPings',
+  registration: 'regPings', dm_registration: 'regDmPings', dm_start: 'startDmPings',
+};
+
+// every write the page can do. params come from JSON, so validate shapes, not discord permissions:
+// whoever has the master key is the owner
+export async function masterAction(guildId, action, params = {}) {
+  return withGuild(guildId ?? masterGuilds()[0], async () => {
+    if (action === 'settings') return settingsAction(params.changes ?? {});
+    if (action === 'track.add') return trackAddAction(params.profile);
+    if (action === 'track.remove') return trackRemoveAction(params.userId);
+    if (action === 'track.posts') return trackPostsAction(params.player, params.sets, params.stream);
+    if (action === 'notify') return notifyAction(params.discordId, params.ping, params.on);
+    if (action === 'tournament.add') return tournamentAddAction(params.tournament);
+    if (action === 'tournament.remove') return tournamentRemoveAction(params.id);
+    if (action === 'tournament.posts') return tournamentPostsAction(params.id, params.changes ?? {});
+    if (action === 'check') return checkAction(params.name);
+    return { error: `unknown action ${action}` };
+  });
+}
+
+function settingsAction(changes) {
+  const saved = {};
+  for (const [key, value] of Object.entries(changes)) {
+    if (Object.hasOwn(MESSAGE_TYPES, key) && typeof value === 'boolean') saved[key] = value;
+    else if (key === 'setColors' && typeof value === 'boolean') saved[key] = value;
+    else if (key === 'threads' && Object.hasOwn(THREAD_MODES, value)) saved[key] = value;
+    else if (key === 'eventLength' && Number.isInteger(value) && value >= 2 && value <= 12) saved[key] = value;
+    else if (key === 'recapDay' && Number.isInteger(value) && value >= 0 && value <= 6) saved[key] = value;
+    else if (key === 'recapTime' && /^([01]\d|2[0-3]):[0-5]\d$/.test(value)) saved[key] = value;
+    else if (key === 'timezone' && typeof value === 'string') {
+      try {
+        saved.timezone = new Intl.DateTimeFormat('en-US', { timeZone: value }).resolvedOptions().timeZone;
+      } catch { /* unknown zone, skip */ }
+    } else if (key === 'language' && (value === 'en' || value === 'es')) saved[key] = value;
+    else if (key === 'channelId' && typeof value === 'string' && value) saved.channelId = value;
+  }
+  const previous = messageSettings();
+  const now = secondsNow();
+  const reenabled = Object.keys(MESSAGE_TYPES).filter((type) => saved[type] && !previous[type]);
+  if (reenabled.length) saved.enabledAt = { ...previous.enabledAt, ...Object.fromEntries(reenabled.map((type) => [type, now])) };
+  if (['recapDay', 'recapTime', 'timezone'].some((key) => saved[key] !== undefined && saved[key] !== previous[key])) saved.recapChangedAt = now;
+  if (saved.channelId) state.channelId = saved.channelId;
+  delete saved.channelId;
+  state.messages = { ...state.messages, ...saved };
+  save();
+  return { ok: true, settings: messageSettings() };
+}
+
+async function trackAddAction(profile) {
+  if (!profile || typeof profile !== 'string') return { error: 'paste a start.gg profile link or ID' };
+  const player = await getPlayer(profileSlug(profile));
+  if (!player) return { error: `couldn't find a start.gg player for ${profile.slice(0, 100)}` };
+  if (state.players[player.userId]) return { ok: true, already: true, player: state.players[player.userId] };
+  state.players[player.userId] = newTracked(player);
+  save();
+  return { ok: true, player: state.players[player.userId] };
+}
+
+function trackRemoveAction(userId) {
+  const player = state.players[String(userId)];
+  if (!player) return { error: 'they aren\'t tracked anymore' };
+  delete state.players[String(userId)];
+  save();
+  return { ok: true, tag: player.tag };
+}
+
+function trackPostsAction(player, sets, stream) {
+  const apply = (entry) => {
+    if (sets === 'on' || sets === 'off') {
+      if (sets === 'on' && entry.setResults === false) entry.setResultsOnAt = secondsNow();
+      entry.setResults = sets === 'on';
+    }
+    if (stream === 'on' || stream === 'off') entry.streamAlerts = stream === 'on';
+  };
+  if (player === 'all') {
+    for (const entry of Object.values(state.players)) apply(entry);
+  } else {
+    const entry = state.players[String(player)];
+    if (!entry) return { error: 'they aren\'t tracked anymore' };
+    apply(entry);
+  }
+  save();
+  return { ok: true };
+}
+
+function notifyAction(discordId, ping, on) {
+  const list = PING_LISTS[ping];
+  if (!discordId || !list || typeof on !== 'boolean') return { error: 'pick a person, a ping and on or off' };
+  state[list] = state[list].filter((each) => each !== discordId);
+  if (on) state[list].push(discordId);
+  save();
+  return { ok: true };
+}
+
+async function tournamentAddAction(input) {
+  if (!input || typeof input !== 'string') return { error: 'paste a start.gg tournament link' };
+  const found = await getRegistration(tournamentSlug(input));
+  if (!found) return { error: `couldn't find a start.gg tournament for ${input.slice(0, 100)}` };
+  if (state.tournaments[found.id]?.tracked) return { ok: true, already: true, id: found.id };
+  const tournament = state.tournaments[found.id] ??= {
+    id: found.id, name: found.name, slug: found.slug, startAt: found.startAt, endAt: found.endAt,
+    city: found.city, addrState: found.addrState, venueName: found.venueName,
+    venueAddress: found.venueAddress, isOnline: found.isOnline,
+    images: (found.images ?? []).filter((image) => image.type === 'profile').map(({ url }) => ({ url })),
+    entries: [], userIds: [],
+  };
+  trackTournament(tournament, 'manual');
+  save();
+  return { ok: true, id: found.id, name: found.name };
+}
+
+function tournamentRemoveAction(id) {
+  const tournament = state.tournaments[String(id)];
+  if (!tournament?.tracked) return { error: 'it isn\'t tracked anymore' };
+  delete tournament.tracked;
+  delete tournament.reminder;
+  delete tournament.crew;
+  save();
+  return { ok: true, name: tournament.name };
+}
+
+function tournamentPostsAction(id, changes) {
+  const tournament = state.tournaments[String(id)];
+  if (!tournament?.tracked) return { error: 'it isn\'t tracked anymore' };
+  tournament.tracked.posts ??= {};
+  tournament.tracked.onAt ??= {};
+  const now = secondsNow();
+  for (const [kind, value] of Object.entries(changes)) {
+    if (!TOURNAMENT_POSTS.includes(kind)) continue;
+    if (value === 'default') delete tournament.tracked.posts[kind];
+    else if (value === 'on' || value === 'off') {
+      const was = tournament.tracked.posts[kind] ?? 'default';
+      tournament.tracked.posts[kind] = value === 'on';
+      if (value === 'on' && was !== true) tournament.tracked.onAt[kind] = now;
+    }
+  }
+  save();
+  return { ok: true, posts: tournament.tracked.posts };
+}
+
+async function checkAction(name) {
+  if (name === 'tournaments') await checkTournaments();
+  else if (name === 'reminders') await checkRegReminders();
+  else if (name === 'dms') await checkDmReminders();
+  else return { error: 'pick tournaments, reminders or dms' };
+  return { ok: true };
+}
+
+// tiny single-page UI. no build step, no deps: password in, Bearer out, like sam.ai/admin
+export const MASTER_PAGE = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>master</title><meta name="robots" content="noindex,nofollow">
+<style>body{font-family:system-ui,sans-serif;max-width:1000px;margin:0 auto;padding:16px 16px 64px}table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid #ccc;padding:6px 8px;text-align:left;font-size:14px}h2{margin-top:32px;border-top:2px solid #000;padding-top:12px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}input,select,button{padding:8px;font-size:14px}button{cursor:pointer}.off{color:#888}.err{color:crimson}.ok{color:green}</style>
+</head><body><h1>master</h1>
+<div class="row"><input id="pw" type="password" placeholder="master password" style="flex:1"><select id="guild"></select><button id="load">load</button></div>
+<p id="msg"></p>
+<div id="app"></div>
+<script>
+let PW = sessionStorage.getItem('master_pw') || '';
+if (PW) document.getElementById('pw').value = PW;
+const auth = () => ({ Authorization: 'Bearer ' + PW });
+function say(text, bad) { const m = document.getElementById('msg'); m.textContent = text; m.className = bad ? 'err' : 'ok'; }
+async function api(path, body) {
+  const res = await fetch(path, { headers: { ...auth(), ...(body ? { 'Content-Type': 'application/json' } : {}) }, ...(body ? { method: 'POST', body: JSON.stringify(body) } : {}) });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || ('http ' + res.status));
+  return data;
+}
+function box(title, inner) { return '<h2>' + title + '</h2>' + inner; }
+function esc(s) { return String(s ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;'); }
+async function load() {
+  PW = document.getElementById('pw').value;
+  sessionStorage.setItem('master_pw', PW);
+  const guildId = document.getElementById('guild').value || undefined;
+  try {
+    const s = await api('/api/master/snapshot' + (guildId ? '?guildId=' + encodeURIComponent(guildId) : ''));
+    const g = document.getElementById('guild');
+    g.innerHTML = s.guilds.map((id) => '<option value="' + esc(id) + '"' + (id === s.current ? ' selected' : '') + '>' + esc(id) + '</option>').join('') || '<option value="">single server</option>';
+    render(s);
+    say('loaded ' + Object.keys(s.players).length + ' tracked players, ' + Object.values(s.tournaments).filter((t) => t.tracked).length + ' tracked tournaments');
+  } catch (e) { say(e.message, true); }
+}
+function render(s) {
+  const app = document.getElementById('app');
+  const sw = Object.entries(s.settings).filter(([k]) => ['sets', 'streams', 'calls', 'next', 'rollcall', 'results', 'top8', 'registration', 'events', 'slippi', 'recap', 'bills'].includes(k));
+  let h = box('settings', '<div class="row">' + sw.map(([k, v]) => '<label><input type="checkbox" data-set="' + k + '"' + (v ? ' checked' : '') + '> ' + esc(k) + '</label>').join(' ') + '</div>'
+    + '<div class="row"><label>threads <select id="f-threads"><option value="off">off</option><option value="tournament">per tournament</option><option value="event">per event</option></select></label>'
+    + '<label>event hours <input id="f-eventLength" size="3"></label><label>recap <input id="f-recapDay" size="2" placeholder="0-6"> <input id="f-recapTime" size="5" placeholder="21:00"> <input id="f-timezone" size="20" placeholder="America/New_York"></label>'
+    + '<label>lang <select id="f-language"><option value="en">en</option><option value="es">es</option></select></label>'
+    + '<label>set colors <input type="checkbox" id="f-setColors"></label><button id="save-settings">save settings</button></div>'
+    + '<p>channel: ' + esc(s.channelId || 'not set') + '</p>');
+  h += box('tracked players (' + Object.keys(s.players).length + ')', '<div class="row"><input id="add-profile" placeholder="start.gg/user/… or ID" style="flex:1"><button id="add-player">track player</button></div>'
+    + '<table><tr><th>tag</th><th>discord</th><th>sets</th><th>streams</th><th></th></tr>' + Object.values(s.players).map((p) => '<tr><td>' + esc(p.tag) + '</td><td>' + esc(p.discordId || '') + '</td><td>' + (p.setResults === false ? 'off' : 'on') + ' <button data-posts="' + p.userId + '" data-kind="sets">flip</button></td><td>' + (p.streamAlerts === false ? 'off' : 'on') + ' <button data-posts="' + p.userId + '" data-kind="stream">flip</button></td><td><button data-untrack="' + p.userId + '">untrack</button></td></tr>').join('') + '</table>');
+  h += box('tournaments (' + Object.values(s.tournaments).filter((t) => t.tracked).length + ' tracked)', '<div class="row"><input id="add-tournament" placeholder="start.gg/tournament/…" style="flex:1"><button id="add-t">track tournament</button></div>'
+    + '<table><tr><th>name</th><th>start</th><th>posts</th><th></th></tr>' + Object.values(s.tournaments).filter((t) => t.tracked).map((t) => '<tr><td>' + esc(t.name) + '</td><td>' + (t.startAt ? new Date(t.startAt * 1000).toLocaleDateString() : '?') + '</td><td>' + esc(JSON.stringify(t.tracked.posts || {})) + ' <button data-tposts="' + t.id + '">edit</button></td><td><button data-untournament="' + t.id + '">stop</button></td></tr>').join('') + '</table>');
+  h += box('pings', '<div class="row"><input id="ping-who" placeholder="discord id"><select id="ping-kind"><option value="calls">calls</option><option value="next">next</option><option value="streams">streams</option><option value="registration">registration</option><option value="dm_registration">dm_registration</option><option value="dm_start">dm_start</option></select><select id="ping-on"><option value="on">on</option><option value="off">off</option></select><button id="ping-save">set ping</button></div>'
+    + '<p>' + ['calls', 'registration', 'streams', 'next', 'dm_registration', 'dm_start'].map((k) => esc(k) + ': ' + (s.pings[k] || []).length).join(' · ') + '</p>');
+  h += box('checks', '<div class="row"><button data-check="tournaments">run tournament check</button><button data-check="reminders">run reminders</button><button data-check="dms">run 1-hour DMs</button></div><p class="off">same checks the bot runs on its loops</p>');
+  h += box('more', '<p>TO role: ' + esc(s.toRole.id || 'none') + ' · known TOs: ' + s.toRole.members.length + ' · links: ' + Object.keys(s.links).length + ' · slippi: ' + Object.keys(s.slippi).length + ' · socials: ' + s.socials.length + ' · threads: ' + Object.keys(s.threads).length + ' · events: ' + Object.keys(s.discordEvents).length + ' · watched cards: ' + (s.buttons.length + s.nextPosts.length + s.resultPosts.length + s.callPosts.length) + '</p>');
+  app.innerHTML = h;
+  document.getElementById('f-threads').value = s.settings.threads || 'off';
+  document.getElementById('f-eventLength').value = s.settings.eventLength ?? '';
+  document.getElementById('f-recapDay').value = s.settings.recapDay ?? '';
+  document.getElementById('f-recapTime').value = s.settings.recapTime ?? '';
+  document.getElementById('f-timezone').value = s.settings.timezone ?? '';
+  document.getElementById('f-language').value = s.settings.language || 'en';
+  document.getElementById('f-setColors').checked = !!s.settings.setColors;
+  const gid = () => document.getElementById('guild').value || undefined;
+  const act = async (action, params) => { try { const r = await api('/api/master/action', { guildId: gid(), action, params }); say(JSON.stringify(r).slice(0, 200)); load(); } catch (e) { say(e.message, true); } };
+  document.getElementById('save-settings').onclick = () => {
+    const changes = {};
+    document.querySelectorAll('[data-set]').forEach((el) => { changes[el.dataset.set] = el.checked; });
+    changes.threads = document.getElementById('f-threads').value;
+    const el = parseInt(document.getElementById('f-eventLength').value, 10);
+    if (!isNaN(el)) changes.eventLength = el;
+    const day = parseInt(document.getElementById('f-recapDay').value, 10);
+    if (!isNaN(day)) changes.recapDay = day;
+    if (document.getElementById('f-recapTime').value) changes.recapTime = document.getElementById('f-recapTime').value;
+    if (document.getElementById('f-timezone').value) changes.timezone = document.getElementById('f-timezone').value;
+    changes.language = document.getElementById('f-language').value;
+    changes.setColors = document.getElementById('f-setColors').checked;
+    act('settings', { changes });
+  };
+  document.getElementById('add-player').onclick = () => act('track.add', { profile: document.getElementById('add-profile').value });
+  document.getElementById('add-t').onclick = () => act('tournament.add', { tournament: document.getElementById('add-tournament').value });
+  document.getElementById('ping-save').onclick = () => act('notify', { discordId: document.getElementById('ping-who').value, ping: document.getElementById('ping-kind').value, on: document.getElementById('ping-on').value === 'on' });
+  app.querySelectorAll('[data-untrack]').forEach((b) => { b.onclick = () => { if (confirm('untrack?')) act('track.remove', { userId: b.dataset.untrack }); }; });
+  app.querySelectorAll('[data-untournament]').forEach((b) => { b.onclick = () => { if (confirm('stop tracking?')) act('tournament.remove', { id: b.dataset.untournament }); }; });
+  app.querySelectorAll('[data-posts]').forEach((b) => { b.onclick = () => {
+    const cur = b.parentElement.textContent.includes('on');
+    act('track.posts', { player: b.dataset.posts, ...(b.dataset.kind === 'sets' ? { sets: cur ? 'off' : 'on' } : { stream: cur ? 'off' : 'on' }) });
+  }; });
+  app.querySelectorAll('[data-tposts]').forEach((b) => { b.onclick = () => {
+    const kind = prompt('which kind? sets, streams, calls, next, top8, registration');
+    if (!kind) return;
+    const value = prompt('on, off or default?', 'off');
+    if (!value) return;
+    act('tournament.posts', { id: b.dataset.tposts, changes: { [kind]: value } });
+  }; });
+  app.querySelectorAll('[data-check]').forEach((b) => { b.onclick = () => act('check', { name: b.dataset.check }); });
+}
+document.getElementById('load').onclick = load;
+</script></body></html>`;
+
+// http handler shared with health.js. true when this answered, false for other paths
+export async function handleMaster(req, res) {
+  const path = (req.url ?? '').split('?')[0];
+  if (req.method === 'GET' && path === '/master') {
+    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+    res.end(MASTER_PAGE);
+    return true;
+  }
+  if (path === '/api/master/snapshot' || path === '/api/master/action') {
+    if (!masterAuthorized(req)) {
+      const missing = !masterKey();
+      res.writeHead(missing ? 503 : 403, { 'content-type': 'application/json' });
+      res.end(JSON.stringify({ error: missing ? 'master view not configured, set MASTER_KEY' : 'forbidden' }));
+      return true;
+    }
+    try {
+      if (req.method === 'GET' && path === '/api/master/snapshot') {
+        const guildId = (req.url ?? '').split('guildId=')[1]?.split('&')[0];
+        const decoded = guildId ? decodeURIComponent(guildId) : undefined;
+        res.writeHead(200, { 'content-type': 'application/json' });
+        res.end(JSON.stringify(masterSnapshot(decoded)));
+        return true;
+      }
+      if (req.method === 'POST' && path === '/api/master/action') {
+        const body = await readJson(req);
+        const result = await masterAction(body.guildId, body.action, body.params ?? {});
+        const code = result?.error ? 400 : 200;
+        res.writeHead(code, { 'content-type': 'application/json' });
+        res.end(JSON.stringify(result));
+        return true;
+      }
+    } catch (err) {
+      res.writeHead(400, { 'content-type': 'application/json' });
+      res.end(JSON.stringify({ error: err.message }));
+      return true;
+    }
+  }
+  return false;
+}
+
+function readJson(req, limit = 100_000) {
+  return new Promise((resolve, reject) => {
+    let text = '';
+    req.on('data', (chunk) => {
+      text += chunk;
+      if (text.length > limit) reject(new Error('body too big'));
+    });
+    req.on('end', () => {
+      try {
+        resolve(JSON.parse(text || '{}'));
+      } catch {
+        reject(new Error('bad json'));
+      }
+    });
+    req.on('error', reject);
+  });
+}

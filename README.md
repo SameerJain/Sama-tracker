@@ -24,6 +24,8 @@ Made by Samatron. See it running in [this Discord server](https://discord.gg/VuM
 
 `/help` in Discord lists the commands in short form, on one card. `/help verbose:True` is the full list with the details.
 
+**Master web view.** Set `MASTER_KEY=` to a password and open `/master` on the health port (3000 locally, Railway's port in production). One password for everything, sent as `Authorization: Bearer`, same pattern as sam.ai's admin page. It shows every server's tracked players, tournaments, settings, pings and watched cards live from `state`, with a server picker, plus the same controls as the commands: track/untrack players by start.gg link, tournament tracking and per-tournament posts, `/t-o settings`, `/track posts`, `/notify`, and the background checks. No database needed.
+
 ## Commands
 
 ### Options that work across commands
