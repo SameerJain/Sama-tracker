@@ -54,6 +54,30 @@ const TALKING_POINTS = [
   'Melee players calling 64 a prototype for Melee',
 ];
 
+// the scene year by year and its top players. one post in seven gets a line of it in place of a point
+const HISTORY = [
+  '1999: Space World 1999 in Japan held one of the first tournaments Nintendo ever sponsored, the year the game came out',
+  '2000: Smash World Forums started, the site that became Smashboards, so players across North America could find each other',
+  'early on, before any official online play, people played 64 netplay on emulators like Project 64k and 1964 and set up matches on GameFAQs',
+  '2007: Isai won MELEE-FC Diamond, the first US national Smash 64 tournament',
+  '2012: Smash 64 got a bracket at Apex 2012, and the scene started growing again',
+  '2013: Apex 2013 was the first tournament Japan\'s top 64 players came to, and Kikoushi won it',
+  '2014: Isai won Apex 2014 using only Jigglypuff, then took two years off from 64',
+  '2015: Super Smash Con started, and it grew into the biggest Smash 64 tournament of every year',
+  '2016: GENESIS 3 and Super Smash Con 2016 were the first Smash 64 tournaments with over 200 players, and Peru\'s Alvin came to his first US tournament',
+  '2016: the 64 League Rankings, the first global Smash 64 ranking, put wario from Japan at #1 and SuPeRbOoMfAn from Canada 2nd',
+  '2018: SuPeRbOoMfAn topped the 64 League Rankings, with Alvin from Peru 2nd and Isai 3rd',
+  '2018 and 2019: kysk from Japan won Kanto 2018, Kanto Fall 2018, Go Owl Cup, GENESIS 6 and Kanto 2019, and was ranked #1 in the world for 2019 to 2020',
+  'Wizzrobe, the Melee Captain Falcon, was ranked 3rd in the world at Smash 64 for 2019 to 2020, playing Yoshi',
+  '2020: COVID canceled most 64 tournaments, and wario won Kanto 2020, the last major of the year',
+  'Kurabba, a Yoshi main from Saitama, Japan, was ranked #1 for 2021-2022, 2024 and 2025, the only player to top three Smash 64 Power Rankings',
+  '2022: Kurabba won Super Smash Con 2022 out of 252 players',
+  '2023: Isai won Super Smash Con 2023 out of 255 players at 38, the oldest player ever to win a Smash major, and finished the year ranked #1',
+  '2024 and 2025: Kurabba won Supernova 2024 and Supernova 2025, both with over 240 players',
+  '2026: Kurabba won Inkafest 3 in January, and Isai won Smash 64 singles at GENESIS X3 in February',
+  'the biggest Smash 64 tournament ever had 314 players, and Japan\'s Kanto and Kansai tournaments have drawn 50 to 150 every year since 2010',
+];
+
 export default makeFun({
   name: '64',
   line: 'SMASH 64 DID IT FIRST',
@@ -62,6 +86,7 @@ export default makeFun({
   styles: STYLES,
   scenarios: SCENARIOS,
   points: TALKING_POINTS,
+  history: HISTORY,
   // smashwiki calls it the original Super Smash Bros.
   focus: /Smash 64|original Super Smash Bros|SSB64|N64/,
   articles: [

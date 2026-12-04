@@ -68,6 +68,42 @@ const TALKING_POINTS = [
   'Brawl added random tripping',
 ];
 
+// the scene year by year and its top players. one post in seven gets a line of it in place of a point
+const HISTORY = [
+  '2002: the first big Melee tournaments outside Japan were the Tournament Go series in California, and it took years to settle on a ruleset with no items and only a few stages',
+  '2003 to 2007, the Golden Age: Ken\'s Marth was the best in the world, and people called him the King of Smash',
+  '2004 to 2006: Melee was on the Major League Gaming pro circuit',
+  '2005: Isai won MOAST 3 and MLG Los Angeles 2005, the first Captain Falcon to win a major',
+  '2007: Ken won EVO 2007 in Las Vegas, the last EVO with Melee until 2013',
+  '2008: Brawl came out and MLG and EVO dropped Melee, and that December the Wombo Combo happened at the SCSA West Coast Circuit',
+  '2009: the first GENESIS was held, and Armada, a Peach player from Sweden, took 2nd',
+  '2011 to 2013: Armada won Genesis 2, Apex 2012 and Apex 2013',
+  '2012 and 2013 are called the Dark Age of Melee, with fewer players and fewer events',
+  '2013: The Smash Brothers documentary came out, and EVO 2013 drew 709 Melee players',
+  '2013: SSBMRank started at the end of the year, after the old SSBPD player database shut down',
+  '2015: Nintendo of America sponsored Apex 2015, the first community-run tournament Nintendo ever sponsored, and PPMD won it out of over 1,000 players',
+  '2015 and 2016: Armada was #1 on SSBMRank both years, with Hungrybox 2nd',
+  '2016: EVO 2016 had 2,372 Melee players, still the biggest Melee tournament ever, and Hungrybox won it',
+  '2016: Smash Sisters ran the first all-women bracket, at GENESIS 3, and PPMD stepped away for his health',
+  '2017: Plup became the second player to beat all Five Gods, and Hungrybox finished the year #1',
+  '2018: Plup won GENESIS 5, Zain won Shine 2018, and Armada retired that September',
+  '2018 and 2019: Hungrybox was #1 on the Melee Panda Global Rankings both years, and in 2018 he started a run of nine straight tournament wins',
+  '2019: Axe won Smash Summit 8, the first major won by a solo Pikachu, and Wizzrobe won Smash \'N\' Splash 5, the first supermajor won by a solo Captain Falcon since 2005',
+  '2019: ledge grab limits came in at Super Smash Con 2019, and EVO made Melee a side event',
+  '2020: COVID shut down offline Melee, Pound Online drew nearly 1,000 players, and Slippi\'s rollback netcode came out on June 22',
+  '2021: Smash Summit 11 in July was the first big offline Melee event after lockdown, and a wave of "Slippi kids" who learned online started showing up',
+  '2021: Panda and Nintendo announced the Panda Cup, the first circuit Nintendo ever licensed for Melee',
+  '2022: Zain won GENESIS 8 and Pound 2022 and became the first #1 on a yearly Melee ranking who wasn\'t one of the Five Gods',
+  '2022: aMSa won The Big House 10 with Yoshi, called the hardest tournament ever since 23 of the top 25 were there, then won Apex 2022',
+  '2022: the Smash World Tour and Panda Cup finals were both canceled in November, and the rankings went back to the SSBMRank name',
+  '2023: Jmook won GENESIS 9 and Collision 2023, the first supermajors won by a solo Sheik',
+  '2023: Cody Schwab finished #1, the first solo Fox ever to top a yearly Melee ranking, and the spot was settled by an exhibition set against Zain, a first in Smash',
+  '2023: Smash Summit ended when Beyond the Summit shut down',
+  '2024: Zain took #1 back, Junebug became the first Donkey Kong in a global top 20, and Nicki became the first European besides Armada and Leffen in the top 10',
+  '2024: OG Kid became the first player born after Brawl came out to make a global Melee ranking',
+  '2025: six Ice Climbers players made SSBMRank 2025, tying the most since wobbling got banned, and Drephen made it the year he turned 40',
+];
+
 export default makeFun({
   name: 'melee',
   line: 'MELEE IS THE ONLY REAL SMASH GAME',
@@ -76,6 +112,7 @@ export default makeFun({
   styles: STYLES,
   scenarios: SCENARIOS,
   points: TALKING_POINTS,
+  history: HISTORY,
   focus: /Melee/,
   articles: [
     'Characters (SSBM)', 'Techniques (SSBM)', 'Stages (SSBM)', 'Items (SSBM)', 'Pokémon (SSBM)', 'Glitches (SSBM)',

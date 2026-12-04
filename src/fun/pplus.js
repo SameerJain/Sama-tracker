@@ -56,6 +56,22 @@ const TALKING_POINTS = [
   'it runs on a Wii off an SD card with a Brawl disc, or on Dolphin for netplay',
 ];
 
+// the scene year by year and its top players. one post in seven gets a line of it in place of a point
+const HISTORY = [
+  '2016: PMRank, a yearly top 50 of Project M players picked by a panel, started with the 2016 season',
+  '2016 and 2017: ThundeRzReiGN was #1 on PMRank both years',
+  '2018: Sosa\'s Wario was #1 on PMRank 2018',
+  '2019: Malachi was #1 on PMRank 2019 with Sheik, Peach and Bowser, and ThundeRzReiGN\'s Donkey Kong and Captain Falcon were 2nd',
+  '2020: COVID moved the scene online, so PMRank 2020 was a list of 10 rising players instead of a ranking',
+  '2022: the first Project+ tier list came out on January 8, for version 2.29',
+  '2022: The Doctor\'s Mario was #1 on PMRank 2022',
+  '2023: dvd was #1 with Sheik and Toon Link, and techboy\'s Ice Climbers were 2nd for the second year in a row',
+  '2024 and 2025: SipMastah was #1 both years, the second player ever to go back to back, and in 2025 he won every ranked tournament he entered',
+  '2024: Warehouse War 4 was the biggest event of the 2024 PMRank season, with 140 players',
+  '2025: Australia\'s Ryzuul was 2nd with Ness, the highest PMRank spot ever for a player from outside the US, and RapMonster\'s Luigi was 3rd',
+  '2025: Jagz$ became the first solo Marth in the PMRank top 10, and Illinois had 15 of the top 50, the most of any region',
+];
+
 export default makeFun({
   name: 'pplus',
   line: 'HAVE YOU HEARD ABOUT PROJECT+',
@@ -65,6 +81,7 @@ export default makeFun({
   styles: STYLES,
   scenarios: SCENARIOS,
   points: TALKING_POINTS,
+  history: HISTORY,
   focus: /Project M|Project\+/,
   // smashwiki covers project m more thoroughly than project+
   articles: ['Characters (PM)', 'Major tournaments (PM)', 'PMRank'],
