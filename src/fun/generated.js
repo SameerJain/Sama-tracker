@@ -6,6 +6,8 @@ import { LANGUAGES, language, languagesInUse } from '../i18n.js';
 
 // short timeout so it falls back to the line fast if claude is down
 const defaultClient = process.env.ANTHROPIC_API_KEY ? new Anthropic({ timeout: 20_000, maxRetries: 1 }) : null;
+// every fun post and spanish rewrite comes from here, so old queued posts get remade on a switch
+export const MODEL = 'claude-sonnet-5-5';
 // new videos go up all the time, and a search's results are kept this long
 const VIDEO_REFRESH_HOURS = 24;
 // stubs come back empty, so it tries a few articles before going without
@@ -70,7 +72,7 @@ export const SCENARIOS = {
   trailer: 'a movie trailer voiceover that starts "In a world"',
 };
 
-// haiku keeps going back to the same few scenes when it picks
+// claude keeps going back to the same few scenes when it picks
 const SCENES = [
   '"You can\'t handle the truth!" courtroom scene from A Few Good Men',
   '"particular set of skills" phone call from Taken',
@@ -99,7 +101,7 @@ const SOURCE_ORDERS = [[], ['video', 'article'], ['article', 'video']];
 // game would read the same
 const OWN_STYLE_CHANCE = 0.5;
 
-// how often haiku makes up a scenario of its own first, so the posts aren't limited to the lists
+// how often claude makes up a scenario of its own first, so the posts aren't limited to the lists
 const INVENT_CHANCE = 0.25;
 // a few of the shared ones show it the shape without the whole list to copy from
 const INVENT_EXAMPLES = 5;
@@ -154,7 +156,7 @@ function textOf(response) {
 
 const compact = new Intl.NumberFormat('en', { notation: 'compact' });
 
-// what haiku gets: the style, a few of the game's own talking points, then whatever was found live.
+// what claude gets: the style, a few of the game's own talking points, then whatever was found live.
 // the article goes last since it runs over a few lines
 export function funMessage({ style, points, video, article }) {
   const lines = [`Style: ${style}`, `Talking points: ${points.join('; ')}`];
@@ -239,7 +241,7 @@ export function makeFun({ name, line, category, prompt, styles, scenarios = [], 
     const left = [...(shared.length ? shared : styles)];
     const examples = Array.from({ length: Math.min(INVENT_EXAMPLES, left.length) }, () => withScene(pickFrom(left)));
     const response = await client.messages.create({
-      model: 'claude-haiku-5-5',
+      model: MODEL,
       max_tokens: 2000,
       // one line, so the word limit can't be ignored
       output_config: { effort: 'low' },
@@ -265,7 +267,7 @@ export function makeFun({ name, line, category, prompt, styles, scenarios = [], 
     const picks = Array.from({ length: video || article ? 2 : 3 }, () => pickFrom(left));
     const system = inLanguage(`${prompt}\n${RULES}`, lang);
     const response = await client.messages.create({
-      model: 'claude-haiku-5-5',
+      model: MODEL,
       max_tokens: 16000,
       // low effort ignores the word limit
       output_config: { effort: 'medium' },
@@ -284,7 +286,7 @@ export function makeFun({ name, line, category, prompt, styles, scenarios = [], 
   // the same post and screenshot in another language
   async function rewrite(post, lang) {
     const response = await client.messages.create({
-      model: 'claude-haiku-5-5',
+      model: MODEL,
       max_tokens: 4000,
       output_config: { effort: 'low' },
       system: `${REWRITE_PROMPT}\n${REWRITE_TO[lang]}`,
@@ -298,10 +300,11 @@ export function makeFun({ name, line, category, prompt, styles, scenarios = [], 
   const queues = Object.fromEntries(Object.keys(LANGUAGES).map((lang) => [lang, postQueue(lang === 'en' ? name : `${name}:${lang}`, {
     size: 5,
     make: () => makePost(lang),
-    toSaved: ({ text, screenshot }) => ({ text, screenshot }),
-    // a screenshot that won't download again falls back to a fresh post when taken
-    fromSaved: ({ text, screenshot }) => {
-      if (typeof text !== 'string' || typeof screenshot?.url !== 'string') return null;
+    toSaved: ({ text, screenshot }) => ({ text, screenshot, model: MODEL }),
+    // a screenshot that won't download again falls back to a fresh post when taken.
+    // a post saved under another model gets remade, so a model switch turns the queue over
+    fromSaved: ({ text, screenshot, model }) => {
+      if (typeof text !== 'string' || typeof screenshot?.url !== 'string' || model !== MODEL) return null;
       return download(screenshot).then((image) => ({ text, screenshot, image }));
     },
   })]));

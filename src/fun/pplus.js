@@ -33,7 +33,7 @@ const SCENARIOS = [
   'candidate', 'breakup', 'parent', 'firstContact', 'hostage', 'radioCaller', 'subway', 'pilot', 'scene', 'userReview',
 ];
 
-// haiku makes up patch notes without real facts to go off
+// claude makes up patch notes without real facts to go off
 const TALKING_POINTS = [
   'Project M was a Brawl mod that brought back Melee\'s speed, wavedashing and L-canceling',
   'the Project M team ended development at the end of 2015, and Project+ started in 2018 to keep it going, with its first version out in April 2019',

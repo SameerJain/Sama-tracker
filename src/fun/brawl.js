@@ -32,7 +32,7 @@ const SCENARIOS = [
   'radioCaller', 'grandparent', 'commentWarrior',
 ];
 
-// haiku makes up results without real facts to go off
+// claude makes up results without real facts to go off
 const TALKING_POINTS = [
   'random tripping: a 1% chance to fall over whenever you start a dash, and 1.25% when you turn around in a run',
   'Meta Knight alone in SS tier on the last tier list in 2013, with five midair jumps, a glide, Mach Tornado and a recovery that is nearly impossible to edgeguard',

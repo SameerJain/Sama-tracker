@@ -9,6 +9,7 @@ process.env.STATE_DIR = directory;
 // the fun posts would call Claude on import
 delete process.env.ANTHROPIC_API_KEY;
 const { askSamAi, SAM_AI } = await import('../src/samai.js');
+const { MODEL } = await import('../src/fun/generated.js');
 const { samAi } = await import('../src/embeds/system.js');
 const { state } = await import('../src/store.js');
 const { ApiError } = await import('../src/errors.js');
@@ -26,12 +27,15 @@ function site(reply) {
   return asked;
 }
 const answers = (text) => () => ({ ok: true, status: 200, text: async () => text });
-const haiku = (create) => ({ messages: { create } });
+const claude = (create) => ({ messages: { create: async (request) => {
+  assert.equal(request.model, MODEL);
+  return create(request);
+} } });
 const said = (text) => async () => ({ content: [{ type: 'text', text }] });
 
 test('asks sam.ai one question as its own page, with no history', async () => {
   const asked = site(answers('lucina, i just press A\n'));
-  const nobody = haiku(async () => assert.fail('an english server needs no rewrite'));
+  const nobody = claude(async () => assert.fail('an english server needs no rewrite'));
   assert.equal(await askSamAi('whats your main', '42', nobody), 'lucina, i just press A');
   assert.equal(asked[0].url, `${SAM_AI}/api/chat`);
   assert.equal(asked[0].method, 'POST');
@@ -55,27 +59,27 @@ test('a spanish server gets the answer rewritten in the same voice, or the engli
   state.messages = { language: 'es' };
   site(answers('lucina, i just press A'));
   const sent = [];
-  const rewritten = await askSamAi('cual es tu main', '7', haiku(async (request) => { sent.push(request); return said('lucina, solo aprieto A')(); }));
+  const rewritten = await askSamAi('cual es tu main', '7', claude(async (request) => { sent.push(request); return said('lucina, solo aprieto A')(); }));
   assert.equal(rewritten, 'lucina, solo aprieto A');
   assert.match(sent[0].system, /Latin American Spanish with tú/);
   assert.deepEqual(sent[0].messages, [{ role: 'user', content: 'lucina, i just press A' }]);
 
-  assert.equal(await askSamAi('hola', '8', haiku(async () => { throw new Error('overloaded'); })), 'lucina, i just press A');
-  assert.equal(await askSamAi('hola', '9', haiku(said(''))), 'lucina, i just press A');
+  assert.equal(await askSamAi('hola', '8', claude(async () => { throw new Error('overloaded'); })), 'lucina, i just press A');
+  assert.equal(await askSamAi('hola', '9', claude(said(''))), 'lucina, i just press A');
   // no key, so no rewrite
   assert.equal(await askSamAi('hola', '10', null), 'lucina, i just press A');
 });
 
 test('a picture goes as a discord cdn link on the message', async () => {
   const asked = site(answers('nice pic\n'));
-  const nobody = haiku(async () => assert.fail('an english server needs no rewrite'));
+  const nobody = claude(async () => assert.fail('an english server needs no rewrite'));
   assert.equal(await askSamAi('', '43', nobody, 'https://cdn.discordapp.com/pic.png'), 'nice pic');
   assert.deepEqual(asked[0].body, { messages: [{ role: 'user', content: '', image: { type: 'url', url: 'https://cdn.discordapp.com/pic.png' } }], sessionId: 'discord-43' });
 });
 
 test('the question can come with a picture, which the card then shows', async () => {
   const asked = site(answers('nice pic\n'));
-  const nobody = haiku(async () => assert.fail('an english server needs no rewrite'));
+  const nobody = claude(async () => assert.fail('an english server needs no rewrite'));
   assert.equal(await askSamAi('what is this', '44', nobody, 'https://cdn.discordapp.com/pic.png'), 'nice pic');
   assert.deepEqual(asked[0].body, { messages: [{ role: 'user', content: 'what is this', image: { type: 'url', url: 'https://cdn.discordapp.com/pic.png' } }], sessionId: 'discord-44' });
 });
@@ -99,7 +103,7 @@ test('the card shows a picture the question came with, with no empty quote', () 
 
 test('a non-string prompt goes as text, and only an https picture goes along', async () => {
   const asked = site(answers('ok\n'));
-  const nobody = haiku(async () => assert.fail('an english server needs no rewrite'));
+  const nobody = claude(async () => assert.fail('an english server needs no rewrite'));
   assert.equal(await askSamAi(42, '50', nobody), 'ok');
   assert.deepEqual(asked[0].body.messages, [{ role: 'user', content: '42' }]);
 
@@ -114,7 +118,7 @@ test('a spanish server with a picture still rewrites the answer and keeps the pi
   state.messages = { language: 'es' };
   const asked = site(answers('nice pic'));
   const sent = [];
-  const out = await askSamAi('que es esto', '60', haiku(async (request) => { sent.push(request); return said('qué foto')(); }), 'https://cdn.discordapp.com/pic.png');
+  const out = await askSamAi('que es esto', '60', claude(async (request) => { sent.push(request); return said('qué foto')(); }), 'https://cdn.discordapp.com/pic.png');
   assert.equal(out, 'qué foto');
   assert.deepEqual(sent[0].messages, [{ role: 'user', content: 'nice pic' }]);
   assert.deepEqual(asked[0].body.messages, [{ role: 'user', content: 'que es esto', image: { type: 'url', url: 'https://cdn.discordapp.com/pic.png' } }]);

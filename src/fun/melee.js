@@ -35,7 +35,7 @@ const SCENARIOS = [
   'archaeologist', 'alien', 'firstContact', 'candidate', 'dating', 'breakup', 'gamesSite', 'hostage', 'trueCrime', 'pilot',
 ];
 
-// haiku makes up frame data without real facts to go off
+// claude makes up frame data without real facts to go off
 const TALKING_POINTS = [
   'Jigglypuff is pure cheese: Rest hits on frame 1, does 28% and kills absurdly early, and Puff has five midair jumps to float back and fish for another one',
   'two Jigglypuff mains made the SSBMRank 2025 top 10 (Hungrybox 3rd, SDJ 8th), and SDJ is the only Puff besides Hungrybox ever to make an SSBMRank top 10',

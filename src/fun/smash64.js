@@ -32,7 +32,7 @@ const SCENARIOS = [
   'candidate', 'parent', 'pilot', 'scene', 'argument', 'gamesSite', 'hostage', 'trailer',
 ];
 
-// haiku gives 64 melee's mechanics without real facts to go off
+// claude gives 64 melee's mechanics without real facts to go off
 const TALKING_POINTS = [
   'only 12 characters: Mario, Donkey Kong, Link, Samus, Yoshi, Kirby, Fox and Pikachu, plus unlockable Luigi, Captain Falcon, Ness and Jigglypuff',
   'hitstun is huge, so combos go on forever and zero-to-deaths are normal',
