@@ -66,10 +66,63 @@ test('a spanish server gets the answer rewritten in the same voice, or the engli
   assert.equal(await askSamAi('hola', '10', null), 'lucina, i just press A');
 });
 
+test('a picture goes as a discord cdn link on the message', async () => {
+  const asked = site(answers('nice pic\n'));
+  const nobody = haiku(async () => assert.fail('an english server needs no rewrite'));
+  assert.equal(await askSamAi('', '43', nobody, 'https://cdn.discordapp.com/pic.png'), 'nice pic');
+  assert.deepEqual(asked[0].body, { messages: [{ role: 'user', content: '', image: { type: 'url', url: 'https://cdn.discordapp.com/pic.png' } }], sessionId: 'discord-43' });
+});
+
+test('the question can come with a picture, which the card then shows', async () => {
+  const asked = site(answers('nice pic\n'));
+  const nobody = haiku(async () => assert.fail('an english server needs no rewrite'));
+  assert.equal(await askSamAi('what is this', '44', nobody, 'https://cdn.discordapp.com/pic.png'), 'nice pic');
+  assert.deepEqual(asked[0].body, { messages: [{ role: 'user', content: 'what is this', image: { type: 'url', url: 'https://cdn.discordapp.com/pic.png' } }], sessionId: 'discord-44' });
+});
+
 test('the card quotes the question above the answer, with sam.ai\'s picture', () => {
   const [card] = samAi('whats your main', 'lucina\nsome zss');
   assert.equal(card.data.title, 'sam.ai');
   assert.equal(card.data.url, SAM_AI);
   assert.equal(card.data.thumbnail.url, `${SAM_AI}/pfp.jpg`);
   assert.equal(card.data.description, '> whats your main\n\nlucina\nsome zss');
+});
+
+test('the card shows a picture the question came with, with no empty quote', () => {
+  const [card] = samAi('', 'nice pic', 'https://cdn.discordapp.com/pic.png');
+  assert.equal(card.data.image.url, 'https://cdn.discordapp.com/pic.png');
+  assert.equal(card.data.description, 'nice pic');
+  const [withPrompt] = samAi('what is this', 'nice pic', 'https://cdn.discordapp.com/pic.png');
+  assert.equal(withPrompt.data.image.url, 'https://cdn.discordapp.com/pic.png');
+  assert.match(withPrompt.data.description, /> what is this/);
+});
+
+test('a non-string prompt goes as text, and only an https picture goes along', async () => {
+  const asked = site(answers('ok\n'));
+  const nobody = haiku(async () => assert.fail('an english server needs no rewrite'));
+  assert.equal(await askSamAi(42, '50', nobody), 'ok');
+  assert.deepEqual(asked[0].body.messages, [{ role: 'user', content: '42' }]);
+
+  // sam.ai only takes pictures, so a plain http link or a non-link stays out of the request
+  assert.equal(await askSamAi('hi', '51', nobody, 'http://evil/x.png'), 'ok');
+  assert.deepEqual(asked[1].body.messages, [{ role: 'user', content: 'hi' }]);
+  assert.equal(await askSamAi('hi', '52', nobody, 123), 'ok');
+  assert.deepEqual(asked[2].body.messages, [{ role: 'user', content: 'hi' }]);
+});
+
+test('a spanish server with a picture still rewrites the answer and keeps the picture', async () => {
+  state.messages = { language: 'es' };
+  const asked = site(answers('nice pic'));
+  const sent = [];
+  const out = await askSamAi('que es esto', '60', haiku(async (request) => { sent.push(request); return said('qué foto')(); }), 'https://cdn.discordapp.com/pic.png');
+  assert.equal(out, 'qué foto');
+  assert.deepEqual(sent[0].messages, [{ role: 'user', content: 'nice pic' }]);
+  assert.deepEqual(asked[0].body.messages, [{ role: 'user', content: 'que es esto', image: { type: 'url', url: 'https://cdn.discordapp.com/pic.png' } }]);
+});
+
+test('a long answer splits into cards with the picture only on the first', () => {
+  const cards = samAi('what is this', 'a '.repeat(3000), 'https://cdn.discordapp.com/pic.png');
+  assert.ok(cards.length > 1);
+  assert.equal(cards[0].data.image.url, 'https://cdn.discordapp.com/pic.png');
+  assert.equal(cards.slice(1).every((card) => card.data.image === undefined), true);
 });

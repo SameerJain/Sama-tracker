@@ -433,9 +433,13 @@ function status(interaction) {
 }
 
 async function samAi(interaction) {
-  const prompt = interaction.options.getString('prompt', true);
+  const prompt = (interaction.options.getString('prompt') ?? '').trim().slice(0, 4000);
+  const image = interaction.options.getAttachment?.('image') ?? null;
+  // a discord attachment that isn't a picture can't go to sam.ai, which only takes images
+  if (image && !(image.contentType ?? '').startsWith('image/')) return replyEphemeral(interaction, t('That doesn\'t look like a picture. Pick an image file.'));
+  if (!prompt && !image) return replyEphemeral(interaction, t('Ask something, or add a picture.'));
   await interaction.deferReply();
-  await sendEmbeds(interaction, embeds.samAi(prompt, await askSamAi(prompt, interaction.id)));
+  await sendEmbeds(interaction, embeds.samAi(prompt, await askSamAi(prompt, interaction.id, undefined, image?.url), image?.url));
 }
 
 // just the picture, as big as discord has it
