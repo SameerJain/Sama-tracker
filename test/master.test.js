@@ -254,6 +254,94 @@ test('the master handler serves the page and gates the api', async () => {
   assert.equal(await master.handleMaster(mockReq({ url: '/nope' }), mockRes()), false);
 });
 
+test('the snapshot reads only the guildId param, and a bad percent never throws', async () => {
+  process.env.MULTI_GUILD = 'true';
+  try {
+    const snap = async (url) => {
+      const res = mockRes();
+      assert.equal(await master.handleMaster(mockReq({ url }), res), true);
+      return res;
+    };
+    // ?xguildId= shares the name's tail but is another param entirely
+    const res = await snap('/api/master/snapshot?xguildId=g2&guildId=g1');
+    assert.equal(res.code, 200);
+    assert.equal(JSON.parse(res.body).current, 'g1');
+    // a lone % used to throw in decodeURIComponent and fail the whole request
+    const bad = await snap('/api/master/snapshot?guildId=%');
+    assert.equal(bad.code, 200);
+    // an unknown server falls back to the first one instead of reading a junk entry
+    const fallback = await snap('/api/master/snapshot?guildId=nope');
+    assert.equal(fallback.code, 200);
+    assert.equal(JSON.parse(fallback.body).current, 'g1');
+  } finally {
+    delete process.env.MULTI_GUILD;
+  }
+});
+test('an unknown server fails writes without making an entry, and reads fall back', async () => {
+  const out = await master.masterAction('junk', 'settings', { changes: { sets: true } });
+  assert.equal(out.error, 'unknown server');
+  assert.ok(!Object.hasOwn(state.guilds, 'junk'));
+
+  // __proto__ used to reach the store's forGuild and land on Object.prototype
+  const evil = await master.masterAction('__proto__', 'check', { name: 'tournaments' });
+  assert.equal(evil.error, 'unknown server');
+  assert.equal(Object.prototype.tracked, undefined);
+  assert.equal({}.players, undefined);
+  const snap = master.masterSnapshot('__proto__');
+  assert.equal(snap.current, 'g1');
+});
+
+test('tournament posts stamp onAt for live kinds but never for registration, like the discord path', async () => {
+  process.env.MULTI_GUILD = 'true';
+  try {
+  await master.masterAction('g1', 'tournament.add', { tournament: 'local' });
+  const out = await master.masterAction('g1', 'tournament.posts', { id: 7, changes: { calls: 'on', next: 'on', top8: 'off', registration: 'on' } });
+  assert.equal(out.ok, true);
+  assert.deepEqual(out.posts, { calls: true, next: true, top8: false, registration: true });
+  const tracked = forGuild('g1').tournaments[7].tracked;
+  assert.ok(tracked.onAt.calls);
+  assert.ok(tracked.onAt.next);
+  assert.equal(tracked.onAt.registration, undefined);
+  // a stale stamp from before gets cleared too
+  tracked.onAt.registration = 123;
+  await master.masterAction('g1', 'tournament.posts', { id: 7, changes: { registration: 'off' } });
+  assert.equal(forGuild('g1').tournaments[7].tracked.onAt.registration, undefined);
+  } finally {
+    delete process.env.MULTI_GUILD;
+  }
+});
+
+test('the snapshot carries every section the page reads, as a copy', () => {
+  process.env.MULTI_GUILD = 'true';
+  try {
+  const snap = master.masterSnapshot('g1');
+  for (const key of ['channelId', 'settings', 'players', 'links', 'slippi', 'tournaments', 'pings', 'toRole', 'socials', 'threads', 'discordEvents', 'buttons', 'nextPosts', 'resultPosts', 'callPosts', 'deploy']) {
+    assert.ok(snap[key] !== undefined, `${key} missing from the snapshot`);
+  }
+  const before = JSON.stringify(snap.players);
+  snap.players.__probe = { tag: 'Probe' };
+  snap.pings.calls.push('nobody');
+  assert.equal(JSON.stringify(master.masterSnapshot('g1').players), before);
+  assert.deepEqual(forGuild('g1').callPings, []);
+  } finally {
+    delete process.env.MULTI_GUILD;
+  }
+});
+
+test('the page carries a tight policy and every id goes through esc', async () => {
+  assert.doesNotMatch(master.MASTER_PAGE, /\+ (p\.userId|t\.id) \+/);
+  assert.match(master.MASTER_PAGE, /esc\(p\.userId\)/);
+  assert.match(master.MASTER_PAGE, /esc\(t\.id\)/);
+  const page = mockRes();
+  assert.equal(await master.handleMaster(mockReq({ url: '/master' }), page), true);
+  assert.match(page.headers['content-security-policy'], /connect-src 'self'/);
+  assert.match(page.headers['content-security-policy'], /frame-ancestors 'self' https:\/\/samatracker\.vercel\.app$/);
+  assert.equal(page.headers['x-frame-options'], undefined);
+  const api = mockRes();
+  assert.equal(await master.handleMaster(mockReq({ url: '/api/master/snapshot' }), api), true);
+  assert.equal(api.headers['x-content-type-options'], 'nosniff');
+});
+
 test('the health server answers the master view', async () => {
   const server = startHealth(0);
   await new Promise((resolve) => server.on('listening', resolve));

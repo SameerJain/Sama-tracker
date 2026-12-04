@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import { guildLocal, isMultiGuild, state, save } from './store.js';
 import { MESSAGE_TYPES, THREAD_MODES, TOURNAMENT_POSTS, messageSettings } from './message-settings.js';
 import { getPlayer, getRegistration } from './startgg.js';
@@ -11,7 +12,10 @@ export const masterKey = (env = process.env) => env.MASTER_KEY ?? env.ADMIN_SECR
 export function masterAuthorized(req, env = process.env) {
   const key = masterKey(env);
   if (!key) return false;
-  return (req.headers?.authorization ?? '') === `Bearer ${key}`;
+  // same length first so the compare itself leaks nothing about the key
+  const got = Buffer.from(String(req.headers?.authorization ?? ''));
+  const want = Buffer.from(`Bearer ${key}`);
+  return got.length === want.length && crypto.timingSafeEqual(got, want);
 }
 
 // read-only snapshot of one server. inside the guild so the state proxy reads that server's copy.
@@ -53,11 +57,17 @@ export function masterGuilds() {
   return Object.keys(state.guilds);
 }
 
-export function masterSnapshot(guildId) {
+// only a server the bot knows, else the default. anything else, like __proto__,
+// falls back instead of reading or making a junk entry
+function knownGuild(guildId) {
   const guilds = masterGuilds();
-  const current = guildId ?? guilds[0] ?? null;
+  return guildId != null && guilds.includes(guildId) ? guildId : guilds[0] ?? null;
+}
+
+export function masterSnapshot(guildId) {
+  const current = knownGuild(guildId);
   const data = withGuild(current, readSnapshot);
-  return { guilds, current, multi: isMultiGuild(), ...data };
+  return { guilds: masterGuilds(), current, multi: isMultiGuild(), ...data };
 }
 
 // start.gg/user/f64a83c8 or just f64a83c8
@@ -77,7 +87,10 @@ const PING_LISTS = {
 // every write the page can do. params come from JSON, so validate shapes, not discord permissions:
 // whoever has the master key is the owner
 export async function masterAction(guildId, action, params = {}) {
-  return withGuild(guildId ?? masterGuilds()[0], async () => {
+  const current = guildId ?? masterGuilds()[0];
+  // writes fail closed: a typo must not make a junk server, and __proto__ must not reach the store
+  if (current != null && !masterGuilds().includes(current)) return { error: 'unknown server' };
+  return withGuild(current, async () => {
     if (action === 'settings') return settingsAction(params.changes ?? {});
     if (action === 'track.add') return trackAddAction(params.profile);
     if (action === 'track.remove') return trackRemoveAction(params.userId);
@@ -204,7 +217,9 @@ function tournamentPostsAction(id, changes) {
     else if (value === 'on' || value === 'off') {
       const was = tournament.tracked.posts[kind] ?? 'default';
       tournament.tracked.posts[kind] = value === 'on';
-      if (value === 'on' && was !== true) tournament.tracked.onAt[kind] = now;
+      if (value === 'on' && was !== true && kind !== 'registration') tournament.tracked.onAt[kind] = now;
+      // no onAt for registration, like the discord path: reminders start from the next one still to come
+      if (kind === 'registration') delete tournament.tracked.onAt.registration;
     }
   }
   save();
@@ -223,11 +238,45 @@ async function checkAction(name) {
 export const MASTER_PAGE = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>master</title><meta name="robots" content="noindex,nofollow">
-<style>body{font-family:system-ui,sans-serif;max-width:1000px;margin:0 auto;padding:16px 16px 64px}table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid #ccc;padding:6px 8px;text-align:left;font-size:14px}h2{margin-top:32px;border-top:2px solid #000;padding-top:12px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}input,select,button{padding:8px;font-size:14px}button{cursor:pointer}.off{color:#888}.err{color:crimson}.ok{color:green}</style>
-</head><body><h1>master</h1>
-<div class="row"><input id="pw" type="password" placeholder="master password" style="flex:1"><select id="guild"></select><button id="load">load</button></div>
-<p id="msg"></p>
-<div id="app"></div>
+<style>
+:root{color-scheme:light dark;--bg:#f4f5f7;--card:#fff;--line:#e3e5e9;--text:#16181d;--mute:#6b7280;--accent:#00338d;--accent-ink:#fff;--on:#0f7b3f;--on-bg:#e3f5ea;--offc:#8a8f98;--off-bg:#eef0f3;--bad:#c62828}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#171a21;--line:#262a33;--text:#e7e9ee;--mute:#8b93a1;--accent:#4d7fe0;--on:#5fd08f;--on-bg:#173325;--offc:#9aa1ad;--off-bg:#222630;--bad:#ff6b6b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:1;background:var(--card);border-bottom:1px solid var(--line);padding:10px 20px}
+header .row{max-width:1100px;margin:0 auto}
+h1{font-size:16px;margin:0 12px 0 0;letter-spacing:.02em}
+h1 span{color:var(--accent)}
+main{max-width:1100px;margin:0 auto;padding:16px 20px 64px}
+#app{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+section.wide{grid-column:1/-1}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 10px}
+table{border-collapse:collapse;width:100%;margin:8px 0 0}
+th{font-weight:600;color:var(--mute);font-size:12px}
+td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+label{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:100%}
+.toggles label{background:var(--off-bg);border-radius:999px;padding:4px 10px;cursor:pointer}
+input,select,button{max-width:100%;font:inherit;color:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:7px;background:var(--bg)}
+input[type=checkbox]{padding:0;accent-color:var(--accent)}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+button{cursor:pointer;background:var(--card)}
+button:hover{border-color:var(--accent)}
+#load,#save-settings,#add-player,#add-t,#ping-save{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+[data-untrack],[data-untournament]{color:var(--bad)}
+.pill{display:inline-block;min-width:30px;text-align:center;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:600}
+.pill.on{color:var(--on);background:var(--on-bg)}.pill.off{color:var(--offc);background:var(--off-bg)}
+.off,.mute{color:var(--mute)}
+code{font-size:12px;color:var(--mute)}
+#msg{margin:0 0 12px;min-height:1.4em}.err{color:var(--bad)}.ok{color:var(--on)}
+</style>
+</head><body>
+<header><div class="row"><h1>sama<span>tracker</span> master</h1><input id="pw" type="password" placeholder="master password" style="flex:1;min-width:180px"><select id="guild"></select><button id="load">load</button></div></header>
+<main><p id="msg" class="mute">enter the password and load</p>
+<div id="app"></div></main>
 <script>
 let PW = sessionStorage.getItem('master_pw') || '';
 if (PW) document.getElementById('pw').value = PW;
@@ -239,7 +288,8 @@ async function api(path, body) {
   if (!res.ok) throw new Error(data.error || ('http ' + res.status));
   return data;
 }
-function box(title, inner) { return '<h2>' + title + '</h2>' + inner; }
+function box(title, inner, wide) { return '<section' + (wide ? ' class="wide"' : '') + '><h2>' + title + '</h2>' + inner + '</section>'; }
+function pill(on) { return '<span class="pill ' + (on ? 'on' : 'off') + '">' + (on ? 'on' : 'off') + '</span>'; }
 function esc(s) { return String(s ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;'); }
 async function load() {
   PW = document.getElementById('pw').value;
@@ -256,20 +306,20 @@ async function load() {
 function render(s) {
   const app = document.getElementById('app');
   const sw = Object.entries(s.settings).filter(([k]) => ['sets', 'streams', 'calls', 'next', 'rollcall', 'results', 'top8', 'registration', 'events', 'slippi', 'recap', 'bills'].includes(k));
-  let h = box('settings', '<div class="row">' + sw.map(([k, v]) => '<label><input type="checkbox" data-set="' + k + '"' + (v ? ' checked' : '') + '> ' + esc(k) + '</label>').join(' ') + '</div>'
+  let h = box('settings', '<div class="row toggles">' + sw.map(([k, v]) => '<label><input type="checkbox" data-set="' + k + '"' + (v ? ' checked' : '') + '> ' + esc(k) + '</label>').join(' ') + '</div>'
     + '<div class="row"><label>threads <select id="f-threads"><option value="off">off</option><option value="tournament">per tournament</option><option value="event">per event</option></select></label>'
     + '<label>event hours <input id="f-eventLength" size="3"></label><label>recap <input id="f-recapDay" size="2" placeholder="0-6"> <input id="f-recapTime" size="5" placeholder="21:00"> <input id="f-timezone" size="20" placeholder="America/New_York"></label>'
     + '<label>lang <select id="f-language"><option value="en">en</option><option value="es">es</option></select></label>'
     + '<label>set colors <input type="checkbox" id="f-setColors"></label><button id="save-settings">save settings</button></div>'
-    + '<p>channel: ' + esc(s.channelId || 'not set') + '</p>');
+    + '<p class="mute">channel: <code>' + esc(s.channelId || 'not set') + '</code></p>', true);
   h += box('tracked players (' + Object.keys(s.players).length + ')', '<div class="row"><input id="add-profile" placeholder="start.gg/user/… or ID" style="flex:1"><button id="add-player">track player</button></div>'
-    + '<table><tr><th>tag</th><th>discord</th><th>sets</th><th>streams</th><th></th></tr>' + Object.values(s.players).map((p) => '<tr><td>' + esc(p.tag) + '</td><td>' + esc(p.discordId || '') + '</td><td>' + (p.setResults === false ? 'off' : 'on') + ' <button data-posts="' + p.userId + '" data-kind="sets">flip</button></td><td>' + (p.streamAlerts === false ? 'off' : 'on') + ' <button data-posts="' + p.userId + '" data-kind="stream">flip</button></td><td><button data-untrack="' + p.userId + '">untrack</button></td></tr>').join('') + '</table>');
+    + '<div class="scroll"><table><tr><th>tag</th><th>discord</th><th>sets</th><th>streams</th><th></th></tr>' + Object.values(s.players).map((p) => '<tr><td>' + esc(p.tag) + '</td><td>' + esc(p.discordId || '') + '</td><td>' + pill(p.setResults !== false) + ' <button data-posts="' + esc(p.userId) + '" data-kind="sets">flip</button></td><td>' + pill(p.streamAlerts !== false) + ' <button data-posts="' + esc(p.userId) + '" data-kind="stream">flip</button></td><td><button data-untrack="' + esc(p.userId) + '">untrack</button></td></tr>').join('') + '</table></div>', true);
   h += box('tournaments (' + Object.values(s.tournaments).filter((t) => t.tracked).length + ' tracked)', '<div class="row"><input id="add-tournament" placeholder="start.gg/tournament/…" style="flex:1"><button id="add-t">track tournament</button></div>'
-    + '<table><tr><th>name</th><th>start</th><th>posts</th><th></th></tr>' + Object.values(s.tournaments).filter((t) => t.tracked).map((t) => '<tr><td>' + esc(t.name) + '</td><td>' + (t.startAt ? new Date(t.startAt * 1000).toLocaleDateString() : '?') + '</td><td>' + esc(JSON.stringify(t.tracked.posts || {})) + ' <button data-tposts="' + t.id + '">edit</button></td><td><button data-untournament="' + t.id + '">stop</button></td></tr>').join('') + '</table>');
+    + '<div class="scroll"><table><tr><th>name</th><th>start</th><th>posts</th><th></th></tr>' + Object.values(s.tournaments).filter((t) => t.tracked).map((t) => '<tr><td>' + esc(t.name) + '</td><td>' + (t.startAt ? new Date(t.startAt * 1000).toLocaleDateString() : '?') + '</td><td><code>' + esc(JSON.stringify(t.tracked.posts || {})) + '</code> <button data-tposts="' + esc(t.id) + '">edit</button></td><td><button data-untournament="' + esc(t.id) + '">stop</button></td></tr>').join('') + '</table></div>', true);
   h += box('pings', '<div class="row"><input id="ping-who" placeholder="discord id"><select id="ping-kind"><option value="calls">calls</option><option value="next">next</option><option value="streams">streams</option><option value="registration">registration</option><option value="dm_registration">dm_registration</option><option value="dm_start">dm_start</option></select><select id="ping-on"><option value="on">on</option><option value="off">off</option></select><button id="ping-save">set ping</button></div>'
-    + '<p>' + ['calls', 'registration', 'streams', 'next', 'dm_registration', 'dm_start'].map((k) => esc(k) + ': ' + (s.pings[k] || []).length).join(' · ') + '</p>');
+    + '<p class="mute">' + ['calls', 'registration', 'streams', 'next', 'dm_registration', 'dm_start'].map((k) => esc(k) + ': ' + (s.pings[k] || []).length).join(' · ') + '</p>');
   h += box('checks', '<div class="row"><button data-check="tournaments">run tournament check</button><button data-check="reminders">run reminders</button><button data-check="dms">run 1-hour DMs</button></div><p class="off">same checks the bot runs on its loops</p>');
-  h += box('more', '<p>TO role: ' + esc(s.toRole.id || 'none') + ' · known TOs: ' + s.toRole.members.length + ' · links: ' + Object.keys(s.links).length + ' · slippi: ' + Object.keys(s.slippi).length + ' · socials: ' + s.socials.length + ' · threads: ' + Object.keys(s.threads).length + ' · events: ' + Object.keys(s.discordEvents).length + ' · watched cards: ' + (s.buttons.length + s.nextPosts.length + s.resultPosts.length + s.callPosts.length) + '</p>');
+  h += box('more', '<p class="mute">TO role: ' + esc(s.toRole.id || 'none') + ' · known TOs: ' + s.toRole.members.length + ' · links: ' + Object.keys(s.links).length + ' · slippi: ' + Object.keys(s.slippi).length + ' · socials: ' + s.socials.length + ' · threads: ' + Object.keys(s.threads).length + ' · events: ' + Object.keys(s.discordEvents).length + ' · watched cards: ' + (s.buttons.length + s.nextPosts.length + s.resultPosts.length + s.callPosts.length) + '</p>');
   app.innerHTML = h;
   document.getElementById('f-threads').value = s.settings.threads || 'off';
   document.getElementById('f-eventLength').value = s.settings.eventLength ?? '';
@@ -313,41 +363,50 @@ function render(s) {
   app.querySelectorAll('[data-check]').forEach((b) => { b.onclick = () => act('check', { name: b.dataset.check }); });
 }
 document.getElementById('load').onclick = load;
+document.getElementById('pw').onkeydown = (e) => { if (e.key === 'Enter') load(); };
+if (PW) load();
 </script></body></html>`;
 
 // http handler shared with health.js. true when this answered, false for other paths
 export async function handleMaster(req, res) {
   const path = (req.url ?? '').split('?')[0];
+  // the page runs its own inline script and talks only to this host. only the samatracker shell (web/) may frame it
+  const pageHeaders = {
+    'content-type': 'text/html; charset=utf-8',
+    'content-security-policy': "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'self' https://samatracker.vercel.app",
+    'x-content-type-options': 'nosniff',
+  };
+  const apiHeaders = { 'content-type': 'application/json', 'x-content-type-options': 'nosniff' };
   if (req.method === 'GET' && path === '/master') {
-    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+    res.writeHead(200, pageHeaders);
     res.end(MASTER_PAGE);
     return true;
   }
   if (path === '/api/master/snapshot' || path === '/api/master/action') {
     if (!masterAuthorized(req)) {
       const missing = !masterKey();
-      res.writeHead(missing ? 503 : 403, { 'content-type': 'application/json' });
+      res.writeHead(missing ? 503 : 403, apiHeaders);
       res.end(JSON.stringify({ error: missing ? 'master view not configured, set MASTER_KEY' : 'forbidden' }));
       return true;
     }
     try {
       if (req.method === 'GET' && path === '/api/master/snapshot') {
-        const guildId = (req.url ?? '').split('guildId=')[1]?.split('&')[0];
-        const decoded = guildId ? decodeURIComponent(guildId) : undefined;
-        res.writeHead(200, { 'content-type': 'application/json' });
-        res.end(JSON.stringify(masterSnapshot(decoded)));
+        // params on the query half, not new URL(): //[ throws, and split('guildId=') also matches ?xguildId=
+        const guildId = new URLSearchParams((req.url ?? '').split('?')[1] ?? '').get('guildId') || undefined;
+        res.writeHead(200, apiHeaders);
+        res.end(JSON.stringify(masterSnapshot(guildId)));
         return true;
       }
       if (req.method === 'POST' && path === '/api/master/action') {
         const body = await readJson(req);
         const result = await masterAction(body.guildId, body.action, body.params ?? {});
         const code = result?.error ? 400 : 200;
-        res.writeHead(code, { 'content-type': 'application/json' });
+        res.writeHead(code, apiHeaders);
         res.end(JSON.stringify(result));
         return true;
       }
     } catch (err) {
-      res.writeHead(400, { 'content-type': 'application/json' });
+      res.writeHead(400, apiHeaders);
       res.end(JSON.stringify({ error: err.message }));
       return true;
     }
@@ -358,11 +417,18 @@ export async function handleMaster(req, res) {
 function readJson(req, limit = 100_000) {
   return new Promise((resolve, reject) => {
     let text = '';
+    let tooBig = false;
     req.on('data', (chunk) => {
+      // past the limit the socket drains without keeping anything, so a huge body can't grow memory
+      if (tooBig) return;
       text += chunk;
-      if (text.length > limit) reject(new Error('body too big'));
+      if (text.length > limit) {
+        tooBig = true;
+        text = '';
+      }
     });
     req.on('end', () => {
+      if (tooBig) return reject(new Error('body too big'));
       try {
         resolve(JSON.parse(text || '{}'));
       } catch {

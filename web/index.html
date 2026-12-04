@@ -21,7 +21,8 @@ const BAKED = 'https://sama-tracker-production.up.railway.app';
 const clean = (u) => (/^https:\/\/[^/]+$/.test((u || '').trim()) ? u.trim() : '');
 const fromQuery = clean(new URLSearchParams(location.search).get('bot'));
 if (fromQuery) localStorage.setItem('master_bot', fromQuery);
-const url = fromQuery || clean(BAKED) || clean(localStorage.getItem('master_bot'));
+// baked wins, so a shared ?bot= link can't swap in a look-alike password page
+const url = clean(BAKED) || fromQuery || clean(localStorage.getItem('master_bot'));
 if (url) {
   const frame = document.createElement('iframe');
   frame.src = url + '/master';
