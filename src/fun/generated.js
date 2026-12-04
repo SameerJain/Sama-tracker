@@ -105,6 +105,8 @@ const OWN_STYLE_CHANCE = 0.5;
 const INVENT_CHANCE = 0.25;
 // a few of the shared ones show it the shape without the whole list to copy from
 const INVENT_EXAMPLES = 5;
+// a line of the scene's history takes one of the points this often, so it shows up now and then without taking over
+const HISTORY_CHANCE = 1 / 7;
 const INVENT_PROMPT = `You come up with scenarios for funny Discord posts about Super Smash Bros. The scenario sets who is talking, where, and in what format, and the character in the message argues their take inside it.
 Write one new scenario that fits that character and their game in particular, in the same form as the examples but not one of them: an unexpected character, situation, event or format, specific enough to be funny.
 Reply with only the scenario, on one line, under 30 words.`;
@@ -176,7 +178,7 @@ export function funMessage({ style, points, video, article }) {
 // a claude-written post in character plus a random SmashWiki screenshot from the game. scenarios name the
 // shared ones that fit the character. articles are SmashWiki categories and videos are YouTube searches,
 // for facts past the game's own talking points. focus matches a paragraph about this game, for articles that cover several
-export function makeFun({ name, line, category, prompt, styles, scenarios = [], points, articles = [], videos = [], focus }, client = defaultClient) {
+export function makeFun({ name, line, category, prompt, styles, scenarios = [], points, history = [], articles = [], videos = [], focus }, client = defaultClient) {
   const unknown = scenarios.filter((each) => !Object.hasOwn(SCENARIOS, each));
   if (unknown.length) throw new Error(`/${name} lists scenarios that don't exist: ${unknown.join(', ')}`);
   const shared = scenarios.map((each) => SCENARIOS[each]);
@@ -265,6 +267,7 @@ export function makeFun({ name, line, category, prompt, styles, scenarios = [], 
     const left = [...points];
     // what was found live stands in for one of the game's own
     const picks = Array.from({ length: video || article ? 2 : 3 }, () => pickFrom(left));
+    if (history.length && Math.random() < HISTORY_CHANCE) picks[0] = anyOf(history);
     const system = inLanguage(`${prompt}\n${RULES}`, lang);
     const response = await client.messages.create({
       model: MODEL,

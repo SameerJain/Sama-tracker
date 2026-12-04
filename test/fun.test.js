@@ -424,7 +424,7 @@ const MIX = ['candidate', 'scene', 'alien', 'pilot', 'subway', 'hostage'];
 
 // a fun post with a fake Claude, so what Claude would get can be checked. posts go in sent, and the
 // requests for a made up scenario go in invented, answered by scenario()
-function funPost(sent, { invented = [], scenario = async () => 'a lighthouse keeper signaling ships about the take' } = {}) {
+function funPost(sent, { invented = [], scenario = async () => 'a lighthouse keeper signaling ships about the take', history } = {}) {
   const client = { messages: { create: async (request) => {
     assert.equal(request.model, MODEL);
     const content = request.messages[0].content;
@@ -436,7 +436,7 @@ function funPost(sent, { invented = [], scenario = async () => 'a lighthouse kee
     return { stop_reason: 'end_turn', content: [{ type: 'text', text: 'post' }] };
   } } };
   return makeFun({
-    name: 'melee', line: 'MELEE', category: 'Screenshots (SSBM)', prompt: 'p', styles: ['a rant'], scenarios: MIX, points: ['one', 'two', 'three'],
+    name: 'melee', line: 'MELEE', category: 'Screenshots (SSBM)', prompt: 'p', styles: ['a rant'], scenarios: MIX, points: ['one', 'two', 'three'], history,
     articles: ['Techniques (SSBM)'], videos: ['melee combo video'], focus: /Melee/,
   }, client);
 }
@@ -561,6 +561,18 @@ test('some posts use only three of the game\'s points', async (t) => {
   fakeSites();
   const { message } = await postWith(t, 0);
   assert.match(message, /^Style: .+\nTalking points: [a-z]+; [a-z]+; [a-z]+$/);
+});
+
+test('one post in seven trades one of the game\'s points for a line of its scene history', async (t) => {
+  fakeSites();
+  const { message } = await postWith(t, 0, { history: ['2013: melee came back'] });
+  assert.match(message, /^Style: .+\nTalking points: 2013: melee came back; [a-z]+; [a-z]+$/);
+});
+
+test('the other posts leave the scene history out', async (t) => {
+  fakeSites();
+  const { message } = await postWith(t, 0.5, { history: ['2013: melee came back'] });
+  assert.doesNotMatch(message, /2013/);
 });
 
 test('a post that would use a video uses an article without a youtube key', async (t) => {

@@ -58,6 +58,22 @@ const TALKING_POINTS = [
   'Project M started as a Brawl mod, so Brawl technically gets credit for it',
 ];
 
+// the scene year by year and its top players. one post in seven gets a line of it in place of a point
+const HISTORY = [
+  '2008: before Brawl came out in North America, Nintendo ran promo tournaments across the US with items on and a 2-minute timer',
+  '2008: Brawl locals pulled 100 players, Meta Knight and Snake filled top 8s, and the Smash Back Room voted not to ban Meta Knight',
+  '2009: lots of Melee players went back to Melee, leaving Brawl to a newer crowd, and Ally beat the game\'s top Meta Knight at Apex 2009 and GENESIS',
+  '2010: MLG ran a Brawl pro circuit for one year but Nintendo wouldn\'t let it stream Brawl, and Gnes won $12,500 at MLG Dallas 2010, the biggest prize one player had won at the time',
+  '2012: once the Meta Knight ban fell apart, each tournament decided: he stayed banned in the Midwest and Texas but legal in the Tristate Area and Japan, and Ice Climbers and Olimar rose',
+  '2014: 9B, a Japanese Ice Climbers player, tied for #1 on SSBBRank 2014, the first SSBBRank',
+  '2014 to 2021: Melee coming back and Smash 4 coming out pulled players away, and Brawl lived on as a side event at places like Super Smash Con',
+  '2022: 686M won Super Smash Con 2022, the first player who mains Brawl over the other Smash games to win a Brawl major',
+  '2023: Super Smash Con 2023 had over 200 Brawl players, the biggest Brawl event since Apex 2014, and GENESIS and Sweet Spot started running Brawl',
+  '2023 and 2024: SSBBRank went back to ranking whole years, and Nintendo added Brawl to its Community Tournament Guidelines',
+  '2025: Player-1\'s Diddy Kong topped SSBBRank 2025, with Vex Kasrani\'s King Dedede 2nd in his first year on the list',
+  'Brawl\'s biggest tournament ever had 400 players',
+];
+
 export default makeFun({
   name: 'brawl',
   line: 'BRAWL WAS GOOD ACTUALLY',
@@ -66,6 +82,7 @@ export default makeFun({
   styles: STYLES,
   scenarios: SCENARIOS,
   points: TALKING_POINTS,
+  history: HISTORY,
   focus: /Brawl\b/,
   articles: [
     'Characters (SSBB)', 'Techniques (SSBB)', 'Stages (SSBB)', 'Items (SSBB)', 'Pokémon (SSBB)', 'Glitches (SSBB)',

@@ -65,6 +65,30 @@ const TALKING_POINTS = [
   'Melee players still calling Ultimate a party game',
 ];
 
+// the scene year by year and its top players. one post in seven gets a line of it in place of a point
+const HISTORY = [
+  'December 2018: Ultimate came out on December 7, Shuton won Umebura SP nine days later with 745 players, and Tweek won Let\'s Make Moves on December 29',
+  '2019: MkLeo won GENESIS 6, the first Ultimate supermajor and his third GENESIS',
+  '2019: Tweek beat MkLeo twice at Frostbite 2019, so MkLeo picked up Joker, the second DLC fighter, and kept winning majors with him',
+  '2019: EVO 2019 had over 3,500 Ultimate players, the biggest Smash tournament ever at the time, and MkLeo won it',
+  '2019: Japan won seven of the season\'s nineteen majors, and the Fall 2019 PGRU had more players from outside the US than in it',
+  '2020: Nintendo\'s president said Nintendo would not fund tournaments, and EVO Japan 2020\'s top prize was a Switch Pro Controller',
+  '2020: COVID moved everything online, The Box drew 8,158 players, the biggest Smash tournament ever, and #FixUltimateOnline trended in April',
+  '2021: Tweek won Smash Ultimate Summit 3, with over $150,000 in prize money, the most for a Smash tournament up to then, and MkLeo won the first Smash World Tour Championships',
+  '2022: Sparg0 won Collision 2022 and Smash Ultimate Summit 4, his first major and supermajor',
+  '2022: Onin\'s Steve won Get On My Level 2022 and beat MkLeo 3-0 at Super Smash Con 2022',
+  '2022: acola broke out in Japan, winning two Golden Week supermajors and then The Gimvitational',
+  '2022: UltRank started and became the ranking everyone goes by',
+  '2023: acola won Smash Ultimate Summit 6 and Super Smash Con 2023 and became the first new #1 in Ultimate, on LumiRank Mid-Year 2023',
+  '2023: the Four Horsemen, acola, Sparg0, Miya and Sonix, won 30 of 37 majors and took the top four spots on LumiRank 2023',
+  '2023: Miya won 11 majors and supermajors, including Kagaribi 11',
+  '2024: Sparg0 fell to 9th on LumiRank 2024.1, then came back to #1 on 2024.2 after a close race with Miya',
+  '2024: Japan held more than half of the top 150 spots on LumiRank 2024.1, and players like SHADIC started taking majors off the Four Horsemen',
+  '2025: Japan took the top four spots on LumiRank Half Year 2025, and Miya won Supernova 2025 and Riptide 2025 without losing a set',
+  '2025: Doramigi reverse swept Miya to win Kagaribi 14, ending a 16-set losing streak against him',
+  '2025: MatchBox launched as a North American and European alternative to Smashmate for online matchmaking',
+];
+
 export default makeFun({
   name: 'ult',
   line: 'I HATE SMASH BROS ULTIMATE',
@@ -73,6 +97,7 @@ export default makeFun({
   styles: STYLES,
   scenarios: SCENARIOS,
   points: TALKING_POINTS,
+  history: HISTORY,
   focus: /Ultimate/,
   articles: [
     'Characters (SSBU)', 'Techniques (SSBU)', 'Stages (SSBU)', 'Items (SSBU)', 'Glitches (SSBU)', 'Final Smashes (SSBU)',
