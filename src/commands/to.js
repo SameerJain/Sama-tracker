@@ -59,6 +59,8 @@ function forget(discordId) {
 // whoever ran it has the TO role. until the server has one, Manage Server counts, so a bot that can't make the
 // role doesn't lock everyone out. someone handed the role in server settings gets remembered for /t-o role list
 function isTO(interaction) {
+  // the master web view runs commands as the bot's owner, whoever's TO in the server
+  if (interaction.master) return true;
   const role = findRole(interaction.guild);
   if (!role) return Boolean(interaction.memberPermissions?.has(PermissionFlagsBits.ManageGuild));
   const yes = hasRole(interaction.member, role);

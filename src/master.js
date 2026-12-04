@@ -1,9 +1,15 @@
 import crypto from 'node:crypto';
-import { guildLocal, isMultiGuild, state, save } from './store.js';
-import { MESSAGE_TYPES, THREAD_MODES, TOURNAMENT_POSTS, messageSettings } from './message-settings.js';
-import { getPlayer, getRegistration } from './startgg.js';
-import { checkDmReminders, checkRegReminders, checkTournaments, newTracked, trackTournament } from './tracker.js';
-import { secondsNow } from './tracker/shared.js';
+import { readFile } from 'node:fs/promises';
+import { ApplicationCommandOptionType as Option, MessageFlags } from 'discord.js';
+import { guildLocal, isMultiGuild, postsChannelId, state } from './store.js';
+import { messageSettings } from './message-settings.js';
+import { checkDmReminders, checkRegReminders, checkTournaments } from './tracker.js';
+import { commands } from './commands/definitions.js';
+import { handleAutocomplete, handleButton, handleCommand } from './commands/index.js';
+import { inTurn } from './commands/turns.js';
+import { failureMessage } from './commands/shared.js';
+import { funCommands } from './fun/index.js';
+import { masterScript } from './master-page.js';
 
 // closed master web view. same pattern as sam.ai's admin page: one password kept in the env,
 // sent as Authorization: Bearer, checked on every API call. the page itself holds no data.
@@ -18,11 +24,32 @@ export function masterAuthorized(req, env = process.env) {
   return got.length === want.length && crypto.timingSafeEqual(got, want);
 }
 
+// the logged in discord client, for server names, channels, roles and members. index.js hands it over once live
+let client = null;
+export const setMasterClient = (value) => { client = value; };
+
+// these only make sense as a post in the channel: a ping for someone, or a fun post taken off its made-ahead queue
+const DISCORD_ONLY = new Set(['matchmaking search', 'reg_warn', ...Object.values(funCommands).map((fun) => fun.name)]);
+
+// every slash command and subcommand as one entry, named "t-o tournament add" like commandName in commands/index.js.
+// the Apps menu ones are /h2h and /scout on a member, which the page has as they are
+function runnable() {
+  const flat = [];
+  const walk = (path, item) => {
+    const subs = (item.options ?? []).filter((option) => option.type === Option.Subcommand || option.type === Option.SubcommandGroup);
+    if (subs.length) for (const sub of subs) walk([...path, sub.name], sub);
+    else flat.push({ name: path.join(' '), path, description: item.description, options: item.options ?? [] });
+  };
+  for (const command of commands.filter((each) => !each.type)) walk([command.name], command);
+  return flat.filter((entry) => !DISCORD_ONLY.has(entry.name));
+}
+const COMMANDS = runnable();
+
 // read-only snapshot of one server. inside the guild so the state proxy reads that server's copy.
 // structuredClone so the page can't hold (or change) the live objects
 function readSnapshot() {
   return structuredClone({
-    channelId: state.channelId,
+    channelId: postsChannelId(),
     settings: messageSettings(),
     players: state.players,
     links: state.links,
@@ -40,6 +67,8 @@ function readSnapshot() {
     socials: state.socials,
     threads: state.threads,
     discordEvents: state.discordEvents,
+    matchmaking: state.matchmaking,
+    matchmakingChannels: state.matchmakingChannels,
     buttons: state.buttons,
     nextPosts: state.nextPosts,
     resultPosts: state.resultPosts,
@@ -53,177 +82,221 @@ function withGuild(guildId, fn) {
   return fn();
 }
 
-export function masterGuilds() {
-  return Object.keys(state.guilds);
+// every server the bot serves, by name: the saved ones and any it joined since, or GUILD_ID in a single-server build
+export function masterServers() {
+  const ids = isMultiGuild() ? new Set([...Object.keys(state.guilds), ...(client?.guilds.cache.keys() ?? [])]) : [process.env.GUILD_ID].filter(Boolean);
+  return [...ids].map((id) => ({ id, name: client?.guilds.cache.get(id)?.name ?? id }));
 }
 
 // only a server the bot knows, else the default. anything else, like __proto__,
 // falls back instead of reading or making a junk entry
 function knownGuild(guildId) {
-  const guilds = masterGuilds();
-  return guildId != null && guilds.includes(guildId) ? guildId : guilds[0] ?? null;
+  const ids = masterServers().map(({ id }) => id);
+  return guildId != null && ids.includes(guildId) ? guildId : ids[0] ?? null;
+}
+
+// what the page's pickers offer: the server's text channels and roles. people come from the snapshot's start.gg side
+function pickers(guild) {
+  const channels = [...(guild?.channels.cache.values() ?? [])].filter((channel) => channel.isTextBased?.() && !channel.isThread?.());
+  const roles = [...(guild?.roles.cache.values() ?? [])].filter((role) => role.id !== guild.id);
+  return {
+    channels: channels.map(({ id, name, type }) => ({ id, name, type })),
+    roles: roles.map(({ id, name }) => ({ id, name })),
+  };
 }
 
 export function masterSnapshot(guildId) {
   const current = knownGuild(guildId);
   const data = withGuild(current, readSnapshot);
-  return { guilds: masterGuilds(), current, multi: isMultiGuild(), ...data };
+  return {
+    servers: masterServers(), current, multi: isMultiGuild(), commands: COMMANDS,
+    ...pickers(client?.guilds.cache.get(current)), ...data,
+  };
 }
 
-// start.gg/user/f64a83c8 or just f64a83c8
-const profileSlug = (input) => input.match(/user\/([\w-]+)/)?.[1] ?? input.trim();
+// discord checks every option against its definition before a handler sees it, and the handlers count on that, like
+// /t-o settings saving threads as it comes. so the page's values get the same checks here, and user, channel and role
+// ids become the objects discord would send
+async function readOption(option, raw, guild) {
+  const bad = new Error(`${option.name} can't be ${String(raw).slice(0, 60)}`);
+  let value = raw;
+  let member = null;
+  if (option.type === Option.Boolean) {
+    if (typeof raw !== 'boolean') throw bad;
+  } else if (option.type === Option.String) {
+    value = String(raw);
+    if (value.length > (option.max_length ?? 6000)) throw bad;
+  } else if (option.type === Option.Integer || option.type === Option.Number) {
+    value = Number(raw);
+    if (!Number.isFinite(value) || (option.type === Option.Integer && !Number.isInteger(value))) throw bad;
+    if (value < (option.min_value ?? -Infinity) || value > (option.max_value ?? Infinity)) throw bad;
+  } else if (option.type === Option.User) {
+    value = /^\d{17,20}$/.test(raw) ? await client?.users.fetch(raw).catch(() => null) : null;
+    if (!value) throw bad;
+    member = await guild?.members.fetch(raw).catch(() => null) ?? null;
+  } else if (option.type === Option.Channel) {
+    value = guild?.channels.cache.get(String(raw));
+    if (!value || (option.channel_types && !option.channel_types.includes(value.type))) throw bad;
+  } else if (option.type === Option.Role) {
+    value = guild?.roles.cache.get(String(raw));
+    if (!value) throw bad;
+  } else {
+    // attachments only ever come from discord
+    throw bad;
+  }
+  if (option.choices && !option.choices.some((choice) => choice.value === value)) throw bad;
+  return { value, member };
+}
 
-// start.gg/tournament/genesis-x/details, a short link like start.gg/genesis, or just the slug
-const tournamentSlug = (input) => {
-  const path = input.replace(/^(https?:\/\/)?(www\.)?(start|smash)\.gg\//, '');
-  return path.match(/tournament\/([\w-]+)/)?.[1] ?? path.split(/[/?#]/)[0];
-};
+async function readOptions(entry, values) {
+  const guild = client?.guilds.cache.get(guildIdNow()) ?? null;
+  const read = {};
+  const members = {};
+  for (const option of entry.options) {
+    const raw = values[option.name];
+    if (raw === undefined || raw === null || raw === '') {
+      if (option.required) throw new Error(`${option.name} is needed`);
+      continue;
+    }
+    ({ value: read[option.name], member: members[option.name] } = await readOption(option, raw, guild));
+  }
+  return { read, members };
+}
 
-const PING_LISTS = {
-  calls: 'callPings', next: 'nextPings', streams: 'streamPings',
-  registration: 'regPings', dm_registration: 'regDmPings', dm_start: 'startDmPings',
-};
+const guildIdNow = () => guildLocal.getStore() ?? masterServers()[0]?.id ?? null;
 
-// every write the page can do. params come from JSON, so validate shapes, not discord permissions:
+// the page acts as the bot's owner, or the team owner for an app a team owns
+async function owner() {
+  const app = client?.application;
+  if (app && !app.owner) await app.fetch().catch(() => null);
+  const id = app?.owner?.ownerId ?? app?.owner?.id;
+  return (id && await client.users.fetch(id).catch(() => null)) ?? { id: id ?? 'master', bot: false, username: 'master', displayName: 'master' };
+}
+
+// a picture a reply uploads, like character art or a rank badge, as something the page can show. a link stays one
+async function asPicture({ attachment, name }) {
+  if (typeof attachment === 'string' && /^https?:\/\//.test(attachment)) return [name, attachment];
+  const bytes = typeof attachment === 'string' ? await readFile(attachment) : attachment;
+  return [name, `data:image/png;base64,${Buffer.from(bytes).toString('base64')}`];
+}
+
+// a reply as the page shows it. a field left out of an edit stays as it was, the way discord keeps it
+async function shown(payload, into = {}) {
+  const data = typeof payload === 'string' ? { content: payload } : payload ?? {};
+  if ('content' in data) into.content = data.content;
+  if ('embeds' in data) into.embeds = data.embeds.map((card) => card.toJSON?.() ?? card);
+  if ('components' in data) {
+    into.buttons = data.components.flatMap((row) => (row.toJSON?.() ?? row).components).map((button) => button.toJSON?.() ?? button)
+      .map(({ custom_id: customId, label, url, disabled }) => ({ customId, label, url, disabled }));
+  }
+  if ('files' in data) into.files = Object.fromEntries(await Promise.all(data.files.map(asPicture)));
+  return into;
+}
+
+// a stand-in for a discord interaction, so the page runs the bot's own handlers with their checks and wording.
+// what they reply collects in messages instead of going to discord. master tells isTO to let the owner through
+async function standIn({ entry, values = {}, customId = null, focused = null }) {
+  const guild = client?.guilds.cache.get(guildIdNow()) ?? null;
+  const { read, members } = entry ? await readOptions(entry, values) : { read: {}, members: {} };
+  const user = await owner();
+  const member = guild && await guild.members.fetch(user.id).catch(() => null);
+  const messages = [];
+  let current = null;
+  const add = async (payload, extra = {}) => {
+    current = await shown(payload, extra);
+    messages.push(current);
+    return current;
+  };
+  // a button's own message, which more and Are you sure change in place
+  const pressed = () => (current?.replaces ? current : add({}, { replaces: true }));
+  const get = (name) => read[name] ?? null;
+  const interaction = {
+    master: true, messages, choices: null,
+    id: crypto.randomUUID(), guildId: guildIdNow(), guild, member, user, client: client ?? {},
+    commandName: entry?.path[0] ?? null, customId, createdTimestamp: Date.now(),
+    memberPermissions: { has: () => true },
+    // nothing uploads, the browser loads start.gg's pictures from their links
+    appPermissions: { has: () => false },
+    deferred: false, replied: false, ephemeral: false,
+    message: customId ? { id: 'master', content: null, embeds: [], components: [], flags: { has: () => false } } : undefined,
+    isButton: () => Boolean(customId),
+    options: {
+      getSubcommandGroup: () => (entry?.path.length === 3 ? entry.path[1] : null),
+      getSubcommand: () => (entry?.path.length > 1 ? entry.path.at(-1) : null),
+      getString: get, getBoolean: get, getInteger: get, getNumber: get, getChannel: get, getRole: get, getUser: get,
+      getAttachment: get,
+      getMember: (name) => members[name] ?? null,
+      getFocused: (full) => (full ? focused : focused?.value ?? ''),
+    },
+    reply: (payload) => {
+      Object.assign(interaction, { replied: true, ephemeral: Boolean(payload?.flags & MessageFlags.Ephemeral) });
+      return add(payload);
+    },
+    deferReply: (options) => {
+      Object.assign(interaction, { deferred: true, ephemeral: Boolean(options?.flags & MessageFlags.Ephemeral) });
+      return add({});
+    },
+    editReply: async (payload) => shown(payload, current ?? await add({})),
+    followUp: (payload) => add(payload),
+    deleteReply: async () => {
+      if (current) messages.splice(messages.indexOf(current), 1);
+      current = null;
+    },
+    deferUpdate: async () => {
+      interaction.deferred = true;
+      await pressed();
+    },
+    update: async (payload) => {
+      interaction.replied = true;
+      return shown(payload, await pressed());
+    },
+    respond: async (choices) => { interaction.choices = choices; },
+  };
+  return interaction;
+}
+
+// a command, button press or autocomplete, the way index.js runs them for discord, through the same turns
+async function answer(request, handler) {
+  let interaction;
+  try {
+    interaction = await standIn(request);
+  } catch (err) {
+    return { error: err.message };
+  }
+  if (request.focused) {
+    await handler(interaction);
+    return { ok: true, choices: interaction.choices ?? [] };
+  }
+  // shortcut: the page waits on one request, so a report slower than the host's request timeout still runs but its
+  // reply never reaches the page. stream the replies to the page if long verbose reports from here become common
+  try {
+    await inTurn(interaction, () => handler(interaction));
+  } catch (err) {
+    console.error(`master view ${request.entry?.name ?? 'button'} failed:`, err);
+    interaction.messages.push({ content: failureMessage(err) });
+  }
+  return { ok: true, messages: interaction.messages };
+}
+
+// every write the page can do: the bot's own commands and buttons, plus running a background check now.
 // whoever has the master key is the owner
 export async function masterAction(guildId, action, params = {}) {
-  const current = guildId ?? masterGuilds()[0];
+  const current = guildId ?? masterServers()[0]?.id ?? null;
   // writes fail closed: a typo must not make a junk server, and __proto__ must not reach the store
-  if (current != null && !masterGuilds().includes(current)) return { error: 'unknown server' };
-  return withGuild(current, async () => {
-    if (action === 'settings') return settingsAction(params.changes ?? {});
-    if (action === 'track.add') return trackAddAction(params.profile);
-    if (action === 'track.remove') return trackRemoveAction(params.userId);
-    if (action === 'track.posts') return trackPostsAction(params.player, params.sets, params.stream);
-    if (action === 'notify') return notifyAction(params.discordId, params.ping, params.on);
-    if (action === 'tournament.add') return tournamentAddAction(params.tournament);
-    if (action === 'tournament.remove') return tournamentRemoveAction(params.id);
-    if (action === 'tournament.posts') return tournamentPostsAction(params.id, params.changes ?? {});
+  if (current != null && !masterServers().some(({ id }) => id === current)) return { error: 'unknown server' };
+  return withGuild(current, () => {
     if (action === 'check') return checkAction(params.name);
-    return { error: `unknown action ${action}` };
+    if (action === 'button') {
+      if (typeof params.customId !== 'string' || !params.customId) return { error: 'pick a button' };
+      return answer({ customId: params.customId.slice(0, 100) }, handleButton);
+    }
+    if (action !== 'command' && action !== 'autocomplete') return { error: `unknown action ${action}` };
+    const entry = COMMANDS.find(({ name }) => name === params.name);
+    if (!entry) return { error: 'unknown command' };
+    if (action === 'command') return answer({ entry, values: params.values ?? {} }, handleCommand);
+    const focused = { name: String(params.option ?? ''), value: String(params.value ?? '').slice(0, 100) };
+    return answer({ entry, focused }, handleAutocomplete);
   });
-}
-
-function settingsAction(changes) {
-  const saved = {};
-  for (const [key, value] of Object.entries(changes)) {
-    if (Object.hasOwn(MESSAGE_TYPES, key) && typeof value === 'boolean') saved[key] = value;
-    else if (key === 'setColors' && typeof value === 'boolean') saved[key] = value;
-    else if (key === 'threads' && Object.hasOwn(THREAD_MODES, value)) saved[key] = value;
-    else if (key === 'eventLength' && Number.isInteger(value) && value >= 2 && value <= 12) saved[key] = value;
-    else if (key === 'recapDay' && Number.isInteger(value) && value >= 0 && value <= 6) saved[key] = value;
-    else if (key === 'recapTime' && /^([01]\d|2[0-3]):[0-5]\d$/.test(value)) saved[key] = value;
-    else if (key === 'timezone' && typeof value === 'string') {
-      try {
-        saved.timezone = new Intl.DateTimeFormat('en-US', { timeZone: value }).resolvedOptions().timeZone;
-      } catch { /* unknown zone, skip */ }
-    } else if (key === 'language' && (value === 'en' || value === 'es')) saved[key] = value;
-    else if (key === 'channelId' && typeof value === 'string' && value) saved.channelId = value;
-  }
-  const previous = messageSettings();
-  const now = secondsNow();
-  const reenabled = Object.keys(MESSAGE_TYPES).filter((type) => saved[type] && !previous[type]);
-  if (reenabled.length) saved.enabledAt = { ...previous.enabledAt, ...Object.fromEntries(reenabled.map((type) => [type, now])) };
-  if (['recapDay', 'recapTime', 'timezone'].some((key) => saved[key] !== undefined && saved[key] !== previous[key])) saved.recapChangedAt = now;
-  if (saved.channelId) state.channelId = saved.channelId;
-  delete saved.channelId;
-  state.messages = { ...state.messages, ...saved };
-  save();
-  return { ok: true, settings: messageSettings() };
-}
-
-async function trackAddAction(profile) {
-  if (!profile || typeof profile !== 'string') return { error: 'paste a start.gg profile link or ID' };
-  const player = await getPlayer(profileSlug(profile));
-  if (!player) return { error: `couldn't find a start.gg player for ${profile.slice(0, 100)}` };
-  if (state.players[player.userId]) return { ok: true, already: true, player: state.players[player.userId] };
-  state.players[player.userId] = newTracked(player);
-  save();
-  return { ok: true, player: state.players[player.userId] };
-}
-
-function trackRemoveAction(userId) {
-  const player = state.players[String(userId)];
-  if (!player) return { error: 'they aren\'t tracked anymore' };
-  delete state.players[String(userId)];
-  save();
-  return { ok: true, tag: player.tag };
-}
-
-function trackPostsAction(player, sets, stream) {
-  const apply = (entry) => {
-    if (sets === 'on' || sets === 'off') {
-      if (sets === 'on' && entry.setResults === false) entry.setResultsOnAt = secondsNow();
-      entry.setResults = sets === 'on';
-    }
-    if (stream === 'on' || stream === 'off') entry.streamAlerts = stream === 'on';
-  };
-  if (player === 'all') {
-    for (const entry of Object.values(state.players)) apply(entry);
-  } else {
-    const entry = state.players[String(player)];
-    if (!entry) return { error: 'they aren\'t tracked anymore' };
-    apply(entry);
-  }
-  save();
-  return { ok: true };
-}
-
-function notifyAction(discordId, ping, on) {
-  const list = PING_LISTS[ping];
-  if (!discordId || !list || typeof on !== 'boolean') return { error: 'pick a person, a ping and on or off' };
-  state[list] = state[list].filter((each) => each !== discordId);
-  if (on) state[list].push(discordId);
-  save();
-  return { ok: true };
-}
-
-async function tournamentAddAction(input) {
-  if (!input || typeof input !== 'string') return { error: 'paste a start.gg tournament link' };
-  const found = await getRegistration(tournamentSlug(input));
-  if (!found) return { error: `couldn't find a start.gg tournament for ${input.slice(0, 100)}` };
-  if (state.tournaments[found.id]?.tracked) return { ok: true, already: true, id: found.id };
-  const tournament = state.tournaments[found.id] ??= {
-    id: found.id, name: found.name, slug: found.slug, startAt: found.startAt, endAt: found.endAt,
-    city: found.city, addrState: found.addrState, venueName: found.venueName,
-    venueAddress: found.venueAddress, isOnline: found.isOnline,
-    images: (found.images ?? []).filter((image) => image.type === 'profile').map(({ url }) => ({ url })),
-    entries: [], userIds: [],
-  };
-  trackTournament(tournament, 'manual');
-  save();
-  return { ok: true, id: found.id, name: found.name };
-}
-
-function tournamentRemoveAction(id) {
-  const tournament = state.tournaments[String(id)];
-  if (!tournament?.tracked) return { error: 'it isn\'t tracked anymore' };
-  delete tournament.tracked;
-  delete tournament.reminder;
-  delete tournament.crew;
-  save();
-  return { ok: true, name: tournament.name };
-}
-
-function tournamentPostsAction(id, changes) {
-  const tournament = state.tournaments[String(id)];
-  if (!tournament?.tracked) return { error: 'it isn\'t tracked anymore' };
-  tournament.tracked.posts ??= {};
-  tournament.tracked.onAt ??= {};
-  const now = secondsNow();
-  for (const [kind, value] of Object.entries(changes)) {
-    if (!TOURNAMENT_POSTS.includes(kind)) continue;
-    if (value === 'default') delete tournament.tracked.posts[kind];
-    else if (value === 'on' || value === 'off') {
-      const was = tournament.tracked.posts[kind] ?? 'default';
-      tournament.tracked.posts[kind] = value === 'on';
-      if (value === 'on' && was !== true && kind !== 'registration') tournament.tracked.onAt[kind] = now;
-      // no onAt for registration, like the discord path: reminders start from the next one still to come
-      if (kind === 'registration') delete tournament.tracked.onAt.registration;
-    }
-  }
-  save();
-  return { ok: true, posts: tournament.tracked.posts };
 }
 
 async function checkAction(name) {
@@ -234,7 +307,8 @@ async function checkAction(name) {
   return { ok: true };
 }
 
-// tiny single-page UI. no build step, no deps: password in, Bearer out, like sam.ai/admin
+// tiny single-page UI. no build step, no deps: password in, Bearer out, like sam.ai/admin. the script is
+// masterScript from master-page.js, put in with toString so the test runs the same code
 export const MASTER_PAGE = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>master</title><meta name="robots" content="noindex,nofollow">
@@ -248,8 +322,9 @@ header .row{max-width:1100px;margin:0 auto}
 h1{font-size:16px;margin:0 12px 0 0;letter-spacing:.02em}
 h1 span{color:var(--accent)}
 main{max-width:1100px;margin:0 auto;padding:16px 20px 64px}
-#app{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px}
-section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+#app,#dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px}
+#app{margin-bottom:16px}
+section{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:14px 16px;min-width:0}
 section.wide{grid-column:1/-1}
 h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 10px}
 table{border-collapse:collapse;width:100%;margin:8px 0 0}
@@ -258,122 +333,45 @@ td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertic
 tr:last-child td{border-bottom:0}
 .scroll{overflow-x:auto}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
-label{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:100%}
-.toggles label{background:var(--off-bg);border-radius:999px;padding:4px 10px;cursor:pointer}
-input,select,button{max-width:100%;font:inherit;color:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:7px;background:var(--bg)}
-input[type=checkbox]{padding:0;accent-color:var(--accent)}
+label{display:inline-flex;flex-direction:column;gap:3px;max-width:100%}
+label small{color:var(--mute)}
+#opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:10px;margin:10px 0}
+input,select,button{max-width:100%;font:inherit;color:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:2px;background:var(--bg)}
 input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-button{cursor:pointer;background:var(--card)}
+button,a.button{cursor:pointer;background:var(--card)}
+a.button{display:inline-block;padding:7px 10px;border:1px solid var(--line);border-radius:2px;color:inherit;text-decoration:none}
 button:hover{border-color:var(--accent)}
-#load,#save-settings,#add-player,#add-t,#ping-save{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-[data-untrack],[data-untournament]{color:var(--bad)}
+button:disabled{opacity:.5;cursor:default}
+.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.danger{color:var(--bad)}
 .pill{display:inline-block;min-width:30px;text-align:center;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:600}
 .pill.on{color:var(--on);background:var(--on-bg)}.pill.off{color:var(--offc);background:var(--off-bg)}
-.off,.mute{color:var(--mute)}
+.mute{color:var(--mute)}
 code{font-size:12px;color:var(--mute)}
 #msg{margin:0 0 12px;min-height:1.4em}.err{color:var(--bad)}.ok{color:var(--on)}
+.reply{border:1px solid var(--line);border-radius:2px;padding:10px 12px;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.reply .who{font-size:12px;color:var(--mute);margin-bottom:4px}
+.card{border-left:4px solid var(--accent);padding:6px 10px;margin:8px 0;background:var(--bg)}
+.card img.thumb{float:right;max-width:72px;max-height:72px;margin:0 0 6px 8px}
+.card img.big{display:block;max-width:100%;max-height:360px;margin-top:6px}
+.card .field{margin-top:6px}
+small.tiny{color:var(--mute)}
 </style>
 </head><body>
-<header><div class="row"><h1>sama<span>tracker</span> master</h1><input id="pw" type="password" placeholder="master password" style="flex:1;min-width:180px"><select id="guild"></select><button id="load">load</button></div></header>
+<header><div class="row"><h1>sama<span>tracker</span> master</h1><input id="pw" type="password" placeholder="master password" style="flex:1;min-width:180px"><select id="guild" aria-label="server"></select><button id="load" class="primary">load</button></div></header>
 <main><p id="msg" class="mute">enter the password and load</p>
-<div id="app"></div></main>
-<script>
-let PW = sessionStorage.getItem('master_pw') || '';
-if (PW) document.getElementById('pw').value = PW;
-const auth = () => ({ Authorization: 'Bearer ' + PW });
-function say(text, bad) { const m = document.getElementById('msg'); m.textContent = text; m.className = bad ? 'err' : 'ok'; }
-async function api(path, body) {
-  const res = await fetch(path, { headers: { ...auth(), ...(body ? { 'Content-Type': 'application/json' } : {}) }, ...(body ? { method: 'POST', body: JSON.stringify(body) } : {}) });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || ('http ' + res.status));
-  return data;
-}
-function box(title, inner, wide) { return '<section' + (wide ? ' class="wide"' : '') + '><h2>' + title + '</h2>' + inner + '</section>'; }
-function pill(on) { return '<span class="pill ' + (on ? 'on' : 'off') + '">' + (on ? 'on' : 'off') + '</span>'; }
-function esc(s) { return String(s ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;'); }
-async function load() {
-  PW = document.getElementById('pw').value;
-  sessionStorage.setItem('master_pw', PW);
-  const guildId = document.getElementById('guild').value || undefined;
-  try {
-    const s = await api('/api/master/snapshot' + (guildId ? '?guildId=' + encodeURIComponent(guildId) : ''));
-    const g = document.getElementById('guild');
-    g.innerHTML = s.guilds.map((id) => '<option value="' + esc(id) + '"' + (id === s.current ? ' selected' : '') + '>' + esc(id) + '</option>').join('') || '<option value="">single server</option>';
-    render(s);
-    say('loaded ' + Object.keys(s.players).length + ' tracked players, ' + Object.values(s.tournaments).filter((t) => t.tracked).length + ' tracked tournaments');
-  } catch (e) { say(e.message, true); }
-}
-function render(s) {
-  const app = document.getElementById('app');
-  const sw = Object.entries(s.settings).filter(([k]) => ['sets', 'streams', 'calls', 'next', 'rollcall', 'results', 'top8', 'registration', 'events', 'slippi', 'recap', 'bills'].includes(k));
-  let h = box('settings', '<div class="row toggles">' + sw.map(([k, v]) => '<label><input type="checkbox" data-set="' + k + '"' + (v ? ' checked' : '') + '> ' + esc(k) + '</label>').join(' ') + '</div>'
-    + '<div class="row"><label>threads <select id="f-threads"><option value="off">off</option><option value="tournament">per tournament</option><option value="event">per event</option></select></label>'
-    + '<label>event hours <input id="f-eventLength" size="3"></label><label>recap <input id="f-recapDay" size="2" placeholder="0-6"> <input id="f-recapTime" size="5" placeholder="21:00"> <input id="f-timezone" size="20" placeholder="America/New_York"></label>'
-    + '<label>lang <select id="f-language"><option value="en">en</option><option value="es">es</option></select></label>'
-    + '<label>set colors <input type="checkbox" id="f-setColors"></label><button id="save-settings">save settings</button></div>'
-    + '<p class="mute">channel: <code>' + esc(s.channelId || 'not set') + '</code></p>', true);
-  h += box('tracked players (' + Object.keys(s.players).length + ')', '<div class="row"><input id="add-profile" placeholder="start.gg/user/… or ID" style="flex:1"><button id="add-player">track player</button></div>'
-    + '<div class="scroll"><table><tr><th>tag</th><th>discord</th><th>sets</th><th>streams</th><th></th></tr>' + Object.values(s.players).map((p) => '<tr><td>' + esc(p.tag) + '</td><td>' + esc(p.discordId || '') + '</td><td>' + pill(p.setResults !== false) + ' <button data-posts="' + esc(p.userId) + '" data-kind="sets">flip</button></td><td>' + pill(p.streamAlerts !== false) + ' <button data-posts="' + esc(p.userId) + '" data-kind="stream">flip</button></td><td><button data-untrack="' + esc(p.userId) + '">untrack</button></td></tr>').join('') + '</table></div>', true);
-  h += box('tournaments (' + Object.values(s.tournaments).filter((t) => t.tracked).length + ' tracked)', '<div class="row"><input id="add-tournament" placeholder="start.gg/tournament/…" style="flex:1"><button id="add-t">track tournament</button></div>'
-    + '<div class="scroll"><table><tr><th>name</th><th>start</th><th>posts</th><th></th></tr>' + Object.values(s.tournaments).filter((t) => t.tracked).map((t) => '<tr><td>' + esc(t.name) + '</td><td>' + (t.startAt ? new Date(t.startAt * 1000).toLocaleDateString() : '?') + '</td><td><code>' + esc(JSON.stringify(t.tracked.posts || {})) + '</code> <button data-tposts="' + esc(t.id) + '">edit</button></td><td><button data-untournament="' + esc(t.id) + '">stop</button></td></tr>').join('') + '</table></div>', true);
-  h += box('pings', '<div class="row"><input id="ping-who" placeholder="discord id"><select id="ping-kind"><option value="calls">calls</option><option value="next">next</option><option value="streams">streams</option><option value="registration">registration</option><option value="dm_registration">dm_registration</option><option value="dm_start">dm_start</option></select><select id="ping-on"><option value="on">on</option><option value="off">off</option></select><button id="ping-save">set ping</button></div>'
-    + '<p class="mute">' + ['calls', 'registration', 'streams', 'next', 'dm_registration', 'dm_start'].map((k) => esc(k) + ': ' + (s.pings[k] || []).length).join(' · ') + '</p>');
-  h += box('checks', '<div class="row"><button data-check="tournaments">run tournament check</button><button data-check="reminders">run reminders</button><button data-check="dms">run 1-hour DMs</button></div><p class="off">same checks the bot runs on its loops</p>');
-  h += box('more', '<p class="mute">TO role: ' + esc(s.toRole.id || 'none') + ' · known TOs: ' + s.toRole.members.length + ' · links: ' + Object.keys(s.links).length + ' · slippi: ' + Object.keys(s.slippi).length + ' · socials: ' + s.socials.length + ' · threads: ' + Object.keys(s.threads).length + ' · events: ' + Object.keys(s.discordEvents).length + ' · watched cards: ' + (s.buttons.length + s.nextPosts.length + s.resultPosts.length + s.callPosts.length) + '</p>');
-  app.innerHTML = h;
-  document.getElementById('f-threads').value = s.settings.threads || 'off';
-  document.getElementById('f-eventLength').value = s.settings.eventLength ?? '';
-  document.getElementById('f-recapDay').value = s.settings.recapDay ?? '';
-  document.getElementById('f-recapTime').value = s.settings.recapTime ?? '';
-  document.getElementById('f-timezone').value = s.settings.timezone ?? '';
-  document.getElementById('f-language').value = s.settings.language || 'en';
-  document.getElementById('f-setColors').checked = !!s.settings.setColors;
-  const gid = () => document.getElementById('guild').value || undefined;
-  const act = async (action, params) => { try { const r = await api('/api/master/action', { guildId: gid(), action, params }); say(JSON.stringify(r).slice(0, 200)); load(); } catch (e) { say(e.message, true); } };
-  document.getElementById('save-settings').onclick = () => {
-    const changes = {};
-    document.querySelectorAll('[data-set]').forEach((el) => { changes[el.dataset.set] = el.checked; });
-    changes.threads = document.getElementById('f-threads').value;
-    const el = parseInt(document.getElementById('f-eventLength').value, 10);
-    if (!isNaN(el)) changes.eventLength = el;
-    const day = parseInt(document.getElementById('f-recapDay').value, 10);
-    if (!isNaN(day)) changes.recapDay = day;
-    if (document.getElementById('f-recapTime').value) changes.recapTime = document.getElementById('f-recapTime').value;
-    if (document.getElementById('f-timezone').value) changes.timezone = document.getElementById('f-timezone').value;
-    changes.language = document.getElementById('f-language').value;
-    changes.setColors = document.getElementById('f-setColors').checked;
-    act('settings', { changes });
-  };
-  document.getElementById('add-player').onclick = () => act('track.add', { profile: document.getElementById('add-profile').value });
-  document.getElementById('add-t').onclick = () => act('tournament.add', { tournament: document.getElementById('add-tournament').value });
-  document.getElementById('ping-save').onclick = () => act('notify', { discordId: document.getElementById('ping-who').value, ping: document.getElementById('ping-kind').value, on: document.getElementById('ping-on').value === 'on' });
-  app.querySelectorAll('[data-untrack]').forEach((b) => { b.onclick = () => { if (confirm('untrack?')) act('track.remove', { userId: b.dataset.untrack }); }; });
-  app.querySelectorAll('[data-untournament]').forEach((b) => { b.onclick = () => { if (confirm('stop tracking?')) act('tournament.remove', { id: b.dataset.untournament }); }; });
-  app.querySelectorAll('[data-posts]').forEach((b) => { b.onclick = () => {
-    const cur = b.parentElement.textContent.includes('on');
-    act('track.posts', { player: b.dataset.posts, ...(b.dataset.kind === 'sets' ? { sets: cur ? 'off' : 'on' } : { stream: cur ? 'off' : 'on' }) });
-  }; });
-  app.querySelectorAll('[data-tposts]').forEach((b) => { b.onclick = () => {
-    const kind = prompt('which kind? sets, streams, calls, next, top8, registration');
-    if (!kind) return;
-    const value = prompt('on, off or default?', 'off');
-    if (!value) return;
-    act('tournament.posts', { id: b.dataset.tposts, changes: { [kind]: value } });
-  }; });
-  app.querySelectorAll('[data-check]').forEach((b) => { b.onclick = () => act('check', { name: b.dataset.check }); });
-}
-document.getElementById('load').onclick = load;
-document.getElementById('pw').onkeydown = (e) => { if (e.key === 'Enter') load(); };
-if (PW) load();
-</script></body></html>`;
+<div id="app"></div><div id="dash"></div></main>
+<datalist id="people"></datalist>
+<script>(${masterScript})(document, window);</script></body></html>`;
 
 // http handler shared with health.js. true when this answered, false for other paths
 export async function handleMaster(req, res) {
   const path = (req.url ?? '').split('?')[0];
-  // the page runs its own inline script and talks only to this host. only the samatracker shell (web/) may frame it
+  // the page runs its own inline script and talks only to this host. pictures come from start.gg, discord and
+  // uploads shown as data. only the samatracker shell (web/) may frame it
   const pageHeaders = {
     'content-type': 'text/html; charset=utf-8',
-    'content-security-policy': "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'self' https://samatracker.vercel.app",
+    'content-security-policy': "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src https: data:; connect-src 'self'; frame-ancestors 'self' https://samatracker.vercel.app",
     'x-content-type-options': 'nosniff',
   };
   const apiHeaders = { 'content-type': 'application/json', 'x-content-type-options': 'nosniff' };

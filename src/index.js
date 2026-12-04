@@ -9,6 +9,7 @@ import { messageSettings } from './message-settings.js';
 import { setFallbackImage } from './embeds/index.js';
 import { warmFunPosts } from './fun/index.js';
 import { setHealthReady, startHealth, stopHealth } from './health.js';
+import { setMasterClient } from './master.js';
 import { flushSave, forGuild, guildLocal, isMultiGuild, migrateLegacyToGuild, postsChannelId, save } from './store.js';
 
 // answered until the bot is logged in and tracking, so railway only switches
@@ -107,6 +108,7 @@ function goLive(singleChannel) {
   process.once('SIGTERM', () => shutdown('SIGTERM', client).catch(console.error));
   process.once('SIGINT', () => shutdown('SIGINT', client).catch(console.error));
   startTracking(client, singleChannel);
+  setMasterClient(client);
   setHealthReady(true);
 }
 
