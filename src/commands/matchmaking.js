@@ -186,7 +186,8 @@ async function matchmakingSearch(interaction) {
   const game = interaction.options.getString('game', true);
   const { label } = MATCHMAKING[game];
   const role = findRole(interaction.guild, game);
-  if (!role || !interaction.member.roles.cache.has(role.id)) {
+  // the master view runs as the bot's owner, who may not be in this server
+  if (!role || !interaction.member?.roles.cache.has(role.id)) {
     return replyEphemeral(interaction, t`You need the **${role?.name ?? MATCHMAKING[game].role}** role to ping it. \`/matchmaking role game:${label}\` gives it to you.`);
   }
   const last = searchedAt.get(searchKey(interaction, game));

@@ -64,6 +64,10 @@ const guild = {
   channels: { cache: new Map([[TEXT, channel(TEXT, 'bot', 0)], [VOICE, channel(VOICE, 'voice', 2, false)], [THREAD, channel(THREAD, 'thread', 11)]]) },
   roles: { cache: new Map([['guild-1', { id: 'guild-1', name: '@everyone' }], [TO_ROLE, { id: TO_ROLE, name: 'TO' }]]) },
   members: {
+    cache: new Map([
+      [OWNER, { id: OWNER, displayName: 'Sammy', user: users[OWNER] }],
+      [MEMBER, { id: MEMBER, displayName: 'Crew Discord', user: users[MEMBER] }],
+    ]),
     fetch: async (id) => {
       if (typeof id === 'object') return new Map(id.user.map((each) => [each, { id: each }]));
       if (!users[id]) throw new Error('unknown member');
@@ -114,10 +118,19 @@ test('the snapshot names the server and offers its text channels, its roles and 
   assert.equal(snap.multi, false);
   assert.deepEqual(snap.channels, [{ id: TEXT, name: 'bot', type: 0 }]);
   assert.deepEqual(snap.roles, [{ id: TO_ROLE, name: 'TO' }]);
+  assert.deepEqual(snap.members, [{ id: OWNER, name: 'Sammy' }, { id: MEMBER, name: 'Crew Discord' }]);
   const names = snap.commands.map(({ name }) => name);
   for (const name of ['t-o settings', 't-o tournament add', 't-o role add', 'track posts', 'notify', 'slippi add', 'socials_edit add', 'matchmaking channel', 'stats', 'link']) assert.ok(names.includes(name), name);
-  // a ping or a fun post only means something in discord
-  for (const name of ['reg_warn', 'matchmaking search', 'bills', 'H2H with me']) assert.ok(!names.includes(name), name);
+  // every command has an area, so none lands under Other
+  for (const entry of snap.commands) assert.notEqual(entry.area, 'Other', entry.name);
+  // a ping or a fun post goes out in the channel for real, and says so
+  for (const name of ['reg_warn', 'matchmaking search', 'bills', 'melee']) {
+    assert.ok(names.includes(name), name);
+    assert.equal(snap.commands.find((entry) => entry.name === name).posts, true);
+  }
+  assert.equal(snap.commands.find((entry) => entry.name === 'stats').posts, false);
+  // the Apps menu ones ride along as /h2h and /scout
+  assert.deepEqual(snap.covers.menus, ['H2H with me', 'Scout them']);
   // a copy, so the page can't change the live state
   snap.pings.calls.push('nobody');
   assert.deepEqual(state.callPings, []);
@@ -176,6 +189,16 @@ test('options get discord\'s checks before a handler sees them', async () => {
   await fails('t-o role set', { role: '1' }, /role/);
   await fails('matchmaking role', { game: 'ult', duration: 0.25 }, /duration/);
   await fails('samai', { image: 'https://example.com/x.png' }, /image/);
+  // a User box takes a tag the bot knows, the way the people list shows it
+  const tagged = await command('notify', { user: 'crew' });
+  assert.equal(tagged.error, undefined);
+  assert.match(text(tagged), /match call|next opponent|stream|reg/i);
+  // and a server member's discord name, with the id still working when that's wanted
+  const named = await command('notify', { user: 'Sammy' });
+  assert.equal(named.error, undefined);
+  const byId = await command('notify', { user: MEMBER });
+  assert.equal(byId.error, undefined);
+  await fails('notify', { user: 'Nobody Here' }, /user/);
   // a role that's there goes through
   const out = await command('t-o role set', { role: TO_ROLE });
   assert.equal(out.ok, true);
@@ -235,9 +258,27 @@ test('an unknown server, action or command fails closed without making an entry'
   assert.equal({}.players, undefined);
   assert.equal(master.masterSnapshot('__proto__').current, 'guild-1');
   assert.match((await master.masterAction(null, 'nope', {})).error, /unknown action nope/);
-  assert.equal((await command('reg_warn', {})).error, 'unknown command');
+  assert.equal((await command('nope', {})).error, 'unknown command');
   assert.equal((await master.masterAction(null, 'command')).error, 'unknown command');
   assert.match((await master.masterAction(null, 'check', {})).error, /pick tournaments/);
+});
+
+test('a server that never saved anything gets its own empty entry instead of the root\'s lists', async () => {
+  process.env.MULTI_GUILD = 'true';
+  client.guilds.cache.set('g2', { id: 'g2', name: 'Rochester', channels: { cache: new Map() }, roles: { cache: new Map() } });
+  try {
+    assert.ok(!Object.hasOwn(state.guilds, 'g2'));
+    const snap = master.masterSnapshot('g2');
+    assert.ok(Object.hasOwn(state.guilds, 'g2'));
+    // the root tracks Crew, but the new server starts empty
+    assert.ok(state.players[1]);
+    assert.deepEqual(snap.players, {});
+  } finally {
+    client.guilds.cache.delete('g2');
+    delete state.guilds.g2;
+    delete process.env.MULTI_GUILD;
+    save();
+  }
 });
 
 test('every server gets its own data, and the checks run in each', async () => {
@@ -361,42 +402,42 @@ const find = (root, selector, label) => root.querySelectorAll(selector).find((ea
 test('the page loads the server, lists what it tracks and runs commands from its form', async () => {
   state.slippi['slippi-uid'] = { uid: 'slippi-uid', name: 'Crew', code: 'CREW#1', rank: 'Gold 2', discordId: MEMBER };
   const { $, sent } = page();
-  await until(() => $('msg').textContent === 'Loaded Buffalo Smash.');
-  assert.match($('dash').innerHTML, /Slippi watchlist \(1\)[\s\S]*CREW#1[\s\S]*Gold 2/);
+  await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
+  assert.match($('view').innerHTML, /Slippi watchlist \(1\)[\s\S]*CREW#1[\s\S]*Gold 2/);
   delete state.slippi['slippi-uid'];
   assert.match($('guild').innerHTML, /<option value="guild-1" selected>Buffalo Smash<\/option>/);
   assert.match($('people').innerHTML, new RegExp(`<option value="${MEMBER}">Crew</option>`));
-  assert.match($('dash').innerHTML, /tracked players \(1\)/);
-  assert.match($('dash').innerHTML, /tracked tournaments \(1\)/);
-  assert.match($('dash').innerHTML, /reminders 48h, 6h/);
-  assert.match($('dash').innerHTML, /posts channel #bot/);
-  assert.match($('dash').innerHTML, /role @TO/);
+  assert.match($('view').innerHTML, /Tracked players \(1\)/);
+  assert.match($('view').innerHTML, /Tracked tournaments \(1\)/);
+  assert.match($('view').innerHTML, /Reminders 48 and 6 hours before/);
+  assert.match($('view').innerHTML, /#bot/);
+  assert.match($('view').innerHTML, /@TO/);
+  assert.match($('view').innerHTML, /The bot runs in Buffalo Smash/);
+  // the sidebar lists every command by area, marking the ones that post in the channel
+  assert.match($('nav').innerHTML, /All \d+ commands and subcommands/);
+  assert.match($('nav').innerHTML, /\/reg_warn <span class="tag">posts<\/span>/);
+  assert.match($('nav').innerHTML, /\/stats<\/button>/);
 
   // the form follows the command: on or off, choices, channels, roles, people, numbers and autocomplete
-  $('cmd').value = 't-o settings';
-  $('cmd').onchange();
+  $('nav').querySelector('[data-open="t-o settings"]').click();
   const settingsForm = $('opts').innerHTML;
   assert.match(settingsForm, /<option value="true">True<\/option>/);
-  assert.match(settingsForm, /<option value="tournament">/);
-  assert.match(settingsForm, new RegExp(`<option value="${TEXT}">#bot</option>`));
+  assert.match(settingsForm, new RegExp(`<option value="${TEXT}">#bot<\/option>`));
   assert.doesNotMatch(settingsForm, new RegExp(VOICE));
   assert.match(settingsForm, /type="number"/);
   assert.match(settingsForm, /list="ac-timezone"/);
-  $('cmd').value = 't-o role set';
-  $('cmd').onchange();
-  assert.match($('opts').innerHTML, new RegExp(`<option value="${TO_ROLE}">@TO</option>`));
-  $('cmd').value = 'samai';
-  $('cmd').onchange();
-  assert.match($('opts').innerHTML, /only in Discord/);
-  $('cmd').value = 'link';
-  $('cmd').onchange();
-  $('cmd').value = 'notify';
-  $('cmd').onchange();
-  assert.match($('opts').innerHTML, /list="people" placeholder="Discord id"/);
+  $('nav').querySelector('[data-open="t-o role set"]').click();
+  assert.match($('opts').innerHTML, new RegExp(`<option value="${TO_ROLE}">@TO<\/option>`));
+  $('nav').querySelector('[data-open="samai"]').click();
+  assert.match($('opts').innerHTML, /Link to a picture in Discord/);
+  $('nav').querySelector('[data-open="notify"]').click();
+  assert.match($('opts').innerHTML, /list="people"/);
+  // a command that posts says where it goes instead of keeping its answer on the page
+  $('nav').querySelector('[data-open="reg_warn"]').click();
+  assert.match($('view').innerHTML, /This one posts in #bot for everyone/);
 
   // typing in an autocomplete box asks the bot
-  $('cmd').value = 'track posts';
-  $('cmd').onchange();
+  $('nav').querySelector('[data-open="track posts"]').click();
   const player = $('opts').querySelector('[data-opt="player"]');
   player.value = 'cr';
   player.dispatch('input');
@@ -404,54 +445,110 @@ test('the page loads the server, lists what it tracks and runs commands from its
   $('opts').querySelector('[data-opt="sets"]').dispatch('input');
 
   // run reads each box as its type and skips the empty ones
-  $('cmd').value = 't-o settings';
-  $('cmd').onchange();
+  $('nav').querySelector('[data-open="t-o settings"]').click();
   $('opts').querySelector('[data-opt="bills"]').value = 'true';
   $('opts').querySelector('[data-opt="event_length"]').value = '6';
   $('opts').querySelector('[data-opt="time"]').value = '19:30';
   $('run').onclick();
-  await until(() => $('msg').textContent === 'Ran /t-o settings.');
+  await until(() => $('msg').textContent === 'Ran /t-o settings. Its answer is in Answers.');
   assert.deepEqual(sent.find((body) => body?.params?.name === 't-o settings').params.values, { bills: true, event_length: 6, time: '19:30' });
   assert.equal(state.messages.bills, true);
   assert.match($('out').innerHTML, /<b>Automatic posts<\/b>/);
 
   // a command that fails its checks says why
-  $('cmd').value = 't-o tournament add';
-  $('cmd').onchange();
+  $('nav').querySelector('[data-open="t-o tournament add"]').click();
   $('run').onclick();
   await until(() => $('msg').className === 'err');
   assert.equal($('msg').textContent, 'tournament is needed');
 });
 
-test('the dashboard\'s buttons run commands, open their form and run checks', async () => {
+test('the dashboard buttons run commands, open their form and run checks', async () => {
+  await command('track posts', { player: '1', sets: 'off', stream: 'off' });
   const { $ } = page();
-  await until(() => $('msg').textContent === 'Loaded Buffalo Smash.');
-  // flipping someone's set results runs /track posts for them
-  find($('dash'), 'button', 'turn on').click();
-  await until(() => $('msg').textContent === 'Ran /track posts.');
+  await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
+  // flipping someone's switch runs /track posts for them
+  const switches = $('view').querySelectorAll('[data-flip]');
+  assert.equal(switches.length, 2);
+  assert.equal(switches[0].getAttribute('aria-label'), 'Set results for Crew');
+  assert.equal(switches[0].checked, false);
+  switches[0].checked = true;
+  switches[0].dispatch('change');
+  await until(() => /^Ran \/track posts/.test($('msg').textContent));
   assert.equal(state.players[1].setResults, true);
+  assert.equal(state.players[1].streamAlerts, false);
   // a form button opens the command with the row's options filled in
-  find($('dash'), 'button', 'posts').click();
-  assert.equal($('cmd').value, 't-o tournament posts');
-  assert.match($('opts').innerHTML, /data-opt="tournament" data-type="3" type="text" list="ac-tournament" value="7"/);
-  // an Are you sure from a dashboard button gets pressed in the replies
-  find($('dash'), 'button', 'stop').click();
+  find($('view'), 'button', 'Change its posts').click();
+  assert.match($('view').innerHTML, /\/t-o tournament posts/);
+  assert.match($('opts').innerHTML, /data-opt="tournament"[\s\S]*value="7"/);
+  // back to the dashboard for the rest
+  find($('nav'), 'button', 'Overview').click();
+  // an Are you sure from a dashboard button gets pressed in the answers
+  const stops = $('view').querySelectorAll('button').filter((button) => button.textContent === 'Stop tracking');
+  assert.equal(stops.length, 2);
+  stops[1].click();
   await until(() => $('out').innerHTML.includes('Stop tracking Local?'));
   const sure = find($('out'), 'button', 'Stop tracking');
   const question = sure.closest('[data-reply]');
   sure.click();
   await until(() => question.innerHTML.includes('Stopped tracking Local.'));
   assert.ok(!state.tournaments[7].tracked);
-  find($('dash'), 'button', 'run the tournament check').click();
-  await until(() => $('msg').textContent === 'Ran the tournaments check.');
+  find($('view'), 'button', 'Check tournaments').click();
+  await until(() => $('msg').textContent === 'Checked the tournaments.');
   // clicks on nothing in particular do nothing
-  $('dash').dispatch('click');
+  const said = $('msg').textContent;
+  $('view').dispatch('click');
   $('out').dispatch('click');
+  assert.equal($('msg').textContent, said);
+});
+
+test('automatic posts flip as switches that run /t-o settings', async () => {
+  const { $ } = page();
+  await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
+  // one switch per automatic post plus set result colors, the same switch ui as the tracked players
+  assert.ok($('view').querySelector('[data-settings-switch="bills"]'));
+  assert.ok($('view').querySelector('[data-settings-switch="events"]'));
+  assert.ok($('view').querySelector('[data-settings-switch="set_colors"]'));
+  // the server's members reach the people list under their discord names
+  assert.ok($('people').innerHTML.includes('Sammy'));
+  const bills = $('view').querySelector('[data-settings-switch="bills"]');
+  assert.equal(bills.getAttribute('aria-label'), 'Bills final results');
+  assert.equal(bills.checked, true);
+  bills.checked = false;
+  bills.dispatch('change');
+  await until(() => /^Ran \/t-o settings/.test($('msg').textContent));
+  assert.equal(state.messages.bills, false);
+  assert.equal($('view').querySelector('[data-settings-switch="bills"]').checked, false);
+  $('msg').textContent = '';
+  const back = $('view').querySelector('[data-settings-switch="bills"]');
+  back.checked = true;
+  back.dispatch('change');
+  await until(() => /^Ran \/t-o settings/.test($('msg').textContent));
+  assert.equal(state.messages.bills, true);
+});
+
+test('the overview names every server in a multi-server build', async () => {
+  process.env.MULTI_GUILD = 'true';
+  client.guilds.cache.set('g2', { id: 'g2', name: 'Rochester', channels: { cache: new Map() }, roles: { cache: new Map() } });
+  try {
+    const { $ } = page();
+    await until(() => /^Opened /.test($('msg').textContent));
+    $('guild').value = 'g2';
+    $('guild').onchange();
+    await until(() => $('msg').textContent === 'Opened Rochester.');
+    assert.match($('view').innerHTML, /The bot is in \d+ servers/);
+  } finally {
+    client.guilds.cache.delete('g2');
+    delete state.guilds.g2;
+    delete process.env.MULTI_GUILD;
+    save();
+  }
 });
 
 test('replies show discord\'s markdown, cards, pictures and buttons, and errors say why', async () => {
   const { $, answers } = page();
-  await until(() => $('msg').textContent === 'Loaded Buffalo Smash.');
+  await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
+  // run a command so the run button exists, then hand back a crafted reply instead
+  $('nav').querySelector('[data-open="help"]').click();
   answers.push({
     ok: true,
     messages: [
@@ -472,7 +569,7 @@ test('replies show discord\'s markdown, cards, pictures and buttons, and errors 
   assert.match(out, /<b>Bold<\/b> <code>code<\/code> <a href="https:\/\/start.gg" target="_blank" rel="noopener noreferrer">start.gg<\/a>/);
   assert.match(out, /#bot #9 @TO @Crew @5/);
   assert.match(out, /<small class="tiny">small &lt;script&gt;<\/small>/);
-  assert.match(out, /border-left-color:#ff0000/);
+  assert.match(out, /border-color:#ff0000/);
   assert.match(out, /<img class="thumb" src="data:image\/png;base64,AA=="/);
   assert.match(out, /<img class="big" src="https:\/\/img\/b.png"/);
   assert.doesNotMatch(out, /javascript:/);
@@ -482,17 +579,17 @@ test('replies show discord\'s markdown, cards, pictures and buttons, and errors 
   // a reply with nothing to say still shows, and a press that swaps its message in place keeps the title
   answers.push({ ok: true, messages: [] });
   $('run').onclick();
-  await until(() => $('out').innerHTML.includes('Done, with no reply.'));
+  await until(() => $('out').innerHTML.includes('Done. The bot had nothing to say back.'));
   // the fake document doesn't write child changes back into its parent's html, so this keeps the element itself
   const swapIn = (title) => {
-    $('out').innerHTML = `<div class="reply" data-reply="x"><div class="who">${title}</div><button data-press="confirm:x">Go</button></div>`;
+    $('out').innerHTML = `<div class="reply" data-reply="x"><div class="who"><b>${title}</b></div><button data-press="confirm:x">Go</button></div>`;
     return $('out').querySelector('[data-reply="x"]');
   };
   let home = swapIn('/old');
   answers.push({ ok: true, messages: [{ replaces: true, content: 'Swapped' }, { content: 'Also' }] });
   find(home, 'button', 'Go').click();
   await until(() => $('out').innerHTML.includes('Also'));
-  assert.match(home.innerHTML, /^<div class="who">\/old<\/div><div>Swapped<\/div>$/);
+  assert.match(home.innerHTML, /^<div class="who"><b>\/old<\/b><\/div><div>Swapped<\/div>$/);
   // a swap with nothing in it leaves the message as it was
   home = swapIn('/again');
   answers.push({ ok: true, messages: [{ replaces: true }] });
@@ -505,12 +602,12 @@ test('replies show discord\'s markdown, cards, pictures and buttons, and errors 
   $('out').innerHTML = '<div class="reply" data-reply="y"><div class="who">/x</div><button data-press="">Dead</button></div>';
   find($('out'), 'button', 'Dead').click();
   await until(() => $('msg').textContent === 'pick a button');
-  $('dash').innerHTML = '<button data-check="nope">bad check</button>';
-  find($('dash'), 'button', 'bad check').click();
+  $('view').innerHTML = '<button data-check="nope">bad check</button>';
+  find($('view'), 'button', 'bad check').click();
   await until(() => $('msg').textContent === 'pick tournaments, reminders or dms');
   $('pw').value = 'wrong';
   $('pw').onkeydown({ key: 'Enter' });
-  await until(() => $('msg').textContent === 'forbidden');
+  await until(() => $('msg').textContent === 'That password didn\'t work.');
   $('pw').onkeydown({ key: 'a' });
 });
 
@@ -519,17 +616,94 @@ test('a browser that blocks storage still works, and with nothing saved the page
   assert.equal($('pw').value, '');
   $('pw').value = 'test-key';
   $('load').onclick();
-  await until(() => $('msg').textContent === 'Loaded Buffalo Smash.');
+  await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
   $('msg').textContent = '';
   $('guild').onchange();
-  await until(() => $('msg').textContent === 'Loaded Buffalo Smash.');
+  await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
   // a server with no saved servers at all shows one choice
   const { GUILD_ID } = process.env;
   delete process.env.GUILD_ID;
   try {
     $('load').onclick();
-    await until(() => $('guild').innerHTML === '<option value="">single server</option>');
+    await until(() => $('guild').innerHTML === '<option value="">This server</option>');
   } finally {
     process.env.GUILD_ID = GUILD_ID;
+  }
+});
+
+test('a command that posts goes out in the bot channel for real, with a copy on the page', async () => {
+  // the fake channel gains a send, like the real discord one
+  const channel = guild.channels.cache.get(TEXT);
+  const posted = [];
+  channel.send = async (payload) => {
+    posted.push(payload);
+    return { edit: async () => {}, delete: async () => { posted.pop(); } };
+  };
+  // start.gg hides nothing when nobody is registered and the count is 0
+  fakeTournament.numAttendees = 0;
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => {
+    if (typeof url === 'string' && url.includes('api.start.gg') && JSON.parse(opts.body).query.includes('participants(')) {
+      return { status: 200, ok: true, json: async () => ({ data: { tournament: { participants: { pageInfo: { totalPages: 1 }, nodes: [] } } } }) };
+    }
+    return realFetch(url, opts);
+  };
+  try {
+    const out = await command('reg_warn', { tournament: 'local', user: MEMBER });
+    assert.equal(out.error, undefined);
+    assert.equal(posted.length, 1);
+    assert.match(posted[0].content, new RegExp(`<@${MEMBER}>`));
+    // the thinking reply is gone, but the posted copy stays
+    assert.equal(out.messages.length, 1);
+    assert.equal(out.messages[0].posted, 'bot');
+    assert.match(out.messages[0].content, new RegExp(`<@${MEMBER}>`));
+  } finally {
+    delete channel.send;
+    delete fakeTournament.numAttendees;
+    globalThis.fetch = realFetch;
+  }
+});
+
+test('a private reply stays on the page instead of going to the channel', async () => {
+  const channel = guild.channels.cache.get(TEXT);
+  let calls = 0;
+  channel.send = async () => { calls++; return {}; };
+  try {
+    // /track posts with nothing to change answers in private, the way discord only shows it to whoever ran it
+    const out = await command('track posts', { player: '1' });
+    assert.ok(out.messages.length > 0);
+    assert.ok(out.messages.every((reply) => reply.private));
+    assert.match(out.messages[0].content, /set results/);
+    assert.equal(calls, 0);
+  } finally {
+    delete channel.send;
+  }
+});
+
+test('a post with no bot channel picked says to pick one instead of posting', async () => {
+  const { channelId } = state;
+  state.channelId = null;
+  try {
+    const out = await command('reg_warn', { tournament: 'local', user: MEMBER });
+    assert.match(out.error, /hasn't picked one/);
+  } finally {
+    state.channelId = channelId;
+  }
+});
+
+test('a /samai picture goes as its discord link, and the card shows it', async () => {
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => {
+    if (typeof url === 'string' && url.startsWith('https://sam-ai-olive.vercel.app')) {
+      return { ok: true, status: 200, text: async () => 'nice pic' };
+    }
+    return realFetch(url, opts);
+  };
+  try {
+    const out = await command('samai', { prompt: 'what is this', image: 'https://cdn.discordapp.com/pic.png' });
+    assert.equal(out.error, undefined);
+    assert.match(JSON.stringify(out.messages[0].embeds), /cdn\.discordapp\.com\/pic\.png/);
+  } finally {
+    globalThis.fetch = realFetch;
   }
 });

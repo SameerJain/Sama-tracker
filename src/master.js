@@ -1,8 +1,8 @@
 import crypto from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { ApplicationCommandOptionType as Option, MessageFlags } from 'discord.js';
-import { guildLocal, isMultiGuild, postsChannelId, state } from './store.js';
-import { messageSettings } from './message-settings.js';
+import { forGuild, guildLocal, isMultiGuild, postsChannelId, state } from './store.js';
+import { MESSAGE_TYPES, THREAD_MODES, messageSettings } from './message-settings.js';
 import { checkDmReminders, checkRegReminders, checkTournaments } from './tracker.js';
 import { commands } from './commands/definitions.js';
 import { handleAutocomplete, handleButton, handleCommand } from './commands/index.js';
@@ -28,11 +28,26 @@ export function masterAuthorized(req, env = process.env) {
 let client = null;
 export const setMasterClient = (value) => { client = value; };
 
-// these only make sense as a post in the channel: a ping for someone, or a fun post taken off its made-ahead queue
-const DISCORD_ONLY = new Set(['matchmaking search', 'reg_warn', ...Object.values(funCommands).map((fun) => fun.name)]);
+const FUN = Object.values(funCommands).map((fun) => fun.name);
+// these only make sense as a post in the channel: a ping for someone, or a fun post taken off its made-ahead queue.
+// so the page posts them in the bot channel for real, where every other command's answer stays on the page
+const POSTS = new Set(['matchmaking search', 'reg_warn', ...FUN]);
 
-// every slash command and subcommand as one entry, named "t-o tournament add" like commandName in commands/index.js.
-// the Apps menu ones are /h2h and /scout on a member, which the page has as they are
+// how the page groups the commands, by how their names start. a new command left out of here shows under Other,
+// which the test fails on
+const AREAS = [
+  ['Setup', ['t-o settings', 't-o role', 't-o cleanup', 'status', 'help', 'data', 'socials', 'socials_edit']],
+  ['Players', ['track', 'link', 'unlink', 'notify']],
+  ['Tournaments', ['t-o tournament', 'upcoming', 'bracket', 'stream_link', 'registered', 'reg_warn']],
+  ['Stats', ['profile', 'stats', 'recent', 'run', 'progress', 'h2h', 'predict', 'scout', 'doubles', 'characters', 'view_pfp']],
+  ['Slippi', ['slippi']],
+  ['Matchmaking', ['matchmaking']],
+  ['Fun', ['samai', ...FUN]],
+];
+const areaOf = (name) => AREAS.find(([, starts]) => starts.some((start) => name === start || name.startsWith(`${start} `)))?.[0] ?? 'Other';
+
+// every slash command and subcommand as one entry, named "t-o tournament add" like commandName in commands/index.js,
+// in the page's groups. the Apps menu ones are /h2h and /scout on a member, which the page has as they are
 function runnable() {
   const flat = [];
   const walk = (path, item) => {
@@ -41,9 +56,13 @@ function runnable() {
     else flat.push({ name: path.join(' '), path, description: item.description, options: item.options ?? [] });
   };
   for (const command of commands.filter((each) => !each.type)) walk([command.name], command);
-  return flat.filter((entry) => !DISCORD_ONLY.has(entry.name));
+  const order = [...AREAS.map(([area]) => area), 'Other'];
+  return flat.map((entry) => ({ ...entry, area: areaOf(entry.name), posts: POSTS.has(entry.name) }))
+    .sort((a, b) => order.indexOf(a.area) - order.indexOf(b.area));
 }
 const COMMANDS = runnable();
+// what the page says it covers: every slash command, and the Apps menu ones it has as /h2h and /scout
+const COVERS = { slash: commands.filter((each) => !each.type).length, menus: commands.filter((each) => each.type).map((each) => each.name) };
 
 // read-only snapshot of one server. inside the guild so the state proxy reads that server's copy.
 // structuredClone so the page can't hold (or change) the live objects
@@ -77,9 +96,11 @@ function readSnapshot() {
   });
 }
 
+// the entry first, like inGuild does for a command, or a server that never saved anything reads the root's lists
 function withGuild(guildId, fn) {
-  if (isMultiGuild() && guildId) return guildLocal.run(guildId, fn);
-  return fn();
+  if (!isMultiGuild() || !guildId) return fn();
+  forGuild(guildId);
+  return guildLocal.run(guildId, fn);
 }
 
 // every server the bot serves, by name: the saved ones and any it joined since, or GUILD_ID in a single-server build
@@ -95,13 +116,19 @@ function knownGuild(guildId) {
   return guildId != null && ids.includes(guildId) ? guildId : ids[0] ?? null;
 }
 
-// what the page's pickers offer: the server's text channels and roles. people come from the snapshot's start.gg side
+// what the page's pickers offer: the server's text channels, roles and members. people come from the
+// snapshot's start.gg side plus these members, so a User box takes a discord name as well as a tag or an id
 function pickers(guild) {
   const channels = [...(guild?.channels.cache.values() ?? [])].filter((channel) => channel.isTextBased?.() && !channel.isThread?.());
   const roles = [...(guild?.roles.cache.values() ?? [])].filter((role) => role.id !== guild.id);
+  const members = [...(guild?.members?.cache?.values() ?? [])].map((member) => ({
+    id: member.id ?? member.user?.id,
+    name: member.displayName ?? member.nickname ?? member.user?.username ?? member.user?.displayName ?? member.id,
+  })).filter((member) => member.id);
   return {
     channels: channels.map(({ id, name, type }) => ({ id, name, type })),
     roles: roles.map(({ id, name }) => ({ id, name })),
+    members,
   };
 }
 
@@ -109,14 +136,37 @@ export function masterSnapshot(guildId) {
   const current = knownGuild(guildId);
   const data = withGuild(current, readSnapshot);
   return {
-    servers: masterServers(), current, multi: isMultiGuild(), commands: COMMANDS,
+    servers: masterServers(), current, multi: isMultiGuild(), commands: COMMANDS, covers: COVERS,
+    switches: MESSAGE_TYPES, threadModes: THREAD_MODES,
     ...pickers(client?.guilds.cache.get(current)), ...data,
   };
 }
 
+// someone the bot knows, by the start.gg tag the page lists them under or a server member's discord name,
+// so a User box takes either as well as an id
+async function userByTag(raw, guild) {
+  const want = String(raw).trim().toLowerCase();
+  const ids = [
+    ...Object.values(state.players).filter((player) => player.discordId && player.tag?.toLowerCase() === want).map((player) => player.discordId),
+    ...Object.entries(state.links).filter(([, player]) => player.tag?.toLowerCase() === want).map(([id]) => id),
+  ];
+  for (const id of ids) {
+    const user = await client?.users.fetch(id).catch(() => null);
+    if (user) return user;
+  }
+  // otherwise a member of this server by their discord name
+  for (const member of guild?.members?.cache?.values() ?? []) {
+    const user = member.user ?? (member.id ? { id: member.id } : null);
+    const names = [member.displayName, member.nickname, user?.username, user?.displayName].filter(Boolean);
+    if (user && names.some((name) => String(name).toLowerCase() === want)) return user;
+  }
+  return null;
+}
+
 // discord checks every option against its definition before a handler sees it, and the handlers count on that, like
 // /t-o settings saving threads as it comes. so the page's values get the same checks here, and user, channel and role
-// ids become the objects discord would send
+// ids become the objects discord would send. a User box also takes a start.gg tag or a server member's discord
+// name, the way the people list shows them
 async function readOption(option, raw, guild) {
   const bad = new Error(`${option.name} can't be ${String(raw).slice(0, 60)}`);
   let value = raw;
@@ -131,9 +181,15 @@ async function readOption(option, raw, guild) {
     if (!Number.isFinite(value) || (option.type === Option.Integer && !Number.isInteger(value))) throw bad;
     if (value < (option.min_value ?? -Infinity) || value > (option.max_value ?? Infinity)) throw bad;
   } else if (option.type === Option.User) {
-    value = /^\d{17,20}$/.test(raw) ? await client?.users.fetch(raw).catch(() => null) : null;
-    if (!value) throw bad;
-    member = await guild?.members.fetch(raw).catch(() => null) ?? null;
+    if (/^\d{17,20}$/.test(raw)) {
+      value = await client?.users.fetch(raw).catch(() => null);
+      if (!value) throw bad;
+      member = await guild?.members.fetch(raw).catch(() => null) ?? null;
+    } else {
+      value = await userByTag(raw, guild);
+      if (!value) throw bad;
+      member = await guild?.members.fetch(value.id).catch(() => null) ?? null;
+    }
   } else if (option.type === Option.Channel) {
     value = guild?.channels.cache.get(String(raw));
     if (!value || (option.channel_types && !option.channel_types.includes(value.type))) throw bad;
@@ -141,8 +197,11 @@ async function readOption(option, raw, guild) {
     value = guild?.roles.cache.get(String(raw));
     if (!value) throw bad;
   } else {
-    // attachments only ever come from discord
-    throw bad;
+    // an attachment is a picture already up on discord, by its link, since sam.ai only takes discord's own
+    const { pathname } = /^https:\/\/(cdn\.discordapp\.com|media\.discordapp\.net)\/\S+$/.test(raw) ? new URL(raw) : {};
+    if (!pathname) throw new Error(`${option.name} needs a link to a picture in Discord`);
+    const type = pathname.match(/\.(png|jpe?g|gif|webp)$/i)?.[1].toLowerCase();
+    value = { url: raw, name: pathname.split('/').pop(), contentType: type ? `image/${type}` : '' };
   }
   if (option.choices && !option.choices.some((choice) => choice.value === value)) throw bad;
   return { value, member };
@@ -180,6 +239,8 @@ async function asPicture({ attachment, name }) {
   return [name, `data:image/png;base64,${Buffer.from(bytes).toString('base64')}`];
 }
 
+const isPrivate = (payload) => Boolean(payload?.flags & MessageFlags.Ephemeral);
+
 // a reply as the page shows it. a field left out of an edit stays as it was, the way discord keeps it
 async function shown(payload, into = {}) {
   const data = typeof payload === 'string' ? { content: payload } : payload ?? {};
@@ -200,19 +261,41 @@ async function standIn({ entry, values = {}, customId = null, focused = null }) 
   const { read, members } = entry ? await readOptions(entry, values) : { read: {}, members: {} };
   const user = await owner();
   const member = guild && await guild.members.fetch(user.id).catch(() => null);
+  // a command that's a post goes to the bot channel for real, the way discord shows it, with a copy on the page
+  const postsIn = entry?.posts ? guild?.channels.cache.get(postsChannelId() ?? '') : undefined;
+  if (entry?.posts && !postsIn) throw new Error('This one posts in the bot channel, and this server hasn\'t picked one yet. Pick it with /t-o settings channel first.');
+  const sent = new Map();
   const messages = [];
   let current = null;
-  const add = async (payload, extra = {}) => {
+  // the deferred or replied thinking message, which deleteReply removes. a post a POSTS command sends in the
+  // channel is its own message, so deleting the reply must leave it alone
+  let initial = null;
+  const keep = async (payload, extra) => {
     current = await shown(payload, extra);
     messages.push(current);
     return current;
   };
+  // private replies stay on the page, like they'd only show to whoever ran it
+  const post = async (into, payload) => {
+    if (!postsIn || into.private) return;
+    const old = sent.get(into);
+    sent.set(into, await (old ? old.edit(payload) : postsIn.send(payload)));
+    into.posted = postsIn.name;
+  };
+  const add = async (payload, extra = {}) => {
+    const into = await keep(payload, { ...extra, ...(isPrivate(payload) && { private: true }) });
+    await post(into, payload);
+    return into;
+  };
   // a button's own message, which more and Are you sure change in place
-  const pressed = () => (current?.replaces ? current : add({}, { replaces: true }));
+  const pressed = () => (current?.replaces ? current : keep({}, { replaces: true }));
   const get = (name) => read[name] ?? null;
   const interaction = {
     master: true, messages, choices: null,
     id: crypto.randomUUID(), guildId: guildIdNow(), guild, member, user, client: client ?? {},
+    // only a post gets a channel, so a slow report can't go out in discord as a late answer
+    channelId: postsIn?.id ?? null,
+    channel: postsIn && { id: postsIn.id, isThread: () => false, send: async (payload) => sent.get(await add(payload)) },
     commandName: entry?.path[0] ?? null, customId, createdTimestamp: Date.now(),
     memberPermissions: { has: () => true },
     // nothing uploads, the browser loads start.gg's pictures from their links
@@ -228,19 +311,31 @@ async function standIn({ entry, values = {}, customId = null, focused = null }) 
       getMember: (name) => members[name] ?? null,
       getFocused: (full) => (full ? focused : focused?.value ?? ''),
     },
-    reply: (payload) => {
-      Object.assign(interaction, { replied: true, ephemeral: Boolean(payload?.flags & MessageFlags.Ephemeral) });
-      return add(payload);
+    reply: async (payload) => {
+      Object.assign(interaction, { replied: true, ephemeral: isPrivate(payload) });
+      const into = await add(payload);
+      initial ??= into;
+      return into;
     },
-    deferReply: (options) => {
-      Object.assign(interaction, { deferred: true, ephemeral: Boolean(options?.flags & MessageFlags.Ephemeral) });
-      return add({});
+    deferReply: async (options) => {
+      Object.assign(interaction, { deferred: true, ephemeral: isPrivate(options) });
+      const into = await keep({}, isPrivate(options) ? { private: true } : {});
+      initial ??= into;
+      return into;
     },
-    editReply: async (payload) => shown(payload, current ?? await add({})),
+    editReply: async (payload) => {
+      const into = await shown(payload, current ?? await keep({}, {}));
+      await post(into, payload);
+      return into;
+    },
     followUp: (payload) => add(payload),
+    fetchReply: async () => sent.get(current),
     deleteReply: async () => {
-      if (current) messages.splice(messages.indexOf(current), 1);
-      current = null;
+      const target = initial ?? current;
+      await sent.get(target)?.delete();
+      if (target && messages.includes(target)) messages.splice(messages.indexOf(target), 1);
+      if (current === target) current = null;
+      if (initial === target) initial = null;
     },
     deferUpdate: async () => {
       interaction.deferred = true;
@@ -311,56 +406,102 @@ async function checkAction(name) {
 // masterScript from master-page.js, put in with toString so the test runs the same code
 export const MASTER_PAGE = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>master</title><meta name="robots" content="noindex,nofollow">
+<title>Sama-tracker control panel</title><meta name="robots" content="noindex,nofollow">
 <style>
-:root{color-scheme:light dark;--bg:#f4f5f7;--card:#fff;--line:#e3e5e9;--text:#16181d;--mute:#6b7280;--accent:#00338d;--accent-ink:#fff;--on:#0f7b3f;--on-bg:#e3f5ea;--offc:#8a8f98;--off-bg:#eef0f3;--bad:#c62828}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#171a21;--line:#262a33;--text:#e7e9ee;--mute:#8b93a1;--accent:#4d7fe0;--on:#5fd08f;--on-bg:#173325;--offc:#9aa1ad;--off-bg:#222630;--bad:#ff6b6b}}
+:root{color-scheme:light dark;--bg:#f5f6f8;--panel:#fff;--side:#eceff4;--line:#dadfe6;--text:#16181d;--mute:#5a6170;--accent:#00338d;--accent-ink:#fff;--accent-soft:#e5ebf6;--on:#0b6634;--on-bg:#dff1e6;--off:#5a6170;--off-bg:#e8eaee;--bad:#b3261e;--warn:#7a4f00;--warn-bg:#fbf0d6;--head:57px}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--panel:#161920;--side:#12151b;--line:#2a2f39;--text:#e8eaef;--mute:#a0a8b6;--accent:#86a8f0;--accent-ink:#0b1020;--accent-soft:#1b2643;--on:#74d9a0;--on-bg:#15301f;--off:#aab1bd;--off-bg:#252a34;--bad:#ff8a80;--warn:#f2c661;--warn-bg:#33290f}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
-header{position:sticky;top:0;z-index:1;background:var(--card);border-bottom:1px solid var(--line);padding:10px 20px}
-header .row{max-width:1100px;margin:0 auto}
-h1{font-size:16px;margin:0 12px 0 0;letter-spacing:.02em}
-h1 span{color:var(--accent)}
-main{max-width:1100px;margin:0 auto;padding:16px 20px 64px}
-#app,#dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px}
-#app{margin-bottom:16px}
-section{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:14px 16px;min-width:0}
-section.wide{grid-column:1/-1}
-h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 10px}
-table{border-collapse:collapse;width:100%;margin:8px 0 0}
-th{font-weight:600;color:var(--mute);font-size:12px}
-td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:middle}
-tr:last-child td{border-bottom:0}
-.scroll{overflow-x:auto}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
-label{display:inline-flex;flex-direction:column;gap:3px;max-width:100%}
-label small{color:var(--mute)}
-#opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:10px;margin:10px 0}
-input,select,button{max-width:100%;font:inherit;color:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:2px;background:var(--bg)}
-input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-button,a.button{cursor:pointer;background:var(--card)}
+::selection{background:var(--accent);color:var(--accent-ink)}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;accent-color:var(--accent)}
+a{color:var(--accent);text-underline-offset:2px}
+code{font:13px ui-monospace,SFMono-Regular,Consolas,monospace}
+[hidden]{display:none!important}
+header{position:sticky;top:0;z-index:2;background:var(--panel);border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:10px 20px;min-height:var(--head)}
+.brand{font-weight:700;font-size:16px;margin-right:auto}.brand span{font-weight:400;color:var(--mute)}
+.server{display:flex;gap:8px;align-items:center;color:var(--mute)}
+.signin{display:flex;gap:8px;flex-wrap:wrap}
+#msg{margin:0;padding:8px 20px;min-height:38px;border-bottom:1px solid var(--line);background:var(--panel)}
+#msg:empty{display:none}
+.err{color:var(--bad)}.ok{color:var(--on)}
+.intro{max-width:680px;margin:48px auto;padding:0 20px}
+.intro h1{font-size:26px;line-height:1.25;margin:0 0 14px;letter-spacing:-.01em}
+.intro p{margin:0 0 12px}
+#layout{display:grid;grid-template-columns:250px minmax(0,1fr);align-items:start}
+#nav{position:sticky;top:var(--head);max-height:calc(100vh - var(--head));overflow:auto;background:var(--side);border-right:1px solid var(--line);padding:14px 10px 40px;min-height:calc(100vh - var(--head))}
+#nav h3{font-size:12px;font-weight:600;color:var(--mute);margin:16px 10px 4px}
+#nav .item{display:block;width:100%;text-align:left;border:0;background:none;padding:5px 10px;border-radius:2px;color:var(--text);font-size:14px}
+#nav .item:hover{background:var(--line)}
+#nav .item[aria-current]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+#nav .covers{font-size:13px;color:var(--mute);margin:10px 10px 4px}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:0 5px;border:1px solid var(--warn);color:var(--warn);border-radius:2px;vertical-align:1px}
+#view{padding:24px 32px 64px;max-width:1000px;min-width:0}
+#answers{padding:20px 24px 64px;border-top:1px solid var(--line);grid-column:2}
+@media (min-width:1300px){#layout{grid-template-columns:250px minmax(0,1fr) 420px}#answers{grid-column:3;position:sticky;top:var(--head);max-height:calc(100vh - var(--head));overflow:auto;border-top:0;border-left:1px solid var(--line);background:var(--panel)}}
+@media (max-width:800px){#layout{grid-template-columns:minmax(0,1fr)}#nav{position:static;min-height:0;max-height:45vh;border-right:0;border-bottom:1px solid var(--line)}#view{padding:20px 16px 40px}#answers{grid-column:1;padding:20px 16px 40px}.bar{padding:10px 16px}}
+h2{font-size:20px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
+#answers h2{font-size:16px}
+section{border-top:1px solid var(--line);padding-top:22px;margin-top:30px}
+.about,.lead{margin:0 0 12px;max-width:70ch}
+.lead{font-size:16px}
+.about,.hint{color:var(--mute)}
+.hint{margin:0 0 12px;font-size:14px}
+.note{margin:0 0 16px;padding:10px 12px;border:1px solid var(--line);background:var(--accent-soft);border-radius:2px;max-width:70ch}
+.note.posts{background:var(--warn-bg);border-color:var(--warn)}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;margin:12px 0}
+dt{color:var(--mute)}dd{margin:0}dd small{display:block;color:var(--mute);font-size:13px}
+.warn{color:var(--warn);font-weight:600}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-weight:600;color:var(--mute);font-size:13px}
+td,th{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;text-align:left;vertical-align:middle}
+.scroll{overflow-x:auto;margin:4px 0 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+#opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:16px 20px;margin:0 0 8px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field em{font-style:normal;font-size:12px;color:var(--warn);margin-left:4px}
+.field small{color:var(--mute);font-size:13px}
+input,select,button{max-width:100%;font:inherit;font-size:14px;color:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:2px;background:var(--panel)}
+input::placeholder{color:var(--mute)}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+button,a.button{cursor:pointer}
 a.button{display:inline-block;padding:7px 10px;border:1px solid var(--line);border-radius:2px;color:inherit;text-decoration:none}
 button:hover{border-color:var(--accent)}
 button:disabled{opacity:.5;cursor:default}
-.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
 .danger{color:var(--bad)}
-.pill{display:inline-block;min-width:30px;text-align:center;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:600}
-.pill.on{color:var(--on);background:var(--on-bg)}.pill.off{color:var(--offc);background:var(--off-bg)}
+.pill{display:inline-block;min-width:34px;text-align:center;border-radius:2px;padding:1px 6px;font-size:12px;font-weight:600;margin-right:6px}
+.pill.on{color:var(--on);background:var(--on-bg)}.pill.off{color:var(--off);background:var(--off-bg)}
+.flip{display:inline-block;position:relative;vertical-align:middle;min-width:48px;min-height:44px}
+.flip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.flip span{display:block;width:44px;height:26px;margin:9px 2px;border-radius:13px;background:var(--off-bg);border:1px solid var(--line);position:relative;transition:background .15s}
+.flip span::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--panel);border:1px solid var(--line);transition:left .15s}
+.flip input:checked + span{background:var(--on);border-color:var(--on)}
+.flip input:checked + span::after{left:20px}
+.flip input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.flip span,.flip span::after{transition:none}}
 .mute{color:var(--mute)}
-code{font-size:12px;color:var(--mute)}
-#msg{margin:0 0 12px;min-height:1.4em}.err{color:var(--bad)}.ok{color:var(--on)}
-.reply{border:1px solid var(--line);border-radius:2px;padding:10px 12px;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
-.reply .who{font-size:12px;color:var(--mute);margin-bottom:4px}
-.card{border-left:4px solid var(--accent);padding:6px 10px;margin:8px 0;background:var(--bg)}
+.reply{border:1px solid var(--line);border-radius:2px;padding:10px 12px;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg)}
+.who{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-bottom:6px;white-space:normal}
+.where{color:var(--mute)}.where.posted{color:var(--warn);font-weight:600}
+.card{border:1px solid var(--accent);border-radius:2px;padding:8px 10px;margin:8px 0;background:var(--panel)}
 .card img.thumb{float:right;max-width:72px;max-height:72px;margin:0 0 6px 8px}
 .card img.big{display:block;max-width:100%;max-height:360px;margin-top:6px}
-.card .field{margin-top:6px}
+.card .field{display:block;margin-top:6px}
 small.tiny{color:var(--mute)}
+@media (pointer:coarse){input,select{font-size:16px}}
 </style>
 </head><body>
-<header><div class="row"><h1>sama<span>tracker</span> master</h1><input id="pw" type="password" placeholder="master password" style="flex:1;min-width:180px"><select id="guild" aria-label="server"></select><button id="load" class="primary">load</button></div></header>
-<main><p id="msg" class="mute">enter the password and load</p>
-<div id="app"></div><div id="dash"></div></main>
+<header><div class="bar"><div class="brand">Sama-tracker <span>control panel</span></div>
+<label id="server" class="server" hidden>Server <select id="guild"></select></label>
+<div id="signin" class="signin"><input id="pw" type="password" autocomplete="current-password" placeholder="Master password" aria-label="Master password"><button id="load" class="primary">Open</button></div></div></header>
+<p id="msg" role="status" aria-live="polite"></p>
+<div id="intro" class="intro"><h1>Run the Discord bot from here</h1>
+<p>Every slash command the bot has is on this page, and each one works the way it does in Discord. You're the bot's owner here, so the TO-only commands work too.</p>
+<p>What a command changes, like who's tracked or a setting, changes for real. Its answer shows on this page instead of in Discord, except for the few commands that are posts, like a registration warning. Those go in the bot channel.</p>
+<p>If the bot is in more than one server, you pick which one at the top, and each keeps its own settings and lists.</p>
+<p>Type the master password at the top to start. It's the <code>MASTER_KEY</code> set on Railway.</p></div>
+<div id="layout" hidden><nav id="nav" aria-label="Commands"></nav><main id="view"></main>
+<aside id="answers" aria-label="Answers"><h2>Answers</h2><p class="hint">What the bot said back, newest at the top. Its buttons work the way they do in Discord.</p><div id="out"></div></aside></div>
 <datalist id="people"></datalist>
 <script>(${masterScript})(document, window);</script></body></html>`;
 
@@ -384,7 +525,7 @@ export async function handleMaster(req, res) {
     if (!masterAuthorized(req)) {
       const missing = !masterKey();
       res.writeHead(missing ? 503 : 403, apiHeaders);
-      res.end(JSON.stringify({ error: missing ? 'master view not configured, set MASTER_KEY' : 'forbidden' }));
+      res.end(JSON.stringify({ error: missing ? 'This page stays locked until MASTER_KEY is set on Railway.' : 'forbidden' }));
       return true;
     }
     try {

@@ -7,6 +7,20 @@ export function masterScript(doc, win) {
   // discord's option types the form handles
   const BOOLEAN = 5;
   const NUMBERS = [4, 10];
+  // each /notify list, the way its options describe it
+  const PINGS = {
+    calls: 'Their match gets called',
+    next: 'Their next opponent is decided',
+    streams: 'Their set goes on stream',
+    registration: 'Registration reminders',
+    dm_registration: 'A DM 1 hour before registration closes',
+    dm_start: 'A DM 1 hour before the tournament starts',
+  };
+  const CHECKS = {
+    tournaments: 'Checked the tournaments.',
+    reminders: 'Sent the registration reminders that were due, if any.',
+    dms: 'Sent the 1-hour DMs that were due, if any.',
+  };
   let pw = '';
   // some in-app browsers block storage, which only costs typing the password again
   try { pw = win.sessionStorage.getItem('master_pw') ?? ''; } catch { /* blocked */ }
@@ -15,7 +29,10 @@ export function masterScript(doc, win) {
   let people = new Map();
   let replies = 0;
   let typing = null;
+  // the command whose page is open, or '' for the overview
+  let open = '';
 
+  const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
   function say(text, bad) {
     $('msg').textContent = text;
     $('msg').className = bad ? 'err' : 'ok';
@@ -25,12 +42,15 @@ export function masterScript(doc, win) {
     const headers = { Authorization: `Bearer ${pw}`, ...(body && { 'Content-Type': 'application/json' }) };
     const res = await win.fetch(path, body ? { method: 'POST', headers, body: JSON.stringify(body) } : { headers });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || `http ${res.status}`);
+    if (res.status === 403) throw new Error('That password didn\'t work.');
+    if (!res.ok) throw new Error(data.error || `Something went wrong on the bot's side (error ${res.status}).`);
     return data;
   }
   const act = (action, params) => api('/api/master/action', { guildId: $('guild').value || undefined, action, params });
 
   const nameOf = (list, id) => list.find((each) => each.id === id)?.name ?? id;
+  const serverName = () => snap.servers.find((server) => server.id === snap.current)?.name ?? 'this server';
+  const channelName = () => (snap.channelId ? nameOf(snap.channels, snap.channelId) : 'the bot channel');
   const href = (url) => (/^https?:\/\//.test(url ?? '') ? url : null);
   const link = (url, text) => (href(url) ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${text}</a>` : text);
 
@@ -51,7 +71,7 @@ export function masterScript(doc, win) {
   function message(reply) {
     const picture = (url) => (url?.startsWith('attachment://') ? reply.files?.[url.slice(13)] : url);
     const img = (url, kind) => (picture(url) ? `<img class="${kind}" src="${esc(picture(url))}" alt="">` : '');
-    const cards = (reply.embeds ?? []).map((card) => `<div class="card" style="border-left-color:#${(card.color ?? 0x00338d).toString(16).padStart(6, '0')}">`
+    const cards = (reply.embeds ?? []).map((card) => `<div class="card" style="border-color:#${(card.color ?? 0x00338d).toString(16).padStart(6, '0')}">`
       + img(card.thumbnail?.url, 'thumb')
       + (card.author?.name ? `<div class="mute">${esc(card.author.name)}</div>` : '')
       + (card.title ? `<b>${link(card.url, md(card.title))}</b>` : '')
@@ -66,47 +86,77 @@ export function masterScript(doc, win) {
     return (reply.content ? `<div>${md(reply.content)}</div>` : '') + cards + (buttons ? `<div class="row">${buttons}</div>` : '');
   }
 
+  // where an answer went: posted for everyone, or private the way discord would only show it to whoever ran it
+  const where = (reply) => (reply.posted ? `<small class="where posted">Posted in #${esc(reply.posted)}</small>`
+    : reply.private ? '<small class="where">Only you would see this in Discord</small>' : '');
+  const answer = (title, reply) => `<div class="who"><b>${esc(title)}</b>${where(reply)}</div>${message(reply)}`;
+
   function show(title, messages) {
-    const shown = messages.length ? messages : [{ content: 'Done, with no reply.' }];
-    const html = shown.map((reply) => `<div class="reply" data-reply="${replies++}"><div class="who">${esc(title)}</div>${message(reply)}</div>`).join('');
+    const shown = messages.length ? messages : [{ content: 'Done. The bot had nothing to say back.' }];
+    const html = shown.map((reply) => `<div class="reply" data-reply="${replies++}">${answer(title, reply)}</div>`).join('');
     $('out').innerHTML = html + $('out').innerHTML;
-    // a dashboard button's answer lands up here, out of sight
-    $('app').scrollIntoView();
+    $('answers').scrollIntoView({ block: 'nearest' });
   }
 
-  // one input for an option, the way discord shows it: a list for choices, channels, roles and on or off
+  // one box for an option, the way discord shows it: a list for choices, channels, roles and true or false
   function field(option, value = '') {
-    const label = (inner) => `<label>${esc(option.name)}${option.required ? ' *' : ''}${inner}<small>${esc(option.description)}</small></label>`;
-    const choose = (list) => label(`<select data-opt="${esc(option.name)}" data-type="${option.type}"><option value=""></option>${
+    const label = (inner) => `<label class="field"><span><code>${esc(option.name)}</code>${option.required ? ' <em>required</em>' : ''}</span>${inner}<small>${esc(option.description)}</small></label>`;
+    const choose = (list) => label(`<select data-opt="${esc(option.name)}" data-type="${option.type}"><option value="">${option.required ? 'Pick one' : 'Leave out'}</option>${
       list.map(([each, text]) => `<option value="${esc(each)}"${String(each) === String(value) ? ' selected' : ''}>${esc(text)}</option>`).join('')}</select>`);
     if (option.type === BOOLEAN) return choose([['true', 'True'], ['false', 'False']]);
     if (option.choices) return choose(option.choices.map((choice) => [choice.value, choice.name]));
     if (option.type === 7) return choose(snap.channels.filter((channel) => !option.channel_types || option.channel_types.includes(channel.type)).map((channel) => [channel.id, `#${channel.name}`]));
     if (option.type === 8) return choose(snap.roles.map((role) => [role.id, `@${role.name}`]));
-    if (option.type === 11) return label('<input disabled placeholder="only in Discord">');
+    const number = NUMBERS.includes(option.type);
     const list = option.type === 6 ? 'people' : option.autocomplete && `ac-${option.name}`;
-    return label(`<input data-opt="${esc(option.name)}" data-type="${option.type}" type="${NUMBERS.includes(option.type) ? 'number' : 'text'}"${
-      list ? ` list="${esc(list)}"` : ''}${option.type === 6 ? ' placeholder="Discord id"' : ''} value="${esc(value)}">${
+    const hint = option.type === 6 ? 'Their Discord name, tag, or id'
+      : option.type === 11 ? 'Link to a picture in Discord'
+        : option.autocomplete ? 'Start typing to see matches'
+          : number && option.min_value !== undefined ? `${option.min_value} to ${option.max_value}` : '';
+    return label(`<input data-opt="${esc(option.name)}" data-type="${option.type}" type="${number ? 'number' : 'text'}"${
+      list ? ` list="${esc(list)}"` : ''}${hint ? ` placeholder="${esc(hint)}"` : ''} value="${esc(value)}">${
       option.autocomplete ? `<datalist id="ac-${esc(option.name)}"></datalist>` : ''}`);
   }
 
   const commandOf = (name) => snap.commands.find((command) => command.name === name);
+  // the page keeps every value as text, so each one goes back to its option's type before it's sent
+  const typed = (name, values) => Object.fromEntries(Object.entries(values).map(([key, value]) => {
+    const type = commandOf(name).options.find((option) => option.name === key)?.type;
+    return [key, type === BOOLEAN ? value === 'true' : NUMBERS.includes(type) ? Number(value) : value];
+  }));
 
-  function showForm(name, values = {}) {
+  // the sidebar: the overview, then every command in its group, so it's plain that nothing is missing
+  function nav() {
+    const groups = new Map();
+    for (const command of snap.commands) groups.set(command.area, [...(groups.get(command.area) ?? []), command]);
+    const item = (name, text) => `<button class="item" data-open="${esc(name)}"${open === name ? ' aria-current="page"' : ''}>${text}</button>`;
+    $('nav').innerHTML = item('', 'Overview')
+      + `<p class="covers">All ${snap.commands.length} commands and subcommands. The ones marked <span class="tag">posts</span> go out in #${esc(channelName())}.</p>`
+      + [...groups].map(([area, list]) => `<h3>${esc(area)}</h3>${list.map((command) => item(command.name,
+        `/${esc(command.name)}${command.posts ? ' <span class="tag">posts</span>' : ''}`)).join('')}`).join('');
+  }
+
+  // one command's page: what it does, what running it here does, and its options
+  function openCommand(name, values = {}) {
     const command = commandOf(name);
-    $('cmd').value = name;
-    $('about').textContent = command.description;
-    $('opts').innerHTML = command.options.map((option) => field(option, values[option.name])).join('') || '<span class="mute">No options.</span>';
+    open = name;
+    nav();
+    const note = command.posts
+      ? `This one posts in #${esc(channelName())} for everyone to see, the same as running it there. A copy shows in Answers.`
+      : 'Its answer shows in Answers and stays on this page. Anything it changes, like who\'s tracked or a setting, changes for real.';
+    $('view').innerHTML = `<h2>/${esc(name)}</h2><p class="lead">${esc(command.description)}</p><p class="note${command.posts ? ' posts' : ''}">${note}</p>`
+      + (command.options.length ? '<p class="hint">Leave a box empty to skip it, like leaving out an option in Discord.</p>' : '')
+      + '<div id="opts"></div><div class="row"><button id="run" class="primary"></button></div>';
+    $('opts').innerHTML = command.options.map((option) => field(option, values[option.name])).join('') || '<p class="mute">Nothing to fill in.</p>';
+    $('run').textContent = command.posts ? `Post in #${channelName()}` : `Run /${name}`;
+    $('run').onclick = () => run(name, readValues());
+    $('opts').oninput = (event) => { if (event.target.getAttribute('list')?.startsWith('ac-')) suggest(event.target); };
   }
 
   function readValues() {
     const values = {};
-    for (const input of $('opts').querySelectorAll('[data-opt]')) {
-      if (input.value === '') continue;
-      const type = Number(input.dataset.type);
-      values[input.dataset.opt] = type === BOOLEAN ? input.value === 'true' : NUMBERS.includes(type) ? Number(input.value) : input.value;
-    }
-    return values;
+    for (const input of $('opts').querySelectorAll('[data-opt]')) if (input.value !== '') values[input.dataset.opt] = input.value;
+    return typed(open, values);
   }
 
   async function run(name, values) {
@@ -114,7 +164,8 @@ export function masterScript(doc, win) {
     try {
       const out = await act('command', { name, values });
       show(`/${name}`, out.messages);
-      say(`Ran /${name}.`);
+      const posted = out.messages.find((reply) => reply.posted)?.posted;
+      say(posted ? `Posted /${name} in #${posted}.` : `Ran /${name}. Its answer is in Answers.`);
     } catch (err) {
       return say(err.message, true);
     }
@@ -122,15 +173,15 @@ export function masterScript(doc, win) {
   }
 
   async function press(button) {
-    say('Pressing...');
+    say('Pressing the button...');
     try {
       const out = await act('button', { customId: button.dataset.press });
       const home = button.closest('[data-reply]');
       // more and Are you sure change their own message, anything else answers with a new one
       const swapped = out.messages.find((reply) => reply.replaces);
-      if (swapped && (swapped.content || swapped.embeds?.length)) home.innerHTML = `<div class="who">${esc(home.querySelector('.who')?.textContent)}</div>${message(swapped)}`;
+      if (swapped && (swapped.content || swapped.embeds?.length)) home.innerHTML = answer(home.querySelector('b')?.textContent, swapped);
       const rest = out.messages.filter((reply) => !reply.replaces);
-      if (rest.length) show('button', rest);
+      if (rest.length) show('Button', rest);
       say('Done.');
     } catch (err) {
       return say(err.message, true);
@@ -142,145 +193,202 @@ export function masterScript(doc, win) {
   function suggest(input) {
     win.clearTimeout(typing);
     typing = win.setTimeout(async () => {
-      const out = await act('autocomplete', { name: $('cmd').value, option: input.dataset.opt, value: input.value }).catch(() => ({ choices: [] }));
+      const out = await act('autocomplete', { name: open, option: input.dataset.opt, value: input.value }).catch(() => ({ choices: [] }));
       $(`ac-${input.dataset.opt}`).innerHTML = out.choices.map((choice) => `<option value="${esc(choice.value)}">${esc(choice.name)}</option>`).join('');
     }, 250);
   }
 
-  function buildRun() {
-    $('app').innerHTML = `<section class="wide"><h2>run a command</h2><div class="row"><select id="cmd" aria-label="command">${
-      snap.commands.map((command) => `<option value="${esc(command.name)}">/${esc(command.name)}</option>`).join('')}</select></div>`
-      + '<p id="about" class="mute"></p><div id="opts"></div><div class="row"><button id="run" class="primary">run</button>'
-      + '<small class="tiny">Runs as the bot\'s owner with the same checks as Discord. The reply shows here, not in Discord, but what it changes, like tracking, roles and events, is real.</small></div><div id="out"></div></section>';
-    $('cmd').onchange = () => showForm($('cmd').value);
-    $('run').onclick = () => run($('cmd').value, readValues());
-    $('opts').oninput = (event) => { if (event.target.getAttribute('list')?.startsWith('ac-')) suggest(event.target); };
-    $('out').onclick = (event) => {
-      const button = event.target.closest('[data-press]');
-      if (button) press(button);
-    };
-    showForm(snap.commands[0].name);
-  }
-
-  const section = (title, body, wide) => `<section${wide ? ' class="wide"' : ''}><h2>${esc(title)}</h2>${body}</section>`;
-  const table = (heads, rows) => (rows.length
+  const section = (title, about, body) => `<section><h2>${esc(title)}</h2><p class="about">${about}</p>${body}</section>`;
+  const table = (heads, rows, empty) => (rows.length
     ? `<div class="scroll"><table><tr>${heads.map((head) => `<th>${esc(head)}</th>`).join('')}</tr>${rows.map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join('')}</tr>`).join('')}</table></div>`
-    : '<p class="mute">None yet.</p>');
-  const pill = (on) => `<span class="pill ${on ? 'on' : 'off'}">${on ? 'on' : 'off'}</span>`;
-  // a button that runs a command, or with fill, opens its form. the rest of its data- attributes are the options
+    : `<p class="mute">${empty}</p>`);
+  const pill = (on) => `<span class="pill ${on ? 'on' : 'off'}">${on ? 'On' : 'Off'}</span>`;
+  const mute = (text) => `<span class="mute">${text}</span>`;
+  // one switch per automatic post, the same switch as a player's set results and stream alerts. flipping it
+  // runs /t-o settings for that one switch
+  const settingSwitch = (key, label, on) => `<label class="flip"><input type="checkbox" role="switch" aria-label="${esc(label)}" data-settings-switch="${esc(key)}"${on ? ' checked' : ''}><span aria-hidden="true"></span></label>`;
+  // a button that runs a command, or with fill, opens its page filled in. the rest of its data- attributes are the options
   const command = (name, label, options = {}, fill = false) => `<button data-${fill ? 'fill' : 'run'}="${esc(name)}"${
-    Object.entries(options).map(([key, value]) => ` data-${key}="${esc(value)}"`).join('')}${/remove|stop/.test(label) ? ' class="danger"' : ''}>${esc(label)}</button>`;
+    Object.entries(options).map(([key, value]) => ` data-${key}="${esc(value)}"`).join('')}${/^(Remove|Stop)/.test(label) ? ' class="danger"' : ''}>${esc(label)}</button>`;
   const fill = (name, label, options) => command(name, label, options, true);
+  const actions = (...buttons) => `<div class="row">${buttons.join('')}</div>`;
   const person = (id) => esc(people.get(id) ?? id);
-  // where one of a player's posts is at, and the /track posts button that flips it. saved without the field counts as on
-  const flip = (player, field, option) => {
-    const next = player[field] === false ? 'on' : 'off';
-    return `${pill(next === 'off')} ${command('track posts', `turn ${next}`, { player: player.userId, [option]: next })}`;
-  };
   const profile = (player) => link(player.slug && `https://www.start.gg/${player.slug}`, esc(player.tag));
+  // where one of a player's extra posts is, as a switch that flips it. saved without it counts as on
+  const flip = (player, key, option) => {
+    const on = player[key] !== false;
+    const label = option === 'sets' ? 'Set results' : 'Stream alerts';
+    return `<label class="flip"><input type="checkbox" role="switch" aria-label="${esc(label)} for ${esc(player.tag)}" data-flip="track posts" data-player="${esc(String(player.userId))}" data-option="${option}"${on ? ' checked' : ''}><span aria-hidden="true"></span></label>`;
+  };
 
-  function dash() {
+  // what's set up in this server, each part with what it means and the buttons that change it
+  function overview() {
     const s = snap;
     const settings = s.settings;
-    const switches = Object.entries(settings).filter(([key, on]) => typeof on === 'boolean' && key !== 'setColors');
-    let html = section('settings', `<div class="row">${switches.map(([key, on]) => `${esc(key)} ${pill(on)}`).join(' ')}</div>`
-      + `<p class="mute">posts channel ${s.channelId ? `#${esc(nameOf(s.channels, s.channelId))}` : 'not set'} · threads ${esc(settings.threads)} · set colors ${pill(settings.setColors)} · event hours ${esc(settings.eventLength)} · language ${esc(settings.language ?? 'en')} · recap ${esc(DAYS[settings.recapDay])} ${esc(settings.recapTime)} ${esc(settings.timezone)}</p>`
-      + `<div class="row">${fill('t-o settings', 'change settings')}</div>`, true);
+    const serverNames = s.servers.map((server) => esc(server.name)).join(', ');
+    const servers = s.multi
+      ? `The bot is in ${plural(s.servers.length, 'server')} (${serverNames}). Each one keeps its own settings, players and tournaments, so pick the one you want at the top.`
+      : `The bot runs in ${esc(serverName())}. Setting <code>MULTI_GUILD=true</code> on Railway lets it run in every server it's invited to, each with its own settings.`;
+    let html = `<h2>${esc(serverName())}</h2>`
+      + `<dl><dt>Bot channel</dt><dd>${s.channelId ? `#${esc(channelName())}` : '<span class="warn">Not picked yet</span>'}<small>Where the bot posts and answers commands. Change it with /t-o settings.</small></dd>`
+      + `<dt>Servers</dt><dd>${servers}</dd>`
+      + `<dt>Commands</dt><dd>All ${s.covers.slash} slash commands are in the command list, ${s.commands.length} counting each subcommand, with every option they have in Discord. ${
+        esc(s.covers.menus.join(' and '))} from right-clicking a member are the same as /h2h and /scout.</dd></dl>`;
+
+    const switches = Object.entries(s.switches).map(([key, label]) => [esc(label), settingSwitch(key, label, settings[key])]);
+    html += section('Automatic posts', 'What the bot posts on its own. These are the default for every tournament, and a tournament can have its own instead.',
+      table(['Post', 'On'], switches, '')
+      + `<dl><dt>Threads</dt><dd>${esc(s.threadModes[settings.threads])}</dd>`
+      + `<dt>Set result colors</dt><dd>${settingSwitch('set_colors', 'Set result colors', settings.setColors)}<small>Green for a win, red for a loss, gold when two of the crew play.</small></dd>`
+      + `<dt>Discord events</dt><dd>${esc(settings.eventLength)} hours long when start.gg has no end time</dd>`
+      + `<dt>Weekly recap</dt><dd>${esc(DAYS[settings.recapDay])}s at ${esc(settings.recapTime)}, ${esc(settings.timezone)} time</dd>`
+      + `<dt>Language</dt><dd>${settings.language === 'es' ? 'Spanish' : 'English'}</dd></dl>`
+      + actions(fill('t-o settings', 'Change settings')));
 
     const players = Object.values(s.players);
-    html += section(`tracked players (${players.length})`, `<div class="row">${fill('track add', 'track someone')}${fill('t-o cleanup', 'clean up the list')}</div>`
-      + table(['tag', 'discord', 'set results', 'stream alerts', ''], players.map((player) => [
-        profile(player), player.discordId ? person(player.discordId) : '<span class="mute">none</span>',
+    html += section(`Tracked players (${players.length})`, 'The bot posts their placements here. Set results and stream alerts are extra posts, turned on per player.',
+      table(['Player', 'Discord', 'Set results', 'Stream alerts', ''], players.map((player) => [
+        profile(player), player.discordId ? person(player.discordId) : mute('Not connected'),
         flip(player, 'setResults', 'sets'),
         flip(player, 'streamAlerts', 'stream'),
-        command('track remove', 'remove', { player: player.userId }),
-      ])), true);
+        command('track remove', 'Stop tracking', { player: player.userId }),
+      ]), 'Nobody yet. Track someone to start.')
+      + actions(fill('track add', 'Track a player'), fill('t-o cleanup', 'Untrack people who left the server')));
 
     const tracked = Object.values(s.tournaments).filter((tournament) => tournament.tracked);
-    html += section(`tracked tournaments (${tracked.length})`, `<div class="row">${fill('t-o tournament add', 'track a tournament')}${fill('t-o tournament event', 'make a Discord event')}${command('t-o tournament list', 'list them')}</div>`
-      + table(['name', 'starts', 'its own settings', 'discord event', ''], tracked.map((tournament) => {
-        const own = Object.entries(tournament.tracked.posts ?? {}).map(([kind, on]) => `${esc(kind)} ${pill(on)}`).join(' ');
+    html += section(`Tracked tournaments (${tracked.length})`, 'The bot posts every set at these, whoever plays, plus anything else Automatic posts has on.',
+      table(['Tournament', 'Starts', 'Posts', 'Discord event', ''], tracked.map((tournament) => {
+        const own = Object.entries(tournament.tracked.posts ?? {}).map(([kind, on]) => `${esc(s.switches[kind] ?? kind)} ${pill(on)}`).join('<br>');
         const event = s.discordEvents[tournament.id];
         return [
           link(`https://www.start.gg/${tournament.slug}`, esc(tournament.name)),
-          tournament.startAt ? esc(new Date(tournament.startAt * 1000).toLocaleString()) : '?',
-          (own || '<span class="mute">follows settings</span>') + (tournament.tracked.schedule ? ` · reminders ${esc(tournament.tracked.schedule.join('h, '))}h` : ''),
-          event?.eventId && !event.gone ? 'yes' : '<span class="mute">no</span>',
-          `${fill('t-o tournament posts', 'posts', { tournament: tournament.id })} ${command('t-o tournament remove', 'stop', { tournament: tournament.id })}`,
+          tournament.startAt ? esc(new Date(tournament.startAt * 1000).toLocaleString()) : mute('Not set'),
+          (own || mute('Same as Automatic posts')) + (tournament.tracked.schedule ? `<br>Reminders ${esc(tournament.tracked.schedule.join(' and '))} hours before` : ''),
+          event?.eventId && !event.gone ? 'Made' : mute('None'),
+          `${fill('t-o tournament posts', 'Change its posts', { tournament: tournament.id })} ${command('t-o tournament remove', 'Stop tracking', { tournament: tournament.id })}`,
         ];
-      })), true);
+      }), 'None yet. Track one to get every set at it posted.')
+      + actions(fill('t-o tournament add', 'Track a tournament'), fill('t-o tournament event', 'Only make a Discord event'), command('t-o tournament list', 'List them in full')));
 
-    const pings = Object.entries(s.pings);
-    html += section('pings', table(['ping', 'who'], pings.map(([kind, ids]) => [esc(kind), ids.map(person).join(', ') || '<span class="mute">nobody</span>']))
-      + `<div class="row">${fill('notify', 'change someone\'s pings')}</div>`);
+    html += section('Pings', 'Who gets pinged or DMed for what. People turn these on for themselves with /notify, and you can change anyone\'s.',
+      table(['When', 'Who'], Object.entries(s.pings).map(([kind, ids]) => [esc(PINGS[kind]), ids.map(person).join(', ') || mute('Nobody')]), '')
+      + actions(fill('notify', 'Change someone\'s pings')));
 
-    html += section('TOs', `<p>role ${s.toRole.id ? `@${esc(nameOf(s.roles, s.toRole.id))}` : '<span class="mute">not made yet</span>'}</p><p>${s.toRole.members.map(person).join(', ') || '<span class="mute">none seen yet</span>'}</p>`
-      + `<div class="row">${fill('t-o role add', 'add a TO')}${fill('t-o role remove', 'remove a TO')}${fill('t-o role set', 'use another role')}</div>`);
+    html += section('TOs', 'TOs can change settings, track or untrack anyone, set anyone\'s pings and use the TO-only commands. The bot checks for this role, and until it exists, anyone with Manage Server counts as a TO.',
+      `<dl><dt>Role</dt><dd>${s.toRole.id ? `@${esc(nameOf(s.roles, s.toRole.id))}` : mute('Not made yet. Adding the first TO makes it.')}</dd>`
+      + `<dt>TOs seen so far</dt><dd>${s.toRole.members.map(person).join(', ') || mute('None yet')}</dd></dl>`
+      + actions(fill('t-o role add', 'Add a TO'), fill('t-o role remove', 'Remove a TO'), fill('t-o role set', 'Use a different role'), command('t-o role list', 'Check who has it')));
 
     const watchlist = Object.values(s.slippi);
-    html += section(`Slippi watchlist (${watchlist.length})`, table(['name', 'code', 'rank', 'whose', ''], watchlist.map((entry) => [
-      esc(entry.name), esc(entry.code), esc(entry.rank ?? ''), entry.discordId ? person(entry.discordId) : '',
-      command('slippi remove', 'remove', { player: entry.uid }),
-    ])) + `<div class="row">${fill('slippi add', 'add a code')}${command('slippi leaderboard', 'leaderboard')}</div>`);
+    html += section(`Slippi watchlist (${watchlist.length})`, 'Melee netplay players. Their rank changes and season wrap-ups get posted.',
+      table(['Name', 'Code', 'Rank', 'Whose', ''], watchlist.map((entry) => [
+        esc(entry.name), esc(entry.code), esc(entry.rank ?? ''), entry.discordId ? person(entry.discordId) : '',
+        command('slippi remove', 'Remove', { player: entry.uid }),
+      ]), 'Nobody yet.')
+      + actions(fill('slippi add', 'Add a connect code'), command('slippi leaderboard', 'Show the leaderboard')));
 
     const links = Object.entries(s.links);
-    html += section(`linked (${links.length})`, table(['discord', 'start.gg'], links.map(([id, player]) => [person(id), profile(player)])));
+    html += section(`Linked accounts (${links.length})`, 'People who linked their start.gg so commands know who they are. Nothing gets posted about them unless they\'re tracked too.',
+      table(['Discord', 'start.gg'], links.map(([id, player]) => [person(id), profile(player)]), 'Nobody yet.'));
 
-    html += section('socials', table(['name', 'link'], s.socials.map((social) => [esc(social.name), link(social.url, esc(social.url))]))
-      + `<div class="row">${fill('socials_edit add', 'add a link')}${fill('socials_edit remove', 'remove a link')}</div>`);
+    html += section('Social links', 'What /socials shows.',
+      table(['Name', 'Link'], s.socials.map((social) => [esc(social.name), link(social.url, esc(social.url))]), 'None yet.')
+      + actions(fill('socials_edit add', 'Add a link'), fill('socials_edit remove', 'Remove a link')));
 
-    html += section('matchmaking', table(['game', 'role', 'searches post in'], ['ult', 'melee'].map((game) => [
-      esc(game), s.matchmaking?.[game] ? `@${esc(nameOf(s.roles, s.matchmaking[game]))}` : '<span class="mute">not made yet</span>',
-      s.matchmakingChannels?.[game] ? `#${esc(nameOf(s.channels, s.matchmakingChannels[game]))}` : '<span class="mute">where the command runs</span>',
-    ])) + `<div class="row">${fill('matchmaking channel', 'change a channel')}</div>`);
+    html += section('Matchmaking', 'Roles people give themselves to find games, and where their searches post.',
+      table(['Game', 'Role', 'Searches post in'], [['ult', 'Ultimate'], ['melee', 'Melee']].map(([game, label]) => [
+        label, s.matchmaking?.[game] ? `@${esc(nameOf(s.roles, s.matchmaking[game]))}` : mute('Made the first time someone asks for it'),
+        s.matchmakingChannels?.[game] ? `#${esc(nameOf(s.channels, s.matchmakingChannels[game]))}` : mute('Wherever the search is run'),
+      ]), '')
+      + actions(fill('matchmaking channel', 'Change where searches post')));
 
-    html += section('checks', `<div class="row"><button data-check="tournaments">run the tournament check</button><button data-check="reminders">send due reg reminders</button><button data-check="dms">send due 1-hour DMs</button></div>`
-      + `<p class="mute">The same checks the bot runs on its own every 15 minutes. ${Object.keys(s.threads).length} threads, ${Object.keys(s.discordEvents).length} Discord events, ${s.buttons.length + s.nextPosts.length + s.resultPosts.length + s.callPosts.length} posts still watched.</p>`);
-    $('dash').innerHTML = html;
+    const watching = s.buttons.length + s.nextPosts.length + s.resultPosts.length + s.callPosts.length;
+    html += section('Run a check now', `The bot runs these on its own every 15 minutes${s.multi ? ', for every server' : ''}. Run one now if you just changed something and don't want to wait.`,
+      actions('<button data-check="tournaments">Check tournaments</button>', '<button data-check="reminders">Send due registration reminders</button>', '<button data-check="dms">Send due 1-hour DMs</button>')
+      + `<p class="mute">Right now the bot has ${plural(Object.keys(s.threads).length, 'thread')} and ${plural(Object.keys(s.discordEvents).length, 'Discord event')}, and is watching ${plural(watching, 'post')} in case a TO changes something.</p>`);
+    $('view').innerHTML = html;
+  }
+
+  function openOverview() {
+    open = '';
+    nav();
+    overview();
+  }
+
+  async function flipped(input) {
+    const { flip: name, player, option } = input.dataset;
+    await run(name, { player, [option]: input.checked ? 'on' : 'off' });
+  }
+
+  // flipping an automatic post's switch runs /t-o settings for that one switch, on or off
+  async function settingsFlipped(input) {
+    await run('t-o settings', { [input.dataset.settingsSwitch]: input.checked });
   }
 
   async function clicked(event) {
-    const button = event.target.closest('[data-run],[data-fill],[data-check]');
+    const button = event.target.closest('[data-open],[data-run],[data-fill],[data-check]');
     if (!button) return;
-    const { run: name, fill: form, check, ...values } = button.dataset;
-    if (form) {
-      showForm(form, values);
-      return $('app').scrollIntoView();
-    }
-    if (name) return run(name, values);
+    const { open: page, run: name, fill: form, check, ...values } = button.dataset;
+    if (button.hasAttribute('data-open')) return page ? openCommand(page) : openOverview();
+    if (form) return openCommand(form, values);
+    if (name) return run(name, typed(name, values));
+    say('Checking...');
     try {
       await act('check', { name: check });
-      say(`Ran the ${check} check.`);
+      say(CHECKS[check]);
     } catch (err) {
       say(err.message, true);
     }
   }
 
-  // rebuild makes the command form again, for a new server whose channels and roles differ
-  async function load(rebuild = true) {
+  // fresh is a new server, or the first load: back to its overview, since its channels and roles differ
+  async function load(fresh = true) {
     pw = $('pw').value;
     try { win.sessionStorage.setItem('master_pw', pw); } catch { /* blocked */ }
     const picked = $('guild').value;
+    if (fresh) say('Opening...');
     try {
       snap = await api(`/api/master/snapshot${picked ? `?guildId=${encodeURIComponent(picked)}` : ''}`);
     } catch (err) {
+      $('signin').hidden = false;
       return say(err.message, true);
     }
-    $('guild').innerHTML = snap.servers.map((server) => `<option value="${esc(server.id)}"${server.id === snap.current ? ' selected' : ''}>${esc(server.name)}</option>`).join('') || '<option value="">single server</option>';
+    $('signin').hidden = true;
+    $('intro').hidden = true;
+    $('server').hidden = false;
+    $('layout').hidden = false;
+    $('guild').innerHTML = snap.servers.map((server) => `<option value="${esc(server.id)}"${server.id === snap.current ? ' selected' : ''}>${esc(server.name)}</option>`).join('') || '<option value="">This server</option>';
     $('guild').value = snap.current ?? '';
     people = new Map([
+      ...(snap.members ?? []).map((member) => [member.id, member.name]),
       ...Object.entries(snap.links).map(([id, player]) => [id, player.tag]),
       ...Object.values(snap.players).filter((player) => player.discordId).map((player) => [player.discordId, player.tag]),
     ]);
     $('people').innerHTML = [...people].map(([id, tag]) => `<option value="${esc(id)}">${esc(tag)}</option>`).join('');
-    if (rebuild) buildRun();
-    dash();
-    if (rebuild) say(`Loaded ${snap.servers.find((server) => server.id === snap.current)?.name ?? 'the server'}.`);
+    if (fresh) {
+      // answers from another server would read as this one's
+      $('out').innerHTML = '';
+      openOverview();
+      say(`Opened ${serverName()}.`);
+    } else if (open === '') {
+      overview();
+    }
   }
 
   $('load').onclick = () => load();
   $('guild').onchange = () => load();
   $('pw').onkeydown = (event) => { if (event.key === 'Enter') load(); };
-  $('dash').onclick = clicked;
+  $('nav').onclick = clicked;
+  $('view').onclick = clicked;
+  $('view').onchange = (event) => {
+    const input = event.target.closest('[data-flip]');
+    if (input) flipped(input);
+    const setting = event.target.closest('[data-settings-switch]');
+    if (setting) settingsFlipped(setting);
+  };
+  $('out').onclick = (event) => {
+    const button = event.target.closest('[data-press]');
+    if (button) press(button);
+  };
   if (pw) load();
 }
