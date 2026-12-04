@@ -29,7 +29,7 @@ const SCENARIOS = [
   'argument',
 ];
 
-// haiku mixes up the smash games without real facts to go off
+// claude mixes up the smash games without real facts to go off
 const TALKING_POINTS = [
   'Ryu as DLC, with real fighting game inputs that make his specials stronger',
   'Diddy Kong\'s down throw to up air, the hoo-hah, ran early Smash 4 until patches toned it down',

@@ -11,7 +11,7 @@ delete process.env.ANTHROPIC_API_KEY;
 const { articleExcerpt, categoryPages, excerpt, patchNotes } = await import('../src/fun/smashwiki.js');
 const { addCommunity, searchVideos } = await import('../src/fun/youtube.js');
 const { billsImagePool } = await import('../src/fun/bills.js');
-const { SCENARIOS, funMessage, makeFun, pickStyle } = await import('../src/fun/generated.js');
+const { MODEL, SCENARIOS, funMessage, makeFun, pickStyle } = await import('../src/fun/generated.js');
 const { postQueue } = await import('../src/fun/queue.js');
 const { state } = await import('../src/store.js');
 const originalFetch = globalThis.fetch;
@@ -422,10 +422,11 @@ async function nextPostWritten(sent) {
 // the shared scenarios the fake game picked
 const MIX = ['candidate', 'scene', 'alien', 'pilot', 'subway', 'hostage'];
 
-// a fun post with a fake Claude, so what Haiku would get can be checked. posts go in sent, and the
+// a fun post with a fake Claude, so what Claude would get can be checked. posts go in sent, and the
 // requests for a made up scenario go in invented, answered by scenario()
 function funPost(sent, { invented = [], scenario = async () => 'a lighthouse keeper signaling ships about the take' } = {}) {
   const client = { messages: { create: async (request) => {
+    assert.equal(request.model, MODEL);
     const content = request.messages[0].content;
     if (!content.startsWith('Style: ')) {
       invented.push(content);
@@ -496,7 +497,7 @@ test('brawl posts carry their own strip, not the results and top 8 yellow', asyn
 });
 
 // the same value for every Math.random call. under 1/3 a post uses only the game's points,
-// under 2/3 it tries a video first, and above that an article first. under 1/4 haiku makes up the style
+// under 2/3 it tries a video first, and above that an article first. under 1/4 claude makes up the style
 async function postWith(t, random, options) {
   t.mock.method(Math, 'random', () => random);
   const sent = [];
@@ -505,7 +506,7 @@ async function postWith(t, random, options) {
   return { post, message: sent[0] };
 }
 
-test('some posts run on a scenario haiku makes up first for the game\'s character, from a few in its mix', async (t) => {
+test('some posts run on a scenario claude makes up first for the game\'s character, from a few in its mix', async (t) => {
   fakeSites();
   const invented = [];
   const { message } = await postWith(t, 0, { invented });
@@ -619,6 +620,7 @@ async function untilSaved(name, count) {
 function countingClient(sent, prefix) {
   let n = 0;
   return { messages: { create: async (request) => {
+    assert.equal(request.model, MODEL);
     const content = request.messages[0].content;
     if (!content.startsWith('Style: ')) return { stop_reason: 'end_turn', content: [{ type: 'text', text: 'a lighthouse keeper signaling ships about the take' }] };
     sent.push(content);
@@ -651,6 +653,24 @@ test('queued fun posts survive a restart instead of discarding paid-for Claude p
   assert.ok(served.every((post) => Buffer.isBuffer(post.image.attachment)));
   // taking them consumes the saved queue
   assert.deepEqual(state.funQueue['queue-test'] ?? [], []);
+});
+
+test('posts queued under another model get remade on sonnet instead of served', async (t) => {
+  fakeSites();
+  t.mock.method(Math, 'random', () => 0.5);
+  assert.equal(MODEL, 'claude-sonnet-5-5');
+  const shot = (n) => ({ url: `https://images.example/old-${n}.png` });
+  state.funQueue['model-test'] = [
+    { id: 0, text: 'old post', screenshot: shot(0) },
+    { id: 1, text: 'older post', screenshot: shot(1), model: 'claude-haiku-5-5' },
+  ];
+  const sent = [];
+  countingFun('model-test', sent, 'fresh');
+  await untilSaved('model-test', 5);
+  assert.ok(sent.length >= 5);
+  const saved = state.funQueue['model-test'];
+  assert.ok(saved.every((each) => each.model === MODEL));
+  assert.ok(saved.every((each) => each.text.startsWith('fresh-')));
 });
 
 test('a spanish server gets fun posts written in spanish, from a queue of its own', async (t) => {

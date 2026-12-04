@@ -27,7 +27,7 @@ export async function post(interaction, fun) {
   try {
     const content = await fun.takePost();
     const reply = fun.format?.(content) ?? { embeds: [embeds.fun(fun.name, t(fun.line), content)], files: [content.image] };
-    // haiku and wiki text are quoted material, so they never get to ping
+    // claude and wiki text are quoted material, so they never get to ping
     await interaction.editReply({ ...reply, allowedMentions: { parse: [] } });
   } catch (err) {
     // a source is down, so fall back to the line

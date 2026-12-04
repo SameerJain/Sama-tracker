@@ -1,6 +1,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { ApiError } from './errors.js';
 import { language } from './i18n.js';
+import { MODEL } from './fun/generated.js';
 
 // sam.ai is Samatron's own chat site. it only answers its own page, which it checks by the Origin header
 export const SAM_AI = 'https://sam-ai-olive.vercel.app';
@@ -35,7 +36,7 @@ export async function askSamAi(prompt, id, client = defaultClient, imageUrl = nu
   if (language() !== 'es' || !client) return answer;
   try {
     const response = await client.messages.create({
-      model: 'claude-haiku-5-5',
+      model: MODEL,
       max_tokens: 4000,
       output_config: { effort: 'low' },
       system: IN_SPANISH,

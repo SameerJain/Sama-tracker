@@ -35,7 +35,7 @@ const SCENARIOS = [
   'candidate', 'newsInterview', 'radioCaller', 'sketchyAd', 'alien', 'scene', 'argument', 'videoEssay', 'streetCorner', 'userReview',
 ];
 
-// haiku makes up patches and results without real facts to go off
+// claude makes up patches and results without real facts to go off
 const TALKING_POINTS = [
   'Steve mines blocks, crafts tools, drops anvils, minecart grabs people and blows them up with TNT',
   'three of the UltRank 2025 top 10 main Steve: acola 3rd, Syrup 7th, Carmelo 9th',
