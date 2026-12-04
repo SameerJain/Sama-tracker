@@ -184,6 +184,7 @@ function interaction(commandName, { group = null, subcommand = null, values = {}
       getNumber: (name) => values[name] ?? null,
       getChannel: (name) => values[name] ?? null,
       getRole: (name) => values[name] ?? null,
+      getAttachment: (name) => values[name] ?? null,
       getUser: () => values.user ?? null,
       getMember: () => (values.user ? {
         displayName: values.user.displayName, displayAvatarURL: () => 'https://cdn.example/member.png',
@@ -341,6 +342,12 @@ const runs = [
   ['reg_warn', { values: { tournament: 'start.gg/tournament/soon', user: { id: 'someone', bot: false, displayName: 'Someone' } } }, /"content":"<@someone>"/],
   ['sm4sh'], ['melee'], ['ult'], ['64'], ['brawl'], ['pplus'], ['bills', {}, /Wikimedia Commons|Imgflip|GIPHY/], ['view_pfp', {}, /pfp\.png/],
   ['samai', { values: { prompt: 'whats your main' } }, /> whats your main\\n\\nlucina, i just press A"/],
+  ['samai', { values: { prompt: 'what do you think', image: { url: 'https://cdn.discordapp.com/pic.png', contentType: 'image/png' } } }, /what do you think[\s\S]*lucina[\s\S]*pic\.png/],
+  ['samai', { values: { image: { url: 'https://cdn.discordapp.com/pic.png', contentType: 'image/png' } } }, /lucina[\s\S]*pic\.png/],
+  ['samai', { values: { prompt: 'hi', image: { url: 'https://cdn.discordapp.com/x.txt', contentType: 'text/plain' } } }, /doesn't look like a picture/],
+  ['samai', { values: { prompt: '   hi   ' } }, /> hi\\n\\nlucina/],
+  ['samai', { values: { prompt: 'x'.repeat(5000) } }, /> x{4000}\\n\\nlucina/],
+  ['samai', { values: {} }, /Ask something, or add a picture/],
 ];
 
 test('every command and subcommand answers without throwing', async () => {

@@ -18,12 +18,15 @@ const noAnswer = (err) => {
   throw new ApiError('sam.ai', `sam.ai didn't respond (${err.message})`);
 };
 
-// one question with no history, so each starts fresh. the id labels it in sam.ai's own logs
-export async function askSamAi(prompt, id, client = defaultClient) {
+// one question with no history, so each starts fresh. the id labels it in sam.ai's own logs.
+// imageUrl is a discord cdn link sam.ai's endpoint allows, for a picture to comment on
+export async function askSamAi(prompt, id, client = defaultClient, imageUrl = null) {
+  const message = { role: 'user', content: String(prompt ?? '') };
+  if (typeof imageUrl === 'string' && imageUrl.startsWith('https://')) message.image = { type: 'url', url: imageUrl };
   const res = await fetch(`${SAM_AI}/api/chat`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Origin: SAM_AI },
-    body: JSON.stringify({ messages: [{ role: 'user', content: prompt }], sessionId: `discord-${id}` }),
+    body: JSON.stringify({ messages: [message], sessionId: `discord-${id}` }),
     // it streams, and the timeout covers the whole body, with room for its web searches
     signal: AbortSignal.timeout(120_000),
   }).catch(noAnswer);

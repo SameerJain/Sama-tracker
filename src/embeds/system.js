@@ -211,10 +211,13 @@ export function funImage(title, image, page, name, source = 'Wikimedia Commons')
     .setImage(image);
 }
 
-// /samai: the question quoted on top and sam.ai's answer under it, with sam.ai's own picture
-export function samAi(prompt, answer) {
+// /samai: the question quoted on top and sam.ai's answer under it, with sam.ai's own picture.
+// a picture the question came with goes on the first card as the big image
+export function samAi(prompt, answer, imageUrl = null) {
   const card = baseEmbed(colors.samai, `${FOOTER} · sam.ai`).setTitle('sam.ai').setURL(SAM_AI).setThumbnail(`${SAM_AI}/pfp.jpg`);
-  return withLines(card, [`> ${prompt}`, '', ...answer.split('\n')]);
+  const cards = withLines(card, [...(prompt ? [`> ${prompt}`, ''] : []), ...answer.split('\n')]);
+  if (imageUrl) cards[0].setImage(imageUrl);
+  return cards;
 }
 
 // the short card /help sends by default. one card, since it fits, with verbose:True for the full list
@@ -358,7 +361,7 @@ export function help(verbose = false) {
       t('`/ult` an Ultimate player who hates Ultimate'),
       t('`/pplus` a Project+ player who wants you on netplay'),
       t('`/bills` Live pro-Bills photos and official Bills GIFs. Never sends the same image twice in a row'),
-      t('`/samai` ask sam.ai, Samatron\'s AI, one question. It doesn\'t remember past ones, so each starts fresh. Answers in Spanish on a Spanish server'),
+      t('`/samai` ask sam.ai, Samatron\'s AI, one question, with an optional picture. It doesn\'t remember past ones, so each starts fresh. Answers in Spanish on a Spanish server'),
       t('`/view_pfp` my profile picture, full size'),
       t('-# `/t-o settings bills:True` posts Bills final scores here after each game, green for a win and red for a loss'),
     ],

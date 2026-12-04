@@ -161,9 +161,10 @@ export default {
   'Each event with who\'s in it, instead of each person with their events': 'Cada evento con quién está inscrito, en vez de cada persona con sus eventos',
   'Warn someone who isn\'t registered for a tournament yet. No ping if they are, or got one in 12h': 'Avisa a quien no se ha inscrito en un torneo. Sin ping si ya lo está o recibió uno en 12 h',
   'Who to check': 'A quién revisar',
-  'Ask sam.ai, Samatron\'s AI, one question. It doesn\'t remember past ones':
-    'Hazle una pregunta a sam.ai, la IA de Samatron. No recuerda las anteriores',
-  'What to ask sam.ai': 'Qué preguntarle a sam.ai',
+  'Ask sam.ai one question, with an optional picture. It doesn\'t remember past ones':
+    'Hazle una pregunta a sam.ai, con una foto si quieres. No recuerda las anteriores',
+  'What to ask sam.ai. Leave out with only a picture': 'Qué preguntarle a sam.ai. Déjalo vacío si solo mandas una foto',
+  'A picture for sam.ai to comment on': 'Una foto para que sam.ai la comente',
   'My profile picture, full size': 'Mi foto de perfil, en tamaño completo',
   'The server channel for bot replies and automatic posts, except matchmaking': 'Canal del servidor para respuestas y publicaciones del bot, excepto matchmaking',
   "Someone's start.gg profile. They need /track add or /link with their profile link first": 'Busca el perfil de start.gg de alguien. Necesita /track add o /link con su enlace primero',
