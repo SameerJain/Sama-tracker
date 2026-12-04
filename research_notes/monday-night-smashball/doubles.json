@@ -5979,6 +5979,35 @@
           }
         }
       ]
+    },
+    {
+      "id": 978836,
+      "name": "Monday Night SmashBall 189 @ Heart Of The Game",
+      "slug": "tournament/monday-night-smashball-189-heart-of-the-game",
+      "city": "Buffalo",
+      "addrState": "NY",
+      "venueName": null,
+      "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+      "numAttendees": 22,
+      "startAt": 1796081400,
+      "endAt": 1796101140,
+      "isOnline": false,
+      "owner": {
+        "id": 629994,
+        "slug": "user/7564dbcc"
+      },
+      "events": [
+        {
+          "id": 1764232,
+          "name": "Ultimate Singles",
+          "slug": "tournament/monday-night-smashball-189-heart-of-the-game/event/ultimate-singles",
+          "numEntrants": 22,
+          "videogame": {
+            "id": 1386,
+            "displayName": "Ultimate"
+          }
+        }
+      ]
     }
   ],
   "events": [
