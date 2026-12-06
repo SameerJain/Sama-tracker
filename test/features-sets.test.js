@@ -396,7 +396,7 @@ test('a set put on stream by mistake and taken back before the confirm look is n
   assert.equal(asked, 1);
 });
 
-test('stream alerts ping only whoever is playing with /notify streams on', async () => {
+test('stream alerts ping only whoever is playing with /get-roles streams on', async () => {
   const now = Math.floor(Date.now() / 1000);
   const sent = [];
   const channel = { send: async payload => sent.push(payload) };

@@ -7,7 +7,7 @@ export function masterScript(doc, win) {
   // discord's option types the form handles
   const BOOLEAN = 5;
   const NUMBERS = [4, 10];
-  // each /notify list, the way its options describe it
+  // each /get-roles list, the way its options describe it
   const PINGS = {
     calls: 'Their match gets called',
     next: 'Their next opponent is decided',
@@ -213,7 +213,7 @@ export function masterScript(doc, win) {
   const fill = (name, label, options) => command(name, label, options, true);
   // one switch per command group. flipping it runs /t-o features for that group, on or off
   const groupSwitch = (key, label, on) => `<label class="flip"><input type="checkbox" role="switch" aria-label="${esc(label)}" data-group-switch="${esc(key)}"${on ? ' checked' : ''}><span aria-hidden="true"></span></label>`;
-  // one switch per post /list can narrow. on means only the saved list, and flipping it runs /list settings
+  // one switch per post /t-o-list can narrow. on means only the saved list, and flipping it runs /t-o-list settings
   const listSwitch = (key, label, on) => `<label class="flip"><input type="checkbox" role="switch" aria-label="${esc(label)} only cover the saved list" data-list-switch="${esc(key)}"${on ? ' checked' : ''}><span aria-hidden="true"></span></label>`;
   const actions = (...buttons) => `<div class="row">${buttons.join('')}</div>`;
   const person = (id) => esc(people.get(id) ?? id);
@@ -251,7 +251,7 @@ export function masterScript(doc, win) {
         posts.length ? posts.map((key) => `${settingSwitch(key, s.switches[key], settings[key])} ${esc(s.switches[key])}<small>${esc(s.about[key])}</small>`).join('') : mute('Nothing posted'),
       ];
     });
-    html += section('Features', 'Turn each feature on or off for this server. Commands that are off answer that they\'re off, and automatic posts that are off don\'t go out, at any tournament. Setup, tracking, /t-o and /notify always stay on.',
+    html += section('Features', 'Turn each feature on or off for this server. Commands that are off answer that they\'re off, and automatic posts that are off don\'t go out, at any tournament. Setup, tracking, /t-o and /get-roles always stay on.',
       table(['Feature', 'Commands', 'Commands on', 'Automatic posts'], features, '')
       + actions(fill('t-o features', 'Change command groups'), fill('t-o auto-posts', 'Change posts')));
 
@@ -311,9 +311,9 @@ export function masterScript(doc, win) {
         command('t-o tournament add', 'Track it', { tournament: tournament.slug }),
       ]), 'None. Every tournament the crew entered is tracked.'));
 
-    html += section('Pings', 'Who gets pinged or DMed for what. People turn these on for themselves with /notify, and you can change anyone\'s.',
+    html += section('Pings', 'Who gets pinged or DMed for what. People turn these on for themselves with /get-roles, and you can change anyone\'s.',
       table(['When', 'Who'], Object.entries(s.pings).map(([kind, ids]) => [esc(PINGS[kind]), ids.map(person).join(', ') || mute('Nobody')]), '')
-      + actions(fill('notify', 'Change someone\'s pings')));
+      + actions(fill('get-roles', 'Change someone\'s pings')));
 
     html += section('TOs', 'TOs can change settings, track or untrack anyone, set anyone\'s pings and use the TO-only commands. The bot checks for this role, and until it exists, anyone with Manage Server counts as a TO.',
       `<dl><dt>Role</dt><dd>${s.toRole.id ? `@${esc(nameOf(s.roles, s.toRole.id))}` : mute('Not made yet. Adding the first TO makes it.')}</dd>`
@@ -323,9 +323,9 @@ export function masterScript(doc, win) {
     const list = s.savedList;
     const listed = list.userIds.map((id) => s.players[id]).filter(Boolean).sort((a, b) => a.tag.localeCompare(b.tag));
     html += section(`${list.name ?? 'Saved list'} (${listed.length})`, 'The saved list: tracked players you pick, for when everyone tracked is too many. Each post switched on here only covers the people on it. The rest cover everyone tracked.',
-      table(['Player', ''], listed.map((player) => [profile(player), command('list remove', 'Remove', { player: player.userId })]), 'Nobody on it yet.')
+      table(['Player', ''], listed.map((player) => [profile(player), command('t-o-list remove', 'Remove', { player: player.userId })]), 'Nobody on it yet.')
       + `<dl>${Object.entries(s.listPosts).map(([kind, label]) => `<dt>${esc(label)}</dt><dd>${listSwitch(kind, label, list.posts.includes(kind))}<small>${list.posts.includes(kind) ? 'Only the saved list' : 'Everyone tracked'}</small></dd>`).join('')}</dl>`
-      + actions(fill('list add', 'Add a player'), fill('list settings', 'Rename it')));
+      + actions(fill('t-o-list add', 'Add a player'), fill('t-o-list settings', 'Rename it')));
 
     const watchlist = Object.values(s.slippi);
     html += section(`Slippi watchlist (${watchlist.length})`, 'Melee netplay players. Their rank changes and season wrap-ups get posted.',
@@ -374,9 +374,9 @@ export function masterScript(doc, win) {
     await run('t-o auto-posts', { [input.dataset.settingsSwitch]: input.checked });
   }
 
-  // flipping a post's saved list switch runs /list settings for that one post
+  // flipping a post's saved list switch runs /t-o-list settings for that one post
   async function listFlipped(input) {
-    await run('list settings', { [input.dataset.listSwitch]: input.checked ? 'list' : 'everyone' });
+    await run('t-o-list settings', { [input.dataset.listSwitch]: input.checked ? 'list' : 'everyone' });
   }
 
   // flipping a command group's switch runs /t-o features for that group

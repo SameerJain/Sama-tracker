@@ -88,7 +88,7 @@ export default {
   // opt-out off: 'Every set the TO calls on start.gg': 'Cada set que el TO llama en start.gg',
   // opt-out off: 'Each next opponent once both players are known, round 1 left out': 'Cada próximo rival cuando ya se conocen los dos jugadores, sin la ronda 1',
   // opt-out off: 'Each event\'s top 8 once the bracket is finished': 'El top 8 de cada evento cuando termina el bracket',
-  // opt-out off: 'Reg reminders, plus 1-hour DMs for people with /notify on': 'Recordatorios de inscripción, más DMs 1 hora antes para quien tenga /notify activado',
+  // opt-out off: 'Reg reminders, plus 1-hour DMs for people with /get-roles on': 'Recordatorios de inscripción, más DMs 1 hora antes para quien tenga /get-roles activado',
   // opt-out off: 'default': 'por defecto',
   // opt-out off: 'Custom reminder times, like 7d,3d,1d,6h. default goes back to the usual four': 'Horarios propios de recordatorio, como 7d,3d,1d,6h. default vuelve a los cuatro de siempre',
   'Make a Discord event without tracking it. Time, end time, cover and streams from start.gg': 'Crea un evento de Discord sin seguirlo. Hora, fin, portada y streams desde start.gg',

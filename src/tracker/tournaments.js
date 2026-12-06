@@ -237,7 +237,7 @@ export async function updateStartingStreams(postChannel = currentChannel()) {
   }
 }
 
-// the placement cards. narrowed by /list, only the people on it and their upsets, so the rest of the crew is left out
+// the placement cards. narrowed by /t-o-list, only the people on it and their upsets, so the rest of the crew is left out
 function placementCards(tournament, entries) {
   if (!listOnly('placements')) return embeds.results({ ...tournament, entries }, crewOf(tournament));
   const players = playersFor('placements');

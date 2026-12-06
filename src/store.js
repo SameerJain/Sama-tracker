@@ -22,7 +22,7 @@ export const isMultiGuild = () => process.env.MULTI_GUILD === 'true';
 // players are tracked players keyed by start.gg user id. links are start.gg accounts keyed by the discord id that
 // ran /link. accounts are start.gg user ids keyed by the discord id connected to them, from participant lists.
 // posted, streamed, called and dqs are set and entrant ids already announced.
-// regPings, streamPings and callPings are discord ids with /notify registration, streams or calls on. regDmPings and
+// regPings, streamPings and callPings are discord ids with /get-roles registration, streams or calls on. regDmPings and
 // startDmPings are the same for the 1-hour DMs before registration closes and before the start.
 // toRole is the TO role: { id, members, seeded }. id is the discord role, members the discord ids the bot has seen
 // with it, for /t-o role list, and seeded whether the first TO got it.
@@ -56,7 +56,7 @@ export const isMultiGuild = () => process.env.MULTI_GUILD === 'true';
 // { id, at, channelId, messageId, pinned }. the last three are its card in the channel, pinned saying if the pin
 // worked, so it comes off once the tournament or event is over.
 // recentPicks are the start.gg user ids each discord id last picked in a player option, newest first, for autocomplete.
-// nextPings are discord ids with /notify next on. nextPosted are the pairings whose next opponent card went out, as
+// nextPings are discord ids with /get-roles next on. nextPosted are the pairings whose next opponent card went out, as
 // `setId:side:side` with each side's player ids joined by + (1000 kept), so the same two in a set post once. nextPosts
 // are the cards still watched for 60 minutes: { setId, key, channelId, messageId, at, discordIds, text } (200 kept),
 // key being that pairing, discordIds who got pinged, and text the ping as it went out, so a changed pairing crosses it out.
@@ -66,7 +66,7 @@ export const isMultiGuild = () => process.env.MULTI_GUILD === 'true';
 // callPosts are match calls still watched for going back to waiting: { setId, channelId, messageId, calledAt,
 // discordIds, text }, text being the You're up ping as it went out, so an uncalled edit matches it.
 // streamPinged is who already got pinged for a live streamed set: { setId, discordIds }.
-// regWarned are /reg_warn pings from the last day: { tournamentId, discordId, by, at }, so nobody is warned twice for
+// regWarned are /registration-warn pings from the last day: { tournamentId, discordId, by, at }, so nobody is warned twice for
 // a tournament, and by, whoever sent it, can't send more than the daily cap.
 // billsPosted are the ESPN ids of Bills finals already posted.
 // matchmaking is each game's matchmaking role id, keyed ult and melee, so a role renamed in server settings still
@@ -78,7 +78,7 @@ export const isMultiGuild = () => process.env.MULTI_GUILD === 'true';
 // { eventId, slug, startAt, synced, gone }. synced is start.gg's side as of the last sync, null until one ran, and gone
 // means a mod deleted it, it started or start.gg deleted the tournament, so it's left alone.
 // deployNotice is { id } for the latest deployment successfully announced in this server, so missed updates retry.
-// savedList is the /list a TO keeps: { name, userIds, posts }, userIds being tracked players' start.gg user ids and
+// savedList is the /t-o-list a TO keeps: { name, userIds, posts }, userIds being tracked players' start.gg user ids and
 // posts the kinds from LIST_POSTS that only cover them. someone untracked stays in userIds but doesn't count.
 //
 // and once per bot, in GLOBAL_KEYS below:

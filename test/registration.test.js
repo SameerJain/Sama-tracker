@@ -76,7 +76,7 @@ function interaction(commandName, values, user, send = async () => ({}), { group
       getUser: () => user, getMember: () => user && { displayName: user.displayName },
     },
     reply: async r => calls.push(['reply', r]),
-    deferReply: async () => calls.push(['defer']),
+    deferReply: async r => calls.push(['defer', r]),
     editReply: async r => calls.push(['edit', r]),
     deleteReply: async () => calls.push(['delete']),
     followUp: async r => calls.push(['followUp', r]),
@@ -175,20 +175,21 @@ test('registered says when start.gg hides who is registered, instead of an empty
   assert.match(run.calls[1][1].content, /hides who's registered for Local/);
 });
 
-test('reg_warn says already registered without a mention or a ping', async () => {
+test('registration-warn says already registered without a mention or a ping', async () => {
   mockStartgg();
-  const run = interaction('reg_warn', { tournament: 'start.gg/tournament/local' }, { id: 'in-server', displayName: 'Here' });
+  const run = interaction('registration-warn', { tournament: 'start.gg/tournament/local' }, { id: 'in-server', displayName: 'Here' });
   await handleCommand(run);
   assert.deepEqual(run.calls.map(([kind]) => kind), ['defer', 'edit']);
   const [, { content }] = run.calls[1];
   assert.match(content, /^Already registered\./);
   assert.doesNotMatch(content, /<@/);
+  assert.ok(run.calls[0][1].flags & MessageFlags.Ephemeral, 'only whoever ran it sees it');
 });
 
-test('reg_warn pings someone who is not registered in a channel message, not a follow-up', async () => {
+test('registration-warn pings someone who is not registered in a channel message, not a follow-up', async () => {
   mockStartgg();
   state.regWarned = [];
-  const run = interaction('reg_warn', { tournament: 'start.gg/tournament/local' }, { id: 'slacker', displayName: 'Slacker' });
+  const run = interaction('registration-warn', { tournament: 'start.gg/tournament/local' }, { id: 'slacker', displayName: 'Slacker' });
   await handleCommand(run);
   // a follow-up would show "Original message was deleted" above it
   assert.deepEqual(run.calls.map(([kind]) => kind), ['defer', 'send', 'delete']);
@@ -201,7 +202,7 @@ test('reg_warn pings someone who is not registered in a channel message, not a f
   assert.doesNotMatch(warning.embeds[0].data.description, /Connect Discord/);
 });
 
-test('reg_warn rotates through a wide set of top lines', async () => {
+test('registration-warn rotates through a wide set of top lines', async () => {
   const { regWarning } = await import('../src/embeds/index.js');
   const realRandom = Math.random;
   try {
@@ -237,24 +238,25 @@ test('a reminder out after the deadline reads closed, not closes', async () => {
   assert.doesNotMatch(upcoming, /closed|Closed/);
 });
 
-test('reg_warn sends nothing when start.gg hides who is registered', async () => {
+test('registration-warn sends nothing when start.gg hides who is registered', async () => {
   mockStartgg(undefined, { hidden: true });
-  const run = interaction('reg_warn', { tournament: 'local' }, { id: 'in-server', displayName: 'Here' });
+  const run = interaction('registration-warn', { tournament: 'local' }, { id: 'in-server', displayName: 'Here' });
   await handleCommand(run);
   assert.deepEqual(run.calls.map(([kind]) => kind), ['defer', 'edit']);
   const [, { content }] = run.calls[1];
   assert.match(content, /hides who's registered for Local.*No warning sent/);
   assert.doesNotMatch(content, /<@/);
+  assert.ok(run.calls[0][1].flags & MessageFlags.Ephemeral, 'only whoever ran it sees it');
 });
 
-test('a second reg_warn for the same person and tournament within 12 hours sends nothing, and tells only whoever ran it', async () => {
+test('a second registration-warn for the same person and tournament within 12 hours sends nothing, and tells only whoever ran it', async () => {
   mockStartgg();
   state.regWarned = [];
-  const first = interaction('reg_warn', { tournament: 'local' }, { id: 'slacker', displayName: 'Slacker' });
+  const first = interaction('registration-warn', { tournament: 'local' }, { id: 'slacker', displayName: 'Slacker' });
   await handleCommand(first);
   assert.ok(first.calls.some(([kind]) => kind === 'send'));
 
-  const again = interaction('reg_warn', { tournament: 'local' }, { id: 'slacker', displayName: 'Slacker' });
+  const again = interaction('registration-warn', { tournament: 'local' }, { id: 'slacker', displayName: 'Slacker' });
   await handleCommand(again);
   assert.ok(!again.calls.some(([kind]) => kind === 'send'), 'warned twice');
   const [, told] = again.calls.at(-1);
@@ -262,11 +264,11 @@ test('a second reg_warn for the same person and tournament within 12 hours sends
   assert.ok(told.flags, 'the cooldown reply is ephemeral');
 
   // someone else, or the same person 12 hours on, still gets warned
-  const other = interaction('reg_warn', { tournament: 'local' }, { id: 'other', displayName: 'Other' });
+  const other = interaction('registration-warn', { tournament: 'local' }, { id: 'other', displayName: 'Other' });
   await handleCommand(other);
   assert.ok(other.calls.some(([kind]) => kind === 'send'));
   state.regWarned = state.regWarned.map((each) => ({ ...each, at: each.at - 12 * 3600 - 1 }));
-  const later = interaction('reg_warn', { tournament: 'local' }, { id: 'slacker', displayName: 'Slacker' });
+  const later = interaction('registration-warn', { tournament: 'local' }, { id: 'slacker', displayName: 'Slacker' });
   await handleCommand(later);
   assert.ok(later.calls.some(([kind]) => kind === 'send'));
 });
@@ -274,7 +276,7 @@ test('a second reg_warn for the same person and tournament within 12 hours sends
 test('someone who isn\'t a TO can send 10 warnings a day, and the 11th asks start.gg nothing', async () => {
   mockStartgg();
   const sent = (run) => run.calls.some(([kind]) => kind === 'send');
-  const warn = (target, manager = false) => interaction('reg_warn', { tournament: 'local' }, { id: target, displayName: target }, undefined, { manager });
+  const warn = (target, manager = false) => interaction('registration-warn', { tournament: 'local' }, { id: target, displayName: target }, undefined, { manager });
   const day = 24 * 3600;
   state.regWarned = Array.from({ length: 10 }, (_, i) => ({ tournamentId: 5, discordId: `friend-${i}`, by: 'runner', at: now - 3600 + i }));
 
@@ -302,11 +304,11 @@ test('someone who isn\'t a TO can send 10 warnings a day, and the 11th asks star
   assert.ok(sent(to));
 });
 
-test('reg_warn falls back to a follow-up when it cannot post in the channel', async () => {
+test('registration-warn falls back to a follow-up when it cannot post in the channel', async () => {
   mockStartgg();
   state.regWarned = [];
   const missingAccess = async () => { throw new Error('Missing Permissions'); };
-  const run = interaction('reg_warn', { tournament: 'local' }, { id: 'slacker', displayName: 'Slacker' }, missingAccess);
+  const run = interaction('registration-warn', { tournament: 'local' }, { id: 'slacker', displayName: 'Slacker' }, missingAccess);
   await handleCommand(run);
   assert.deepEqual(run.calls.map(([kind]) => kind), ['defer', 'send', 'delete', 'followUp']);
   const [, warning] = run.calls[3];
@@ -314,16 +316,16 @@ test('reg_warn falls back to a follow-up when it cannot post in the channel', as
   assert.deepEqual(warning.allowedMentions, { users: ['slacker'] });
 });
 
-test('reg_warn does not ping once registration closed, or for bots', async () => {
+test('registration-warn does not ping once registration closed, or for bots', async () => {
   mockStartgg(now - 60);
   state.regWarned = [];
-  const closed = interaction('reg_warn', { tournament: 'local' }, { id: 'slacker', displayName: 'Slacker' });
+  const closed = interaction('registration-warn', { tournament: 'local' }, { id: 'slacker', displayName: 'Slacker' });
   await handleCommand(closed);
   assert.deepEqual(closed.calls.map(([kind]) => kind), ['defer', 'edit']);
   assert.match(closed.calls[1][1].content, /already closed/);
 
   globalThis.fetch = async () => assert.fail('no start.gg lookup for a bot');
-  const bot = interaction('reg_warn', { tournament: 'local' }, { id: 'bot', bot: true });
+  const bot = interaction('registration-warn', { tournament: 'local' }, { id: 'bot', bot: true });
   await handleCommand(bot);
   assert.deepEqual(bot.calls.map(([kind]) => kind), ['reply']);
 });
@@ -511,7 +513,7 @@ test('tournament options offer tracked ones and tracked players\' tournaments, s
     { name: 'Live Now', value: 'tournament/live' }, { name: 'Local', value: 'tournament/local' },
     { name: 'Next Month', value: 'tournament/next-month' }, { name: 'Admin Weekly', value: 'tournament/admin-weekly' },
   ]);
-  assert.deepEqual(await names('reg_warn', 'LOC'), ['Local']);
+  assert.deepEqual(await names('registration-warn', 'LOC'), ['Local']);
   // a pasted link to one it knows shows its name
   assert.deepEqual(await names('who-registered', 'https://www.start.gg/tournament/live/details'), ['Live Now']);
   // tracking one offers only the ones that aren't tracked or over

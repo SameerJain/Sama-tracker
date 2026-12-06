@@ -1,4 +1,4 @@
-import { ApplicationCommandOptionType as Option, ApplicationCommandType, ChannelType, InteractionContextType, PermissionFlagsBits } from 'discord.js';
+import { ApplicationCommandOptionType as Option, ApplicationCommandType, ApplicationIntegrationType, ChannelType, InteractionContextType, PermissionFlagsBits } from 'discord.js';
 import * as startgg from '../startgg.js';
 import {
   MAX_AUTO_TRACK_PLAYERS, MAX_STARTING_MAX, MESSAGE_TYPES, MIN_STARTING_MAX, STARTING_LISTS, SWITCH_ABOUT, THREAD_MODES, WEEKDAYS,
@@ -59,18 +59,18 @@ const MEMBER_H2H = 'H2H with me';
 const MEMBER_SCOUT = 'Scout them';
 
 // groups of commands a server can turn off with /t-o features, by their top-level names, so a big server can run
-// a lean bot and a small one everything. setup, tracking, /t-o and /notify always stay on, since the
+// a lean bot and a small one everything. setup, tracking, /t-o and /get-roles always stay on, since the
 // automatic posts need them. a group that's off answers privately that it's off, buttons included
 const COMMAND_GROUPS = {
-  fun: { label: 'Fun commands', commands: [...Object.values(funCommands).map((fun) => fun.name).filter((name) => name !== 'bills'), 'view_pfp'] },
-  bills: { label: 'Bills', commands: ['bills'] },
+  fun: { label: 'Fun commands', commands: [...Object.values(funCommands).map((fun) => fun.name).filter((name) => name !== 'go-bills'), 'view_pfp'] },
+  bills: { label: 'Bills', commands: ['go-bills'] },
   samai: { label: 'sam.ai', commands: ['samai'] },
   data: { label: 'Data pages', commands: ['data'] },
   socials: { label: 'Socials', commands: ['socials', 'socials_edit'] },
   matchmaking: { label: 'Matchmaking', commands: ['matchmaking'] },
   slippi: { label: 'Slippi commands', commands: ['slippi'] },
   stats: { label: 'Stat lookups', commands: ['stats', 'recent', 'run', 'progress', 'h2h', 'predict', 'scout', 'doubles', 'characters', 'profile', MEMBER_H2H, MEMBER_SCOUT] },
-  tournaments: { label: 'Tournament lookups', commands: ['upcoming', 'bracket', 'stream_link', 'who-registered', 'reg_warn'] },
+  tournaments: { label: 'Tournament lookups', commands: ['upcoming', 'bracket', 'stream_link', 'who-registered', 'registration-warn'] },
 };
 
 // the group a command is in, by its top-level name like interaction.commandName, or null for one that's always on
@@ -277,7 +277,7 @@ const commands = [
           //     overrideOption('calls', 'Every set the TO calls on start.gg'),
           //     overrideOption('next', 'Each next opponent once both players are known, round 1 left out'),
           //     overrideOption('top8', 'Each event\'s top 8 once the bracket is finished'),
-          //     overrideOption('registration', 'Reg reminders, plus 1-hour DMs for people with /notify on'),
+          //     overrideOption('registration', 'Reg reminders, plus 1-hour DMs for people with /get-roles on'),
           //     { type: Option.String, name: 'schedule', description: 'Custom reminder times, like 7d,3d,1d,6h. default goes back to the usual four' },
           //   ],
           // },
@@ -316,9 +316,10 @@ const commands = [
       },
     ],
   },
-  // a TO-picked part of the tracked players, for a big server where everyone tracked is too many
+  // a TO-picked part of the tracked players, for a big server where everyone tracked is too many. its own command
+  // since /t-o is at discord's size limit, named so it still comes up next to /t-o
   {
-    name: 'list',
+    name: 't-o-list',
     description: 'The saved list: tracked players a TO picks, that chosen posts can be narrowed to',
     options: [
       { type: Option.Subcommand, name: 'show', description: 'Who\'s on the saved list and which posts only cover them' },
@@ -350,7 +351,7 @@ const commands = [
     ],
   },
   {
-    name: 'notify',
+    name: 'get-roles',
     description: 'Your pings for calls, next opponents, streams, reg reminders and 1-hour DMs. TOs can set anyone\'s',
     options: [
       { type: Option.User, name: 'user', description: 'Server member. Leave out for yourself. Someone else needs a TO' },
@@ -364,7 +365,7 @@ const commands = [
       switchOption('all', 'All six at once'),
     ],
   },
-  // not under /notify: these are roles people ping each other with, not posts the bot sends
+  // not under /get-roles: these are roles people ping each other with, not posts the bot sends
   {
     name: 'matchmaking',
     description: 'Ultimate and Melee roles people give themselves to find games, and the pings that find them',
@@ -523,7 +524,7 @@ const commands = [
     ],
   },
   {
-    name: 'reg_warn',
+    name: 'registration-warn',
     description: 'Warn someone who isn\'t registered for a tournament yet. No ping if they are, or got one in 12h',
     options: [
       { type: Option.String, name: 'tournament', description: KNOWN_TOURNAMENT, required: true, autocomplete: true },
@@ -553,4 +554,12 @@ if (isMultiGuild()) {
   for (const command of commands) command.contexts = [InteractionContextType.Guild];
 }
 
-export { commands, PICKABLE_GAMES, MEMBER_H2H, MEMBER_SCOUT, MATCHMAKING, ALL_GAMES, COMMAND_GROUPS, groupOf };
+// the one exception: /go-bills works anywhere. any channel, DMs and group chats, and as a user-installed app.
+// it's always registered globally, even on a single-server build, see anywhereCommands in index.js
+const ANYWHERE = 'go-bills';
+Object.assign(commands.find((command) => command.name === ANYWHERE), {
+  integration_types: [ApplicationIntegrationType.GuildInstall, ApplicationIntegrationType.UserInstall],
+  contexts: [InteractionContextType.Guild, InteractionContextType.BotDM, InteractionContextType.PrivateChannel],
+});
+
+export { commands, ANYWHERE, PICKABLE_GAMES, MEMBER_H2H, MEMBER_SCOUT, MATCHMAKING, ALL_GAMES, COMMAND_GROUPS, groupOf };

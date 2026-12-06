@@ -14,7 +14,7 @@ import { h2hRow, rememberButton } from './buttons.js';
 // which unplayed set needs a player soonest: called, queued, ready, then waiting
 const SOONEST = [6, 7, 4, 1];
 
-// everyone with /notify next on, as the start.gg account commands know them by: their /link, or the tracked
+// everyone with /get-roles next on, as the start.gg account commands know them by: their /link, or the tracked
 // player with their discord on start.gg. someone with neither has nothing to look up and waits for one
 function nexters() {
   const found = [];
@@ -38,7 +38,7 @@ function live(set, now) {
   return startgg.UNPLAYED_STATES.includes(set.state) && tournament?.startAt <= now && now <= endTime(tournament) + RUNS_LATE_HOURS * HOUR;
 }
 
-// each player's soonest set in each event. only players whose unplayed sets were all read count: a /notify next
+// each player's soonest set in each event. only players whose unplayed sets were all read count: a /get-roles next
 // person's own sets don't show what their opponents play first, so those would all look like the opponents' soonest
 function soonest(sets, complete) {
   const order = (a, b) => SOONEST.indexOf(a.state) - SOONEST.indexOf(b.state)
@@ -55,7 +55,7 @@ function soonest(sets, complete) {
   return sorted.filter((set) => eligible.has(set));
 }
 
-// the unplayed sets going on now for the /notify next people, and every one at tracked tournaments with next on
+// the unplayed sets going on now for the /get-roles next people, and every one at tracked tournaments with next on
 async function candidates(people) {
   const found = new Map();
   const playerIds = people.map((player) => player.playerId);
@@ -120,7 +120,7 @@ export async function postNextOpponents(postChannel = currentChannel()) {
       if (!ids.length && (!tournament || set.roundNumber === 1)) continue;
       const key = pairKey(set.id, set.sides.map((side) => side.playerIds));
       if (state.nextPosted.includes(key)) {
-        // someone who turned /notify next on since gets the card again with just their ping, while it's watched
+        // someone who turned /get-roles next on since gets the card again with just their ping, while it's watched
         const watched = state.nextPosts.find((each) => each.key === key && each.at > now - NEXT_WATCH_MINUTES * 60);
         const newIds = watched ? ids.filter((id) => !watched.discordIds.includes(id)) : [];
         if (!newIds.length) continue;

@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { mockApi } from './fixtures.js';
 
 // someone in two servers the bot is in. a /link or a tracked discord in one used to mean nothing in the other,
-// so /scout, /slippi rank, H2H with me and their /notify pings only worked in the server they linked in
+// so /scout, /slippi rank, H2H with me and their /get-roles pings only worked in the server they linked in
 const directory = mkdtempSync(join(tmpdir(), 'sama-cross-'));
 process.env.STATE_DIR = directory;
 process.env.MULTI_GUILD = 'true';

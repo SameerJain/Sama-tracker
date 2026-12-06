@@ -10,7 +10,7 @@ import { tournamentPosts } from './threads.js';
 import { h2hRow, rememberButton } from './buttons.js';
 
 // sets on stream with someone who has alerts on, by id. a set in a stream queue goes by the queue's
-// stream, since the set's own can still name a stream it was moved off. narrowed by /list, only sets with
+// stream, since the set's own can still name a stream it was moved off. narrowed by /t-o-list, only sets with
 // someone from the list
 async function streamedNow() {
   const found = new Map();
@@ -84,7 +84,7 @@ export async function postStreamAlerts(postChannel = currentChannel(), confirmAf
       const set = still.get(id);
       // taken off stream or moved to another one. the next check looks again once it settles
       if (!set || set.stream.streamName !== stream.streamName || state.streamed.includes(id)) continue;
-      // only whoever is playing and has /notify streams on
+      // only whoever is playing and has /get-roles streams on
       if (postsOn('streams', trackedFor(set))) {
         const ids = streamPingIds(set);
         try {
@@ -106,7 +106,7 @@ export async function postStreamAlerts(postChannel = currentChannel(), confirmAf
   save();
 }
 
-// everyone with /notify streams on who is in this set, by their /link or the tracked
+// everyone with /get-roles streams on who is in this set, by their /link or the tracked
 // player with their discord on start.gg. doubles sides hold two player ids each
 function streamPingIds(set) {
   const ids = [];

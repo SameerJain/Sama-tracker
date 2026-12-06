@@ -116,7 +116,7 @@ function trackLines(interaction, found, registration, schedule, now = secondsNow
   else if (firstAt <= now) lines.push(t`Registration ends <t:${deadline}:R>, sending the last call now.`);
   else {
     const when = listOf(hours.slice(next).map(inWords));
-    lines.push(t`Everyone with \`/notify registration\` on gets pinged ${when} before registration ends, starting <t:${firstAt}:R>.`);
+    lines.push(t`Everyone with \`/get-roles registration\` on gets pinged ${when} before registration ends, starting <t:${firstAt}:R>.`);
   }
   const warning = threadWarning(interaction);
   if (warning) lines.push(warning);

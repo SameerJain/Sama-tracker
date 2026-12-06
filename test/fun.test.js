@@ -485,7 +485,7 @@ test('a game listing a shared scenario that doesn\'t exist fails at startup', ()
 
 test('the smash commands go in release order with project+ sixth, and each one\'s scenarios exist', async () => {
   const { funCommands } = await import('../src/fun/index.js');
-  assert.deepEqual(Object.keys(funCommands), ['64', 'melee', 'brawl', 'sm4sh', 'ult', 'pplus', 'bills']);
+  assert.deepEqual(Object.keys(funCommands), ['64', 'melee', 'brawl', 'sm4sh', 'ult', 'pplus', 'go-bills']);
 });
 
 test('brawl posts carry their own strip, not the results and top 8 yellow', async () => {

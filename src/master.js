@@ -31,7 +31,7 @@ export const setMasterClient = (value) => { client = value; };
 const FUN = Object.values(funCommands).map((fun) => fun.name);
 // these only make sense as a post in the channel: a ping for someone, or a fun post taken off its made-ahead queue.
 // so the page posts them in the bot channel for real, where every other command's answer stays on the page
-const POSTS = new Set(['matchmaking search', 'reg_warn', ...FUN]);
+const POSTS = new Set(['matchmaking search', 'registration-warn', ...FUN]);
 
 // every feature the bot has, in the order they're usually listed, each with its /t-o features command group and its
 // /t-o auto-posts automatic posts, so one row on the page turns a whole feature on or off. every group and every
@@ -60,8 +60,8 @@ const FEATURES = [
 // which the test fails on
 const AREAS = [
   ['Setup', ['t-o auto-posts', 't-o features', 't-o role', 't-o cleanup', 'status', 'help', 'data', 'socials', 'socials_edit']],
-  ['Players', ['track', 'list', 'link', 'unlink', 'notify']],
-  ['Tournaments', ['t-o tournament', 'upcoming', 'bracket', 'stream_link', 'who-registered', 'reg_warn']],
+  ['Players', ['track', 't-o-list', 'link', 'unlink', 'get-roles']],
+  ['Tournaments', ['t-o tournament', 'upcoming', 'bracket', 'stream_link', 'who-registered', 'registration-warn']],
   ['Stats', ['profile', 'stats', 'recent', 'run', 'progress', 'h2h', 'predict', 'scout', 'doubles', 'characters']],
   ['Slippi', ['slippi']],
   ['Matchmaking', ['matchmaking']],

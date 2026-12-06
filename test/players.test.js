@@ -485,7 +485,7 @@ test('/link with the profile left out finds your start.gg by the Discord connect
 //   assert.equal(state.players[2].setResults, true);
 // });
 
-test('/notify changes your own pings, and match calls need their start.gg', async () => {
+test('/get-roles changes your own pings, and match calls need their start.gg', async () => {
   state.players = { 1: { ...crew, discordId: 'crew-discord' } };
   state.links = { 'me-discord': me };
   state.callPings = [];
@@ -497,34 +497,34 @@ test('/notify changes your own pings, and match calls need their start.gg', asyn
   globalThis.fetch = async () => assert.fail('no start.gg lookup');
 
   // nobody to look up, so calls and streams stay off
-  const stranger = await run('notify', 'stranger', { calls: 'on', streams: 'on' });
+  const stranger = await run('get-roles', 'stranger', { calls: 'on', streams: 'on' });
   assert.ok(stranger.flags);
   assert.match(stranger.content, /^Match call pings need your start\.gg, so `\/link` first\..*\nStream alert pings need your start\.gg, so `\/link` first\..*$/);
   assert.deepEqual(state.callPings, []);
   assert.deepEqual(state.streamPings, []);
 
   // linked, or tracked with this discord on start.gg
-  assert.match((await run('notify', 'me-discord', { calls: 'on' })).content, /^You'll get pinged when your match is called\.$/);
-  assert.match((await run('notify', 'crew-discord', { calls: 'on' })).content, /^You'll get pinged when your match is called\.$/);
+  assert.match((await run('get-roles', 'me-discord', { calls: 'on' })).content, /^You'll get pinged when your match is called\.$/);
+  assert.match((await run('get-roles', 'crew-discord', { calls: 'on' })).content, /^You'll get pinged when your match is called\.$/);
   assert.deepEqual(state.callPings, ['me-discord', 'crew-discord']);
-  assert.match((await run('notify', 'me-discord', { streams: 'on' })).content, /^You'll get pinged when your set is on stream\.$/);
+  assert.match((await run('get-roles', 'me-discord', { streams: 'on' })).content, /^You'll get pinged when your set is on stream\.$/);
   assert.deepEqual(state.streamPings, ['me-discord']);
 
   // nothing given shows where theirs are at, and a tracked player's own posts
-  const mine = await run('notify', 'crew-discord');
+  const mine = await run('get-roles', 'crew-discord');
   assert.ok(mine.flags);
   assert.match(mine.content, /\*\*Match calls:\*\* on\n\*\*Next opponents:\*\* off\n\*\*Stream alerts:\*\* off\n\*\*Reg reminders:\*\* off\n\*\*Registration DMs:\*\* off\n\*\*Start DMs:\*\* off\n-# You're tracked as Crew, so set results and stream alerts post here/);
-  assert.doesNotMatch((await run('notify', 'me-discord')).content, /You're tracked/);
+  assert.doesNotMatch((await run('get-roles', 'me-discord')).content, /You're tracked/);
 
   // DMs opt in and out per person
-  assert.match((await run('notify', 'me-discord', { dm_registration: 'on', dm_start: 'on' })).content, /DM 1 hour before registration closes.*\n.*DM 1 hour before the tournament starts/);
+  assert.match((await run('get-roles', 'me-discord', { dm_registration: 'on', dm_start: 'on' })).content, /DM 1 hour before registration closes.*\n.*DM 1 hour before the tournament starts/);
   assert.deepEqual(state.regDmPings, ['me-discord']);
   assert.deepEqual(state.startDmPings, ['me-discord']);
-  assert.match((await run('notify', 'me-discord', { dm_registration: 'off' })).content, /^No more registration DMs\.$/);
+  assert.match((await run('get-roles', 'me-discord', { dm_registration: 'off' })).content, /^No more registration DMs\.$/);
   assert.deepEqual(state.regDmPings, []);
   assert.deepEqual(state.startDmPings, ['me-discord']);
 
-  assert.match((await run('notify', 'me-discord', { calls: 'off' })).content, /^No more match call pings\.$/);
+  assert.match((await run('get-roles', 'me-discord', { calls: 'off' })).content, /^No more match call pings\.$/);
   assert.deepEqual(state.callPings, ['crew-discord']);
   state.callPings = [];
   state.streamPings = [];
@@ -532,24 +532,24 @@ test('/notify changes your own pings, and match calls need their start.gg', asyn
   state.startDmPings = [];
 });
 
-test('/notify next:on saves the ping for a linked person and says so, and needs a start.gg', async () => {
+test('/get-roles next:on saves the ping for a linked person and says so, and needs a start.gg', async () => {
   state.players = { 1: { ...crew, discordId: 'crew-discord' } };
   state.links = { 'me-discord': me };
   Object.assign(state, { callPings: [], nextPings: [], streamPings: [], regPings: [], regDmPings: [], startDmPings: [], messages: {} });
   globalThis.fetch = async () => assert.fail('no start.gg lookup');
 
   // nothing to look up, so it stays off
-  const stranger = await run('notify', 'stranger', { next: 'on' });
+  const stranger = await run('get-roles', 'stranger', { next: 'on' });
   assert.equal(stranger.content, 'Next opponent pings need your start.gg, so `/link` first. Leave out the link and it finds yours.');
   assert.deepEqual(state.nextPings, []);
 
-  assert.equal((await run('notify', 'me-discord', { next: 'on' })).content, 'You\'ll get pinged when your next opponent is set.');
+  assert.equal((await run('get-roles', 'me-discord', { next: 'on' })).content, 'You\'ll get pinged when your next opponent is set.');
   assert.deepEqual(state.nextPings, ['me-discord']);
-  assert.match((await run('notify', 'me-discord')).content, /\*\*Match calls:\*\* off\n\*\*Next opponents:\*\* on\n\*\*Stream alerts:\*\* off/);
+  assert.match((await run('get-roles', 'me-discord')).content, /\*\*Match calls:\*\* off\n\*\*Next opponents:\*\* on\n\*\*Stream alerts:\*\* off/);
 
   // next off server-wide is off at every tournament, so nobody gets the pings until a TO turns it on
   state.messages = { next: false, streams: false };
-  const footnoted = await run('notify', 'crew-discord', { next: 'on', streams: 'on', calls: 'on' });
+  const footnoted = await run('get-roles', 'crew-discord', { next: 'on', streams: 'on', calls: 'on' });
   assert.deepEqual(footnoted.content.split('\n'), [
     'You\'ll get pinged when your match is called.',
     'You\'ll get pinged when your next opponent is set.',
@@ -558,13 +558,13 @@ test('/notify next:on saves the ping for a linked person and says so, and needs 
     '-# Stream alerts are off in `/t-o auto-posts`, so nobody gets these pings until a TO turns them on.',
   ]);
   // turning one off, or failing to turn it on, says nothing about the server
-  assert.equal((await run('notify', 'crew-discord', { next: 'off' })).content, 'No more next opponent pings.');
-  assert.equal((await run('notify', 'stranger', { next: 'on' })).content.split('\n').length, 1);
+  assert.equal((await run('get-roles', 'crew-discord', { next: 'off' })).content, 'No more next opponent pings.');
+  assert.equal((await run('get-roles', 'stranger', { next: 'on' })).content.split('\n').length, 1);
   assert.deepEqual(state.nextPings, ['me-discord']);
   Object.assign(state, { callPings: [], nextPings: [], streamPings: [], messages: {} });
 });
 
-test('/notify lets TOs look at and change anyone\'s pings', async () => {
+test('/get-roles lets TOs look at and change anyone\'s pings', async () => {
   state.players = { 1: { ...crew, discordId: 'crew-discord' } };
   state.links = { 'me-discord': me };
   state.callPings = [];
@@ -580,52 +580,52 @@ test('/notify lets TOs look at and change anyone\'s pings', async () => {
   };
 
   // someone who isn't a TO gets nothing about someone else, look or change
-  const refused = await run('notify', 'someone', { user: as('me-discord'), member: membership('Me'), calls: 'on' });
+  const refused = await run('get-roles', 'someone', { user: as('me-discord'), member: membership('Me'), calls: 'on' });
   assert.ok(refused.flags);
   assert.equal(refused.content, 'Only TOs can see or change someone else\'s pings. Leave out `user` for yours. `/t-o role list` shows who they are.');
   assert.deepEqual(state.callPings, []);
-  assert.equal((await run('notify', 'someone', { user: as('me-discord'), member: membership('Me') })).content, refused.content);
+  assert.equal((await run('get-roles', 'someone', { user: as('me-discord'), member: membership('Me') })).content, refused.content);
 
   // picking yourself in user: is the same as leaving it out
-  assert.match((await run('notify', 'me-discord', { user: as('me-discord'), member: membership('Me'), calls: 'on' })).content, /^You'll get pinged when your match is called\.$/);
+  assert.match((await run('get-roles', 'me-discord', { user: as('me-discord'), member: membership('Me'), calls: 'on' })).content, /^You'll get pinged when your match is called\.$/);
   assert.deepEqual(state.callPings, ['me-discord']);
 
   // a TO sets someone else's, going by their start.gg
   state.callPings = [];
-  const theirs = await run('notify', 'to-discord', { user: as('me-discord'), member: membership('Me'), calls: 'on', streams: 'on' });
+  const theirs = await run('get-roles', 'to-discord', { user: as('me-discord'), member: membership('Me'), calls: 'on', streams: 'on' });
   assert.ok(theirs.flags);
   assert.match(theirs.content, /^They'll get pinged when their match is called\.\nThey'll get pinged when their set is on stream\.$/);
   assert.deepEqual(state.callPings, ['me-discord']);
   assert.deepEqual(state.streamPings, ['me-discord']);
 
   // nobody to look up, so theirs stay off with a nudge to link them
-  const stranger = await run('notify', 'to-discord', { user: as('stranger'), member: membership('stranger'), streams: 'on' });
+  const stranger = await run('get-roles', 'to-discord', { user: as('stranger'), member: membership('stranger'), streams: 'on' });
   assert.match(stranger.content, /^Stream alert pings need their start\.gg\. Ask them to run `\/link` with their profile link\.$/);
   assert.deepEqual(state.streamPings, ['me-discord']);
 
   // looking shows their pings and their tracked posts
-  const seen = await run('notify', 'to-discord', { user: as('crew-discord'), member: membership('Crew') });
+  const seen = await run('get-roles', 'to-discord', { user: as('crew-discord'), member: membership('Crew') });
   assert.match(seen.content, /^\*\*Crew's pings\*\*\n\*\*Match calls:\*\* off.*-# They're tracked as Crew, so set results and stream alerts post here/s);
 
   // DMs opt in the same way, and everything turns back off. registration defers, so those answers are strings
-  const all = await run('notify', 'to-discord', { user: as('me-discord'), member: membership('Me'), all: 'on' });
+  const all = await run('get-roles', 'to-discord', { user: as('me-discord'), member: membership('Me'), all: 'on' });
   assert.match(all, /They'll get pinged when their match is called\..*They'll get a DM 1 hour before the tournament starts,/s);
   assert.deepEqual(state.regDmPings, ['me-discord']);
   assert.deepEqual(state.startDmPings, ['me-discord']);
 
   // registration hands them the role, taking it off when it's turned back off
   const member = membership('Me');
-  await run('notify', 'to-discord', { user: as('me-discord'), member, registration: 'on' });
+  await run('get-roles', 'to-discord', { user: as('me-discord'), member, registration: 'on' });
   assert.deepEqual(member.changed, [['add', 'Reg Reminders']]);
   assert.deepEqual(state.regPings, ['me-discord']);
-  const off = await run('notify', 'to-discord', { user: as('me-discord'), member, role: { id: 'reg-role', name: 'Reg Reminders' }, registration: 'off' });
+  const off = await run('get-roles', 'to-discord', { user: as('me-discord'), member, role: { id: 'reg-role', name: 'Reg Reminders' }, registration: 'off' });
   assert.match(off, /^No more reg reminder pings\.$/);
   assert.deepEqual(member.changed, [['add', 'Reg Reminders'], ['remove', 'Reg Reminders']]);
   assert.deepEqual(state.regPings, []);
 
   // bots need no pings, and leavers aren't in the server to change
-  assert.equal((await run('notify', 'to-discord', { user: { id: 'bot-1', bot: true } })).content, 'Bots don\'t need pings.');
-  assert.equal((await run('notify', 'to-discord', { user: as('ghost') })).content, 'Pick someone in this server.');
+  assert.equal((await run('get-roles', 'to-discord', { user: { id: 'bot-1', bot: true } })).content, 'Bots don\'t need pings.');
+  assert.equal((await run('get-roles', 'to-discord', { user: as('ghost') })).content, 'Pick someone in this server.');
   state.callPings = [];
   state.streamPings = [];
   state.regPings = [];
@@ -633,7 +633,7 @@ test('/notify lets TOs look at and change anyone\'s pings', async () => {
   state.startDmPings = [];
 });
 
-test('/notify registration makes its role mentionable so the role ping notifies', async () => {
+test('/get-roles registration makes its role mentionable so the role ping notifies', async () => {
   state.regPings = [];
   let created = null;
   let edited = null;
@@ -645,7 +645,7 @@ test('/notify registration makes its role mentionable so the role ping notifies'
   };
   const member = { displayName: 'Me', roles: { add: async () => {}, remove: async () => {} } };
   const interaction = {
-    commandName: 'notify', user: { id: 'me-discord' }, memberPermissions: { has: () => false },
+    commandName: 'get-roles', user: { id: 'me-discord' }, memberPermissions: { has: () => false },
     guild, member,
     options: {
       getSubcommand: () => null, getString: (name) => (name === 'registration' ? 'on' : null),
@@ -668,7 +668,7 @@ test('/notify registration makes its role mentionable so the role ping notifies'
   state.regPings = [];
 });
 
-test('/notify lets TOs pick a tracked player without a member mention', async () => {
+test('/get-roles lets TOs pick a tracked player without a member mention', async () => {
   state.players = {
     1: { ...crew, discordId: 'crew-discord' },
     2: { userId: 2, playerId: 20, tag: 'No Discord', slug: 'user/no-discord' },
@@ -677,17 +677,17 @@ test('/notify lets TOs pick a tracked player without a member mention', async ()
   state.callPings = [];
   state.streamPings = [];
 
-  const refused = await run('notify', 'someone', { player: '1', calls: 'on' });
+  const refused = await run('get-roles', 'someone', { player: '1', calls: 'on' });
   assert.equal(refused.content, 'Only TOs can see or change a tracked player\'s pings. Leave out `player` for yours. `/t-o role list` shows who they are.');
   assert.deepEqual(state.callPings, []);
 
-  const changed = await run('notify', 'to-discord', { player: '1', calls: 'on', streams: 'on' });
+  const changed = await run('get-roles', 'to-discord', { player: '1', calls: 'on', streams: 'on' });
   assert.match(changed.content, /^They'll get pinged when their match is called\.\nThey'll get pinged when their set is on stream\.$/);
   assert.deepEqual(state.callPings, ['crew-discord']);
   assert.deepEqual(state.streamPings, ['crew-discord']);
-  assert.match((await run('notify', 'to-discord', { player: '1' })).content, /^\*\*Crew's pings\*\*/);
-  assert.equal((await run('notify', 'to-discord', { player: '2', calls: 'on' })).content, 'No Discord has no Discord connected on start.gg, so there is nobody to ping.');
-  assert.equal((await run('notify', 'to-discord', { player: '1', user: { id: 'crew-discord' } })).content, 'Pick either `user` or `player`, not both.');
+  assert.match((await run('get-roles', 'to-discord', { player: '1' })).content, /^\*\*Crew's pings\*\*/);
+  assert.equal((await run('get-roles', 'to-discord', { player: '2', calls: 'on' })).content, 'No Discord has no Discord connected on start.gg, so there is nobody to ping.');
+  assert.equal((await run('get-roles', 'to-discord', { player: '1', user: { id: 'crew-discord' } })).content, 'Pick either `user` or `player`, not both.');
 });
 
 test('/track add says their placements, set results and stream alerts post here', async () => {

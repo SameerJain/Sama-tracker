@@ -129,8 +129,9 @@ test('keys nothing reads anymore come out of old files, root and servers alike',
   assert.equal(cleaned.guilds.old.messages?.commandChannels, undefined);
 });
 
-test('global commands only work in a server, never in a DM with the bot', () => {
-  for (const command of commands) assert.deepEqual(command.contexts, [InteractionContextType.Guild], command.name);
+test('global commands only work in a server, never in a DM with the bot, except /go-bills', () => {
+  for (const command of commands.filter((each) => each.name !== 'go-bills')) assert.deepEqual(command.contexts, [InteractionContextType.Guild], command.name);
+  assert.deepEqual(commands.find((each) => each.name === 'go-bills').contexts, [InteractionContextType.Guild, InteractionContextType.BotDM, InteractionContextType.PrivateChannel]);
 });
 
 test('/t-o auto-posts includes the posts channel and shows in help', async () => {
