@@ -20,7 +20,7 @@ export const colors = {
   clash: 0xf59e0b,
   setDefault: 0x0891b2, // set results with colors off, or when nobody tracked played
   reset: 0x6b7280, // a result the TO took back
-  // lookups, plus tournament info before it starts: roll calls, /registered, /upcoming
+  // lookups, plus tournament info before it starts: Tournament starting posts, /who-registered, /upcoming
   brand: 0x5b21b6,
   // during a tournament: match calls, /run, and /bracket, /stream_link and /upcoming once it's started. stream
   // alerts keep twitch's purple next to it

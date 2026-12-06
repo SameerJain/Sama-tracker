@@ -52,15 +52,18 @@ const MEMBER_H2H = 'H2H with me';
 const MEMBER_SCOUT = 'Scout them';
 
 // groups of commands a server can turn off with /features, by their top-level names, so a big server can run
-// a lean bot and a small one everything. setup, tracking, tournaments and pings always stay on, since the
+// a lean bot and a small one everything. setup, tracking, /t-o and /notify always stay on, since the
 // automatic posts need them. a group that's off answers privately that it's off, buttons included
 const COMMAND_GROUPS = {
   fun: { label: 'Fun commands', commands: [...Object.values(funCommands).map((fun) => fun.name).filter((name) => name !== 'bills'), 'view_pfp'] },
   bills: { label: 'Bills', commands: ['bills'] },
   samai: { label: 'sam.ai', commands: ['samai'] },
+  data: { label: 'Data pages', commands: ['data'] },
+  socials: { label: 'Socials', commands: ['socials', 'socials_edit'] },
   matchmaking: { label: 'Matchmaking', commands: ['matchmaking'] },
   slippi: { label: 'Slippi commands', commands: ['slippi'] },
   stats: { label: 'Stat lookups', commands: ['stats', 'recent', 'run', 'progress', 'h2h', 'predict', 'scout', 'doubles', 'characters', 'profile', MEMBER_H2H, MEMBER_SCOUT] },
+  tournaments: { label: 'Tournament lookups', commands: ['upcoming', 'bracket', 'stream_link', 'who-registered', 'reg_warn'] },
 };
 
 // the group a command is in, by its top-level name like interaction.commandName, or null for one that's always on
@@ -459,7 +462,7 @@ const commands = [
   { name: 'bracket', description: 'Bracket links for tracked tournaments, 30 min before start to 6 hours after the end' },
   { name: 'stream_link', description: 'Stream links for tournaments that are tracked or have tracked players, live or starting soon' },
   {
-    name: 'registered',
+    name: 'who-registered',
     description: 'Who in this server is registered for a tournament, going by the Discord on their start.gg',
     options: [
       { type: Option.String, name: 'tournament', description: KNOWN_TOURNAMENT, required: true, autocomplete: true },

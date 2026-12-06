@@ -311,7 +311,7 @@ function memberName({ tag, name }, highlight = false) {
   return `${main} (${escapeMarkdown(name)})`;
 }
 
-// /registered. members are the participants who are in this server, entries say what they're in.
+// /who-registered. members are the participants who are in this server, entries say what they're in.
 // names, not mentions, so nobody looks called out
 export function registered(tournament, members, { byEvent = false } = {}) {
   const lines = [t`**Time:** ${timeText(tournament.startAt)}`, t`**Location:** ${locationText(tournament)}`];

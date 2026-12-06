@@ -237,24 +237,29 @@ export function masterScript(doc, win) {
       + `<dt>Commands</dt><dd>All ${s.covers.slash} slash commands are in the command list, ${s.commands.length} counting each subcommand, with every option they have in Discord. ${
         esc(s.covers.menus.join(' and '))} from right-clicking a member are the same as /h2h and /scout.</dd></dl>`;
 
-    const switches = Object.entries(s.switches).map(([key, label]) => [esc(label), settingSwitch(key, label, settings[key])]);
-    html += section('Automatic posts', 'What the bot posts on its own. These are the default for every tournament, and a tournament can have its own instead.',
-      table(['Post', 'On'], switches, '')
-      + `<dl><dt>Threads</dt><dd>${esc(s.threadModes[settings.threads])}</dd>`
+    // one row per feature: its commands with their /features switch, and its automatic posts with their
+    // /t-o settings switches. a post's switch is also the default for every tracked tournament
+    const features = s.features.map(({ label, group, posts = [] }) => {
+      const names = group ? s.groups[group].commands : [];
+      return [
+        esc(label),
+        names.length ? names.map((name) => (name.includes(' ') ? esc(name) : `<code>/${esc(name)}</code>`)).join(' ') : mute('No commands'),
+        group ? groupSwitch(group, s.groups[group].label, !settings.commandsOff.includes(group)) : '',
+        posts.length ? posts.map((key) => `${settingSwitch(key, s.switches[key], settings[key])} ${esc(s.switches[key])}`).join('<br>') : mute('Nothing posted'),
+      ];
+    });
+    html += section('Features', 'Turn each feature on or off for this server. Commands that are off answer that they\'re off, and automatic posts that are off don\'t go out. Posts here are the default for every tournament, and a tournament can have its own instead. Setup, tracking, /t-o and /notify always stay on.',
+      table(['Feature', 'Commands', 'Commands on', 'Automatic posts'], features, '')
+      + actions(fill('features', 'Change command groups'), fill('t-o settings', 'Change posts')));
+
+    html += section('Post settings', 'How the automatic posts look and where they go.',
+      `<dl><dt>Threads</dt><dd>${esc(s.threadModes[settings.threads])}</dd>`
       + `<dt>Set result colors</dt><dd>${settingSwitch('set_colors', 'Set result colors', settings.setColors)}<small>Green for a win, red for a loss, gold when two of the crew play.</small></dd>`
       + `<dt>Tournament starting</dt><dd>${esc(s.startingLists[settings.startingList])}, skipped past ${esc(settings.startingMax)} people<small>Who the post an hour before a tracked tournament lists. At other tournaments it lists tracked players.</small></dd>`
       + `<dt>Discord events</dt><dd>${esc(settings.eventLength)} hours long when start.gg has no end time</dd>`
       + `<dt>Weekly recap</dt><dd>${esc(DAYS[settings.recapDay])}s at ${esc(settings.recapTime)}, ${esc(settings.timezone)} time</dd>`
       + `<dt>Language</dt><dd>${settings.language === 'es' ? 'Spanish' : 'English'}</dd></dl>`
       + actions(fill('t-o settings', 'Change settings')));
-
-    const groups = Object.entries(s.groups).map(([key, { label, commands: names }]) => [
-      esc(label),
-      names.map((name) => (name.includes(' ') ? esc(name) : `<code>/${esc(name)}</code>`)).join(' '),
-      groupSwitch(key, label, !settings.commandsOff.includes(key)),
-    ]);
-    html += section('Command groups', 'Whole groups of commands, on or off for this server. A group that\'s off answers that it\'s off. Setup, tracking, tournament and ping commands always stay on.',
-      table(['Group', 'Commands', 'On'], groups, '') + actions(fill('features', 'Change command groups')));
 
     const players = Object.values(s.players);
     html += section(`Tracked players (${players.length})`, 'The bot posts their placements here. Set results and stream alerts are extra posts, turned on per player.',
@@ -267,14 +272,14 @@ export function masterScript(doc, win) {
       + actions(fill('track add', 'Track a player'), fill('t-o cleanup', 'Untrack people who left the server')));
 
     const tracked = Object.values(s.tournaments).filter((tournament) => tournament.tracked);
-    html += section(`Tracked tournaments (${tracked.length})`, 'The bot posts every set at these, whoever plays, plus anything else Automatic posts has on.',
+    html += section(`Tracked tournaments (${tracked.length})`, 'The bot posts every set at these, whoever plays, plus anything else the Features list has on.',
       table(['Tournament', 'Starts', 'Posts', 'Discord event', ''], tracked.map((tournament) => {
         const own = Object.entries(tournament.tracked.posts ?? {}).map(([kind, on]) => `${esc(s.switches[kind] ?? kind)} ${pill(on)}`).join('<br>');
         const event = s.discordEvents[tournament.id];
         return [
           link(`https://www.start.gg/${tournament.slug}`, esc(tournament.name)),
           tournament.startAt ? esc(new Date(tournament.startAt * 1000).toLocaleString()) : mute('Not set'),
-          (own || mute('Same as Automatic posts')) + (tournament.tracked.schedule ? `<br>Reminders ${esc(tournament.tracked.schedule.join(' and '))} hours before` : ''),
+          (own || mute('Same as the Features list')) + (tournament.tracked.schedule ? `<br>Reminders ${esc(tournament.tracked.schedule.join(' and '))} hours before` : ''),
           event?.eventId && !event.gone ? 'Made' : mute('None'),
           `${fill('t-o tournament posts', 'Change its posts', { tournament: tournament.id })} ${command('t-o tournament remove', 'Stop tracking', { tournament: tournament.id })}`,
         ];

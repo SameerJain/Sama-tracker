@@ -104,7 +104,7 @@ test('participants come from every page, including ones with no account', async 
 test('registered lists only server members by name, with their events, and mentions nobody', async () => {
   state.players = {};
   mockStartgg();
-  const run = interaction('registered', { tournament: 'https://www.start.gg/tournament/local/details' });
+  const run = interaction('who-registered', { tournament: 'https://www.start.gg/tournament/local/details' });
   await handleCommand(run);
   const [, reply] = run.calls.at(-1);
   const text = reply.embeds.map(e => e.data.description).join('\n');
@@ -161,7 +161,7 @@ test('registered by_event lists the event with the most people first, then anyon
 
 test('registered by_event goes through the command too', async () => {
   mockStartgg();
-  const run = interaction('registered', { tournament: 'start.gg/tournament/local', by_event: true });
+  const run = interaction('who-registered', { tournament: 'start.gg/tournament/local', by_event: true });
   await handleCommand(run);
   const [, reply] = run.calls.at(-1);
   assert.match(reply.embeds[0].data.description, /\*\*Ultimate Singles\*\* · 1 of 40 entrants\n- Here \(Herb\)$/);
@@ -169,7 +169,7 @@ test('registered by_event goes through the command too', async () => {
 
 test('registered says when start.gg hides who is registered, instead of an empty list', async () => {
   mockStartgg(undefined, { hidden: true });
-  const run = interaction('registered', { tournament: 'start.gg/tournament/local' });
+  const run = interaction('who-registered', { tournament: 'start.gg/tournament/local' });
   await handleCommand(run);
   assert.deepEqual(run.calls.map(([kind]) => kind), ['defer', 'edit']);
   assert.match(run.calls[1][1].content, /hides who's registered for Local/);
@@ -502,13 +502,13 @@ test('tournament options offer tracked ones and tracked players\' tournaments, s
     9: { id: 9, slug: 'tournament/next-month', name: 'Next Month', startAt: now + 30 * day, endAt: now + 30 * day + 3600 },
   };
   const names = async (commandName, typed, subcommand) => (await autocomplete(commandName, typed, subcommand)).map(({ name }) => name);
-  assert.deepEqual(await autocomplete('registered', ''), [
+  assert.deepEqual(await autocomplete('who-registered', ''), [
     { name: 'Live Now', value: 'tournament/live' }, { name: 'Local', value: 'tournament/local' },
     { name: 'Next Month', value: 'tournament/next-month' }, { name: 'Admin Weekly', value: 'tournament/admin-weekly' },
   ]);
   assert.deepEqual(await names('reg_warn', 'LOC'), ['Local']);
   // a pasted link to one it knows shows its name
-  assert.deepEqual(await names('registered', 'https://www.start.gg/tournament/live/details'), ['Live Now']);
+  assert.deepEqual(await names('who-registered', 'https://www.start.gg/tournament/live/details'), ['Live Now']);
   // tracking one offers only the ones that aren't tracked or over
   assert.deepEqual((await autocomplete('t-o', '', 'add', 'tournament')).map(({ name }) => name), ['Live Now', 'Next Month']);
   // and untracking or changing one only the tracked ones, over or not
@@ -523,7 +523,7 @@ test('tournament options offer tracked ones and tracked players\' tournaments, s
   delete state.tournaments[10];
 
   // anything else typed comes back as it is, so a pasted link still goes through
-  assert.deepEqual(await autocomplete('registered', ' start.gg/tournament/genesis-x '), [{ name: 'start.gg/tournament/genesis-x', value: 'start.gg/tournament/genesis-x' }]);
+  assert.deepEqual(await autocomplete('who-registered', ' start.gg/tournament/genesis-x '), [{ name: 'start.gg/tournament/genesis-x', value: 'start.gg/tournament/genesis-x' }]);
   state.tournaments = {};
   assert.deepEqual(await autocomplete('t-o', '', 'add', 'tournament'), [{ name: 'No tournaments to pick yet, paste a start.gg link', value: 'none' }]);
   assert.deepEqual(await autocomplete('t-o', '', 'posts', 'tournament'), [{ name: 'No tracked tournaments yet, /t-o tournament add one', value: 'none' }]);
@@ -540,9 +540,9 @@ test('a picked tournament goes to start.gg by its slug, the same as a pasted lin
     if (query.includes('registrationClosesAt') && variables.slug !== 'local') return { ok: true, json: async () => ({ data: { tournament: null } }) };
     return answer(url, options);
   };
-  const picked = interaction('registered', { tournament: 'tournament/local' });
+  const picked = interaction('who-registered', { tournament: 'tournament/local' });
   await handleCommand(picked);
-  const pasted = interaction('registered', { tournament: 'https://www.start.gg/tournament/local/details' });
+  const pasted = interaction('who-registered', { tournament: 'https://www.start.gg/tournament/local/details' });
   await handleCommand(pasted);
   assert.match(picked.calls.at(-1)[1].embeds[0].data.author.name, /Registered from this server · 1/);
   assert.equal(JSON.stringify(picked.calls.at(-1)), JSON.stringify(pasted.calls.at(-1)));

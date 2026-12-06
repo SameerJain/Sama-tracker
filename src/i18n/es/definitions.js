@@ -184,4 +184,5 @@ export default {
   'Slippi commands': 'Comandos de Slippi',
   'Stat lookups': 'Estadísticas',
   'On or off. Leave out to see them all': 'Activado o apagado. Déjalo vacío para verlos todos',
+  'Tournament lookups': 'Consultas de torneos',
 };

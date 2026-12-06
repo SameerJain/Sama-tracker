@@ -27,8 +27,8 @@ export default {
   '-# TOs can use `/t-o settings`, track, untrack, change posts and set pings for anyone. Until the server has a TO role, Manage Server counts as one':
     '-# Los TOs pueden usar `/t-o settings`, seguir y dejar de seguir, y cambiar publicaciones y pings de cualquiera. Mientras el servidor no tenga rol TO, Gestionar servidor cuenta como uno',
   '**Tournaments**': '**Torneos**',
-  '`/registered tournament:` who\'s here · `/reg_warn tournament: user:` nudge the unregistered':
-    '`/registered tournament:` quién de aquí va · `/reg_warn tournament: user:` avisa a quien no se ha inscrito',
+  '`/who-registered tournament:` who\'s here · `/reg_warn tournament: user:` nudge the unregistered':
+    '`/who-registered tournament:` quién de aquí va · `/reg_warn tournament: user:` avisa a quien no se ha inscrito',
   '`/upcoming` tournaments the crew is in · `/bracket` bracket links · `/stream_link` stream links':
     '`/upcoming` torneos donde juega la crew · `/bracket` enlaces de brackets · `/stream_link` enlaces de streams',
   '**More**': '**Más**',
@@ -138,8 +138,8 @@ export default {
     '`/t-o tournament remove` deja de seguir uno. Pregunta primero, y luego Deshacer lo devuelve durante un minuto',
   '`/t-o tournament posts` one tracked tournament\'s sets, streams, calls, next opponents, top 8s and registration on or off. `default` follows `/t-o settings` again. `schedule:` changes the reminder times, `schedule:default` goes back to the usual four':
     '`/t-o tournament posts` enciende o apaga los sets, streams, llamados, próximos rivales, top 8 e inscripción de un torneo seguido. `default` vuelve a seguir a `/t-o settings`. `schedule:` cambia los horarios de recordatorio, `schedule:default` vuelve a los cuatro de siempre',
-  '`/registered` who here is registered, by name so nobody gets pinged. `by_event:True` groups it by event':
-    '`/registered` quién de aquí está inscrito, por nombre para que nadie reciba ping. `by_event:True` lo agrupa por evento',
+  '`/who-registered` who here is registered, by name so nobody gets pinged. `by_event:True` groups it by event':
+    '`/who-registered` quién de aquí está inscrito, por nombre para que nadie reciba ping. `by_event:True` lo agrupa por evento',
   '`/reg_warn` warn someone who isn\'t registered yet. If they are, it just says so. Once per person per tournament in 12 hours, and 10 a day from anyone but a TO':
     '`/reg_warn` avísale a alguien que todavía no se ha inscrito. Si ya lo está, solo lo dice. Una vez por persona y torneo cada 12 horas, y 10 al día para quien no es TO',
   '`/bracket` bracket links for tracked tournaments, 30 min before the start to 6 hours after the end':
@@ -207,5 +207,5 @@ export default {
   '**Bot updates.** Once per new version in every server\'s bot channel, with when it deployed and the commit message. A missed one retries every minute, including after channel setup or a restart':
     '**Actualizaciones del bot.** Una vez por versión nueva en el canal del bot de cada servidor, con cuándo se publicó y el mensaje del commit. Si una no sale, se reintenta cada minuto, incluso después de configurar el canal o reiniciar',
   '`/features` turn groups of commands on or off, like the fun commands or stat lookups': '`/features` activa o apaga grupos de comandos, como los de diversión o las estadísticas',
-  '`/features` which groups of commands are on here: fun, Bills, sam.ai, matchmaking, Slippi and stat lookups. Anyone can look, TOs turn them on or off': '`/features` qué grupos de comandos están activos aquí: diversión, Bills, sam.ai, matchmaking, Slippi y estadísticas. Cualquiera puede verlo, los TOs los activan o apagan',
+  '`/features` which groups of commands are on here: fun, Bills, sam.ai, data pages, socials, matchmaking, Slippi, stat lookups and tournament lookups. Anyone can look, TOs turn them on or off': '`/features` qué grupos de comandos están activos aquí: diversión, Bills, sam.ai, páginas de datos, redes, matchmaking, Slippi, estadísticas y consultas de torneos. Cualquiera puede verlo, los TOs los activan o apagan',
 };

@@ -33,12 +33,35 @@ const FUN = Object.values(funCommands).map((fun) => fun.name);
 // so the page posts them in the bot channel for real, where every other command's answer stays on the page
 const POSTS = new Set(['matchmaking search', 'reg_warn', ...FUN]);
 
+// every feature the bot has, in the order they're usually listed, each with its /features command group and its
+// /t-o settings automatic posts, so one row on the page turns a whole feature on or off. every group and every
+// post switch is in here once, which the test checks
+const FEATURES = [
+  { label: 'Meme posts', group: 'fun' },
+  { label: 'sam.ai', group: 'samai' },
+  { label: 'Data pages', group: 'data' },
+  { label: 'Socials', group: 'socials' },
+  { label: 'Matchmaking', group: 'matchmaking' },
+  { label: 'Slippi ranked', group: 'slippi', posts: ['slippi'] },
+  { label: 'Discord events', posts: ['events'] },
+  { label: 'Stat lookups', group: 'stats' },
+  { label: 'Set results', posts: ['sets'] },
+  { label: 'Stream notifications', posts: ['streams'] },
+  { label: 'Registration reminders and DMs', posts: ['registration'] },
+  { label: 'Tournament lookups', group: 'tournaments' },
+  { label: 'Match calls and next opponents', posts: ['calls', 'next'] },
+  { label: 'Tournament starting', posts: ['starting'] },
+  { label: 'Placements and top 8s', posts: ['results', 'top8'] },
+  { label: 'Weekly crew recap', posts: ['recap'] },
+  { label: 'Bills', group: 'bills', posts: ['bills'] },
+];
+
 // how the page groups the commands, by how their names start. a new command left out of here shows under Other,
 // which the test fails on
 const AREAS = [
   ['Setup', ['t-o settings', 'features', 't-o role', 't-o cleanup', 'status', 'help', 'data', 'socials', 'socials_edit']],
   ['Players', ['track', 'link', 'unlink', 'notify']],
-  ['Tournaments', ['t-o tournament', 'upcoming', 'bracket', 'stream_link', 'registered', 'reg_warn']],
+  ['Tournaments', ['t-o tournament', 'upcoming', 'bracket', 'stream_link', 'who-registered', 'reg_warn']],
   ['Stats', ['profile', 'stats', 'recent', 'run', 'progress', 'h2h', 'predict', 'scout', 'doubles', 'characters']],
   ['Slippi', ['slippi']],
   ['Matchmaking', ['matchmaking']],
@@ -137,7 +160,7 @@ export function masterSnapshot(guildId) {
   const data = withGuild(current, readSnapshot);
   return {
     servers: masterServers(), current, multi: isMultiGuild(), commands: COMMANDS, covers: COVERS,
-    switches: MESSAGE_TYPES, threadModes: THREAD_MODES, startingLists: STARTING_LISTS, groups: COMMAND_GROUPS,
+    switches: MESSAGE_TYPES, threadModes: THREAD_MODES, startingLists: STARTING_LISTS, groups: COMMAND_GROUPS, features: FEATURES,
     ...pickers(client?.guilds.cache.get(current)), ...data,
   };
 }
