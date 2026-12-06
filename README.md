@@ -133,6 +133,8 @@ These reports count singles and leave DQs out of set records. `/scout`'s game 3 
 | `/slippi rank` | Rank, rating, this season's record, daily leaderboard placement, top 3 characters and the last 3 seasons. `player:` takes someone on the watchlist or any connect code. Left out, it's the code you're on the watchlist with, in this server or another, then the one on your start.gg. |
 | `/slippi leaderboard` | The watchlist by rank, then rating, with each player's most played character. Shows the top 50. |
 
+A rank change post goes out only when a player reaches a rank above their best this season, including their placement out of Pending. Drops never post, and neither does climbing back to a rank they already had. A new season, or going back to Pending or Unranked, starts their best over.
+
 Rank cards and rank change posts show slippi.gg's rank badge and start.gg's icon for the player's most played ranked character. The leaderboard shows the leader's badge. Slippi cards with no badge to show, like an empty leaderboard, show the Slippi logo.
 
 Melee reports add Slippi ranked info for players on the watchlist. That covers reports run with `melee:True` and reports where everything found is Melee anyway. Players who aren't on the watchlist get the same report as always, with no extra lookups.
