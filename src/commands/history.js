@@ -154,6 +154,12 @@ function h2hHistory(playerId, opponentId) {
   return meetingLookups(key, () => startgg.getHeadToHead(a, b));
 }
 
+// a player a report button names, by profile slug or #playerId. a crowd pressing the same Head to head button,
+// each getting their own private answer, looks them up once, kept as long as the meetings
+const BUTTON_PLAYERS = 200;
+const buttonPlayers = keptPromises(H2H_CACHE_MINUTES, BUTTON_PLAYERS);
+const buttonPlayer = (slug) => buttonPlayers(slug, () => (slug.startsWith('#') ? startgg.getPlayerById(slug.slice(1)) : startgg.getPlayer(slug)));
+
 // the short /stats window. it moves when they play, so it's kept for less time than the meetings,
 // and a different since or venue is a different lookup
 const STATS_CACHE_MINUTES = 3;
@@ -198,5 +204,5 @@ async function doublesEvents(player, eventIds) {
 
 export {
   SCOUT_PAGES, SCOUT_CHARACTER_PAGES, setHistories, characterHistories, setHistory, characterHistory, lifetimeHistory, lifetimeCharacterHistory, eventHistory,
-  doublesHistory, doublesEvents, h2hHistory, statsHistory,
+  doublesHistory, doublesEvents, h2hHistory, statsHistory, buttonPlayer, keptPromises,
 };
