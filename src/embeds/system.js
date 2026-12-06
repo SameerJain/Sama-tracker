@@ -247,7 +247,7 @@ function shortHelp() {
     '',
     t('**More**'),
     t('`/slippi leaderboard` netplay ranks · `/matchmaking role game:` get game pings · `/matchmaking search game:` find games'),
-    t('`/data` Samatracker and both series data pages · `/t-o settings` what posts here · `/status` uptime and last checks'),
+    t('`/data` the MNSB and UB Smash data pages · `/t-o settings` what posts here · `/status` uptime and last checks'),
     t('-# `/socials` saved links · `/profile` start.gg profiles · `/view_pfp` my picture · `/samai` ask sam.ai · `/64` `/melee` `/brawl` `/sm4sh` `/ult` `/pplus` `/bills` for fun'),
   ];
   return [baseEmbed(colors.brand).setTitle(t('Sama-tracker')).setDescription(lines.join('\n'))];
@@ -264,7 +264,7 @@ export function help(verbose = false) {
       t('`/help` this list'),
       t('`/status` uptime, when the latest version was deployed, the last start.gg and Slippi checks, and whether start.gg is down'),
       t('`/profile` someone\'s start.gg profile. They need `/track add` or `/link` with their profile link first. `user:` picks a server member, `player:` a tracked or linked player'),
-      t('`/data` links to Samatracker and both series data pages: every tournament\'s attendance, winners, who came to the most nights and characters'),
+      t('`/data` links to the MNSB and UB Smash data pages: every tournament\'s attendance, winners, who came to the most nights and characters'),
       t('`/socials` saved streams and social links'),
       t('`/socials_edit` add or remove those links. Manage Server by default'),
     ],

@@ -44,7 +44,7 @@ export default {
   // commands
   'Short command list, verbose:True for the full one with details': 'Lista corta de comandos, verbose:True para la completa con detalles',
   'Every command with the details, instead of the short list': 'Cada comando con sus detalles, en vez de la lista corta',
-  'Samatracker and both series data pages': 'Samatracker y las páginas de datos de ambas series',
+  'The MNSB and UB Smash data pages': 'Las páginas de datos de MNSB y UB Smash',
   'Streams and social links saved for this server': 'Streams y redes guardados para este servidor',
   'Add or remove links shown by /socials': 'Agrega o quita enlaces de /socials',
   'Add a link to /socials': 'Agrega un enlace a /socials',
