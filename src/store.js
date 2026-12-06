@@ -14,7 +14,7 @@ export const guildId = () => guildLocal.getStore() ?? null;
 // multi-server mode is opt-in. unset means the original single-server build: GUILD_ID and
 // CHANNEL_ID are required, commands register to that one server, and everything reads the
 // root state. MULTI_GUILD=true serves every server it's invited to, each with its own
-// guild entry picked by /t-o settings channel:
+// guild entry picked by /t-o auto-posts channel:
 export const isMultiGuild = () => process.env.MULTI_GUILD === 'true';
 
 // what's in state, server by server:
@@ -30,7 +30,7 @@ export const isMultiGuild = () => process.env.MULTI_GUILD === 'true';
 // tournaments are keyed by id: the ones tracked players are in, and tracked ones.
 //   tracked: { by, at, posts, onAt, schedule } says it's tracked. by is 'manual', or 'admin' from before the TO role.
 //   posts holds only what a TO changed with /t-o tournament posts, { sets, streams, calls, next, top8, registration }
-//   as booleans. a kind left out follows the server's /t-o settings, live. onAt is when each override was turned on,
+//   as booleans. a kind left out follows the server's /t-o auto-posts, live. onAt is when each override was turned on,
 //   in unix seconds, so what came due before then stays skipped. registration has none, since its reminders start
 //   again from reminder.next instead. schedule is the TO's own reminder
 //   times in hours before registration closes, most first, left out for the default.
@@ -44,7 +44,7 @@ export const isMultiGuild = () => process.env.MULTI_GUILD === 'true';
 //   was reported yet, and the final goes out as a new message once every event is finished.
 //   top8Posted means its top 8 went out or was switched off, and top8Failed that it's being retried hourly for 3 days.
 //
-// socials are { name, url } in the order they were added. messages holds the /t-o settings switches, recap schedule and language,
+// socials are { name, url } in the order they were added. messages holds the /t-o auto-posts switches, recap schedule and language,
 // and weeklyRecap is the recap partway through sending, built once so a restart sends the rest.
 // slippi is the /slippi watchlist keyed by slippi user id, which outlasts a code change, with the ranked numbers from
 // the last check. userId is set when the code came from that start.gg player's netplay registrations, and discordId
@@ -52,7 +52,7 @@ export const isMultiGuild = () => process.env.MULTI_GUILD === 'true';
 // check before their profile turned over to a new season, for the wrap-up.
 // slippiSkipped are slippi user ids /slippi remove took off, so the code search doesn't add them back, and
 // slippiWrapped the names of the seasons that got a wrap-up, so each goes out once.
-// threads are the threads from /t-o settings threads, keyed by tournament slug, or event slug for one per event:
+// threads are the threads from /t-o auto-posts threads, keyed by tournament slug, or event slug for one per event:
 // { id, at, channelId, messageId, pinned }. the last three are its card in the channel, pinned saying if the pin
 // worked, so it comes off once the tournament or event is over.
 // recentPicks are the start.gg user ids each discord id last picked in a player option, newest first, for autocomplete.
@@ -74,7 +74,7 @@ export const isMultiGuild = () => process.env.MULTI_GUILD === 'true';
 // matchmakingExpiry is when timed roles from /matchmaking role duration come off, in unix seconds keyed
 // `discordId:game`, so a restart doesn't cancel them.
 // discordEvents are the Discord scheduled events the bot made or found, keyed by start.gg tournament id, so
-// /t-o tournament event, /t-o tournament add add_event and /t-o settings events all land on the same one:
+// /t-o tournament event, /t-o tournament add add_event and /t-o auto-posts events all land on the same one:
 // { eventId, slug, startAt, synced, gone }. synced is start.gg's side as of the last sync, null until one ran, and gone
 // means a mod deleted it, it started or start.gg deleted the tournament, so it's left alone.
 // deployNotice is { id } for the latest deployment successfully announced in this server, so missed updates retry.
@@ -141,8 +141,9 @@ function withDefaults(parsed, defaults) {
 // pick, replaced by the one bot channel plus matchmaking's own channels
 const RETIRED_KEYS = ['matchmakingThreads'];
 
-// switches saved under a name they don't have anymore. the roll call is the Tournament starting post now
-const RENAMED_SWITCHES = { rollcall: 'starting' };
+// switches saved under a name they don't have anymore. the roll call is the Tournament starting post now, and
+// results is placements, so it can't be mistaken for set results
+const RENAMED_SWITCHES = { rollcall: 'starting', results: 'placements' };
 function renameSwitches(messages) {
   for (const [old, now] of Object.entries(RENAMED_SWITCHES)) {
     for (const saved of [messages, messages.enabledAt]) {
@@ -169,7 +170,7 @@ export function cleanState(parsed) {
 }
 
 // the stored data for one server, made on first use. channelId is where its posts go,
-// set by /t-o settings channel: (or the old CHANNEL_ID for the migrated server)
+// set by /t-o auto-posts channel: (or the old CHANNEL_ID for the migrated server)
 export function forGuild(id) {
   if (!id) return null;
   raw.guilds[id] ??= structuredClone(emptyGuild);
@@ -188,7 +189,7 @@ export function guildIds() {
 }
 
 // where a server's bot replies and automatic posts go. a saved channel beats CHANNEL_ID. multi-server builds use
-// the channel picked with /t-o settings channel:, and the server migrated from GUILD_ID falls back to CHANNEL_ID until it picks one.
+// the channel picked with /t-o auto-posts channel:, and the server migrated from GUILD_ID falls back to CHANNEL_ID until it picks one.
 // looking it up never makes the entry, so a stray id can't fill the file with empty servers
 export function postsChannelId(id = guildId()) {
   if (!isMultiGuild()) return state.channelId ?? process.env.CHANNEL_ID ?? null;

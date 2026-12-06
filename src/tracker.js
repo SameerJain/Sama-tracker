@@ -9,7 +9,7 @@ export { postNewSets, fixCorrectedResults } from './tracker/sets.js';
 export { postStreamAlerts } from './tracker/streams.js';
 export { postMatchCalls, followCalls } from './tracker/calls.js';
 export { postNextOpponents, followNextOpponents } from './tracker/next.js';
-export { makeTournamentEvents, refreshCrew, postRollCall, postResults, verifyTopEight, correctPlacements } from './tracker/tournaments.js';
+export { makeTournamentEvents, refreshCrew, postRollCall, postResults, verifyTopEight, correctPlacements, autoTrack } from './tracker/tournaments.js';
 export { postRegReminders, postDmReminders } from './tracker/reminders.js';
 export { postWeeklyRecap } from './tracker/recap.js';
 export { slippiEntry, findSlippiCodes, postRankChanges } from './tracker/slippi.js';

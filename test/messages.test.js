@@ -20,7 +20,7 @@ async function configure(values = {}, allowed = true, guild = undefined, user = 
   await handleCommand({
     commandName: 't-o', guild, user: { id: user }, member: guild?.members?.cache?.get(user),
     memberPermissions: { has: permission => allowed && permission === PermissionFlagsBits.ManageGuild },
-    options: { getSubcommandGroup: () => null, getSubcommand: () => 'settings', getBoolean: name => values[name] ?? null,
+    options: { getSubcommandGroup: () => null, getSubcommand: () => 'auto-posts', getBoolean: name => values[name] ?? null,
       getString: name => values[name] ?? null, getInteger: name => values[name] ?? null, getChannel: name => values[name] ?? null },
     reply: async result => { reply = result; },
     // a long answer carries on in follow-ups, read here as one
@@ -29,12 +29,12 @@ async function configure(values = {}, allowed = true, guild = undefined, user = 
   return reply;
 }
 
-test('all server settings are options on one /t-o settings command', () => {
+test('all server settings are options on one /t-o auto-posts command', () => {
   assert.equal(commands.some(c => c.name === 'settings'), false);
   const to = commands.find(c => c.name === 't-o');
-  const command = to.options.find(o => o.name === 'settings');
+  const command = to.options.find(o => o.name === 'auto-posts');
   assert.deepEqual(command.options.filter(o => o.type === 5).map(o => o.name),
-    ['sets', 'streams', 'calls', 'next', 'starting', 'results', 'top8', 'registration', 'events', 'slippi', 'recap', 'bills', 'set_colors']);
+    ['sets', 'streams', 'calls', 'next', 'starting', 'placements', 'top8', 'registration', 'events', 'slippi', 'recap', 'bills', 'set_colors']);
   assert.ok(['day', 'time', 'timezone', 'language', 'channel'].every(name => command.options.some(o => o.name === name)));
   assert.equal(command.options.find(o => o.name === 'timezone').autocomplete, true);
   // three modes, picked by name
@@ -166,9 +166,9 @@ test('running settings without options shows the defaults privately, to anyone, 
   assert.ok(reply.flags, 'private');
   assert.match(reply.content, /Set results:\*\* on/);
   // each person turns their own match calls on, and top 8s only come from tracked tournaments
-  assert.match(reply.content, /Match call pings:\*\* on/);
+  assert.match(reply.content, /Match calls:\*\* on · A set called to a station/);
   assert.match(reply.content, /Top 8s:\*\* on/);
-  assert.match(reply.content, /Bills final results:\*\* off/);
+  assert.match(reply.content, /Bills finals:\*\* off/);
   assert.match(reply.content, /Sunday 21:00 EST/);
   assert.deepEqual(state.messages, {});
 });
@@ -179,7 +179,7 @@ test('settings too long for one Discord message go out in private parts, each 20
   const sent = [];
   await handleCommand({
     commandName: 't-o', user: { id: 'anyone' }, memberPermissions: { has: () => false },
-    options: { getSubcommandGroup: () => null, getSubcommand: () => 'settings', getBoolean: () => null, getString: () => null, getInteger: () => null, getChannel: () => null },
+    options: { getSubcommandGroup: () => null, getSubcommand: () => 'auto-posts', getBoolean: () => null, getString: () => null, getInteger: () => null, getChannel: () => null },
     reply: async (result) => sent.push(['reply', result]),
     followUp: async (result) => sent.push(['followUp', result]),
   });
@@ -202,7 +202,7 @@ test('the recap timezone suggests the usual zones, then any zone with what was t
     let choices;
     await handleAutocomplete({
       commandName: 't-o',
-      options: { getSubcommandGroup: () => null, getSubcommand: () => 'settings', getFocused: full => full ? { name: 'timezone', value: typed } : typed },
+      options: { getSubcommandGroup: () => null, getSubcommand: () => 'auto-posts', getFocused: full => full ? { name: 'timezone', value: typed } : typed },
       respond: async (result) => { choices = result; },
     });
     return choices.map((choice) => choice.value);
@@ -297,7 +297,7 @@ test('turning Discord events on checks for Manage Events first', async () => {
   assert.equal(state.messages.events, undefined);
 
   const turnedOn = await configure({ events: true }, true, guild(true));
-  assert.match(turnedOn.content, /Discord events for tracked tournaments:\*\* on/);
+  assert.match(turnedOn.content, /Discord events:\*\* on/);
   assert.equal(state.messages.events, true);
   // already on, so turning something else on doesn't check again
   const other = await configure({ sets: true }, true, guild(false));

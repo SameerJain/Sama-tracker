@@ -12,9 +12,11 @@ import {
   progress, scout, headToHead, stats, doubles, characters, predict, memberHeadToHead, memberScout, reports, NOT_LINKED,
 } from './stats.js';
 import { bracket, streamLink, registered, regWarn, tournamentChoices } from './registration.js';
-import { tournamentAdd, tournamentRemove, tournamentPosts, tournamentEvent, tournamentList } from './tournaments.js';
+import { tournamentAdd, tournamentRemove, tournamentEvent, tournamentList } from './tournaments.js';
+// opt-out off: tournamentPosts, for /t-o tournament posts
 import { toAdd, toSet, toRemove, toList } from './to.js';
-import { configureSettings, commandGroups, timezoneChoices, socialsAdd, socialsRemove, trackPosts, notify } from './settings.js';
+import { configureSettings, commandGroups, timezoneChoices, socialsAdd, socialsRemove, notify } from './settings.js';
+// opt-out off: trackPosts, for /track posts
 import { slippiAdd, slippiRemove, slippiRank, slippiLeaderboard, slippiChoices } from './slippi.js';
 import { matchmakingRole, matchmakingSearch, matchmakingChannel } from './matchmaking.js';
 import {
@@ -69,7 +71,7 @@ function inGuild(interaction, run) {
 
 const handlers = new Map([
   ['help', (interaction) => sendEmbeds(interaction, embeds.help(flag(interaction, 'verbose')))],
-  ['t-o settings', configureSettings],
+  ['t-o auto-posts', configureSettings],
   ['features', commandGroups],
   ['data', (interaction) => sendEmbeds(interaction, embeds.dataPages())],
   ['socials', (interaction) => sendEmbeds(interaction, embeds.socials(state.socials))],
@@ -78,7 +80,7 @@ const handlers = new Map([
   ['track add', trackAdd],
   ['track remove', trackRemove],
   ['track list', trackList],
-  ['track posts', trackPosts],
+  // opt-out off: ['track posts', trackPosts],
   ['t-o cleanup', trackCleanup],
   ['t-o role add', toAdd],
   ['t-o role set', toSet],
@@ -108,7 +110,7 @@ const handlers = new Map([
   ['status', status],
   ['t-o tournament add', tournamentAdd],
   ['t-o tournament remove', tournamentRemove],
-  ['t-o tournament posts', tournamentPosts],
+  // opt-out off: ['t-o tournament posts', tournamentPosts],
   ['t-o tournament event', tournamentEvent],
   ['t-o tournament list', tournamentList],
   ['bracket', bracket],
@@ -125,15 +127,15 @@ const handlers = new Map([
 // every public reply stays in the posts channel or its threads. settings stay reachable for setup,
 // and matchmaking has its own channel choice
 function wrongChannel(interaction) {
-  if (['matchmaking', 'features'].includes(interaction.commandName) || (interaction.commandName === 't-o' && commandName(interaction) === 't-o settings')) return null;
+  if (['matchmaking', 'features'].includes(interaction.commandName) || (interaction.commandName === 't-o' && commandName(interaction) === 't-o auto-posts')) return null;
   const channelId = postsChannelId();
   // partial interactions in tests have no channel; real server interactions always do
   if (!interaction.channelId) return null;
   const parent = interaction.channel?.isThread?.() ? interaction.channel.parentId : null;
   if (channelId && (interaction.channelId === channelId || parent === channelId)) return null;
   return channelId
-    ? t`Use the bot in <#${channelId}>. A TO picks the channel with \`/t-o settings channel:\`.`
-    : t('A TO needs to pick the bot channel with `/t-o settings channel:` first.');
+    ? t`Use the bot in <#${channelId}>. A TO picks the channel with \`/t-o auto-posts channel:\`.`
+    : t('A TO needs to pick the bot channel with `/t-o auto-posts channel:` first.');
 }
 
 // a command whose group /features turned off in this server says so privately, by its top-level name
@@ -383,7 +385,7 @@ async function autocomplete(interaction) {
 
   if (name === 'slippi remove' || name === 'slippi rank') return interaction.respond(slippiChoices(focused, { anyCode: name === 'slippi rank' }));
 
-  if (name === 't-o settings' && interaction.options.getFocused(true).name === 'timezone') return interaction.respond(timezoneChoices(focused));
+  if (name === 't-o auto-posts' && interaction.options.getFocused(true).name === 'timezone') return interaction.respond(timezoneChoices(focused));
 
   if (name === 'socials_edit remove') {
     for (const social of state.socials) {

@@ -17,11 +17,12 @@ import { tournamentNotFound, tournamentSlug } from './registration.js';
 
 const HOUR = 60 * 60;
 
-// /t-o tournament posts kinds, named the way the replies list them
-const POSTS = {
-  sets: () => t('Set results'), streams: () => t('Stream alerts'), calls: () => t('Match calls'), next: () => t('Next opponents'),
-  top8: () => t('Top 8s'), registration: () => t('Reg reminders'),
-};
+// opt-out off: every tournament follows /t-o auto-posts for now, so /t-o tournament posts and what it listed are off
+// // /t-o tournament posts kinds, named the way the replies list them
+// const POSTS = {
+//   sets: () => t('Set results'), streams: () => t('Stream alerts'), calls: () => t('Match calls'), next: () => t('Next opponents'),
+//   top8: () => t('Top 8s'), registration: () => t('Reg reminders'),
+// };
 
 // 7 days, 3 days, 1 day and 6 hours
 const inWords = (hours) => (hours % 24 ? count(hours, 'hour') : count(hours / 24, 'day'));
@@ -52,25 +53,26 @@ function trackedPick(interaction) {
     ?? lookup(Object.fromEntries(tracked.map((tournament) => [String(tournament.id), tournament])), value, 'name');
 }
 
-// what a tracked tournament posts, on one line. a kind following /t-o settings reads on (default) or off (default),
-// and one with its own setting says so when that's why it differs. a custom reminder schedule shows with reg reminders
-function postsText(tournament) {
-  const { posts, schedule } = tournament.tracked;
-  const lines = TOURNAMENT_POSTS.map((kind) => {
-    const on = postsOn(kind, tournament);
-    let word;
-    if (posts?.[kind] === undefined) word = on ? t('on (default)') : t('off (default)');
-    else if (on === messageEnabled(kind)) word = on ? t('on') : t('off');
-    else word = on ? t('on (default is off)') : t('off (default is on)');
-    if (kind === 'registration' && on && schedule) return t`**${POSTS[kind]()}:** ${word} · reminders ${shortSchedule(schedule)}`;
-    return t`**${POSTS[kind]()}:** ${word}`;
-  });
-  return [lines.join(t(' · ')), t('-# default follows /t-o settings, which every tournament without its own setting goes by')].join('\n');
-}
+// opt-out off: postsText, a tracked tournament's own settings on one line, for /t-o tournament add and posts
+// // what a tracked tournament posts, on one line. a kind following /t-o auto-posts reads on (default) or off (default),
+// // and one with its own setting says so when that's why it differs. a custom reminder schedule shows with reg reminders
+// function postsText(tournament) {
+//   const { posts, schedule } = tournament.tracked;
+//   const lines = TOURNAMENT_POSTS.map((kind) => {
+//     const on = postsOn(kind, tournament);
+//     let word;
+//     if (posts?.[kind] === undefined) word = on ? t('on (default)') : t('off (default)');
+//     else if (on === messageEnabled(kind)) word = on ? t('on') : t('off');
+//     else word = on ? t('on (default is off)') : t('off (default is on)');
+//     if (kind === 'registration' && on && schedule) return t`**${POSTS[kind]()}:** ${word} · reminders ${shortSchedule(schedule)}`;
+//     return t`**${POSTS[kind]()}:** ${word}`;
+//   });
+//   return [lines.join(t(' · ')), t('-# default follows /t-o auto-posts, which every tournament without its own setting goes by')].join('\n');
+// }
 
 // every set, stream alert, match call and next opponent goes in its thread, so say when that can't happen yet
 function threadWarning(interaction) {
-  // the posts channel, not wherever this ran. a multi-server build with no channel in /t-o settings yet has none
+  // the posts channel, not wherever this ran. a multi-server build with no channel in /t-o auto-posts yet has none
   const channelId = postsChannelId();
   const postChannel = channelId && interaction.client?.channels?.cache?.get(channelId);
   if (!postChannel) return null;
@@ -92,13 +94,16 @@ function trackLines(interaction, found, registration, schedule, now = secondsNow
     id, name: found.name, slug, startAt, endAt, city, addrState, venueName, venueAddress, isOnline, images, entries: [], userIds: [],
   };
   trackTournament(tournament, 'manual', now);
+  // tracked by hand again after a TO stopped tracking it, so auto-track can have it back too
+  delete tournament.autoSkip;
   // no onAt: reminders start from the next one still to come anyway, and a time would hold back a last call
   // that's already due
   if (registration) tournament.tracked.posts.registration = registration === 'on';
   const reminders = postsOn('registration', tournament);
   if (schedule) tournament.tracked.schedule = schedule;
 
-  const lines = [t`Tracking ${name}.`, postsText(tournament)];
+  // opt-out off: const lines = [t`Tracking ${name}.`, postsText(tournament)];
+  const lines = [t`Tracking ${name}.`, t('-# Every set, stream alert, match call, next opponent, top 8 and reg reminder that `/t-o auto-posts` has on posts from it.')];
   const deadline = regDeadline(found);
   const hours = schedule ?? REG_REMINDER_HOURS;
   const next = nextRegReminder(deadline, hours);
@@ -122,9 +127,12 @@ function trackLines(interaction, found, registration, schedule, now = secondsNow
 async function tournamentAdd(interaction) {
   if (!isTO(interaction)) return notTO(interaction, t('track tournaments'));
   const input = interaction.options.getString('tournament', true).trim();
-  const registration = interaction.options.getString('registration');
-  const schedule = parseSchedule(interaction.options.getString('schedule'));
-  if (schedule?.error) return replyEphemeral(interaction, schedule.error);
+  // opt-out off: a tournament's own reg reminders and reminder times, which follow /t-o auto-posts for now
+  // const registration = interaction.options.getString('registration');
+  // const schedule = parseSchedule(interaction.options.getString('schedule'));
+  // if (schedule?.error) return replyEphemeral(interaction, schedule.error);
+  const registration = null;
+  const schedule = null;
   const addEvent = interaction.options.getString('add_event') === 'on';
 
   await interaction.deferReply();
@@ -135,7 +143,8 @@ async function tournamentAdd(interaction) {
   if (now > endTime(found) + RUNS_LATE_HOURS * HOUR) return interaction.editReply({ content: t`${name} is already over.`, allowedMentions: { parse: [] } });
   // with add_event it still makes the event
   if (state.tournaments[found.id]?.tracked && !addEvent) {
-    return interaction.editReply({ content: t`${name} is already tracked. \`/t-o tournament posts\` changes what it posts.`, allowedMentions: { parse: [] } });
+    // opt-out off: return interaction.editReply({ content: t`${name} is already tracked. \`/t-o tournament posts\` changes what it posts.`, allowedMentions: { parse: [] } });
+    return interaction.editReply({ content: t`${name} is already tracked. \`/t-o auto-posts\` changes what every tournament posts.`, allowedMentions: { parse: [] } });
   }
 
   const lines = trackLines(interaction, found, registration, schedule, now);
@@ -168,6 +177,8 @@ confirmable('untrack_tournament', {
     delete tournament.tracked;
     delete tournament.reminder;
     delete tournament.crew;
+    // auto-track leaves it alone from now on, until a TO tracks it again
+    tournament.autoSkip = true;
     save();
     return { content: t`[tournament] Stopped tracking ${escapeMarkdown(tournament.name)}.`, undo: kept };
   },
@@ -178,64 +189,66 @@ confirmable('untrack_tournament', {
     if (!tournament) return t('Too late to undo, it\'s over. `/t-o tournament add` it again.');
     if (tournament.tracked) return t`[tournament] ${escapeMarkdown(tournament.name)} is already tracked again.`;
     Object.assign(tournament, { tracked: kept.tracked, reminder: kept.reminder, crew: kept.crew });
+    delete tournament.autoSkip;
     save();
     return t`[tournament] Tracking ${escapeMarkdown(tournament.name)} again, with the same settings as before.`;
   },
   tooLate: () => t('Too late to undo. `/t-o tournament add` it again.'),
 });
 
-// with no switches it says what's on. a kind that goes from off to on starts from now, the way a newly tracked
-// tournament does, so nothing missed goes out late. that counts a kind going back to default when the server has
-// it on. a new schedule starts from its next one still to come the same way, and schedule default goes back to
-// the usual four
-function tournamentPosts(interaction) {
-  if (!isTO(interaction)) return notTO(interaction, t('change what tournaments post'));
-  const tournament = trackedPick(interaction);
-  if (!tournament) return replyEphemeral(interaction, t('That tournament isn\'t tracked. `/t-o tournament add` it first.'));
-  const rawSchedule = interaction.options.getString('schedule');
-  const resetting = rawSchedule?.trim().toLowerCase() === 'default';
-  const schedule = resetting ? null : parseSchedule(rawSchedule);
-  if (schedule?.error) return replyEphemeral(interaction, schedule.error);
-  const changes = {};
-  for (const kind of TOURNAMENT_POSTS) {
-    const value = interaction.options.getString(kind);
-    if (value) changes[kind] = value;
-  }
-  const name = escapeMarkdown(tournament.name);
-  if (!Object.keys(changes).length && !schedule && !resetting) return replyEphemeral(interaction, t`**${name}**\n${postsText(tournament)}`);
-
-  const { tracked } = tournament;
-  const before = Object.fromEntries(Object.keys(changes).map((kind) => [kind, postsOn(kind, tournament)]));
-  tracked.posts ??= {};
-  tracked.onAt ??= {};
-  for (const [kind, value] of Object.entries(changes)) {
-    if (value === 'default') delete tracked.posts[kind];
-    else tracked.posts[kind] = value === 'on';
-  }
-  const now = secondsNow();
-  for (const kind of Object.keys(changes)) {
-    // reminders start again from the next one still to come below. a time would also hold back the last call,
-    // which goes out right away when it's already due
-    if (kind === 'registration') delete tracked.onAt.registration;
-    else if (!before[kind] && postsOn(kind, tournament)) tracked.onAt[kind] = now;
-    // already on keeps what it skipped before, and an override on needs a time either way
-    else if (changes[kind] === 'on') tracked.onAt[kind] ??= state.messages.enabledAt?.[kind] ?? 0;
-  }
-  if (changes.sets && !before.sets && postsOn('sets', tournament)) tournament.lastCheck = now;
-  if ((changes.registration && !before.registration && postsOn('registration', tournament)) || schedule || resetting) {
-    tournament.reminder ??= {};
-    delete tournament.reminder.next;
-  }
-  if (schedule) tracked.schedule = schedule;
-  else if (resetting) delete tracked.schedule;
-  save();
-  const lines = [t`**${name}**`, postsText(tournament)];
-  if (schedule) {
-    const when = listOf(schedule.map(inWords));
-    lines.push(t`-# Reg reminders go out ${when} before registration ends, starting from the next one still to come`);
-  } else if (resetting) lines.push(t('-# Reg reminders are back to the usual 7 days, 3 days, 1 day and 6 hours before registration ends'));
-  return interaction.reply({ content: lines.join('\n'), allowedMentions: { parse: [] } });
-}
+// opt-out off: /t-o tournament posts, one tracked tournament's own settings
+// // with no switches it says what's on. a kind that goes from off to on starts from now, the way a newly tracked
+// // tournament does, so nothing missed goes out late. that counts a kind going back to default when the server has
+// // it on. a new schedule starts from its next one still to come the same way, and schedule default goes back to
+// // the usual four
+// function tournamentPosts(interaction) {
+//   if (!isTO(interaction)) return notTO(interaction, t('change what tournaments post'));
+//   const tournament = trackedPick(interaction);
+//   if (!tournament) return replyEphemeral(interaction, t('That tournament isn\'t tracked. `/t-o tournament add` it first.'));
+//   const rawSchedule = interaction.options.getString('schedule');
+//   const resetting = rawSchedule?.trim().toLowerCase() === 'default';
+//   const schedule = resetting ? null : parseSchedule(rawSchedule);
+//   if (schedule?.error) return replyEphemeral(interaction, schedule.error);
+//   const changes = {};
+//   for (const kind of TOURNAMENT_POSTS) {
+//     const value = interaction.options.getString(kind);
+//     if (value) changes[kind] = value;
+//   }
+//   const name = escapeMarkdown(tournament.name);
+//   if (!Object.keys(changes).length && !schedule && !resetting) return replyEphemeral(interaction, t`**${name}**\n${postsText(tournament)}`);
+//
+//   const { tracked } = tournament;
+//   const before = Object.fromEntries(Object.keys(changes).map((kind) => [kind, postsOn(kind, tournament)]));
+//   tracked.posts ??= {};
+//   tracked.onAt ??= {};
+//   for (const [kind, value] of Object.entries(changes)) {
+//     if (value === 'default') delete tracked.posts[kind];
+//     else tracked.posts[kind] = value === 'on';
+//   }
+//   const now = secondsNow();
+//   for (const kind of Object.keys(changes)) {
+//     // reminders start again from the next one still to come below. a time would also hold back the last call,
+//     // which goes out right away when it's already due
+//     if (kind === 'registration') delete tracked.onAt.registration;
+//     else if (!before[kind] && postsOn(kind, tournament)) tracked.onAt[kind] = now;
+//     // already on keeps what it skipped before, and an override on needs a time either way
+//     else if (changes[kind] === 'on') tracked.onAt[kind] ??= state.messages.enabledAt?.[kind] ?? 0;
+//   }
+//   if (changes.sets && !before.sets && postsOn('sets', tournament)) tournament.lastCheck = now;
+//   if ((changes.registration && !before.registration && postsOn('registration', tournament)) || schedule || resetting) {
+//     tournament.reminder ??= {};
+//     delete tournament.reminder.next;
+//   }
+//   if (schedule) tracked.schedule = schedule;
+//   else if (resetting) delete tracked.schedule;
+//   save();
+//   const lines = [t`**${name}**`, postsText(tournament)];
+//   if (schedule) {
+//     const when = listOf(schedule.map(inWords));
+//     lines.push(t`-# Reg reminders go out ${when} before registration ends, starting from the next one still to come`);
+//   } else if (resetting) lines.push(t('-# Reg reminders are back to the usual 7 days, 3 days, 1 day and 6 hours before registration ends'));
+//   return interaction.reply({ content: lines.join('\n'), allowedMentions: { parse: [] } });
+// }
 
 // one line about the discord event, made or found. errors go in the reply the same way
 async function eventLines(interaction, found) {
@@ -277,8 +290,9 @@ function tournamentList(interaction) {
   const now = secondsNow();
   const reminders = Object.fromEntries(Object.values(state.tournaments).map((tournament) => [tournament.id, nextReminderAt(tournament, now)]));
   return sendEmbeds(interaction, embeds.tournamentList(state.tournaments, {
-    now, reminders, events: state.discordEvents, threads: state.threads, guildId: interaction.guildId ?? null,
+    now, reminders, events: state.discordEvents, threads: state.threads, guildId: interaction.guildId ?? null, players: state.players,
   }));
 }
 
-export { tournamentAdd, tournamentRemove, tournamentPosts, tournamentEvent, tournamentList, parseSchedule };
+export { tournamentAdd, tournamentRemove, tournamentEvent, tournamentList, parseSchedule };
+// opt-out off: tournamentPosts goes back in the exports

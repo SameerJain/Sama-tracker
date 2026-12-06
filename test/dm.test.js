@@ -218,7 +218,7 @@ test('separate reg and start windows send two DMs', async () => {
   assert.match(later[0].embeds[0].data.title, /Starts soon/);
 });
 
-test('only /notify and the tournament reminders switch decide, not /settings', async () => {
+test('only /notify and the registration reminders switch decide, not the other posts', async () => {
   reset();
   const now = Math.floor(Date.now() / 1000);
   state.regDmPings = ['fan'];
@@ -230,9 +230,10 @@ test('only /notify and the tournament reminders switch decide, not /settings', a
       city: 'Buffalo', addrState: 'NY', isOnline: false,
     },
   };
-  // tournament reminders off: nothing asked, nothing sent
+  // registration reminders off in /t-o auto-posts: nothing asked, nothing sent
+  state.messages = { registration: false };
   state.tournaments = {
-    1: { id: 1, name: 'Local', slug: 'tournament/local', startAt: now + 1800, entries: [], userIds: [], tracked: { ...tracked, posts: { registration: false } }, reminder: {} },
+    1: { id: 1, name: 'Local', slug: 'tournament/local', startAt: now + 1800, entries: [], userIds: [], tracked: { ...tracked, posts: {} }, reminder: {} },
   };
   let asked = 0;
   mockApi(() => { asked++; return latest; });
@@ -241,9 +242,8 @@ test('only /notify and the tournament reminders switch decide, not /settings', a
   assert.equal(asked, 0);
   assert.equal(off.length, 0);
 
-  // the server's registration and roll call posts being off doesn't stop anyone's own DMs
-  state.tournaments[1].tracked.posts.registration = true;
-  state.messages = { registration: false, starting: false };
+  // other posts being off, like Tournament starting, doesn't stop anyone's own DMs
+  state.messages = { starting: false };
   const sent = [];
   await tracker.postDmReminders(dmChannel(sent));
   assert.equal(sent.length, 1);

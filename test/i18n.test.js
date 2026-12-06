@@ -98,14 +98,14 @@ test('the spanish commands fit discord, keep their names and leave the definitio
   assert.deepEqual(apps.map((command) => command.name_localizations['es-ES']), ['H2H conmigo', 'Estudiar rival']);
 });
 
-// /t-o settings with language:, from someone with Manage Server on a server with no TO role yet
+// /t-o auto-posts with language:, from someone with Manage Server on a server with no TO role yet
 async function switchLanguage(lang, guild) {
   let reply;
   await handleCommand({
     commandName: 't-o', guild, user: { id: 'manager' },
     memberPermissions: { has: (permission) => permission === PermissionFlagsBits.ManageGuild },
     options: {
-      getSubcommandGroup: () => null, getSubcommand: () => 'settings', getBoolean: () => null, getInteger: () => null, getChannel: () => null,
+      getSubcommandGroup: () => null, getSubcommand: () => 'auto-posts', getBoolean: () => null, getInteger: () => null, getChannel: () => null,
       getString: (name) => (name === 'language' ? lang : null),
     },
     reply: async (result) => { reply = result; },

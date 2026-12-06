@@ -222,33 +222,34 @@ test('a round-robin player gets their soonest set only, and the next once they p
   assert.deepEqual(pooled.sent.slice(1).map((each) => each.content), ['<@d10> Next opponent', undefined]);
 });
 
-test('next off for a tournament posts nothing there, pings included', async () => {
-  state.tournaments = trackedWeekly({ next: false });
-  state.links = { d10: { userId: 1, playerId: 10, tag: 'Active', slug: 'user/active', discordId: 'd10' } };
-  state.nextPings = ['d10'];
-  serve({ next: { 10: [unplayed('641', [10, 99])] }, events: { 70: [unplayed('641', [10, 99]), unplayed('642', [20, 30])] } });
-  const channel = fakeChannel();
-  await run(channel);
-  // off for the tournament, so its event isn't read either
-  assert.deepEqual(asked, ['p10']);
-  assert.equal(channel.sent.length, 0);
-  // off isn't consumed, so a set still unplayed when it comes back on posts then
-  assert.deepEqual(state.nextPosted, []);
-  delete state.tournaments[7].tracked.posts.next;
-  await run(channel);
-  assert.deepEqual(titles(channel), ['Next opponent · Active vs Opponent', 'Next opponent · Rival vs Third']);
-
-  // the server switch is the default, untracked tournaments included
-  Object.assign(state, { nextPosted: [], nextPosts: [], tournaments: {}, messages: { next: false } });
-  api.next[10] = [unplayed('643', [10, 99], { tournament: elsewhere })];
-  await run(channel);
-  assert.equal(channel.sent.length, 2);
-  assert.deepEqual(state.nextPosted, []);
-  state.messages = {};
-  await run(channel);
-  assert.equal(channel.sent.length, 3);
-  assert.deepEqual(state.nextPosted, ['643:10:99']);
-});
+// opt-out off: every tournament follows /t-o auto-posts for now. next off there is in the test below and the one before
+// test('next off for a tournament posts nothing there, pings included', async () => {
+//   state.tournaments = trackedWeekly({ next: false });
+//   state.links = { d10: { userId: 1, playerId: 10, tag: 'Active', slug: 'user/active', discordId: 'd10' } };
+//   state.nextPings = ['d10'];
+//   serve({ next: { 10: [unplayed('641', [10, 99])] }, events: { 70: [unplayed('641', [10, 99]), unplayed('642', [20, 30])] } });
+//   const channel = fakeChannel();
+//   await run(channel);
+//   // off for the tournament, so its event isn't read either
+//   assert.deepEqual(asked, ['p10']);
+//   assert.equal(channel.sent.length, 0);
+//   // off isn't consumed, so a set still unplayed when it comes back on posts then
+//   assert.deepEqual(state.nextPosted, []);
+//   delete state.tournaments[7].tracked.posts.next;
+//   await run(channel);
+//   assert.deepEqual(titles(channel), ['Next opponent · Active vs Opponent', 'Next opponent · Rival vs Third']);
+//
+//   // the server switch is the default, untracked tournaments included
+//   Object.assign(state, { nextPosted: [], nextPosts: [], tournaments: {}, messages: { next: false } });
+//   api.next[10] = [unplayed('643', [10, 99], { tournament: elsewhere })];
+//   await run(channel);
+//   assert.equal(channel.sent.length, 2);
+//   assert.deepEqual(state.nextPosted, []);
+//   state.messages = {};
+//   await run(channel);
+//   assert.equal(channel.sent.length, 3);
+//   assert.deepEqual(state.nextPosted, ['643:10:99']);
+// });
 
 test('the same check twice posts once', async () => {
   state.tournaments = trackedWeekly();
@@ -500,9 +501,8 @@ test('a set that empties and fills again with the same players posts once', asyn
 });
 
 test('no request goes out when nobody has /notify next on and no tracked tournament is live with next on', async () => {
-  // off for the one tracked tournament going on, another already over, and a ping with no start.gg to go by
+  // no tracked tournament going on, one already over, and a ping with no start.gg to go by
   state.tournaments = {
-    ...trackedWeekly({ next: false }),
     8: { id: 8, name: 'Old', slug: 'tournament/old', startAt: now - 3 * DAY, endAt: now - 3 * DAY + 3600, tracked: { by: 'manual', at: 0, posts: {} } },
   };
   state.nextPings = ['nobody'];

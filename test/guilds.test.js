@@ -40,7 +40,7 @@ async function setup(guildId, channel) {
     client: { user: { id: 'bot' } },
     memberPermissions: { has: () => true },
     options: {
-      getSubcommandGroup: () => null, getSubcommand: () => 'settings', getChannel: () => channel,
+      getSubcommandGroup: () => null, getSubcommand: () => 'auto-posts', getChannel: () => channel,
       getBoolean: () => null, getString: () => null, getInteger: () => null,
     },
     reply: async (result) => { parts.push(result); },
@@ -133,18 +133,18 @@ test('global commands only work in a server, never in a DM with the bot', () => 
   for (const command of commands) assert.deepEqual(command.contexts, [InteractionContextType.Guild], command.name);
 });
 
-test('/t-o settings includes the posts channel and shows in help', async () => {
+test('/t-o auto-posts includes the posts channel and shows in help', async () => {
   const to = commands.find((command) => command.name === 't-o');
-  const settings = to.options.find((option) => option.name === 'settings');
+  const settings = to.options.find((option) => option.name === 'auto-posts');
   assert.ok(settings?.options.some((option) => option.name === 'channel'), 'no channel option');
   assert.equal(to.default_member_permissions, undefined);
   const short = JSON.stringify(help(false));
-  assert.match(short, /\/t-o settings channel:/);
+  assert.match(short, /\/t-o auto-posts channel:/);
   const verbose = JSON.stringify(help(true));
-  assert.match(verbose, /`\/t-o settings`/);
+  assert.match(verbose, /`\/t-o auto-posts`/);
 });
 
-test('/t-o settings with a guild id writes the channel to that server, not the root', async () => {
+test('/t-o auto-posts with a guild id writes the channel to that server, not the root', async () => {
   const { handleCommand } = await import('../src/commands/index.js');
   const calls = [];
   const interaction = {
@@ -153,7 +153,7 @@ test('/t-o settings with a guild id writes the channel to that server, not the r
     user: { id: 'me' },
     memberPermissions: { has: () => true },
     options: {
-      getSubcommandGroup: () => null, getSubcommand: () => 'settings',
+      getSubcommandGroup: () => null, getSubcommand: () => 'auto-posts',
       getChannel: () => ({ id: 'posts-1', isTextBased: () => true }),
       getBoolean: () => null, getString: () => null, getInteger: () => null,
     },
@@ -187,7 +187,7 @@ test('a check waiting on start.gg posts in its own server while another server\'
   assert.equal(tracker.currentChannel(), null);
 });
 
-test('/t-o settings moving the posts channel takes effect on the next check, without a restart', async () => {
+test('/t-o auto-posts moving the posts channel takes effect on the next check, without a restart', async () => {
   const channels = { 'old-posts': fakeChannel('old-posts'), 'new-posts': fakeChannel('new-posts') };
   tracker.setBotClient({ channels: { fetch: async (id) => channels[id] ?? null } });
   forGuild('moving').channelId = 'old-posts';
@@ -204,10 +204,12 @@ test('anyone can see the settings, but only a TO changes the posts channel', asy
       commandName: 't-o', guildId: 'open', guild: { id: 'open' }, user: { id: 'member' }, member: { roles: { cache: new Map() } },
       memberPermissions: { has: () => false },
       options: {
-        getSubcommandGroup: () => null, getSubcommand: () => 'settings', getChannel: () => channel,
+        getSubcommandGroup: () => null, getSubcommand: () => 'auto-posts', getChannel: () => channel,
         getBoolean: () => null, getString: () => null, getInteger: () => null,
       },
       reply: async (result) => { reply = result; },
+      // the full list runs to a second message
+      followUp: async (result) => { reply = { ...reply, content: `${reply.content}\n${result.content}` }; },
     });
     return reply;
   };
@@ -220,7 +222,7 @@ test('anyone can see the settings, but only a TO changes the posts channel', asy
   assert.equal(forGuild('open').channelId, 'posts-open');
 });
 
-test('/t-o settings turns down a channel the bot can\'t post in, and notes what only some posts need', async () => {
+test('/t-o auto-posts turns down a channel the bot can\'t post in, and notes what only some posts need', async () => {
   forGuild('picky').channelId = 'posts-ok';
   const muted = await setup('picky', fakeChannel('muted', ['ViewChannel', 'AttachFiles', ...THREADS]));
   assert.equal(muted.content, 'I need Send Messages and Embed Links in <#muted> to post there. Add them to my role or the channel, then try again.');
@@ -239,7 +241,7 @@ test('/t-o settings turns down a channel the bot can\'t post in, and notes what 
   assert.doesNotMatch(pinning.content, /Pin Messages/);
 });
 
-test('each server\'s posts channel is its own /t-o settings pick, with CHANNEL_ID only for the migrated server', async () => {
+test('each server\'s posts channel is its own /t-o auto-posts pick, with CHANNEL_ID only for the migrated server', async () => {
   process.env.GUILD_ID = 'home';
   process.env.CHANNEL_ID = 'home-posts';
   try {

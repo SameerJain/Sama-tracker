@@ -63,13 +63,13 @@ function setEmbed(set, color, player, { author = true } = {}) {
   return embed;
 }
 
-// heads a /t-o settings threads thread in the channel. tournament is the one sets carry under event
+// heads a /t-o auto-posts threads thread in the channel. tournament is the one sets carry under event
 export function tournamentThread(tournament) {
   return tournamentEmbed(colors.thread, t('Tournament thread'), tournament)
     .setDescription(t('Set results, stream alerts, match calls and next opponents from this tournament go in the thread.'));
 }
 
-// heads one event's thread with /t-o settings threads set to one per event
+// heads one event's thread with /t-o auto-posts threads set to one per event
 export function eventThread(event) {
   const game = event.videogame?.displayName;
   return tournamentEmbed(colors.thread, t('Event thread'), event.tournament)
@@ -203,7 +203,7 @@ export function resetResult(posted) {
 }
 
 // streams are the ones on its start.gg page, [{ name, source }]
-// the Tournament starting post, still rollCall in the code. players is whoever /t-o settings starting_list picked
+// the Tournament starting post, still rollCall in the code. players is whoever /t-o auto-posts starting_list picked
 export function rollCall(tournament, players, streams = []) {
   const lines = [t('**The tournament is about to start.**'), t`Starts ${timeText(tournament.startAt)}`, locationText(tournament)];
   if (streams.length) lines.push(t`**Streams:** ${streams.map(streamText).join(' · ')}`);
@@ -450,6 +450,8 @@ function upcomingCard(tournament, players, label, color) {
   const lines = [
     t`**Time:** ${timeText(tournament.startAt)}`,
     t`**Location:** ${locationText(tournament)}`,
+    // what will post from it, which is the difference people miss: a tracked tournament posts every set
+    tournament.tracked ? t('**Posts:** every set, it\'s tracked') : t('**Posts:** only tracked players\' sets, it isn\'t tracked'),
     // a tracked tournament shows before anyone from the crew signs up
     eventsByUser.size ? t('**Players:**') : t('Nobody from the crew registered yet.'),
   ];

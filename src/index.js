@@ -47,7 +47,7 @@ for (const name of ['DISCORD_TOKEN', 'STARTGG_TOKEN']) {
   if (!process.env[name]) quit(`${name} isn't set, put it in .env or the host's environment variables`);
 }
 // single-server builds need to know which server and channel are theirs. multi-server builds
-// (MULTI_GUILD=true) leave both out and each server picks its posts channel with /t-o settings
+// (MULTI_GUILD=true) leave both out and each server picks its posts channel with /t-o auto-posts
 if (!isMultiGuild()) {
   for (const name of ['GUILD_ID', 'CHANNEL_ID']) {
     if (!process.env[name]) quit(`${name} isn't set, put it in .env or the host's environment variables`);
@@ -89,7 +89,7 @@ function missingPosting(postChannel) {
 }
 
 // not worth quitting over: cards without an uploaded picture still post, and thread posts go in the channel
-// until it's fixed. threadsOn is the server's /t-o settings threads option
+// until it's fixed. threadsOn is the server's /t-o auto-posts threads option
 function warnPosting(postChannel, where, threadsOn) {
   if (!postChannel.permissionsFor(client.user)?.has(PermissionFlagsBits.AttachFiles)) {
     console.error(`missing Attach Files in ${where}, so messages that upload character art, rank badges or the Slippi logo will fail`);
@@ -112,13 +112,13 @@ function goLive(singleChannel) {
   setHealthReady(true);
 }
 
-// every server the bot is in, each posting in the channel /t-o settings picked there
+// every server the bot is in, each posting in the channel /t-o auto-posts picked there
 async function bootMulti() {
   // before the first await, since a command that lands while the commands register makes the server's entry,
   // and the migration only copies into one that doesn't exist yet
   if (process.env.GUILD_ID) migrateLegacyToGuild(process.env.GUILD_ID, process.env.CHANNEL_ID);
   // one registration for every server. global commands can take up to an hour to show up
-  // on a server that just invited the bot, which is why /t-o settings says to wait a little
+  // on a server that just invited the bot, which is why /t-o auto-posts says to wait a little
   await client.application.fetch().catch(() => null);
   await registerCommands(client.application.commands);
 
@@ -126,7 +126,7 @@ async function bootMulti() {
   // a server that ran the single-server build still has its own copy of every command
   await clearLeftoverCommands(guilds.map((guild) => guild.commands));
   for (const guild of guilds) forGuild(guild.id);
-  if (!guilds.length) console.error('bot isn\'t in any server yet, invite it with the invite link in the README, then run /t-o settings there');
+  if (!guilds.length) console.error('bot isn\'t in any server yet, invite it with the invite link in the README, then run /t-o auto-posts there');
 
   for (const guild of guilds) {
     const channelId = postsChannelId(guild.id);
@@ -135,11 +135,11 @@ async function bootMulti() {
       return null;
     });
     if (!postChannel) {
-      console.error(`no posts channel set in ${guild.name}, run /t-o settings channel:#channel there`);
+      console.error(`no posts channel set in ${guild.name}, run /t-o auto-posts channel:#channel there`);
       continue;
     }
     if (!postChannel.isTextBased()) {
-      console.error(`can't see a text channel for ${guild.name}, run /t-o settings channel:#channel there`);
+      console.error(`can't see a text channel for ${guild.name}, run /t-o auto-posts channel:#channel there`);
       continue;
     }
     const where = `#${postChannel.name} (${guild.name})`;
@@ -187,12 +187,12 @@ async function bootSingle() {
 client.once(Events.ClientReady, () => (isMultiGuild() ? bootMulti() : bootSingle()));
 
 // multi-server only: a server that invites the bot later gets its own empty entry. global
-// commands can take up to an hour to appear there, and /t-o settings picks its posts channel
+// commands can take up to an hour to appear there, and /t-o auto-posts picks its posts channel
 if (isMultiGuild()) {
   client.on(Events.GuildCreate, async (guild) => {
     forGuild(guild.id);
     save();
-    console.log(`joined ${guild.name}, run /t-o settings channel:#channel there`);
+    console.log(`joined ${guild.name}, run /t-o auto-posts channel:#channel there`);
     guildLocal.run(guild.id, () => seedFirstTO(guild)).catch(console.error);
   });
   // the saved entry stays for a rejoin, but checks skip it and the channel cache goes,
