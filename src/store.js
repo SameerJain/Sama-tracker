@@ -141,15 +141,29 @@ function withDefaults(parsed, defaults) {
 // pick, replaced by the one bot channel plus matchmaking's own channels
 const RETIRED_KEYS = ['matchmakingThreads'];
 
+// switches saved under a name they don't have anymore. the roll call is the Tournament starting post now
+const RENAMED_SWITCHES = { rollcall: 'starting' };
+function renameSwitches(messages) {
+  for (const [old, now] of Object.entries(RENAMED_SWITCHES)) {
+    for (const saved of [messages, messages.enabledAt]) {
+      if (!isPlainObject(saved) || !Object.hasOwn(saved, old)) continue;
+      saved[now] ??= saved[old];
+      delete saved[old];
+    }
+  }
+}
+
 export function cleanState(parsed) {
   const out = withDefaults(parsed, empty);
   for (const key of RETIRED_KEYS) delete out[key];
   delete out.messages?.commandChannels;
+  renameSwitches(out.messages);
   for (const [id, guild] of Object.entries(out.guilds)) {
     out.guilds[id] = withDefaults(guild, emptyGuild);
     // a server saved before these were one per bot had its own copy, which nothing reads now
     for (const key of [...GLOBAL_KEYS, ...RETIRED_KEYS]) delete out.guilds[id][key];
     delete out.guilds[id].messages?.commandChannels;
+    renameSwitches(out.guilds[id].messages);
   }
   return out;
 }

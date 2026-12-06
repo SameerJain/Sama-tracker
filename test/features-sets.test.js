@@ -147,7 +147,7 @@ test('muted automatic messages are consumed without posting or replaying them la
   const channel = { send: async payload => sent.push(payload) };
   state.players = { 1: { ...crewPlayer, lastCheck: now - 120, discordId: 'crew-discord' } };
   state.callPings = ['crew-discord'];
-  state.messages = { sets: false, streams: false, calls: false, rollcall: false, results: false, registration: false };
+  state.messages = { sets: false, streams: false, calls: false, starting: false, results: false, registration: false };
   state.posted = [];
   state.dqs = [];
   state.streamed = [];
@@ -182,7 +182,9 @@ test('muted automatic messages are consumed without posting or replaying them la
   assert.ok(state.called.includes('muted-call'));
   assert.equal(sent.length, 3);
 
-  const upcoming = { startAt: now + 1800, entries: [1, 2, 3].map(userId => ({ userId })) };
+  // player 1 is tracked, and 2 and 3 are server members registered there
+  const crew = { 2: { userId: 2, slug: 'user/2', tag: 'Two' }, 3: { userId: 3, slug: 'user/3', tag: 'Three' } };
+  const upcoming = { startAt: now + 1800, entries: [1, 2, 3].map(userId => ({ userId })), crew };
   await tracker.postRollCall(upcoming, channel);
   assert.equal(upcoming.rollCallPosted, true);
   const finished = { startAt: now - 27 * 3600, endAt: now - 26 * 3600, entries: [{ started: true }] };
@@ -291,7 +293,7 @@ test('re-enabling between polls skips what came due before it, except streams an
   const now = Math.floor(Date.now() / 1000);
   const sent = [];
   const channel = { send: async payload => sent.push(payload) };
-  state.messages = { calls: true, enabledAt: Object.fromEntries(['sets', 'streams', 'calls', 'rollcall', 'results', 'registration'].map(type => [type, now])) };
+  state.messages = { calls: true, enabledAt: Object.fromEntries(['sets', 'streams', 'calls', 'starting', 'results', 'registration'].map(type => [type, now])) };
   state.players = { 1: { ...crewPlayer, lastCheck: now - 120, discordId: 'crew-discord' } };
   state.callPings = ['crew-discord'];
   state.posted = [];

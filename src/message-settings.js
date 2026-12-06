@@ -9,7 +9,7 @@ export const SWITCHES = {
   streams: { label: 'Stream alerts', tournament: true },
   calls: { label: 'Match call pings', tournament: true },
   next: { label: 'Next opponents', tournament: true },
-  rollcall: { label: 'Tournament roll calls' },
+  starting: { label: 'Tournament starting posts' },
   results: { label: 'Tournament placements' },
   top8: { label: 'Top 8s', tournament: true },
   registration: { label: 'Registration reminders', tournament: true },
@@ -55,13 +55,36 @@ export const BIG_EVENT_HOURS = 12;
 export const BIG_EVENT_ATTENDEES = 128;
 export const BIG_EVENT_BRACKETS = 5;
 
+// who a Tournament starting post lists at a tracked tournament, by /t-o settings starting_list. a small server
+// can list everyone entered, a big one only its tracked players. members, the default, is the tracked players
+// plus anyone entered whose start.gg discord is in the server. at a tournament nobody tracks, the bot only knows
+// the tracked players who entered, so it lists them whatever this says
+export const STARTING_LISTS = {
+  everyone: 'Everyone entered',
+  members: 'Server members who entered',
+  tracked: 'Tracked players only',
+};
+// past this many people the post is skipped, so a big bracket isn't dumped in the channel. /t-o settings
+// starting_max changes it. the post needs 3 people anyway, so that's the least it can be
+export const DEFAULT_STARTING_MAX = 32;
+export const MIN_STARTING_MAX = 3;
+export const MAX_STARTING_MAX = 100;
+
 export function messageSettings() {
   const defaults = Object.fromEntries(Object.entries(SWITCHES).map(([type, { startsOff }]) => [type, !startsOff]));
   const saved = state.messages.threads;
   // saved as true or false before there were three modes
   const threads = saved === true ? 'tournament' : Object.hasOwn(THREAD_MODES, saved) ? saved : 'off';
-  return { ...defaults, ...DEFAULT_RECAP_SCHEDULE, eventLength: DEFAULT_EVENT_LENGTH_HOURS, ...state.messages, threads };
+  const startingList = Object.hasOwn(STARTING_LISTS, state.messages.startingList) ? state.messages.startingList : 'members';
+  const commandsOff = Array.isArray(state.messages.commandsOff) ? state.messages.commandsOff : [];
+  return {
+    ...defaults, ...DEFAULT_RECAP_SCHEDULE, eventLength: DEFAULT_EVENT_LENGTH_HOURS, startingMax: DEFAULT_STARTING_MAX,
+    ...state.messages, threads, startingList, commandsOff,
+  };
 }
+
+// whether a command group is on in this server. /features turns them off, by its key in COMMAND_GROUPS
+export const commandsOn = (group) => !messageSettings().commandsOff.includes(group);
 
 // the role /notify registration hands out and reg reminders ping, so one ping reaches everyone
 // who opted in instead of naming each of them

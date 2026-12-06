@@ -92,7 +92,7 @@ test('/help is one short card by default, and verbose lists every command', () =
     assert.ok(card.data.description.endsWith(`\n${page}`));
   }
   const text = cards.map(card => card.data.description).join('\n');
-  for (const title of ['Set results', 'Stream alerts', 'Match call pings', 'Tournament roll calls', 'Tournament placements', 'Top 8s', 'Registration reminders', 'Slippi rank changes', 'Bills final results', 'Weekly crew recap', 'Bot updates']) {
+  for (const title of ['Set results', 'Stream alerts', 'Match call pings', 'Tournament starting posts', 'Tournament placements', 'Top 8s', 'Registration reminders', 'Slippi rank changes', 'Bills final results', 'Weekly crew recap', 'Bot updates']) {
     assert.match(text, new RegExp(`\\*\\*${title}\\.\\*\\*`));
   }
   for (const { name, type } of commands) {

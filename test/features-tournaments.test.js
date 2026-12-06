@@ -19,7 +19,7 @@ after(() => { globalThis.fetch = originalFetch; rmSync(directory, { recursive: t
 
 test('tournament roll calls and placements disable mentions', async () => {
   const now = Math.floor(Date.now() / 1000);
-  state.messages = { rollcall: true, results: true };
+  state.messages = { starting: true, results: true };
   state.players = Object.fromEntries([1, 2, 3].map((userId) => [userId, {
     userId, playerId: userId * 10, tag: `Player ${userId}`, slug: `user/player-${userId}`,
   }]));
@@ -34,7 +34,7 @@ test('tournament roll calls and placements disable mentions', async () => {
 
   assert.equal(sent.length, 2);
   assert.deepEqual(sent.map(({ allowedMentions }) => allowedMentions), [{ parse: [] }, { parse: [] }]);
-  assert.equal(sent[0].embeds[0].data.title, 'Tournament roll call · Local');
+  assert.equal(sent[0].embeds[0].data.title, 'Tournament starting · Local');
   assert.equal(sent[1].embeds[0].data.title, "Tracked players' results from Local");
 });
 
@@ -131,11 +131,11 @@ test('roll calls link the streams on the tournament page, and post without them 
     console.error = logged;
   }
   assert.equal(sent.length, 2);
-  assert.equal(sent[1].embeds[0].data.title, 'Tournament roll call · Local');
+  assert.equal(sent[1].embeds[0].data.title, 'Tournament starting · Local');
   assert.doesNotMatch(sent[1].embeds[0].data.description, /Streams/);
 
   // turned off, it doesn't ask
-  state.messages = { rollcall: false };
+  state.messages = { starting: false };
   asked = 0;
   mockApi(() => { asked++; return {}; });
   await tracker.postRollCall(tournament(), channel);
@@ -551,4 +551,89 @@ test('a tracked tournament\'s crew counts registered server members but not link
   }
   assert.deepEqual(Object.keys(local.crew), ['8', '10']);
   state.links = {};
+});
+
+test('Tournament starting lists everyone entered, server members who entered or tracked players, and skips past its limit', async () => {
+  const now = Math.floor(Date.now() / 1000);
+  state.players = { 1: { userId: 1, playerId: 10, tag: 'Active', slug: 'user/active' } };
+  const entry = (userId) => ({ userId, event: 'Singles', eventSlug: event.slug, entrants: 4 });
+  // the tracked player plus two server members who registered. Visitor entered but isn't in the server
+  const crew = { 8: { userId: 8, slug: 'user/member', tag: 'Member' }, 9: { userId: 9, slug: 'user/second', tag: 'Second' } };
+  const local = () => ({ id: 5, name: 'Local', slug: 'tournament/local', startAt: now + 1800, entries: [1, 8, 9].map(entry), crew, tracked });
+  const participant = (tag, id) => ({ gamerTag: tag, user: { id, slug: `user/${tag.toLowerCase()}`, authorizations: [] } });
+  const asked = [];
+  mockApi(({ query }) => {
+    if (query.includes('participants(query')) {
+      asked.push('participants');
+      return { tournament: { participants: { pageInfo: { totalPages: 1 }, nodes: [
+        participant('Active', 1), participant('Member', 8), participant('Second', 9), participant('Visitor', 20), { gamerTag: 'Added by the TO', user: null },
+      ] } } };
+    }
+    if (query.includes('userEntrant')) {
+      asked.push('entries');
+      const found = Object.fromEntries([1, 8, 9, 20].filter((id) => query.includes(`u${id}:`)).map((id) => [`u${id}`, { id, isDisqualified: false, standing: null }]));
+      return { tournament: { name: 'Local', events: [{ id: 50, name: 'Singles', slug: event.slug, state: 'CREATED', numEntrants: 4, ...found }] } };
+    }
+    return {};
+  });
+  const sent = [];
+  const channel = { send: async (payload) => sent.push(payload) };
+  const names = () => sent.at(-1).embeds[0].data.description;
+
+  // server members who entered is the default: the tracked player and both members, and no extra lookups
+  state.messages = {};
+  const members = local();
+  await tracker.postRollCall(members, channel);
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].embeds[0].data.title, 'Tournament starting · Local');
+  assert.match(names(), /^\*\*The tournament is about to start\.\*\*\n/);
+  assert.match(names(), /Active.*Member.*Second/s);
+  assert.doesNotMatch(names(), /Visitor/);
+  assert.deepEqual(asked, []);
+  assert.equal(members.rollCallPosted, true);
+
+  // tracked players only leaves one, under the 3 it needs, so it waits in case more sign up
+  state.messages = { startingList: 'tracked' };
+  const trackedOnly = local();
+  await tracker.postRollCall(trackedOnly, channel);
+  assert.equal(sent.length, 1);
+  assert.equal(trackedOnly.rollCallPosted, undefined);
+
+  // everyone entered reads the entrant list, then each of their events
+  state.messages = { startingList: 'everyone' };
+  await tracker.postRollCall(local(), channel);
+  assert.equal(sent.length, 2);
+  assert.match(names(), /Active.*Member.*Second.*Visitor/s);
+  assert.deepEqual(asked, ['participants', 'entries']);
+
+  // 4 people past a limit of 3 skips it without asking for their events, until the limit goes up
+  asked.length = 0;
+  state.messages = { startingList: 'everyone', startingMax: 3 };
+  const big = local();
+  const logged = console.log;
+  console.log = () => {};
+  try {
+    await tracker.postRollCall(big, channel);
+  } finally {
+    console.log = logged;
+  }
+  assert.equal(sent.length, 2);
+  assert.equal(big.rollCallPosted, undefined);
+  assert.deepEqual(asked, ['participants']);
+  state.messages.startingMax = 4;
+  await tracker.postRollCall(big, channel);
+  assert.equal(sent.length, 3);
+  assert.equal(big.rollCallPosted, true);
+
+  // the limit counts the server members list the same way
+  state.messages = { startingMax: 3 };
+  await tracker.postRollCall(local(), channel);
+  assert.equal(sent.length, 4);
+  state.messages = { startingMax: 3, startingList: 'everyone' };
+  // at a tournament nobody tracked, the bot only knows the tracked players, so every list is them
+  const untracked = { ...local(), tracked: undefined, crew: undefined };
+  await tracker.postRollCall(untracked, channel);
+  assert.equal(sent.length, 4);
+  assert.equal(untracked.rollCallPosted, undefined);
+  state.messages = {};
 });

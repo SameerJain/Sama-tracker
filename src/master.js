@@ -2,9 +2,9 @@ import crypto from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { ApplicationCommandOptionType as Option, MessageFlags } from 'discord.js';
 import { forGuild, guildLocal, isMultiGuild, postsChannelId, state } from './store.js';
-import { MESSAGE_TYPES, THREAD_MODES, messageSettings } from './message-settings.js';
+import { MESSAGE_TYPES, STARTING_LISTS, THREAD_MODES, messageSettings } from './message-settings.js';
 import { checkDmReminders, checkRegReminders, checkTournaments } from './tracker.js';
-import { commands } from './commands/definitions.js';
+import { COMMAND_GROUPS, commands } from './commands/definitions.js';
 import { handleAutocomplete, handleButton, handleCommand } from './commands/index.js';
 import { inTurn } from './commands/turns.js';
 import { failureMessage } from './commands/shared.js';
@@ -36,7 +36,7 @@ const POSTS = new Set(['matchmaking search', 'reg_warn', ...FUN]);
 // how the page groups the commands, by how their names start. a new command left out of here shows under Other,
 // which the test fails on
 const AREAS = [
-  ['Setup', ['t-o settings', 't-o role', 't-o cleanup', 'status', 'help', 'data', 'socials', 'socials_edit']],
+  ['Setup', ['t-o settings', 'features', 't-o role', 't-o cleanup', 'status', 'help', 'data', 'socials', 'socials_edit']],
   ['Players', ['track', 'link', 'unlink', 'notify']],
   ['Tournaments', ['t-o tournament', 'upcoming', 'bracket', 'stream_link', 'registered', 'reg_warn']],
   ['Stats', ['profile', 'stats', 'recent', 'run', 'progress', 'h2h', 'predict', 'scout', 'doubles', 'characters']],
@@ -137,7 +137,7 @@ export function masterSnapshot(guildId) {
   const data = withGuild(current, readSnapshot);
   return {
     servers: masterServers(), current, multi: isMultiGuild(), commands: COMMANDS, covers: COVERS,
-    switches: MESSAGE_TYPES, threadModes: THREAD_MODES,
+    switches: MESSAGE_TYPES, threadModes: THREAD_MODES, startingLists: STARTING_LISTS, groups: COMMAND_GROUPS,
     ...pickers(client?.guilds.cache.get(current)), ...data,
   };
 }

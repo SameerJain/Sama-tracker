@@ -203,14 +203,15 @@ export function resetResult(posted) {
 }
 
 // streams are the ones on its start.gg page, [{ name, source }]
+// the Tournament starting post, still rollCall in the code. players is whoever /t-o settings starting_list picked
 export function rollCall(tournament, players, streams = []) {
-  const lines = [t`Starts ${timeText(tournament.startAt)}`, locationText(tournament)];
+  const lines = [t('**The tournament is about to start.**'), t`Starts ${timeText(tournament.startAt)}`, locationText(tournament)];
   if (streams.length) lines.push(t`**Streams:** ${streams.map(streamText).join(' · ')}`);
   for (const entries of groupByEvent(tournament, players)) {
     lines.push('', `**${escapeMarkdown(eventTitle(entries[0]))}**`, ...entries.map((entry) => playerLink(entry.player)));
   }
-  return withLines(tournamentEmbed(colors.brand, t('Tournament roll call'), tournament)
-    .setTitle(t`Tournament roll call · ${escapeMarkdown(tournament.name)}`.slice(0, 256)), lines);
+  return withLines(tournamentEmbed(colors.brand, t('Tournament starting'), tournament)
+    .setTitle(t`Tournament starting · ${escapeMarkdown(tournament.name)}`.slice(0, 256)), lines);
 }
 
 // a big picture so a reminder stands out: the banner with the logo beside it, or the logo alone

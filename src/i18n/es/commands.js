@@ -358,4 +358,5 @@ export default {
   'No start.gg found for that member. Use `/track add` with their profile link, or ask them to `/link` it first.': 'No encontré el start.gg de ese miembro. Usa `/track add` con el enlace a su perfil, o pídele que use `/link` primero.',
   'That doesn\'t look like a picture. Pick an image file.': 'Eso no parece una foto. Elige un archivo de imagen.',
   'Ask something, or add a picture.': 'Pregunta algo o agrega una foto.',
+  'That\'s turned off in this server (**{0}**). A TO can turn it back on with `/features`.': 'Eso está apagado en este servidor (**{0}**). Un TO puede volver a activarlo con `/features`.',
 };

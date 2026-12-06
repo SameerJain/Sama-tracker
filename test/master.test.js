@@ -528,6 +528,27 @@ test('automatic posts flip as switches that run /t-o settings', async () => {
   assert.equal(state.messages.bills, true);
 });
 
+test('command groups flip as switches that run /features, and the overview shows the Tournament starting list', async () => {
+  const { $ } = page();
+  await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
+  assert.match($('view').innerHTML, /<dt>Tournament starting<\/dt><dd>Server members who entered, skipped past 32 people/);
+  assert.match($('view').innerHTML, /Command groups[\s\S]*<code>\/64<\/code>[\s\S]*H2H with me/);
+  const fun = $('view').querySelector('[data-group-switch="fun"]');
+  assert.equal(fun.getAttribute('aria-label'), 'Fun commands');
+  assert.equal(fun.checked, true);
+  fun.checked = false;
+  fun.dispatch('change');
+  await until(() => /^Ran \/features/.test($('msg').textContent));
+  assert.deepEqual(state.messages.commandsOff, ['fun']);
+  assert.equal($('view').querySelector('[data-group-switch="fun"]').checked, false);
+  $('msg').textContent = '';
+  const back = $('view').querySelector('[data-group-switch="fun"]');
+  back.checked = true;
+  back.dispatch('change');
+  await until(() => /^Ran \/features/.test($('msg').textContent));
+  assert.deepEqual(state.messages.commandsOff, []);
+});
+
 test('the overview names every server in a multi-server build', async () => {
   process.env.MULTI_GUILD = 'true';
   client.guilds.cache.set('g2', { id: 'g2', name: 'Rochester', channels: { cache: new Map() }, roles: { cache: new Map() } });

@@ -1,6 +1,8 @@
 import { ApplicationCommandOptionType as Option, ApplicationCommandType, ChannelType, InteractionContextType, PermissionFlagsBits } from 'discord.js';
 import * as startgg from '../startgg.js';
-import { MESSAGE_TYPES, THREAD_MODES, WEEKDAYS } from '../message-settings.js';
+import {
+  MAX_STARTING_MAX, MESSAGE_TYPES, MIN_STARTING_MAX, STARTING_LISTS, THREAD_MODES, WEEKDAYS,
+} from '../message-settings.js';
 import { isMultiGuild } from '../store.js';
 import { funCommands } from '../fun/index.js';
 
@@ -49,6 +51,21 @@ const TOURNAMENT_KINDS = ['sets', 'streams', 'calls', 'next', 'top8', 'registrat
 const MEMBER_H2H = 'H2H with me';
 const MEMBER_SCOUT = 'Scout them';
 
+// groups of commands a server can turn off with /features, by their top-level names, so a big server can run
+// a lean bot and a small one everything. setup, tracking, tournaments and pings always stay on, since the
+// automatic posts need them. a group that's off answers privately that it's off, buttons included
+const COMMAND_GROUPS = {
+  fun: { label: 'Fun commands', commands: [...Object.values(funCommands).map((fun) => fun.name).filter((name) => name !== 'bills'), 'view_pfp'] },
+  bills: { label: 'Bills', commands: ['bills'] },
+  samai: { label: 'sam.ai', commands: ['samai'] },
+  matchmaking: { label: 'Matchmaking', commands: ['matchmaking'] },
+  slippi: { label: 'Slippi commands', commands: ['slippi'] },
+  stats: { label: 'Stat lookups', commands: ['stats', 'recent', 'run', 'progress', 'h2h', 'predict', 'scout', 'doubles', 'characters', 'profile', MEMBER_H2H, MEMBER_SCOUT] },
+};
+
+// the group a command is in, by its top-level name like interaction.commandName, or null for one that's always on
+const groupOf = (name) => Object.keys(COMMAND_GROUPS).find((group) => COMMAND_GROUPS[group].commands.includes(name)) ?? null;
+
 // a role per game that people give themselves and anyone can ping, keyed by the game option's value.
 // role is the name it gets made with
 const MATCHMAKING = {
@@ -89,6 +106,14 @@ const SETTINGS_OPTIONS = [
   {
     type: Option.String, name: 'threads', description: 'Where set results, stream alerts, match calls and next opponents go: the channel or a thread',
     choices: Object.entries(THREAD_MODES).map(([value, name]) => ({ name, value })),
+  },
+  {
+    type: Option.String, name: 'starting_list', description: 'Who Tournament starting posts list at a tracked tournament',
+    choices: Object.entries(STARTING_LISTS).map(([value, name]) => ({ name, value })),
+  },
+  {
+    type: Option.Integer, name: 'starting_max', description: 'Skip a Tournament starting post past this many people, 3 to 100',
+    min_value: MIN_STARTING_MAX, max_value: MAX_STARTING_MAX,
   },
   { type: Option.Integer, name: 'event_length', description: 'Discord event hours when start.gg has no end time, 2 to 12', min_value: 2, max_value: 12 },
   { type: Option.Integer, name: 'day', description: 'Weekly recap day', choices: WEEKDAYS.map((name, value) => ({ name, value })) },
@@ -254,6 +279,18 @@ const commands = [
         description: 'Automatic posts, recap schedule, language, posts channel and where commands work. TOs only',
         options: SETTINGS_OPTIONS,
       },
+    ],
+  },
+  // its own command, since /t-o is at discord's size limit in spanish
+  {
+    name: 'features',
+    description: 'Which groups of commands are on in this server. Anyone can look, TOs only to change',
+    options: [
+      {
+        type: Option.String, name: 'group', description: 'Which commands',
+        choices: Object.entries(COMMAND_GROUPS).map(([value, { label }]) => ({ name: label, value })),
+      },
+      { type: Option.Boolean, name: 'on', description: 'On or off. Leave out to see them all' },
     ],
   },
   {
@@ -459,4 +496,4 @@ if (isMultiGuild()) {
   for (const command of commands) command.contexts = [InteractionContextType.Guild];
 }
 
-export { commands, PICKABLE_GAMES, MEMBER_H2H, MEMBER_SCOUT, MATCHMAKING, ALL_GAMES };
+export { commands, PICKABLE_GAMES, MEMBER_H2H, MEMBER_SCOUT, MATCHMAKING, ALL_GAMES, COMMAND_GROUPS, groupOf };
