@@ -484,7 +484,7 @@ test('reminders, DMs and roll calls show the venue and address as a map link, or
   const link = '[Gamers Lounge, 123 Main St (rear), Buffalo, NY](https://www.google.com/maps/search/?api=1&query=123%20Main%20St%20%28rear%29%2C%20Buffalo%2C%20NY)';
   assert.equal(location(embeds.startReminder(addressed)), `**Location:** ${link}`);
   assert.equal(location(embeds.regReminder(addressed, soon.registrationClosesAt, false)), `**Location:** ${link}`);
-  assert.equal(embeds.rollCall({ ...addressed, entries: [] }, {})[0].data.description.split('\n')[1], link);
+  assert.equal(embeds.rollCall({ ...addressed, entries: [] }, {})[0].data.description.split('\n')[2], link);
 
   // a venue name with no address goes with the city, and neither leaves the city
   assert.equal(location(embeds.startReminder({ ...soon, venueName: 'Gamers Lounge' })), '**Location:** Gamers Lounge, Buffalo, NY');

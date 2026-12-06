@@ -243,7 +243,7 @@ test('only /notify and the tournament reminders switch decide, not /settings', a
 
   // the server's registration and roll call posts being off doesn't stop anyone's own DMs
   state.tournaments[1].tracked.posts.registration = true;
-  state.messages = { registration: false, rollcall: false };
+  state.messages = { registration: false, starting: false };
   const sent = [];
   await tracker.postDmReminders(dmChannel(sent));
   assert.equal(sent.length, 1);

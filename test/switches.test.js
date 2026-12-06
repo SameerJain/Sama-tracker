@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { MessageFlags } from 'discord.js';
 import test, { after, beforeEach } from 'node:test';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -221,14 +222,15 @@ test('registration off for a tournament stops its 1-hour DMs too', async () => {
 });
 
 // the TO commands
-const { handleCommand } = await import('../src/commands/index.js');
+const { handleButton, handleCommand } = await import('../src/commands/index.js');
+const { cleanState } = await import('../src/store.js');
 const said = (calls) => calls.findLast(([kind]) => kind !== 'defer')[1].content;
 const to = 'to-discord';
-async function run(commandName, user, { group = null, subcommand = null, values = {} } = {}) {
+async function run(commandName, user, { group = null, subcommand = null, values = {}, manage = true } = {}) {
   const calls = [];
   const interaction = {
     calls, commandName, user: { id: user }, member: { id: user, roles: { cache: new Map() } },
-    guild: { id: 'guild' }, memberPermissions: { has: () => true },
+    guild: { id: 'guild' }, memberPermissions: { has: () => manage },
     options: {
       getSubcommandGroup: () => group, getSubcommand: () => subcommand,
       getString: (name) => values[name] ?? null, getBoolean: (name) => values[name] ?? null,
@@ -285,8 +287,8 @@ test('/t-o settings names the tracked tournaments set the other way, and finishe
   assert.match(shown, /\*\*Set results:\*\* off · on for Weekly \\\*2\\\*\n/);
   assert.match(shown, /\*\*Stream alerts:\*\* on · off for Weekly \\\*2\\\*\n/);
   assert.match(shown, /\*\*Match call pings:\*\* on\n/);
-  // only the six a tournament can change get named, so a switch like rollcall never lists one
-  assert.match(shown, /\*\*Tournament roll calls:\*\* on\n/);
+  // only the six a tournament can change get named, so a switch like starting never lists one
+  assert.match(shown, /\*\*Tournament starting posts:\*\* on\n/);
   assert.doesNotMatch(shown, /Done/);
 });
 
@@ -356,4 +358,72 @@ test('an override on for a kind already on gets onAt from the server, or 0', asy
   state.messages = { enabledAt: { calls: 500 } };
   await run('t-o', to, { group: 'tournament', subcommand: 'posts', values: { tournament: 'local', calls: 'on' } });
   assert.equal(state.tournaments[7].tracked.onAt.calls, 500);
+});
+
+test('Tournament starting has its own switch, who it lists and its limit in /t-o settings', async () => {
+  trackedLocal();
+  state.messages = {};
+  const shown = async (values) => (await run('t-o', to, { subcommand: 'settings', values })).filter(([kind]) => kind !== 'defer').map(([, result]) => result.content).join('\n');
+  // server members who entered, and 32 people, until a TO changes them
+  assert.match(await shown({}), /\*\*Tournament starting lists:\*\* Server members who entered, skipped past 32 people/);
+  assert.match(await shown({ starting_list: 'everyone', starting_max: 16 }), /\*\*Tournament starting lists:\*\* Everyone entered, skipped past 16 people/);
+  assert.equal(state.messages.startingList, 'everyone');
+  assert.equal(state.messages.startingMax, 16);
+  assert.match(await shown({ starting_max: 2 }), /can list 3 to 100 people/);
+  assert.match(await shown({ starting_list: 'nobody' }), /Pick everyone entered, server members who entered or tracked players only/);
+  assert.equal(state.messages.startingMax, 16);
+  await shown({ starting: false });
+  assert.equal(state.messages.starting, false);
+  // someone who isn't a TO can look but not change it
+  const denied = said(await run('t-o', 'someone', { subcommand: 'settings', values: { starting_list: 'tracked' }, manage: false }));
+  assert.match(denied, /Only TOs can change server settings/);
+  assert.equal(state.messages.startingList, 'everyone');
+});
+
+test('the roll call switch saved under its old name moves to Tournament starting', () => {
+  const saved = cleanState({ messages: { rollcall: false, enabledAt: { rollcall: 500, sets: 9 } }, guilds: { other: { messages: { rollcall: true } } } });
+  assert.deepEqual(saved.messages, { starting: false, enabledAt: { starting: 500, sets: 9 } });
+  assert.deepEqual(saved.guilds.other.messages, { starting: true });
+});
+
+test('/features turns a group of commands off and on, and anyone can look', async () => {
+  trackedLocal();
+  state.messages = {};
+  const list = said(await run('features', 'someone', { manage: false }));
+  assert.match(list, /\*\*Fun commands:\*\* on · `\/64` `\/melee` `\/brawl` `\/sm4sh` `\/ult` `\/pplus` `\/view_pfp`/);
+  assert.match(list, /\*\*Stat lookups:\*\* on · `\/stats`.* H2H with me Scout them/);
+  assert.match(said(await run('features', 'someone', { values: { group: 'fun', on: false }, manage: false })), /Only TOs can turn commands on or off/);
+  assert.deepEqual(state.messages.commandsOff, undefined);
+
+  assert.match(said(await run('features', to, { values: { group: 'fun', on: false } })), /^Turned off \*\*Fun commands\*\*\.\n\n\*\*Fun commands:\*\* off/);
+  assert.match(said(await run('features', to, { values: { group: 'stats', on: false } })), /\*\*Stat lookups:\*\* off/);
+  assert.deepEqual(state.messages.commandsOff, ['fun', 'stats']);
+  // a group picked without on only shows them, and on needs a group
+  assert.match(said(await run('features', to, { values: { group: 'fun' } })), /\*\*Fun commands:\*\* off/);
+  assert.match(said(await run('features', to, { values: { on: true } })), /Pick a `group` to turn on or off/);
+
+  await run('features', to, { values: { group: 'fun', on: true } });
+  assert.deepEqual(state.messages.commandsOff, ['stats']);
+});
+
+test('a command or button from a group that\'s off answers privately that it\'s off', async () => {
+  trackedLocal();
+  state.messages = { commandsOff: ['fun', 'stats'] };
+  for (const name of ['melee', 'view_pfp', 'stats', 'H2H with me']) {
+    const calls = await run(name, to);
+    assert.equal(calls.length, 1, name);
+    assert.equal(calls[0][1].flags, MessageFlags.Ephemeral, name);
+    assert.match(calls[0][1].content, /That's turned off in this server \(\*\*(Fun commands|Stat lookups)\*\*\)\. A TO can turn it back on with `\/features`\./, name);
+  }
+  // a head to head button on a match call from before stats went off
+  const pressed = [];
+  await handleButton({
+    customId: 'private:h2h:crew:rival::::', user: { id: to }, message: { flags: { has: () => false } },
+    reply: async (result) => pressed.push(result),
+  });
+  assert.match(pressed[0].content, /\(\*\*Stat lookups\*\*\)/);
+  // setup and the groups still on keep working
+  const help = await run('help', to);
+  assert.doesNotMatch(JSON.stringify(help), /turned off/);
+  state.messages = {};
 });

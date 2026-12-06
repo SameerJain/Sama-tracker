@@ -348,6 +348,7 @@ const runs = [
   ['samai', { values: { prompt: '   hi   ' } }, /> hi\\n\\nlucina/],
   ['samai', { values: { prompt: 'x'.repeat(5000) } }, /> x{4000}\\n\\nlucina/],
   ['samai', { values: {} }, /Ask something, or add a picture/],
+  ['features', {}, /\*\*Fun commands:\*\* on · `\/64`/],
 ];
 
 test('every command and subcommand answers without throwing', async () => {
@@ -366,7 +367,7 @@ test('every command and subcommand answers without throwing', async () => {
   };
   state.slippiSkipped = [];
   // checks that commands kick off run in the background, and shouldn't try to post here
-  state.messages = Object.fromEntries(['sets', 'streams', 'calls', 'rollcall', 'results', 'top8', 'registration', 'slippi', 'recap'].map((type) => [type, false]));
+  state.messages = Object.fromEntries(['sets', 'streams', 'calls', 'starting', 'results', 'top8', 'registration', 'slippi', 'recap'].map((type) => [type, false]));
 
   const covered = new Set();
   for (const [name, options = {}, expected] of runs) {

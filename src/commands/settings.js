@@ -3,8 +3,10 @@ import { isMultiGuild, postsChannelId, state, save } from '../store.js';
 import { currentChannel, missingThreadPermissions, secondsNow } from '../tracker.js';
 import { POSTING_PERMISSIONS, setChannel } from '../tracker/shared.js';
 import {
-  MAX_EVENT_LENGTH_HOURS, MESSAGE_TYPES, MIN_EVENT_LENGTH_HOURS, REG_ROLE, SWITCHES, THREAD_MODES, WEEKDAYS, messageSettings, postsOn,
+  MAX_EVENT_LENGTH_HOURS, MAX_STARTING_MAX, MESSAGE_TYPES, MIN_EVENT_LENGTH_HOURS, MIN_STARTING_MAX, REG_ROLE, STARTING_LISTS, SWITCHES, THREAD_MODES,
+  WEEKDAYS, messageSettings, postsOn,
 } from '../message-settings.js';
+import { COMMAND_GROUPS } from './definitions.js';
 import { cantMakeEvents } from '../discord-events.js';
 import { switchFunLanguage } from '../fun/index.js';
 import { count } from '../embeds/shared.js';
@@ -65,6 +67,18 @@ async function configureSettings(interaction) {
       return fail(t`Event length is ${MIN_EVENT_LENGTH_HOURS} to ${MAX_EVENT_LENGTH_HOURS} hours, like 5.`);
     }
     changes.eventLength = eventLength;
+  }
+  const startingList = interaction.options.getString('starting_list');
+  if (startingList !== null) {
+    if (!Object.hasOwn(STARTING_LISTS, startingList)) return fail(t('Pick everyone entered, server members who entered or tracked players only.'));
+    changes.startingList = startingList;
+  }
+  const startingMax = interaction.options.getInteger('starting_max');
+  if (startingMax !== null) {
+    if (!Number.isInteger(startingMax) || startingMax < MIN_STARTING_MAX || startingMax > MAX_STARTING_MAX) {
+      return fail(t`Tournament starting posts can list ${MIN_STARTING_MAX} to ${MAX_STARTING_MAX} people, like 32.`);
+    }
+    changes.startingMax = startingMax;
   }
   const pickedLanguage = interaction.options.getString('language');
   if (pickedLanguage !== null) {
@@ -188,6 +202,7 @@ function settingsLines() {
     if (differ.length) except = settings[key] ? t` · off for ${listOf(differ)}` : t` · on for ${listOf(differ)}`;
     lines.push(t`**${t(label)}:** ${onOff(settings[key])}${except}`);
   }
+  lines.push(t`**Tournament starting lists:** ${t(STARTING_LISTS[settings.startingList])}, skipped past ${settings.startingMax} people`);
   lines.push(t`**Threads:** ${t(THREAD_MODES[settings.threads])}`);
   lines.push(t`**Event length:** ${settings.eventLength} hours`);
   lines.push(t`**Set result colors:** ${onOff(settings.setColors)}`);
@@ -203,6 +218,34 @@ function settingsLines() {
     t('-# `event_length` is how long a Discord event runs when start.gg has no end time. A major or regional with no end time still gets 12 hours.'),
     t('-# Bot replies and automatic posts use the posts channel and its threads. Settings work privately anywhere. Matchmaking can use another channel.'));
   return lines;
+}
+
+// each command group with whether it's on here and the commands in it, for /features
+function commandGroupLines() {
+  const { commandsOff } = messageSettings();
+  return Object.entries(COMMAND_GROUPS).map(([key, { label, commands }]) => {
+    // the Apps menu ones have spaces in their names and no slash
+    const names = commands.map((name) => (name.includes(' ') ? t(name) : `\`/${name}\``)).join(' ');
+    return t`**${t(label)}:** ${commandsOff.includes(key) ? t('off') : t('on')} · ${names}`;
+  });
+}
+
+// /features: which groups of commands are on in this server, and a TO turning one on or off. a group that's
+// off still shows in discord's list, since multi-server commands are shared, and answers privately that it's off
+function commandGroups(interaction) {
+  const group = interaction.options.getString('group');
+  const on = interaction.options.getBoolean('on');
+  const note = t('-# A group that\'s off still shows in Discord\'s command list and answers that it\'s off. Server Settings > Integrations can also hide commands from roles or channels.');
+  if (on === null) return replyEphemeral(interaction, [...commandGroupLines(), note].join('\n'));
+  if (!Object.hasOwn(COMMAND_GROUPS, group ?? '')) return replyEphemeral(interaction, t('Pick a `group` to turn on or off.'));
+  if (!isTO(interaction)) return notTO(interaction, t('turn commands on or off'));
+  const off = new Set(messageSettings().commandsOff);
+  if (on) off.delete(group);
+  else off.add(group);
+  state.messages = { ...state.messages, commandsOff: [...off] };
+  save();
+  const label = `**${t(COMMAND_GROUPS[group].label)}**`;
+  return replyEphemeral(interaction, [on ? t`Turned on ${label}.` : t`Turned off ${label}.`, '', ...commandGroupLines()].join('\n'));
 }
 
 // twitch.tv/name works without the https. null for anything that isn't a web link
@@ -665,4 +708,4 @@ function pinNote(postChannel, me) {
   return has && !has.has(PermissionFlagsBits.PinMessages) ? [t('-# Without Pin Messages there, thread cards don\'t get pinned.')] : [];
 }
 
-export { configureSettings, timezoneChoices, socialsAdd, socialsRemove, trackPosts, notify };
+export { configureSettings, commandGroups, timezoneChoices, socialsAdd, socialsRemove, trackPosts, notify };

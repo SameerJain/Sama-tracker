@@ -211,6 +211,8 @@ export function masterScript(doc, win) {
   const command = (name, label, options = {}, fill = false) => `<button data-${fill ? 'fill' : 'run'}="${esc(name)}"${
     Object.entries(options).map(([key, value]) => ` data-${key}="${esc(value)}"`).join('')}${/^(Remove|Stop)/.test(label) ? ' class="danger"' : ''}>${esc(label)}</button>`;
   const fill = (name, label, options) => command(name, label, options, true);
+  // one switch per command group. flipping it runs /features for that group, on or off
+  const groupSwitch = (key, label, on) => `<label class="flip"><input type="checkbox" role="switch" aria-label="${esc(label)}" data-group-switch="${esc(key)}"${on ? ' checked' : ''}><span aria-hidden="true"></span></label>`;
   const actions = (...buttons) => `<div class="row">${buttons.join('')}</div>`;
   const person = (id) => esc(people.get(id) ?? id);
   const profile = (player) => link(player.slug && `https://www.start.gg/${player.slug}`, esc(player.tag));
@@ -240,10 +242,19 @@ export function masterScript(doc, win) {
       table(['Post', 'On'], switches, '')
       + `<dl><dt>Threads</dt><dd>${esc(s.threadModes[settings.threads])}</dd>`
       + `<dt>Set result colors</dt><dd>${settingSwitch('set_colors', 'Set result colors', settings.setColors)}<small>Green for a win, red for a loss, gold when two of the crew play.</small></dd>`
+      + `<dt>Tournament starting</dt><dd>${esc(s.startingLists[settings.startingList])}, skipped past ${esc(settings.startingMax)} people<small>Who the post an hour before a tracked tournament lists. At other tournaments it lists tracked players.</small></dd>`
       + `<dt>Discord events</dt><dd>${esc(settings.eventLength)} hours long when start.gg has no end time</dd>`
       + `<dt>Weekly recap</dt><dd>${esc(DAYS[settings.recapDay])}s at ${esc(settings.recapTime)}, ${esc(settings.timezone)} time</dd>`
       + `<dt>Language</dt><dd>${settings.language === 'es' ? 'Spanish' : 'English'}</dd></dl>`
       + actions(fill('t-o settings', 'Change settings')));
+
+    const groups = Object.entries(s.groups).map(([key, { label, commands: names }]) => [
+      esc(label),
+      names.map((name) => (name.includes(' ') ? esc(name) : `<code>/${esc(name)}</code>`)).join(' '),
+      groupSwitch(key, label, !settings.commandsOff.includes(key)),
+    ]);
+    html += section('Command groups', 'Whole groups of commands, on or off for this server. A group that\'s off answers that it\'s off. Setup, tracking, tournament and ping commands always stay on.',
+      table(['Group', 'Commands', 'On'], groups, '') + actions(fill('features', 'Change command groups')));
 
     const players = Object.values(s.players);
     html += section(`Tracked players (${players.length})`, 'The bot posts their placements here. Set results and stream alerts are extra posts, turned on per player.',
@@ -325,6 +336,11 @@ export function masterScript(doc, win) {
     await run('t-o settings', { [input.dataset.settingsSwitch]: input.checked });
   }
 
+  // flipping a command group's switch runs /features for that group
+  async function groupFlipped(input) {
+    await run('features', { group: input.dataset.groupSwitch, on: input.checked });
+  }
+
   async function clicked(event) {
     const button = event.target.closest('[data-open],[data-run],[data-fill],[data-check]');
     if (!button) return;
@@ -385,6 +401,8 @@ export function masterScript(doc, win) {
     if (input) flipped(input);
     const setting = event.target.closest('[data-settings-switch]');
     if (setting) settingsFlipped(setting);
+    const group = event.target.closest('[data-group-switch]');
+    if (group) groupFlipped(group);
   };
   $('out').onclick = (event) => {
     const button = event.target.closest('[data-press]');

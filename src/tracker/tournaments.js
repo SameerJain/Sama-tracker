@@ -2,7 +2,7 @@ import * as startgg from '../startgg.js';
 import * as embeds from '../embeds/index.js';
 import { t } from '../i18n.js';
 import { state, save } from '../store.js';
-import { messageEnabled, postsOn } from '../message-settings.js';
+import { messageEnabled, messageSettings, postsOn } from '../message-settings.js';
 import { rememberAccounts, serverMembers } from '../accounts.js';
 import { cantMakeEvents, ensureDiscordEvent } from '../discord-events.js';
 import {
@@ -36,7 +36,7 @@ export async function makeTournamentEvents(guild = currentChannel()?.guild) {
 }
 
 // a tracked tournament's crew is everyone registered who's tracked, or has the discord on their start.gg in this
-// server. the ones who aren't tracked get saved with their tag so the roll call and placements can name them.
+// server. the ones who aren't tracked get saved with their tag so the Tournament starting post and placements can name them.
 // tracked players it finds go in userIds, in case their own upcoming list missed it. a hidden list, or start.gg or
 // discord failing, keeps whoever it had
 export async function refreshCrew(tournament, guild = currentChannel()?.guild) {
@@ -139,27 +139,56 @@ export async function updateTournaments() {
   save();
 }
 
+// who a Tournament starting post lists, by /t-o settings starting_list: the people it names, and their entries for
+// grouping them by event. everyone and members only widen it at a tracked tournament, since that's where the bot
+// reads who's registered. everyone reads the entrant list again, and a bigger list than max is { over } before it
+// asks start.gg for each of their events. a hidden entrant list leaves the server members it already knows
+async function startingList(tournament, { startingList: mode, startingMax: max }) {
+  if (!tournament.tracked || mode === 'tracked') return { players: state.players, entries: tournament.entries };
+  if (mode === 'everyone' && tournament.id) {
+    const participants = (await startgg.getParticipants(tournament.id)).filter((participant) => participant.userId && participant.slug);
+    if (participants.length > max) return { over: participants.length };
+    if (participants.length) {
+      const players = Object.fromEntries(participants.map(({ userId, slug, tag }) => [userId, state.players[userId] ?? { userId, slug, tag }]));
+      const latest = await startgg.getTournament(tournament.id, Object.keys(players));
+      if (latest) return { players, entries: latest.entries };
+    }
+  }
+  return { players: crewOf(tournament), entries: tournament.entries };
+}
+
+// the Tournament starting post, an hour before a tournament with at least 3 people to list. the code still calls
+// it the roll call, which is what it used to be called. more people than /t-o settings starting_max skips it,
+// checked again each time until the start in case some drop out or a TO raises the limit
 export async function postRollCall(tournament, postChannel = currentChannel()) {
   if (tournament.rollCallPosted) return;
 
   const dueAt = tournament.startAt - ROLL_CALL_HOURS_BEFORE * HOUR;
   if (secondsNow() >= tournament.startAt || secondsNow() < dueAt) return;
 
+  const on = messageEnabled('starting', dueAt);
+  const settings = messageSettings();
+  // off still marks it, so turning it on later doesn't post one that came due while it was off
+  const list = on ? await startingList(tournament, settings) : { players: crewOf(tournament), entries: tournament.entries };
   // people, not entries. a late sign-up can still trigger it
-  const entered = new Set(tournament.entries.map((entry) => entry.userId));
-  if (entered.size < ROLL_CALL_MIN_PLAYERS) return;
+  const people = list.over ?? new Set(list.entries.filter((entry) => list.players[entry.userId]).map((entry) => entry.userId)).size;
+  if (people < ROLL_CALL_MIN_PLAYERS) return;
+  if (people > settings.startingMax) {
+    console.log(`skipping the Tournament starting post for ${named(tournament)}: ${people} people is over the ${settings.startingMax} limit`);
+    return;
+  }
 
-  if (messageEnabled('rollcall', dueAt)) {
-    // the streams on its start.gg page, since the roll call is when people start looking for them. failing leaves them out
+  if (on) {
+    // the streams on its start.gg page, since this is when people start looking for them. failing leaves them out
     let streams = [];
     if (tournament.id) {
       try {
         streams = (await startgg.getTournamentStreams([tournament.id])).get(String(tournament.id)) ?? [];
       } catch (err) {
-        console.error(`streams for ${named(tournament)}'s roll call failed:`, err.message);
+        console.error(`streams for ${named(tournament)}'s Tournament starting post failed:`, err.message);
       }
     }
-    await post(embeds.rollCall(tournament, crewOf(tournament), streams), 'rollcall', dueAt, postChannel);
+    await post(embeds.rollCall({ ...tournament, entries: list.entries }, list.players, streams), 'starting', dueAt, postChannel);
   }
   tournament.rollCallPosted = true;
 }
