@@ -1,4 +1,4 @@
-import { PermissionFlagsBits, RESTJSONErrorCodes, ThreadAutoArchiveDuration } from 'discord.js';
+import { MessageType, PermissionFlagsBits, RESTJSONErrorCodes, ThreadAutoArchiveDuration } from 'discord.js';
 import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
 import { messageSettings } from '../message-settings.js';
@@ -39,13 +39,27 @@ export function tournamentPosts(set, postChannel) {
 }
 
 // pinning the starter needs manage messages, but threads work without it so a failed pin just logs
-async function pinThreadCard(card, tournament) {
+async function pinThreadCard(card, tournament, postChannel) {
   try {
     await card.pin();
-    return true;
   } catch (err) {
     console.error(`pinning the thread starter for ${tournament?.name ?? 'a tournament'} failed:`, err.message);
     return false;
+  }
+  await deletePinNotice(card, tournament, postChannel);
+  return true;
+}
+
+// discord posts "Samatracker pinned a message to this channel" under every pin, one per thread, so the bot
+// deletes its own notice right away. the pin stays. one it can't find or delete just logs
+async function deletePinNotice(card, tournament, postChannel) {
+  try {
+    const after = await postChannel.messages.fetch({ after: card.id, limit: 10 });
+    const notice = after.find((message) => message.type === MessageType.ChannelPinnedMessage
+      && message.reference?.messageId === card.id && message.author?.id === postChannel.client.user.id);
+    await notice?.delete();
+  } catch (err) {
+    console.error(`deleting the pin notice for ${tournament?.name ?? 'a tournament'} failed:`, err.message);
   }
 }
 
@@ -106,7 +120,7 @@ async function tournamentThread(event, byEvent, postChannel) {
     at: now,
     channelId: card.channelId ?? postChannel.id,
     messageId: card.id,
-    pinned: await pinThreadCard(card, tournament),
+    pinned: await pinThreadCard(card, tournament, postChannel),
   };
   save();
   return thread;
