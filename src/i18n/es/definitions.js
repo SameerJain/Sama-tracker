@@ -13,6 +13,7 @@ export default {
   'Scout them': 'Estudiar rival',
   Ultimate: 'Ultimate',
   Melee: 'Melee',
+  'All games': 'Todos los juegos',
   // since and venue
   'Only count sets since this date, like 2026-01-01': 'Contar solo los sets desde esta fecha, como 2026-01-01',
   'Only offline or online tournaments, leave out for both': 'Solo torneos presenciales o en línea, déjalo vacío para ambos',

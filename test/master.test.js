@@ -123,6 +123,8 @@ test('the snapshot names the server and offers its text channels, its roles and 
   for (const name of ['t-o settings', 't-o tournament add', 't-o role add', 'track posts', 'notify', 'slippi add', 'socials_edit add', 'matchmaking channel', 'stats', 'link']) assert.ok(names.includes(name), name);
   // every command has an area, so none lands under Other
   for (const entry of snap.commands) assert.notEqual(entry.area, 'Other', entry.name);
+  // the bot's picture isn't a stat
+  assert.equal(snap.commands.find((entry) => entry.name === 'view_pfp').area, 'Fun');
   // a ping or a fun post goes out in the channel for real, and says so
   for (const name of ['reg_warn', 'matchmaking search', 'bills', 'melee']) {
     assert.ok(names.includes(name), name);

@@ -129,10 +129,12 @@ test('the toggle takes a required game first, with an optional duration in hours
   const toggle = subcommand('role');
   const ping = subcommand('search');
   const channel = subcommand('channel');
+  const games = [{ name: 'Ultimate', value: 'ult' }, { name: 'Melee', value: 'melee' }];
   for (const command of [toggle, ping, channel]) {
     assert.equal(command.options[0].name, 'game');
     assert.equal(command.options[0].required, true);
-    assert.deepEqual(command.options[0].choices, [{ name: 'Ultimate', value: 'ult' }, { name: 'Melee', value: 'melee' }]);
+    // only the channel can be set for every game at once
+    assert.deepEqual(command.options[0].choices, command === channel ? [...games, { name: 'All games', value: 'all' }] : games);
   }
   assert.deepEqual(toggle.options.map((option) => option.name), ['game', 'duration']);
   const duration = toggle.options.find((option) => option.name === 'duration');
@@ -479,6 +481,29 @@ test('a TO sets, then clears, a game channel', async () => {
 
   const cleared = await run('matchmaking channel', { guild, member, values: { game: 'melee', clear: true } });
   assert.match(lastText(cleared), /\*\*Melee\*\* searches post wherever the command runs now\./);
+  assert.deepEqual(state.matchmakingChannels, {});
+});
+
+test('game:All puts every game in one channel, shows each, and clears them all', async () => {
+  const lfg = textChannel('lfg');
+  const { guild, member } = toServer(new Map([['lfg', lfg]]));
+  guild.members.me = { id: 'bot' };
+
+  const set = await run('matchmaking channel', { guild, member, values: { game: 'all', channel: { id: 'lfg' } } });
+  assert.match(lastText(set), /\*\*Ultimate and Melee\*\* searches will post in <#lfg>\./);
+  assert.deepEqual(state.matchmakingChannels, { ult: 'lfg', melee: 'lfg' });
+
+  // one game can still go its own way after
+  state.matchmakingChannels.melee = 'lfg-melee';
+  const shown = await run('matchmaking channel', { guild, member, values: { game: 'all' } });
+  assert.equal(lastText(shown), '**Ultimate** searches post in <#lfg>.\n**Melee** searches post in <#lfg-melee>.');
+
+  const cleared = await run('matchmaking channel', { guild, member, values: { game: 'all', clear: true } });
+  assert.match(lastText(cleared), /\*\*Ultimate and Melee\*\* searches post wherever the command runs now\./);
+  assert.deepEqual(state.matchmakingChannels, {});
+
+  const denied = await run('matchmaking channel', { values: { game: 'all', channel: { id: 'lfg' } }, memberPermissions: { has: () => false } });
+  assert.match(lastText(denied), /Only TOs can set matchmaking channels/);
   assert.deepEqual(state.matchmakingChannels, {});
 });
 
