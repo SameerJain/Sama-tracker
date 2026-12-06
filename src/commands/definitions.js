@@ -109,7 +109,7 @@ const commands = [
     name: 'help', description: 'Short command list, verbose:True for the full one with details',
     options: [verboseOption('Every command with the details, instead of the short list')],
   },
-  { name: 'data', description: 'Samatracker and both series data pages' },
+  { name: 'data', description: 'The MNSB and UB Smash data pages' },
   // two commands since one with subcommands can't be run on its own, and permissions are per command
   { name: 'socials', description: 'Streams and social links saved for this server' },
   {

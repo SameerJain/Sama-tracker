@@ -34,8 +34,8 @@ export default {
   '**More**': '**Más**',
   '`/slippi leaderboard` netplay ranks · `/matchmaking role game:` get game pings · `/matchmaking search game:` find games':
     '`/slippi leaderboard` rangos de netplay · `/matchmaking role game:` recibe pings para jugar · `/matchmaking search game:` busca partidas',
-  '`/data` Samatracker and both series data pages · `/t-o settings` what posts here · `/status` uptime and last checks':
-    '`/data` Samatracker y las páginas de datos de ambas series · `/t-o settings` qué se publica aquí · `/status` tiempo encendido y últimas revisiones',
+  '`/data` the MNSB and UB Smash data pages · `/t-o settings` what posts here · `/status` uptime and last checks':
+    '`/data` las páginas de datos de MNSB y UB Smash · `/t-o settings` qué se publica aquí · `/status` tiempo encendido y últimas revisiones',
   '-# `/socials` saved links · `/profile` start.gg profiles · `/view_pfp` my picture · `/samai` ask sam.ai · `/64` `/melee` `/brawl` `/sm4sh` `/ult` `/pplus` `/bills` for fun':
     '-# `/socials` enlaces guardados · `/profile` perfiles de start.gg · `/view_pfp` mi foto · `/samai` pregúntale a sam.ai · `/64` `/melee` `/brawl` `/sm4sh` `/ult` `/pplus` `/bills` para divertirse',
   // the full list
@@ -43,8 +43,8 @@ export default {
   '`/help` this list': '`/help` esta lista',
   '`/status` uptime, when the latest version was deployed, the last start.gg and Slippi checks, and whether start.gg is down':
     '`/status` tiempo encendido, cuándo se publicó la última versión, las últimas revisiones de start.gg y Slippi, y si start.gg está caído',
-  '`/data` links to Samatracker and both series data pages: every tournament\'s attendance, winners, who came to the most nights and characters':
-    '`/data` enlaces a Samatracker y a las páginas de datos de ambas series: asistencia de cada torneo, ganadores, quién vino a más noches y personajes',
+  '`/data` links to the MNSB and UB Smash data pages: every tournament\'s attendance, winners, who came to the most nights and characters':
+    '`/data` enlaces a las páginas de datos de MNSB y UB Smash: asistencia de cada torneo, ganadores, quién vino a más noches y personajes',
   '`/socials` saved streams and social links': '`/socials` streams y redes guardados',
   '`/socials_edit` add or remove those links. Manage Server by default':
     '`/socials_edit` agrega o quita esos enlaces. Por defecto, con Gestionar servidor',
