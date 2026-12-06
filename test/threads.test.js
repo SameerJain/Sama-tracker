@@ -3,7 +3,7 @@ import test, { after, beforeEach } from 'node:test';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { PermissionFlagsBits, RESTJSONErrorCodes } from 'discord.js';
+import { Collection, MessageType, PermissionFlagsBits, RESTJSONErrorCodes } from 'discord.js';
 
 const directory = mkdtempSync(join(tmpdir(), 'sama-threads-'));
 process.env.STATE_DIR = directory;
@@ -23,10 +23,17 @@ let threadCount = 0;
 
 // a text channel that keeps what was sent to it and the threads started on its messages.
 // threads outlive the channel object, like they outlive a restart
-function fakeChannel({ allowed = BOTH, threads = new Map(), pinFails = false } = {}) {
+// each pin leaves discord's "pinned a message to this channel" notice after the card, like discord does
+function fakeChannel({ allowed = BOTH, threads = new Map(), pinFails = false, noticesFail = false } = {}) {
   const channel = {
-    id: 'posts', sent: [], pinned: [], unpinned: [], cards: new Map(), threads: null,
+    id: 'posts', sent: [], pinned: [], unpinned: [], cards: new Map(), threads: null, notices: new Collection(), deletedNotices: [],
     client: { user: { id: 'bot' } },
+    messages: {
+      fetch: async ({ after }) => {
+        if (noticesFail) throw new Error('Missing Access');
+        return channel.notices.filter((notice) => notice.reference.messageId >= after);
+      },
+    },
     permissionsFor: () => ({ has: flag => allowed.some(name => PermissionFlagsBits[name] === flag) }),
     send: async message => {
       channel.sent.push(message);
@@ -35,6 +42,11 @@ function fakeChannel({ allowed = BOTH, threads = new Map(), pinFails = false } =
         pin: async () => {
           if (pinFails) throw new Error('Missing Permissions');
           channel.pinned.push(card.id);
+          const notice = {
+            id: `notice-${card.id}`, type: MessageType.ChannelPinnedMessage, author: { id: 'bot' }, reference: { messageId: card.id },
+            delete: async () => { channel.notices.delete(notice.id); channel.deletedNotices.push(notice.id); },
+          };
+          channel.notices.set(notice.id, notice);
         },
         startThread: async ({ name }) => {
           const thread = { id: `thread-${++threadCount}`, name, sent: [], locked: false };
@@ -288,6 +300,31 @@ test('tournament and event threads pin their channel cards', async () => {
   assert.equal(eventEntry.messageId, 'card-1');
   assert.equal(eventEntry.channelId, 'posts');
   assert.equal(eventEntry.pinned, true);
+});
+
+test('the bot deletes discord\'s notice that it pinned a card, and only its own', async (t) => {
+  const channel = fakeChannel();
+  // a mod pinning the same card, and an ordinary reply to it, stay
+  const kept = (id, more) => ({ id, type: MessageType.ChannelPinnedMessage, author: { id: 'mod' }, reference: { messageId: 'card-1' }, delete: async () => assert.fail(`deleted ${id}`), ...more });
+  channel.notices.set('mod-pin', kept('mod-pin'));
+  channel.notices.set('reply', kept('reply', { type: MessageType.Reply, author: { id: 'bot' } }));
+  sets = [node('a1', now() - 30, tournament('Local'))];
+  await tracker.postNewSets(channel);
+  assert.deepEqual(channel.pinned, ['card-1']);
+  assert.deepEqual(channel.deletedNotices, ['notice-card-1']);
+  assert.deepEqual([...channel.notices.keys()], ['mod-pin', 'reply']);
+
+  // one it can't read just logs, and the card stays pinned
+  const said = [];
+  t.mock.method(console, 'error', (...line) => said.push(line.join(' ')));
+  state.threads = {};
+  state.posted = [];
+  const blind = fakeChannel({ noticesFail: true });
+  sets = [node('a2', now() - 30, tournament('Local'))];
+  await tracker.postNewSets(blind);
+  assert.deepEqual(blind.pinned, ['card-1']);
+  assert.equal(state.threads['tournament/local'].pinned, true);
+  assert.match(said.join('\n'), /deleting the pin notice for Local failed: Missing Access/);
 });
 
 test('a thread still posts when pinning fails', async () => {
