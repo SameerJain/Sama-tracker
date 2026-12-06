@@ -211,8 +211,10 @@ export function masterScript(doc, win) {
   const command = (name, label, options = {}, fill = false) => `<button data-${fill ? 'fill' : 'run'}="${esc(name)}"${
     Object.entries(options).map(([key, value]) => ` data-${key}="${esc(value)}"`).join('')}${/^(Remove|Stop)/.test(label) ? ' class="danger"' : ''}>${esc(label)}</button>`;
   const fill = (name, label, options) => command(name, label, options, true);
-  // one switch per command group. flipping it runs /features for that group, on or off
+  // one switch per command group. flipping it runs /t-o features for that group, on or off
   const groupSwitch = (key, label, on) => `<label class="flip"><input type="checkbox" role="switch" aria-label="${esc(label)}" data-group-switch="${esc(key)}"${on ? ' checked' : ''}><span aria-hidden="true"></span></label>`;
+  // one switch per post /list can narrow. on means only the saved list, and flipping it runs /list settings
+  const listSwitch = (key, label, on) => `<label class="flip"><input type="checkbox" role="switch" aria-label="${esc(label)} only cover the saved list" data-list-switch="${esc(key)}"${on ? ' checked' : ''}><span aria-hidden="true"></span></label>`;
   const actions = (...buttons) => `<div class="row">${buttons.join('')}</div>`;
   const person = (id) => esc(people.get(id) ?? id);
   const profile = (player) => link(player.slug && `https://www.start.gg/${player.slug}`, esc(player.tag));
@@ -238,7 +240,7 @@ export function masterScript(doc, win) {
       + `<dt>Commands</dt><dd>All ${s.covers.slash} slash commands are in the command list, ${s.commands.length} counting each subcommand, with every option they have in Discord. ${
         esc(s.covers.menus.join(' and '))} from right-clicking a member are the same as /h2h and /scout.</dd></dl>`;
 
-    // one row per feature: its commands with their /features switch, and its automatic posts with their
+    // one row per feature: its commands with their /t-o features switch, and its automatic posts with their
     // /t-o auto-posts switches. a post's switch is also the default for every tracked tournament
     const features = s.features.map(({ label, group, posts = [] }) => {
       const names = group ? s.groups[group].commands : [];
@@ -251,7 +253,7 @@ export function masterScript(doc, win) {
     });
     html += section('Features', 'Turn each feature on or off for this server. Commands that are off answer that they\'re off, and automatic posts that are off don\'t go out, at any tournament. Setup, tracking, /t-o and /notify always stay on.',
       table(['Feature', 'Commands', 'Commands on', 'Automatic posts'], features, '')
-      + actions(fill('features', 'Change command groups'), fill('t-o auto-posts', 'Change posts')));
+      + actions(fill('t-o features', 'Change command groups'), fill('t-o auto-posts', 'Change posts')));
 
     html += section('Auto-post settings', 'How the automatic posts look and where they go, from /t-o auto-posts.',
       `<dl><dt>Threads</dt><dd>${esc(s.threadModes[settings.threads])}</dd>`
@@ -318,6 +320,13 @@ export function masterScript(doc, win) {
       + `<dt>TOs seen so far</dt><dd>${s.toRole.members.map(person).join(', ') || mute('None yet')}</dd></dl>`
       + actions(fill('t-o role add', 'Add a TO'), fill('t-o role remove', 'Remove a TO'), fill('t-o role set', 'Use a different role'), command('t-o role list', 'Check who has it')));
 
+    const list = s.savedList;
+    const listed = list.userIds.map((id) => s.players[id]).filter(Boolean).sort((a, b) => a.tag.localeCompare(b.tag));
+    html += section(`${list.name ?? 'Saved list'} (${listed.length})`, 'The saved list: tracked players you pick, for when everyone tracked is too many. Each post switched on here only covers the people on it. The rest cover everyone tracked.',
+      table(['Player', ''], listed.map((player) => [profile(player), command('list remove', 'Remove', { player: player.userId })]), 'Nobody on it yet.')
+      + `<dl>${Object.entries(s.listPosts).map(([kind, label]) => `<dt>${esc(label)}</dt><dd>${listSwitch(kind, label, list.posts.includes(kind))}<small>${list.posts.includes(kind) ? 'Only the saved list' : 'Everyone tracked'}</small></dd>`).join('')}</dl>`
+      + actions(fill('list add', 'Add a player'), fill('list settings', 'Rename it')));
+
     const watchlist = Object.values(s.slippi);
     html += section(`Slippi watchlist (${watchlist.length})`, 'Melee netplay players. Their rank changes and season wrap-ups get posted.',
       table(['Name', 'Code', 'Rank', 'Whose', ''], watchlist.map((entry) => [
@@ -365,9 +374,14 @@ export function masterScript(doc, win) {
     await run('t-o auto-posts', { [input.dataset.settingsSwitch]: input.checked });
   }
 
-  // flipping a command group's switch runs /features for that group
+  // flipping a post's saved list switch runs /list settings for that one post
+  async function listFlipped(input) {
+    await run('list settings', { [input.dataset.listSwitch]: input.checked ? 'list' : 'everyone' });
+  }
+
+  // flipping a command group's switch runs /t-o features for that group
   async function groupFlipped(input) {
-    await run('features', { group: input.dataset.groupSwitch, on: input.checked });
+    await run('t-o features', { group: input.dataset.groupSwitch, on: input.checked });
   }
 
   async function clicked(event) {
@@ -432,6 +446,8 @@ export function masterScript(doc, win) {
     if (setting) settingsFlipped(setting);
     const group = event.target.closest('[data-group-switch]');
     if (group) groupFlipped(group);
+    const listed = event.target.closest('[data-list-switch]');
+    if (listed) listFlipped(listed);
   };
   $('out').onclick = (event) => {
     const button = event.target.closest('[data-press]');

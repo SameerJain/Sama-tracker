@@ -2,7 +2,7 @@ import * as startgg from '../startgg.js';
 import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
 import { periodSummary, weeklyPeriod } from '../reports.js';
-import { messageEnabled, messageSettings } from '../message-settings.js';
+import { messageEnabled, messageSettings, playersFor } from '../message-settings.js';
 import { currentChannel, secondsNow } from './shared.js';
 
 export async function postWeeklyRecap(postChannel = currentChannel(), now = secondsNow()) {
@@ -13,7 +13,8 @@ export async function postWeeklyRecap(postChannel = currentChannel(), now = seco
   // built once and saved, so a restart partway through sends the rest instead of starting over
   if (state.weeklyRecap?.until !== period.until) {
     const crew = [];
-    const players = Object.values(state.players);
+    // everyone tracked, or only the saved list when /list narrows the recap to it
+    const players = Object.values(playersFor('recap'));
     // most of a big tracked list didn't play that week, and one request rules out 50 of them
     const played = await startgg.getActivePlayers(players.map((player) => player.playerId), period.since);
     for (const player of players) {

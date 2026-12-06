@@ -6,7 +6,8 @@ import { forGuild, guildLocal, isMultiGuild, postsChannelId, state } from '../st
 import { deployedAt, health } from '../tracker.js';
 import { funCommands, post } from '../fun/index.js';
 import { verifiedCaller } from '../accounts.js';
-import { askSamAi } from '../samai.js';
+import { askSamAi, SAM_AI } from '../samai.js';
+import { listAdd, listRemove, listSettings, listShow } from './list.js';
 import { trackAdd, trackRemove, trackCleanup, link, unlink, profile, upcoming, recent, run } from './players.js';
 import {
   progress, scout, headToHead, stats, doubles, characters, predict, memberHeadToHead, memberScout, reports, NOT_LINKED,
@@ -44,7 +45,7 @@ export async function clearLeftoverCommands(managers) {
 }
 
 // these change what gets posted, so only tracked players can be picked. the rest are lookups, where linked people can be too
-const TRACKED_ONLY = ['track remove', 'track posts', 'notify'];
+const TRACKED_ONLY = ['track remove', 'track posts', 'notify', 'list add', 'list remove'];
 // all means everyone tracked
 const TAKES_ALL = ['upcoming', 'recent', 'track posts', 'notify'];
 // the stat commands, whose player boxes also take a start.gg profile link or ID for anyone, tracked or not
@@ -72,7 +73,11 @@ function inGuild(interaction, run) {
 const handlers = new Map([
   ['help', (interaction) => sendEmbeds(interaction, embeds.help(flag(interaction, 'verbose')))],
   ['t-o auto-posts', configureSettings],
-  ['features', commandGroups],
+  ['t-o features', commandGroups],
+  ['list show', listShow],
+  ['list add', listAdd],
+  ['list remove', listRemove],
+  ['list settings', listSettings],
   ['data', (interaction) => sendEmbeds(interaction, embeds.dataPages())],
   ['socials', (interaction) => sendEmbeds(interaction, embeds.socials(state.socials))],
   ['socials_edit add', socialsAdd],
@@ -125,9 +130,9 @@ const handlers = new Map([
 ]);
 
 // every public reply stays in the posts channel or its threads. settings stay reachable for setup,
-// and matchmaking has its own channel choice
+// matchmaking has its own channel choice, and /list only ever answers privately
 function wrongChannel(interaction) {
-  if (['matchmaking', 'features'].includes(interaction.commandName) || (interaction.commandName === 't-o' && commandName(interaction) === 't-o auto-posts')) return null;
+  if (['matchmaking', 'list'].includes(interaction.commandName) || (interaction.commandName === 't-o' && ['t-o auto-posts', 't-o features'].includes(commandName(interaction)))) return null;
   const channelId = postsChannelId();
   // partial interactions in tests have no channel; real server interactions always do
   if (!interaction.channelId) return null;
@@ -138,11 +143,11 @@ function wrongChannel(interaction) {
     : t('A TO needs to pick the bot channel with `/t-o auto-posts channel:` first.');
 }
 
-// a command whose group /features turned off in this server says so privately, by its top-level name
+// a command whose group /t-o features turned off in this server says so privately, by its top-level name
 function turnedOff(name) {
   const group = groupOf(name);
   if (!group || commandsOn(group)) return null;
-  return t`That's turned off in this server (**${t(COMMAND_GROUPS[group].label)}**). A TO can turn it back on with \`/features\`.`;
+  return t`That's turned off in this server (**${t(COMMAND_GROUPS[group].label)}**). A TO can turn it back on with \`/t-o features\`.`;
 }
 
 export async function handleCommand(interaction) {
@@ -449,6 +454,8 @@ function status(interaction) {
 }
 
 async function samAi(interaction) {
+  // just the site, so nothing typed goes to sam.ai
+  if (flag(interaction, 'link')) return replyEphemeral(interaction, t`Talk to sam.ai here: ${SAM_AI}`);
   const prompt = (interaction.options.getString('prompt') ?? '').trim().slice(0, 4000);
   const image = interaction.options.getAttachment?.('image') ?? null;
   // a discord attachment that isn't a picture can't go to sam.ai, which only takes images

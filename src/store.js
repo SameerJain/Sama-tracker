@@ -78,6 +78,8 @@ export const isMultiGuild = () => process.env.MULTI_GUILD === 'true';
 // { eventId, slug, startAt, synced, gone }. synced is start.gg's side as of the last sync, null until one ran, and gone
 // means a mod deleted it, it started or start.gg deleted the tournament, so it's left alone.
 // deployNotice is { id } for the latest deployment successfully announced in this server, so missed updates retry.
+// savedList is the /list a TO keeps: { name, userIds, posts }, userIds being tracked players' start.gg user ids and
+// posts the kinds from LIST_POSTS that only cover them. someone untracked stays in userIds but doesn't count.
 //
 // and once per bot, in GLOBAL_KEYS below:
 //
@@ -101,6 +103,7 @@ const emptyGuild = {
   threads: {}, recentPicks: {}, buttons: [], resultPosts: [], callPosts: [], streamPinged: [], regWarned: [], billsPosted: [],
   nextPings: [], nextPosted: [], nextPosts: [],
   matchmaking: {}, matchmakingChannels: {}, matchmakingExpiry: {}, discordEvents: {},
+  savedList: { name: null, userIds: [], posts: [] },
 };
 
 // the root also keeps a copy of every guild key so old state files and tests keep working, and live servers

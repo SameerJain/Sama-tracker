@@ -1,7 +1,7 @@
 import * as startgg from '../startgg.js';
 import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
-import { postsOn, setResultColors } from '../message-settings.js';
+import { postsOn, resultColors, setCounts } from '../message-settings.js';
 import { MAJOR_UPSET, scoreText, upsetFactor } from '../embeds/shared.js';
 import {
   currentChannel, secondsNow, health, post, postRefs, editPost, named, trackedLive, trackedFor, eventsOf, resultsOn, CATCH_UP_HOURS,
@@ -94,10 +94,11 @@ export async function postNewSets(postChannel = currentChannel()) {
       // every set at a tracked tournament. otherwise one finished before /track posts turned results on for
       // everyone tracked in it stays out of the channel. it still counts as posted so the next check doesn't look at it again
       const resultsWereOn = set.sides.some((side) => side.playerIds.some((id) => set.completedAt >= (showingSince.get(id) ?? Infinity)));
-      if ((covered.has(set.id) || resultsWereOn) && postsOn('sets', trackedFor(set), set.completedAt)) {
+      // narrowed by /list, a set with nobody from the list in it still counts as posted, so it isn't looked at again
+      if ((covered.has(set.id) || resultsWereOn) && setCounts('sets', set) && postsOn('sets', trackedFor(set), set.completedAt)) {
         // no head to head button, the set's over
         try {
-          const card = embeds.setResult(set, state.players, { setColors: setResultColors() });
+          const card = embeds.setResult(set, state.players, resultColors());
           watchResult(await tournamentPosts(set, postChannel).send({ embeds: embeds.withImage([card]) }), set);
         } catch (err) {
           // one bad send skips this set for now but still posts the rest
@@ -161,7 +162,7 @@ export async function fixCorrectedResults(postChannel = currentChannel()) {
         const set = sets.get(each.setId);
         // reset again between the two requests, the next check sorts it out
         if (set?.state !== 3) continue;
-        const card = embeds.correctedResult(set, state.players, { setColors: setResultColors() });
+        const card = embeds.correctedResult(set, state.players, resultColors());
         kept = await editPost(postChannel, each, { embeds: embeds.withImage([card]) });
         Object.assign(each, { outcome: startgg.outcomeOf(set), reset: false });
       } else if (outcomes.get(each.setId)?.state !== 3 && !each.reset) {

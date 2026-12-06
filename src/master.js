@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { ApplicationCommandOptionType as Option, MessageFlags } from 'discord.js';
 import { forGuild, guildLocal, isMultiGuild, postsChannelId, state } from './store.js';
-import { MESSAGE_TYPES, STARTING_LISTS, SWITCH_ABOUT, THREAD_MODES, TOURNAMENT_POSTS, messageSettings } from './message-settings.js';
+import { LIST_POSTS, MESSAGE_TYPES, STARTING_LISTS, SWITCH_ABOUT, THREAD_MODES, TOURNAMENT_POSTS, messageSettings, savedList } from './message-settings.js';
 import { checkDmReminders, checkRegReminders, checkTournaments } from './tracker.js';
 import { COMMAND_GROUPS, commands } from './commands/definitions.js';
 import { handleAutocomplete, handleButton, handleCommand } from './commands/index.js';
@@ -33,7 +33,7 @@ const FUN = Object.values(funCommands).map((fun) => fun.name);
 // so the page posts them in the bot channel for real, where every other command's answer stays on the page
 const POSTS = new Set(['matchmaking search', 'reg_warn', ...FUN]);
 
-// every feature the bot has, in the order they're usually listed, each with its /features command group and its
+// every feature the bot has, in the order they're usually listed, each with its /t-o features command group and its
 // /t-o auto-posts automatic posts, so one row on the page turns a whole feature on or off. every group and every
 // post switch is in here once, which the test checks
 const FEATURES = [
@@ -59,8 +59,8 @@ const FEATURES = [
 // how the page groups the commands, by how their names start. a new command left out of here shows under Other,
 // which the test fails on
 const AREAS = [
-  ['Setup', ['t-o auto-posts', 'features', 't-o role', 't-o cleanup', 'status', 'help', 'data', 'socials', 'socials_edit']],
-  ['Players', ['track', 'link', 'unlink', 'notify']],
+  ['Setup', ['t-o auto-posts', 't-o features', 't-o role', 't-o cleanup', 'status', 'help', 'data', 'socials', 'socials_edit']],
+  ['Players', ['track', 'list', 'link', 'unlink', 'notify']],
   ['Tournaments', ['t-o tournament', 'upcoming', 'bracket', 'stream_link', 'who-registered', 'reg_warn']],
   ['Stats', ['profile', 'stats', 'recent', 'run', 'progress', 'h2h', 'predict', 'scout', 'doubles', 'characters']],
   ['Slippi', ['slippi']],
@@ -96,6 +96,7 @@ function readSnapshot() {
     players: state.players,
     links: state.links,
     slippi: state.slippi,
+    savedList: savedList(),
     tournaments: state.tournaments,
     pings: {
       calls: state.callPings,
@@ -161,7 +162,7 @@ export function masterSnapshot(guildId) {
   return {
     servers: masterServers(), current, multi: isMultiGuild(), commands: COMMANDS, covers: COVERS,
     switches: MESSAGE_TYPES, threadModes: THREAD_MODES, startingLists: STARTING_LISTS, groups: COMMAND_GROUPS, features: FEATURES,
-    tournamentKinds: TOURNAMENT_POSTS, about: SWITCH_ABOUT,
+    tournamentKinds: TOURNAMENT_POSTS, about: SWITCH_ABOUT, listPosts: LIST_POSTS,
     ...pickers(client?.guilds.cache.get(current)), ...data,
   };
 }

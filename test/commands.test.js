@@ -306,6 +306,14 @@ const runs = [
   // ['track', { subcommand: 'posts', values: { player: 'all', sets: 'off' }, press: 'Turn off' }, /Turn set results off for all 2 tracked players\?.*"update",\{"content":"Set results off for everyone\."/],
   // everyone tracked has their discord in the fake server
   ['t-o', { subcommand: 'cleanup' }, /Everyone tracked has their start\.gg Discord in this server/],
+  ['list', { subcommand: 'show' }, /Saved list\*\* · 0 players.*Nobody on it yet.*No posts are narrowed to it yet/],
+  ['list', { subcommand: 'add', values: { player: '1' } }, /Put Crew on the list\..*Saved list\*\* · 1 player\\nCrew/],
+  ['list', { subcommand: 'add', values: { player: '1' } }, /Crew is already on the list\./],
+  ['list', { subcommand: 'settings', values: { name: 'Buffalo', streams: 'list', recap: 'list' } }, /Saved\..*\*\*Buffalo\*\* · 1 player.*Only covers the list:\*\* Stream alerts, Weekly recap.*Every other post covers everyone tracked/],
+  ['list', { subcommand: 'settings' }, /\*\*Buffalo\*\* · 1 player/],
+  ['list', { subcommand: 'remove', values: { player: '1' } }, /Took Crew off the list\..*Nobody on it yet.*won't go out until someone is/],
+  ['list', { subcommand: 'remove', values: { player: '1' } }, /Crew isn't on the list\./],
+  ['list', { subcommand: 'settings', values: { streams: 'everyone', recap: 'everyone' } }, /Saved\..*No posts are narrowed to it yet/],
   ['notify', {}, /Your pings.*Match calls:\*\* off.*Registration DMs:\*\* off.*Start DMs:\*\* off/],
   ['notify', { values: { calls: 'on' } }, /pinged when your match is called.*Match calls are off in `\/t-o auto-posts`/],
   ['notify', { values: { next: 'on' } }, /pinged when your next opponent is set/],
@@ -360,7 +368,8 @@ const runs = [
   ['samai', { values: { prompt: '   hi   ' } }, /> hi\\n\\nlucina/],
   ['samai', { values: { prompt: 'x'.repeat(5000) } }, /> x{4000}\\n\\nlucina/],
   ['samai', { values: {} }, /Ask something, or add a picture/],
-  ['features', {}, /\*\*Fun commands:\*\* on · `\/64`/],
+  ['samai', { values: { prompt: 'whats your main', link: true } }, /Talk to sam\.ai here: https:\/\/sam-ai-olive\.vercel\.app/],
+  ['t-o', { subcommand: 'features' }, /\*\*Fun commands:\*\* on · `\/64`/],
 ];
 
 test('every command and subcommand answers without throwing', async () => {
@@ -378,6 +387,7 @@ test('every command and subcommand answers without throwing', async () => {
     },
   };
   state.slippiSkipped = [];
+  state.savedList = { name: null, userIds: [], posts: [] };
   // checks that commands kick off run in the background, and shouldn't try to post here
   state.messages = Object.fromEntries(['sets', 'streams', 'calls', 'starting', 'placements', 'top8', 'registration', 'slippi', 'recap'].map((type) => [type, false]));
 

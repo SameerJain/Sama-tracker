@@ -2,13 +2,13 @@ import * as startgg from '../startgg.js';
 import * as embeds from '../embeds/index.js';
 import { t } from '../i18n.js';
 import { state, save } from '../store.js';
-import { BIG_EVENT_ATTENDEES, messageEnabled, messageSettings, postsOn } from '../message-settings.js';
+import { BIG_EVENT_ATTENDEES, listOnly, messageEnabled, messageSettings, playersFor, postsOn } from '../message-settings.js';
 import { rememberAccounts, serverMembers } from '../accounts.js';
 import { cantMakeEvents, ensureDiscordEvent } from '../discord-events.js';
 import {
   currentChannel, secondsNow, health, post, postRefs, editPost, posting, named, crewOf, crewIds, endTime, overAt, eventsOf, shouldForgetTournament, trackTournament,
   ROLL_CALL_MIN_PLAYERS, ROLL_CALL_HOURS_BEFORE, RESULTS_WAIT_HOURS, FULLY_REPORTED_WAIT_HOURS, TOP8_RETRY_HOURS, FAR_OFF_CHECK_HOURS,
-  PROJECTED_KEPT_DAYS, HOUR, DAY,
+  PROJECTED_KEPT_DAYS, RUNS_LATE_HOURS, HOUR, DAY,
 } from './shared.js';
 import { unpinFinishedThreads, unpinTournamentThread } from './threads.js';
 
@@ -155,6 +155,7 @@ export async function updateTournaments() {
     }
   }
 
+  await updateStartingStreams().catch((err) => console.error('updating Tournament starting streams failed:', err.message));
   await unpinFinishedThreads().catch((err) => console.error('unpinning finished tournament threads failed:', err.message));
   health.tournamentCheck = secondsNow();
   save();
@@ -209,15 +210,45 @@ export async function postRollCall(tournament, postChannel = currentChannel()) {
         console.error(`streams for ${named(tournament)}'s Tournament starting post failed:`, err.message);
       }
     }
-    await post(embeds.rollCall({ ...tournament, entries: list.entries }, list.players, streams), 'starting', dueAt, postChannel);
+    const sent = await post(embeds.rollCall({ ...tournament, entries: list.entries }, list.players, streams), 'starting', dueAt, postChannel);
+    // the streams line is on the first message, kept up by updateStartingStreams
+    const [ref] = postRefs(sent);
+    if (ref && tournament.id) tournament.startingPost = { ref, streams };
   }
   tournament.rollCallPosted = true;
+}
+
+// a stream a TO adds, swaps or takes off start.gg after the Tournament starting post went out gets edited into
+// it, until the tournament's over. one start.gg request for all of them. a deleted post stops being kept up
+export async function updateStartingStreams(postChannel = currentChannel()) {
+  const now = secondsNow();
+  const due = Object.values(state.tournaments)
+    .filter((tournament) => tournament.startingPost && !tournament.resultsPosted && now <= endTime(tournament) + RUNS_LATE_HOURS * HOUR);
+  if (!due.length) return;
+  const latest = await startgg.getTournamentStreams(due.map((tournament) => tournament.id));
+  for (const tournament of due) {
+    const streams = latest.get(String(tournament.id)) ?? [];
+    const saved = tournament.startingPost;
+    if (JSON.stringify(streams) === JSON.stringify(saved.streams)) continue;
+    const edited = await editPost(postChannel, saved.ref, (message) => ({ embeds: [embeds.withStreams(message.embeds[0], streams), ...message.embeds.slice(1)] }));
+    if (edited) saved.streams = streams;
+    else delete tournament.startingPost;
+    save();
+  }
+}
+
+// the placement cards. narrowed by /list, only the people on it and their upsets, so the rest of the crew is left out
+function placementCards(tournament, entries) {
+  if (!listOnly('placements')) return embeds.results({ ...tournament, entries }, crewOf(tournament));
+  const players = playersFor('placements');
+  const notableUpsets = (tournament.notableUpsets ?? []).filter((upset) => players[upset.winnerUserId]);
+  return embeds.results({ ...tournament, entries, notableUpsets }, players);
 }
 
 // the placements, unless results are switched off. the messages that went out, to edit if they were projected
 async function postPlacements(tournament, entries, dueAt, postChannel) {
   if (!messageEnabled('placements', dueAt)) return [];
-  return post(embeds.results({ ...tournament, entries }, crewOf(tournament)), 'placements', dueAt, postChannel);
+  return post(placementCards(tournament, entries), 'placements', dueAt, postChannel);
 }
 
 // a top 8 discord fails on gets marked for verifyTopEight to retry hourly. the messages that went out
@@ -397,7 +428,7 @@ export async function correctPlacements(tournament, postChannel = currentChannel
     const entries = latest?.entries.filter((entry) => entry.started) ?? [];
     if (entries.length && entries.every(placed)) {
       tournament.entries = latest.entries;
-      const final = embeds.results({ ...tournament, entries }, crewOf(tournament));
+      const final = placementCards(tournament, entries);
       await editPosts(postChannel, projected.results, final, 'placements', t('Final placements, the ones above were projected'), tournament);
       projected.results = [];
     }
