@@ -4,7 +4,7 @@ import { AsyncLocalStorage } from 'node:async_hooks';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { MessageFlags } from 'discord.js';
+import { EmbedBuilder, MessageFlags } from 'discord.js';
 
 // every command once against a fake start.gg, so a handler that throws shows up here
 const directory = mkdtempSync(join(tmpdir(), 'sama-commands-'));
@@ -15,7 +15,7 @@ process.env.MULTI_GUILD = 'true';
 delete process.env.ANTHROPIC_API_KEY;
 const { state } = await import('../src/store.js');
 const { commands, handleButton, handleCommand } = await import('../src/commands/index.js');
-const { buttonRow, fullReport } = await import('../src/commands/shared.js');
+const { buttonRow, fullReport, h2hButton, sendEmbeds } = await import('../src/commands/shared.js');
 const startgg = await import('../src/startgg.js');
 startgg.setRequestGap(0);
 const slippi = await import('../src/slippi.js');
@@ -127,9 +127,13 @@ function beforeAnswer(run, what) {
 }
 
 let lastFetch = Date.now();
+// everything the bot asked the internet for, so a test can tell what a repeat press asked again
+const fetched = [];
 globalThis.fetch = async (url, options) => {
   beforeAnswer(runningCommand.getStore(), 'start.gg');
   lastFetch = Date.now();
+  // a start.gg request is its query and variables, so the same one asked twice shows up twice
+  fetched.push(String(url).includes('api.start.gg') ? `start.gg ${options.body}` : String(url));
   if (String(url).includes('commons.wikimedia.org')) return {
     ok: true,
     json: async () => ({ query: { pages: [{
@@ -561,4 +565,52 @@ test('a button about someone only known from a set finds their start.gg by playe
   // a TO can add someone without an account, and there's nobody to look up then
   const missing = await pressed('new:h2h:crew:#31::::');
   assert.match(JSON.stringify(missing.at(-1)), /Couldn't find a start\.gg account for that player/);
+});
+
+test('a crowd pressing the same private Head to head button gets one start.gg lookup between them', async () => {
+  // the opponent isn't tracked, like most of a tracked tournament, so the button only has their player id
+  state.players = { 1: { userId: 1, playerId: 10, tag: 'Crew', slug: 'user/crew', discordId: 'crew-discord', lastCheck: now } };
+  const set = { id: 1, sides: [{ id: 1, playerIds: [10], name: 'Crew' }, { id: 2, playerIds: [20], name: 'Rival' }], event: { videogame: { id: 1386 } } };
+  const message = { embeds: [], components: buttonRow(h2hButton(set, state.players[1], { label: 'Head to head', action: 'private' })) };
+  const before = fetched.length;
+  // five people at once, each answered privately
+  const crowd = Array.from({ length: 5 }, () => press(message, 'Head to head'));
+  await Promise.all(crowd.map((each) => runningCommand.run(each, () => handleButton(each))));
+  const asked = fetched.slice(before);
+  assert.deepEqual(asked, [...new Set(asked)], 'the same start.gg request went out more than once');
+  const answers = crowd.map((each) => {
+    assert.deepEqual(each.calls[0], ['defer', { flags: MessageFlags.Ephemeral }]);
+    return JSON.stringify(each.calls.findLast(([kind]) => kind === 'edit')[1].embeds);
+  });
+  assert.match(answers[0], /Crew/);
+  assert.equal(new Set(answers).size, 1, 'everyone sees the same lookup');
+  // and whoever presses it later in the next 10 minutes asks start.gg nothing at all
+  const later = fetched.length;
+  const late = press(message, 'Head to head');
+  await runningCommand.run(late, () => handleButton(late));
+  assert.deepEqual(fetched.slice(later), []);
+  assert.equal(JSON.stringify(late.calls.findLast(([kind]) => kind === 'edit')[1].embeds), answers[0]);
+});
+
+test('a start.gg picture is downloaded once for every report it\'s on', async () => {
+  const url = 'https://images.start.gg/images/user/1/image-crowd.png';
+  const downloads = [];
+  const real = globalThis.fetch;
+  globalThis.fetch = async (asked) => {
+    downloads.push(String(asked));
+    return { ok: true, headers: { get: (name) => (name === 'content-type' ? 'image/png' : null) }, arrayBuffer: async () => new ArrayBuffer(8) };
+  };
+  try {
+    const sent = [];
+    for (const who of ['first', 'second']) {
+      const card = new EmbedBuilder().setTitle(who).setThumbnail(url);
+      await sendEmbeds({ deferred: true, appPermissions: null, editReply: async (result) => sent.push(result), followUp: async () => {} }, [card]);
+    }
+    assert.deepEqual(downloads, [url]);
+    // each message still names its own upload
+    assert.deepEqual(sent.map((result) => result.files.map((file) => file.name)), [['picture-0.png'], ['picture-0.png']]);
+    assert.deepEqual(sent.map((result) => result.embeds[0].data.thumbnail.url), ['attachment://picture-0.png', 'attachment://picture-0.png']);
+  } finally {
+    globalThis.fetch = real;
+  }
 });

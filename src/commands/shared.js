@@ -10,6 +10,7 @@ import { ApiError } from '../errors.js';
 import { findAccount, linkedElsewhere } from '../accounts.js';
 import { t, count, listOf, language } from '../i18n.js';
 import { MEMBER_H2H, MEMBER_SCOUT } from './definitions.js';
+import { buttonPlayer, keptPromises } from './history.js';
 
 // a slow lookup's reply says how far along start.gg is once there's at least this long left, or this long
 // with a quick answer to show meanwhile. the first check waits for the first pages, since those say how many more there are
@@ -183,12 +184,20 @@ const startggPictures = (card) => PICTURE_SPOTS.map(([get]) => get(card)).filter
 // there, not even the avatar. so a message's start.gg pictures go up with it as files, like character art. one
 // that won't download comes off its card so the avatar can stand in, and one past discord's file limits stays
 // a link. [{ batch, files }] for each message, the caller's files going with the first
+// profile and tournament pictures, by link. the same report asked for again, or a crowd pressing one button
+// for their own private answers, downloads each once. a picture can be a few MB, so only a few are kept
+const PICTURE_CACHE_MINUTES = 10;
+const PICTURE_CACHE_SIZE = 20;
+const pictures = keptPromises(PICTURE_CACHE_MINUTES, PICTURE_CACHE_SIZE);
+const picture = (url) => pictures(url, () => startgg.getImage(url, 'picture', PICTURE_SECONDS * 1000));
+
 async function withPictures(interaction, batches, files) {
   // without Attach Files a message with files fails, so the links are the best there is
   const canUpload = interaction.appPermissions?.has(PermissionFlagsBits.AttachFiles) !== false;
   const urls = canUpload ? [...new Set(batches.flat().flatMap(startggPictures))] : [];
-  // one download each, since the same player's picture can be on every card
-  const downloads = new Map(urls.map((url, i) => [url, startgg.getImage(url, `picture-${i}`, PICTURE_SECONDS * 1000).catch(() => null)]));
+  // one download each, since the same player's picture can be on every card, named for this message
+  const downloads = new Map(urls.map((url, i) => [url, picture(url)
+    .then(({ attachment, name }) => ({ attachment, name: name.replace('picture', `picture-${i}`) }), () => null)]));
   return Promise.all(batches.map(async (batch, i) => {
     const uploads = i ? [] : [...files];
     let bytes = 0;
@@ -294,12 +303,9 @@ function readButton(customId) {
 
 // a player from a button: someone tracked or linked, or anyone start.gg still has
 async function playerBySlug(slug) {
-  const known = Object.values(pickable());
-  if (slug.startsWith('#')) {
-    const playerId = slug.slice(1);
-    return known.find((player) => String(player.playerId) === playerId) ?? startgg.getPlayerById(playerId);
-  }
-  return known.find((player) => player.slug === `user/${slug}`) ?? startgg.getPlayer(slug);
+  const byId = slug.startsWith('#');
+  const known = Object.values(pickable()).find((player) => (byId ? String(player.playerId) === slug.slice(1) : player.slug === `user/${slug}`));
+  return known ?? buttonPlayer(slug);
 }
 
 // about 40 seconds, about 3 minutes

@@ -26,9 +26,27 @@ async function download(res, source) {
   return attachment;
 }
 
+// art doesn't change either, so each character's is downloaded once and shared by every report and post.
+// a failed one gets tried again next time. past the limit the one used longest ago goes
+const ARTS_KEPT = 60;
+const arts = new Map();
+
+export function getCharacterArt(name, videogameId) {
+  const key = `${videogameId}:${name}`;
+  const art = arts.get(key) ?? downloadArt(name, videogameId);
+  // map order is least recently used first
+  arts.delete(key);
+  arts.set(key, art);
+  art.catch(() => {
+    if (arts.get(key) === art) arts.delete(key);
+  });
+  for (const old of [...arts.keys()].slice(0, -ARTS_KEPT)) arts.delete(old);
+  return art;
+}
+
 // start.gg's icon for an ultimate character is its render, older games get a smaller portrait.
 // discord can't always load images.start.gg, so this downloads it to upload with the message
-export async function getCharacterArt(name, videogameId) {
+async function downloadArt(name, videogameId) {
   const url = (await roster(videogameId)).find((character) => character.name === name)?.images?.[0]?.url;
   if (!url) return null;
 

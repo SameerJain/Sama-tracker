@@ -35,3 +35,24 @@ test('one lookup too complex to split, or any other error, comes back as the err
   says('Something else broke');
   await assert.rejects(startgg.getProfiles(['1', '2']), /Something else broke/);
 });
+
+test('character art downloads once and is shared, and one that failed gets tried again', async () => {
+  const asked = [];
+  let down = true;
+  globalThis.fetch = async (url, options) => {
+    if (String(url).includes('api.start.gg')) {
+      return { ok: true, status: 200, json: async () => ({ data: { videogame: { characters: [{ name: 'Fox', images: [{ url: 'https://images.start.gg/fox.png' }] }] } } }) };
+    }
+    asked.push(String(url));
+    if (down) return { ok: false, status: 503 };
+    return { ok: true, headers: { get: () => null }, arrayBuffer: async () => new ArrayBuffer(4) };
+  };
+  await assert.rejects(startgg.getCharacterArt('Fox', 999), /503/);
+  down = false;
+  // the failed one isn't kept, and two at once share the retry
+  const [first, second] = await Promise.all([startgg.getCharacterArt('Fox', 999), startgg.getCharacterArt('Fox', 999)]);
+  assert.equal(first, second);
+  assert.equal(first.name, 'character-999.png');
+  assert.equal(await startgg.getCharacterArt('Fox', 999), first);
+  assert.deepEqual(asked, ['https://images.start.gg/fox.png', 'https://images.start.gg/fox.png']);
+});
