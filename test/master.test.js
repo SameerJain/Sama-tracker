@@ -528,11 +528,20 @@ test('automatic posts flip as switches that run /t-o settings', async () => {
   assert.equal(state.messages.bills, true);
 });
 
+test('the Features list has every command group and every automatic post once', () => {
+  const snap = master.masterSnapshot('guild-1');
+  const groups = snap.features.map((feature) => feature.group).filter(Boolean);
+  const posts = snap.features.flatMap((feature) => feature.posts ?? []);
+  assert.deepEqual([...groups].sort(), Object.keys(snap.groups).sort());
+  assert.deepEqual([...posts].sort(), Object.keys(snap.switches).sort());
+});
+
 test('command groups flip as switches that run /features, and the overview shows the Tournament starting list', async () => {
   const { $ } = page();
   await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
   assert.match($('view').innerHTML, /<dt>Tournament starting<\/dt><dd>Server members who entered, skipped past 32 people/);
-  assert.match($('view').innerHTML, /Command groups[\s\S]*<code>\/64<\/code>[\s\S]*H2H with me/);
+  // one row per feature, in the usual order, with its commands and posts together
+  assert.match($('view').innerHTML, /<h2>Features<\/h2>[\s\S]*Meme posts[\s\S]*<code>\/64<\/code>[\s\S]*sam\.ai[\s\S]*Data pages[\s\S]*<code>\/data<\/code>[\s\S]*Socials[\s\S]*Slippi ranked[\s\S]*data-group-switch="slippi"[\s\S]*data-settings-switch="slippi"[\s\S]*Discord events[\s\S]*No commands[\s\S]*Stat lookups[\s\S]*H2H with me[\s\S]*Set results[\s\S]*Tournament lookups[\s\S]*<code>\/reg_warn<\/code>/);
   const fun = $('view').querySelector('[data-group-switch="fun"]');
   assert.equal(fun.getAttribute('aria-label'), 'Fun commands');
   assert.equal(fun.checked, true);

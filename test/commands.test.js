@@ -338,7 +338,7 @@ const runs = [
   ['t-o', { group: 'role', subcommand: 'add', values: { user: { id: 'someone', bot: false, displayName: 'Someone' } } }, /Someone is a TO now/],
   ['t-o', { group: 'role', subcommand: 'remove', values: { user: { id: 'someone', bot: false, displayName: 'Someone' } } }, /Someone isn't a TO/],
   ['stream_link', {}, /twitch\.tv\/localstream/],
-  ['registered', { values: { tournament: 'start.gg/tournament/soon' } }, /Registered from this server · 1/],
+  ['who-registered', { values: { tournament: 'start.gg/tournament/soon' } }, /Registered from this server · 1/],
   ['reg_warn', { values: { tournament: 'start.gg/tournament/soon', user: { id: 'someone', bot: false, displayName: 'Someone' } } }, /"content":"<@someone>"/],
   ['sm4sh'], ['melee'], ['ult'], ['64'], ['brawl'], ['pplus'], ['bills', {}, /Wikimedia Commons|Imgflip|GIPHY/], ['view_pfp', {}, /pfp\.png/],
   ['samai', { values: { prompt: 'whats your main' } }, /> whats your main\\n\\nlucina, i just press A"/],

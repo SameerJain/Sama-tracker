@@ -49,7 +49,7 @@ const TAKES_ALL = ['upcoming', 'recent', 'track posts', 'notify'];
 const TAKES_LINK = ['stats', 'doubles', 'characters', 'progress', 'run', 'recent', 'upcoming', 'h2h', 'predict', 'scout'];
 // a tournament link, or one the bot already knows. new is the ones /t-o tournament add can still track, tracked the ones it does,
 // event is every tracked one plus the upcoming ones for /t-o tournament event
-const TAKES_TOURNAMENT = { 't-o tournament add': 'new', 't-o tournament remove': 'tracked', 't-o tournament posts': 'tracked', 't-o tournament event': 'event', registered: 'known', reg_warn: 'known' };
+const TAKES_TOURNAMENT = { 't-o tournament add': 'new', 't-o tournament remove': 'tracked', 't-o tournament posts': 'tracked', 't-o tournament event': 'event', 'who-registered': 'known', reg_warn: 'known' };
 
 // "track add", or just the command for the ones without subcommands. a subcommand group would go in the middle
 function commandName(interaction) {
@@ -113,7 +113,7 @@ const handlers = new Map([
   ['t-o tournament list', tournamentList],
   ['bracket', bracket],
   ['stream_link', streamLink],
-  ['registered', registered],
+  ['who-registered', registered],
   ['reg_warn', regWarn],
   ['view_pfp', viewPfp],
   ['samai', samAi],
