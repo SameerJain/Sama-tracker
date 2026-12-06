@@ -5,8 +5,11 @@ import * as embeds from '../embeds/index.js';
 import { state } from '../store.js';
 import { messageEnabled, postsOn, TOURNAMENT_POSTS } from '../message-settings.js';
 
-export const SET_CHECK_MINUTES = 2;
-export const TOURNAMENT_CHECK_MINUTES = 15;
+// tuned for one server, where start.gg's 80 requests a minute have room to spare: sets, stream alerts, match calls
+// and next opponents every 30 seconds, tournaments, reminders, top 8s and placements every 5 minutes. commands
+// still go ahead of these in start.gg's line, and a check that runs long just starts again when it's done
+export const SET_CHECK_SECONDS = 30;
+export const TOURNAMENT_CHECK_MINUTES = 5;
 export const PROFILE_CHECK_HOURS = 24;
 export const ROLL_CALL_HOURS_BEFORE = 1;
 export const ROLL_CALL_MIN_PLAYERS = 3;
@@ -27,7 +30,7 @@ export const HEARTBEAT_SECONDS = 60;
 // some TOs set the end date years out by mistake
 export const MAX_TOURNAMENT_DAYS = 7;
 // tournaments over a day out barely change, so they get looked at less
-export const FAR_OFF_CHECK_HOURS = 6;
+export const FAR_OFF_CHECK_HOURS = 1;
 // untracked tournaments a month past their end are forgotten, so the map can't grow forever
 export const TOURNAMENT_FORGOTTEN_DAYS = 30;
 // discord allows 100 mentions a message, and 2000 chars fits about 80
@@ -44,11 +47,11 @@ export const DM_LOOKAHEAD_HOURS = 2;
 // locals run late, so a tournament still counts as live this long after its end time
 export const RUNS_LATE_HOURS = 6;
 // slippi ranks only change after ranked sets, and its API isn't public, so it gets asked less than start.gg
-export const SLIPPI_CHECK_MINUTES = 30;
+export const SLIPPI_CHECK_MINUTES = 10;
 // one or two games a week, so daily is plenty except near kickoff, when a
 // final can land any minute over about 4 hours
 export const BILLS_BASELINE_HOURS = 24;
-export const BILLS_GAMEDAY_MINUTES = 15;
+export const BILLS_GAMEDAY_MINUTES = 5;
 export const BILLS_PREGAME_HOURS = 1;
 export const BILLS_POSTGAME_HOURS = 8;
 // players with no connect code on start.gg get looked at again this often, in case they play a netplay tournament since
@@ -80,9 +83,8 @@ export const PROJECTED_KEPT_DAYS = 3;
 export const PRUNE_AFTER_DAYS = 6 * 30;
 // the prune only looks at dates, so every two weeks is plenty
 export const PRUNE_CHECK_DAYS = 14;
-// discord events get start.gg's latest time and place this often. TOs rarely move a tournament, and each
-// event costs one request
-export const EVENT_SYNC_MINUTES = 60;
+// discord events get start.gg's latest time and place this often. each event costs one request
+export const EVENT_SYNC_MINUTES = 15;
 
 export const HOUR = 60 * 60;
 export const DAY = 24 * HOUR;

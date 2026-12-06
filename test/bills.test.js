@@ -182,7 +182,7 @@ test('an ESPN outage keeps old posts and shows on health', async () => {
   globalThis.fetch = async () => ({ ok: false, status: 500 });
   try {
     // tried again soon, since a day's wait could skip a whole game
-    assert.equal(await postBillsResults(channel()), 15 * 60 * 1000);
+    assert.equal(await postBillsResults(channel()), 5 * 60 * 1000);
     assert.match(health.billsError, /ESPN returned 500/);
     assert.deepEqual(state.billsPosted, ['1']);
   } finally {
@@ -200,7 +200,7 @@ test('a web page instead of the schedule, or games missing their fields, posts n
   const posts = channel();
   globalThis.fetch = async () => ({ ok: true, json: async () => { throw new SyntaxError('Unexpected token < in JSON'); } });
   try {
-    assert.equal(await postBillsResults(posts), 15 * 60 * 1000);
+    assert.equal(await postBillsResults(posts), 5 * 60 * 1000);
     assert.match(health.billsError, /Unexpected token/);
     scheduled = [
       { id: 'x1' },
@@ -237,10 +237,10 @@ test('a game a day past its kickoff and still not final isn\'t the next one', as
   assert.equal((await bills.getScheduleState(2026, unix + 25 * 60 * 60)).nextDate, unix + 7 * 24 * 60 * 60);
 });
 
-test('game day polls every 15 minutes, otherwise daily', () => {
+test('game day polls every 5 minutes, otherwise daily', () => {
   const day = 24 * 60 * 60;
   const baseline = BILLS_BASELINE_HOURS * 60 * 60 * 1000;
-  const gameday = 15 * 60 * 1000;
+  const gameday = 5 * 60 * 1000;
   const kickoff = 1_000_000;
   assert.equal(billsDelay(null, kickoff), baseline);
   assert.equal(billsDelay(kickoff + 2 * day, kickoff), baseline);
@@ -266,5 +266,5 @@ test('the next check is tight when a game is near and daily otherwise', async ()
   // a game starting in half an hour
   const soon = new Date(Date.now() + 30 * 60 * 1000).toISOString();
   scheduled = [{ ...event({ id: '2', completed: false, billsScore: null, oppScore: null, winner: null }), date: soon }];
-  assert.equal(await postBillsResults(channel()), 15 * 60 * 1000);
+  assert.equal(await postBillsResults(channel()), 5 * 60 * 1000);
 });

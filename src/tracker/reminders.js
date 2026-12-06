@@ -137,7 +137,7 @@ function dmDue(at, now = secondsNow()) {
 }
 
 // whether a DM not sent yet comes due soon, by the saved start and the close time the reg reminders saved.
-// the tournament check refreshes the start every 15 minutes in its last day
+// the tournament check refreshes the start every 5 minutes in its last day
 function dmSoon(tournament, now = secondsNow()) {
   const { startAt } = tournament;
   const deadline = Math.min(tournament.reminder?.deadline ?? startAt, startAt);
