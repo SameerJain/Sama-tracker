@@ -64,8 +64,8 @@ export default {
   '`/upcoming` tracked tournaments, and any other with 3 or more of the crew. `player:` checks one person, live from start.gg when linked but not tracked':
     '`/upcoming` torneos seguidos, y cualquier otro con 3 o más de la crew. `player:` revisa a una persona, en vivo desde start.gg si está vinculada pero no la sigo',
   '`/recent` latest sets': '`/recent` últimos sets',
-  '`/run` your run and next opponent in each bracket, soonest first, with the station and scheduled time when the TO sets them':
-    '`/run` tu recorrido y próximo rival en cada bracket, el más próximo primero, con la estación y la hora programada cuando el TO las pone',
+  '`/run` your run and next opponent in each bracket, soonest first, with the station and scheduled time when the TO sets them. Only you see it, and its head-to-head buttons too':
+    '`/run` tu recorrido y próximo rival en cada bracket, el más próximo primero, con la estación y la hora programada cuando el TO las pone. Solo tú lo ves, y sus botones de cara a cara también',
   '-# New players start with set results and stream alerts off. `player:all` works with posts, upcoming and recent. Leaving `player` out means you':
     '-# Los jugadores nuevos empiezan con los resultados de sets y avisos de stream apagados. `player:all` funciona con posts, upcoming y recent. Dejar `player` vacío significa tú',
   '-# Players with no reported sets in 6 months come off the track list on their own':

@@ -192,7 +192,8 @@ function interaction(commandName, { group = null, subcommand = null, values = {}
       } : null),
     },
     reply: async (result) => { calls.push(['reply', result]); run.replied = true; },
-    deferReply: async () => { calls.push(['defer']); run.deferred = true; },
+    // a private defer keeps its flags, so a test can tell it from a public one
+    deferReply: async (options) => { calls.push(options ? ['defer', options] : ['defer']); run.deferred = true; },
     editReply: async (result) => calls.push(['edit', result]),
     deleteReply: async () => calls.push(['delete']),
     fetchReply: async () => ({ startThread: async () => ({}) }),
@@ -499,6 +500,9 @@ test('every report button answers the way its command would, and the full report
     } else {
       // a new message for the head-to-head, the short report with nothing more to show
       assert.equal(run.calls[0][0], 'defer', what);
+      // /run is private, and so is the head to head from it
+      assert.deepEqual(command.calls[0], ['defer', { flags: MessageFlags.Ephemeral }], `/${name} is public`);
+      assert.deepEqual(run.calls[0], ['defer', { flags: MessageFlags.Ephemeral }], `${what} is public`);
       assert.doesNotMatch(buttons, /Full report/, what);
       assert.doesNotMatch(JSON.stringify(answer), /First played/, what);
     }

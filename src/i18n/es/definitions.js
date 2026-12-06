@@ -126,7 +126,8 @@ export default {
   'Tracked or linked player, instead of a server member': 'Jugador seguido o vinculado, en vez de un miembro del servidor',
   'Upcoming tournaments': 'Próximos torneos',
   'Latest reported sets': 'Últimos sets reportados',
-  'Current tournament run and next opponent': 'Recorrido actual en el torneo y próximo rival',
+  'Current tournament run and next opponent. Only you see it':
+    'Recorrido actual en el torneo y próximo rival. Solo tú lo ves',
   'Last 30 days compared with the previous 30, by game': 'Últimos 30 días comparados con los 30 anteriores, por juego',
   'Streaks, close sets, seeds, upsets, rematches and characters, plus a 6 month trend. Slower': 'Rachas, sets cerrados, seeds, upsets, revanchas y personajes, más 6 meses de tendencia. Lento',
   'Only count Melee sets, placements and characters, plus Slippi rank vs last season': 'Solo sets, posiciones y personajes de Melee, más el rango de Slippi contra la temporada pasada',
