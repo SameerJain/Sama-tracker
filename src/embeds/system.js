@@ -319,7 +319,7 @@ export function help(verbose = false) {
       t('`/t-o cleanup` untrack everyone whose start.gg Discord isn\'t in this server. Asks first. TOs only'),
       t('`/upcoming` tracked tournaments, and any other with 3 or more of the crew. `player:` checks one person, live from start.gg when linked but not tracked'),
       t('`/recent` latest sets'),
-      t('`/run` your run and next opponent in each bracket, soonest first, with the station and scheduled time when the TO sets them'),
+      t('`/run` your run and next opponent in each bracket, soonest first, with the station and scheduled time when the TO sets them. Only you see it, and its head-to-head buttons too'),
       // opt-out off: t('-# New players start with set results and stream alerts off. `player:all` works with posts, upcoming and recent. Leaving `player` out means you'),
       t('-# `player:all` works with upcoming and recent. Leaving `player` out means you'),
       t('-# Players with no reported sets in 6 months come off the track list on their own'),

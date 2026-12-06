@@ -470,8 +470,10 @@ async function fetchPlayer(interaction, input) {
 
 // a stat command's player box: someone picked from the list, whoever ran it when it's left out, or a start.gg profile
 // link or ID for anyone at all, tracked or not. a typed one gets looked up, which waits for the defer, so this defers
-// when it has to. a name that isn't anyone's gets the closest one suggested. null once it answered
-async function statPlayer(interaction, name = 'player') {
+// when it has to, privately for a command whose answer only its runner sees. a name that isn't anyone's gets the
+// closest one suggested. null once it answered
+async function statPlayer(interaction, name = 'player', { ephemeral = false } = {}) {
+  const defer = () => interaction.deferReply(ephemeral ? { flags: MessageFlags.Ephemeral } : {});
   const user = name === 'player' && interaction.options.getUser?.('user');
   if (user) {
     if (interaction.options.getString(name)) {
@@ -482,7 +484,7 @@ async function statPlayer(interaction, name = 'player') {
       await replyEphemeral(interaction, user.bot ? t('Bots don\'t have start.gg accounts.') : t('Pick someone in this server.'));
       return null;
     }
-    if (!interaction.deferred) await interaction.deferReply();
+    if (!interaction.deferred) await defer();
     const account = await findAccount(user.id);
     const player = account && await startgg.getPlayer(account.slug);
     if (!player) await replyEphemeralAfterDefer(interaction, t('No start.gg found for that member. Use `/track add` with their profile link, or ask them to `/link` it first.'));
@@ -500,7 +502,7 @@ async function statPlayer(interaction, name = 'player') {
     await replyEphemeral(interaction, notAPlayer(typed));
     return null;
   }
-  if (!interaction.deferred) await interaction.deferReply();
+  if (!interaction.deferred) await defer();
   return fetchPlayer(interaction, typed);
 }
 

@@ -375,7 +375,7 @@ const commands = [
   },
   { name: 'upcoming', description: 'Upcoming tournaments', options: [playerOption(YOU_OR_ALL, 'player', false), memberOption()] },
   { name: 'recent', description: 'Latest reported sets', options: [playerOption(YOU_OR_ALL, 'player', false), memberOption()] },
-  { name: 'run', description: 'Current tournament run and next opponent', options: [playerOption(YOU, 'player', false), memberOption()] },
+  { name: 'run', description: 'Current tournament run and next opponent. Only you see it', options: [playerOption(YOU, 'player', false), memberOption()] },
   {
     name: 'progress',
     description: 'Last 30 days compared with the previous 30, by game',

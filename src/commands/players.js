@@ -355,14 +355,14 @@ async function recent(interaction) {
   await sendEmbeds(interaction, cards);
 }
 
-// /h2h buttons for the first few different opponents in these sets, named for who it's against. discord fits 5 in a row
+// private /h2h buttons for the first few different opponents in these sets, named for who it's against. discord fits 5 in a row
 function h2hButtons(player, sets) {
   const seen = new Set();
   const buttons = [];
   for (const set of sets) {
     const them = startgg.fromSide(set, player.playerId)?.them;
     const opponent = them && String(them.playerIds[0]);
-    const button = opponent && !seen.has(opponent) && h2hButton(set, player);
+    const button = opponent && !seen.has(opponent) && h2hButton(set, player, { action: 'private' });
     if (!button) continue;
     seen.add(opponent);
     buttons.push(button);
@@ -371,11 +371,12 @@ function h2hButtons(player, sets) {
   return buttonRow(...buttons);
 }
 
+// only whoever ran it sees /run, and its head to head buttons answer just whoever presses them
 async function run(interaction) {
-  const player = await statPlayer(interaction);
+  const player = await statPlayer(interaction, 'player', { ephemeral: true });
   if (!player) return null;
 
-  if (!interaction.deferred) await interaction.deferReply();
+  if (!interaction.deferred) await interaction.deferReply({ flags: MessageFlags.Ephemeral });
   const now = secondsNow();
   // the saved ones too, in case start.gg's upcoming list drops one that's running late
   const [[, upcoming]] = await startgg.getUpcomingTournaments([player.userId]);
