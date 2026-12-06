@@ -8,7 +8,7 @@ import {
 import { syncDiscordEvents } from '../discord-events.js';
 import { checkMatchmakingExpiry } from '../commands/matchmaking.js';
 import {
-  currentChannel, inChannel, setChannel, secondsNow, health, queued, OUTAGE_MINUTES, HEARTBEAT_SECONDS, SET_CHECK_MINUTES, TOURNAMENT_CHECK_MINUTES,
+  currentChannel, inChannel, setChannel, secondsNow, health, queued, OUTAGE_MINUTES, HEARTBEAT_SECONDS, SET_CHECK_SECONDS, TOURNAMENT_CHECK_MINUTES,
   PROFILE_CHECK_HOURS, SLIPPI_CHECK_MINUTES, PRUNE_CHECK_DAYS, PRUNE_AFTER_DAYS, EVENT_SYNC_MINUTES, BILLS_BASELINE_HOURS, CATCH_UP_HOURS, HOUR, DAY,
 } from './shared.js';
 import { updateTournaments } from './tournaments.js';
@@ -203,9 +203,10 @@ function migrateSaved() {
 const lastChecks = () => Object.values(state.players).map((player) => player.lastCheck).filter(Boolean);
 
 // lastCheck only moves while the set check runs, so the oldest one is when the bot went down. the heartbeat
-// knows better when there is one
+// knows better when there is one. a redeploy leaves the set check quiet a minute or two, which isn't downtime
+const QUIET_BEFORE_DOWN_SECONDS = 4 * 60;
 function noteDowntime(oldest, outage, now) {
-  if (oldest < now - 2 * SET_CHECK_MINUTES * 60) {
+  if (oldest < now - QUIET_BEFORE_DOWN_SECONDS) {
     health.downSince = oldest;
     if (oldest < now - CATCH_UP_HOURS * HOUR) health.skippedBefore = now - CATCH_UP_HOURS * HOUR;
   }
@@ -216,7 +217,7 @@ function noteDowntime(oldest, outage, now) {
 function startChecks() {
   const checks = [
     [checkTournaments, TOURNAMENT_CHECK_MINUTES * 60],
-    [checkSets, SET_CHECK_MINUTES * 60],
+    [checkSets, SET_CHECK_SECONDS],
     [checkProfiles, PROFILE_CHECK_HOURS * HOUR],
     [checkRegReminders, TOURNAMENT_CHECK_MINUTES * 60],
     [checkDmReminders, TOURNAMENT_CHECK_MINUTES * 60],
@@ -326,7 +327,7 @@ export function migrateTournamentPosts() {
 }
 
 // /track add saves this. set results and stream alerts start off since everyone with them on goes in a
-// check every 2 minutes. /track posts turns them on. trackedAt is when they were added, so the prune knows
+// check every 30 seconds. /track posts turns them on. trackedAt is when they were added, so the prune knows
 // a player with no sets yet isn't inactive
 export function newTracked(player) {
   return { ...player, lastCheck: secondsNow(), trackedAt: secondsNow(), streamAlerts: false, setResults: false };

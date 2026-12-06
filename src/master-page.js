@@ -342,7 +342,7 @@ export function masterScript(doc, win) {
       + actions(fill('matchmaking channel', 'Change where searches post')));
 
     const watching = s.buttons.length + s.nextPosts.length + s.resultPosts.length + s.callPosts.length;
-    html += section('Run a check now', `The bot runs these on its own every 15 minutes${s.multi ? ', for every server' : ''}. Run one now if you just changed something and don't want to wait.`,
+    html += section('Run a check now', `The bot runs these on its own every 5 minutes${s.multi ? ', for every server' : ''}. Run one now if you just changed something and don't want to wait.`,
       actions('<button data-check="tournaments">Check tournaments</button>', '<button data-check="reminders">Send due registration reminders</button>', '<button data-check="dms">Send due 1-hour DMs</button>')
       + `<p class="mute">Right now the bot has ${plural(Object.keys(s.threads).length, 'thread')} and ${plural(Object.keys(s.discordEvents).length, 'Discord event')}, and is watching ${plural(watching, 'post')} in case a TO changes something.</p>`);
     $('view').innerHTML = html;

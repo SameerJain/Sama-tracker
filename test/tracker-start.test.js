@@ -118,7 +118,9 @@ test('a start fills in old saves, says how long it was off and runs every check'
 
   // the schedule the docs give: heartbeat and notices, then each check's own
   const every = repeating.map(({ ms }) => ms / 1000);
-  for (const seconds of [30, 60, 120, 15 * 60, 30 * 60, 3600, 86400]) assert.ok(every.includes(seconds), `nothing runs every ${seconds}s`);
+  // sets every 30 seconds, tournaments and reminders every 5 minutes, slippi 10, discord events 15, profiles daily
+  for (const seconds of [30, 60, 5 * 60, 10 * 60, 15 * 60, 86400]) assert.ok(every.includes(seconds), `nothing runs every ${seconds}s`);
+  assert.ok(!every.includes(120) && !every.includes(3600), 'an old, slower interval is still running');
 });
 
 test('every loop can fire again, and a shutdown leaves the bills waiting on nothing', async (t) => {
