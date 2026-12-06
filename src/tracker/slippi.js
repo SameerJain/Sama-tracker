@@ -43,9 +43,11 @@ export async function findSlippiCodes() {
   save();
 }
 
-// everyone on the watchlist, 20 a request. a move to another rank this season gets posted. a new season
-// starts everyone over at pending, so the first rank after that is a placement and not a drop. the season
-// that ended gets a wrap-up instead
+const above = (rank, than) => slippi.RANKS.indexOf(rank) > slippi.RANKS.indexOf(than);
+
+// everyone on the watchlist, 20 a request. only a rank above their best this season gets posted, so drops and
+// climbing back to a rank they already had stay quiet. a new season, or going back to pending or unranked,
+// wipes their best, so the first rank after that is a placement. the season that ended gets a wrap-up instead
 export async function postRankChanges(postChannel = currentChannel()) {
   const entries = Object.values(state.slippi);
   if (!entries.length) return;
@@ -67,15 +69,11 @@ export async function postRankChanges(postChannel = currentChannel()) {
           regional: before.regional ?? null,
         };
       }
-      if (!before.rank || before.season !== next.season || before.rank === next.rank) {
-        Object.assign(entry, next);
-        continue;
-      }
-      if (slippi.RANKS.indexOf(next.rank) <= slippi.RANKS.indexOf('Pending')) {
-        Object.assign(entry, next);
-        continue;
-      }
-      if (!messageEnabled('slippi', checkedAt)) {
+      // entries from before peaks were kept start at their current rank
+      const peak = before.season === next.season && above(next.rank, 'Pending') ? (before.peak ?? before.rank) : null;
+      const newPeak = Boolean(peak) && above(next.rank, peak);
+      next.peak = peak && !newPeak ? peak : next.rank;
+      if (!newPeak || !messageEnabled('slippi', checkedAt)) {
         Object.assign(entry, next);
         continue;
       }

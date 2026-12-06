@@ -90,12 +90,11 @@ export function slippiLeaderboard(entries, players) {
   return withLines(embed, lines);
 }
 
-// the automatic post. before is the entry as it was at the last check
+// the automatic post for a new best rank this season. before is the entry as it was at the last check
 export function rankChange(entry, before, players, { characterFile = null } = {}) {
   const rank = rankOf(entry);
   const placed = before.rank === 'Pending';
-  const up = RANKS.indexOf(entry.rank) > RANKS.indexOf(before.rank);
-  const verb = placed ? t('placed into') : up ? t('ranked up to') : t('dropped to');
+  const verb = placed ? t('placed into') : t('ranked up to');
   const player = entry.userId && players[entry.userId];
   const name = player?.tag ?? entry.name;
   const lines = [`**${rank.name}** · ${rating(entry.rating)}${!placed && before.rating != null ? ` (${signed(entry.rating - before.rating)})` : ''}`];

@@ -105,7 +105,7 @@ test('ranks use slippi.gg\'s cutoffs, and grandmaster needs a daily placement', 
   assert.equal(rank(1100, { updates: 0 }), 'Unranked');
 });
 
-test('a rank change posts once, up or down, with the rating change and no pings', async () => {
+test('a rank up posts once, with the rating change and no pings', async () => {
   watching('a', 'AAA#1', 'Gold 1', 1450);
   users.a = user({ uid: 'a', code: 'AAA#1', rating: 1560 });
   const posts = channel();
@@ -122,9 +122,33 @@ test('a rank change posts once, up or down, with the rating change and no pings'
   await postRankChanges(posts);
   assert.equal(posts.sent.length, 1, 'nothing changed, so nothing new');
 
-  users.a = user({ uid: 'a', code: 'AAA#1', rating: 1400 });
-  await postRankChanges(posts);
-  assert.match(JSON.stringify(posts.sent[1].embeds), /AAA dropped to Silver 3.*-160\.0/);
+});
+
+test('only a new best rank this season posts. drops and climbing back stay quiet, and pending wipes the best', async () => {
+  watching('a', 'AAA#1', 'Gold 2', 1560);
+  const posts = channel();
+  const at = async (rating, updates = 15) => {
+    users.a = user({ uid: 'a', code: 'AAA#1', rating, updates });
+    await postRankChanges(posts);
+  };
+  await at(1400);
+  assert.equal(posts.sent.length, 0, 'a drop never posts');
+  assert.equal(state.slippi.a.rank, 'Silver 3');
+  assert.equal(state.slippi.a.peak, 'Gold 2');
+  await at(1560);
+  assert.equal(posts.sent.length, 0, 'back to their best already got posted');
+  await at(1700);
+  assert.equal(posts.sent.length, 1);
+  assert.match(JSON.stringify(posts.sent[0].embeds), /AAA ranked up to Gold 3/);
+  assert.equal(state.slippi.a.peak, 'Gold 3');
+  assert.doesNotMatch(JSON.stringify(posts.sent), /dropped/);
+
+  // back to pending starts it over, so ranking again is a placement even below their old best
+  await at(1700, 3);
+  assert.equal(state.slippi.a.peak, 'Pending');
+  await at(1450, 5);
+  assert.equal(posts.sent.length, 2);
+  assert.match(JSON.stringify(posts.sent[1].embeds), /AAA placed into Gold 1/);
 });
 
 test('placing out of pending posts, a new season starting everyone over does not', async () => {

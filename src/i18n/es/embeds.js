@@ -362,7 +362,6 @@ export default {
     '-# Ratings y récords de ranked de esta temporada. Los cambios de rango se publican aquí',
   'placed into': 'entró en',
   'ranked up to': 'subió a',
-  'dropped to': 'bajó a',
   '-# Was {0}': '-# Era {0}',
   'Slippi rank change · {0} {1} {2}': 'Cambio de rango en Slippi · {0} {1} {2}',
   '**Final ranks**': '**Rangos finales**',
