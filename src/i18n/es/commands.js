@@ -28,8 +28,8 @@ export default {
   'off (default)': 'no (por defecto)',
   'on (default is off)': 'sí (por defecto es no)',
   'off (default is on)': 'no (por defecto es sí)',
-  '-# default follows /t-o settings, which every tournament without its own setting goes by':
-    '-# por defecto sigue /t-o settings, que rige a todo torneo sin ajuste propio',
+  '-# default follows /t-o auto-posts, which every tournament without its own setting goes by':
+    '-# por defecto sigue /t-o auto-posts, que rige a todo torneo sin ajuste propio',
   'Couldn\'t read `{0}` as a date. Use YYYY-MM-DD, like 2026-01-01.': 'No pude leer `{0}` como fecha. Usa AAAA-MM-DD, como 2026-01-01.',
   '**{0}** · {1} of {2} start.gg requests done, about {3} left\n-# start.gg allows 80 requests a minute, so the first look takes a while. Asking again in the next few hours is quick':
     '**{0}** · {1} de {2} consultas a start.gg listas, faltan unos {3}\n-# start.gg permite 80 consultas por minuto, así que la primera vez tarda. Volver a preguntar en las próximas horas es rápido',
@@ -351,12 +351,14 @@ export default {
   'Run `/link` with your start.gg first, so the bot knows which one is yours.':
     'Usa `/link` con tu start.gg primero, para que el bot sepa cuál es el tuyo.',
   'That\'s your own start.gg.': 'Ese es tu propio start.gg.',
-  'Use the bot in <#{0}>. A TO picks the channel with `/t-o settings channel:`.': 'Usa el bot en <#{0}>. Un TO elige el canal con `/t-o settings channel:`.',
-  'A TO needs to pick the bot channel with `/t-o settings channel:` first.': 'Un TO debe elegir primero el canal del bot con `/t-o settings channel:`.',
+  'Use the bot in <#{0}>. A TO picks the channel with `/t-o auto-posts channel:`.': 'Usa el bot en <#{0}>. Un TO elige el canal con `/t-o auto-posts channel:`.',
+  'A TO needs to pick the bot channel with `/t-o auto-posts channel:` first.': 'Un TO debe elegir primero el canal del bot con `/t-o auto-posts channel:`.',
   'Couldn\'t find a start.gg with your Discord connected. Connect Discord on start.gg, then run `/track add` or `/link` with your profile link first.': 'No encontré una cuenta de start.gg con tu Discord conectado. Conecta Discord en start.gg y usa primero `/track add` o `/link` con el enlace a tu perfil.',
   'Couldn\'t find a start.gg with {0}\'s Discord connected.\n-# Use `/track add` with their start.gg profile link first (TOs can add someone else), or ask them to `/link` it. Connect Discord on start.gg so `user:` can find them': 'No encontré una cuenta de start.gg con el Discord de {0} conectado.\n-# Usa primero `/track add` con el enlace a su perfil de start.gg (los TO pueden agregar a otra persona), o pídele que use `/link`. Conecta Discord en start.gg para que `user:` pueda encontrarla',
   'No start.gg found for that member. Use `/track add` with their profile link, or ask them to `/link` it first.': 'No encontré el start.gg de ese miembro. Usa `/track add` con el enlace a su perfil, o pídele que use `/link` primero.',
   'That doesn\'t look like a picture. Pick an image file.': 'Eso no parece una foto. Elige un archivo de imagen.',
   'Ask something, or add a picture.': 'Pregunta algo o agrega una foto.',
   'That\'s turned off in this server (**{0}**). A TO can turn it back on with `/features`.': 'Eso está apagado en este servidor (**{0}**). Un TO puede volver a activarlo con `/features`.',
+  '-# Every set, stream alert, match call, next opponent, top 8 and reg reminder that `/t-o auto-posts` has on posts from it.': '-# Cada set, aviso de stream, llamado de partida, próximo rival, top 8 y recordatorio de inscripción que tenga activado `/t-o auto-posts` se publica de este torneo.',
+  '{0} is already tracked. `/t-o auto-posts` changes what every tournament posts.': '{0} ya está seguido. `/t-o auto-posts` cambia lo que publican todos los torneos.',
 };

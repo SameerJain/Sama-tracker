@@ -340,7 +340,7 @@ test('linked people can be picked in lookups, but not in the commands about what
   // by the id autocomplete sends, or typed out
   assert.equal((await run('stats', 'crew-discord', { player: '7' })).embeds[0].data.title, 'Me');
   assert.equal((await run('stats', 'crew-discord', { player: 'me' })).embeds[0].data.title, 'Me');
-  for (const subcommand of ['posts', 'remove']) {
+  for (const subcommand of [/* opt-out off: 'posts', */ 'remove']) {
     const reply = await run('track', 'crew-discord', { player: '7', sets: 'off', stream: 'off' }, subcommand);
     assert.match(reply.content, /Only tracked players can be picked here/, subcommand);
   }
@@ -436,51 +436,54 @@ test('/link with the profile left out finds your start.gg by the Discord connect
   state.accounts = {};
 });
 
-test('/track posts for someone from /link says they aren\'t tracked instead of pretending', async () => {
-  state.players = { 1: crew };
-  state.links = { 'me-discord': me };
-  const reply = await run('track', 'me-discord', { sets: 'off', stream: 'off' }, 'posts');
-  assert.ok(reply.flags);
-  assert.equal(reply.content, 'You aren\'t tracked. `/track add` tracks you.');
-  assert.equal(state.links['me-discord'].streamAlerts, undefined);
-  assert.equal(state.links['me-discord'].setResults, undefined);
-});
+// opt-out off: /track posts is off for now, every tracked player's sets and streams post
+// test('/track posts for someone from /link says they aren\'t tracked instead of pretending', async () => {
+//   state.players = { 1: crew };
+//   state.links = { 'me-discord': me };
+//   const reply = await run('track', 'me-discord', { sets: 'off', stream: 'off' }, 'posts');
+//   assert.ok(reply.flags);
+//   assert.equal(reply.content, 'You aren\'t tracked. `/track add` tracks you.');
+//   assert.equal(state.links['me-discord'].streamAlerts, undefined);
+//   assert.equal(state.links['me-discord'].setResults, undefined);
+// });
 
-test('/track posts changes one or both switches, and with none says where they\'re at', async () => {
-  state.players = { 1: { ...crew, setResults: false, streamAlerts: false }, 2: { userId: 2, playerId: 20, tag: 'Old', slug: 'user/old' } };
-  state.links = {};
-  // anyone can look
-  const shown = await run('track', 'someone', { player: '1' }, 'posts');
-  assert.ok(shown.flags);
-  assert.equal(shown.content, 'Crew: set results off, stream alerts off.\n-# These only cover tournaments nobody tracks. A tracked tournament posts every set and stream alert whoever plays, following `/t-o tournament posts`');
-  // saved before either started off, so both count as on
-  assert.equal((await run('track', 'someone', { player: 'all' }, 'posts')).content, 'Set results are on for 1 and stream alerts for 1 of the 2 tracked players.\n-# These only cover tournaments nobody tracks. A tracked tournament posts every set and stream alert whoever plays, following `/t-o tournament posts`');
+// opt-out off: /track posts is off for now
+// test('/track posts changes one or both switches, and with none says where they\'re at', async () => {
+//   state.players = { 1: { ...crew, setResults: false, streamAlerts: false }, 2: { userId: 2, playerId: 20, tag: 'Old', slug: 'user/old' } };
+//   state.links = {};
+//   // anyone can look
+//   const shown = await run('track', 'someone', { player: '1' }, 'posts');
+//   assert.ok(shown.flags);
+//   assert.equal(shown.content, 'Crew: set results off, stream alerts off.\n-# These only cover tournaments nobody tracks. A tracked tournament posts every set and stream alert whoever plays, following `/t-o tournament posts`');
+//   // saved before either started off, so both count as on
+//   assert.equal((await run('track', 'someone', { player: 'all' }, 'posts')).content, 'Set results are on for 1 and stream alerts for 1 of the 2 tracked players.\n-# These only cover tournaments nobody tracks. A tracked tournament posts every set and stream alert whoever plays, following `/t-o tournament posts`');
+//
+//   assert.equal((await run('track', 'to-discord', { player: '1', sets: 'on', stream: 'on' }, 'posts')).content, 'Set results and stream alerts on for Crew.');
+//   assert.ok(state.players[1].setResultsOnAt > 0);
+//   assert.equal(state.players[1].streamAlerts, true);
+//   assert.equal((await run('track', 'to-discord', { player: '1', sets: 'off', stream: 'on' }, 'posts')).content, 'Set results off and stream alerts on for Crew.');
+//   // stream alerts save no on time: they're about sets live right now
+//   assert.equal(state.players[1].streamAlertsOnAt, undefined);
+//   assert.equal((await run('track', 'to-discord', { player: 'all', stream: 'off' }, 'posts')).content, 'Stream alerts off for everyone.');
+//   assert.ok(Object.values(state.players).every((player) => player.streamAlerts === false));
+// });
 
-  assert.equal((await run('track', 'to-discord', { player: '1', sets: 'on', stream: 'on' }, 'posts')).content, 'Set results and stream alerts on for Crew.');
-  assert.ok(state.players[1].setResultsOnAt > 0);
-  assert.equal(state.players[1].streamAlerts, true);
-  assert.equal((await run('track', 'to-discord', { player: '1', sets: 'off', stream: 'on' }, 'posts')).content, 'Set results off and stream alerts on for Crew.');
-  // stream alerts save no on time: they're about sets live right now
-  assert.equal(state.players[1].streamAlertsOnAt, undefined);
-  assert.equal((await run('track', 'to-discord', { player: 'all', stream: 'off' }, 'posts')).content, 'Stream alerts off for everyone.');
-  assert.ok(Object.values(state.players).every((player) => player.streamAlerts === false));
-});
-
-test('/track posts lets anyone change their own and only TOs change someone else\'s or everyone\'s', async () => {
-  state.players = { 1: { ...crew, discordId: 'crew-discord', setResults: false }, 2: { userId: 2, playerId: 20, tag: 'Old', slug: 'user/old', setResults: false } };
-  state.links = { 'me-discord': { ...me, userId: 2 } };
-  // someone else's, by someone who isn't a TO, changes nothing
-  const refused = await run('track', 'someone', { player: '1', sets: 'on' }, 'posts');
-  assert.ok(refused.flags);
-  assert.equal(refused.content, 'Only TOs can change someone else\'s posts. Leave out `player` to change yours. `/t-o role list` shows who they are.');
-  assert.equal((await run('track', 'someone', { player: 'all', sets: 'on' }, 'posts')).content, 'Only TOs can change everyone\'s posts. `/t-o role list` shows who they are.');
-  assert.equal(state.players[1].setResults, false);
-
-  // their own, left out or picked, by the discord on their start.gg or their /link
-  assert.equal((await run('track', 'crew-discord', { sets: 'on' }, 'posts')).content, 'Set results on for Crew.');
-  assert.equal((await run('track', 'me-discord', { player: '2', sets: 'on' }, 'posts')).content, 'Set results on for Old.');
-  assert.equal(state.players[2].setResults, true);
-});
+// opt-out off: /track posts is off for now
+// test('/track posts lets anyone change their own and only TOs change someone else\'s or everyone\'s', async () => {
+//   state.players = { 1: { ...crew, discordId: 'crew-discord', setResults: false }, 2: { userId: 2, playerId: 20, tag: 'Old', slug: 'user/old', setResults: false } };
+//   state.links = { 'me-discord': { ...me, userId: 2 } };
+//   // someone else's, by someone who isn't a TO, changes nothing
+//   const refused = await run('track', 'someone', { player: '1', sets: 'on' }, 'posts');
+//   assert.ok(refused.flags);
+//   assert.equal(refused.content, 'Only TOs can change someone else\'s posts. Leave out `player` to change yours. `/t-o role list` shows who they are.');
+//   assert.equal((await run('track', 'someone', { player: 'all', sets: 'on' }, 'posts')).content, 'Only TOs can change everyone\'s posts. `/t-o role list` shows who they are.');
+//   assert.equal(state.players[1].setResults, false);
+//
+//   // their own, left out or picked, by the discord on their start.gg or their /link
+//   assert.equal((await run('track', 'crew-discord', { sets: 'on' }, 'posts')).content, 'Set results on for Crew.');
+//   assert.equal((await run('track', 'me-discord', { player: '2', sets: 'on' }, 'posts')).content, 'Set results on for Old.');
+//   assert.equal(state.players[2].setResults, true);
+// });
 
 test('/notify changes your own pings, and match calls need their start.gg', async () => {
   state.players = { 1: { ...crew, discordId: 'crew-discord' } };
@@ -510,7 +513,7 @@ test('/notify changes your own pings, and match calls need their start.gg', asyn
   // nothing given shows where theirs are at, and a tracked player's own posts
   const mine = await run('notify', 'crew-discord');
   assert.ok(mine.flags);
-  assert.match(mine.content, /\*\*Match calls:\*\* on\n\*\*Next opponents:\*\* off\n\*\*Stream alerts:\*\* off\n\*\*Reg reminders:\*\* off\n\*\*Registration DMs:\*\* off\n\*\*Start DMs:\*\* off\n-# You're tracked as Crew, with set results on and stream alerts on/);
+  assert.match(mine.content, /\*\*Match calls:\*\* on\n\*\*Next opponents:\*\* off\n\*\*Stream alerts:\*\* off\n\*\*Reg reminders:\*\* off\n\*\*Registration DMs:\*\* off\n\*\*Start DMs:\*\* off\n-# You're tracked as Crew, so set results and stream alerts post here/);
   assert.doesNotMatch((await run('notify', 'me-discord')).content, /You're tracked/);
 
   // DMs opt in and out per person
@@ -544,15 +547,15 @@ test('/notify next:on saves the ping for a linked person and says so, and needs 
   assert.deepEqual(state.nextPings, ['me-discord']);
   assert.match((await run('notify', 'me-discord')).content, /\*\*Match calls:\*\* off\n\*\*Next opponents:\*\* on\n\*\*Stream alerts:\*\* off/);
 
-  // next off server-wide is the default for every tournament, so the pings only come where a TO turned a tournament on
+  // next off server-wide is off at every tournament, so nobody gets the pings until a TO turns it on
   state.messages = { next: false, streams: false };
   const footnoted = await run('notify', 'crew-discord', { next: 'on', streams: 'on', calls: 'on' });
   assert.deepEqual(footnoted.content.split('\n'), [
     'You\'ll get pinged when your match is called.',
     'You\'ll get pinged when your next opponent is set.',
     'You\'ll get pinged when your set is on stream.',
-    '-# Next opponents are off by default for tournaments, so pings only come where `/t-o tournament posts` turned them on.',
-    '-# Stream alerts are off by default for tournaments, so pings only come where `/t-o tournament posts` turned them on.',
+    '-# Next opponents are off in `/t-o auto-posts`, so nobody gets these pings until a TO turns them on.',
+    '-# Stream alerts are off in `/t-o auto-posts`, so nobody gets these pings until a TO turns them on.',
   ]);
   // turning one off, or failing to turn it on, says nothing about the server
   assert.equal((await run('notify', 'crew-discord', { next: 'off' })).content, 'No more next opponent pings.');
@@ -602,7 +605,7 @@ test('/notify lets TOs look at and change anyone\'s pings', async () => {
 
   // looking shows their pings and their tracked posts
   const seen = await run('notify', 'to-discord', { user: as('crew-discord'), member: membership('Crew') });
-  assert.match(seen.content, /^\*\*Crew's pings\*\*\n\*\*Match calls:\*\* off.*-# They're tracked as Crew, with set results on and stream alerts on/s);
+  assert.match(seen.content, /^\*\*Crew's pings\*\*\n\*\*Match calls:\*\* off.*-# They're tracked as Crew, so set results and stream alerts post here/s);
 
   // DMs opt in the same way, and everything turns back off. registration defers, so those answers are strings
   const all = await run('notify', 'to-discord', { user: as('me-discord'), member: membership('Me'), all: 'on' });
@@ -687,14 +690,14 @@ test('/notify lets TOs pick a tracked player without a member mention', async ()
   assert.equal((await run('notify', 'to-discord', { player: '1', user: { id: 'crew-discord' } })).content, 'Pick either `user` or `player`, not both.');
 });
 
-test('/track add starts set results and stream alerts off and says how to turn them on', async () => {
+test('/track add says their placements, set results and stream alerts post here', async () => {
   state.players = {};
   state.links = {};
   state.tournaments = {};
   // the second answer is for the tournament check it kicks off
   mockApi(({ query }) => (query.includes('user(slug:') ? { user: { id: 8, slug: 'user/new', player: { id: 80, gamerTag: 'New' } } } : {}));
   const reply = await run('track', 'to-discord', { profile: 'start.gg/user/new' }, 'add');
-  assert.match(reply.embeds[0].data.description, /^Now tracking \[New\].*\. Their placements post here\.\n-# Set results and stream alerts start off\. `\/track posts` turns them on$/);
+  assert.match(reply.embeds[0].data.description, /^Now tracking \[New\].*\. Their placements, set results and stream alerts post here\.$/);
   assert.equal(state.players[8].setResults, false);
   assert.equal(state.players[8].streamAlerts, false);
   assert.equal(state.players[8].callPings, undefined);
@@ -775,22 +778,23 @@ test('/track add user: picks a server member, found by the Discord on their star
   state.accounts = {};
 });
 
-test('/recent all asks about players with set results on first, since only their last set time stays fresh', async () => {
-  // the 40 with results off played later, as far as the set check last saw
-  state.players = Object.fromEntries(Array.from({ length: 40 }, (_, i) => [100 + i,
-    { userId: 100 + i, playerId: 1000 + i, tag: `Off ${i}`, slug: `user/off${i}`, setResults: false, lastSetAt: 500 }]));
-  state.players[1] = { ...crew, lastSetAt: 100 };
-  const asked = [];
-  mockApi(({ query }) => {
-    asked.push(...[...query.matchAll(/(p\d+): player\(/g)].map(([, alias]) => alias));
-    return {};
-  });
-  assert.equal(await run('recent', 'someone', { player: 'all' }), 'No sets found.');
-  assert.equal(asked.length, 40);
-  assert.ok(asked.includes('p10'));
-});
+// opt-out off: every tracked player has set results on for now, so there's no on-first order to test
+// test('/recent all asks about players with set results on first, since only their last set time stays fresh', async () => {
+//   // the 40 with results off played later, as far as the set check last saw
+//   state.players = Object.fromEntries(Array.from({ length: 40 }, (_, i) => [100 + i,
+//     { userId: 100 + i, playerId: 1000 + i, tag: `Off ${i}`, slug: `user/off${i}`, setResults: false, lastSetAt: 500 }]));
+//   state.players[1] = { ...crew, lastSetAt: 100 };
+//   const asked = [];
+//   mockApi(({ query }) => {
+//     asked.push(...[...query.matchAll(/(p\d+): player\(/g)].map(([, alias]) => alias));
+//     return {};
+//   });
+//   assert.equal(await run('recent', 'someone', { player: 'all' }), 'No sets found.');
+//   assert.equal(asked.length, 40);
+//   assert.ok(asked.includes('p10'));
+// });
 
-test('/track list only notes what differs from a new player, then lists tracked tournaments', () => {
+test('/track list names each tracked player, then lists tracked tournaments with how they got tracked', () => {
   const now = Math.floor(Date.now() / 1000);
   const [list, tournaments] = embeds.trackedList({
     1: { ...crew, setResults: false, streamAlerts: false },
@@ -798,7 +802,7 @@ test('/track list only notes what differs from a new player, then lists tracked 
     3: { userId: 3, playerId: 30, tag: 'Quiet', slug: 'user/quiet', setResults: true, streamAlerts: false },
     4: { userId: 4, playerId: 40, tag: 'Streamer', slug: 'user/streamer', setResults: false, streamAlerts: true },
   }, 0, {
-    5: { id: 5, name: 'Weekly', slug: 'tournament/weekly', startAt: now + 86400, tracked: { by: 'admin', at: 0, posts: { top8: false, calls: false } } },
+    5: { id: 5, name: 'Weekly', slug: 'tournament/weekly', startAt: now + 86400, tracked: { by: 'auto', at: 0, posts: {}, because: { name: 'Weekly' } } },
     6: { id: 6, name: 'Local', slug: 'tournament/local', startAt: now + 3600, tracked: { by: 'manual', at: 0, posts: { calls: true } } },
     // the crew's, not tracked, and one that's over
     7: { id: 7, name: 'Major', slug: 'tournament/major', startAt: now },
@@ -808,17 +812,16 @@ test('/track list only notes what differs from a new player, then lists tracked 
     const tag = line.match(/^\[(.+?)\]/)?.[1];
     return [tag, line];
   }));
+  // every tracked player's sets and streams post, so there's nothing per player to note
   assert.equal(lines.Crew, '[Crew](https://www.start.gg/user/crew)');
-  // saved before either started off, so both still count as on
-  assert.match(lines.Old, /\[Old\].* · set results on · stream alerts on$/);
-  assert.match(lines.Quiet, /\[Quiet\].* · set results on$/);
-  assert.match(lines.Streamer, /\[Streamer\].* · stream alerts on$/);
-  assert.match(list.data.description, /plus their sets and streams once `\/track posts` turns them on/);
+  assert.equal(lines.Old, '[Old](https://www.start.gg/user/old)');
+  assert.equal(lines.Streamer, '[Streamer](https://www.start.gg/user/streamer)');
+  assert.match(list.data.description, /Their placements, sets and streams get posted here, at any tournament/);
 
   assert.equal(tournaments.data.title, 'Tracked tournaments · 2');
   const [first, second] = tournaments.data.description.split('\n');
   assert.equal(first, `[Local](https://www.start.gg/tournament/local) · <t:${now + 3600}:d>`);
-  assert.equal(second, `[Weekly](https://www.start.gg/tournament/weekly) · <t:${now + 86400}:d> · match calls off · top 8s off`);
+  assert.equal(second, `[Weekly](https://www.start.gg/tournament/weekly) · <t:${now + 86400}:d> · tracked on its own, its name has Weekly`);
 });
 
 test('/t-o tournament list says what\'s going on now, where, and links each tournament\'s event and threads', () => {
@@ -826,7 +829,7 @@ test('/t-o tournament list says what\'s going on now, where, and links each tour
   const [card] = embeds.tournamentList({
     5: {
       id: 5, name: 'Weekly', slug: 'tournament/weekly', startAt: now + 86400, city: 'Buffalo', addrState: 'NY',
-      tracked: { by: 'manual', at: 0, posts: { top8: false }, schedule: [48, 6] }, images: [{ url: 'https://images.example/weekly.png' }],
+      tracked: { by: 'auto', at: 0, posts: {}, because: { players: 3 } }, images: [{ url: 'https://images.example/weekly.png' }],
     },
     6: { id: 6, name: 'Live', slug: 'tournament/live', startAt: now - 3600, endAt: now + 3600, isOnline: true, tracked: { by: 'manual', at: 0, posts: {} } },
     7: { id: 7, name: 'Done', slug: 'tournament/done', startAt: now - 86400, resultsPosted: true, tracked: { by: 'manual', at: 0, posts: {} } },
@@ -845,7 +848,7 @@ test('/t-o tournament list says what\'s going on now, where, and links each tour
   // the event a mod deleted isn't linked, and a slug that only starts the same isn't its thread
   assert.equal(liveNotes, `Going on now, started <t:${now - 3600}:R> · Online · <#thread-1> · <#thread-2>`);
   assert.equal(weekly, '**[Weekly](https://www.start.gg/tournament/weekly)**');
-  assert.equal(weeklyNotes, `<t:${now + 86400}:f> · <t:${now + 86400}:R> · Buffalo, NY · top 8s off · reminders 2d, 6h · next reminder <t:${now + 3600}:R> · [Discord event](https://discord.com/events/server/event-5)`);
+  assert.equal(weeklyNotes, `<t:${now + 86400}:f> · <t:${now + 86400}:R> · Buffalo, NY · tracked on its own, 3 tracked players registered · next reminder <t:${now + 3600}:R> · [Discord event](https://discord.com/events/server/event-5)`);
 
   const [empty] = embeds.tournamentList({}, { now });
   assert.match(empty.data.description, /^None yet\. A TO can track one with `\/t-o tournament add`\./);

@@ -1,17 +1,16 @@
-// /t-o settings, /track posts, /notify and the other settings replies in src/commands/settings.js
+// /t-o auto-posts, /track posts, /notify and the other settings replies in src/commands/settings.js
 export default {
   // turning off several at once asks first
   'Turn off {0}? They stay off until a TO turns them back on, and what comes due meanwhile is skipped.':
     '¿Apagar {0}? Siguen apagados hasta que un TO los vuelva a encender, y lo que toque mientras tanto se salta.',
   'Turn them off': 'Apagarlos',
-  'That button doesn\'t work anymore. Run `/t-o settings` again.': 'Ese botón ya no funciona. Vuelve a usar `/t-o settings`.',
+  'That button doesn\'t work anymore. Run `/t-o auto-posts` again.': 'Ese botón ya no funciona. Vuelve a usar `/t-o auto-posts`.',
   'Turned off {0}.': 'Apagué {0}.',
-  '-# `/t-o settings` with no options shows every setting.': '-# `/t-o settings` sin opciones muestra toda la configuración.',
+  '-# `/t-o auto-posts` with no options shows every setting.': '-# `/t-o auto-posts` sin opciones muestra toda la configuración.',
   'Nothing changed.': 'No cambió nada.',
   // settingsLines
   '**Automatic posts**': '**Publicaciones automáticas**',
   '**{0}:** {1}': '**{0}:** {1}',
-  '**{0}:** {1}{2}': '**{0}:** {1}{2}',
   '-# These only cover tournaments nobody tracks. A tracked tournament posts every set and stream alert whoever plays, following `/t-o tournament posts`':
     '-# Esto solo aplica a torneos que nadie sigue. Un torneo seguido publica cada set y aviso de stream sin importar quién juegue, según `/t-o tournament posts`',
   ' · off for {0}': ' · no en {0}',
@@ -39,20 +38,22 @@ export default {
     '-# `set_colors` pinta los resultados de sets de verde si ganó un jugador seguido, rojo si perdió, dorado cuando se enfrentan dos seguidos y azul cuando no jugó ninguno. Apagado deja todas las tarjetas en azul.',
   '-# `event_length` is how long a Discord event runs when start.gg has no end time. A major or regional with no end time still gets 12 hours.':
     '-# `event_length` es cuánto dura un evento de Discord cuando start.gg no tiene hora de fin. Un major o regional sin hora de fin igual dura 12 horas.',
-  // MESSAGE_TYPES, shown in settingsText as **label:** sí/no. same words the /t-o settings options use
+  // MESSAGE_TYPES, shown in settingsText as **label:** sí/no. same words the /t-o auto-posts options use
   'Set results': 'Resultados de sets',
   'Stream alerts': 'Avisos de stream',
-  'Match call pings': 'Pings de llamados de partida',
   'Next opponents': 'Próximos rivales',
-  'Tournament starting posts': 'Avisos de torneo por empezar',
-  'Tournament placements': 'Posiciones de torneos',
+  'Crew placements':
+    'Posiciones de la crew',
   'Top 8s': 'Top 8',
   'Registration reminders': 'Recordatorios de inscripción',
-  'Discord events for tracked tournaments': 'Eventos de Discord para torneos seguidos',
-  'Slippi rank changes and season wrap-ups': 'Cambios de rango en Slippi y cierres de temporada',
+  'Discord events':
+    'Eventos de Discord',
+  'Slippi ranks':
+    'Rangos de Slippi',
   'Weekly crew recap': 'Resumen semanal de la crew',
-  'Bills final results': 'Resultados finales de los Bills',
-  // THREAD_MODES, same as the /t-o settings choices
+  'Bills finals':
+    'Finales de los Bills',
+  // THREAD_MODES, same as the /t-o auto-posts choices
   'Off, post in the channel': 'Apagado, se publica en el canal',
   'One thread per tournament': 'Un hilo por torneo',
   'One thread per event': 'Un hilo por evento',
@@ -81,7 +82,7 @@ export default {
   'Threads can\'t be started in <#{0}>, so posts stay in the channel.': 'No se pueden abrir hilos en <#{0}>, así que las publicaciones se quedan en el canal.',
   'I need {0} in <#{1}> to start threads. Add them to my role or the channel, then try again.': 'Necesito {0} en <#{1}> para abrir hilos. Agrégalos a mi rol o al canal y vuelve a intentarlo.',
   // channelChange
-  'Run `/t-o settings` in a server, not in DMs.': 'Usa `/t-o settings` en un servidor, no por DM.',
+  'Run `/t-o auto-posts` in a server, not in DMs.': 'Usa `/t-o auto-posts` en un servidor, no por DM.',
   'Pick a text channel.': 'Elige un canal de texto.',
   'I need {0} in <#{1}> to post there. Add them to my role or the channel, then try again.': 'Necesito {0} en <#{1}> para publicar ahí. Agrégalos a mi rol o al canal y vuelve a intentarlo.',
   'Automatic posts go in <#{0}>.': 'Las publicaciones automáticas van en <#{0}>.',
@@ -213,4 +214,28 @@ export default {
   'Pick a `group` to turn on or off.': 'Elige un `group` para activar o apagar.',
   'turn commands on or off': 'activar o apagar comandos',
   'Turned on {0}.': 'Activé {0}.',
+  'so set results and stream alerts post here': 'así que sus resultados de sets y avisos de stream se publican aquí',
+  'Auto-track takes up to {0} names of up to {1} characters, comma-separated, like JRock, Monday Night.': 'El seguimiento automático acepta hasta {0} nombres de hasta {1} caracteres, separados por comas, como JRock, Monday Night.',
+  'Auto-track by players is 0 to {0} tracked players, and 0 turns it off.': 'El seguimiento automático por jugadores va de 0 a {0} jugadores seguidos, y 0 lo apaga.',
+  'Tracking now: {0}.': 'Ahora sigo: {0}.',
+  'names with {0}': 'nombres con {0}',
+  '{0}+ tracked players registered': '{0}+ jugadores seguidos inscritos',
+  '**Auto-track:** {0}': '**Seguimiento automático:** {0}',
+  '-# Every tracked tournament follows these. `auto_track` and `auto_track_players` track tournaments on their own, never ones with 128+ entrants.': '-# Todos los torneos seguidos siguen estos ajustes. `auto_track` y `auto_track_players` siguen torneos solos, nunca los de 128 o más inscritos.',
+  '-# Match calls are off in `/t-o auto-posts`, so nobody gets these pings until a TO turns them on.': '-# Los llamados de partida están apagados en `/t-o auto-posts`, así que nadie recibe estos pings hasta que un TO los active.',
+  '-# Next opponents are off in `/t-o auto-posts`, so nobody gets these pings until a TO turns them on.': '-# Los próximos rivales están apagados en `/t-o auto-posts`, así que nadie recibe estos pings hasta que un TO los active.',
+  '-# Stream alerts are off in `/t-o auto-posts`, so nobody gets these pings until a TO turns them on.': '-# Los avisos de stream están apagados en `/t-o auto-posts`, así que nadie recibe estos pings hasta que un TO los active.',
+  'Weekly recap': 'Resumen semanal',
+  'Every finished set at a tracked tournament, and tracked players\' sets anywhere': 'Cada set terminado en un torneo seguido, y los sets de jugadores seguidos en cualquier torneo',
+  'A set going on stream, pinging its players who turned on /notify streams': 'Un set que sale en stream, con ping a sus jugadores que activaron /notify streams',
+  'A set called to a station, pinging its players who turned on /notify calls': 'Un set llamado a una estación, con ping a sus jugadores que activaron /notify calls',
+  'Who each player faces next, once both are known': 'Contra quién juega cada jugador después, cuando se sabe',
+  'An hour before a tournament starts, who\'s playing in it': 'Una hora antes de que empiece un torneo, quién juega',
+  'Where the crew placed, once the tournament is over': 'Dónde quedó la crew, cuando termina el torneo',
+  'Each event\'s full top 8 at a tracked tournament': 'El top 8 completo de cada evento en un torneo seguido',
+  'Reminders before registration closes, plus the 1-hour DMs': 'Recordatorios antes de que cierre la inscripción, más los DMs de 1 hora',
+  'A Discord event in the server for each tracked tournament': 'Un evento de Discord en el servidor por cada torneo seguido',
+  'Slippi rank changes and the season wrap-up': 'Cambios de rango en Slippi y el cierre de temporada',
+  'The crew\'s week in one post, once a week': 'La semana de la crew en un post, una vez por semana',
+  'The Bills final score after each game': 'El marcador final de los Bills después de cada partido',
 };

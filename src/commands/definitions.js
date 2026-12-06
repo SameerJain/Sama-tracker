@@ -1,7 +1,7 @@
 import { ApplicationCommandOptionType as Option, ApplicationCommandType, ChannelType, InteractionContextType, PermissionFlagsBits } from 'discord.js';
 import * as startgg from '../startgg.js';
 import {
-  MAX_STARTING_MAX, MESSAGE_TYPES, MIN_STARTING_MAX, STARTING_LISTS, THREAD_MODES, WEEKDAYS,
+  MAX_AUTO_TRACK_PLAYERS, MAX_STARTING_MAX, MESSAGE_TYPES, MIN_STARTING_MAX, STARTING_LISTS, SWITCH_ABOUT, THREAD_MODES, WEEKDAYS,
 } from '../message-settings.js';
 import { isMultiGuild } from '../store.js';
 import { funCommands } from '../fun/index.js';
@@ -39,13 +39,15 @@ function switchOption(name, description) {
   return { type: Option.String, name, description, choices: ON_OFF };
 }
 
-// a tracked tournament's own setting. default drops it, so the tournament follows /t-o settings again
-function overrideOption(name, description) {
-  return { type: Option.String, name, description, choices: [...ON_OFF, { name: 'default', value: 'default' }] };
-}
+// opt-out off: a tracked tournament's own setting, for /t-o tournament posts. default drops it, so the tournament
+// follows /t-o auto-posts again
+// function overrideOption(name, description) {
+//   return { type: Option.String, name, description, choices: [...ON_OFF, { name: 'default', value: 'default' }] };
+// }
 
-// the /t-o settings switches a tracked tournament can override, which makes them the default for every tournament
-const TOURNAMENT_KINDS = ['sets', 'streams', 'calls', 'next', 'top8', 'registration'];
+// the /t-o auto-posts switches a tracked tournament can override, which makes them the default for every tournament
+// opt-out off: every tournament follows /t-o auto-posts for now, see SWITCHES in message-settings.js
+const TOURNAMENT_KINDS = [/* opt-out off: 'sets', 'streams', 'calls', 'next', 'top8', 'registration' */];
 
 // long-press a member, then Apps. these names are what the menu shows, so they can have capitals and spaces
 const MEMBER_H2H = 'H2H with me';
@@ -103,7 +105,9 @@ function venueOption() {
 
 const SETTINGS_OPTIONS = [
   ...Object.entries(MESSAGE_TYPES).map(([name, label]) => ({
-    type: Option.Boolean, name, description: TOURNAMENT_KINDS.includes(name) ? `${label} on or off, the default for every tournament` : `${label} on or off`,
+    // opt-out off: type: Option.Boolean, name, description: TOURNAMENT_KINDS.includes(name) ? `${label} on or off, the default for every tournament` : `${label} on or off`,
+    // what it posts, so each switch says how it differs from the others
+    type: Option.Boolean, name, description: SWITCH_ABOUT[name],
   })),
   { type: Option.Boolean, name: 'set_colors', description: 'Color set result cards green win, red loss, gold crew vs crew, blue otherwise' },
   {
@@ -117,6 +121,14 @@ const SETTINGS_OPTIONS = [
   {
     type: Option.Integer, name: 'starting_max', description: 'Skip a Tournament starting post past this many people, 3 to 100',
     min_value: MIN_STARTING_MAX, max_value: MAX_STARTING_MAX,
+  },
+  {
+    type: Option.String, name: 'auto_track', description: 'Track tournaments on their own whose name has one of these, like JRock, MNSB. none clears',
+    max_length: 400,
+  },
+  {
+    type: Option.Integer, name: 'auto_track_players', description: 'Track tournaments on their own once this many tracked players register. 0 is off',
+    min_value: 0, max_value: MAX_AUTO_TRACK_PLAYERS,
   },
   { type: Option.Integer, name: 'event_length', description: 'Discord event hours when start.gg has no end time, 2 to 12', min_value: 2, max_value: 12 },
   { type: Option.Integer, name: 'day', description: 'Weekly recap day', choices: WEEKDAYS.map((name, value) => ({ name, value })) },
@@ -164,12 +176,12 @@ const commands = [
   },
   {
     name: 'track',
-    description: 'Players whose placements get posted here, plus their sets and streams with /track posts',
+    description: 'Players whose placements, sets and streams get posted here',
     options: [
       {
         type: Option.Subcommand,
         name: 'add',
-        description: 'Post your start.gg placements here. TOs can add anyone. /track posts turns on sets and streams',
+        description: 'Post your start.gg placements, sets and streams here. TOs can add anyone',
         options: [
           { type: Option.String, name: 'profile', description: 'start.gg profile link or ID, like /link. Leave out to find yours. Someone else needs a TO' },
           { type: Option.User, name: 'user', description: 'Server member, found by the Discord on their start.gg. Someone else needs a TO' },
@@ -182,16 +194,18 @@ const commands = [
         options: [playerOption('Tracked player, leave out for yourself. Someone else needs a TO', 'player', false)],
       },
       { type: Option.Subcommand, name: 'list', description: 'List tracked players and tournaments' },
-      {
-        type: Option.Subcommand,
-        name: 'posts',
-        description: 'Your set results and stream alerts on or off, or anyone\'s if you\'re a TO. Leave both out to see',
-        options: [
-          playerOption('Tracked player or all, leave out for yourself. Changing someone else\'s needs a TO', 'player', false),
-          switchOption('sets', 'Their finished sets. Asks first unless already off for everyone'),
-          switchOption('stream', 'Their sets on stream or up next in the stream queue'),
-        ],
-      },
+      // opt-out off: /track posts, a player's set results and stream alerts on or off. every tracked player's post for
+      // now, see resultsOn in tracker/shared.js
+      // {
+      //   type: Option.Subcommand,
+      //   name: 'posts',
+      //   description: 'Your set results and stream alerts on or off, or anyone\'s if you\'re a TO. Leave both out to see',
+      //   options: [
+      //     playerOption('Tracked player or all, leave out for yourself. Changing someone else\'s needs a TO', 'player', false),
+      //     switchOption('sets', 'Their finished sets. Asks first unless already off for everyone'),
+      //     switchOption('stream', 'Their sets on stream or up next in the stream queue'),
+      //   ],
+      // },
     ],
   },
   {
@@ -232,11 +246,11 @@ const commands = [
           {
             type: Option.Subcommand,
             name: 'add',
-            description: 'Track a tournament: sets, streams, calls, next opponents, top 8s and reminders, per /t-o settings',
+            description: 'Track a tournament: sets, streams, calls, next opponents, top 8s and reminders, per /t-o auto-posts',
             options: [
               { type: Option.String, name: 'tournament', description: UPCOMING_TOURNAMENT, required: true, autocomplete: true },
-              switchOption('registration', 'Reg reminders and 1-hour DMs. Leave out to follow /t-o settings'),
-              { type: Option.String, name: 'schedule', description: 'Custom reminder times, like 7d,3d,1d,6h. Leave out for the usual four' },
+              // opt-out off: switchOption('registration', 'Reg reminders and 1-hour DMs. Leave out to follow /t-o auto-posts'),
+              // opt-out off: { type: Option.String, name: 'schedule', description: 'Custom reminder times, like 7d,3d,1d,6h. Leave out for the usual four' },
               switchOption('add_event', 'Also make a Discord event from it. Off unless you turn it on'),
             ],
           },
@@ -246,21 +260,22 @@ const commands = [
             description: 'Stop tracking a tournament. Asks first, then Undo puts it back for a minute',
             options: [{ type: Option.String, name: 'tournament', description: TRACKED_TOURNAMENT, required: true, autocomplete: true }],
           },
-          {
-            type: Option.Subcommand,
-            name: 'posts',
-            description: 'What one tracked tournament posts. default follows /t-o settings. Leave all out to see',
-            options: [
-              { type: Option.String, name: 'tournament', description: TRACKED_TOURNAMENT, required: true, autocomplete: true },
-              overrideOption('sets', 'Every finished set'),
-              overrideOption('streams', 'Every set on stream or up next in the stream queue'),
-              overrideOption('calls', 'Every set the TO calls on start.gg'),
-              overrideOption('next', 'Each next opponent once both players are known, round 1 left out'),
-              overrideOption('top8', 'Each event\'s top 8 once the bracket is finished'),
-              overrideOption('registration', 'Reg reminders, plus 1-hour DMs for people with /notify on'),
-              { type: Option.String, name: 'schedule', description: 'Custom reminder times, like 7d,3d,1d,6h. default goes back to the usual four' },
-            ],
-          },
+          // opt-out off: /t-o tournament posts, one tracked tournament's own settings
+          // {
+          //   type: Option.Subcommand,
+          //   name: 'posts',
+          //   description: 'What one tracked tournament posts. default follows /t-o auto-posts. Leave all out to see',
+          //   options: [
+          //     { type: Option.String, name: 'tournament', description: TRACKED_TOURNAMENT, required: true, autocomplete: true },
+          //     overrideOption('sets', 'Every finished set'),
+          //     overrideOption('streams', 'Every set on stream or up next in the stream queue'),
+          //     overrideOption('calls', 'Every set the TO calls on start.gg'),
+          //     overrideOption('next', 'Each next opponent once both players are known, round 1 left out'),
+          //     overrideOption('top8', 'Each event\'s top 8 once the bracket is finished'),
+          //     overrideOption('registration', 'Reg reminders, plus 1-hour DMs for people with /notify on'),
+          //     { type: Option.String, name: 'schedule', description: 'Custom reminder times, like 7d,3d,1d,6h. default goes back to the usual four' },
+          //   ],
+          // },
           {
             type: Option.Subcommand,
             name: 'event',
@@ -278,8 +293,8 @@ const commands = [
       },
       {
         type: Option.Subcommand,
-        name: 'settings',
-        description: 'Automatic posts, recap schedule, language, posts channel and where commands work. TOs only',
+        name: 'auto-posts',
+        description: 'What posts on its own: each kind on or off, threads, auto-track, posts channel, language. TOs only',
         options: SETTINGS_OPTIONS,
       },
     ],

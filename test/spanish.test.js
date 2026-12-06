@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 // node scripts/spanish.js runs the same check and lists what's missing. multi-server, since its commands have
-// everything the single-server ones do, plus /t-o settings channel:
+// everything the single-server ones do, plus /t-o auto-posts channel:
 const directory = mkdtempSync(join(tmpdir(), 'sama-spanish-'));
 process.env.STATE_DIR = directory;
 process.env.MULTI_GUILD = 'true';

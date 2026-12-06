@@ -205,11 +205,11 @@ export default {
   'top 8s off': 'top 8 desactivados',
   'reminders {0}': 'recordatorios {0}',
   'None yet. A TO can track one with `/t-o tournament add`.': 'Ninguno todavía. Un TO puede seguir uno con `/t-o tournament add`.',
-  '-# Each follows /t-o settings until a TO changes it with `/t-o tournament posts`. Only what is off shows here':
-    '-# Cada tipo sigue /t-o settings hasta que un TO lo cambia con `/t-o tournament posts`. Aquí solo se ve lo que está apagado',
+  '-# Each follows /t-o auto-posts until a TO changes it with `/t-o tournament posts`. Only what is off shows here':
+    '-# Cada tipo sigue /t-o auto-posts hasta que un TO lo cambia con `/t-o tournament posts`. Aquí solo se ve lo que está apagado',
   'Tracked tournaments · {0}': 'Torneos seguidos · {0}',
-  '-# Each follows /t-o settings until a TO changes it with `/t-o tournament posts`. Only what is off shows here. `/t-o tournament list` has more on each':
-    '-# Cada tipo sigue /t-o settings hasta que un TO lo cambia con `/t-o tournament posts`. Aquí solo se ve lo que está apagado. `/t-o tournament list` tiene más de cada uno',
+  '-# Each follows /t-o auto-posts until a TO changes it with `/t-o tournament posts`. Only what is off shows here. `/t-o tournament list` has more on each':
+    '-# Cada tipo sigue /t-o auto-posts hasta que un TO lo cambia con `/t-o tournament posts`. Aquí solo se ve lo que está apagado. `/t-o tournament list` tiene más de cada uno',
   // tournamentList
   'No start time yet': 'Todavía sin hora de inicio',
   'Going on now, started <t:{0}:R>': 'En curso, empezó <t:{0}:R>',
@@ -506,4 +506,14 @@ export default {
   '-# {0} at {1}': '-# {0} en {1}',
   'the game': 'el partido',
   '**{0}:** BUF {1} · {2}': '**{0}:** BUF {1} · {2}',
+  'Now tracking {0}. Their placements, set results and stream alerts post here.': 'Ahora sigo a {0}. Sus posiciones, resultados de sets y avisos de stream se publican aquí.',
+  '-# Their placements, sets and streams get posted here, at any tournament. Anyone can track or untrack themselves, and TOs can do it for anyone. Players with no reported sets in 6 months come off the list on their own, and `/t-o cleanup` untracks anyone whose start.gg Discord isn\'t in this server. `/link` your own start.gg instead to use the lookups without being posted': '-# Sus posiciones, sets y streams se publican aquí, en cualquier torneo. Cualquiera puede seguirse o dejar de seguirse, y los TOs pueden hacerlo por cualquiera. Los jugadores sin sets reportados en 6 meses salen de la lista solos, y `/t-o cleanup` deja de seguir a quien no tenga su Discord de start.gg en este servidor. Usa `/link` con tu start.gg para usar las consultas sin que se publique nada sobre ti',
+  'tracked on its own, its name has {0}': 'seguido solo, su nombre tiene {0}',
+  'tracked on its own, {0} registered': 'seguido solo, {0} inscritos',
+  '-# Every set from these posts, whoever plays, along with whatever else `/t-o auto-posts` has on': '-# Cada set de estos torneos se publica, juegue quien juegue, junto con lo demás que tenga activado `/t-o auto-posts`',
+  '**Not tracked**': '**No seguidos**',
+  '-# Only tracked players\' sets post from these. `/t-o tournament add` one to post every set': '-# De estos solo se publican los sets de jugadores seguidos. Agrega uno con `/t-o tournament add` para publicar cada set',
+  '-# Every set from these posts, whoever plays. Anywhere else only tracked players\' sets do. `/t-o tournament list` has more on each': '-# Cada set de estos torneos se publica, juegue quien juegue. En los demás solo los de jugadores seguidos. `/t-o tournament list` tiene más de cada uno',
+  '**Posts:** every set, it\'s tracked': '**Publica:** cada set, está seguido',
+  '**Posts:** only tracked players\' sets, it isn\'t tracked': '**Publica:** solo los sets de jugadores seguidos, no está seguido',
 };

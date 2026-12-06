@@ -120,7 +120,7 @@ test('the snapshot names the server and offers its text channels, its roles and 
   assert.deepEqual(snap.roles, [{ id: TO_ROLE, name: 'TO' }]);
   assert.deepEqual(snap.members, [{ id: OWNER, name: 'Sammy' }, { id: MEMBER, name: 'Crew Discord' }]);
   const names = snap.commands.map(({ name }) => name);
-  for (const name of ['t-o settings', 't-o tournament add', 't-o role add', 'track posts', 'notify', 'slippi add', 'socials_edit add', 'matchmaking channel', 'stats', 'link']) assert.ok(names.includes(name), name);
+  for (const name of ['t-o auto-posts', 't-o tournament add', 't-o role add', 'notify', 'slippi add', 'socials_edit add', 'matchmaking channel', 'stats', 'link']) assert.ok(names.includes(name), name);
   // every command has an area, so none lands under Other
   for (const entry of snap.commands) assert.notEqual(entry.area, 'Other', entry.name);
   // the bot's picture isn't a stat
@@ -139,7 +139,7 @@ test('the snapshot names the server and offers its text channels, its roles and 
 });
 
 test('commands run the bot\'s own handlers as the owner, so they do what discord does, reminders and all', async () => {
-  let out = await command('t-o settings', { sets: false, day: 5, time: '20:00', channel: TEXT, unknown: 'ignored' });
+  let out = await command('t-o auto-posts', { sets: false, day: 5, time: '20:00', channel: TEXT, unknown: 'ignored' });
   assert.match(text(out), /Friday 20:00/);
   assert.match(text(out), new RegExp(`Automatic posts go in <#${TEXT}>`));
   assert.equal(state.messages.sets, false);
@@ -149,10 +149,10 @@ test('commands run the bot\'s own handlers as the owner, so they do what discord
   out = await command('track add', { profile: 'https://start.gg/user/crew' });
   assert.equal(state.players[1].tag, 'Crew');
 
-  // the hand-written copy this replaced tracked it with no reminders and no schedule
-  out = await command('t-o tournament add', { tournament: 'start.gg/tournament/local', schedule: '2d,6h' });
+  // the hand-written copy this replaced tracked it with no reminders. opt-out off: it had its own schedule too
+  out = await command('t-o tournament add', { tournament: 'start.gg/tournament/local' });
   assert.match(text(out), /Tracking Local/);
-  assert.deepEqual(state.tournaments[7].tracked.schedule, [48, 6]);
+  assert.equal(state.tournaments[7].tracked.schedule, undefined);
   assert.ok(state.tournaments[7].reminder.deadline);
 
   out = await command('notify', { user: MEMBER, dm_start: 'on' });
@@ -178,13 +178,13 @@ test('the team\'s owner runs commands for an app a team owns', async () => {
 test('options get discord\'s checks before a handler sees them', async () => {
   const fails = async (name, values, pattern) => assert.match((await command(name, values)).error, pattern, JSON.stringify(values));
   await fails('t-o tournament add', {}, /tournament is needed/);
-  await fails('t-o settings', { threads: 'bogus' }, /threads can't be bogus/);
-  await fails('t-o settings', { event_length: 99 }, /event_length/);
-  await fails('t-o settings', { event_length: 2.5 }, /event_length/);
-  await fails('t-o settings', { event_length: 'x' }, /event_length/);
-  await fails('t-o settings', { sets: 'yes' }, /sets/);
-  await fails('t-o settings', { channel: VOICE }, /channel/);
-  await fails('t-o settings', { channel: '1' }, /channel/);
+  await fails('t-o auto-posts', { threads: 'bogus' }, /threads can't be bogus/);
+  await fails('t-o auto-posts', { event_length: 99 }, /event_length/);
+  await fails('t-o auto-posts', { event_length: 2.5 }, /event_length/);
+  await fails('t-o auto-posts', { event_length: 'x' }, /event_length/);
+  await fails('t-o auto-posts', { sets: 'yes' }, /sets/);
+  await fails('t-o auto-posts', { channel: VOICE }, /channel/);
+  await fails('t-o auto-posts', { channel: '1' }, /channel/);
   await fails('socials_edit add', { name: 'x'.repeat(51), link: 'https://twitch.tv/x' }, /name/);
   await fails('notify', { user: 'abc' }, /user/);
   await fails('notify', { user: '399999999999999999' }, /user/);
@@ -233,9 +233,10 @@ test('Are you sure, Undo and a report\'s buttons press the way they do in discor
 });
 
 test('autocomplete answers with the bot\'s own choices', async () => {
-  let out = await master.masterAction(null, 'autocomplete', { name: 'track posts', option: 'player', value: 'cr' });
+  // opt-out off: this asked track posts, which is gone for now
+  let out = await master.masterAction(null, 'autocomplete', { name: 'track remove', option: 'player', value: 'cr' });
   assert.ok(out.choices.some((choice) => choice.value === '1'));
-  out = await master.masterAction(null, 'autocomplete', { name: 't-o settings', option: 'timezone', value: 'New_Y' });
+  out = await master.masterAction(null, 'autocomplete', { name: 't-o auto-posts', option: 'timezone', value: 'New_Y' });
   assert.ok(out.choices.some((choice) => choice.value === 'America/New_York'));
   assert.equal((await master.masterAction(null, 'autocomplete', { name: 'nope' })).error, 'unknown command');
 });
@@ -411,7 +412,11 @@ test('the page loads the server, lists what it tracks and runs commands from its
   assert.match($('people').innerHTML, new RegExp(`<option value="${MEMBER}">Crew</option>`));
   assert.match($('view').innerHTML, /Tracked players \(1\)/);
   assert.match($('view').innerHTML, /Tracked tournaments \(1\)/);
-  assert.match($('view').innerHTML, /Reminders 48 and 6 hours before/);
+  // opt-out off: a tournament's own reminder schedule showed here
+  assert.match($('view').innerHTML, /<td>By a TO<\/td>/);
+  // a tournament the crew entered that nobody tracks, with a button that tracks it
+  assert.match($('view').innerHTML, /Not tracked \(0\)/);
+  assert.match($('view').innerHTML, /<dt>Auto-track<\/dt><dd><span class="mute">Off<\/span>/);
   assert.match($('view').innerHTML, /#bot/);
   assert.match($('view').innerHTML, /@TO/);
   assert.match($('view').innerHTML, /The bot runs in Buffalo Smash/);
@@ -421,7 +426,7 @@ test('the page loads the server, lists what it tracks and runs commands from its
   assert.match($('nav').innerHTML, /\/stats<\/button>/);
 
   // the form follows the command: on or off, choices, channels, roles, people, numbers and autocomplete
-  $('nav').querySelector('[data-open="t-o settings"]').click();
+  $('nav').querySelector('[data-open="t-o auto-posts"]').click();
   const settingsForm = $('opts').innerHTML;
   assert.match(settingsForm, /<option value="true">True<\/option>/);
   assert.match(settingsForm, new RegExp(`<option value="${TEXT}">#bot<\/option>`));
@@ -439,21 +444,22 @@ test('the page loads the server, lists what it tracks and runs commands from its
   assert.match($('view').innerHTML, /This one posts in #bot for everyone/);
 
   // typing in an autocomplete box asks the bot
-  $('nav').querySelector('[data-open="track posts"]').click();
+  $('nav').querySelector('[data-open="track remove"]').click();
   const player = $('opts').querySelector('[data-opt="player"]');
   player.value = 'cr';
   player.dispatch('input');
   await until(() => $('ac-player').innerHTML.includes('Crew'));
-  $('opts').querySelector('[data-opt="sets"]').dispatch('input');
 
   // run reads each box as its type and skips the empty ones
-  $('nav').querySelector('[data-open="t-o settings"]').click();
+  $('nav').querySelector('[data-open="t-o auto-posts"]').click();
+  // and typing in a box with no autocomplete asks nothing
+  $('opts').querySelector('[data-opt="event_length"]').dispatch('input');
   $('opts').querySelector('[data-opt="bills"]').value = 'true';
   $('opts').querySelector('[data-opt="event_length"]').value = '6';
   $('opts').querySelector('[data-opt="time"]').value = '19:30';
   $('run').onclick();
-  await until(() => $('msg').textContent === 'Ran /t-o settings. Its answer is in Answers.');
-  assert.deepEqual(sent.find((body) => body?.params?.name === 't-o settings').params.values, { bills: true, event_length: 6, time: '19:30' });
+  await until(() => $('msg').textContent === 'Ran /t-o auto-posts. Its answer is in Answers.');
+  assert.deepEqual(sent.find((body) => body?.params?.name === 't-o auto-posts').params.values, { bills: true, event_length: 6, time: '19:30' });
   assert.equal(state.messages.bills, true);
   assert.match($('out').innerHTML, /<b>Automatic posts<\/b>/);
 
@@ -465,23 +471,14 @@ test('the page loads the server, lists what it tracks and runs commands from its
 });
 
 test('the dashboard buttons run commands, open their form and run checks', async () => {
-  await command('track posts', { player: '1', sets: 'off', stream: 'off' });
   const { $ } = page();
   await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
-  // flipping someone's switch runs /track posts for them
-  const switches = $('view').querySelectorAll('[data-flip]');
-  assert.equal(switches.length, 2);
-  assert.equal(switches[0].getAttribute('aria-label'), 'Set results for Crew');
-  assert.equal(switches[0].checked, false);
-  switches[0].checked = true;
-  switches[0].dispatch('change');
-  await until(() => /^Ran \/track posts/.test($('msg').textContent));
-  assert.equal(state.players[1].setResults, true);
-  assert.equal(state.players[1].streamAlerts, false);
-  // a form button opens the command with the row's options filled in
-  find($('view'), 'button', 'Change its posts').click();
-  assert.match($('view').innerHTML, /\/t-o tournament posts/);
-  assert.match($('opts').innerHTML, /data-opt="tournament"[\s\S]*value="7"/);
+  // opt-out off: each tracked player had set result and stream alert switches that ran /track posts, and a
+  // tracked tournament had a Change its posts button for /t-o tournament posts
+  assert.equal($('view').querySelectorAll('[data-flip]').length, 0);
+  // a form button opens the command
+  find($('view'), 'button', 'Change auto-track').click();
+  assert.match($('view').innerHTML, /\/t-o auto-posts/);
   // back to the dashboard for the rest
   find($('nav'), 'button', 'Overview').click();
   // an Are you sure from a dashboard button gets pressed in the answers
@@ -503,7 +500,25 @@ test('the dashboard buttons run commands, open their form and run checks', async
   assert.equal($('msg').textContent, said);
 });
 
-test('automatic posts flip as switches that run /t-o settings', async () => {
+test('tournaments tracked players entered that nobody tracks get their own list, each with a Track it button', async () => {
+  const soon = Math.floor(Date.now() / 1000) + 3600;
+  state.tournaments[8] = { id: 8, name: 'Weekly', slug: 'tournament/weekly', startAt: soon, endAt: soon + 3600, entries: [], userIds: [1] };
+  // no start time yet, and the one who entered isn't tracked anymore
+  state.tournaments[9] = { id: 9, name: 'Online', slug: 'tournament/online', endAt: soon, entries: [], userIds: [99] };
+  try {
+    const { $ } = page();
+    await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
+    const view = $('view').innerHTML;
+    assert.match(view, /Not tracked \(2\)/);
+    assert.match(view, /Weekly<\/a><\/td><td>[^<]+<\/td><td>Crew<\/td><td><button data-run="t-o tournament add" data-tournament="tournament\/weekly">Track it<\/button>/);
+    assert.match(view, /Online<\/a><\/td><td><span class="mute">Not set<\/span><\/td><td><span class="mute">Nobody now<\/span><\/td>/);
+  } finally {
+    delete state.tournaments[8];
+    delete state.tournaments[9];
+  }
+});
+
+test('automatic posts flip as switches that run /t-o auto-posts', async () => {
   const { $ } = page();
   await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
   // one switch per automatic post plus set result colors, the same switch ui as the tracked players
@@ -513,18 +528,18 @@ test('automatic posts flip as switches that run /t-o settings', async () => {
   // the server's members reach the people list under their discord names
   assert.ok($('people').innerHTML.includes('Sammy'));
   const bills = $('view').querySelector('[data-settings-switch="bills"]');
-  assert.equal(bills.getAttribute('aria-label'), 'Bills final results');
+  assert.equal(bills.getAttribute('aria-label'), 'Bills finals');
   assert.equal(bills.checked, true);
   bills.checked = false;
   bills.dispatch('change');
-  await until(() => /^Ran \/t-o settings/.test($('msg').textContent));
+  await until(() => /^Ran \/t-o auto-posts/.test($('msg').textContent));
   assert.equal(state.messages.bills, false);
   assert.equal($('view').querySelector('[data-settings-switch="bills"]').checked, false);
   $('msg').textContent = '';
   const back = $('view').querySelector('[data-settings-switch="bills"]');
   back.checked = true;
   back.dispatch('change');
-  await until(() => /^Ran \/t-o settings/.test($('msg').textContent));
+  await until(() => /^Ran \/t-o auto-posts/.test($('msg').textContent));
   assert.equal(state.messages.bills, true);
 });
 
@@ -701,11 +716,11 @@ test('a private reply stays on the page instead of going to the channel', async 
   let calls = 0;
   channel.send = async () => { calls++; return {}; };
   try {
-    // /track posts with nothing to change answers in private, the way discord only shows it to whoever ran it
-    const out = await command('track posts', { player: '1' });
+    // /notify with nothing to change answers in private, the way discord only shows it to whoever ran it
+    const out = await command('notify', {});
     assert.ok(out.messages.length > 0);
     assert.ok(out.messages.every((reply) => reply.private));
-    assert.match(out.messages[0].content, /set results/);
+    assert.match(out.messages[0].content, /Your pings/);
     assert.equal(calls, 0);
   } finally {
     delete channel.send;

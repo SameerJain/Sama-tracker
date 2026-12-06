@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { ApplicationCommandOptionType as Option, MessageFlags } from 'discord.js';
 import { forGuild, guildLocal, isMultiGuild, postsChannelId, state } from './store.js';
-import { MESSAGE_TYPES, STARTING_LISTS, THREAD_MODES, messageSettings } from './message-settings.js';
+import { MESSAGE_TYPES, STARTING_LISTS, SWITCH_ABOUT, THREAD_MODES, TOURNAMENT_POSTS, messageSettings } from './message-settings.js';
 import { checkDmReminders, checkRegReminders, checkTournaments } from './tracker.js';
 import { COMMAND_GROUPS, commands } from './commands/definitions.js';
 import { handleAutocomplete, handleButton, handleCommand } from './commands/index.js';
@@ -34,7 +34,7 @@ const FUN = Object.values(funCommands).map((fun) => fun.name);
 const POSTS = new Set(['matchmaking search', 'reg_warn', ...FUN]);
 
 // every feature the bot has, in the order they're usually listed, each with its /features command group and its
-// /t-o settings automatic posts, so one row on the page turns a whole feature on or off. every group and every
+// /t-o auto-posts automatic posts, so one row on the page turns a whole feature on or off. every group and every
 // post switch is in here once, which the test checks
 const FEATURES = [
   { label: 'Meme posts', group: 'fun' },
@@ -51,7 +51,7 @@ const FEATURES = [
   { label: 'Tournament lookups', group: 'tournaments' },
   { label: 'Match calls and next opponents', posts: ['calls', 'next'] },
   { label: 'Tournament starting', posts: ['starting'] },
-  { label: 'Placements and top 8s', posts: ['results', 'top8'] },
+  { label: 'Placements and top 8s', posts: ['placements', 'top8'] },
   { label: 'Weekly crew recap', posts: ['recap'] },
   { label: 'Bills', group: 'bills', posts: ['bills'] },
 ];
@@ -59,7 +59,7 @@ const FEATURES = [
 // how the page groups the commands, by how their names start. a new command left out of here shows under Other,
 // which the test fails on
 const AREAS = [
-  ['Setup', ['t-o settings', 'features', 't-o role', 't-o cleanup', 'status', 'help', 'data', 'socials', 'socials_edit']],
+  ['Setup', ['t-o auto-posts', 'features', 't-o role', 't-o cleanup', 'status', 'help', 'data', 'socials', 'socials_edit']],
   ['Players', ['track', 'link', 'unlink', 'notify']],
   ['Tournaments', ['t-o tournament', 'upcoming', 'bracket', 'stream_link', 'who-registered', 'reg_warn']],
   ['Stats', ['profile', 'stats', 'recent', 'run', 'progress', 'h2h', 'predict', 'scout', 'doubles', 'characters']],
@@ -161,6 +161,7 @@ export function masterSnapshot(guildId) {
   return {
     servers: masterServers(), current, multi: isMultiGuild(), commands: COMMANDS, covers: COVERS,
     switches: MESSAGE_TYPES, threadModes: THREAD_MODES, startingLists: STARTING_LISTS, groups: COMMAND_GROUPS, features: FEATURES,
+    tournamentKinds: TOURNAMENT_POSTS, about: SWITCH_ABOUT,
     ...pickers(client?.guilds.cache.get(current)), ...data,
   };
 }
@@ -187,7 +188,7 @@ async function userByTag(raw, guild) {
 }
 
 // discord checks every option against its definition before a handler sees it, and the handlers count on that, like
-// /t-o settings saving threads as it comes. so the page's values get the same checks here, and user, channel and role
+// /t-o auto-posts saving threads as it comes. so the page's values get the same checks here, and user, channel and role
 // ids become the objects discord would send. a User box also takes a start.gg tag or a server member's discord
 // name, the way the people list shows them
 async function readOption(option, raw, guild) {
@@ -286,7 +287,7 @@ async function standIn({ entry, values = {}, customId = null, focused = null }) 
   const member = guild && await guild.members.fetch(user.id).catch(() => null);
   // a command that's a post goes to the bot channel for real, the way discord shows it, with a copy on the page
   const postsIn = entry?.posts ? guild?.channels.cache.get(postsChannelId() ?? '') : undefined;
-  if (entry?.posts && !postsIn) throw new Error('This one posts in the bot channel, and this server hasn\'t picked one yet. Pick it with /t-o settings channel first.');
+  if (entry?.posts && !postsIn) throw new Error('This one posts in the bot channel, and this server hasn\'t picked one yet. Pick it with /t-o auto-posts channel first.');
   const sent = new Map();
   const messages = [];
   let current = null;
@@ -472,7 +473,7 @@ section{border-top:1px solid var(--line);padding-top:22px;margin-top:30px}
 .note{margin:0 0 16px;padding:10px 12px;border:1px solid var(--line);background:var(--accent-soft);border-radius:2px;max-width:70ch}
 .note.posts{background:var(--warn-bg);border-color:var(--warn)}
 dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;margin:12px 0}
-dt{color:var(--mute)}dd{margin:0}dd small{display:block;color:var(--mute);font-size:13px}
+dt{color:var(--mute)}dd{margin:0}dd small,td small{display:block;color:var(--mute);font-size:13px}
 .warn{color:var(--warn);font-weight:600}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th{font-weight:600;color:var(--mute);font-size:13px}

@@ -192,7 +192,7 @@ test('a multi-server start goes through each server\'s channel, skipping what it
   assert.match(err, /can't see a text channel for Voice/);
   assert.match(err, /missing permissions in #locked \(Locked\): SendMessages/);
   assert.match(out, /posting in #good \(Good\)/);
-  assert.match(out, /joined New Server, run \/t-o settings/);
+  assert.match(out, /joined New Server, run \/t-o auto-posts/);
   assert.match(out, /left Good, keeping its saved entry/);
   assert.match(out, /left nameless, keeping its saved entry/);
 });

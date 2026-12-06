@@ -12,6 +12,9 @@ import {
   PROFILE_CHECK_HOURS, SLIPPI_CHECK_MINUTES, PRUNE_CHECK_DAYS, PRUNE_AFTER_DAYS, EVENT_SYNC_MINUTES, BILLS_BASELINE_HOURS, CATCH_UP_HOURS, HOUR, DAY,
 } from './shared.js';
 import { updateTournaments } from './tournaments.js';
+import { trackTournament } from './shared.js';
+
+export { trackTournament };
 import { postNewSets, fixCorrectedResults } from './sets.js';
 import { postStreamAlerts } from './streams.js';
 import { postMatchCalls, followCalls } from './calls.js';
@@ -114,9 +117,9 @@ function watchUptime(client) {
   return outage;
 }
 
-// one server's posts go in its own channel, set by /t-o settings channel:. the old GUILD_ID/CHANNEL_ID
+// one server's posts go in its own channel, set by /t-o auto-posts channel:. the old GUILD_ID/CHANNEL_ID
 // pair migrates into that server's entry, so the first multi-server boot keeps posting there.
-// a cached channel only counts while it's still the saved one, so /t-o settings channel: takes effect on the next check
+// a cached channel only counts while it's still the saved one, so /t-o auto-posts channel: takes effect on the next check
 let botClient = null;
 const channelCache = new Map();
 
@@ -230,7 +233,7 @@ function startChecks() {
 }
 
 // single-server builds post in CHANNEL_ID with everything on the root state. multi-server builds post in
-// each server's channel from /t-o settings channel:
+// each server's channel from /t-o auto-posts channel:
 export function startTracking(client, singleChannel = null) {
   stopping = false;
   const now = secondsNow();
@@ -307,7 +310,7 @@ export function migrateTracking(now = secondsNow()) {
 }
 
 // a tracked tournament used to save every switch as its own field, all on but match calls. now the server's
-// /t-o settings is the default and only what a TO changed is saved, so the old fields become overrides where they
+// /t-o auto-posts is the default and only what a TO changed is saved, so the old fields become overrides where they
 // differ from what they started as, once, for tournaments with no posts yet
 const OLD_SWITCHES = { sets: ['sets', true], stream: ['streams', true], calls: ['calls', false], top8: ['top8', true], reminders: ['registration', true] };
 
@@ -327,19 +330,6 @@ export function migrateTournamentPosts() {
 // a player with no sets yet isn't inactive
 export function newTracked(player) {
   return { ...player, lastCheck: secondsNow(), trackedAt: secondsNow(), streamAlerts: false, setResults: false };
-}
-
-// /t-o tournament add, or a reminder from before tournaments were tracked. it saves no switches, so every kind
-// follows the server's setting until /t-o tournament posts overrides one for this tournament. its sets are looked
-// at from now on, so tracking one partway through doesn't flood its thread with what already happened. reminder
-// fills in at the next reminder check
-export function trackTournament(tournament, by, now = secondsNow()) {
-  tournament.tracked = { by, at: now, posts: {} };
-  tournament.reminder ??= {};
-  tournament.lastCheck = now;
-  // looked at on the next check even when it's far off, for its events and crew
-  tournament.checkedAt = 0;
-  return tournament;
 }
 
 // picks up tag, avatar and connected discord changes for tracked and /link people, 20 a request

@@ -38,7 +38,7 @@ async function run(commandName, { channelId = 'general', parent = null, subcomma
   return parts.length > 1 ? { ...parts[0], content: parts.map((part) => part.content).join('\n') } : parts[0];
 }
 
-const settings = (values) => run('t-o', { subcommand: 'settings', values });
+const settings = (values) => run('t-o', { subcommand: 'auto-posts', values });
 
 test('the posts channel is the one place for public commands, including its threads', async () => {
   state.channelId = 'bots';
@@ -57,12 +57,12 @@ test('settings remain available privately anywhere, including before a channel i
   assert.match(reply.content, /Posts channel:\*\* <#bots>/);
   assert.ok(reply.flags & MessageFlags.Ephemeral);
   state.channelId = null;
-  assert.match((await run('help')).content, /t-o settings channel:/);
+  assert.match((await run('help')).content, /t-o auto-posts channel:/);
 });
 
 test('the separate command-channel options are gone in both modes', async () => {
   const { commands } = await import('../src/commands/definitions.js');
-  const options = commands.find(command => command.name === 't-o').options.find(option => option.name === 'settings').options;
+  const options = commands.find(command => command.name === 't-o').options.find(option => option.name === 'auto-posts').options;
   assert.ok(options.some(option => option.name === 'channel'));
   assert.ok(!options.some(option => ['commands_channel', 'commands_anywhere'].includes(option.name)));
 });

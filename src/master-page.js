@@ -205,7 +205,7 @@ export function masterScript(doc, win) {
   const pill = (on) => `<span class="pill ${on ? 'on' : 'off'}">${on ? 'On' : 'Off'}</span>`;
   const mute = (text) => `<span class="mute">${text}</span>`;
   // one switch per automatic post, the same switch as a player's set results and stream alerts. flipping it
-  // runs /t-o settings for that one switch
+  // runs /t-o auto-posts for that one switch
   const settingSwitch = (key, label, on) => `<label class="flip"><input type="checkbox" role="switch" aria-label="${esc(label)}" data-settings-switch="${esc(key)}"${on ? ' checked' : ''}><span aria-hidden="true"></span></label>`;
   // a button that runs a command, or with fill, opens its page filled in. the rest of its data- attributes are the options
   const command = (name, label, options = {}, fill = false) => `<button data-${fill ? 'fill' : 'run'}="${esc(name)}"${
@@ -216,12 +216,13 @@ export function masterScript(doc, win) {
   const actions = (...buttons) => `<div class="row">${buttons.join('')}</div>`;
   const person = (id) => esc(people.get(id) ?? id);
   const profile = (player) => link(player.slug && `https://www.start.gg/${player.slug}`, esc(player.tag));
-  // where one of a player's extra posts is, as a switch that flips it. saved without it counts as on
-  const flip = (player, key, option) => {
-    const on = player[key] !== false;
-    const label = option === 'sets' ? 'Set results' : 'Stream alerts';
-    return `<label class="flip"><input type="checkbox" role="switch" aria-label="${esc(label)} for ${esc(player.tag)}" data-flip="track posts" data-player="${esc(String(player.userId))}" data-option="${option}"${on ? ' checked' : ''}><span aria-hidden="true"></span></label>`;
-  };
+  // opt-out off: a player's set results and stream alerts as switches that run /track posts. every tracked player's
+  // post for now, see resultsOn in tracker/shared.js
+  // const flip = (player, key, option) => {
+  //   const on = player[key] !== false;
+  //   const label = option === 'sets' ? 'Set results' : 'Stream alerts';
+  //   return `<label class="flip"><input type="checkbox" role="switch" aria-label="${esc(label)} for ${esc(player.tag)}" data-flip="track posts" data-player="${esc(String(player.userId))}" data-option="${option}"${on ? ' checked' : ''}><span aria-hidden="true"></span></label>`;
+  // };
 
   // what's set up in this server, each part with what it means and the buttons that change it
   function overview() {
@@ -232,59 +233,81 @@ export function masterScript(doc, win) {
       ? `The bot is in ${plural(s.servers.length, 'server')} (${serverNames}). Each one keeps its own settings, players and tournaments, so pick the one you want at the top.`
       : `The bot runs in ${esc(serverName())}. Setting <code>MULTI_GUILD=true</code> on Railway lets it run in every server it's invited to, each with its own settings.`;
     let html = `<h2>${esc(serverName())}</h2>`
-      + `<dl><dt>Bot channel</dt><dd>${s.channelId ? `#${esc(channelName())}` : '<span class="warn">Not picked yet</span>'}<small>Where the bot posts and answers commands. Change it with /t-o settings.</small></dd>`
+      + `<dl><dt>Bot channel</dt><dd>${s.channelId ? `#${esc(channelName())}` : '<span class="warn">Not picked yet</span>'}<small>Where the bot posts and answers commands. Change it with /t-o auto-posts.</small></dd>`
       + `<dt>Servers</dt><dd>${servers}</dd>`
       + `<dt>Commands</dt><dd>All ${s.covers.slash} slash commands are in the command list, ${s.commands.length} counting each subcommand, with every option they have in Discord. ${
         esc(s.covers.menus.join(' and '))} from right-clicking a member are the same as /h2h and /scout.</dd></dl>`;
 
     // one row per feature: its commands with their /features switch, and its automatic posts with their
-    // /t-o settings switches. a post's switch is also the default for every tracked tournament
+    // /t-o auto-posts switches. a post's switch is also the default for every tracked tournament
     const features = s.features.map(({ label, group, posts = [] }) => {
       const names = group ? s.groups[group].commands : [];
       return [
         esc(label),
         names.length ? names.map((name) => (name.includes(' ') ? esc(name) : `<code>/${esc(name)}</code>`)).join(' ') : mute('No commands'),
         group ? groupSwitch(group, s.groups[group].label, !settings.commandsOff.includes(group)) : '',
-        posts.length ? posts.map((key) => `${settingSwitch(key, s.switches[key], settings[key])} ${esc(s.switches[key])}`).join('<br>') : mute('Nothing posted'),
+        posts.length ? posts.map((key) => `${settingSwitch(key, s.switches[key], settings[key])} ${esc(s.switches[key])}<small>${esc(s.about[key])}</small>`).join('') : mute('Nothing posted'),
       ];
     });
-    html += section('Features', 'Turn each feature on or off for this server. Commands that are off answer that they\'re off, and automatic posts that are off don\'t go out. Posts here are the default for every tournament, and a tournament can have its own instead. Setup, tracking, /t-o and /notify always stay on.',
+    html += section('Features', 'Turn each feature on or off for this server. Commands that are off answer that they\'re off, and automatic posts that are off don\'t go out, at any tournament. Setup, tracking, /t-o and /notify always stay on.',
       table(['Feature', 'Commands', 'Commands on', 'Automatic posts'], features, '')
-      + actions(fill('features', 'Change command groups'), fill('t-o settings', 'Change posts')));
+      + actions(fill('features', 'Change command groups'), fill('t-o auto-posts', 'Change posts')));
 
-    html += section('Post settings', 'How the automatic posts look and where they go.',
+    html += section('Auto-post settings', 'How the automatic posts look and where they go, from /t-o auto-posts.',
       `<dl><dt>Threads</dt><dd>${esc(s.threadModes[settings.threads])}</dd>`
       + `<dt>Set result colors</dt><dd>${settingSwitch('set_colors', 'Set result colors', settings.setColors)}<small>Green for a win, red for a loss, gold when two of the crew play.</small></dd>`
       + `<dt>Tournament starting</dt><dd>${esc(s.startingLists[settings.startingList])}, skipped past ${esc(settings.startingMax)} people<small>Who the post an hour before a tracked tournament lists. At other tournaments it lists tracked players.</small></dd>`
       + `<dt>Discord events</dt><dd>${esc(settings.eventLength)} hours long when start.gg has no end time</dd>`
       + `<dt>Weekly recap</dt><dd>${esc(DAYS[settings.recapDay])}s at ${esc(settings.recapTime)}, ${esc(settings.timezone)} time</dd>`
       + `<dt>Language</dt><dd>${settings.language === 'es' ? 'Spanish' : 'English'}</dd></dl>`
-      + actions(fill('t-o settings', 'Change settings')));
+      + actions(fill('t-o auto-posts', 'Change settings')));
 
     const players = Object.values(s.players);
-    html += section(`Tracked players (${players.length})`, 'The bot posts their placements here. Set results and stream alerts are extra posts, turned on per player.',
-      table(['Player', 'Discord', 'Set results', 'Stream alerts', ''], players.map((player) => [
+    // opt-out off: the table had Set results and Stream alerts columns with flip(player, 'setResults', 'sets') and
+    // flip(player, 'streamAlerts', 'stream') between Discord and the button
+    html += section(`Tracked players (${players.length})`, 'The bot posts their placements, set results and stream alerts here, at any tournament.',
+      table(['Player', 'Discord', ''], players.map((player) => [
         profile(player), player.discordId ? person(player.discordId) : mute('Not connected'),
-        flip(player, 'setResults', 'sets'),
-        flip(player, 'streamAlerts', 'stream'),
         command('track remove', 'Stop tracking', { player: player.userId }),
       ]), 'Nobody yet. Track someone to start.')
       + actions(fill('track add', 'Track a player'), fill('t-o cleanup', 'Untrack people who left the server')));
 
     const tracked = Object.values(s.tournaments).filter((tournament) => tournament.tracked);
-    html += section(`Tracked tournaments (${tracked.length})`, 'The bot posts every set at these, whoever plays, plus anything else the Features list has on.',
-      table(['Tournament', 'Starts', 'Posts', 'Discord event', ''], tracked.map((tournament) => {
-        const own = Object.entries(tournament.tracked.posts ?? {}).map(([kind, on]) => `${esc(s.switches[kind] ?? kind)} ${pill(on)}`).join('<br>');
+    // how it got tracked: by a TO, or by an auto-track rule in /t-o auto-posts, which says which
+    const how = ({ by, because }) => {
+      if (by !== 'auto') return 'By a TO';
+      return because?.name ? `On its own, its name has ${esc(because.name)}` : `On its own, ${plural(because?.players ?? 0, 'tracked player')} registered`;
+    };
+    // opt-out off: a Posts column showed a tournament's own settings, with a Change its posts button for
+    // /t-o tournament posts. every tournament follows the Features list for now
+    html += section(`Tracked tournaments (${tracked.length})`, 'Every set at these posts, whoever plays, plus anything else the Features list has on.',
+      table(['Tournament', 'Starts', 'Tracked', 'Discord event', ''], tracked.map((tournament) => {
         const event = s.discordEvents[tournament.id];
         return [
           link(`https://www.start.gg/${tournament.slug}`, esc(tournament.name)),
           tournament.startAt ? esc(new Date(tournament.startAt * 1000).toLocaleString()) : mute('Not set'),
-          (own || mute('Same as the Features list')) + (tournament.tracked.schedule ? `<br>Reminders ${esc(tournament.tracked.schedule.join(' and '))} hours before` : ''),
+          how(tournament.tracked),
           event?.eventId && !event.gone ? 'Made' : mute('None'),
-          `${fill('t-o tournament posts', 'Change its posts', { tournament: tournament.id })} ${command('t-o tournament remove', 'Stop tracking', { tournament: tournament.id })}`,
+          command('t-o tournament remove', 'Stop tracking', { tournament: tournament.id }),
         ];
       }), 'None yet. Track one to get every set at it posted.')
-      + actions(fill('t-o tournament add', 'Track a tournament'), fill('t-o tournament event', 'Only make a Discord event'), command('t-o tournament list', 'List them in full')));
+      + `<dl><dt>Auto-track</dt><dd>${[
+        settings.autoTrackNames.length ? `Names with ${esc(settings.autoTrackNames.join(', '))}` : '',
+        settings.autoTrackPlayers ? `When ${plural(settings.autoTrackPlayers, 'tracked player')} register` : '',
+      ].filter(Boolean).join(', or ') || mute('Off')}<small>Tracks tournaments the crew enters on its own, never one with 128 or more entrants. Change it with /t-o auto-posts auto_track and auto_track_players.</small></dd></dl>`
+      + actions(fill('t-o tournament add', 'Track a tournament'), fill('t-o auto-posts', 'Change auto-track'), fill('t-o tournament event', 'Only make a Discord event'), command('t-o tournament list', 'List them in full')));
+
+    // the ones people miss: tracked players are in them, but only those players' sets post
+    const now = Date.now() / 1000;
+    const untracked = Object.values(s.tournaments).filter((tournament) => !tournament.tracked && !tournament.resultsPosted
+      && (tournament.userIds ?? []).length && now <= (tournament.endAt ?? tournament.startAt ?? 0));
+    html += section(`Not tracked (${untracked.length})`, 'Tournaments tracked players entered that nobody tracks. Only those players\' sets post from them. Track one to post every set.',
+      table(['Tournament', 'Starts', 'Tracked players in it', ''], untracked.map((tournament) => [
+        link(`https://www.start.gg/${tournament.slug}`, esc(tournament.name)),
+        tournament.startAt ? esc(new Date(tournament.startAt * 1000).toLocaleString()) : mute('Not set'),
+        (tournament.userIds ?? []).map((id) => s.players[id]?.tag).filter(Boolean).map(esc).join(', ') || mute('Nobody now'),
+        command('t-o tournament add', 'Track it', { tournament: tournament.slug }),
+      ]), 'None. Every tournament the crew entered is tracked.'));
 
     html += section('Pings', 'Who gets pinged or DMed for what. People turn these on for themselves with /notify, and you can change anyone\'s.',
       table(['When', 'Who'], Object.entries(s.pings).map(([kind, ids]) => [esc(PINGS[kind]), ids.map(person).join(', ') || mute('Nobody')]), '')
@@ -331,14 +354,15 @@ export function masterScript(doc, win) {
     overview();
   }
 
-  async function flipped(input) {
-    const { flip: name, player, option } = input.dataset;
-    await run(name, { player, [option]: input.checked ? 'on' : 'off' });
-  }
+  // opt-out off: a player's switch flipped runs /track posts
+  // async function flipped(input) {
+  //   const { flip: name, player, option } = input.dataset;
+  //   await run(name, { player, [option]: input.checked ? 'on' : 'off' });
+  // }
 
-  // flipping an automatic post's switch runs /t-o settings for that one switch, on or off
+  // flipping an automatic post's switch runs /t-o auto-posts for that one switch, on or off
   async function settingsFlipped(input) {
-    await run('t-o settings', { [input.dataset.settingsSwitch]: input.checked });
+    await run('t-o auto-posts', { [input.dataset.settingsSwitch]: input.checked });
   }
 
   // flipping a command group's switch runs /features for that group
@@ -402,8 +426,8 @@ export function masterScript(doc, win) {
   $('nav').onclick = clicked;
   $('view').onclick = clicked;
   $('view').onchange = (event) => {
-    const input = event.target.closest('[data-flip]');
-    if (input) flipped(input);
+    // opt-out off: const input = event.target.closest('[data-flip]');
+    // opt-out off: if (input) flipped(input);
     const setting = event.target.closest('[data-settings-switch]');
     if (setting) settingsFlipped(setting);
     const group = event.target.closest('[data-group-switch]');

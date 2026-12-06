@@ -2,17 +2,17 @@ import * as startgg from '../startgg.js';
 import * as embeds from '../embeds/index.js';
 import { t } from '../i18n.js';
 import { state, save } from '../store.js';
-import { messageEnabled, messageSettings, postsOn } from '../message-settings.js';
+import { BIG_EVENT_ATTENDEES, messageEnabled, messageSettings, postsOn } from '../message-settings.js';
 import { rememberAccounts, serverMembers } from '../accounts.js';
 import { cantMakeEvents, ensureDiscordEvent } from '../discord-events.js';
 import {
-  currentChannel, secondsNow, health, post, postRefs, editPost, posting, named, crewOf, crewIds, endTime, overAt, eventsOf, shouldForgetTournament,
+  currentChannel, secondsNow, health, post, postRefs, editPost, posting, named, crewOf, crewIds, endTime, overAt, eventsOf, shouldForgetTournament, trackTournament,
   ROLL_CALL_MIN_PLAYERS, ROLL_CALL_HOURS_BEFORE, RESULTS_WAIT_HOURS, FULLY_REPORTED_WAIT_HOURS, TOP8_RETRY_HOURS, FAR_OFF_CHECK_HOURS,
   PROJECTED_KEPT_DAYS, HOUR, DAY,
 } from './shared.js';
 import { unpinFinishedThreads, unpinTournamentThread } from './threads.js';
 
-// with /t-o settings events on, each upcoming tracked tournament gets a discord event, once. state.discordEvents keeps
+// with /t-o auto-posts events on, each upcoming tracked tournament gets a discord event, once. state.discordEvents keeps
 // it either way, so an event a mod deleted stays deleted. no due time like the posts, since turning it on is
 // asking for events at the tournaments already coming up
 export async function makeTournamentEvents(guild = currentChannel()?.guild) {
@@ -64,6 +64,25 @@ export async function refreshCrew(tournament, guild = currentChannel()?.guild) {
 async function forget(tournament) {
   await unpinTournamentThread(currentChannel(), tournament);
   delete state.tournaments[tournament.id];
+}
+
+// /t-o auto-posts auto_track and auto_track_players: a tournament the crew entered gets tracked on its own, so a TO doesn't
+// have to remember /t-o tournament add every week. its name has one of the words, or enough tracked players registered.
+// one with an event of 128 or more, a major or regional, never does, since it would post thousands of sets. one a TO
+// stopped tracking stays stopped. tracking it from now on, so a tournament found partway through doesn't flood its thread
+export function autoTrack(tournament, now = secondsNow()) {
+  if (tournament.tracked || tournament.autoSkip || now > endTime(tournament)) return false;
+  const { autoTrackNames, autoTrackPlayers } = messageSettings();
+  const name = (tournament.name ?? '').toLowerCase();
+  const word = autoTrackNames.find((each) => name.includes(each.toLowerCase()));
+  const registered = new Set((tournament.userIds ?? []).filter((id) => state.players[id]).map(String)).size;
+  const enough = autoTrackPlayers > 0 && registered >= autoTrackPlayers;
+  if (!word && !enough) return false;
+  const biggest = Math.max(0, ...(tournament.events ?? []).map((event) => event.numEntrants ?? 0));
+  if (biggest >= BIG_EVENT_ATTENDEES) return false;
+  trackTournament(tournament, 'auto', now);
+  tournament.tracked.because = word ? { name: word } : { players: registered };
+  return true;
 }
 
 export async function updateTournaments() {
@@ -122,6 +141,8 @@ export async function updateTournaments() {
         continue;
       }
       Object.assign(tournament, latest, { checkedAt: secondsNow() });
+      // looked at again on the next check, now with its crew and every event's sets
+      if (autoTrack(tournament)) continue;
       await postRollCall(tournament);
     } catch (err) {
       console.error(`updating ${named(tournament)} failed:`, err.message);
@@ -139,7 +160,7 @@ export async function updateTournaments() {
   save();
 }
 
-// who a Tournament starting post lists, by /t-o settings starting_list: the people it names, and their entries for
+// who a Tournament starting post lists, by /t-o auto-posts starting_list: the people it names, and their entries for
 // grouping them by event. everyone and members only widen it at a tracked tournament, since that's where the bot
 // reads who's registered. everyone reads the entrant list again, and a bigger list than max is { over } before it
 // asks start.gg for each of their events. a hidden entrant list leaves the server members it already knows
@@ -158,7 +179,7 @@ async function startingList(tournament, { startingList: mode, startingMax: max }
 }
 
 // the Tournament starting post, an hour before a tournament with at least 3 people to list. the code still calls
-// it the roll call, which is what it used to be called. more people than /t-o settings starting_max skips it,
+// it the roll call, which is what it used to be called. more people than /t-o auto-posts starting_max skips it,
 // checked again each time until the start in case some drop out or a TO raises the limit
 export async function postRollCall(tournament, postChannel = currentChannel()) {
   if (tournament.rollCallPosted) return;
@@ -195,8 +216,8 @@ export async function postRollCall(tournament, postChannel = currentChannel()) {
 
 // the placements, unless results are switched off. the messages that went out, to edit if they were projected
 async function postPlacements(tournament, entries, dueAt, postChannel) {
-  if (!messageEnabled('results', dueAt)) return [];
-  return post(embeds.results({ ...tournament, entries }, crewOf(tournament)), 'results', dueAt, postChannel);
+  if (!messageEnabled('placements', dueAt)) return [];
+  return post(embeds.results({ ...tournament, entries }, crewOf(tournament)), 'placements', dueAt, postChannel);
 }
 
 // a top 8 discord fails on gets marked for verifyTopEight to retry hourly. the messages that went out
@@ -377,7 +398,7 @@ export async function correctPlacements(tournament, postChannel = currentChannel
     if (entries.length && entries.every(placed)) {
       tournament.entries = latest.entries;
       const final = embeds.results({ ...tournament, entries }, crewOf(tournament));
-      await editPosts(postChannel, projected.results, final, 'results', t('Final placements, the ones above were projected'), tournament);
+      await editPosts(postChannel, projected.results, final, 'placements', t('Final placements, the ones above were projected'), tournament);
       projected.results = [];
     }
   }

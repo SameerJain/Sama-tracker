@@ -422,15 +422,17 @@ async function configure(values, channel) {
     commandName: 't-o', memberPermissions: { has: permission => permission === PermissionFlagsBits.ManageGuild },
     client: { channels: { cache: new Map(channel ? [['posts', channel]] : []) } },
     options: {
-      getSubcommandGroup: () => null, getSubcommand: () => 'settings', getBoolean: name => values[name] ?? null,
+      getSubcommandGroup: () => null, getSubcommand: () => 'auto-posts', getBoolean: name => values[name] ?? null,
       getString: name => values[name] ?? null, getInteger: () => null, getChannel: () => null,
     },
     reply: async result => { reply = result; },
+    // the full list runs to a second message
+    followUp: async result => { reply = { ...reply, content: `${reply.content}\n${result.content}` }; },
   });
   return reply.content;
 }
 
-test('/t-o settings threads checks CHANNEL_ID, not the channel the command ran in', async () => {
+test('/t-o auto-posts threads checks CHANNEL_ID, not the channel the command ran in', async () => {
   state.messages = {};
   let reply;
   await handleCommand({
@@ -438,7 +440,7 @@ test('/t-o settings threads checks CHANNEL_ID, not the channel the command ran i
     memberPermissions: { has: permission => permission === PermissionFlagsBits.ManageGuild },
     client: { channels: { cache: new Map([['posts', fakeChannel({ allowed: [] })], ['elsewhere', fakeChannel()]]) } },
     options: {
-      getSubcommandGroup: () => null, getSubcommand: () => 'settings', getBoolean: () => null,
+      getSubcommandGroup: () => null, getSubcommand: () => 'auto-posts', getBoolean: () => null,
       getString: name => (name === 'threads' ? 'tournament' : null), getInteger: () => null, getChannel: () => null,
     },
     reply: async result => { reply = result; },
@@ -447,7 +449,7 @@ test('/t-o settings threads checks CHANNEL_ID, not the channel the command ran i
   assert.deepEqual(state.messages, {});
 });
 
-test('/t-o settings threads checks the bot can start threads before turning them on', async () => {
+test('/t-o auto-posts threads checks the bot can start threads before turning them on', async () => {
   state.messages = {};
   let reply = await configure({ threads: 'tournament', sets: false }, fakeChannel({ allowed: ['CreatePublicThreads'] }));
   assert.equal(reply, 'I need Send Messages in Threads in <#posts> to start threads. Add them to my role or the channel, then try again.');
@@ -535,8 +537,8 @@ test('a tracked tournament posts every finished set in its thread even with thre
   await tracker.postNewSets(channel);
   assert.equal(thread.sent.length, 2);
 
-  // switched off for the tournament, its sets post nothing, /track posts players' included
-  state.tournaments[5].tracked.posts.sets = false;
+  // switched off in /t-o auto-posts, its sets post nothing, tracked players' included
+  state.messages = { sets: false };
   asked.length = 0;
   sets = [node('t4', now() - 5, local)];
   globalThis.fetch = async () => {
@@ -570,15 +572,15 @@ test('a tracked tournament announces everything in its stream queue, with nobody
   assert.equal(thread.sent.length, 1);
   assert.match(thread.sent[0].embeds[0].data.title, /^Stream alert · /);
 
-  // switched off for the tournament, its queue isn't asked about
-  state.tournaments[5].tracked.posts.streams = false;
+  // switched off in /t-o auto-posts, its queue isn't asked about
+  state.messages = { streams: false };
   state.streamed = [];
   asked.length = 0;
   await tracker.postStreamAlerts(channel, 0);
   assert.deepEqual(asked, []);
 
   // turning it back on mid-tournament catches a set still on stream
-  state.tournaments[5].tracked.posts.streams = true;
+  state.messages = {};
   await tracker.postStreamAlerts(channel, 0);
   assert.deepEqual(asked, ['queue', 'queue']);
   assert.equal(thread.sent.length, 2);

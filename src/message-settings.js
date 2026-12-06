@@ -1,27 +1,32 @@
 import { state } from './store.js';
 import { DEFAULT_RECAP_SCHEDULE } from './reports.js';
 
-// every /t-o settings switch, in the order it lists them. tournament means /t-o tournament posts can change it for
+// every /t-o auto-posts switch, in the order it lists them. tournament means /t-o tournament posts can change it for
 // one tracked tournament, which then follows this switch until it does. discord events show in the server's event
 // list, so a server asks for them, and bills is a buffalo thing
+// opt-out off: every tournament follows these switches for now, with no setting of its own. `tournament: true` on a
+// switch let /t-o tournament posts change it for one tracked tournament; put them back on the six commented below to
+// bring that back, along with /t-o tournament posts in definitions.js and commands/tournaments.js
 export const SWITCHES = {
-  sets: { label: 'Set results', tournament: true },
-  streams: { label: 'Stream alerts', tournament: true },
-  calls: { label: 'Match call pings', tournament: true },
-  next: { label: 'Next opponents', tournament: true },
-  starting: { label: 'Tournament starting posts' },
-  results: { label: 'Tournament placements' },
-  top8: { label: 'Top 8s', tournament: true },
-  registration: { label: 'Registration reminders', tournament: true },
-  events: { label: 'Discord events for tracked tournaments', startsOff: true },
-  slippi: { label: 'Slippi rank changes and season wrap-ups' },
-  recap: { label: 'Weekly crew recap' },
-  bills: { label: 'Bills final results', startsOff: true },
+  sets: { label: 'Set results', about: 'Every finished set at a tracked tournament, and tracked players\' sets anywhere' /* opt-out off: , tournament: true */ },
+  streams: { label: 'Stream alerts', about: 'A set going on stream, pinging its players who turned on /notify streams' /* opt-out off: , tournament: true */ },
+  calls: { label: 'Match calls', about: 'A set called to a station, pinging its players who turned on /notify calls' /* opt-out off: , tournament: true */ },
+  next: { label: 'Next opponents', about: 'Who each player faces next, once both are known' /* opt-out off: , tournament: true */ },
+  starting: { label: 'Tournament starting', about: 'An hour before a tournament starts, who\'s playing in it' },
+  placements: { label: 'Crew placements', about: 'Where the crew placed, once the tournament is over' },
+  top8: { label: 'Top 8s', about: 'Each event\'s full top 8 at a tracked tournament' /* opt-out off: , tournament: true */ },
+  registration: { label: 'Registration reminders', about: 'Reminders before registration closes, plus the 1-hour DMs' /* opt-out off: , tournament: true */ },
+  events: { label: 'Discord events', about: 'A Discord event in the server for each tracked tournament', startsOff: true },
+  slippi: { label: 'Slippi ranks', about: 'Slippi rank changes and the season wrap-up' },
+  recap: { label: 'Weekly recap', about: 'The crew\'s week in one post, once a week' },
+  bills: { label: 'Bills finals', about: 'The Bills final score after each game', startsOff: true },
 };
 export const MESSAGE_TYPES = Object.fromEntries(Object.entries(SWITCHES).map(([type, { label }]) => [type, label]));
+// what each one posts, in a line, so the switches read as different things
+export const SWITCH_ABOUT = Object.fromEntries(Object.entries(SWITCHES).map(([type, { about }]) => [type, about]));
 // the kinds a tracked tournament can override, in the order /t-o tournament posts lists them
 export const TOURNAMENT_POSTS = Object.keys(SWITCHES).filter((type) => SWITCHES[type].tournament);
-// where set results, stream alerts, match calls and next opponents go, named the way /t-o settings lists them
+// where set results, stream alerts, match calls and next opponents go, named the way /t-o auto-posts lists them
 export const THREAD_MODES = { off: 'Off, post in the channel', tournament: 'One thread per tournament', event: 'One thread per event' };
 export const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
@@ -37,14 +42,15 @@ export function messageEnabled(type, dueAt) {
 // server switch either way, and one turned on skips what came due before then, the way the server switch does
 export function postsOn(type, tournament = null, dueAt) {
   const tracked = tournament?.tracked;
-  const override = tracked?.posts?.[type];
+  // only the kinds a tournament can change, none for now. a setting saved before that is left alone
+  const override = TOURNAMENT_POSTS.includes(type) ? tracked?.posts?.[type] : undefined;
   if (override === false) return false;
   if (override === true) return dueAt == null || dueAt >= (tracked.onAt?.[type] ?? 0);
   return messageEnabled(type, dueAt);
 }
 
 // how long a discord event runs when start.gg has no end time, per server. 5 hours is the
-// middle of a weekly, and each server tunes its own with /t-o settings event_length
+// middle of a weekly, and each server tunes its own with /t-o auto-posts event_length
 export const DEFAULT_EVENT_LENGTH_HOURS = 5;
 export const MIN_EVENT_LENGTH_HOURS = 2;
 export const MAX_EVENT_LENGTH_HOURS = 12;
@@ -55,7 +61,7 @@ export const BIG_EVENT_HOURS = 12;
 export const BIG_EVENT_ATTENDEES = 128;
 export const BIG_EVENT_BRACKETS = 5;
 
-// who a Tournament starting post lists at a tracked tournament, by /t-o settings starting_list. a small server
+// who a Tournament starting post lists at a tracked tournament, by /t-o auto-posts starting_list. a small server
 // can list everyone entered, a big one only its tracked players. members, the default, is the tracked players
 // plus anyone entered whose start.gg discord is in the server. at a tournament nobody tracks, the bot only knows
 // the tracked players who entered, so it lists them whatever this says
@@ -64,7 +70,7 @@ export const STARTING_LISTS = {
   members: 'Server members who entered',
   tracked: 'Tracked players only',
 };
-// past this many people the post is skipped, so a big bracket isn't dumped in the channel. /t-o settings
+// past this many people the post is skipped, so a big bracket isn't dumped in the channel. /t-o auto-posts
 // starting_max changes it. the post needs 3 people anyway, so that's the least it can be
 export const DEFAULT_STARTING_MAX = 32;
 export const MIN_STARTING_MAX = 3;
@@ -77,11 +83,18 @@ export function messageSettings() {
   const threads = saved === true ? 'tournament' : Object.hasOwn(THREAD_MODES, saved) ? saved : 'off';
   const startingList = Object.hasOwn(STARTING_LISTS, state.messages.startingList) ? state.messages.startingList : 'members';
   const commandsOff = Array.isArray(state.messages.commandsOff) ? state.messages.commandsOff : [];
+  const autoTrackNames = Array.isArray(state.messages.autoTrackNames) ? state.messages.autoTrackNames.filter((name) => typeof name === 'string' && name) : [];
   return {
-    ...defaults, ...DEFAULT_RECAP_SCHEDULE, eventLength: DEFAULT_EVENT_LENGTH_HOURS, startingMax: DEFAULT_STARTING_MAX,
-    ...state.messages, threads, startingList, commandsOff,
+    ...defaults, ...DEFAULT_RECAP_SCHEDULE, eventLength: DEFAULT_EVENT_LENGTH_HOURS, startingMax: DEFAULT_STARTING_MAX, autoTrackPlayers: 0,
+    ...state.messages, threads, startingList, commandsOff, autoTrackNames,
   };
 }
+
+// /t-o auto-posts auto_track and auto_track_players: tournaments the crew enters get tracked on their own when the name has
+// one of these words, or this many tracked players register. 0 players is off. the limits keep the setting short
+export const MAX_AUTO_TRACK_NAMES = 10;
+export const MAX_AUTO_TRACK_NAME_LENGTH = 40;
+export const MAX_AUTO_TRACK_PLAYERS = 20;
 
 // whether a command group is on in this server. /features turns them off, by its key in COMMAND_GROUPS
 export const commandsOn = (group) => !messageSettings().commandsOff.includes(group);

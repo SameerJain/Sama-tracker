@@ -1,10 +1,10 @@
 import { MessageFlags, PermissionFlagsBits, escapeMarkdown } from 'discord.js';
 import { isMultiGuild, postsChannelId, state, save } from '../store.js';
-import { currentChannel, missingThreadPermissions, secondsNow } from '../tracker.js';
+import { autoTrack, currentChannel, missingThreadPermissions, secondsNow } from '../tracker.js';
 import { POSTING_PERMISSIONS, setChannel } from '../tracker/shared.js';
 import {
-  MAX_EVENT_LENGTH_HOURS, MAX_STARTING_MAX, MESSAGE_TYPES, MIN_EVENT_LENGTH_HOURS, MIN_STARTING_MAX, REG_ROLE, STARTING_LISTS, SWITCHES, THREAD_MODES,
-  WEEKDAYS, messageSettings, postsOn,
+  MAX_AUTO_TRACK_NAME_LENGTH, MAX_AUTO_TRACK_NAMES, MAX_AUTO_TRACK_PLAYERS, MAX_EVENT_LENGTH_HOURS, MAX_STARTING_MAX, MESSAGE_TYPES,
+  MIN_EVENT_LENGTH_HOURS, MIN_STARTING_MAX, REG_ROLE, STARTING_LISTS, SWITCHES, THREAD_MODES, WEEKDAYS, messageSettings, postsOn,
 } from '../message-settings.js';
 import { COMMAND_GROUPS } from './definitions.js';
 import { cantMakeEvents } from '../discord-events.js';
@@ -33,7 +33,7 @@ function timezoneChoices(focused) {
   return zones.slice(0, 25).map((zone) => ({ name: zone, value: zone }));
 }
 
-// every server setting lives on /t-o settings. leaving the options blank shows them all.
+// every server setting lives on /t-o auto-posts. leaving the options blank shows them all.
 async function configureSettings(interaction) {
   const fail = (content) => replyEphemeral(interaction, content);
   const previous = messageSettings();
@@ -80,6 +80,21 @@ async function configureSettings(interaction) {
     }
     changes.startingMax = startingMax;
   }
+  const autoTrackNames = interaction.options.getString('auto_track');
+  if (autoTrackNames !== null) {
+    const names = /^\s*(none|off)\s*$/i.test(autoTrackNames) ? [] : [...new Set(autoTrackNames.split(',').map((name) => name.trim()).filter(Boolean))];
+    if (names.length > MAX_AUTO_TRACK_NAMES || names.some((name) => name.length > MAX_AUTO_TRACK_NAME_LENGTH)) {
+      return fail(t`Auto-track takes up to ${MAX_AUTO_TRACK_NAMES} names of up to ${MAX_AUTO_TRACK_NAME_LENGTH} characters, comma-separated, like JRock, Monday Night.`);
+    }
+    changes.autoTrackNames = names;
+  }
+  const autoTrackPlayers = interaction.options.getInteger('auto_track_players');
+  if (autoTrackPlayers !== null) {
+    if (!Number.isInteger(autoTrackPlayers) || autoTrackPlayers < 0 || autoTrackPlayers > MAX_AUTO_TRACK_PLAYERS) {
+      return fail(t`Auto-track by players is 0 to ${MAX_AUTO_TRACK_PLAYERS} tracked players, and 0 turns it off.`);
+    }
+    changes.autoTrackPlayers = autoTrackPlayers;
+  }
   const pickedLanguage = interaction.options.getString('language');
   if (pickedLanguage !== null) {
     if (!Object.hasOwn(LANGUAGES, pickedLanguage)) return fail(t('Pick English or Español.'));
@@ -98,7 +113,7 @@ async function configureSettings(interaction) {
   if (changes.threads && changes.threads !== 'off') {
     // checked when it's turned on so it doesn't wait for the next tournament to find out. in the posts
     // channel, not wherever this ran. a multi-server build with no posts channel yet posts nothing, and
-    // /t-o settings checks threads when it picks a channel
+    // /t-o auto-posts checks threads when it picks a channel
     const channelId = channel?.id ?? postsChannelId();
     const postChannel = channel ?? (channelId && (interaction.client.channels.cache.get(channelId) ?? currentChannel()));
     if (postChannel) {
@@ -120,8 +135,8 @@ async function configureSettings(interaction) {
     setTimeout(() => pending.delete(target), ASK_SECONDS * 1000).unref?.();
     return askFirst(interaction, 'settings', target, t`Turn off ${postNames(turningOff)}? They stay off until a TO turns them back on, and what comes due meanwhile is skipped.`, t('Turn them off'), { ephemeral: true });
   }
-  applySettings(asked);
-  await replyInParts(interaction, [...settingsLines(), ...channelLines], { ephemeral: true });
+  const tracked = applySettings(asked);
+  await replyInParts(interaction, [...settingsLines(), ...tracked, ...channelLines], { ephemeral: true });
   await registerLanguage(interaction.guild, pickedLanguage);
 }
 
@@ -150,6 +165,9 @@ function applySettings({ changes, channel }) {
     saved.recapChangedAt = now;
   }
   state.messages = { ...state.messages, ...saved };
+  // new auto-track rules reach the tournaments the crew is already in right away, not at their next check
+  const autoTracked = ['autoTrackNames', 'autoTrackPlayers'].some((key) => Object.hasOwn(saved, key))
+    ? Object.values(state.tournaments).filter((tournament) => autoTrack(tournament, now)) : [];
   if (channel) {
     state.channelId = channel.id;
     if (!isMultiGuild()) setChannel(channel);
@@ -157,6 +175,7 @@ function applySettings({ changes, channel }) {
   delete state.messages.commandChannels;
   save();
   if (saved.language) switchFunLanguage(saved.language);
+  return autoTracked.length ? [t`Tracking now: ${listOf(autoTracked.map((tournament) => escapeMarkdown(tournament.name)))}.`] : [];
 }
 
 // a single-server build registers its commands in the server's language, so their descriptions switch too.
@@ -171,15 +190,15 @@ async function registerLanguage(guild, picked) {
 
 // the full list would run past what one message holds, so the answer is what changed and where to see the rest
 confirmable('settings', {
-  command: '/t-o settings',
+  command: '/t-o auto-posts',
   run: (target, press) => {
     const asked = pending.get(target);
     pending.delete(target);
-    if (!asked) return { content: t('That button doesn\'t work anymore. Run `/t-o settings` again.') };
+    if (!asked) return { content: t('That button doesn\'t work anymore. Run `/t-o auto-posts` again.') };
     const off = Object.keys(MESSAGE_TYPES).filter((type) => asked.changes[type] === false);
-    applySettings(asked);
+    const tracked = applySettings(asked);
     registerLanguage(press?.guild, asked.changes.language).catch((err) => console.error('registering the commands failed:', err.message));
-    return { content: [t`Turned off ${postNames(off)}.`, ...asked.channelLines, t('-# `/t-o settings` with no options shows every setting.')].join('\n') };
+    return { content: [t`Turned off ${postNames(off)}.`, ...tracked, ...asked.channelLines, t('-# `/t-o auto-posts` with no options shows every setting.')].join('\n') };
   },
   cancel: (target) => {
     pending.delete(target);
@@ -187,22 +206,27 @@ confirmable('settings', {
   },
 });
 
-// every setting, shown when /t-o settings has no options and after a change. lines, since the whole list with its
+// every setting, shown when /t-o auto-posts has no options and after a change. lines, since the whole list with its
 // footnotes runs past what one message holds, in spanish and in a multi-server build
 function settingsLines() {
   const settings = messageSettings();
   const onOff = (on) => (on ? t('on') : t('off'));
   const lines = [t('**Automatic posts**')];
-  // a tournament with its own setting doesn't follow this one, so say which, or turning one off here looks broken
-  const live = Object.values(state.tournaments).filter((tournament) => tournament.tracked && !tournament.resultsPosted);
-  for (const [key, { label, tournament }] of Object.entries(SWITCHES)) {
+  // opt-out off: a tournament with its own setting doesn't follow this one, so say which, or turning one off here looks broken
+  // const live = Object.values(state.tournaments).filter((tournament) => tournament.tracked && !tournament.resultsPosted);
+  for (const [key, { label, about }] of Object.entries(SWITCHES)) {
     if (key === 'recap') continue;
-    const differ = tournament ? live.filter((each) => postsOn(key, each) !== settings[key]).map((each) => escapeMarkdown(each.name)) : [];
-    let except = '';
-    if (differ.length) except = settings[key] ? t` · off for ${listOf(differ)}` : t` · on for ${listOf(differ)}`;
-    lines.push(t`**${t(label)}:** ${onOff(settings[key])}${except}`);
+    // opt-out off: const differ = tournament ? live.filter((each) => postsOn(key, each) !== settings[key]).map((each) => escapeMarkdown(each.name)) : [];
+    // let except = '';
+    // if (differ.length) except = settings[key] ? t` · off for ${listOf(differ)}` : t` · on for ${listOf(differ)}`;
+    // what it posts after the switch, so two that sound alike read as different things
+    lines.push(t`**${t(label)}:** ${onOff(settings[key])} · ${t(about)}`);
   }
   lines.push(t`**Tournament starting lists:** ${t(STARTING_LISTS[settings.startingList])}, skipped past ${settings.startingMax} people`);
+  const rules = [];
+  if (settings.autoTrackNames.length) rules.push(t`names with ${settings.autoTrackNames.map(escapeMarkdown).join(', ')}`);
+  if (settings.autoTrackPlayers) rules.push(t`${settings.autoTrackPlayers}+ tracked players registered`);
+  lines.push(t`**Auto-track:** ${rules.length ? rules.join(' · ') : t('off')}`);
   lines.push(t`**Threads:** ${t(THREAD_MODES[settings.threads])}`);
   lines.push(t`**Event length:** ${settings.eventLength} hours`);
   lines.push(t`**Set result colors:** ${onOff(settings.setColors)}`);
@@ -210,7 +234,8 @@ function settingsLines() {
   lines.push(postsChannelId() ? t`**Posts channel:** <#${postsChannelId()}>` : t('**Posts channel:** not set'));
   lines.push('', t('**Weekly recap**'),
     t`**Posts:** ${onOff(settings.recap)} · **Day and time:** ${t(WEEKDAYS[settings.recapDay])} ${settings.recapTime} ${zoneLabel(settings.timezone)}`,
-    t('-# Set results, stream alerts, match calls, next opponents, top 8s and reg reminders here are the default for every tournament. /t-o tournament posts changes one tournament.'),
+    // opt-out off: t('-# Set results, stream alerts, match calls, next opponents, top 8s and reg reminders here are the default for every tournament. /t-o tournament posts changes one tournament.'),
+    t('-# Every tracked tournament follows these. `auto_track` and `auto_track_players` track tournaments on their own, never ones with 128+ entrants.'),
     t('-# Stream alerts, match calls and next opponents still going on post when switched back on. Anything else missed while off stays skipped. Recap schedule changes apply to future recaps.'),
     t('-# `events` makes a Discord event for each upcoming tracked tournament, once each. Needs Manage Events'),
     t('-# `threads` has three modes for set results, stream alerts, match calls and next opponents. Off posts them here, except a tracked tournament\'s, which always get a thread. One per tournament gives each tournament a thread, and one per event gives each event its own, like Genesis 11 · Ultimate Singles. Each thread pins its channel card until the tournament ends.'),
@@ -312,92 +337,94 @@ confirmable('social', {
   tooLate: () => t('Too late to undo. `/socials_edit add` it again.'),
 });
 
-// /track posts switches and the player field each one sets. onAt saves when set results went from off to on,
-// since the set check never asked start.gg about sets from while they were off
-const POST_SWITCHES = {
-  sets: { field: 'setResults', onAt: 'setResultsOnAt' },
-  stream: { field: 'streamAlerts' },
-};
-// players saved before set results and stream alerts started off have no field, which counts as on
-const isOn = (player, field) => player[field] !== false;
-
-// Set results on and stream alerts off, or Set results and stream alerts on when they match
-function switchesText({ sets, stream }) {
-  if (stream === undefined) return sets ? t('Set results on') : t('Set results off');
-  if (sets === undefined) return stream ? t('Stream alerts on') : t('Stream alerts off');
-  if (sets === stream) return sets ? t('Set results and stream alerts on') : t('Set results and stream alerts off');
-  return sets ? t('Set results on and stream alerts off') : t('Set results off and stream alerts on');
-}
-
-// returns what to reply
-function flipPosts(choice, changes) {
-  const now = secondsNow();
-  for (const player of choice === 'all' ? Object.values(state.players) : [choice]) {
-    for (const [name, on] of Object.entries(changes)) {
-      const { field, onAt } = POST_SWITCHES[name];
-      if (on && onAt && player[field] === false) player[onAt] = now;
-      player[field] = on;
-    }
-  }
-  save();
-  const who = choice === 'all' ? t('everyone') : escapeMarkdown(choice.tag);
-  return t`${switchesText(changes)} for ${who}.`;
-}
-
-// set results off for everyone asks first, since sets finished while they're off never get posted. the target
-// says what the same command did to stream alerts, so pressing it changes both
-confirmable('sets_off', {
-  command: '/track posts player:all sets:off',
-  run: (target) => {
-    const changes = { sets: false };
-    const stream = { 'all-stream-on': true, 'all-stream-off': false }[target];
-    if (stream !== undefined) changes.stream = stream;
-    return { content: flipPosts('all', changes) };
-  },
-  cancel: () => t('Set results stay the way they were.'),
-});
-
-// where a player's or everyone's are at, for /track posts with no switches
-function postsText(choice) {
-  if (choice !== 'all') {
-    const tag = escapeMarkdown(choice.tag);
-    const setOn = isOn(choice, 'setResults');
-    const streamOn = isOn(choice, 'streamAlerts');
-    if (setOn && streamOn) return t`${tag}: set results on, stream alerts on.`;
-    if (setOn && !streamOn) return t`${tag}: set results on, stream alerts off.`;
-    if (!setOn && streamOn) return t`${tag}: set results off, stream alerts on.`;
-    return t`${tag}: set results off, stream alerts off.`;
-  }
-  const players = Object.values(state.players);
-  const on = (field) => players.filter((player) => isOn(player, field)).length;
-  return t`Set results are on for ${on('setResults')} and stream alerts for ${on('streamAlerts')} of the ${count(players.length, 'tracked player')}.`;
-}
-
-// /track posts: a tracked player's set results and stream alerts, or everyone's with all. anyone can see them and
-// change their own, only TOs can change someone else's or everyone's
-function trackPosts(interaction) {
-  const choice = interaction.options.getString('player')?.toLowerCase() === 'all' ? 'all' : readTracked(interaction);
-  if (!choice) return replyNotTracked(interaction);
-
-  const changes = {};
-  for (const name of Object.keys(POST_SWITCHES)) {
-    const value = interaction.options.getString(name);
-    if (value) changes[name] = value === 'on';
-  }
-  // off here still shows up at a tracked tournament, which reads as the switch not working without this
-  const covers = t('-# These only cover tournaments nobody tracks. A tracked tournament posts every set and stream alert whoever plays, following `/t-o tournament posts`');
-  if (!Object.keys(changes).length) return interaction.reply({ content: `${postsText(choice)}\n${covers}`, flags: MessageFlags.Ephemeral, allowedMentions: { parse: [] } });
-  if (choice === 'all' && !isTO(interaction)) return notTO(interaction, t('change everyone\'s posts'));
-  if (choice !== 'all' && !isSelf(interaction, choice) && !isTO(interaction)) return notTO(interaction, t('change someone else\'s posts. Leave out `player` to change yours'));
-
-  // nothing to lose when it's already off for everyone
-  const players = Object.values(state.players);
-  if (choice === 'all' && changes.sets === false && players.some((player) => isOn(player, 'setResults'))) {
-    const target = { true: 'all-stream-on', false: 'all-stream-off' }[changes.stream] ?? 'all';
-    return askFirst(interaction, 'sets_off', target, t`Turn set results off for all ${players.length} tracked players? Sets they finish while it's off never get posted, even after it's back on.`, t('Turn off'));
-  }
-  return interaction.reply({ content: flipPosts(choice, changes), allowedMentions: { parse: [] } });
-}
+// opt-out off: /track posts, everything down to the /notify switches. every tracked player's sets and streams
+// post for now, see resultsOn in tracker/shared.js
+// // /track posts switches and the player field each one sets. onAt saves when set results went from off to on,
+// // since the set check never asked start.gg about sets from while they were off
+// const POST_SWITCHES = {
+//   sets: { field: 'setResults', onAt: 'setResultsOnAt' },
+//   stream: { field: 'streamAlerts' },
+// };
+// // players saved before set results and stream alerts started off have no field, which counts as on
+// const isOn = (player, field) => player[field] !== false;
+//
+// // Set results on and stream alerts off, or Set results and stream alerts on when they match
+// function switchesText({ sets, stream }) {
+//   if (stream === undefined) return sets ? t('Set results on') : t('Set results off');
+//   if (sets === undefined) return stream ? t('Stream alerts on') : t('Stream alerts off');
+//   if (sets === stream) return sets ? t('Set results and stream alerts on') : t('Set results and stream alerts off');
+//   return sets ? t('Set results on and stream alerts off') : t('Set results off and stream alerts on');
+// }
+//
+// // returns what to reply
+// function flipPosts(choice, changes) {
+//   const now = secondsNow();
+//   for (const player of choice === 'all' ? Object.values(state.players) : [choice]) {
+//     for (const [name, on] of Object.entries(changes)) {
+//       const { field, onAt } = POST_SWITCHES[name];
+//       if (on && onAt && player[field] === false) player[onAt] = now;
+//       player[field] = on;
+//     }
+//   }
+//   save();
+//   const who = choice === 'all' ? t('everyone') : escapeMarkdown(choice.tag);
+//   return t`${switchesText(changes)} for ${who}.`;
+// }
+//
+// // set results off for everyone asks first, since sets finished while they're off never get posted. the target
+// // says what the same command did to stream alerts, so pressing it changes both
+// confirmable('sets_off', {
+//   command: '/track posts player:all sets:off',
+//   run: (target) => {
+//     const changes = { sets: false };
+//     const stream = { 'all-stream-on': true, 'all-stream-off': false }[target];
+//     if (stream !== undefined) changes.stream = stream;
+//     return { content: flipPosts('all', changes) };
+//   },
+//   cancel: () => t('Set results stay the way they were.'),
+// });
+//
+// // where a player's or everyone's are at, for /track posts with no switches
+// function postsText(choice) {
+//   if (choice !== 'all') {
+//     const tag = escapeMarkdown(choice.tag);
+//     const setOn = isOn(choice, 'setResults');
+//     const streamOn = isOn(choice, 'streamAlerts');
+//     if (setOn && streamOn) return t`${tag}: set results on, stream alerts on.`;
+//     if (setOn && !streamOn) return t`${tag}: set results on, stream alerts off.`;
+//     if (!setOn && streamOn) return t`${tag}: set results off, stream alerts on.`;
+//     return t`${tag}: set results off, stream alerts off.`;
+//   }
+//   const players = Object.values(state.players);
+//   const on = (field) => players.filter((player) => isOn(player, field)).length;
+//   return t`Set results are on for ${on('setResults')} and stream alerts for ${on('streamAlerts')} of the ${count(players.length, 'tracked player')}.`;
+// }
+//
+// // /track posts: a tracked player's set results and stream alerts, or everyone's with all. anyone can see them and
+// // change their own, only TOs can change someone else's or everyone's
+// function trackPosts(interaction) {
+//   const choice = interaction.options.getString('player')?.toLowerCase() === 'all' ? 'all' : readTracked(interaction);
+//   if (!choice) return replyNotTracked(interaction);
+//
+//   const changes = {};
+//   for (const name of Object.keys(POST_SWITCHES)) {
+//     const value = interaction.options.getString(name);
+//     if (value) changes[name] = value === 'on';
+//   }
+//   // off here still shows up at a tracked tournament, which reads as the switch not working without this
+//   const covers = t('-# These only cover tournaments nobody tracks. A tracked tournament posts every set and stream alert whoever plays, following `/t-o tournament posts`');
+//   if (!Object.keys(changes).length) return interaction.reply({ content: `${postsText(choice)}\n${covers}`, flags: MessageFlags.Ephemeral, allowedMentions: { parse: [] } });
+//   if (choice === 'all' && !isTO(interaction)) return notTO(interaction, t('change everyone\'s posts'));
+//   if (choice !== 'all' && !isSelf(interaction, choice) && !isTO(interaction)) return notTO(interaction, t('change someone else\'s posts. Leave out `player` to change yours'));
+//
+//   // nothing to lose when it's already off for everyone
+//   const players = Object.values(state.players);
+//   if (choice === 'all' && changes.sets === false && players.some((player) => isOn(player, 'setResults'))) {
+//     const target = { true: 'all-stream-on', false: 'all-stream-off' }[changes.stream] ?? 'all';
+//     return askFirst(interaction, 'sets_off', target, t`Turn set results off for all ${players.length} tracked players? Sets they finish while it's off never get posted, even after it's back on.`, t('Turn off'));
+//   }
+//   return interaction.reply({ content: flipPosts(choice, changes), allowedMentions: { parse: [] } });
+// }
 
 // what each /notify switch keeps a list of, how the bulk question names a change, lowercase since that capitalizes
 // only the first letter like /track posts, and what the reply says, to whoever ran it when self or about someone else.
@@ -412,7 +439,8 @@ const PINGS = {
     unlinked: (self) => (self
       ? t('Match call pings need your start.gg, so `/link` first. Leave out the link and it finds yours.')
       : t('Match call pings need their start.gg. Ask them to run `/link` with their profile link.')),
-    serverOff: () => t('-# Match calls are off by default for tournaments, so pings only come where `/t-o tournament posts` turned them on.'),
+    // opt-out off: serverOff: () => t('-# Match calls are off by default for tournaments, so pings only come where `/t-o tournament posts` turned them on.'),
+    serverOff: () => t('-# Match calls are off in `/t-o auto-posts`, so nobody gets these pings until a TO turns them on.'),
   },
   next: {
     list: 'nextPings',
@@ -422,7 +450,8 @@ const PINGS = {
     unlinked: (self) => (self
       ? t('Next opponent pings need your start.gg, so `/link` first. Leave out the link and it finds yours.')
       : t('Next opponent pings need their start.gg. Ask them to run `/link` with their profile link.')),
-    serverOff: () => t('-# Next opponents are off by default for tournaments, so pings only come where `/t-o tournament posts` turned them on.'),
+    // opt-out off: serverOff: () => t('-# Next opponents are off by default for tournaments, so pings only come where `/t-o tournament posts` turned them on.'),
+    serverOff: () => t('-# Next opponents are off in `/t-o auto-posts`, so nobody gets these pings until a TO turns them on.'),
   },
   streams: {
     list: 'streamPings',
@@ -432,7 +461,8 @@ const PINGS = {
     unlinked: (self) => (self
       ? t('Stream alert pings need your start.gg, so `/link` first. Leave out the link and it finds yours.')
       : t('Stream alert pings need their start.gg. Ask them to run `/link` with their profile link.')),
-    serverOff: () => t('-# Stream alerts are off by default for tournaments, so pings only come where `/t-o tournament posts` turned them on.'),
+    // opt-out off: serverOff: () => t('-# Stream alerts are off by default for tournaments, so pings only come where `/t-o tournament posts` turned them on.'),
+    serverOff: () => t('-# Stream alerts are off in `/t-o auto-posts`, so nobody gets these pings until a TO turns them on.'),
   },
   registration: {
     list: 'regPings',
@@ -485,9 +515,10 @@ function notifyText(discordId, me, name = null) {
     t`**Start DMs:** ${onOff(has('dm_start'))}`,
   ];
   if (me && state.players[me.userId]) {
-    const setOn = onOff(isOn(me, 'setResults'));
-    const streamOn = onOff(isOn(me, 'streamAlerts'));
-    const posts = t`with set results ${setOn} and stream alerts ${streamOn}. \`/track posts\` changes those`;
+    // opt-out off: const setOn = onOff(isOn(me, 'setResults'));
+    // opt-out off: const streamOn = onOff(isOn(me, 'streamAlerts'));
+    // opt-out off: const posts = t`with set results ${setOn} and stream alerts ${streamOn}. \`/track posts\` changes those`;
+    const posts = t('so set results and stream alerts post here');
     lines.push(yours ? t`-# You're tracked as ${escapeMarkdown(me.tag)}, ${posts}` : t`-# They're tracked as ${escapeMarkdown(me.tag)}, ${posts}`);
   }
   return lines.join('\n');
@@ -686,7 +717,7 @@ function notify(interaction) {
 
 // null means the channel is usable. a string is the private error, and an array is public notes.
 function channelChange(interaction, channel) {
-  if (!interaction.guildId && !interaction.guild?.id) return t('Run `/t-o settings` in a server, not in DMs.');
+  if (!interaction.guildId && !interaction.guild?.id) return t('Run `/t-o auto-posts` in a server, not in DMs.');
   if (!channel.isTextBased?.()) return t('Pick a text channel.');
   // a channel discord didn't send in full has no permissionsFor, and goes unchecked
   const has = channel.permissionsFor?.(interaction.client.user);
@@ -694,7 +725,7 @@ function channelChange(interaction, channel) {
   if (missing.length) return t`I need ${permissionList(missing)} in <#${channel.id}> to post there. Add them to my role or the channel, then try again.`;
   const lines = [t`Automatic posts go in <#${channel.id}>.`];
   if (has && !has.has(PermissionFlagsBits.AttachFiles)) lines.push(t('-# Without Attach Files there, posts that upload character art, rank badges or the Slippi logo fail.'));
-  // a tracked tournament always posts in a thread, whatever /t-o settings threads says
+  // a tracked tournament always posts in a thread, whatever /t-o auto-posts threads says
   const threads = missingThreadPermissions(channel);
   if (threads?.length) lines.push(t`-# Without ${permissionList(threads)} there, set results, stream alerts, match calls and next opponents post in the channel instead of threads.`);
   else lines.push(...pinNote(channel, interaction.client?.user));
@@ -708,4 +739,5 @@ function pinNote(postChannel, me) {
   return has && !has.has(PermissionFlagsBits.PinMessages) ? [t('-# Without Pin Messages there, thread cards don\'t get pinned.')] : [];
 }
 
-export { configureSettings, commandGroups, timezoneChoices, socialsAdd, socialsRemove, trackPosts, notify };
+export { configureSettings, commandGroups, timezoneChoices, socialsAdd, socialsRemove, notify };
+// opt-out off: trackPosts goes back in the exports

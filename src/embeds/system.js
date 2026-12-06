@@ -5,12 +5,13 @@ import { SAM_AI } from '../samai.js';
 import { colors, FOOTER, baseEmbed, shortSchedule, withLines, withSections, playerLink, count, t } from './shared.js';
 import { locationText } from './tournaments.js';
 
-// kinds a tracked tournament can have off, named for the list. each follows /t-o settings until a TO overrides it.
-// a custom reminder schedule shows with it, so TOs can see which tournaments don't use the default
-const TOURNAMENT_OFF = {
-  sets: () => t('sets off'), streams: () => t('stream alerts off'), calls: () => t('match calls off'), next: () => t('next opponents off'),
-  top8: () => t('top 8s off'), registration: () => t('reg reminders off'),
-};
+// opt-out off: every tournament follows /t-o auto-posts for now, so none has its own settings to list
+// // kinds a tracked tournament can have off, named for the list. each follows /t-o auto-posts until a TO overrides it.
+// // a custom reminder schedule shows with it, so TOs can see which tournaments don't use the default
+// const TOURNAMENT_OFF = {
+//   sets: () => t('sets off'), streams: () => t('stream alerts off'), calls: () => t('match calls off'), next: () => t('next opponents off'),
+//   top8: () => t('top 8s off'), registration: () => t('reg reminders off'),
+// };
 
 // tracked tournaments that aren't over, soonest first
 function stillTracked(tournaments) {
@@ -18,19 +19,36 @@ function stillTracked(tournaments) {
     .sort((a, b) => (a.startAt ?? Infinity) - (b.startAt ?? Infinity));
 }
 
-// what a tracked tournament has off, and its own reminder times. only what's off, since everything starts on
-function offNotes(tournament) {
-  const notes = Object.entries(TOURNAMENT_OFF).filter(([name]) => !postsOn(name, tournament)).map(([, note]) => note());
-  if (postsOn('registration', tournament) && Array.isArray(tournament.tracked.schedule)) {
-    notes.push(t`reminders ${shortSchedule(tournament.tracked.schedule)}`);
-  }
-  return notes;
+// opt-out off: offNotes, what a tracked tournament had off and its own reminder times
+// // what a tracked tournament has off, and its own reminder times. only what's off, since everything starts on
+// function offNotes(tournament) {
+//   const notes = Object.entries(TOURNAMENT_OFF).filter(([name]) => !postsOn(name, tournament)).map(([, note]) => note());
+//   if (postsOn('registration', tournament) && Array.isArray(tournament.tracked.schedule)) {
+//     notes.push(t`reminders ${shortSchedule(tournament.tracked.schedule)}`);
+//   }
+//   return notes;
+// }
+
+// how a tracked tournament got tracked, when auto-track did it, so a TO can tell why one they never added posts
+function trackedNotes(tournament) {
+  const { by, because } = tournament.tracked;
+  if (by !== 'auto') return [];
+  if (because?.name) return [t`tracked on its own, its name has ${escapeMarkdown(because.name)}`];
+  return [t`tracked on its own, ${count(because?.players ?? 0, 'tracked player')} registered`];
+}
+
+// tournaments tracked players entered that nobody tracks and that aren't over, soonest first. only those
+// players' sets and streams post from them, which is what people don't expect
+function untracked(tournaments, now) {
+  return Object.values(tournaments).filter((tournament) => !tournament.tracked && !tournament.resultsPosted && (tournament.userIds ?? []).length
+    && now <= (tournament.endAt ?? tournament.startAt ?? 0))
+    .sort((a, b) => (a.startAt ?? Infinity) - (b.startAt ?? Infinity));
 }
 
 // /t-o tournament list: each tracked tournament with when and where, what it has off, its next reg reminder, and
 // its Discord event and threads once it has them. /track list has the one-line version under the players.
 // reminders are next reminder times by tournament id, events are state.discordEvents and threads state.threads
-export function tournamentList(tournaments, { now, reminders = {}, events = {}, threads = {}, guildId = null } = {}) {
+export function tournamentList(tournaments, { now, reminders = {}, events = {}, threads = {}, guildId = null, players = {} } = {}) {
   const tracked = stillTracked(tournaments);
   const lines = tracked.flatMap((tournament) => {
     const { startAt, endAt, slug } = tournament;
@@ -38,7 +56,7 @@ export function tournamentList(tournaments, { now, reminders = {}, events = {}, 
     let when = `<t:${startAt}:f> · <t:${startAt}:R>`;
     if (!startAt) when = t('No start time yet');
     else if (live) when = t`Going on now, started <t:${startAt}:R>`;
-    const notes = [when, locationText(tournament), ...offNotes(tournament)];
+    const notes = [when, locationText(tournament), ...trackedNotes(tournament)];
     if (reminders[tournament.id]) notes.push(t`next reminder <t:${reminders[tournament.id]}:R>`);
     const event = events[tournament.id];
     if (guildId && event?.eventId && !event.gone) notes.push(`[${t('Discord event')}](https://discord.com/events/${guildId}/${event.eventId})`);
@@ -48,7 +66,17 @@ export function tournamentList(tournaments, { now, reminders = {}, events = {}, 
     return [`**[${escapeMarkdown(tournament.name)}](${startggUrl(slug)})**`, notes.join(' · '), ''];
   });
   if (!tracked.length) lines.push(t('None yet. A TO can track one with `/t-o tournament add`.'), '');
-  lines.push(t('-# Each follows /t-o settings until a TO changes it with `/t-o tournament posts`. Only what is off shows here'));
+  // opt-out off: lines.push(t('-# Each follows /t-o auto-posts until a TO changes it with `/t-o tournament posts`. Only what is off shows here'));
+  lines.push(t('-# Every set from these posts, whoever plays, along with whatever else `/t-o auto-posts` has on'));
+  const others = untracked(tournaments, now);
+  if (others.length) {
+    lines.push('', t('**Not tracked**'), t('-# Only tracked players\' sets post from these. `/t-o tournament add` one to post every set'));
+    lines.push(...others.map((tournament) => {
+      const who = (tournament.userIds ?? []).map((id) => players[id]?.tag).filter(Boolean).map(escapeMarkdown);
+      const when = tournament.startAt ? ` · <t:${tournament.startAt}:d>` : '';
+      return `[${escapeMarkdown(tournament.name)}](${startggUrl(tournament.slug)})${when}${who.length ? ` · ${who.join(', ')}` : ''}`;
+    }));
+  }
   const embed = baseEmbed(colors.brand).setTitle(t`Tracked tournaments · ${tracked.length}`);
   const image = tracked.find((tournament) => tournament.images?.[0]?.url)?.images[0].url;
   if (image) embed.setThumbnail(image);
@@ -59,22 +87,26 @@ export function tournamentList(tournaments, { now, reminders = {}, events = {}, 
 export function trackedList(players, linked = 0, tournaments = {}) {
   const all = Object.values(players).sort((a, b) => a.tag.localeCompare(b.tag));
   const embed = baseEmbed(colors.brand).setTitle(t`Tracking ${all.length}`);
-  // only what differs from a new player, who has set results and stream alerts off. no field means on
-  const lines = all.map((player) => {
-    const notes = [player.setResults !== false && t('set results on'), player.streamAlerts !== false && t('stream alerts on')].filter(Boolean);
-    return notes.length ? `${playerLink(player)} · ${notes.join(' · ')}` : playerLink(player);
-  });
+  // opt-out off: every tracked player has set results and stream alerts on for now, so there's nothing to note.
+  // with /track posts back, each line noted the ones that differ from a new player, who has both off:
+  // const lines = all.map((player) => {
+  //   const notes = [player.setResults !== false && t('set results on'), player.streamAlerts !== false && t('stream alerts on')].filter(Boolean);
+  //   return notes.length ? `${playerLink(player)} · ${notes.join(' · ')}` : playerLink(player);
+  // });
+  const lines = all.map((player) => playerLink(player));
   if (!all.length) lines.push(t('Nobody yet. `/track add` tracks you.'));
-  lines.push('', t('-# Their placements get posted here, plus their sets and streams once `/track posts` turns them on. Anyone can track or untrack themselves, and TOs can do it for anyone. Players with no reported sets in 6 months come off the list on their own, and `/t-o cleanup` untracks anyone whose start.gg Discord isn\'t in this server. `/link` your own start.gg instead to use the lookups without being posted'));
+  // opt-out off: lines.push('', t('-# Their placements get posted here, plus their sets and streams once `/track posts` turns them on. Anyone can track or untrack themselves, and TOs can do it for anyone. Players with no reported sets in 6 months come off the list on their own, and `/t-o cleanup` untracks anyone whose start.gg Discord isn\'t in this server. `/link` your own start.gg instead to use the lookups without being posted'));
+  lines.push('', t('-# Their placements, sets and streams get posted here, at any tournament. Anyone can track or untrack themselves, and TOs can do it for anyone. Players with no reported sets in 6 months come off the list on their own, and `/t-o cleanup` untracks anyone whose start.gg Discord isn\'t in this server. `/link` your own start.gg instead to use the lookups without being posted'));
   if (linked) lines.push(t`-# ${count(linked, 'more person', 'more people')} linked, for lookups only`);
 
   const tracked = stillTracked(tournaments);
   const tournamentLines = tracked.map((tournament) => {
     const when = tournament.startAt ? ` · <t:${tournament.startAt}:d>` : '';
-    return `[${escapeMarkdown(tournament.name)}](${startggUrl(tournament.slug)})${when}${offNotes(tournament).map((note) => ` · ${note}`).join('')}`;
+    return `[${escapeMarkdown(tournament.name)}](${startggUrl(tournament.slug)})${when}${trackedNotes(tournament).map((note) => ` · ${note}`).join('')}`;
   });
   if (!tracked.length) tournamentLines.push(t('None yet. A TO can track one with `/t-o tournament add`.'));
-  tournamentLines.push('', t('-# Each follows /t-o settings until a TO changes it with `/t-o tournament posts`. Only what is off shows here. `/t-o tournament list` has more on each'));
+  // opt-out off: tournamentLines.push('', t('-# Each follows /t-o auto-posts until a TO changes it with `/t-o tournament posts`. Only what is off shows here. `/t-o tournament list` has more on each'));
+  tournamentLines.push('', t('-# Every set from these posts, whoever plays. Anywhere else only tracked players\' sets do. `/t-o tournament list` has more on each'));
   return [...withLines(embed, lines), ...withLines(baseEmbed(colors.brand).setTitle(t`Tracked tournaments · ${tracked.length}`), tournamentLines)];
 }
 
@@ -225,7 +257,8 @@ function shortHelp() {
   const lines = [
     t('**Start here**'),
     t('`/link` tie your Discord to your start.gg, nothing gets posted. Leaving `player` out looks you up'),
-    t('`/track add` post your placements here · `/track posts` your set results and stream alerts too'),
+    // opt-out off: t('`/track add` post your placements here · `/track posts` your set results and stream alerts too'),
+    t('`/track add` post your placements, set results and stream alerts here · `/track remove` stop'),
     t('`/notify` pings for match calls, next opponents, streams, reg reminders and 1-hour DMs'),
     t('`/help verbose:True` the full list with the details'),
     '',
@@ -240,15 +273,16 @@ function shortHelp() {
     t("`/who-registered tournament:` who's here · `/reg_warn tournament: user:` nudge the unregistered"),
     '',
     t('**TOs**'),
-    t('`/t-o settings channel:#channel` pick where bot replies and automatic posts go'),
-    t('`/t-o tournament add tournament:` post every set, stream, call and top 8 from it · `/t-o tournament posts` change what one posts'),
+    t('`/t-o auto-posts channel:#channel` pick where bot replies and automatic posts go'),
+    // opt-out off: t('`/t-o tournament add tournament:` post every set, stream, call and top 8 from it · `/t-o tournament posts` change what one posts'),
+    t('`/t-o tournament add tournament:` post every set, stream, call and top 8 from it · `/t-o auto-posts auto_track:` track them on their own'),
     t('`/t-o role add user:` hand out the TO role · `/t-o role set role:` use an existing role'),
     t('`/features` turn groups of commands on or off, like the fun commands or stat lookups'),
-    t('-# TOs can use `/t-o settings`, track, untrack, change posts and set pings for anyone. Until the server has a TO role, Manage Server counts as one'),
+    t('-# TOs can use `/t-o auto-posts`, track, untrack, change posts and set pings for anyone. Until the server has a TO role, Manage Server counts as one'),
     '',
     t('**More**'),
     t('`/slippi leaderboard` netplay ranks · `/matchmaking role game:` get game pings · `/matchmaking search game:` find games'),
-    t('`/data` the MNSB and UB Smash data pages · `/t-o settings` what posts here · `/status` uptime and last checks'),
+    t('`/data` the MNSB and UB Smash data pages · `/t-o auto-posts` what posts here · `/status` uptime and last checks'),
     t('-# `/socials` saved links · `/profile` start.gg profiles · `/view_pfp` my picture · `/samai` ask sam.ai · `/64` `/melee` `/brawl` `/sm4sh` `/ult` `/pplus` `/bills` for fun'),
   ];
   return [baseEmbed(colors.brand).setTitle(t('Sama-tracker')).setDescription(lines.join('\n'))];
@@ -271,22 +305,23 @@ export function help(verbose = false) {
     ],
     [
       t('**TO settings**'),
-      t('`/t-o settings` automatic posts, which are also the default for every tournament, threads, set result colors, Discord event length, weekly recap schedule, language and the one bot channel. It names any tracked tournament set the other way. Turning off two or more posts at once asks first'),
+      t('`/t-o auto-posts` automatic posts for every tournament, auto-track, threads, set result colors, Discord event length, weekly recap schedule, language and the one bot channel. Turning off two or more posts at once asks first'),
       t('`channel:` picks the one channel for bot replies and automatic posts, with its threads. Settings work privately anywhere; matchmaking can use another channel'),
       t('`/features` which groups of commands are on here: fun, Bills, sam.ai, data pages, socials, matchmaking, Slippi, stat lookups and tournament lookups. Anyone can look, TOs turn them on or off'),
       t('-# Leave every option blank to see the current settings. Only TOs can change them'),
     ],
     [
       t('**Tracking players**'),
-      t('`/track add` track yourself, found by the Discord on your start.gg like `/link`. TOs can add anyone by picking them with `user:` or by start.gg link or ID. Their placements post here'),
+      t('`/track add` track yourself, found by the Discord on your start.gg like `/link`. TOs can add anyone by picking them with `user:` or by start.gg link or ID. Their placements, set results and stream alerts post here, at any tournament'),
       t('`/track remove` stop tracking yourself, or anyone if you\'re a TO. Asks first, then Undo puts them back with their settings for a minute'),
       t('`/track list` everyone tracked, and the tracked tournaments'),
-      t('`/track posts` your set results and stream alerts on or off. TOs can change anyone\'s, or everyone\'s with `player:all`, which asks first. Anyone can look'),
+      // opt-out off: t('`/track posts` your set results and stream alerts on or off. TOs can change anyone\'s, or everyone\'s with `player:all`, which asks first. Anyone can look'),
       t('`/t-o cleanup` untrack everyone whose start.gg Discord isn\'t in this server. Asks first. TOs only'),
       t('`/upcoming` tracked tournaments, and any other with 3 or more of the crew. `player:` checks one person, live from start.gg when linked but not tracked'),
       t('`/recent` latest sets'),
       t('`/run` your run and next opponent in each bracket, soonest first, with the station and scheduled time when the TO sets them'),
-      t('-# New players start with set results and stream alerts off. `player:all` works with posts, upcoming and recent. Leaving `player` out means you'),
+      // opt-out off: t('-# New players start with set results and stream alerts off. `player:all` works with posts, upcoming and recent. Leaving `player` out means you'),
+      t('-# `player:all` works with upcoming and recent. Leaving `player` out means you'),
       t('-# Players with no reported sets in 6 months come off the track list on their own'),
     ],
     [
@@ -343,15 +378,17 @@ export function help(verbose = false) {
     ],
     [
       t('**Tournaments**'),
-      t('`/t-o tournament add` track a tournament. What it posts follows `/t-o settings`, and `registration:` sets reg reminders and 1-hour DMs for it alone. `schedule:` sets custom reminder times, `add_event:on` also makes a Discord event'),
+      // opt-out off: t('`/t-o tournament add` track a tournament. What it posts follows `/t-o auto-posts`, and `registration:` sets reg reminders and 1-hour DMs for it alone. `schedule:` sets custom reminder times, `add_event:on` also makes a Discord event'),
+      t('`/t-o tournament add` track a tournament, so every set in it posts, whoever plays. What else it posts follows `/t-o auto-posts`. `add_event:on` also makes a Discord event'),
+      t('`/t-o auto-posts auto_track:` tracks tournaments on their own whose name has a word you list, like `JRock, MNSB`, and `auto_track_players:3` once 3 tracked players register. Never ones with 128+ entrants'),
       t('`/t-o tournament remove` stop tracking one. Asks first, then Undo puts it back for a minute'),
-      t('`/t-o tournament posts` one tracked tournament\'s sets, streams, calls, next opponents, top 8s and registration on or off. `default` follows `/t-o settings` again. `schedule:` changes the reminder times, `schedule:default` goes back to the usual four'),
+      // opt-out off: t('`/t-o tournament posts` one tracked tournament\'s sets, streams, calls, next opponents, top 8s and registration on or off. `default` follows `/t-o auto-posts` again. `schedule:` changes the reminder times, `schedule:default` goes back to the usual four'),
       t('`/who-registered` who here is registered, by name so nobody gets pinged. `by_event:True` groups it by event'),
       t('`/reg_warn` warn someone who isn\'t registered yet. If they are, it just says so. Once per person per tournament in 12 hours, and 10 a day from anyone but a TO'),
       t('`/bracket` bracket links for tracked tournaments, 30 min before the start to 6 hours after the end'),
       t('`/stream_link` stream links for tournaments that are tracked or have tracked players, live or starting within 30 min'),
       t('`/t-o tournament event` make a Discord event from a start.gg link, without tracking it. Its streams go in the description'),
-      t('`/t-o tournament list` every tracked tournament, when and where, what it has off, its next reminder, and its Discord event and threads. Anyone can look'),
+      t('`/t-o tournament list` every tracked tournament, when and where, its next reminder, and its Discord event and threads, then the ones tracked players entered that aren\'t tracked. Anyone can look'),
       t('-# `/t-o tournament` is TOs only, other than `list`. `tournament:` takes a link or one the bot knows. Discord events follow start.gg\'s time, end time, cover photo, place and streams, checked hourly, and get cancelled if the tournament is deleted there. Cards and DMs show the venue\'s address when the TO put it on start.gg, linked to a map'),
     ],
     [
@@ -365,28 +402,29 @@ export function help(verbose = false) {
       t('`/bills` Live pro-Bills photos and official Bills GIFs. Never sends the same image twice in a row'),
       t('`/samai` ask sam.ai, Samatron\'s AI, one question, with an optional picture. It doesn\'t remember past ones, so each starts fresh. Answers in Spanish on a Spanish server'),
       t('`/view_pfp` my profile picture, full size'),
-      t('-# `/t-o settings bills:True` posts Bills final scores here after each game, green for a win and red for a loss'),
+      t('-# `/t-o auto-posts bills:True` posts Bills final scores here after each game, green for a win and red for a loss'),
     ],
     // two sections, since together they run past one card and a card only starts at a section
     [
       t('**Posted here for tournaments**'),
-      t('**Set results.** Every finished set at a tracked tournament, and anywhere else the sets of tracked players with set results on, plus a tracked player\'s first DQ in an event. For an hour after, a winner or score the TO fixes gets edited in, and a reset set gets marked. `/t-o settings set_colors` colors them green for a win, red for a loss, gold for crew vs crew and blue when nobody tracked played'),
-      t('**Stream alerts.** Sets on stream or up next in the stream queue for 30 seconds, at tracked tournaments and for tracked players with stream alerts on, pinging whoever is playing with `/notify streams` on'),
-      t('**Match call pings.** Called sets with someone who has `/notify calls` on, pinging them with You\'re up and the station when start.gg has one, all four in one message for doubles. At a tracked tournament every called set posts, pinged or not. A call the TO takes back gets crossed out, and calling it again pings again. At a netplay event it shows each side\'s Slippi connect code from their registration'),
+      t('**Set results.** Every finished set at a tracked tournament, and anywhere else the sets of tracked players, plus a tracked player\'s first DQ in an event. For an hour after, a winner or score the TO fixes gets edited in, and a reset set gets marked. `/t-o auto-posts set_colors` colors them green for a win, red for a loss, gold for crew vs crew and blue when nobody tracked played'),
+      t('**Stream alerts.** Sets on stream or up next in the stream queue for 30 seconds, at tracked tournaments and for tracked players anywhere, pinging whoever is playing with `/notify streams` on'),
+      t('**Match calls.** Called sets with someone who has `/notify calls` on, pinging them with You\'re up and the station when start.gg has one, all four in one message for doubles. At a tracked tournament every called set posts, pinged or not. A call the TO takes back gets crossed out, and calling it again pings again. At a netplay event it shows each side\'s Slippi connect code from their registration'),
       t('**Next opponents.** A set that hasn\'t started with both players known, once it\'s the soonest either of them has left in the event: called, queued, ready, then waiting, then by round. Every one at a tracked tournament except round 1, and anywhere else the ones with someone who has `/notify next` on, pinging them, round 1 included. Shows the station and scheduled time when the TO sets them. If the TO puts someone else in the set within the hour, the card gets crossed out'),
-      t('**Tournament starting posts.** An hour before a tournament with 3+ people to list, with the streams from its start.gg page. At a tracked tournament, `/t-o settings starting_list` picks everyone entered, server members who entered or tracked players only. Past `starting_max` people, 32 by default, it\'s skipped'),
-      t('**Tournament placements.** Where the crew placed, with the top 8 when every event finishes at a tracked tournament, even if top 8 posts are off. Otherwise 12 hours after it ends. Projected placements get edited once start.gg has them final'),
+      t('**Tournament starting.** An hour before a tournament with 3+ people to list, with the streams from its start.gg page. At a tracked tournament, `/t-o auto-posts starting_list` picks everyone entered, server members who entered or tracked players only. Past `starting_max` people, 32 by default, it\'s skipped'),
+      t('**Crew placements.** Where the crew placed, with the top 8 when every event finishes at a tracked tournament, even if top 8 posts are off. Otherwise 12 hours after it ends. Projected placements get edited once start.gg has them final'),
       t('**Top 8s.** The full top 8 of each event at a tracked tournament, as soon as the bracket is finished'),
-      t('**Registration reminders.** Tracked tournaments 7 days, 3 days and a day out, then a last call 6 hours before, pinging the Reg Reminders role, unless a TO sets custom times with `schedule:`. `dm_registration` DMs you 1 hour before registration closes, skipped once you\'re registered, and `dm_start` DMs you 1 hour before the start, both only while you\'re in this server. When registration closes within an hour of the start there\'s one DM, the start one'),
-      t('**Discord events.** Each upcoming tracked tournament gets a Discord event with start.gg\'s cover photo and streams in the description, once. Off unless `/t-o settings events` turns it on'),
-      t('-# Set results, stream alerts, match calls, next opponents, top 8s and registration reminders follow `/t-o settings` at every tournament, and `/t-o tournament posts` turns them on or off for one. Off means none of those cards from it and no pings. Live ones still going on post when turned back on'),
-      t('-# Tracked tournaments post their set results, stream alerts, match calls and next opponents in a thread. `/t-o settings threads` picks off, one thread per tournament or one per event for everything, and one per event applies to tracked tournaments too. Each thread pins its channel card until the tournament ends. If a thread can\'t be used, they post here'),
+      t('**Registration reminders.** Tracked tournaments 7 days, 3 days and a day out, then a last call 6 hours before, pinging the Reg Reminders role. `dm_registration` DMs you 1 hour before registration closes, skipped once you\'re registered, and `dm_start` DMs you 1 hour before the start, both only while you\'re in this server. When registration closes within an hour of the start there\'s one DM, the start one'),
+      t('**Discord events.** Each upcoming tracked tournament gets a Discord event with start.gg\'s cover photo and streams in the description, once. Off unless `/t-o auto-posts events` turns it on'),
+      // opt-out off: t('-# Set results, stream alerts, match calls, next opponents, top 8s and registration reminders follow `/t-o auto-posts` at every tournament, and `/t-o tournament posts` turns them on or off for one. Off means none of those cards from it and no pings. Live ones still going on post when turned back on'),
+      t('-# Set results, stream alerts, match calls, next opponents, top 8s and registration reminders follow `/t-o auto-posts` at every tournament. Off means none of those cards and no pings. Live ones still going on post when turned back on'),
+      t('-# Tracked tournaments post their set results, stream alerts, match calls and next opponents in a thread. `/t-o auto-posts threads` picks off, one thread per tournament or one per event for everything, and one per event applies to tracked tournaments too. Each thread pins its channel card until the tournament ends. If a thread can\'t be used, they post here'),
     ],
     [
       t('**Posted here automatically**'),
-      t('**Slippi rank changes.** Watchlist changes, checked every 30 minutes. Tracked players can be discovered from connect codes entered on start.gg. When a season ends, a wrap-up with the final ranks, biggest climbers and most played characters'),
-      t('**Bills final results.** The final score with the other team\'s logo, green for a win and red for a loss, checked daily and every 15 minutes on game day. Off unless `/t-o settings bills` turns it on'),
-      t('**Weekly crew recap.** Tracked players with a non-DQ singles set that week. Sunday 9 pm ET unless `/t-o settings` changes it'),
+      t('**Slippi ranks.** Watchlist changes, checked every 30 minutes. Tracked players can be discovered from connect codes entered on start.gg. When a season ends, a wrap-up with the final ranks, biggest climbers and most played characters'),
+      t('**Bills finals.** The final score with the other team\'s logo, green for a win and red for a loss, checked daily and every 15 minutes on game day. Off unless `/t-o auto-posts bills` turns it on'),
+      t('**Weekly recap.** Tracked players with a non-DQ singles set that week. Sunday 9 pm ET unless `/t-o auto-posts` changes it'),
       t('**Bot updates.** Once per new version in every server\'s bot channel, with when it deployed and the commit message. A missed one retries every minute, including after channel setup or a restart'),
       t('**Back online.** After the bot was off 10 minutes or more, for how long and that commands sent then need sending again. While start.gg is down, commands say so right away and the bot\'s status shows it'),
     ],

@@ -58,7 +58,7 @@ export const SLIPPI_SKIPPED_KEPT = 1000;
 // check after a long outage, or after this shipped, doesn't post about an old season
 export const SEASON_WRAP_DAYS = 7;
 export const SEASONS_WRAPPED_KEPT = 20;
-// what the bot can't post in a channel without, and what /t-o settings threads needs on top, named the way discord's
+// what the bot can't post in a channel without, and what /t-o auto-posts threads needs on top, named the way discord's
 // settings show them. replies put them through permissionList so they read in the server's language
 export const POSTING_PERMISSIONS = { ViewChannel: 'View Channel', SendMessages: 'Send Messages', EmbedLinks: 'Embed Links' };
 export const THREAD_PERMISSIONS = { CreatePublicThreads: 'Create Public Threads', SendMessagesInThreads: 'Send Messages in Threads' };
@@ -214,13 +214,18 @@ export async function sendPinging(postChannel, stillOn, ids, text, embed, compon
 }
 
 // /track posts turns a player's automatic set results on. players saved before they started off have no field
+// opt-out off: every tracked player's set results post for now, wherever they play. the commented line is the
+// /track posts switch, which comes back with it in definitions.js, index.js and commands/settings.js
 export function resultsOn(player) {
-  return Boolean(player) && player.setResults !== false;
+  return Boolean(player);
+  // opt-out off: return Boolean(player) && player.setResults !== false;
 }
 
 // /track posts turns a player's stream alerts on. players saved before they started off have no field
+// opt-out off: the same for stream alerts
 export function alertsOn(player) {
-  return Boolean(player) && player.streamAlerts !== false;
+  return Boolean(player);
+  // opt-out off: return Boolean(player) && player.streamAlerts !== false;
 }
 
 export function endTime(tournament) {
@@ -237,11 +242,12 @@ export function regDeadline(tournament) {
   return Math.min(tournament.registrationClosesAt ?? tournament.startAt, tournament.startAt);
 }
 
-// hours before the deadline each reminder goes out, most first. a tournament with a custom
-// schedule from /t-o tournament uses that, everything else the default above
+// hours before the deadline each reminder goes out, most first. opt-out off: every tournament uses the default above
+// for now. a custom schedule from /t-o tournament add or posts schedule: came first, with these two lines
 export function reminderSchedule(tournament) {
-  const custom = tournament?.tracked?.schedule;
-  return Array.isArray(custom) && custom.length ? custom : REG_REMINDER_HOURS;
+  // opt-out off: const custom = tournament?.tracked?.schedule;
+  // opt-out off: return Array.isArray(custom) && custom.length ? custom : REG_REMINDER_HOURS;
+  return REG_REMINDER_HOURS;
 }
 
 // index of the first reminder still to come. ones already past get skipped,
@@ -265,4 +271,17 @@ export function eventsOf(tournament) {
 // tracked players were once in can't grow forever. tracked ones stay for their posts
 export function shouldForgetTournament(tournament, now = secondsNow()) {
   return !tournament.tracked && !tournament.resultsPosted && now > endTime(tournament) + TOURNAMENT_FORGOTTEN_DAYS * DAY;
+}
+
+// /t-o tournament add, or a reminder from before tournaments were tracked. it saves no switches, so every kind
+// follows the server's setting until /t-o tournament posts overrides one for this tournament. its sets are looked
+// at from now on, so tracking one partway through doesn't flood its thread with what already happened. reminder
+// fills in at the next reminder check
+export function trackTournament(tournament, by, now = secondsNow()) {
+  tournament.tracked = { by, at: now, posts: {} };
+  tournament.reminder ??= {};
+  tournament.lastCheck = now;
+  // looked at on the next check even when it's far off, for its events and crew
+  tournament.checkedAt = 0;
+  return tournament;
 }

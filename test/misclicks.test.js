@@ -432,9 +432,9 @@ test('/socials_edit remove has an Undo that puts a link back where it was, once'
   assert.equal(state.socials.filter((each) => each.url === long).length, 1);
 });
 
-test('/t-o settings asks before turning off two or more kinds of post, and one at a time goes straight through', async () => {
+test('/t-o auto-posts asks before turning off two or more kinds of post, and one at a time goes straight through', async () => {
   const settings = (values) => {
-    const run = command('t-o', { subcommand: 'settings', values });
+    const run = command('t-o', { subcommand: 'auto-posts', values });
     return handleCommand(run).then(() => run.calls[0][1]);
   };
   state.messages = {};
@@ -444,19 +444,19 @@ test('/t-o settings asks before turning off two or more kinds of post, and one a
 
   state.messages = {};
   const asked = await settings({ sets: false, streams: false, calls: false });
-  assert.equal(asked.content, 'Turn off **Set results**, **Stream alerts**, and **Match call pings**? They stay off until a TO turns them back on, and what comes due meanwhile is skipped.');
+  assert.equal(asked.content, 'Turn off **Set results**, **Stream alerts**, and **Match calls**? They stay off until a TO turns them back on, and what comes due meanwhile is skipped.');
   assert.deepEqual(labels(asked), ['Turn them off', 'Cancel']);
   assert.deepEqual(state.messages, {}, 'changed before anyone answered');
-  assert.equal((await press(asked, 'Turn them off', 'someone-else')).calls[0][1].content, 'Only whoever ran `/t-o settings` can press this.');
+  assert.equal((await press(asked, 'Turn them off', 'someone-else')).calls[0][1].content, 'Only whoever ran `/t-o auto-posts` can press this.');
   assert.equal((await press(asked, 'Cancel')).calls[0][1].content, 'Nothing changed.');
   // a cancelled question can't be confirmed after
-  assert.equal((await press(asked, 'Turn them off')).calls[0][1].content, 'That button doesn\'t work anymore. Run `/t-o settings` again.');
+  assert.equal((await press(asked, 'Turn them off')).calls[0][1].content, 'That button doesn\'t work anymore. Run `/t-o auto-posts` again.');
   assert.deepEqual(state.messages, {});
 
   // confirmed, the rest of the same command goes through with it
   const again = await settings({ sets: false, streams: false, calls: false, time: '20:00' });
   const done = (await press(again, 'Turn them off')).calls[0][1];
-  assert.equal(done.content, 'Turned off **Set results**, **Stream alerts**, and **Match call pings**.\n-# `/t-o settings` with no options shows every setting.');
+  assert.equal(done.content, 'Turned off **Set results**, **Stream alerts**, and **Match calls**.\n-# `/t-o auto-posts` with no options shows every setting.');
   assert.deepEqual(done.components, []);
   assert.deepEqual([state.messages.sets, state.messages.streams, state.messages.calls, state.messages.recapTime], [false, false, false, '20:00']);
   // a second press of the same button has nothing left to do
@@ -470,25 +470,26 @@ test('/t-o settings asks before turning off two or more kinds of post, and one a
   state.messages = {};
 });
 
-test('/track posts for everyone off and /tournament remove ask first, and /track posts goes straight through when nothing would change', async () => {
-  state.players = {
-    1: { ...crew, setResults: true },
-    2: { userId: 2, playerId: 20, tag: 'Rival', slug: 'user/rival', setResults: false },
-  };
-  const sets = command('track', { subcommand: 'posts', values: { player: 'all', sets: 'off', stream: 'on' } });
-  await handleCommand(sets);
-  const asked = sets.calls[0][1];
-  assert.match(asked.content, /^Turn set results off for all 2 tracked players\?/);
-  assert.deepEqual(labels(asked), ['Turn off', 'Cancel']);
-  assert.equal(state.players[1].setResults, true);
-  // the stream alerts asked for along with it go through on the same press
-  assert.equal((await press(asked, 'Turn off')).calls[0][1].content, 'Set results off and stream alerts on for everyone.');
-  assert.ok(Object.values(state.players).every((player) => player.setResults === false && player.streamAlerts === true));
-
-  const already = command('track', { subcommand: 'posts', values: { player: 'all', sets: 'off' } });
-  await handleCommand(already);
-  assert.equal(already.calls[0][1].content, 'Set results off for everyone.');
-  assert.equal(already.calls[0][1].components, undefined);
+test('/tournament remove asks first, Undo puts it back, and auto-track leaves a stopped one alone', async () => {
+  // opt-out off: /track posts player:all sets:off asked first here too, and went straight through when already off
+  // state.players = {
+  //   1: { ...crew, setResults: true },
+  //   2: { userId: 2, playerId: 20, tag: 'Rival', slug: 'user/rival', setResults: false },
+  // };
+  // const sets = command('track', { subcommand: 'posts', values: { player: 'all', sets: 'off', stream: 'on' } });
+  // await handleCommand(sets);
+  // const asked = sets.calls[0][1];
+  // assert.match(asked.content, /^Turn set results off for all 2 tracked players\?/);
+  // assert.deepEqual(labels(asked), ['Turn off', 'Cancel']);
+  // assert.equal(state.players[1].setResults, true);
+  // // the stream alerts asked for along with it go through on the same press
+  // assert.equal((await press(asked, 'Turn off')).calls[0][1].content, 'Set results off and stream alerts on for everyone.');
+  // assert.ok(Object.values(state.players).every((player) => player.setResults === false && player.streamAlerts === true));
+  //
+  // const already = command('track', { subcommand: 'posts', values: { player: 'all', sets: 'off' } });
+  // await handleCommand(already);
+  // assert.equal(already.calls[0][1].content, 'Set results off for everyone.');
+  // assert.equal(already.calls[0][1].components, undefined);
 
   // Undo puts back its switches and reminder progress
   const switches = { by: 'manual', at: now, posts: {} };
@@ -503,11 +504,14 @@ test('/track posts for everyone off and /tournament remove ask first, and /track
   assert.equal(stopped.content, 'Stopped tracking Soon.');
   assert.deepEqual(labels(stopped), ['Undo']);
   assert.equal(state.tournaments[6].tracked, undefined);
+  // stopped by a TO, so auto-track doesn't pick it back up
+  assert.equal(state.tournaments[6].autoSkip, true);
   // the prompt's still there, so a late press finds it gone
   assert.equal((await press(question, 'Stop tracking')).calls[0][1].content, 'It isn\'t tracked anymore.');
   assert.equal((await press(stopped, 'Undo')).calls[0][1].content, 'Tracking Soon again, with the same settings as before.');
   assert.deepEqual(state.tournaments[6].tracked, switches);
   assert.deepEqual(state.tournaments[6].reminder, { next: 1 });
+  assert.equal(state.tournaments[6].autoSkip, undefined);
 });
 
 test('/notify player:all asks first and changes every tracked player with Discord', async () => {
