@@ -1,4 +1,4 @@
-import { escapeMarkdown } from 'discord.js';
+import { escapeMarkdown, MessageFlags } from 'discord.js';
 import * as startgg from '../startgg.js';
 import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
@@ -10,9 +10,9 @@ import { isTO } from './to.js';
 // /bracket shows a tournament this long before it starts
 const BRACKET_MINUTES_BEFORE = 30;
 
-// /reg_warn pings someone once per tournament in this long
+// /registration-warn pings someone once per tournament in this long
 const REG_WARN_COOLDOWN_HOURS = 12;
-// warnings one person can send in a day, so /reg_warn can't be used to ping people over and over. TOs aren't
+// warnings one person can send in a day, so /registration-warn can't be used to ping people over and over. TOs aren't
 // held to it, since nudging people to register is part of running a tournament
 const REG_WARNS_PER_DAY = 10;
 const DAY = 24 * 60 * 60;
@@ -150,7 +150,8 @@ async function regWarn(interaction) {
   const capped = overDailyCap(interaction);
   if (capped) return replyEphemeral(interaction, capped);
 
-  await interaction.deferReply();
+  // private, so a warning that doesn't go out only tells whoever ran it. one that does posts on its own below
+  await interaction.deferReply({ flags: MessageFlags.Ephemeral });
   const tournament = await startgg.getRegistration(tournamentSlug(input));
   if (!tournament) return interaction.editReply(tournamentNotFound(input));
 
@@ -167,7 +168,7 @@ async function regWarn(interaction) {
   if (startgg.attendeesHidden(tournament, participants)) return say(t`start.gg hides who's registered for ${title}, so there's no telling if they are. No warning sent.`);
   // two people warning the same person about the same tournament is one too many. checked last, with nothing
   // awaited before it's saved, so two at once can't both get through. the daily cap gets checked again here for
-  // the same reason, since someone's second /reg_warn can pass the first check while the first one is looking up
+  // the same reason, since someone's second /registration-warn can pass the first check while the first one is looking up
   const now = secondsNow();
   const cooldown = REG_WARN_COOLDOWN_HOURS * 60 * 60;
   state.regWarned = state.regWarned.filter((each) => each.at > now - Math.max(cooldown, DAY));

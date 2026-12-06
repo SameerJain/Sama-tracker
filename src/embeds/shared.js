@@ -26,7 +26,7 @@ export const colors = {
   // alerts keep twitch's purple next to it
   live: 0xc026d3,
   stream: 0x9146ff,
-  // reminders, getting more urgent: the early reg reminders and the start DM, then the last call, its DM and /reg_warn
+  // reminders, getting more urgent: the early reg reminders and the start DM, then the last call, its DM and /registration-warn
   regEarly: 0xf97316,
   reg: 0xc2410c,
   // how it went: placements, top 8s and the weekly recap

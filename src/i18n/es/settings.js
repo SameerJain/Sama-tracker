@@ -1,4 +1,4 @@
-// /t-o auto-posts, /track posts, /notify and the other settings replies in src/commands/settings.js
+// /t-o auto-posts, /track posts, /get-roles and the other settings replies in src/commands/settings.js
 export default {
   // turning off several at once asks first
   'Turn off {0}? They stay off until a TO turns them back on, and what comes due meanwhile is skipped.':
@@ -135,7 +135,7 @@ export default {
   'with set results {0} and stream alerts {1}. `/track posts` changes those': 'con resultados de sets: {0} y avisos de stream: {1}. `/track posts` los cambia',
   '-# You\'re tracked as {0}, {1}': '-# Te sigo como {0}, {1}',
   '-# They\'re tracked as {0}, {1}': '-# Lo sigo como {0}, {1}',
-  // /notify changes
+  // /get-roles changes
   'match calls on': 'llamados de partida activados',
   'match calls off': 'llamados de partida desactivados',
   'next opponents on': 'próximos rivales activados',
@@ -183,7 +183,7 @@ export default {
   '-# I couldn\'t change your {0} role though, that needs Manage Roles and my role above it.': '-# Pero no pude cambiar tu rol {0}: necesita Gestionar roles y que mi rol esté por encima.',
   '-# I couldn\'t change their {0} role though, that needs Manage Roles and my role above it.': '-# Pero no pude cambiar su rol {0}: necesita Gestionar roles y que mi rol esté por encima.',
   // notify bulk and everyone
-  'Updated /notify for {0}.': 'Actualicé /notify para {0}.',
+  'Updated /get-roles for {0}.': 'Actualicé /get-roles para {0}.',
   ' Skipped {0} without Discord on start.gg.': ' Me salté a {0} sin Discord en start.gg.',
   'Bulk ping changes stay the way they were.': 'Los pings de todos se quedan como estaban.',
   'Nobody is tracked yet, `/track add` someone first.': 'Todavía no sigo a nadie. Agrega a alguien con `/track add` primero.',
@@ -195,7 +195,7 @@ export default {
   '-# 1 tracked player has no Discord on start.gg and stays out': '-# 1 jugador seguido no tiene Discord en start.gg y queda fuera',
   '-# {0} tracked players have no Discord on start.gg and stay out': '-# {0} jugadores seguidos no tienen Discord en start.gg y quedan fuera',
   'No tracked players have Discord connected on start.gg, so there is nobody to ping.': 'Ningún jugador seguido tiene Discord conectado en start.gg, así que no hay a quién darle ping.',
-  'Change /notify for {0}? {1}.': '¿Cambiar /notify para {0}? {1}.',
+  'Change /get-roles for {0}? {1}.': '¿Cambiar /get-roles para {0}? {1}.',
   ' {0} without Discord on start.gg will be skipped.': ' Me salto a {0} sin Discord en start.gg.',
   'Change pings': 'Cambiar pings',
   '{0} has no Discord connected on start.gg, so there is nobody to ping.': '{0} no tiene Discord conectado en start.gg, así que no hay a quién darle ping.',
@@ -227,8 +227,8 @@ export default {
   '-# Stream alerts are off in `/t-o auto-posts`, so nobody gets these pings until a TO turns them on.': '-# Los avisos de stream están apagados en `/t-o auto-posts`, así que nadie recibe estos pings hasta que un TO los active.',
   'Weekly recap': 'Resumen semanal',
   'Every finished set at a tracked tournament, and tracked players\' sets anywhere': 'Cada set terminado en un torneo seguido, y los sets de jugadores seguidos en cualquier torneo',
-  'A set going on stream, pinging its players who turned on /notify streams': 'Un set que sale en stream, con ping a sus jugadores que activaron /notify streams',
-  'A set called to a station, pinging its players who turned on /notify calls': 'Un set llamado a una estación, con ping a sus jugadores que activaron /notify calls',
+  'A set going on stream, pinging its players who turned on /get-roles streams': 'Un set que sale en stream, con ping a sus jugadores que activaron /get-roles streams',
+  'A set called to a station, pinging its players who turned on /get-roles calls': 'Un set llamado a una estación, con ping a sus jugadores que activaron /get-roles calls',
   'Who each player faces next, once both are known': 'Contra quién juega cada jugador después, cuando se sabe',
   'An hour before a tournament starts, who\'s playing in it': 'Una hora antes de que empiece un torneo, quién juega',
   'Where the crew placed, once the tournament is over': 'Dónde quedó la crew, cuando termina el torneo',

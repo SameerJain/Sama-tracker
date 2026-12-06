@@ -26,7 +26,7 @@ import {
 } from './shared.js';
 import { handleChoice, isChoice } from './confirm.js';
 
-import { COMMAND_GROUPS, MEMBER_H2H, MEMBER_SCOUT, commands, groupOf } from './definitions.js';
+import { ANYWHERE, COMMAND_GROUPS, MEMBER_H2H, MEMBER_SCOUT, commands, groupOf } from './definitions.js';
 import { commandsOn } from '../message-settings.js';
 import { commandsFor, language } from '../i18n.js';
 
@@ -35,7 +35,10 @@ export { commands } from './definitions.js';
 // what gets registered with discord at startup. a single-server build registers the server's saved language, so a
 // restart or a new deploy comes back in whatever a TO picked. multi-server commands are global, so they keep english
 // bases and each person's discord language picks the spanish
-export const registeredCommands = () => commandsFor(commands, isMultiGuild() ? 'en' : language());
+// a single-server build leaves out /go-bills, which goes in the global ones so it works in DMs too
+export const registeredCommands = () => commandsFor(isMultiGuild() ? commands : commands.filter((command) => command.name !== ANYWHERE), isMultiGuild() ? 'en' : language());
+// the global commands a single-server build registers, just /go-bills
+export const anywhereCommands = () => commandsFor(commands.filter((command) => command.name === ANYWHERE), language());
 
 // switching modes leaves the other mode's commands registered, and discord lists both, so every command shows
 // twice. multi-server clears each server's own copies and single-server the global ones. one that won't clear
@@ -45,14 +48,14 @@ export async function clearLeftoverCommands(managers) {
 }
 
 // these change what gets posted, so only tracked players can be picked. the rest are lookups, where linked people can be too
-const TRACKED_ONLY = ['track remove', 'track posts', 'notify', 'list add', 'list remove'];
+const TRACKED_ONLY = ['track remove', 'track posts', 'get-roles', 't-o-list add', 't-o-list remove'];
 // all means everyone tracked
-const TAKES_ALL = ['upcoming', 'recent', 'track posts', 'notify'];
+const TAKES_ALL = ['upcoming', 'recent', 'track posts', 'get-roles'];
 // the stat commands, whose player boxes also take a start.gg profile link or ID for anyone, tracked or not
 const TAKES_LINK = ['stats', 'doubles', 'characters', 'progress', 'run', 'recent', 'upcoming', 'h2h', 'predict', 'scout'];
 // a tournament link, or one the bot already knows. new is the ones /t-o tournament add can still track, tracked the ones it does,
 // event is every tracked one plus the upcoming ones for /t-o tournament event
-const TAKES_TOURNAMENT = { 't-o tournament add': 'new', 't-o tournament remove': 'tracked', 't-o tournament posts': 'tracked', 't-o tournament event': 'event', 'who-registered': 'known', reg_warn: 'known' };
+const TAKES_TOURNAMENT = { 't-o tournament add': 'new', 't-o tournament remove': 'tracked', 't-o tournament posts': 'tracked', 't-o tournament event': 'event', 'who-registered': 'known', 'registration-warn': 'known' };
 
 // "track add", or just the command for the ones without subcommands. a subcommand group would go in the middle
 function commandName(interaction) {
@@ -74,10 +77,10 @@ const handlers = new Map([
   ['help', (interaction) => sendEmbeds(interaction, embeds.help(flag(interaction, 'verbose')))],
   ['t-o auto-posts', configureSettings],
   ['t-o features', commandGroups],
-  ['list show', listShow],
-  ['list add', listAdd],
-  ['list remove', listRemove],
-  ['list settings', listSettings],
+  ['t-o-list show', listShow],
+  ['t-o-list add', listAdd],
+  ['t-o-list remove', listRemove],
+  ['t-o-list settings', listSettings],
   ['data', (interaction) => sendEmbeds(interaction, embeds.dataPages())],
   ['socials', (interaction) => sendEmbeds(interaction, embeds.socials(state.socials))],
   ['socials_edit add', socialsAdd],
@@ -91,7 +94,7 @@ const handlers = new Map([
   ['t-o role set', toSet],
   ['t-o role remove', toRemove],
   ['t-o role list', toList],
-  ['notify', notify],
+  ['get-roles', notify],
   ['matchmaking role', matchmakingRole],
   ['matchmaking search', matchmakingSearch],
   ['matchmaking channel', matchmakingChannel],
@@ -121,7 +124,7 @@ const handlers = new Map([
   ['bracket', bracket],
   ['stream_link', streamLink],
   ['who-registered', registered],
-  ['reg_warn', regWarn],
+  ['registration-warn', regWarn],
   ['view_pfp', viewPfp],
   ['samai', samAi],
   [MEMBER_H2H, memberHeadToHead],
@@ -130,9 +133,9 @@ const handlers = new Map([
 ]);
 
 // every public reply stays in the posts channel or its threads. settings stay reachable for setup,
-// matchmaking has its own channel choice, and /list only ever answers privately
+// matchmaking has its own channel choice, and /t-o-list only ever answers privately
 function wrongChannel(interaction) {
-  if (['matchmaking', 'list'].includes(interaction.commandName) || (interaction.commandName === 't-o' && ['t-o auto-posts', 't-o features'].includes(commandName(interaction)))) return null;
+  if ([ANYWHERE, 'matchmaking', 't-o-list'].includes(interaction.commandName) || (interaction.commandName === 't-o' && ['t-o auto-posts', 't-o features'].includes(commandName(interaction)))) return null;
   const channelId = postsChannelId();
   // partial interactions in tests have no channel; real server interactions always do
   if (!interaction.channelId) return null;
@@ -151,6 +154,8 @@ function turnedOff(name) {
 }
 
 export async function handleCommand(interaction) {
+  // /go-bills in a DM, a group chat or a server the bot isn't in has no server to go by, so it just posts
+  if (interaction.commandName === ANYWHERE && !interaction.guild) return handlers.get(ANYWHERE)(interaction);
   return inGuild(interaction, () => {
     const off = turnedOff(interaction.commandName);
     if (off) return replyEphemeral(interaction, off);

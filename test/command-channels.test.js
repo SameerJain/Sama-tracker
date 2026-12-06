@@ -96,3 +96,26 @@ test('public report buttons in the old channel point to the new bot channel', as
   assert.match(reply.content, /Use the bot in <#bots>/);
   assert.ok(reply.flags & MessageFlags.Ephemeral);
 });
+
+test('/go-bills is the one command that works in any channel, and in DMs and group chats', async () => {
+  state.channelId = 'bots';
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async () => { throw new Error('offline'); };
+  try {
+    // a channel that isn't the bot's, then a DM, which has no server
+    for (const where of [{ channelId: 'general', guild: guild('bots', 'general') }, { channelId: 'dm', guild: null }]) {
+      const calls = [];
+      await handleCommand({
+        commandName: 'go-bills', ...where, channel: { id: where.channelId, isThread: () => false }, user: { id: 'someone' },
+        options: { getSubcommandGroup: () => null, getSubcommand: () => null },
+        deferReply: async () => calls.push('defer'),
+        editReply: async (reply) => calls.push(reply),
+        reply: async (reply) => calls.push(reply),
+      });
+      assert.equal(calls[0], 'defer', JSON.stringify(calls));
+      assert.doesNotMatch(JSON.stringify(calls), /Use the bot in/);
+    }
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});

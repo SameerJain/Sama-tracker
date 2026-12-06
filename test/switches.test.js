@@ -160,7 +160,7 @@ test('a tracked tournament posts every called set by default', async () => {
 });
 
 // opt-out off: every tournament follows /t-o auto-posts for now, with no setting of its own
-// test('calls or streams off for a tournament pings nobody there, /notify people included', async () => {
+// test('calls or streams off for a tournament pings nobody there, /get-roles people included', async () => {
 //   const now = clock();
 //   state.messages = {};
 //   state.links = {};
@@ -450,7 +450,7 @@ test('every tournament follows /t-o auto-posts, even one with its own setting sa
   const { commands } = await import('../src/commands/definitions.js');
   const to = commands.find((command) => command.name === 't-o');
   const describe = (name) => to.options.find((option) => option.name === 'auto-posts').options.find((option) => option.name === name).description;
-  assert.equal(describe('streams'), 'A set going on stream, pinging its players who turned on /notify streams');
+  assert.equal(describe('streams'), 'A set going on stream, pinging its players who turned on /get-roles streams');
   // each switch says what it posts, so set results and placements don't read as the same thing
   assert.equal(describe('sets'), 'Every finished set at a tracked tournament, and tracked players\' sets anywhere');
   assert.equal(describe('placements'), 'Where the crew placed, once the tournament is over');

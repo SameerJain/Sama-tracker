@@ -128,7 +128,7 @@ function connectCodes(...sides) {
     .join(' · ');
 }
 
-// a set with both players known that hasn't started, for /notify next and tracked tournaments. the tracked side
+// a set with both players known that hasn't started, for /get-roles next and tracked tournaments. the tracked side
 // goes first, otherwise start.gg's order. start.gg fills startAt from the round's schedule, so a time already
 // gone by is the pool's start and gets left out
 export function nextOpponent(set, players, now = Math.floor(Date.now() / 1000)) {
@@ -144,7 +144,7 @@ export function nextOpponent(set, players, now = Math.floor(Date.now() / 1000)) 
   return onFirstLine(card, `${stationText(set)}${time}`);
 }
 
-// colorPlayers are whose wins and losses the colors go by, the saved list when /list narrows colors to it
+// colorPlayers are whose wins and losses the colors go by, the saved list when /t-o-list narrows colors to it
 export function setResult(set, players, { setColors = false, colorPlayers = players } = {}) {
   const [a, b] = set.sides;
   const trackedA = findTracked(a, players);
@@ -298,7 +298,7 @@ const WARNINGS = [
   'reg u fool',
 ];
 
-// /reg_warn, for someone whose discord isn't on any registration for it
+// /registration-warn, for someone whose discord isn't on any registration for it
 export function regWarning(tournament, deadline) {
   const register = startggUrl(`${tournament.slug}/register`);
   const lines = [

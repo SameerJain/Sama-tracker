@@ -238,7 +238,7 @@ const queue = postQueue('bills', {
 queue.restore();
 
 export default {
-  name: 'bills',
+  name: 'go-bills',
   line: 'GO BILLS! 🦬🔥',
   description: 'Live pro-Bills photos and official GIFs with a message',
   enabled: true,

@@ -13,7 +13,7 @@ export async function postWeeklyRecap(postChannel = currentChannel(), now = seco
   // built once and saved, so a restart partway through sends the rest instead of starting over
   if (state.weeklyRecap?.until !== period.until) {
     const crew = [];
-    // everyone tracked, or only the saved list when /list narrows the recap to it
+    // everyone tracked, or only the saved list when /t-o-list narrows the recap to it
     const players = Object.values(playersFor('recap'));
     // most of a big tracked list didn't play that week, and one request rules out 50 of them
     const played = await startgg.getActivePlayers(players.map((player) => player.playerId), period.since);

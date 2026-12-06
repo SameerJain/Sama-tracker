@@ -190,7 +190,7 @@ test('when the first press fails its waiters share one retry instead of each ask
   assert.match(third.calls[1][1].content, /already working/);
 });
 
-test('/notify registration says when it couldn\'t change the role, for you or them, and passes on anything else', async () => {
+test('/get-roles registration says when it couldn\'t change the role, for you or them, and passes on anything else', async () => {
   const guild = server({ roles: [{ id: 'reg', name: 'Reg Reminders', mentionable: true }] });
   const self = command({ strings: { registration: 'on' }, guild, member: person('me', { add: noRoles }) });
   await notify(self.run);
@@ -205,7 +205,7 @@ test('/notify registration says when it couldn\'t change the role, for you or th
   await assert.rejects(notify(broken.run), /Discord is out/);
 });
 
-test('/notify player:all with nothing changed counts who has what, and who stays out', async () => {
+test('/get-roles player:all with nothing changed counts who has what, and who stays out', async () => {
   const none = command({ strings: { player: 'all' } });
   await notify(none.run);
   assert.match(none.text(), /Nobody is tracked yet/);
@@ -251,7 +251,7 @@ test('a Change pings button from the old longer form still works', async () => {
   });
   assert.deepEqual(state.callPings, ['a']);
   assert.deepEqual(state.streamPings, []);
-  assert.match(answer.content, /Updated \/notify for 1 tracked player/);
+  assert.match(answer.content, /Updated \/get-roles for 1 tracked player/);
 });
 
 test('a timed matchmaking role says hours and minutes', async () => {

@@ -10,7 +10,7 @@ import {
 import { h2hRow, rememberButton } from './buttons.js';
 import { tournamentPosts } from './threads.js';
 
-// everyone with /notify calls on, as the start.gg account commands know them by: their /link, or the tracked
+// everyone with /get-roles calls on, as the start.gg account commands know them by: their /link, or the tracked
 // player with their discord on start.gg. someone with neither has nothing to look up and waits for one
 function callers() {
   const found = [];
@@ -61,7 +61,7 @@ export async function postMatchCalls(postChannel = currentChannel()) {
       save();
     }
     // a tracked tournament with match calls on posts every called set, whoever played, even when
-    // nobody in it has /notify calls on. sets already posted above keep their pings
+    // nobody in it has /get-roles calls on. sets already posted above keep their pings
     for (const tournament of trackedLive('calls')) {
       let sets = [];
       try {

@@ -218,7 +218,7 @@ test('separate reg and start windows send two DMs', async () => {
   assert.match(later[0].embeds[0].data.title, /Starts soon/);
 });
 
-test('only /notify and the registration reminders switch decide, not the other posts', async () => {
+test('only /get-roles and the registration reminders switch decide, not the other posts', async () => {
   reset();
   const now = Math.floor(Date.now() / 1000);
   state.regDmPings = ['fan'];

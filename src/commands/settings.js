@@ -337,7 +337,7 @@ confirmable('social', {
   tooLate: () => t('Too late to undo. `/socials_edit add` it again.'),
 });
 
-// opt-out off: /track posts, everything down to the /notify switches. every tracked player's sets and streams
+// opt-out off: /track posts, everything down to the /get-roles switches. every tracked player's sets and streams
 // post for now, see resultsOn in tracker/shared.js
 // // /track posts switches and the player field each one sets. onAt saves when set results went from off to on,
 // // since the set check never asked start.gg about sets from while they were off
@@ -426,7 +426,7 @@ confirmable('social', {
 //   return interaction.reply({ content: flipPosts(choice, changes), allowedMentions: { parse: [] } });
 // }
 
-// what each /notify switch keeps a list of, how the bulk question names a change, lowercase since that capitalizes
+// what each /get-roles switch keeps a list of, how the bulk question names a change, lowercase since that capitalizes
 // only the first letter like /track posts, and what the reply says, to whoever ran it when self or about someone else.
 // the ones that go by start.gg say what's missing without a /link, and what turning them on means while the server
 // switch of the same name has them off by default
@@ -553,7 +553,7 @@ async function setRegRole(guild, member, on) {
     return;
   }
   if (!role) {
-    role = await guild.roles.create({ name: REG_ROLE, permissions: [], mentionable: true, reason: 'shows who has /notify registration on' });
+    role = await guild.roles.create({ name: REG_ROLE, permissions: [], mentionable: true, reason: 'shows who has /get-roles registration on' });
   } else if (!role.mentionable) {
     await role.edit({ mentionable: true }, 'reg reminders ping this role').catch(() => {});
   }
@@ -626,13 +626,13 @@ function applyNotifyBulk(changes) {
   }
   save();
   const skipped = Object.keys(state.players).length - eligible.length;
-  let content = t`Updated /notify for ${count(eligible.length, 'tracked player')}.`;
+  let content = t`Updated /get-roles for ${count(eligible.length, 'tracked player')}.`;
   if (skipped) content += t` Skipped ${skipped} without Discord on start.gg.`;
   return { content: [content, ...pingsOff(changes)].join('\n') };
 }
 
 confirmable('notify_all', {
-  command: '/notify player:all',
+  command: '/get-roles player:all',
   run: (target) => applyNotifyBulk(decodeNotifyChanges(target)),
   cancel: () => t('Bulk ping changes stay the way they were.'),
 });
@@ -652,7 +652,7 @@ function notifyEveryone(interaction, changes) {
     return replyEphemeral(interaction, summary);
   }
   if (!eligible.length) return replyEphemeral(interaction, t('No tracked players have Discord connected on start.gg, so there is nobody to ping.'));
-  const base = t`Change /notify for ${count(eligible.length, 'tracked player')}? ${notifyChangesText(changes)}.`;
+  const base = t`Change /get-roles for ${count(eligible.length, 'tracked player')}? ${notifyChangesText(changes)}.`;
   const question = base + (skipped ? t` ${count(skipped, 'tracked player')} without Discord on start.gg will be skipped.` : '');
   return askFirst(interaction, 'notify_all', encodeNotifyChanges(changes), question, t('Change pings'));
 }
@@ -693,7 +693,7 @@ async function notifyMember(interaction, picked, changes) {
   return replyWithRegRole(interaction, member, changes.registration, self, lines);
 }
 
-// /notify: your pings, or anyone's for a TO with user: or player:. user: takes a server member,
+// /get-roles: your pings, or anyone's for a TO with user: or player:. user: takes a server member,
 // player: a tracked player or all. only one of them
 function notify(interaction) {
   const picked = interaction.options.getUser('user');

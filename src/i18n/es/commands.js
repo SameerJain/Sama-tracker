@@ -167,8 +167,8 @@ export default {
   'No reg reminders.': 'Sin recordatorios de inscripción.',
   'Registration is closed, so no reg reminders.': 'La inscripción está cerrada, así que no hay recordatorios.',
   'Registration ends <t:{0}:R>, sending the last call now.': 'La inscripción cierra <t:{0}:R>, mando el último aviso ahora.',
-  'Everyone with `/notify registration` on gets pinged {0} before registration ends, starting <t:{1}:R>.':
-    'Quienes tengan `/notify registration` activado reciben un ping {0} antes de que cierre la inscripción, empezando <t:{1}:R>.',
+  'Everyone with `/get-roles registration` on gets pinged {0} before registration ends, starting <t:{1}:R>.':
+    'Quienes tengan `/get-roles registration` activado reciben un ping {0} antes de que cierre la inscripción, empezando <t:{1}:R>.',
   'track tournaments': 'seguir torneos',
   '{0} is already over.': '{0} ya terminó.',
   '{0} is already tracked. `/t-o tournament posts` changes what it posts.': 'Ya sigo {0}. `/t-o tournament posts` cambia lo que publica.',
@@ -363,9 +363,9 @@ export default {
   '-# Every set, stream alert, match call, next opponent, top 8 and reg reminder that `/t-o auto-posts` has on posts from it.': '-# Cada set, aviso de stream, llamado de partida, próximo rival, top 8 y recordatorio de inscripción que tenga activado `/t-o auto-posts` se publica de este torneo.',
   '{0} is already tracked. `/t-o auto-posts` changes what every tournament posts.': '{0} ya está seguido. `/t-o auto-posts` cambia lo que publican todos los torneos.',
   'Saved list': 'Lista guardada',
-  'Nobody on it yet. `/list add` puts a tracked player on it.': 'Todavía no hay nadie. `/list add` agrega a un jugador seguido.',
-  'No posts are narrowed to it yet, so every post covers everyone tracked. `/list settings` picks which ones only cover it.':
-    'Todavía no hay publicaciones limitadas a la lista, así que todas cubren a todos los seguidos. `/list settings` elige cuáles solo la cubren.',
+  'Nobody on it yet. `/t-o-list add` puts a tracked player on it.': 'Todavía no hay nadie. `/t-o-list add` agrega a un jugador seguido.',
+  'No posts are narrowed to it yet, so every post covers everyone tracked. `/t-o-list settings` picks which ones only cover it.':
+    'Todavía no hay publicaciones limitadas a la lista, así que todas cubren a todos los seguidos. `/t-o-list settings` elige cuáles solo la cubren.',
   '**Only covers the list:** {0}': '**Solo cubre la lista:** {0}',
   '-# Every other post covers everyone tracked.': '-# Las demás publicaciones cubren a todos los seguidos.',
   '-# Nobody is on it, so those posts won\'t go out until someone is.': '-# No hay nadie en la lista, así que esas publicaciones no saldrán hasta que haya alguien.',

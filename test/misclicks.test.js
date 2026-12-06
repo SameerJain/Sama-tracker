@@ -514,7 +514,7 @@ test('/tournament remove asks first, Undo puts it back, and auto-track leaves a 
   assert.equal(state.tournaments[6].autoSkip, undefined);
 });
 
-test('/notify player:all asks first and changes every tracked player with Discord', async () => {
+test('/get-roles player:all asks first and changes every tracked player with Discord', async () => {
   state.players = {
     1: crew,
     2: { userId: 2, playerId: 20, tag: 'Rival', slug: 'user/rival', discordId: 'rival-discord' },
@@ -526,20 +526,20 @@ test('/notify player:all asks first and changes every tracked player with Discor
   state.regDmPings = [];
   state.startDmPings = [];
 
-  const run = command('notify', { values: { player: 'all', calls: 'on', streams: 'off' } });
+  const run = command('get-roles', { values: { player: 'all', calls: 'on', streams: 'off' } });
   await handleCommand(run);
   const asked = run.calls[0][1];
-  assert.equal(asked.content, 'Change /notify for 2 tracked players? Match calls on and stream alerts off. 1 tracked player without Discord on start.gg will be skipped.');
+  assert.equal(asked.content, 'Change /get-roles for 2 tracked players? Match calls on and stream alerts off. 1 tracked player without Discord on start.gg will be skipped.');
   assert.deepEqual(labels(asked), ['Change pings', 'Cancel']);
   assert.deepEqual(state.callPings, []);
 
   const changed = (await press(asked, 'Change pings')).calls[0][1];
-  assert.equal(changed.content, 'Updated /notify for 2 tracked players. Skipped 1 without Discord on start.gg.');
+  assert.equal(changed.content, 'Updated /get-roles for 2 tracked players. Skipped 1 without Discord on start.gg.');
   assert.deepEqual(state.callPings.toSorted(), ['crew-discord', 'rival-discord']);
   assert.deepEqual(state.streamPings, ['old-discord']);
 });
 
-test('/notify player:all all:on fits discord\'s button limit and changes all six', async () => {
+test('/get-roles player:all all:on fits discord\'s button limit and changes all six', async () => {
   state.players = {
     1: crew,
     2: { userId: 2, playerId: 20, tag: 'Rival', slug: 'user/rival', discordId: 'rival-discord' },
@@ -552,15 +552,15 @@ test('/notify player:all all:on fits discord\'s button limit and changes all six
   state.regDmPings = [];
   state.startDmPings = [];
 
-  const run = command('notify', { values: { player: 'all', all: 'on' }, user: 'runner-with-a-long-discord-id-1234567890' });
+  const run = command('get-roles', { values: { player: 'all', all: 'on' }, user: 'runner-with-a-long-discord-id-1234567890' });
   await handleCommand(run);
   const asked = run.calls[0][1];
-  assert.match(asked.content, /Change \/notify for 2 tracked players\?.*Match calls on.*next opponents on.*stream alerts on.*reg reminders on.*registration DMs on.*start DMs on/);
+  assert.match(asked.content, /Change \/get-roles for 2 tracked players\?.*Match calls on.*next opponents on.*stream alerts on.*reg reminders on.*registration DMs on.*start DMs on/);
   for (const row of asked.components) {
     for (const button of row.toJSON().components) assert.ok(button.custom_id.length <= 100, `button id too long: ${button.custom_id.length}`);
   }
   const changed = (await press(asked, 'Change pings', 'runner-with-a-long-discord-id-1234567890')).calls[0][1];
-  assert.equal(changed.content, 'Updated /notify for 2 tracked players. Skipped 1 without Discord on start.gg.');
+  assert.equal(changed.content, 'Updated /get-roles for 2 tracked players. Skipped 1 without Discord on start.gg.');
   assert.deepEqual(state.callPings.toSorted(), ['crew-discord', 'rival-discord']);
   assert.deepEqual(state.nextPings.toSorted(), ['crew-discord', 'rival-discord']);
   assert.deepEqual(state.streamPings.toSorted(), ['crew-discord', 'rival-discord']);
@@ -581,7 +581,7 @@ test('a Change pings button from before next opponents still changes what it sai
     editReply: async (result) => calls.push(['edit', result]),
     followUp: async (result) => calls.push(['followUp', result]),
   });
-  assert.equal(calls[0][1].content, 'Updated /notify for 2 tracked players.');
+  assert.equal(calls[0][1].content, 'Updated /get-roles for 2 tracked players.');
   assert.deepEqual(state.callPings.toSorted(), ['crew-discord', 'rival-discord']);
   assert.deepEqual(state.streamPings, []);
   assert.deepEqual(state.nextPings, ['crew-discord']);

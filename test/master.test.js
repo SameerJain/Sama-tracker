@@ -120,13 +120,13 @@ test('the snapshot names the server and offers its text channels, its roles and 
   assert.deepEqual(snap.roles, [{ id: TO_ROLE, name: 'TO' }]);
   assert.deepEqual(snap.members, [{ id: OWNER, name: 'Sammy' }, { id: MEMBER, name: 'Crew Discord' }]);
   const names = snap.commands.map(({ name }) => name);
-  for (const name of ['t-o auto-posts', 't-o tournament add', 't-o role add', 'notify', 'slippi add', 'socials_edit add', 'matchmaking channel', 'stats', 'link']) assert.ok(names.includes(name), name);
+  for (const name of ['t-o auto-posts', 't-o tournament add', 't-o role add', 'get-roles', 'slippi add', 'socials_edit add', 'matchmaking channel', 'stats', 'link']) assert.ok(names.includes(name), name);
   // every command has an area, so none lands under Other
   for (const entry of snap.commands) assert.notEqual(entry.area, 'Other', entry.name);
   // the bot's picture isn't a stat
   assert.equal(snap.commands.find((entry) => entry.name === 'view_pfp').area, 'Fun');
   // a ping or a fun post goes out in the channel for real, and says so
-  for (const name of ['reg_warn', 'matchmaking search', 'bills', 'melee']) {
+  for (const name of ['registration-warn', 'matchmaking search', 'go-bills', 'melee']) {
     assert.ok(names.includes(name), name);
     assert.equal(snap.commands.find((entry) => entry.name === name).posts, true);
   }
@@ -155,7 +155,7 @@ test('commands run the bot\'s own handlers as the owner, so they do what discord
   assert.equal(state.tournaments[7].tracked.schedule, undefined);
   assert.ok(state.tournaments[7].reminder.deadline);
 
-  out = await command('notify', { user: MEMBER, dm_start: 'on' });
+  out = await command('get-roles', { user: MEMBER, dm_start: 'on' });
   assert.ok(state.startDmPings.includes(MEMBER));
 
   // a picture uploaded from disk comes along as data, and a link stays a link
@@ -168,7 +168,7 @@ test('commands run the bot\'s own handlers as the owner, so they do what discord
 test('the team\'s owner runs commands for an app a team owns', async () => {
   client.application.owner = { ownerId: MEMBER, id: 'team' };
   try {
-    await command('notify', { calls: 'on' });
+    await command('get-roles', { calls: 'on' });
     assert.ok(state.callPings.includes(MEMBER));
   } finally {
     client.application.owner = { id: OWNER };
@@ -186,21 +186,21 @@ test('options get discord\'s checks before a handler sees them', async () => {
   await fails('t-o auto-posts', { channel: VOICE }, /channel/);
   await fails('t-o auto-posts', { channel: '1' }, /channel/);
   await fails('socials_edit add', { name: 'x'.repeat(51), link: 'https://twitch.tv/x' }, /name/);
-  await fails('notify', { user: 'abc' }, /user/);
-  await fails('notify', { user: '399999999999999999' }, /user/);
+  await fails('get-roles', { user: 'abc' }, /user/);
+  await fails('get-roles', { user: '399999999999999999' }, /user/);
   await fails('t-o role set', { role: '1' }, /role/);
   await fails('matchmaking role', { game: 'ult', duration: 0.25 }, /duration/);
   await fails('samai', { image: 'https://example.com/x.png' }, /image/);
   // a User box takes a tag the bot knows, the way the people list shows it
-  const tagged = await command('notify', { user: 'crew' });
+  const tagged = await command('get-roles', { user: 'crew' });
   assert.equal(tagged.error, undefined);
   assert.match(text(tagged), /match call|next opponent|stream|reg/i);
   // and a server member's discord name, with the id still working when that's wanted
-  const named = await command('notify', { user: 'Sammy' });
+  const named = await command('get-roles', { user: 'Sammy' });
   assert.equal(named.error, undefined);
-  const byId = await command('notify', { user: MEMBER });
+  const byId = await command('get-roles', { user: MEMBER });
   assert.equal(byId.error, undefined);
-  await fails('notify', { user: 'Nobody Here' }, /user/);
+  await fails('get-roles', { user: 'Nobody Here' }, /user/);
   // a role that's there goes through
   const out = await command('t-o role set', { role: TO_ROLE });
   assert.equal(out.ok, true);
@@ -422,7 +422,7 @@ test('the page loads the server, lists what it tracks and runs commands from its
   assert.match($('view').innerHTML, /The bot runs in Buffalo Smash/);
   // the sidebar lists every command by area, marking the ones that post in the channel
   assert.match($('nav').innerHTML, /All \d+ commands and subcommands/);
-  assert.match($('nav').innerHTML, /\/reg_warn <span class="tag">posts<\/span>/);
+  assert.match($('nav').innerHTML, /\/registration-warn <span class="tag">posts<\/span>/);
   assert.match($('nav').innerHTML, /\/stats<\/button>/);
 
   // the form follows the command: on or off, choices, channels, roles, people, numbers and autocomplete
@@ -437,10 +437,10 @@ test('the page loads the server, lists what it tracks and runs commands from its
   assert.match($('opts').innerHTML, new RegExp(`<option value="${TO_ROLE}">@TO<\/option>`));
   $('nav').querySelector('[data-open="samai"]').click();
   assert.match($('opts').innerHTML, /Link to a picture in Discord/);
-  $('nav').querySelector('[data-open="notify"]').click();
+  $('nav').querySelector('[data-open="get-roles"]').click();
   assert.match($('opts').innerHTML, /list="people"/);
   // a command that posts says where it goes instead of keeping its answer on the page
-  $('nav').querySelector('[data-open="reg_warn"]').click();
+  $('nav').querySelector('[data-open="registration-warn"]').click();
   assert.match($('view').innerHTML, /This one posts in #bot for everyone/);
 
   // typing in an autocomplete box asks the bot
@@ -556,7 +556,7 @@ test('command groups flip as switches that run /t-o features, and the overview s
   await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
   assert.match($('view').innerHTML, /<dt>Tournament starting<\/dt><dd>Server members who entered, skipped past 32 people/);
   // one row per feature, in the usual order, with its commands and posts together
-  assert.match($('view').innerHTML, /<h2>Features<\/h2>[\s\S]*Meme posts[\s\S]*<code>\/64<\/code>[\s\S]*sam\.ai[\s\S]*Data pages[\s\S]*<code>\/data<\/code>[\s\S]*Socials[\s\S]*Slippi ranked[\s\S]*data-group-switch="slippi"[\s\S]*data-settings-switch="slippi"[\s\S]*Discord events[\s\S]*No commands[\s\S]*Stat lookups[\s\S]*H2H with me[\s\S]*Set results[\s\S]*Tournament lookups[\s\S]*<code>\/reg_warn<\/code>/);
+  assert.match($('view').innerHTML, /<h2>Features<\/h2>[\s\S]*Meme posts[\s\S]*<code>\/64<\/code>[\s\S]*sam\.ai[\s\S]*Data pages[\s\S]*<code>\/data<\/code>[\s\S]*Socials[\s\S]*Slippi ranked[\s\S]*data-group-switch="slippi"[\s\S]*data-settings-switch="slippi"[\s\S]*Discord events[\s\S]*No commands[\s\S]*Stat lookups[\s\S]*H2H with me[\s\S]*Set results[\s\S]*Tournament lookups[\s\S]*<code>\/registration-warn<\/code>/);
   const fun = $('view').querySelector('[data-group-switch="fun"]');
   assert.equal(fun.getAttribute('aria-label'), 'Fun commands');
   assert.equal(fun.checked, true);
@@ -580,14 +580,14 @@ test('the saved list shows who\'s on it, and its switches narrow a post to it', 
   try {
     const { $ } = page();
     await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
-    assert.match($('view').innerHTML, /<h2>Buffalo \(1\)<\/h2>[\s\S]*Crew[\s\S]*data-run="list remove" data-player="1"/);
+    assert.match($('view').innerHTML, /<h2>Buffalo \(1\)<\/h2>[\s\S]*Crew[\s\S]*data-run="t-o-list remove" data-player="1"/);
     assert.doesNotMatch($('view').innerHTML.split('<h2>Buffalo (1)</h2>')[1].split('<h2>')[0], /Rival/);
     assert.equal($('view').querySelector('[data-list-switch="recap"]').checked, true);
     const streams = $('view').querySelector('[data-list-switch="streams"]');
     assert.equal(streams.checked, false);
     streams.checked = true;
     streams.dispatch('change');
-    await until(() => /^Ran \/list settings/.test($('msg').textContent));
+    await until(() => /^Ran \/t-o-list settings/.test($('msg').textContent));
     assert.deepEqual(state.savedList.posts, ['streams', 'recap']);
     assert.equal($('view').querySelector('[data-list-switch="streams"]').checked, true);
   } finally {
@@ -718,7 +718,7 @@ test('a command that posts goes out in the bot channel for real, with a copy on 
     return realFetch(url, opts);
   };
   try {
-    const out = await command('reg_warn', { tournament: 'local', user: MEMBER });
+    const out = await command('registration-warn', { tournament: 'local', user: MEMBER });
     assert.equal(out.error, undefined);
     assert.equal(posted.length, 1);
     assert.match(posted[0].content, new RegExp(`<@${MEMBER}>`));
@@ -738,8 +738,8 @@ test('a private reply stays on the page instead of going to the channel', async 
   let calls = 0;
   channel.send = async () => { calls++; return {}; };
   try {
-    // /notify with nothing to change answers in private, the way discord only shows it to whoever ran it
-    const out = await command('notify', {});
+    // /get-roles with nothing to change answers in private, the way discord only shows it to whoever ran it
+    const out = await command('get-roles', {});
     assert.ok(out.messages.length > 0);
     assert.ok(out.messages.every((reply) => reply.private));
     assert.match(out.messages[0].content, /Your pings/);
@@ -753,7 +753,7 @@ test('a post with no bot channel picked says to pick one instead of posting', as
   const { channelId } = state;
   state.channelId = null;
   try {
-    const out = await command('reg_warn', { tournament: 'local', user: MEMBER });
+    const out = await command('registration-warn', { tournament: 'local', user: MEMBER });
     assert.match(out.error, /hasn't picked one/);
   } finally {
     state.channelId = channelId;

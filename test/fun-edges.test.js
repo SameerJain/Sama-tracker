@@ -124,7 +124,7 @@ test('/bills starts its rotation over from a corrupt save, and a save that fails
   state.billsMeta = null;
   fakeSitesForBills();
   const { default: bills } = await import('../src/fun/bills.js?corrupt');
-  assert.equal(bills.name, 'bills');
+  assert.equal(bills.name, 'go-bills');
   state.billsMeta = {};
   savesFail(t);
   const made = await bills.takePost();

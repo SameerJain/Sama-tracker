@@ -9,8 +9,8 @@ import { DEFAULT_RECAP_SCHEDULE } from './reports.js';
 // bring that back, along with /t-o tournament posts in definitions.js and commands/tournaments.js
 export const SWITCHES = {
   sets: { label: 'Set results', about: 'Every finished set at a tracked tournament, and tracked players\' sets anywhere' /* opt-out off: , tournament: true */ },
-  streams: { label: 'Stream alerts', about: 'A set going on stream, pinging its players who turned on /notify streams' /* opt-out off: , tournament: true */ },
-  calls: { label: 'Match calls', about: 'A set called to a station, pinging its players who turned on /notify calls' /* opt-out off: , tournament: true */ },
+  streams: { label: 'Stream alerts', about: 'A set going on stream, pinging its players who turned on /get-roles streams' /* opt-out off: , tournament: true */ },
+  calls: { label: 'Match calls', about: 'A set called to a station, pinging its players who turned on /get-roles calls' /* opt-out off: , tournament: true */ },
   next: { label: 'Next opponents', about: 'Who each player faces next, once both are known' /* opt-out off: , tournament: true */ },
   starting: { label: 'Tournament starting', about: 'An hour before a tournament starts, who\'s playing in it' },
   placements: { label: 'Crew placements', about: 'Where the crew placed, once the tournament is over' },
@@ -99,7 +99,7 @@ export const MAX_AUTO_TRACK_PLAYERS = 20;
 // whether a command group is on in this server. /t-o features turns them off, by its key in COMMAND_GROUPS
 export const commandsOn = (group) => !messageSettings().commandsOff.includes(group);
 
-// the role /notify registration hands out and reg reminders ping, so one ping reaches everyone
+// the role /get-roles registration hands out and reg reminders ping, so one ping reaches everyone
 // who opted in instead of naming each of them
 export const REG_ROLE = 'Reg Reminders';
 
@@ -108,7 +108,7 @@ export const REG_ROLE = 'Reg Reminders';
 // each member at a glance, big servers leave it off
 export const setResultColors = () => messageSettings().setColors === true;
 
-// what /list can narrow to the players on it, in the order it lists them. colors is set_colors' green and red,
+// what /t-o-list can narrow to the players on it, in the order it lists them. colors is set_colors' green and red,
 // which then only go by how someone on the list did
 export const LIST_POSTS = { streams: 'Stream alerts', sets: 'Set results', placements: 'Crew placements', recap: 'Weekly recap', colors: 'Set result colors' };
 
