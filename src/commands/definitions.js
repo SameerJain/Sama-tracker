@@ -39,6 +39,11 @@ function switchOption(name, description) {
   return { type: Option.String, name, description, choices: ON_OFF };
 }
 
+// a post on the saved list or everyone tracked. left out means leave it as it is
+function scopeOption(name, description) {
+  return { type: Option.String, name, description, choices: [{ name: 'Saved list only', value: 'list' }, { name: 'Everyone tracked', value: 'everyone' }] };
+}
+
 // opt-out off: a tracked tournament's own setting, for /t-o tournament posts. default drops it, so the tournament
 // follows /t-o auto-posts again
 // function overrideOption(name, description) {
@@ -53,7 +58,7 @@ const TOURNAMENT_KINDS = [/* opt-out off: 'sets', 'streams', 'calls', 'next', 't
 const MEMBER_H2H = 'H2H with me';
 const MEMBER_SCOUT = 'Scout them';
 
-// groups of commands a server can turn off with /features, by their top-level names, so a big server can run
+// groups of commands a server can turn off with /t-o features, by their top-level names, so a big server can run
 // a lean bot and a small one everything. setup, tracking, /t-o and /notify always stay on, since the
 // automatic posts need them. a group that's off answers privately that it's off, buttons included
 const COMMAND_GROUPS = {
@@ -297,18 +302,51 @@ const commands = [
         description: 'What posts on its own: each kind on or off, threads, auto-track, posts channel, language. TOs only',
         options: SETTINGS_OPTIONS,
       },
+      {
+        type: Option.Subcommand,
+        name: 'features',
+        description: 'Which groups of commands are on in this server. Anyone can look, TOs only to change',
+        options: [
+          {
+            type: Option.String, name: 'group', description: 'Which commands',
+            choices: Object.entries(COMMAND_GROUPS).map(([value, { label }]) => ({ name: label, value })),
+          },
+          { type: Option.Boolean, name: 'on', description: 'On or off. Leave out to see them all' },
+        ],
+      },
     ],
   },
-  // its own command, since /t-o is at discord's size limit in spanish
+  // a TO-picked part of the tracked players, for a big server where everyone tracked is too many
   {
-    name: 'features',
-    description: 'Which groups of commands are on in this server. Anyone can look, TOs only to change',
+    name: 'list',
+    description: 'The saved list: tracked players a TO picks, that chosen posts can be narrowed to',
     options: [
+      { type: Option.Subcommand, name: 'show', description: 'Who\'s on the saved list and which posts only cover them' },
       {
-        type: Option.String, name: 'group', description: 'Which commands',
-        choices: Object.entries(COMMAND_GROUPS).map(([value, { label }]) => ({ name: label, value })),
+        type: Option.Subcommand,
+        name: 'add',
+        description: 'Put a tracked player on the saved list. TOs only',
+        options: [playerOption('Tracked player')],
       },
-      { type: Option.Boolean, name: 'on', description: 'On or off. Leave out to see them all' },
+      {
+        type: Option.Subcommand,
+        name: 'remove',
+        description: 'Take a player off the saved list. TOs only',
+        options: [playerOption('Player on the saved list')],
+      },
+      {
+        type: Option.Subcommand,
+        name: 'settings',
+        description: 'The list\'s name and which posts only cover it. TOs only',
+        options: [
+          { type: Option.String, name: 'name', description: 'What to call the list, like Buffalo', max_length: 40 },
+          scopeOption('streams', 'Stream alerts: only sets with someone on the list'),
+          scopeOption('sets', 'Set results: only sets with someone on the list'),
+          scopeOption('placements', 'Crew placements: only where people on the list placed'),
+          scopeOption('recap', 'Weekly recap: only people on the list'),
+          scopeOption('colors', 'Set result colors: green and red only go by people on the list'),
+        ],
+      },
     ],
   },
   {
@@ -500,6 +538,7 @@ const commands = [
     options: [
       { type: Option.String, name: 'prompt', description: 'What to ask sam.ai. Leave out with only a picture', max_length: 4000 },
       { type: Option.Attachment, name: 'image', description: 'A picture for sam.ai to comment on' },
+      { type: Option.Boolean, name: 'link', description: 'Just get the sam.ai site link. Any prompt or image is ignored and not sent' },
     ],
   },
   { name: 'view_pfp', description: 'My profile picture, full size' },

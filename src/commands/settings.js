@@ -245,7 +245,7 @@ function settingsLines() {
   return lines;
 }
 
-// each command group with whether it's on here and the commands in it, for /features
+// each command group with whether it's on here and the commands in it, for /t-o features
 function commandGroupLines() {
   const { commandsOff } = messageSettings();
   return Object.entries(COMMAND_GROUPS).map(([key, { label, commands }]) => {
@@ -255,7 +255,7 @@ function commandGroupLines() {
   });
 }
 
-// /features: which groups of commands are on in this server, and a TO turning one on or off. a group that's
+// /t-o features: which groups of commands are on in this server, and a TO turning one on or off. a group that's
 // off still shows in discord's list, since multi-server commands are shared, and answers privately that it's off
 function commandGroups(interaction) {
   const group = interaction.options.getString('group');

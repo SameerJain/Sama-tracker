@@ -144,6 +144,77 @@ test('roll calls link the streams on the tournament page, and post without them 
   state.messages = {};
 });
 
+test('a stream the TO adds or takes off start.gg later gets edited into the Tournament starting post', async () => {
+  const now = Math.floor(Date.now() / 1000);
+  state.messages = {};
+  state.players = Object.fromEntries([1, 2, 3].map((userId) => [userId, {
+    userId, playerId: userId * 10, tag: `Player ${userId}`, slug: `user/player-${userId}`,
+  }]));
+  const entries = [1, 2, 3].map((userId) => ({ userId, event: 'Singles', eventSlug: event.slug, entrants: 32 }));
+  const tournament = { id: 4, name: 'Local', slug: 'tournament/local', startAt: now + 1800, endAt: now + 5 * 3600, entries };
+  state.tournaments = { 4: tournament };
+  const twitch = (...names) => names.map((streamName) => ({ streamName, streamSource: 'TWITCH' }));
+  let streams = twitch('binghamton');
+  let asked = 0;
+  mockApi(() => { asked++; return { t4: { streams } }; });
+  // a fake channel that keeps what it posted, so the edit can be read back
+  const posted = new Map();
+  const channel = {
+    send: async (payload) => {
+      const id = `m${posted.size + 1}`;
+      posted.set(id, { embeds: payload.embeds.map((embed) => embed.toJSON()) });
+      return { id, channelId: 'c1' };
+    },
+    client: { channels: { fetch: async () => ({ messages: {
+      fetch: async (id) => {
+        if (!posted.has(id)) throw Object.assign(new Error('Unknown Message'), { code: 10008 });
+        return posted.get(id);
+      },
+      edit: async (id, payload) => {
+        if (!posted.has(id)) throw Object.assign(new Error('Unknown Message'), { code: 10008 });
+        posted.set(id, { embeds: payload.embeds.map((embed) => embed.toJSON?.() ?? embed) });
+      },
+    } }) } },
+  };
+  const lines = () => posted.get('m1').embeds[0].description.split('\n');
+  await tracker.postRollCall(tournament, channel);
+  assert.match(lines()[3], /^\*\*Streams:\*\* \[twitch\.tv\/binghamton\]/);
+
+  // nothing new, so nothing edited
+  await tracker.updateStartingStreams(channel);
+  assert.equal(asked, 2);
+  assert.match(lines()[3], /binghamton\)$/);
+
+  // added once it's going
+  tournament.startAt = now - 600;
+  streams = twitch('binghamton', 'iamdoomslug');
+  await tracker.updateStartingStreams(channel);
+  assert.equal(lines()[3], '**Streams:** [twitch.tv/binghamton](https://twitch.tv/binghamton) · [twitch.tv/iamdoomslug](https://twitch.tv/iamdoomslug)');
+  assert.equal(lines().filter((line) => line.startsWith('**Streams:**')).length, 1);
+  assert.match(lines()[5], /Singles/);
+
+  // all taken off, so the line goes
+  streams = [];
+  await tracker.updateStartingStreams(channel);
+  assert.equal(lines()[3], '');
+  assert.ok(!lines().some((line) => line.startsWith('**Streams:**')));
+
+  // a deleted post stops being kept up
+  posted.delete('m1');
+  streams = twitch('binghamton');
+  await tracker.updateStartingStreams(channel);
+  assert.equal(tournament.startingPost, undefined);
+
+  // over, so start.gg isn't asked
+  tournament.startingPost = { ref: { channelId: 'c1', messageId: 'm1' }, streams: [] };
+  tournament.endAt = now - 7 * 3600;
+  tournament.startAt = now - 8 * 3600;
+  asked = 0;
+  await tracker.updateStartingStreams(channel);
+  assert.equal(asked, 0);
+  state.tournaments = {};
+});
+
 test('top 8s only come from tracked tournaments, every event with everyone in it', async () => {
   const now = Math.floor(Date.now() / 1000);
   state.players = { 1: { ...crewPlayer }, 2: { userId: 2, playerId: 20, tag: 'Second', slug: 'user/second' } };

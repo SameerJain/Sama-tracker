@@ -96,7 +96,7 @@ export const MAX_AUTO_TRACK_NAMES = 10;
 export const MAX_AUTO_TRACK_NAME_LENGTH = 40;
 export const MAX_AUTO_TRACK_PLAYERS = 20;
 
-// whether a command group is on in this server. /features turns them off, by its key in COMMAND_GROUPS
+// whether a command group is on in this server. /t-o features turns them off, by its key in COMMAND_GROUPS
 export const commandsOn = (group) => !messageSettings().commandsOff.includes(group);
 
 // the role /notify registration hands out and reg reminders ping, so one ping reaches everyone
@@ -107,3 +107,34 @@ export const REG_ROLE = 'Reg Reminders';
 // nobody tracked played. off, every set result card stays blue. small crews turn it on to see
 // each member at a glance, big servers leave it off
 export const setResultColors = () => messageSettings().setColors === true;
+
+// what /list can narrow to the players on it, in the order it lists them. colors is set_colors' green and red,
+// which then only go by how someone on the list did
+export const LIST_POSTS = { streams: 'Stream alerts', sets: 'Set results', placements: 'Crew placements', recap: 'Weekly recap', colors: 'Set result colors' };
+
+// the saved list: a TO-picked part of the tracked players, for a big server where everyone tracked is too many
+export function savedList() {
+  const list = state.savedList ?? {};
+  return { name: list.name || null, userIds: list.userIds ?? [], posts: list.posts ?? [] };
+}
+
+// whether this kind of post only covers the players on the list
+export const listOnly = (kind) => savedList().posts.includes(kind);
+
+// the tracked players a kind of post covers, keyed by user id like state.players: everyone tracked, or only
+// those on the list when it's set to that
+export function playersFor(kind) {
+  if (!listOnly(kind)) return state.players;
+  const ids = new Set(savedList().userIds.map(String));
+  return Object.fromEntries(Object.entries(state.players).filter(([userId]) => ids.has(userId)));
+}
+
+// whether a set counts for a kind of post: always, or with someone from the list in it when it's set to that
+export function setCounts(kind, set) {
+  if (!listOnly(kind)) return true;
+  const playerIds = new Set(Object.values(playersFor(kind)).map((player) => player.playerId));
+  return set.sides.some((side) => side.playerIds.some((id) => playerIds.has(id)));
+}
+
+// what set result cards take for their colors
+export const resultColors = () => ({ setColors: setResultColors(), colorPlayers: playersFor('colors') });

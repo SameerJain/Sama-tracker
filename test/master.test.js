@@ -551,7 +551,7 @@ test('the Features list has every command group and every automatic post once', 
   assert.deepEqual([...posts].sort(), Object.keys(snap.switches).sort());
 });
 
-test('command groups flip as switches that run /features, and the overview shows the Tournament starting list', async () => {
+test('command groups flip as switches that run /t-o features, and the overview shows the Tournament starting list', async () => {
   const { $ } = page();
   await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
   assert.match($('view').innerHTML, /<dt>Tournament starting<\/dt><dd>Server members who entered, skipped past 32 people/);
@@ -562,15 +562,37 @@ test('command groups flip as switches that run /features, and the overview shows
   assert.equal(fun.checked, true);
   fun.checked = false;
   fun.dispatch('change');
-  await until(() => /^Ran \/features/.test($('msg').textContent));
+  await until(() => /^Ran \/t-o features/.test($('msg').textContent));
   assert.deepEqual(state.messages.commandsOff, ['fun']);
   assert.equal($('view').querySelector('[data-group-switch="fun"]').checked, false);
   $('msg').textContent = '';
   const back = $('view').querySelector('[data-group-switch="fun"]');
   back.checked = true;
   back.dispatch('change');
-  await until(() => /^Ran \/features/.test($('msg').textContent));
+  await until(() => /^Ran \/t-o features/.test($('msg').textContent));
   assert.deepEqual(state.messages.commandsOff, []);
+});
+
+test('the saved list shows who\'s on it, and its switches narrow a post to it', async () => {
+  const before = { players: state.players, savedList: state.savedList };
+  state.players = { 1: { userId: 1, playerId: 10, tag: 'Crew', slug: 'user/crew' }, 2: { userId: 2, playerId: 20, tag: 'Rival', slug: 'user/rival' } };
+  state.savedList = { name: 'Buffalo', userIds: [1], posts: ['recap'] };
+  try {
+    const { $ } = page();
+    await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
+    assert.match($('view').innerHTML, /<h2>Buffalo \(1\)<\/h2>[\s\S]*Crew[\s\S]*data-run="list remove" data-player="1"/);
+    assert.doesNotMatch($('view').innerHTML.split('<h2>Buffalo (1)</h2>')[1].split('<h2>')[0], /Rival/);
+    assert.equal($('view').querySelector('[data-list-switch="recap"]').checked, true);
+    const streams = $('view').querySelector('[data-list-switch="streams"]');
+    assert.equal(streams.checked, false);
+    streams.checked = true;
+    streams.dispatch('change');
+    await until(() => /^Ran \/list settings/.test($('msg').textContent));
+    assert.deepEqual(state.savedList.posts, ['streams', 'recap']);
+    assert.equal($('view').querySelector('[data-list-switch="streams"]').checked, true);
+  } finally {
+    Object.assign(state, before);
+  }
 });
 
 test('the overview names every server in a multi-server build', async () => {

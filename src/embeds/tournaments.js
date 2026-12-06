@@ -144,7 +144,8 @@ export function nextOpponent(set, players, now = Math.floor(Date.now() / 1000)) 
   return onFirstLine(card, `${stationText(set)}${time}`);
 }
 
-export function setResult(set, players, { setColors = false } = {}) {
+// colorPlayers are whose wins and losses the colors go by, the saved list when /list narrows colors to it
+export function setResult(set, players, { setColors = false, colorPlayers = players } = {}) {
   const [a, b] = set.sides;
   const trackedA = findTracked(a, players);
   const trackedB = findTracked(b, players);
@@ -157,7 +158,8 @@ export function setResult(set, players, { setColors = false } = {}) {
   const winnerTracked = bWon ? trackedB : trackedA;
   const player = winnerTracked ?? (bWon ? trackedA : trackedB);
 
-  const embed = setEmbed(set, setColors ? resultColor(trackedA, trackedB, bWon) : colors.setDefault, player, { author: false })
+  const color = setColors ? resultColor(findTracked(a, colorPlayers), findTracked(b, colorPlayers), bWon) : colors.setDefault;
+  const embed = setEmbed(set, color, player, { author: false })
     .setTitle(t`Set result · ${t('W')} · ${escapeMarkdown(winner.name)} ${scoreText(winner, loser)} ${escapeMarkdown(loser.name)} · ${t('L')}`)
     .setURL(setUrl(set))
     .setTimestamp(set.completedAt * 1000);
@@ -206,12 +208,23 @@ export function resetResult(posted) {
 // the Tournament starting post, still rollCall in the code. players is whoever /t-o auto-posts starting_list picked
 export function rollCall(tournament, players, streams = []) {
   const lines = [t('**The tournament is about to start.**'), t`Starts ${timeText(tournament.startAt)}`, locationText(tournament)];
-  if (streams.length) lines.push(t`**Streams:** ${streams.map(streamText).join(' · ')}`);
+  if (streams.length) lines.push(streamsLine(streams));
   for (const entries of groupByEvent(tournament, players)) {
     lines.push('', `**${escapeMarkdown(eventTitle(entries[0]))}**`, ...entries.map((entry) => playerLink(entry.player)));
   }
   return withLines(tournamentEmbed(colors.brand, t('Tournament starting'), tournament)
     .setTitle(t`Tournament starting · ${escapeMarkdown(tournament.name)}`.slice(0, 256)), lines);
+}
+
+const streamsLine = (streams) => t`**Streams:** ${streams.map(streamText).join(' · ')}`;
+
+// a Tournament starting card as discord has it, with its streams line swapped for start.gg's latest. the line
+// goes after the start time and place, the card's first three lines
+export function withStreams(card, streams) {
+  const prefix = t`**Streams:** ${''}`;
+  const lines = (card.description ?? '').split('\n').filter((line) => !line.startsWith(prefix));
+  if (streams.length) lines.splice(3, 0, streamsLine(streams));
+  return EmbedBuilder.from(card).setDescription(lines.join('\n'));
 }
 
 // a big picture so a reminder stands out: the banner with the logo beside it, or the logo alone

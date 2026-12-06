@@ -211,7 +211,7 @@ test('a tournament that already has an event links it instead of making another'
   assert.match(edited(run).content, /already has a Discord event/);
   // not tracked, but saved by tournament id so the sync follows it, and found by link it gets start.gg's details then
   assert.deepEqual(state.tournaments, {});
-  assert.deepEqual(state.discordEvents[6], { eventId: 'event-9', slug: 'tournament/soon', startAt: soon.startAt, synced: null });
+  assert.deepEqual(state.discordEvents[6], { eventId: 'event-9', slug: 'tournament/soon', startAt: soon.startAt, endAt: soon.endAt, synced: null });
 });
 
 test('an event for a tournament whose link starts the same is not the same event', async () => {
@@ -570,11 +570,39 @@ test('the sync cancels the event of a tournament deleted on start.gg, and stops 
   assert.deepEqual(asked, []);
 });
 
-test('the sync leaves alone an event a mod deleted or that started, without asking start.gg, and forgets old ones', async () => {
+test('a tournament that\'s going on still gets new streams in its event, without moving it, until it ends', async () => {
   await reset();
   const { guild, event, edited } = await madeEvent();
-  // started in discord, which won't move an event that's going
+  const going = soon.startAt + 600;
+  const slug = { streamName: 'iamdoomslug', streamSource: 'TWITCH' };
+  byId = { 6: { ...soon, streams: [slug] } };
+  await syncDiscordEvents(guild, going);
+  assert.equal(edited.length, 1);
+  assert.deepEqual(Object.keys(edited[0][1]).sort(), ['description', 'entityMetadata']);
+  assert.ok(edited[0][1].description.split('\n').includes('Streams: https://twitch.tv/iamdoomslug'));
+
+  // a mod started it in discord, which still takes a new description
   event.status = 2;
+  byId = { 6: { ...soon, streams: [slug, { streamName: 'binghamton', streamSource: 'TWITCH' }] } };
+  await syncDiscordEvents(guild, going);
+  assert.equal(edited.length, 2);
+  assert.ok(edited[1][1].description.split('\n').includes('Streams: https://twitch.tv/iamdoomslug, https://twitch.tv/binghamton'));
+  await syncDiscordEvents(guild, going);
+  assert.equal(edited.length, 2);
+
+  // over, so start.gg isn't asked
+  asked.length = 0;
+  byId = { 6: { ...soon, streams: [] } };
+  await syncDiscordEvents(guild, soon.endAt + 60);
+  assert.deepEqual(asked, []);
+  assert.equal(edited.length, 2);
+});
+
+test('the sync leaves alone an event a mod deleted, ended or cancelled, without asking start.gg, and forgets old ones', async () => {
+  await reset();
+  const { guild, event, edited } = await madeEvent();
+  // ended in discord
+  event.status = 3;
   await syncDiscordEvents(guild);
   assert.equal(state.discordEvents[6].gone, true);
   assert.deepEqual(asked, []);

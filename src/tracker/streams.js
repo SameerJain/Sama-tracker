@@ -3,18 +3,19 @@ import * as startgg from '../startgg.js';
 import * as embeds from '../embeds/index.js';
 import { t } from '../i18n.js';
 import { state, save } from '../store.js';
-import { postsOn } from '../message-settings.js';
+import { playersFor, postsOn, setCounts } from '../message-settings.js';
 import { linkedPlayer } from '../commands/shared.js';
 import { currentChannel, secondsNow, sendPinging, posting, trackedFor, alertsOn, endTime, RUNS_LATE_HOURS, HOUR } from './shared.js';
 import { tournamentPosts } from './threads.js';
 import { h2hRow, rememberButton } from './buttons.js';
 
 // sets on stream with someone who has alerts on, by id. a set in a stream queue goes by the queue's
-// stream, since the set's own can still name a stream it was moved off
+// stream, since the set's own can still name a stream it was moved off. narrowed by /list, only sets with
+// someone from the list
 async function streamedNow() {
   const found = new Map();
   try {
-    const playerIds = Object.values(state.players).filter(alertsOn).map((player) => player.playerId);
+    const playerIds = Object.values(playersFor('streams')).filter(alertsOn).map((player) => player.playerId);
     for (const set of await startgg.getStreamedSets(playerIds)) if (postsOn('streams', trackedFor(set))) found.set(set.id, set);
   } catch (err) {
     console.error('checking streams failed:', err.message);
@@ -27,6 +28,7 @@ async function streamedNow() {
       const everyone = posting(tournament, 'streams');
       for (const queue of await startgg.getStreamQueues(tournament.id)) {
         for (const set of setsToAnnounce(queue.sets)) {
+          if (!setCounts('streams', set)) continue;
           if (everyone || (hasPlayerWithAlerts(set) && postsOn('streams', trackedFor(set)))) found.set(set.id, set);
         }
       }

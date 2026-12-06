@@ -85,14 +85,16 @@ async function coverImage(tournament) {
   }
 }
 
-// what a discord event shows for a tournament from getRegistration. discord requires an end time on
-// external events, and start.gg doesn't always have one, so that falls back to the server's tuned
-// length, or a full day for a major or regional
+// discord requires an end time on external events, and start.gg doesn't always have one, so that falls back
+// to the server's tuned length, or a full day for a major or regional
+const eventEnd = (found) => (found.endAt > found.startAt ? found.endAt : found.startAt + defaultLengthHours(found) * HOUR);
+
+// what a discord event shows for a tournament from getRegistration
 function eventFields(found) {
   return {
     name: found.name.slice(0, 100),
     scheduledStartTime: new Date(found.startAt * 1000),
-    scheduledEndTime: new Date((found.endAt > found.startAt ? found.endAt : found.startAt + defaultLengthHours(found) * HOUR) * 1000),
+    scheduledEndTime: new Date(eventEnd(found) * 1000),
     description: eventDescription(found),
     entityMetadata: { location: eventLocation(found) },
   };
@@ -107,7 +109,7 @@ function syncKey(fields, cover) {
 
 // synced null means the event may not match start.gg yet, and the next sync puts start.gg's details on it
 function remember(found, eventId, synced) {
-  state.discordEvents[found.id] = { eventId, slug: found.slug, startAt: found.startAt, synced };
+  state.discordEvents[found.id] = { eventId, slug: found.slug, startAt: found.startAt, endAt: eventEnd(found), synced };
 }
 
 // why the bot can't make events in this server, or null when it can
@@ -160,8 +162,9 @@ export async function ensureDiscordEvent(found, guild) {
 
 // the discord events the bot made keep up with start.gg until they start: a new time, end time, cover, name,
 // venue, close time, streams or event list gets edited in, and a tournament deleted or unpublished on start.gg cancels
-// its event. it goes by tournament id, since a TO can change the link. an event a mod deleted, or one that
-// started, is left alone. nothing gets posted, and each event costs one start.gg request a run
+// its event. once it's going, until it ends, only the description and place, so a stream a TO adds mid-tournament
+// still shows. it goes by tournament id, since a TO can change the link. an event a mod deleted, ended or cancelled
+// is left alone. nothing gets posted, and each event costs one start.gg request a run
 export async function syncDiscordEvents(guild, now = secondsNow()) {
   let changed = false;
   for (const [id, saved] of Object.entries(state.discordEvents)) {
@@ -170,7 +173,9 @@ export async function syncDiscordEvents(guild, now = secondsNow()) {
       changed = true;
     }
   }
-  const due = Object.entries(state.discordEvents).filter(([, saved]) => !saved.gone && saved.startAt > now);
+  // one saved before end times were kept goes by the server's usual length
+  const due = Object.entries(state.discordEvents)
+    .filter(([, saved]) => !saved.gone && (saved.endAt ?? saved.startAt + messageSettings().eventLength * HOUR) > now);
   if (due.length && !cantMakeEvents(guild)) {
     // a failed list keeps the prunes above but leaves the syncs for next time
     let events;
@@ -184,8 +189,9 @@ export async function syncDiscordEvents(guild, now = secondsNow()) {
     for (const [id, saved] of due) {
       try {
         const event = events.get(saved.eventId);
-        // deleted by a mod, started or cancelled in discord. a deleted one stays deleted
-        if (!event || (event.status ?? GuildScheduledEventStatus.Scheduled) !== GuildScheduledEventStatus.Scheduled) {
+        // deleted by a mod, ended or cancelled in discord. a deleted one stays deleted
+        const status = event?.status ?? GuildScheduledEventStatus.Scheduled;
+        if (!event || ![GuildScheduledEventStatus.Scheduled, GuildScheduledEventStatus.Active].includes(status)) {
           saved.gone = true;
           changed = true;
           continue;
@@ -197,16 +203,21 @@ export async function syncDiscordEvents(guild, now = secondsNow()) {
           changed = true;
           continue;
         }
-        // moved to a time that's already past, which discord won't take
-        if (!(found.startAt > now)) continue;
         const fields = eventFields(found);
         const key = syncKey(fields, coverUrl(found));
         if (key === saved.synced) continue;
+        // going on, or moved to a time that's already past. discord won't take a start time in the past
+        if (!(found.startAt > now) || status === GuildScheduledEventStatus.Active) {
+          await guild.scheduledEvents.edit(event, { description: fields.description, entityMetadata: fields.entityMetadata });
+          Object.assign(saved, { endAt: eventEnd(found), synced: key });
+          changed = true;
+          continue;
+        }
         // a cover that won't download still gets the text edits. the saved key keeps no cover, so the next
         // run tries the image again
         const cover = await coverImage(found);
         await guild.scheduledEvents.edit(event, cover.image ? { ...fields, image: cover.image } : fields);
-        Object.assign(saved, { slug: found.slug, startAt: found.startAt, synced: syncKey(fields, cover.url) });
+        Object.assign(saved, { slug: found.slug, startAt: found.startAt, endAt: eventEnd(found), synced: syncKey(fields, cover.url) });
         changed = true;
       } catch (err) {
         console.error(`syncing the discord event for tournament ${id} failed:`, err.message);
