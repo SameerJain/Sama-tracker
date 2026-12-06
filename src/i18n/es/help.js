@@ -87,8 +87,8 @@ export default {
     '`/matchmaking role` toma el rol Ultimate o Melee Matchmaking con `game:`, o quítatelo si ya lo tienes. `duration:` te lo deja esas horas, como 2, o 0.5 para 30 minutos, y luego se quita solo',
   '`/matchmaking search` ping that role to find games. `message:` says what you want, like your connect code. `thread:True` starts a thread to arrange them, named like `Melee:Sam (10/21)`. Only people with the role can, once every 10 minutes per game':
     '`/matchmaking search` dale ping a ese rol para buscar partidas. `message:` dice lo que buscas, como tu código de conexión. `thread:True` abre un hilo para organizarlas, con un nombre como `Melee:Sam (10/21)`. Solo quienes tienen el rol pueden usarlo, una vez cada 10 minutos por juego',
-  '`/matchmaking channel` where a game\'s searches post with `game:` and `channel:`. TOs only to change it, anyone can look. Left out means wherever the command runs. `clear:True` goes back to that':
-    '`/matchmaking channel` dónde se publican las búsquedas de un juego, con `game:` y `channel:`. Solo los TOs lo cambian, cualquiera puede verlo. Vacío significa donde se use el comando. `clear:True` vuelve a eso',
+  '`/matchmaking channel` where a game\'s searches post with `game:` and `channel:`, or every game\'s with `game:All games`. TOs only to change it, anyone can look. Left out means wherever the command runs. `clear:True` goes back to that':
+    '`/matchmaking channel` dónde se publican las búsquedas de un juego, con `game:` y `channel:`, o las de todos con `game:Todos los juegos`. Solo los TOs lo cambian, cualquiera puede verlo. Vacío significa donde se use el comando. `clear:True` vuelve a eso',
   '-# Anyone can @ the roles without the commands too. The bot makes each one the first time someone asks for it':
     '-# Cualquiera puede mencionar los roles con @ sin usar los comandos. El bot crea cada uno la primera vez que alguien lo pide',
   '**Linking yourself**': '**Vincularte**',

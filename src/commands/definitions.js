@@ -56,11 +56,13 @@ const MATCHMAKING = {
   melee: { label: 'Melee', role: 'Melee Matchmaking' },
 };
 
-function matchmakingGame(description) {
-  return {
-    type: Option.String, name: 'game', description, required: true,
-    choices: Object.entries(MATCHMAKING).map(([value, { label }]) => ({ name: label, value })),
-  };
+// every game at once, for /matchmaking channel only. never saved, it stands for each key of MATCHMAKING
+const ALL_GAMES = 'all';
+
+function matchmakingGame(description, { all = false } = {}) {
+  const choices = Object.entries(MATCHMAKING).map(([value, { label }]) => ({ name: label, value }));
+  if (all) choices.push({ name: 'All games', value: ALL_GAMES });
+  return { type: Option.String, name: 'game', description, required: true, choices };
 }
 
 function verboseOption(description) {
@@ -292,7 +294,7 @@ const commands = [
       {
         type: Option.Subcommand, name: 'channel', description: 'Where Ultimate or Melee searches post. Anyone can look, TOs only to change',
         options: [
-          matchmakingGame('Which searches'),
+          matchmakingGame('Which searches', { all: true }),
           {
             type: Option.Channel, name: 'channel', description: 'Channel for these searches. Leave out to see where they go',
             channel_types: [ChannelType.GuildText, ChannelType.GuildAnnouncement],
@@ -457,4 +459,4 @@ if (isMultiGuild()) {
   for (const command of commands) command.contexts = [InteractionContextType.Guild];
 }
 
-export { commands, PICKABLE_GAMES, MEMBER_H2H, MEMBER_SCOUT, MATCHMAKING };
+export { commands, PICKABLE_GAMES, MEMBER_H2H, MEMBER_SCOUT, MATCHMAKING, ALL_GAMES };

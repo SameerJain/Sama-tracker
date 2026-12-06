@@ -304,7 +304,7 @@ export function help(verbose = false) {
       t('**Matchmaking**'),
       t('`/matchmaking role` get the Ultimate or Melee Matchmaking role with `game:`, or take it off if you have it. `duration:` keeps it for that many hours, like 2 or 0.5 for 30 minutes, then it comes off on its own'),
       t('`/matchmaking search` ping that role to find games. `message:` says what you want, like your connect code. `thread:True` starts a thread to arrange them, named like `Melee:Sam (10/21)`. Only people with the role can, once every 10 minutes per game'),
-      t('`/matchmaking channel` where a game\'s searches post with `game:` and `channel:`. TOs only to change it, anyone can look. Left out means wherever the command runs. `clear:True` goes back to that'),
+      t('`/matchmaking channel` where a game\'s searches post with `game:` and `channel:`, or every game\'s with `game:All games`. TOs only to change it, anyone can look. Left out means wherever the command runs. `clear:True` goes back to that'),
       t('-# Anyone can @ the roles without the commands too. The bot makes each one the first time someone asks for it'),
     ],
     [

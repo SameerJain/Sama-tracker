@@ -4,8 +4,9 @@ import { colors, count } from '../embeds/shared.js';
 import { state, save } from '../store.js';
 import { serverMembers } from '../accounts.js';
 import { isTO, notTO } from './to.js';
-import { MATCHMAKING } from './definitions.js';
+import { ALL_GAMES, MATCHMAKING } from './definitions.js';
 import { replyEphemeral, t } from './shared.js';
+import { listOf } from '../i18n.js';
 
 // discord's code for missing permissions, which includes a role sitting above the bot's
 const MISSING_PERMISSIONS = 50013;
@@ -253,25 +254,31 @@ async function startSearchThread(interaction, posted, label) {
   }
 }
 
-// /matchmaking channel: where a game's searches post. anyone can look, only TOs change it.
-// left out means wherever the command runs. the channel gets checked when it's set, so a missing
-// permission fails there instead of on the next search
+// /matchmaking channel: where a game's searches post. anyone can look, only TOs change it. game:All looks at,
+// sets or clears every game at once, so they can share one channel. left out means wherever the command runs.
+// the channel gets checked when it's set, so a missing permission fails there instead of on the next search
 async function matchmakingChannel(interaction) {
-  const game = interaction.options.getString('game', true);
-  const { label } = MATCHMAKING[game];
+  const picked = interaction.options.getString('game', true);
+  const games = picked === ALL_GAMES ? Object.keys(MATCHMAKING) : [picked];
+  // "Ultimate and Melee" for all of them
+  const label = listOf(games.map((game) => MATCHMAKING[game].label));
   const channel = interaction.options.getChannel('channel');
   const clear = interaction.options.getBoolean('clear') ?? false;
-  const saved = state.matchmakingChannels[game];
   if (!channel && !clear) {
-    return replyEphemeral(interaction, saved ? t`**${label}** searches post in <#${saved}>.` : t`**${label}** searches post wherever the command runs.`);
+    const lines = games.map((game) => {
+      const saved = state.matchmakingChannels[game];
+      const one = MATCHMAKING[game].label;
+      return saved ? t`**${one}** searches post in <#${saved}>.` : t`**${one}** searches post wherever the command runs.`;
+    });
+    return replyEphemeral(interaction, lines.join('\n'));
   }
   if (channel && clear) {
     return replyEphemeral(interaction, t('Pick either a channel or `clear:True`, not both.'));
   }
   if (!isTO(interaction)) return notTO(interaction, t('set matchmaking channels'));
   if (clear) {
-    if (saved) {
-      delete state.matchmakingChannels[game];
+    if (games.some((game) => state.matchmakingChannels[game])) {
+      for (const game of games) delete state.matchmakingChannels[game];
       save();
     }
     return replyEphemeral(interaction, t`**${label}** searches post wherever the command runs now.`);
@@ -289,7 +296,7 @@ async function matchmakingChannel(interaction) {
   if (me && !target.permissionsFor(me)?.has([PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages])) {
     return interaction.editReply({ content: t`I can't post in <#${target.id}>. Give me View Channel and Send Messages there first.`, allowedMentions: { parse: [] } });
   }
-  state.matchmakingChannels[game] = target.id;
+  for (const game of games) state.matchmakingChannels[game] = target.id;
   save();
   return interaction.editReply({ content: t`**${label}** searches will post in <#${target.id}>.`, allowedMentions: { parse: [] } });
 }

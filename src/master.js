@@ -39,10 +39,10 @@ const AREAS = [
   ['Setup', ['t-o settings', 't-o role', 't-o cleanup', 'status', 'help', 'data', 'socials', 'socials_edit']],
   ['Players', ['track', 'link', 'unlink', 'notify']],
   ['Tournaments', ['t-o tournament', 'upcoming', 'bracket', 'stream_link', 'registered', 'reg_warn']],
-  ['Stats', ['profile', 'stats', 'recent', 'run', 'progress', 'h2h', 'predict', 'scout', 'doubles', 'characters', 'view_pfp']],
+  ['Stats', ['profile', 'stats', 'recent', 'run', 'progress', 'h2h', 'predict', 'scout', 'doubles', 'characters']],
   ['Slippi', ['slippi']],
   ['Matchmaking', ['matchmaking']],
-  ['Fun', ['samai', ...FUN]],
+  ['Fun', ['samai', 'view_pfp', ...FUN]],
 ];
 const areaOf = (name) => AREAS.find(([, starts]) => starts.some((start) => name === start || name.startsWith(`${start} `)))?.[0] ?? 'Other';
 
