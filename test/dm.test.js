@@ -516,3 +516,32 @@ test('a start DM gets edited to past tense once the tournament starts', async ()
   assert.doesNotMatch(card.description, /Register on start\.gg/);
   assert.equal(state.tournaments[1].startDms, undefined);
 });
+
+test('past-tense start DM edits retry after a start.gg error and skip a DM that fails to edit', async (t) => {
+  t.mock.method(console, 'error', () => {});
+  reset();
+  const now = Math.floor(Date.now() / 1000);
+  state.tournaments = {
+    1: {
+      id: 1, name: 'Local', slug: 'tournament/local', startAt: now - 60, endAt: now + 3600,
+      entries: [], userIds: [], tracked: { ...tracked }, reminder: {}, startDms: [['dm-1', 'm1']],
+    },
+  };
+  const channel = dmChannel([]);
+  // start.gg failure leaves startDms queued for the next check
+  globalThis.fetch = async () => ({ ok: false, status: 500, json: async () => ({ message: 'down' }) });
+  await tracker.postDmReminders(channel);
+  assert.deepEqual(state.tournaments[1].startDms, [['dm-1', 'm1']]);
+
+  // start.gg succeeds, Discord edit fails: logs and clears startDms so it doesn't loop forever
+  mockApi(() => ({
+    tournament: {
+      id: 1, name: 'Local', slug: 'tournament/local', startAt: now - 60, endAt: now + 3600,
+      registrationClosesAt: now - 60, isRegistrationOpen: false, images, numAttendees: 5, events: [],
+      city: 'Buffalo', addrState: 'NY', isOnline: false,
+    },
+  }));
+  channel.client.channels = { fetch: async () => ({ messages: { edit: async () => { throw new Error('Unknown Message'); } } }) };
+  await tracker.postDmReminders(channel);
+  assert.equal(state.tournaments[1].startDms, undefined);
+});

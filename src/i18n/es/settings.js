@@ -30,6 +30,8 @@ export default {
     '-# Los resultados de sets, avisos de stream, llamados de partida, próximos rivales, top 8 y recordatorios de inscripción de aquí son el valor por defecto de todos los torneos. /t-o tournament posts cambia un solo torneo.',
   '-# Stream alerts, match calls and next opponents still going on post when switched back on. Anything else missed while off stays skipped. Schedule changes apply to the next recap and Upcoming this week.':
     '-# Los avisos de stream, llamados de partida y próximos rivales que siguen en curso se publican al volver a encenderlos. Lo demás que pasó con el tipo apagado no se publica. Los cambios de horario aplican al siguiente resumen y al siguiente Próximos esta semana.',
+  '-# Schedule changes apply to the next recap and Upcoming this week. `/t-o auto-posts` turns each post on or off.':
+    '-# Los cambios de horario aplican al siguiente resumen y al siguiente Próximos esta semana. `/t-o auto-posts` enciende o apaga cada publicación.',
   'next opponents off': 'próximos rivales desactivados',
   '-# `events` makes a Discord event for each upcoming tracked tournament, once each. Needs Manage Events':
     '-# `events` crea un evento de Discord para cada próximo torneo seguido, una vez por torneo. Necesita Gestionar eventos',

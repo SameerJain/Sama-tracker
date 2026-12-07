@@ -211,7 +211,8 @@ function interaction(commandName, { group = null, subcommand = null, values = {}
 const runs = [
   ['help', {}, /\/help verbose:True/], ['help', { values: { verbose: true } }, /Linking yourself/],
   ['sama-status', {}, /Status/],
-  ['t-o', { subcommand: 'auto-posts', values: { channel: { id: 'channel-9', isTextBased: () => true }, events: false, day: 5, time: '20:00', language: 'en' } }, /Friday 20:00.*Automatic posts go in <#channel-9>/s],
+  ['t-o', { subcommand: 'auto-posts', values: { channel: { id: 'channel-9', isTextBased: () => true }, events: false, language: 'en' } }, /Automatic posts.*Automatic posts go in <#channel-9>/s],
+  ['t-o', { subcommand: 'schedule', values: { day: 5, time: '20:00' } }, /Friday 20:00/],
   ['t-o', { subcommand: 'auto-posts', values: { channel: { id: 'channel-1', isTextBased: () => true } } }, /Automatic posts go in <#channel-1>/],
   ['socials', {}, /Nothing yet/],
   ['data', {}, /Monday Night SmashBall.*monday-night-smashball\.vercel\.app.*University at Buffalo Smash.*ub-smash\.vercel\.app/],
@@ -370,6 +371,7 @@ const runs = [
   ['samai', { values: {} }, /Ask something, or add a picture/],
   ['samai', { values: { prompt: 'whats your main', link: true } }, /Talk to sam\.ai here: https:\/\/sam-ai-olive\.vercel\.app/],
   ['t-o', { subcommand: 'feature-select' }, /\*\*Fun commands:\*\* on · `\/64`/],
+  ['t-o', { subcommand: 'schedule' }, /\*\*Weekly recap\*\*.*Upcoming this week/],
 ];
 
 test('every command and subcommand answers without throwing', async () => {

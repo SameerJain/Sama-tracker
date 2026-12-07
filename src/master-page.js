@@ -266,7 +266,7 @@ export function masterScript(doc, win) {
       + `<dt>Weekly recap</dt><dd>${esc(DAYS[settings.recapDay])}s at ${esc(settings.recapTime)}, ${esc(settings.timezone)} time</dd>`
       + `<dt>Upcoming this week</dt><dd>${esc(DAYS[settings.upcomingDay])}s at ${esc(settings.upcomingTime)}, ${esc(settings.timezone)} time</dd>`
       + `<dt>Language</dt><dd>${settings.language === 'es' ? 'Spanish' : 'English'}</dd></dl>`
-      + actions(fill('t-o auto-posts', 'Change settings')));
+      + actions(fill('t-o auto-posts', 'Change settings'), fill('t-o schedule', 'Change schedule')));
 
     const players = Object.values(s.players);
     // opt-out off: the table had Set results and Stream alerts columns with flip(player, 'setResults', 'sets') and

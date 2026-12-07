@@ -15,12 +15,12 @@ const { postWeeklyRecap, postMatchCalls } = await import('../src/tracker.js');
 const { mockApi } = await import('./fixtures.js');
 after(() => rmSync(directory, { recursive: true, force: true }));
 
-async function configure(values = {}, allowed = true, guild = undefined, user = 'manager') {
+async function configure(values = {}, allowed = true, guild = undefined, user = 'manager', subcommand = 'auto-posts') {
   let reply;
   await handleCommand({
     commandName: 't-o', guild, user: { id: user }, member: guild?.members?.cache?.get(user),
     memberPermissions: { has: permission => allowed && permission === PermissionFlagsBits.ManageGuild },
-    options: { getSubcommandGroup: () => null, getSubcommand: () => 'auto-posts', getBoolean: name => values[name] ?? null,
+    options: { getSubcommandGroup: () => null, getSubcommand: () => subcommand, getBoolean: name => values[name] ?? null,
       getString: name => values[name] ?? null, getInteger: name => values[name] ?? null, getChannel: name => values[name] ?? null },
     reply: async result => { reply = result; },
     // a long answer carries on in follow-ups, read here as one
@@ -28,15 +28,19 @@ async function configure(values = {}, allowed = true, guild = undefined, user = 
   });
   return reply;
 }
+const schedule = (values = {}, allowed = true, guild = undefined, user = 'manager') => configure(values, allowed, guild, user, 'schedule');
 
-test('all server settings are options on one /t-o auto-posts command', () => {
+test('server settings live on /t-o auto-posts and weekly schedules on /t-o schedule', () => {
   assert.equal(commands.some(c => c.name === 'settings'), false);
   const to = commands.find(c => c.name === 't-o');
   const command = to.options.find(o => o.name === 'auto-posts');
+  const sched = to.options.find(o => o.name === 'schedule');
+  assert.ok(command.options.length <= 25, `auto-posts has ${command.options.length} options`);
   assert.deepEqual(command.options.filter(o => o.type === 5).map(o => o.name),
     ['sets', 'streams', 'calls', 'next', 'starting', 'placements', 'top8', 'registration', 'events', 'slippi', 'recap', 'upcoming', 'bills', 'updates', 'set_colors']);
-  assert.ok(['day', 'time', 'timezone', 'language', 'channel'].every(name => command.options.some(o => o.name === name)));
-  assert.equal(command.options.find(o => o.name === 'timezone').autocomplete, true);
+  assert.ok(['language', 'channel'].every(name => command.options.some(o => o.name === name)));
+  assert.deepEqual(sched.options.map(o => o.name), ['day', 'time', 'upcoming_day', 'upcoming_time', 'timezone']);
+  assert.equal(sched.options.find(o => o.name === 'timezone').autocomplete, true);
   // three modes, picked by name
   const threads = command.options.find(o => o.name === 'threads');
   assert.equal(threads.type, 3);
@@ -97,18 +101,28 @@ test('message switches and recap schedule save immediately and answer privately'
   // one at a time, since two at once asks first
   await configure({ sets: false });
   await configure({ streams: false });
-  const reply = await configure({ day: 0, time: '18:30', timezone: 'America/Los_Angeles' });
+  const denied = await schedule({ day: 0 }, false);
+  assert.match(denied.content, /Only TOs can change server settings/);
+  const viewed = await schedule({}, false);
+  assert.match(viewed.content, /Sunday 21:00 EST/);
+  const reply = await schedule({ day: 0, time: '18:30', upcoming_day: 3, upcoming_time: '12:00', timezone: 'America/Los_Angeles' });
   assert.equal(reply.flags, MessageFlags.Ephemeral);
   assert.deepEqual(reply.allowedMentions, { parse: [] });
-  assert.match(reply.content, /Set results:\*\* off/);
   assert.match(reply.content, /Sunday 18:30 PST/);
+  assert.match(reply.content, /Wednesday 12:00 PST/);
+  const full = await configure();
+  assert.match(full.content, /Set results:\*\* off/);
+  assert.match(full.content, /Sunday 18:30 PST/);
   flushSave();
   const saved = JSON.parse(readFileSync(join(directory, 'state.json'), 'utf8')).messages;
   assert.equal(saved.sets, false);
   assert.equal(saved.results, undefined);
   assert.equal(saved.recapDay, 0);
   assert.equal(saved.recapTime, '18:30');
+  assert.equal(saved.upcomingDay, 3);
+  assert.equal(saved.upcomingTime, '12:00');
   assert.ok(saved.recapChangedAt > 0);
+  assert.ok(saved.upcomingChangedAt > 0);
 });
 
 test('set result colors save and show, off until a small crew turns them on', async () => {
@@ -150,9 +164,9 @@ test('event length outside 2 to 12 hours fails privately and saves nothing', asy
 });
 
 test('an invalid recap time or timezone saves none of the schedule', async () => {
-  for (const invalid of [{ time: '25:00' }, { time: '7:30' }, { timezone: 'no/such-zone' }]) {
+  for (const invalid of [{ time: '25:00' }, { time: '7:30' }, { upcoming_time: '99:00' }, { timezone: 'no/such-zone' }]) {
     state.messages = {};
-    const reply = await configure({ day: 2, ...invalid });
+    const reply = await schedule({ day: 2, ...invalid });
     assert.match(reply.content, /HH:MM|timezone/i);
     assert.ok(reply.flags);
     assert.deepEqual(state.messages, {});
@@ -202,7 +216,7 @@ test('the recap timezone suggests the usual zones, then any zone with what was t
     let choices;
     await handleAutocomplete({
       commandName: 't-o',
-      options: { getSubcommandGroup: () => null, getSubcommand: () => 'auto-posts', getFocused: full => full ? { name: 'timezone', value: typed } : typed },
+      options: { getSubcommandGroup: () => null, getSubcommand: () => 'schedule', getFocused: full => full ? { name: 'timezone', value: typed } : typed },
       respond: async (result) => { choices = result; },
     });
     return choices.map((choice) => choice.value);
@@ -224,12 +238,12 @@ test('message timezone labels follow daylight saving', async (t) => {
   t.mock.timers.enable({ apis: ['Date'], now: new Date('2026-07-15T12:00:00Z') });
   state.messages = {};
   assert.match((await configure()).content, /Sunday 21:00 EDT/);
-  assert.match((await configure({ timezone: 'America/Los_Angeles' })).content, /Sunday 21:00 PDT/);
+  assert.match((await schedule({ timezone: 'America/Los_Angeles' })).content, /Sunday 21:00 PDT/);
 });
 
 test('message timezone labels keep the IANA zone when there is no short abbreviation', async () => {
   state.messages = {};
-  assert.match((await configure({ timezone: 'Asia/Tokyo' })).content, /Sunday 21:00 Asia\/Tokyo/);
+  assert.match((await schedule({ timezone: 'Asia/Tokyo' })).content, /Sunday 21:00 Asia\/Tokyo/);
 });
 
 test('re-enabling categories saves cutoffs even if no muted poll happened', async () => {

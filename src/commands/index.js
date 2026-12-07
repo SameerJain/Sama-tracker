@@ -16,7 +16,7 @@ import { bracket, streamLink, registered, regWarn, tournamentChoices } from './r
 import { tournamentAdd, tournamentRemove, tournamentEvent, tournamentList } from './tournaments.js';
 // opt-out off: tournamentPosts, for /t-o tournament posts
 import { toAdd, toSet, toRemove, toList } from './to.js';
-import { configureSettings, commandGroups, timezoneChoices, socialsAdd, socialsRemove, notify } from './settings.js';
+import { configureSettings, configureSchedule, commandGroups, timezoneChoices, socialsAdd, socialsRemove, notify } from './settings.js';
 // opt-out off: trackPosts, for /track posts
 import { slippiAdd, slippiRemove, slippiRank, slippiLeaderboard, slippiChoices } from './slippi.js';
 import { matchmakingRole, matchmakingSearch, matchmakingChannel } from './matchmaking.js';
@@ -85,6 +85,7 @@ function inGuild(interaction, run) {
 const handlers = new Map([
   ['help', (interaction) => sendEmbeds(interaction, embeds.help(flag(interaction, 'verbose')))],
   ['t-o auto-posts', configureSettings],
+  ['t-o schedule', configureSchedule],
   ['t-o feature-select', commandGroups],
   ['t-o list show', listShow],
   ['t-o list add', listAdd],
@@ -145,7 +146,7 @@ const handlers = new Map([
 // matchmaking has its own channel choice, and /t-o list only ever answers privately
 function wrongChannel(interaction) {
   if ([ANYWHERE, 'matchmaking'].includes(interaction.commandName)) return null;
-  if (interaction.commandName === 't-o' && (['t-o auto-posts', 't-o feature-select'].includes(commandName(interaction)) || commandName(interaction).startsWith('t-o list '))) return null;
+  if (interaction.commandName === 't-o' && (['t-o auto-posts', 't-o schedule', 't-o feature-select'].includes(commandName(interaction)) || commandName(interaction).startsWith('t-o list '))) return null;
   const channelId = postsChannelId();
   // partial interactions in tests have no channel; real server interactions always do
   if (!interaction.channelId) return null;
@@ -405,7 +406,7 @@ async function autocomplete(interaction) {
 
   if (name === 'slippi remove' || name === 'slippi rank') return interaction.respond(slippiChoices(focused, { anyCode: name === 'slippi rank' }));
 
-  if (name === 't-o auto-posts' && interaction.options.getFocused(true).name === 'timezone') return interaction.respond(timezoneChoices(focused));
+  if (name === 't-o schedule' && interaction.options.getFocused(true).name === 'timezone') return interaction.respond(timezoneChoices(focused));
 
   if (name === 't-o socials remove') {
     for (const social of state.socials) {

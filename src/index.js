@@ -90,7 +90,7 @@ async function registerAnywhere(manager) {
     await manager.set(anywhereCommands());
     return true;
   } catch (err) {
-    console.error(`couldn't register /go-bills for DMs and group chats, so it only works in servers. Turn on User Install in the Developer Portal (${err.message})`);
+    console.error(`couldn't register /go-bills for DMs and group chats, so it only works in servers (${err.message})`);
     return false;
   }
 }
