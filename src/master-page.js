@@ -211,7 +211,7 @@ export function masterScript(doc, win) {
   const command = (name, label, options = {}, fill = false) => `<button data-${fill ? 'fill' : 'run'}="${esc(name)}"${
     Object.entries(options).map(([key, value]) => ` data-${key}="${esc(value)}"`).join('')}${/^(Remove|Stop)/.test(label) ? ' class="danger"' : ''}>${esc(label)}</button>`;
   const fill = (name, label, options) => command(name, label, options, true);
-  // one switch per command group. flipping it runs /t-o features for that group, on or off
+  // one switch per command group. flipping it runs /t-o feature-select for that group, on or off
   const groupSwitch = (key, label, on) => `<label class="flip"><input type="checkbox" role="switch" aria-label="${esc(label)}" data-group-switch="${esc(key)}"${on ? ' checked' : ''}><span aria-hidden="true"></span></label>`;
   // one switch per post /t-o-list can narrow. on means only the saved list, and flipping it runs /t-o-list settings
   const listSwitch = (key, label, on) => `<label class="flip"><input type="checkbox" role="switch" aria-label="${esc(label)} only cover the saved list" data-list-switch="${esc(key)}"${on ? ' checked' : ''}><span aria-hidden="true"></span></label>`;
@@ -240,7 +240,7 @@ export function masterScript(doc, win) {
       + `<dt>Commands</dt><dd>All ${s.covers.slash} slash commands are in the command list, ${s.commands.length} counting each subcommand, with every option they have in Discord. ${
         esc(s.covers.menus.join(' and '))} from right-clicking a member are the same as /h2h and /scout.</dd></dl>`;
 
-    // one row per feature: its commands with their /t-o features switch, and its automatic posts with their
+    // one row per feature: its commands with their /t-o feature-select switch, and its automatic posts with their
     // /t-o auto-posts switches. a post's switch is also the default for every tracked tournament
     const features = s.features.map(({ label, group, posts = [] }) => {
       const names = group ? s.groups[group].commands : [];
@@ -253,7 +253,7 @@ export function masterScript(doc, win) {
     });
     html += section('Features', 'Turn each feature on or off for this server. Commands that are off answer that they\'re off, and automatic posts that are off don\'t go out, at any tournament. Setup, tracking, /t-o and /get-roles always stay on.',
       table(['Feature', 'Commands', 'Commands on', 'Automatic posts'], features, '')
-      + actions(fill('t-o features', 'Change command groups'), fill('t-o auto-posts', 'Change posts')));
+      + actions(fill('t-o feature-select', 'Change command groups'), fill('t-o auto-posts', 'Change posts')));
 
     html += section('Auto-post settings', 'How the automatic posts look and where they go, from /t-o auto-posts.',
       `<dl><dt>Threads</dt><dd>${esc(s.threadModes[settings.threads])}</dd>`
@@ -341,7 +341,7 @@ export function masterScript(doc, win) {
 
     html += section('Social links', 'What /socials shows.',
       table(['Name', 'Link'], s.socials.map((social) => [esc(social.name), link(social.url, esc(social.url))]), 'None yet.')
-      + actions(fill('socials_edit add', 'Add a link'), fill('socials_edit remove', 'Remove a link')));
+      + actions(fill('t-o socials add', 'Add a link'), fill('t-o socials remove', 'Remove a link')));
 
     html += section('Matchmaking', 'Roles people give themselves to find games, and where their searches post.',
       table(['Game', 'Role', 'Searches post in'], [['ult', 'Ultimate'], ['melee', 'Melee']].map(([game, label]) => [
@@ -379,9 +379,9 @@ export function masterScript(doc, win) {
     await run('t-o-list settings', { [input.dataset.listSwitch]: input.checked ? 'list' : 'everyone' });
   }
 
-  // flipping a command group's switch runs /t-o features for that group
+  // flipping a command group's switch runs /t-o feature-select for that group
   async function groupFlipped(input) {
-    await run('t-o features', { group: input.dataset.groupSwitch, on: input.checked });
+    await run('t-o feature-select', { group: input.dataset.groupSwitch, on: input.checked });
   }
 
   async function clicked(event) {

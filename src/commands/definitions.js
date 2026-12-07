@@ -58,7 +58,7 @@ const TOURNAMENT_KINDS = [/* opt-out off: 'sets', 'streams', 'calls', 'next', 't
 const MEMBER_H2H = 'H2H with me';
 const MEMBER_SCOUT = 'Scout them';
 
-// groups of commands a server can turn off with /t-o features, by their top-level names, so a big server can run
+// groups of commands a server can turn off with /t-o feature-select, by their top-level names, so a big server can run
 // a lean bot and a small one everything. setup, tracking, /t-o and /get-roles always stay on, since the
 // automatic posts need them. a group that's off answers privately that it's off, buttons included
 const COMMAND_GROUPS = {
@@ -66,7 +66,7 @@ const COMMAND_GROUPS = {
   bills: { label: 'Bills', commands: ['go-bills'] },
   samai: { label: 'sam.ai', commands: ['samai'] },
   data: { label: 'Data pages', commands: ['data'] },
-  socials: { label: 'Socials', commands: ['socials', 'socials_edit'] },
+  socials: { label: 'Socials', commands: ['socials'] },
   matchmaking: { label: 'Matchmaking', commands: ['matchmaking'] },
   slippi: { label: 'Slippi commands', commands: ['slippi'] },
   stats: { label: 'Stat lookups', commands: ['stats', 'recent', 'run', 'progress', 'h2h', 'predict', 'scout', 'doubles', 'characters', 'profile', MEMBER_H2H, MEMBER_SCOUT] },
@@ -155,30 +155,7 @@ const commands = [
     options: [verboseOption('Every command with the details, instead of the short list')],
   },
   { name: 'data', description: 'The MNSB and UB Smash data pages' },
-  // two commands since one with subcommands can't be run on its own, and permissions are per command
   { name: 'socials', description: 'Streams and social links saved for this server' },
-  {
-    name: 'socials_edit',
-    description: 'Add or remove links shown by /socials',
-    default_member_permissions: PermissionFlagsBits.ManageGuild.toString(),
-    options: [
-      {
-        type: Option.Subcommand,
-        name: 'add',
-        description: 'Add a link to /socials',
-        options: [
-          { type: Option.String, name: 'name', description: 'Whose link it is, like 716 Esports. Links with the same name share a line', required: true, max_length: 50 },
-          { type: Option.String, name: 'link', description: 'Profile, channel or page link', required: true },
-        ],
-      },
-      {
-        type: Option.Subcommand,
-        name: 'remove',
-        description: 'Remove a link from /socials',
-        options: [{ type: Option.String, name: 'link', description: 'Link to remove', required: true, autocomplete: true }],
-      },
-    ],
-  },
   {
     name: 'track',
     description: 'Players whose placements, sets and streams get posted here',
@@ -215,7 +192,9 @@ const commands = [
   },
   {
     name: 't-o',
-    description: 'TO tools for roles, tournament tracking and track-list cleanup',
+    description: 'TO tools for roles, tournaments, settings, socials and cleanup',
+    // hidden from everyone without Manage Server. a server lets its TO role see them in Server Settings > Integrations
+    default_member_permissions: PermissionFlagsBits.ManageGuild.toString(),
     options: [
       {
         type: Option.SubcommandGroup,
@@ -304,7 +283,7 @@ const commands = [
       },
       {
         type: Option.Subcommand,
-        name: 'features',
+        name: 'feature-select',
         description: 'Which groups of commands are on in this server. Anyone can look, TOs only to change',
         options: [
           {
@@ -314,6 +293,28 @@ const commands = [
           { type: Option.Boolean, name: 'on', description: 'On or off. Leave out to see them all' },
         ],
       },
+      {
+        type: Option.SubcommandGroup,
+        name: 'socials',
+        description: 'Add or remove links shown by /socials',
+        options: [
+          {
+            type: Option.Subcommand,
+            name: 'add',
+            description: 'Add a link to /socials',
+            options: [
+              { type: Option.String, name: 'name', description: 'Whose link it is, like 716 Esports. Links with the same name share a line', required: true, max_length: 50 },
+              { type: Option.String, name: 'link', description: 'Profile, channel or page link', required: true },
+            ],
+          },
+          {
+            type: Option.Subcommand,
+            name: 'remove',
+            description: 'Remove a link from /socials',
+            options: [{ type: Option.String, name: 'link', description: 'Link to remove', required: true, autocomplete: true }],
+          },
+        ],
+      },
     ],
   },
   // a TO-picked part of the tracked players, for a big server where everyone tracked is too many. its own command
@@ -321,6 +322,7 @@ const commands = [
   {
     name: 't-o-list',
     description: 'The saved list: tracked players a TO picks, that chosen posts can be narrowed to',
+    default_member_permissions: PermissionFlagsBits.ManageGuild.toString(),
     options: [
       { type: Option.Subcommand, name: 'show', description: 'Who\'s on the saved list and which posts only cover them' },
       {

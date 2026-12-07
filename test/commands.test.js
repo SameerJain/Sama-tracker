@@ -215,8 +215,8 @@ const runs = [
   ['t-o', { subcommand: 'auto-posts', values: { channel: { id: 'channel-1', isTextBased: () => true } } }, /Automatic posts go in <#channel-1>/],
   ['socials', {}, /Nothing yet/],
   ['data', {}, /Monday Night SmashBall.*monday-night-smashball\.vercel\.app.*University at Buffalo Smash.*ub-smash\.vercel\.app/],
-  ['socials_edit', { subcommand: 'add', values: { name: '716 Esports', link: 'twitch.tv/716esports' } }, /Added https:\/\/twitch\.tv\/716esports under 716 Esports/],
-  ['socials_edit', { subcommand: 'remove', values: { link: 'https://twitch.tv/716esports' } }, /Removed/],
+  ['t-o', { group: 'socials', subcommand: 'add', values: { name: '716 Esports', link: 'twitch.tv/716esports' } }, /Added https:\/\/twitch\.tv\/716esports under 716 Esports/],
+  ['t-o', { group: 'socials', subcommand: 'remove', values: { link: 'https://twitch.tv/716esports' } }, /Removed/],
   ['track', { subcommand: 'add', values: { profile: 'start.gg/user/opponent' } }, /Now tracking \[Opponent\].*Their placements, set results and stream alerts post here/],
   ['track', { subcommand: 'list' }, /Tracking 3.*Tracked tournaments · 0/],
   // press answers the Are you sure the command asked
@@ -369,7 +369,7 @@ const runs = [
   ['samai', { values: { prompt: 'x'.repeat(5000) } }, /> x{4000}\\n\\nlucina/],
   ['samai', { values: {} }, /Ask something, or add a picture/],
   ['samai', { values: { prompt: 'whats your main', link: true } }, /Talk to sam\.ai here: https:\/\/sam-ai-olive\.vercel\.app/],
-  ['t-o', { subcommand: 'features' }, /\*\*Fun commands:\*\* on · `\/64`/],
+  ['t-o', { subcommand: 'feature-select' }, /\*\*Fun commands:\*\* on · `\/64`/],
 ];
 
 test('every command and subcommand answers without throwing', async () => {

@@ -406,11 +406,11 @@ test('/slippi remove has an Undo that brings back their rank history and lets th
   assert.equal(state.slippi['fan-uid'], readded);
 });
 
-test('/socials_edit remove has an Undo that puts a link back where it was, once', async () => {
+test('/t-o socials remove has an Undo that puts a link back where it was, once', async () => {
   // a link long enough that it couldn't go in the button id
   const long = `https://example.com/${'a'.repeat(78)}`;
   state.socials = [{ name: 'Twitch', url: 'https://twitch.tv/a' }, { name: 'Site', url: long }, { name: 'X', url: 'https://x.com/a' }];
-  const run = command('socials_edit', { subcommand: 'remove', values: { link: long } });
+  const run = command('t-o', { group: 'socials', subcommand: 'remove', values: { link: long } });
   await handleCommand(run);
   const reply = run.calls[0][1];
   assert.equal(reply.content, `Removed ${long} from Site.`);
@@ -421,11 +421,11 @@ test('/socials_edit remove has an Undo that puts a link back where it was, once'
 
   assert.equal((await press(reply, 'Undo')).calls[0][1].content, `Put ${long} back under Site.`);
   assert.deepEqual(state.socials.map((each) => each.name), ['Twitch', 'Site', 'X']);
-  assert.match((await press(reply, 'Undo')).calls[1][1].content, /^Too late to undo\. `\/socials_edit add` it again\.$/);
+  assert.match((await press(reply, 'Undo')).calls[1][1].content, /^Too late to undo\. `\/t-o socials add` it again\.$/);
   assert.equal(state.socials.length, 3);
 
   // added again by hand within the minute, so Undo doesn't list it twice
-  const again = command('socials_edit', { subcommand: 'remove', values: { link: long } });
+  const again = command('t-o', { group: 'socials', subcommand: 'remove', values: { link: long } });
   await handleCommand(again);
   state.socials.push({ name: 'Site', url: long });
   assert.equal((await press(again.calls[0][1], 'Undo')).calls[0][1].content, 'That link is back in `/socials` already.');
@@ -625,7 +625,7 @@ test('/t-o cleanup untracks players whose start.gg discord is not in the server,
   const refused = command('t-o', { subcommand: 'cleanup' });
   refused.memberPermissions = { has: () => false };
   await handleCommand(refused);
-  assert.equal(refused.calls[0][1].content, 'Only TOs can clean up the track list. `/t-o role list` shows who they are.');
+  assert.equal(refused.calls[0][1].content, 'Only TOs can clean up the track list.');
 });
 
 test('a name that matches nobody suggests the closest tracked, linked or watchlisted one', async () => {

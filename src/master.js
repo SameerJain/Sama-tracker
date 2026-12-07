@@ -33,7 +33,7 @@ const FUN = Object.values(funCommands).map((fun) => fun.name);
 // so the page posts them in the bot channel for real, where every other command's answer stays on the page
 const POSTS = new Set(['matchmaking search', 'registration-warn', ...FUN]);
 
-// every feature the bot has, in the order they're usually listed, each with its /t-o features command group and its
+// every feature the bot has, in the order they're usually listed, each with its /t-o feature-select command group and its
 // /t-o auto-posts automatic posts, so one row on the page turns a whole feature on or off. every group and every
 // post switch is in here once, which the test checks
 const FEATURES = [
@@ -59,7 +59,7 @@ const FEATURES = [
 // how the page groups the commands, by how their names start. a new command left out of here shows under Other,
 // which the test fails on
 const AREAS = [
-  ['Setup', ['t-o auto-posts', 't-o features', 't-o role', 't-o cleanup', 'status', 'help', 'data', 'socials', 'socials_edit']],
+  ['Setup', ['t-o auto-posts', 't-o feature-select', 't-o role', 't-o cleanup', 'status', 'help', 'data', 'socials', 't-o socials']],
   ['Players', ['track', 't-o-list', 'link', 'unlink', 'get-roles']],
   ['Tournaments', ['t-o tournament', 'upcoming', 'bracket', 'stream_link', 'who-registered', 'registration-warn']],
   ['Stats', ['profile', 'stats', 'recent', 'run', 'progress', 'h2h', 'predict', 'scout', 'doubles', 'characters']],

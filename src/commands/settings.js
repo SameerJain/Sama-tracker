@@ -245,7 +245,7 @@ function settingsLines() {
   return lines;
 }
 
-// each command group with whether it's on here and the commands in it, for /t-o features
+// each command group with whether it's on here and the commands in it, for /t-o feature-select
 function commandGroupLines() {
   const { commandsOff } = messageSettings();
   return Object.entries(COMMAND_GROUPS).map(([key, { label, commands }]) => {
@@ -255,7 +255,7 @@ function commandGroupLines() {
   });
 }
 
-// /t-o features: which groups of commands are on in this server, and a TO turning one on or off. a group that's
+// /t-o feature-select: which groups of commands are on in this server, and a TO turning one on or off. a group that's
 // off still shows in discord's list, since multi-server commands are shared, and answers privately that it's off
 function commandGroups(interaction) {
   const group = interaction.options.getString('group');
@@ -288,9 +288,9 @@ function socialUrl(input) {
   return url.href.replaceAll('(', '%28').replaceAll(')', '%29');
 }
 
-// ephemeral so edits don't clutter the channel and a name can't ping anyone. who can run it is discord's
-// to say: Manage Server by default, or any role a server hands it to
+// /t-o socials, TOs only. ephemeral so edits don't clutter the channel and a name can't ping anyone
 function socialsAdd(interaction) {
+  if (!isTO(interaction)) return notTO(interaction, t('edit the socials'));
   const reply = (content) => replyEphemeral(interaction, content);
   const typed = interaction.options.getString('name', true).trim();
   const url = socialUrl(interaction.options.getString('link', true));
@@ -308,6 +308,7 @@ function socialsAdd(interaction) {
 }
 
 function socialsRemove(interaction) {
+  if (!isTO(interaction)) return notTO(interaction, t('edit the socials'));
   // autocomplete sends the saved link, typing it out might leave off the https
   const url = socialUrl(interaction.options.getString('link', true));
   const social = state.socials.find((each) => each.url === url);
@@ -327,14 +328,14 @@ function socialsRemove(interaction) {
 
 // back where it was in the list, so /socials reads the same as before
 confirmable('social', {
-  command: '/socials_edit remove',
+  command: '/t-o socials remove',
   undo: ({ social, at }) => {
     if (state.socials.some((each) => each.url === social.url)) return t('That link is back in `/socials` already.');
     state.socials.splice(at, 0, social);
     save();
     return t`Put ${social.url} back under ${escapeMarkdown(social.name)}.`;
   },
-  tooLate: () => t('Too late to undo. `/socials_edit add` it again.'),
+  tooLate: () => t('Too late to undo. `/t-o socials add` it again.'),
 });
 
 // opt-out off: /track posts, everything down to the /get-roles switches. every tracked player's sets and streams

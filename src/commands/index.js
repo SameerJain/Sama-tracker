@@ -85,15 +85,15 @@ function inGuild(interaction, run) {
 const handlers = new Map([
   ['help', (interaction) => sendEmbeds(interaction, embeds.help(flag(interaction, 'verbose')))],
   ['t-o auto-posts', configureSettings],
-  ['t-o features', commandGroups],
+  ['t-o feature-select', commandGroups],
   ['t-o-list show', listShow],
   ['t-o-list add', listAdd],
   ['t-o-list remove', listRemove],
   ['t-o-list settings', listSettings],
   ['data', (interaction) => sendEmbeds(interaction, embeds.dataPages())],
   ['socials', (interaction) => sendEmbeds(interaction, embeds.socials(state.socials))],
-  ['socials_edit add', socialsAdd],
-  ['socials_edit remove', socialsRemove],
+  ['t-o socials add', socialsAdd],
+  ['t-o socials remove', socialsRemove],
   ['track add', trackAdd],
   ['track remove', trackRemove],
   ['track list', trackList],
@@ -144,7 +144,7 @@ const handlers = new Map([
 // every public reply stays in the posts channel or its threads. settings stay reachable for setup,
 // matchmaking has its own channel choice, and /t-o-list only ever answers privately
 function wrongChannel(interaction) {
-  if ([ANYWHERE, 'matchmaking', 't-o-list'].includes(interaction.commandName) || (interaction.commandName === 't-o' && ['t-o auto-posts', 't-o features'].includes(commandName(interaction)))) return null;
+  if ([ANYWHERE, 'matchmaking', 't-o-list'].includes(interaction.commandName) || (interaction.commandName === 't-o' && ['t-o auto-posts', 't-o feature-select'].includes(commandName(interaction)))) return null;
   const channelId = postsChannelId();
   // partial interactions in tests have no channel; real server interactions always do
   if (!interaction.channelId) return null;
@@ -155,11 +155,11 @@ function wrongChannel(interaction) {
     : t('A TO needs to pick the bot channel with `/t-o auto-posts channel:` first.');
 }
 
-// a command whose group /t-o features turned off in this server says so privately, by its top-level name
+// a command whose group /t-o feature-select turned off in this server says so privately, by its top-level name
 function turnedOff(name) {
   const group = groupOf(name);
   if (!group || commandsOn(group)) return null;
-  return t`That's turned off in this server (**${t(COMMAND_GROUPS[group].label)}**). A TO can turn it back on with \`/t-o features\`.`;
+  return t`That's turned off in this server (**${t(COMMAND_GROUPS[group].label)}**). A TO can turn it back on with \`/t-o feature-select\`.`;
 }
 
 export async function handleCommand(interaction) {
@@ -406,7 +406,7 @@ async function autocomplete(interaction) {
 
   if (name === 't-o auto-posts' && interaction.options.getFocused(true).name === 'timezone') return interaction.respond(timezoneChoices(focused));
 
-  if (name === 'socials_edit remove') {
+  if (name === 't-o socials remove') {
     for (const social of state.socials) {
       const label = `${social.name} · ${social.url.replace(/^https?:\/\//, '')}`;
       if (label.toLowerCase().includes(typed)) choices.push({ name: label.slice(0, 100), value: social.url });

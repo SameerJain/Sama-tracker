@@ -404,23 +404,23 @@ test('the roll call switch saved under its old name moves to Tournament starting
   assert.deepEqual(placements.guilds.other.messages, { placements: true });
 });
 
-test('/t-o features turns a group of commands off and on, and anyone can look', async () => {
+test('/t-o feature-select turns a group of commands off and on, and anyone can look', async () => {
   trackedLocal();
   state.messages = {};
-  const list = said(await run('t-o', 'someone', { subcommand: 'features', manage: false }));
+  const list = said(await run('t-o', 'someone', { subcommand: 'feature-select', manage: false }));
   assert.match(list, /\*\*Fun commands:\*\* on · `\/64` `\/melee` `\/brawl` `\/sm4sh` `\/ult` `\/pplus` `\/view_pfp`/);
   assert.match(list, /\*\*Stat lookups:\*\* on · `\/stats`.* H2H with me Scout them/);
-  assert.match(said(await run('t-o', 'someone', { subcommand: 'features', values: { group: 'fun', on: false }, manage: false })), /Only TOs can turn commands on or off/);
+  assert.match(said(await run('t-o', 'someone', { subcommand: 'feature-select', values: { group: 'fun', on: false }, manage: false })), /Only TOs can turn commands on or off/);
   assert.deepEqual(state.messages.commandsOff, undefined);
 
-  assert.match(said(await run('t-o', to, { subcommand: 'features', values: { group: 'fun', on: false } })), /^Turned off \*\*Fun commands\*\*\.\n\n\*\*Fun commands:\*\* off/);
-  assert.match(said(await run('t-o', to, { subcommand: 'features', values: { group: 'stats', on: false } })), /\*\*Stat lookups:\*\* off/);
+  assert.match(said(await run('t-o', to, { subcommand: 'feature-select', values: { group: 'fun', on: false } })), /^Turned off \*\*Fun commands\*\*\.\n\n\*\*Fun commands:\*\* off/);
+  assert.match(said(await run('t-o', to, { subcommand: 'feature-select', values: { group: 'stats', on: false } })), /\*\*Stat lookups:\*\* off/);
   assert.deepEqual(state.messages.commandsOff, ['fun', 'stats']);
   // a group picked without on only shows them, and on needs a group
-  assert.match(said(await run('t-o', to, { subcommand: 'features', values: { group: 'fun' } })), /\*\*Fun commands:\*\* off/);
-  assert.match(said(await run('t-o', to, { subcommand: 'features', values: { on: true } })), /Pick a `group` to turn on or off/);
+  assert.match(said(await run('t-o', to, { subcommand: 'feature-select', values: { group: 'fun' } })), /\*\*Fun commands:\*\* off/);
+  assert.match(said(await run('t-o', to, { subcommand: 'feature-select', values: { on: true } })), /Pick a `group` to turn on or off/);
 
-  await run('t-o', to, { subcommand: 'features', values: { group: 'fun', on: true } });
+  await run('t-o', to, { subcommand: 'feature-select', values: { group: 'fun', on: true } });
   assert.deepEqual(state.messages.commandsOff, ['stats']);
 });
 
@@ -431,7 +431,7 @@ test('a command or button from a group that\'s off answers privately that it\'s 
     const calls = await run(name, to);
     assert.equal(calls.length, 1, name);
     assert.equal(calls[0][1].flags, MessageFlags.Ephemeral, name);
-    assert.match(calls[0][1].content, /That's turned off in this server \(\*\*(Fun commands|Stat lookups)\*\*\)\. A TO can turn it back on with `\/t-o features`\./, name);
+    assert.match(calls[0][1].content, /That's turned off in this server \(\*\*(Fun commands|Stat lookups)\*\*\)\. A TO can turn it back on with `\/t-o feature-select`\./, name);
   }
   // a head to head button on a match call from before stats went off
   const pressed = [];

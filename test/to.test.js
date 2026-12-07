@@ -132,7 +132,7 @@ test('until the server has a TO role Manage Server counts as one, and /t-o role 
   const y = member('y-discord');
   members.set(y.id, y);
   const refused = said(await run('t-o', 'admin-discord', { subcommand: 'add', manager: true, picked: y }));
-  assert.deepEqual(refused, { content: 'Only TOs can add TOs. `/t-o role list` shows who they are.', private: true });
+  assert.deepEqual(refused, { content: 'Only TOs can add TOs.', private: true });
   assert.equal(said(await run('t-o', 'x-discord', { subcommand: 'add', picked: y })).content.split('.')[0], 'y is a TO now');
   assert.ok(y.roles.cache.has('made-role'));
 
@@ -181,7 +181,7 @@ test('/t-o role remove refuses to remove the last known TO', async () => {
   const z = member('z-discord');
   for (const each of [x, y, z]) members.set(each.id, each);
 
-  assert.deepEqual(said(await run('t-o', 'z-discord', { subcommand: 'remove', picked: y })), { content: 'Only TOs can remove TOs. `/t-o role list` shows who they are.', private: true });
+  assert.deepEqual(said(await run('t-o', 'z-discord', { subcommand: 'remove', picked: y })), { content: 'Only TOs can remove TOs.', private: true });
   assert.ok(y.roles.cache.has('to-role'));
   assert.deepEqual(said(await run('t-o', 'x-discord', { subcommand: 'remove', picked: z })), { content: 'z isn\'t a TO.', private: true });
 
@@ -269,7 +269,7 @@ test('anyone can put their own code on the slippi watchlist and take it off, and
 
   // someone else's stays put
   assert.deepEqual(said(await run('slippi', 'other-discord', { subcommand: 'remove', values: { player: 'uid-0' } })), {
-    content: 'Only TOs can take someone else off the watchlist. Leave out `player` to take yourself off. `/t-o role list` shows who they are.', private: true,
+    content: 'Only TOs can take someone else off the watchlist. Leave out `player` to take yourself off.', private: true,
   });
   assert.deepEqual(said(await run('slippi', 'other-discord', { subcommand: 'remove' })), { content: 'You aren\'t on the Slippi watchlist. Pick someone to take off, if you\'re a TO.', private: true });
   assert.ok(state.slippi['uid-0']);
@@ -319,7 +319,7 @@ test('a TO says whose code it is with user, themselves included, and an untied o
 test('only a TO can pick someone else for /slippi add, and typing a listed code never makes it yours', async () => {
   roles.set('to-role', { id: 'to-role', name: 'TO' });
   assert.deepEqual(said(await run('slippi', 'fan-discord', { subcommand: 'add', values: { code: 'OTHER#2' }, picked: member('other-discord') })), {
-    content: 'Only TOs can add someone else to the watchlist. Leave out `user` to add yourself. `/t-o role list` shows who they are.', private: true,
+    content: 'Only TOs can add someone else to the watchlist. Leave out `user` to add yourself.', private: true,
   });
   assert.deepEqual(state.slippi, {});
   state.slippi = { 'uid-1': { uid: 'uid-1', code: 'OTHER#2', name: 'OTHER', rank: 'Gold 1' } };

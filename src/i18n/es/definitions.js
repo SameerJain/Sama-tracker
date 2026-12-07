@@ -66,7 +66,7 @@ export default {
   // opt-out off: 'Tracked player or all, leave out for yourself. Changing someone else\'s needs a TO': 'Jugador seguido o all, vacío para ti. Cambiar los de otra persona necesita un TO',
   // opt-out off: 'Their finished sets. Asks first unless already off for everyone': 'Sus sets terminados. Pregunta primero salvo que ya estén apagados para todos',
   // opt-out off: 'Their sets on stream or up next in the stream queue': 'Sus sets en stream o siguientes en la cola del stream',
-  'TO tools for roles, tournament tracking and track-list cleanup': 'Herramientas de TO para roles, seguir torneos y limpiar la lista de seguidos',
+  'TO tools for roles, tournaments, settings, socials and cleanup': 'Herramientas de TO: roles, torneos, ajustes, redes y limpieza',
   'TO role members': 'Miembros del rol TO',
   'Give someone the TO role. TOs only': 'Dale a alguien el rol TO. Solo TOs',
   'Server member': 'Miembro del servidor',

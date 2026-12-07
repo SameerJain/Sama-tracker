@@ -198,7 +198,7 @@ test('anyone else is told privately, with no lookup', async () => {
   assert.deepEqual(asked, []);
   const [[kind, reply]] = lone.calls;
   assert.equal(kind, 'reply');
-  assert.match(reply.content, /^Only TOs can make Discord events\. `\/t-o role list` shows who they are\.$/);
+  assert.match(reply.content, /^Only TOs can make Discord events\.$/);
   assert.equal(reply.flags, MessageFlags.Ephemeral);
 });
 

@@ -93,41 +93,28 @@ test('a profile link with backticks asks again without breaking the code span', 
   assert.ok(!edits[0].content.includes('a`b`c'));
 });
 
-test('/socials_edit goes by discord, so a role handed it can use it without Manage Server', async () => {
+test('/t-o socials is TOs only: someone else is told no, and a TO can add and remove', async () => {
   state.socials = [];
-  const handed = await new Promise((resolve) => {
-    settings.socialsAdd({
-      memberPermissions: { has: () => false },
-      options: { getString: (name) => (name === 'name' ? 'Handed' : 'https://example.com/handed') },
-      reply: async (payload) => resolve(payload),
-    });
-  });
-  assert.match(handed.content, /^Added/);
-  assert.equal(state.socials.length, 1);
-  state.socials = [];
-
-  const allowed = await new Promise((resolve) => {
-    settings.socialsAdd({
-      memberPermissions: { has: () => true },
-      options: { getString: (name) => (name === 'name' ? 'Good' : 'https://example.com/good') },
-      reply: async (payload) => resolve(payload),
-    });
-  });
-  assert.match(allowed.content, /^Added/);
-  assert.equal(state.socials.length, 1);
-
-  const handedRemove = await new Promise((resolve) => {
-    settings.socialsRemove({
-      id: 'handed-remove',
-      user: { id: 'handed' },
-      editReply: async () => {},
-      memberPermissions: { has: () => false },
-      options: { getString: () => 'https://example.com/good' },
+  const run = (handler, has, extra = {}) => new Promise((resolve) => {
+    handler({
+      id: 'socials-run', user: { id: 'someone' }, editReply: async () => {},
+      memberPermissions: { has: () => has },
       reply: async (payload) => resolve(payload),
       followUp: async (payload) => resolve(payload),
+      ...extra,
     });
   });
-  assert.match(handedRemove.content, /Removed/);
+  const named = { options: { getString: (name) => (name === 'name' ? 'Good' : 'https://example.com/good') } };
+  const refused = await run(settings.socialsAdd, false, named);
+  assert.equal(refused.content, 'Only TOs can edit the socials.');
+  assert.equal(state.socials.length, 0);
+
+  // no TO role yet, so Manage Server counts as one
+  assert.match((await run(settings.socialsAdd, true, named)).content, /^Added/);
+  assert.equal(state.socials.length, 1);
+  const link = { options: { getString: () => 'https://example.com/good' } };
+  assert.equal((await run(settings.socialsRemove, false, link)).content, 'Only TOs can edit the socials.');
+  assert.match((await run(settings.socialsRemove, true, link)).content, /Removed/);
   assert.equal(state.socials.length, 0);
 });
 

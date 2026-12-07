@@ -68,9 +68,10 @@ function isTO(interaction) {
   return yes;
 }
 
-// the private no for someone who isn't a TO. doing finishes "Only TOs can", like "untrack someone else"
+// the private no for someone who isn't a TO. doing finishes "Only TOs can", like "untrack someone else". no pointer
+// to /t-o role list, since /t-o is hidden from them
 function notTO(interaction, doing) {
-  return replyEphemeral(interaction, t`Only TOs can ${doing}. \`/t-o role list\` shows who they are.`);
+  return replyEphemeral(interaction, t`Only TOs can ${doing}.`);
 }
 
 // the member picked in user:, or a reply saying why there's nobody to change. null when it replied
