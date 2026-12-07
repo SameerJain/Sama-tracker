@@ -1,7 +1,7 @@
 import { ApplicationCommandOptionType as Option, ApplicationCommandType, ChannelType, InteractionContextType, PermissionFlagsBits } from 'discord.js';
 import * as startgg from '../startgg.js';
 import {
-  MAX_AUTO_TRACK_PLAYERS, MAX_STARTING_MAX, MESSAGE_TYPES, MIN_STARTING_MAX, STARTING_LISTS, SWITCH_ABOUT, THREAD_MODES, WEEKDAYS,
+  CHANNEL_AREAS, MAX_AUTO_TRACK_PLAYERS, MAX_STARTING_MAX, MESSAGE_TYPES, MIN_STARTING_MAX, STARTING_LISTS, STAT_REPLY_MODES, SWITCH_ABOUT, THREAD_MODES, WEEKDAYS,
 } from '../message-settings.js';
 import { isMultiGuild } from '../store.js';
 import { funCommands } from '../fun/index.js';
@@ -94,6 +94,10 @@ function matchmakingGame(description, { all = false } = {}) {
 
 function verboseOption(description) {
   return { type: Option.Boolean, name: 'verbose', description };
+}
+
+function privateOption() {
+  return { type: Option.Boolean, name: 'private', description: 'Only show the answer to you (ignored when stat answers are set to public)' };
 }
 
 // date and online filters for the singles reports. venue left out means both
@@ -296,13 +300,47 @@ const commands = [
       {
         type: Option.Subcommand,
         name: 'feature-select',
-        description: 'Which groups of commands are on in this server. Anyone can look, TOs only to change',
+        description: 'Which groups of commands are on and who sees stat answers. Anyone can look, TOs only to change',
         options: [
           {
             type: Option.String, name: 'group', description: 'Which commands',
             choices: Object.entries(COMMAND_GROUPS).map(([value, { label }]) => ({ name: label, value })),
           },
           { type: Option.Boolean, name: 'on', description: 'On or off. Leave out to see them all' },
+          {
+            type: Option.String, name: 'stat_replies', description: 'Who sees stat answers: public unless private:True, always private, or always public',
+            choices: Object.entries(STAT_REPLY_MODES).map(([value, name]) => ({ name, value })),
+          },
+        ],
+      },
+      {
+        type: Option.Subcommand,
+        name: 'channels',
+        description: 'Send the tournament feed, updates, other posts or stat commands to separate channels. TOs only',
+        options: [
+          {
+            type: Option.Channel, name: 'tournaments', description: 'Tournament feed: sets, streams, calls, next opponents, starting, placements, top 8s and threads',
+            channel_types: [ChannelType.GuildText, ChannelType.GuildAnnouncement],
+          },
+          {
+            type: Option.Channel, name: 'updates', description: 'Bot updates and back-online posts',
+            channel_types: [ChannelType.GuildText, ChannelType.GuildAnnouncement],
+          },
+          {
+            type: Option.Channel, name: 'posts', description: 'Other automatic posts: reg reminders, Slippi ranks, weekly recap, Upcoming this week, Bills',
+            channel_types: [ChannelType.GuildText, ChannelType.GuildAnnouncement],
+          },
+          {
+            type: Option.Channel, name: 'stats', description: 'Where stat lookup commands and their buttons work',
+            channel_types: [ChannelType.GuildText, ChannelType.GuildAnnouncement],
+          },
+          {
+            type: Option.String, name: 'same', description: 'Put one area, or all of them, back in the main posts channel',
+            choices: [
+              { name: 'All in the same channel', value: 'all' },
+              ...Object.entries(CHANNEL_AREAS).map(([value, { label }]) => ({ name: label, value })),
+            ],
+          },
         ],
       },
       {
@@ -424,10 +462,11 @@ const commands = [
     options: [
       { type: Option.User, name: 'user', description: 'Server member, leave out for yourself' },
       playerOption('Tracked or linked player, instead of a server member', 'player', false),
+      privateOption(),
     ],
   },
   { name: 'upcoming', description: 'Upcoming tournaments', options: [playerOption(YOU_OR_ALL, 'player', false), memberOption()] },
-  { name: 'recent', description: 'Latest reported sets', options: [playerOption(YOU_OR_ALL, 'player', false), memberOption()] },
+  { name: 'recent', description: 'Latest reported sets', options: [playerOption(YOU_OR_ALL, 'player', false), memberOption(), privateOption()] },
   { name: 'run', description: 'Current tournament run and next opponent. Only you see it', options: [playerOption(YOU, 'player', false), memberOption()] },
   {
     name: 'progress',
@@ -436,6 +475,7 @@ const commands = [
       playerOption(YOU, 'player', false), memberOption(),
       verboseOption('Streaks, close sets, seeds, upsets, rematches and characters, plus a 6 month trend. Slower'),
       { type: Option.Boolean, name: 'melee', description: 'Only count Melee sets, placements and characters, plus Slippi rank vs last season' },
+      privateOption(),
     ],
   },
   {
@@ -455,7 +495,7 @@ const commands = [
       playerOption(MATCHUP, 'opponent', false), playerOption(YOU, 'player', false), opponentMemberOption(),
       verboseOption('Every set, splits and streaks. Odds stay one line. Slower'),
       { type: Option.Boolean, name: 'melee', description: 'Only count Melee sets and Melee odds, plus Slippi ranks which count toward them' },
-      sinceOption(), venueOption(),
+      sinceOption(), venueOption(), privateOption(),
     ],
   },
   {
@@ -464,7 +504,7 @@ const commands = [
     options: [
       playerOption(YOU, 'player', false), memberOption(), verboseOption('Full lifetime report, slower'),
       { type: Option.Boolean, name: 'melee', description: 'Only count Melee sets and placements, plus their Slippi rank' },
-      sinceOption(), venueOption(),
+      sinceOption(), venueOption(), privateOption(),
     ],
   },
   {
@@ -474,6 +514,7 @@ const commands = [
       playerOption(YOU, 'player', false), memberOption(),
       verboseOption('Up to 600 doubles sets: every partner, teams played, seeds and best finishes. Slower'),
       { type: Option.Boolean, name: 'melee', description: 'Only count Melee doubles sets and placements' },
+      privateOption(),
     ],
   },
   {
@@ -486,6 +527,7 @@ const commands = [
         choices: PICKABLE_GAMES.map((game) => ({ name: game.displayName, value: game.id })),
       },
       verboseOption('Every other game they have characters reported in too, going further back. Slower'),
+      privateOption(),
     ],
   },
   {
@@ -495,7 +537,7 @@ const commands = [
       playerOption(MATCHUP, 'opponent', false), playerOption(YOU, 'player', false), opponentMemberOption(),
       verboseOption('The full breakdown: how much each part counts, with bars and how sure the odds are'),
       { type: Option.Boolean, name: 'melee', description: 'Melee odds instead of Ultimate, plus Slippi ranks which count toward them' },
-      sinceOption(), venueOption(),
+      sinceOption(), venueOption(), privateOption(),
     ],
   },
   {

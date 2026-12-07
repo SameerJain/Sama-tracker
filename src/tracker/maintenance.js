@@ -1,4 +1,4 @@
-import { ActivityType } from 'discord.js';
+import { ActivityType, PermissionFlagsBits } from 'discord.js';
 import * as startgg from '../startgg.js';
 import * as embeds from '../embeds/index.js';
 import { t } from '../i18n.js';
@@ -10,7 +10,8 @@ import { messageEnabled } from '../message-settings.js';
 import { checkMatchmakingExpiry } from '../commands/matchmaking.js';
 import {
   currentChannel, inChannel, setChannel, secondsNow, health, queued, OUTAGE_MINUTES, HEARTBEAT_SECONDS, SET_CHECK_SECONDS, TOURNAMENT_CHECK_MINUTES,
-  PROFILE_CHECK_HOURS, SLIPPI_CHECK_MINUTES, PRUNE_CHECK_DAYS, PRUNE_AFTER_DAYS, EVENT_SYNC_MINUTES, BILLS_BASELINE_HOURS, CATCH_UP_HOURS, HOUR, DAY,
+  PROFILE_CHECK_HOURS, SLIPPI_CHECK_MINUTES, PRUNE_CHECK_DAYS, PRUNE_AFTER_DAYS, EVENT_SYNC_MINUTES, BILLS_BASELINE_HOURS, CATCH_UP_HOURS,
+  POSTING_PERMISSIONS, HOUR, DAY,
 } from './shared.js';
 import { updateTournaments } from './tournaments.js';
 import { trackTournament } from './shared.js';
@@ -70,7 +71,8 @@ export async function postStartNotice({ deploy = null, outage = null }, postChan
     noticesSending.add(key);
     try {
       const card = update ? embeds.deployUpdate(deploy, outage, CATCH_UP_HOURS) : embeds.backOnline(outage, CATCH_UP_HOURS);
-      await target.send({ embeds: embeds.withImage([card]), allowedMentions: { parse: [] } });
+      const destination = await areaChannel('updates', target);
+      await destination.send({ embeds: embeds.withImage([card]), allowedMentions: { parse: [] } });
       if (update) {
         state.deployNotice = { id: deploy.id };
         save();
@@ -150,6 +152,30 @@ export async function guildChannel(guildId) {
 // used when the bot leaves a server and when a channel send says it's gone
 export function dropGuildChannel(guildId) {
   channelCache.delete(guildId);
+  dropAreaChannels(guildId);
+}
+
+// separate channels picked with /t-o channels. falls back to the main posts channel when unset, deleted or lacking permissions
+const areaCache = new Map();
+export function dropAreaChannels(id = guildId() ?? 'single') {
+  for (const key of areaCache.keys()) if (key.startsWith(`${id}:`)) areaCache.delete(key);
+}
+
+export async function areaChannel(area, fallback = currentChannel()) {
+  const channelId = state.channels?.[area];
+  if (!channelId || channelId === fallback?.id) return fallback;
+  const key = `${guildId() ?? 'single'}:${area}`;
+  const cached = areaCache.get(key);
+  let target = cached?.id === channelId ? cached : null;
+  if (!target) {
+    const client = fallback?.client ?? botClient;
+    target = await client?.channels?.fetch(channelId).catch(() => null);
+    if (!target?.isTextBased?.()) return fallback;
+    areaCache.set(key, target);
+  }
+  const has = target.permissionsFor?.(target.client?.user ?? botClient?.user);
+  if (has && Object.keys(POSTING_PERMISSIONS).some((name) => !has.has(PermissionFlagsBits[name]))) return fallback;
+  return target;
 }
 
 // for tests, which hand it a fake client instead of a logged in one
@@ -185,12 +211,20 @@ function runScoped(fn) {
   return isMultiGuild() ? eachGuild(fn) : fn();
 }
 
+function runInArea(area, fn) {
+  return runScoped(async (id, main) => {
+    const channel = await areaChannel(area, main ?? currentChannel());
+    return channel ? inChannel(channel, () => fn(id, channel)) : fn(id, channel);
+  });
+}
+
 // stops the loops started below, for a shutdown. in-flight checks finish on their own
 export function stopTracking() {
   stopping = true;
   for (const id of intervals.splice(0)) clearInterval(id);
   if (billsTimeout) clearTimeout(billsTimeout);
   channelCache.clear();
+  areaCache.clear();
 }
 
 // fills in what older state files were saved without. runs on the root, or inside each server
@@ -389,7 +423,7 @@ export async function pruneInactive(now = secondsNow()) {
 
 // each runs on the root, or once per server in multi-server builds. the arrow functions keep eachGuild's
 // arguments away from the ones that take a time
-const checkSets = queued(() => runScoped(async () => {
+const checkSets = queued(() => runInArea('tournaments', async () => {
   await postNewSets();
   await fixCorrectedResults();
   await postStreamAlerts();
@@ -400,14 +434,14 @@ const checkSets = queued(() => runScoped(async () => {
   await postNextOpponents();
   await clearFinishedButtons();
 }));
-export const checkTournaments = queued(() => runScoped(() => updateTournaments()));
+export const checkTournaments = queued(() => runInArea('tournaments', () => updateTournaments()));
 const checkProfiles = queued(() => runScoped(() => updateProfiles()));
-export const checkRegReminders = queued(() => runScoped(() => postRegReminders()));
+export const checkRegReminders = queued(() => runInArea('posts', () => postRegReminders()));
 export const checkDmReminders = queued(() => runScoped(() => postDmReminders()));
-const checkWeeklyRecap = queued(() => runScoped(() => postWeeklyRecap()));
-const checkWeeklyUpcoming = queued(() => runScoped(() => postWeeklyUpcoming()));
+const checkWeeklyRecap = queued(() => runInArea('posts', () => postWeeklyRecap()));
+const checkWeeklyUpcoming = queued(() => runInArea('posts', () => postWeeklyUpcoming()));
 const checkSlippiCodes = queued(() => runScoped(() => findSlippiCodes()));
-const checkSlippiRanks = queued(() => runScoped(() => postRankChanges()));
+const checkSlippiRanks = queued(() => runInArea('posts', () => postRankChanges()));
 const checkPrune = queued(() => runScoped(() => pruneInactive()));
 const checkDiscordEvents = queued(() => runScoped(() => syncDiscordEvents(currentChannel()?.guild)));
 // discord only, no start.gg, but queued keeps one run at a time like the rest
@@ -428,7 +462,7 @@ async function loopBills() {
     billsRunning = true;
     try {
       const delays = [];
-      await runScoped(async () => delays.push(await postBillsResults()));
+      await runInArea('posts', async () => delays.push(await postBillsResults()));
       if (delays.length) delay = Math.min(...delays);
     } finally {
       billsRunning = false;

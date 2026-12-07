@@ -353,6 +353,7 @@ export default {
     'Usa `/link` con tu start.gg primero, para que el bot sepa cuál es el tuyo.',
   'That\'s your own start.gg.': 'Ese es tu propio start.gg.',
   'Use the bot in <#{0}>. A TO picks the channel with `/t-o auto-posts channel:`.': 'Usa el bot en <#{0}>. Un TO elige el canal con `/t-o auto-posts channel:`.',
+  'Use stat commands in <#{0}>. A TO picks that channel with `/t-o channels`.': 'Usa los comandos de estadísticas en <#{0}>. Un TO elige ese canal con `/t-o channels`.',
   'A TO needs to pick the bot channel with `/t-o auto-posts channel:` first.': 'Un TO debe elegir primero el canal del bot con `/t-o auto-posts channel:`.',
   'Couldn\'t find a start.gg with your Discord connected. Connect Discord on start.gg, then run `/track add` or `/link` with your profile link first.': 'No encontré una cuenta de start.gg con tu Discord conectado. Conecta Discord en start.gg y usa primero `/track add` o `/link` con el enlace a tu perfil.',
   'Couldn\'t find a start.gg with {0}\'s Discord connected.\n-# Use `/track add` with their start.gg profile link first (TOs can add someone else), or ask them to `/link` it. Connect Discord on start.gg so `user:` can find them': 'No encontré una cuenta de start.gg con el Discord de {0} conectado.\n-# Usa primero `/track add` con el enlace a su perfil de start.gg (los TO pueden agregar a otra persona), o pídele que use `/link`. Conecta Discord en start.gg para que `user:` pueda encontrarla',

@@ -1,10 +1,10 @@
 import { MessageFlags, PermissionFlagsBits, escapeMarkdown } from 'discord.js';
 import { isMultiGuild, postsChannelId, state, save } from '../store.js';
-import { autoTrack, checkBillsNow, currentChannel, missingThreadPermissions, secondsNow } from '../tracker.js';
+import { autoTrack, checkBillsNow, currentChannel, dropAreaChannels, missingThreadPermissions, secondsNow } from '../tracker.js';
 import { POSTING_PERMISSIONS, setChannel } from '../tracker/shared.js';
 import {
-  MAX_AUTO_TRACK_NAME_LENGTH, MAX_AUTO_TRACK_NAMES, MAX_AUTO_TRACK_PLAYERS, MAX_EVENT_LENGTH_HOURS, MAX_STARTING_MAX, MESSAGE_TYPES,
-  MIN_EVENT_LENGTH_HOURS, MIN_STARTING_MAX, REG_ROLE, STARTING_LISTS, SWITCHES, THREAD_MODES, WEEKDAYS, messageSettings, postsOn,
+  CHANNEL_AREAS, MAX_AUTO_TRACK_NAME_LENGTH, MAX_AUTO_TRACK_NAMES, MAX_AUTO_TRACK_PLAYERS, MAX_EVENT_LENGTH_HOURS, MAX_STARTING_MAX, MESSAGE_TYPES,
+  MIN_EVENT_LENGTH_HOURS, MIN_STARTING_MAX, REG_ROLE, STARTING_LISTS, STAT_REPLY_MODES, SWITCHES, THREAD_MODES, WEEKDAYS, messageSettings, postsOn,
 } from '../message-settings.js';
 import { COMMAND_GROUPS } from './definitions.js';
 import { cantMakeEvents } from '../discord-events.js';
@@ -279,30 +279,93 @@ function settingsLines() {
 
 // each command group with whether it's on here and the commands in it, for /t-o feature-select
 function commandGroupLines() {
-  const { commandsOff } = messageSettings();
-  return Object.entries(COMMAND_GROUPS).map(([key, { label, commands }]) => {
+  const { commandsOff, statReplies } = messageSettings();
+  const lines = Object.entries(COMMAND_GROUPS).map(([key, { label, commands }]) => {
     // the Apps menu ones have spaces in their names and no slash
     const names = commands.map((name) => (name.includes(' ') ? t(name) : `\`/${name}\``)).join(' ');
     return t`**${t(label)}:** ${commandsOff.includes(key) ? t('off') : t('on')} · ${names}`;
   });
+  lines.push('', t`**Who sees stat answers:** ${t(STAT_REPLY_MODES[statReplies])}`);
+  return lines;
 }
 
-// /t-o feature-select: which groups of commands are on in this server, and a TO turning one on or off. a group that's
+// /t-o feature-select: which groups of commands are on in this server, and who sees stat answers. a group that's
 // off still shows in discord's list, since multi-server commands are shared, and answers privately that it's off
 function commandGroups(interaction) {
   const group = interaction.options.getString('group');
   const on = interaction.options.getBoolean('on');
-  const note = t('-# A group that\'s off still shows in Discord\'s command list and answers that it\'s off. Server Settings > Integrations can also hide commands from roles or channels.');
-  if (on === null) return replyEphemeral(interaction, [...commandGroupLines(), note].join('\n'));
-  if (!Object.hasOwn(COMMAND_GROUPS, group ?? '')) return replyEphemeral(interaction, t('Pick a `group` to turn on or off.'));
+  const statReplies = interaction.options.getString('stat_replies');
+  const note = t('-# A group that\'s off still shows in Discord\'s command list and answers that it\'s off. `/scout` and `/run` always answer privately. Server Settings > Integrations can also hide commands from roles or channels.');
+  if (on === null && statReplies === null) return replyEphemeral(interaction, [...commandGroupLines(), note].join('\n'));
+  if (on !== null && !Object.hasOwn(COMMAND_GROUPS, group ?? '')) return replyEphemeral(interaction, t('Pick a `group` to turn on or off.'));
+  if (statReplies !== null && !Object.hasOwn(STAT_REPLY_MODES, statReplies)) return replyEphemeral(interaction, t('Pick both, private or public for stat answers.'));
   if (!isTO(interaction)) return notTO(interaction, t('turn commands on or off'));
-  const off = new Set(messageSettings().commandsOff);
-  if (on) off.delete(group);
-  else off.add(group);
-  state.messages = { ...state.messages, commandsOff: [...off] };
+  const changed = [];
+  const next = { ...state.messages };
+  if (on !== null) {
+    const off = new Set(messageSettings().commandsOff);
+    if (on) off.delete(group);
+    else off.add(group);
+    next.commandsOff = [...off];
+    const label = `**${t(COMMAND_GROUPS[group].label)}**`;
+    changed.push(on ? t`Turned on ${label}.` : t`Turned off ${label}.`);
+  }
+  if (statReplies !== null) {
+    next.statReplies = statReplies;
+    changed.push(t`Stat answers set to **${t(STAT_REPLY_MODES[statReplies])}**.`);
+  }
+  state.messages = next;
   save();
-  const label = `**${t(COMMAND_GROUPS[group].label)}**`;
-  return replyEphemeral(interaction, [on ? t`Turned on ${label}.` : t`Turned off ${label}.`, '', ...commandGroupLines()].join('\n'));
+  return replyEphemeral(interaction, [...changed, '', ...commandGroupLines()].join('\n'));
+}
+
+// /t-o channels: route tournament feed, bot updates, other automatic posts or stat lookups to separate channels.
+// any area left unset uses the main posts channel
+function channelLines() {
+  const main = postsChannelId();
+  const lines = [main ? t`**Main posts channel:** <#${main}>` : t('**Main posts channel:** not set')];
+  for (const [area, { label, about }] of Object.entries(CHANNEL_AREAS)) {
+    const id = state.channels?.[area];
+    lines.push(id
+      ? t`**${t(label)}:** <#${id}> · ${t(about)}`
+      : t`**${t(label)}:** ${t('Same as posts channel')} · ${t(about)}`);
+  }
+  lines.push(t('-# Any area left unset uses the main posts channel. If a saved channel is deleted or loses permissions, it falls back there. `/t-o auto-posts channel:` changes the main channel.'));
+  return lines;
+}
+
+function configureChannels(interaction) {
+  const fail = (content) => replyEphemeral(interaction, content);
+  const picked = {};
+  for (const area of Object.keys(CHANNEL_AREAS)) {
+    const channel = interaction.options.getChannel?.(area);
+    if (channel) picked[area] = channel;
+  }
+  const same = interaction.options.getString('same');
+  if (!Object.keys(picked).length && !same) return replyEphemeral(interaction, channelLines().join('\n'));
+  if (!isTO(interaction)) return notTO(interaction, t('change server settings'));
+  if (same && (same === 'all' ? Object.keys(picked).length : Object.hasOwn(picked, same))) {
+    return fail(t('Pick either a channel or `same:` for the same area, not both.'));
+  }
+  if (same && same !== 'all' && !Object.hasOwn(CHANNEL_AREAS, same)) return fail(t('Pick an area or all of them for `same:`.'));
+
+  const notes = [];
+  for (const [area, channel] of Object.entries(picked)) {
+    const check = checkChannel(interaction, channel, { threads: area === 'tournaments' });
+    if (typeof check === 'string') return fail(check);
+    notes.push(...check);
+  }
+  const main = postsChannelId();
+  const next = same === 'all' ? {} : { ...state.channels };
+  if (same && same !== 'all') delete next[same];
+  for (const [area, channel] of Object.entries(picked)) {
+    if (channel.id === main) delete next[area];
+    else next[area] = channel.id;
+  }
+  state.channels = next;
+  dropAreaChannels();
+  save();
+  return replyInParts(interaction, [...channelLines(), ...notes], { ephemeral: true });
 }
 
 // twitch.tv/name works without the https. null for anything that isn't a web link
@@ -748,21 +811,29 @@ function notify(interaction) {
   return notifyPlayer(interaction, changes);
 }
 
-// null means the channel is usable. a string is the private error, and an array is public notes.
-function channelChange(interaction, channel) {
+// checks that the bot can post in channel. returns an error string or an array of non-fatal permission notes
+function checkChannel(interaction, channel, { threads = false } = {}) {
   if (!interaction.guildId && !interaction.guild?.id) return t('Run `/t-o auto-posts` in a server, not in DMs.');
   if (!channel.isTextBased?.()) return t('Pick a text channel.');
   // a channel discord didn't send in full has no permissionsFor, and goes unchecked
   const has = channel.permissionsFor?.(interaction.client.user);
   const missing = has ? Object.keys(POSTING_PERMISSIONS).filter((name) => !has.has(PermissionFlagsBits[name])).map((name) => POSTING_PERMISSIONS[name]) : [];
   if (missing.length) return t`I need ${permissionList(missing)} in <#${channel.id}> to post there. Add them to my role or the channel, then try again.`;
-  const lines = [t`Automatic posts go in <#${channel.id}>.`];
+  const lines = [];
   if (has && !has.has(PermissionFlagsBits.AttachFiles)) lines.push(t('-# Without Attach Files there, posts that upload character art, rank badges or the Slippi logo fail.'));
-  // a tracked tournament always posts in a thread, whatever /t-o auto-posts threads says
-  const threads = missingThreadPermissions(channel);
-  if (threads?.length) lines.push(t`-# Without ${permissionList(threads)} there, set results, stream alerts, match calls and next opponents post in the channel instead of threads.`);
-  else lines.push(...pinNote(channel, interaction.client?.user));
+  if (threads) {
+    // a tracked tournament always posts in a thread, whatever /t-o auto-posts threads says
+    const missingThreads = missingThreadPermissions(channel);
+    if (missingThreads?.length) lines.push(t`-# Without ${permissionList(missingThreads)} there, set results, stream alerts, match calls and next opponents post in the channel instead of threads.`);
+    else lines.push(...pinNote(channel, interaction.client?.user));
+  }
   return lines;
+}
+
+// string is the private error, array is notes for the main posts channel
+function channelChange(interaction, channel) {
+  const checked = checkChannel(interaction, channel, { threads: true });
+  return typeof checked === 'string' ? checked : [t`Automatic posts go in <#${channel.id}>.`, ...checked];
 }
 
 // pinning a thread's card needs Pin Messages, which discord split off from Manage Messages. threads work
@@ -772,5 +843,5 @@ function pinNote(postChannel, me) {
   return has && !has.has(PermissionFlagsBits.PinMessages) ? [t('-# Without Pin Messages there, thread cards don\'t get pinned.')] : [];
 }
 
-export { configureSettings, configureSchedule, commandGroups, timezoneChoices, socialsAdd, socialsRemove, notify };
+export { configureSettings, configureSchedule, configureChannels, commandGroups, timezoneChoices, socialsAdd, socialsRemove, notify };
 // opt-out off: trackPosts goes back in the exports

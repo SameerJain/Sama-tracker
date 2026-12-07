@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { ApplicationCommandOptionType as Option, MessageFlags } from 'discord.js';
 import { forGuild, guildLocal, isMultiGuild, postsChannelId, state } from './store.js';
-import { LIST_POSTS, MESSAGE_TYPES, STARTING_LISTS, SWITCH_ABOUT, THREAD_MODES, TOURNAMENT_POSTS, messageSettings, savedList } from './message-settings.js';
+import { CHANNEL_AREAS, LIST_POSTS, MESSAGE_TYPES, STARTING_LISTS, STAT_REPLY_MODES, SWITCH_ABOUT, THREAD_MODES, TOURNAMENT_POSTS, messageSettings, savedList } from './message-settings.js';
 import { checkDmReminders, checkRegReminders, checkTournaments } from './tracker.js';
 import { COMMAND_GROUPS, commands } from './commands/definitions.js';
 import { handleAutocomplete, handleButton, handleCommand } from './commands/index.js';
@@ -86,7 +86,7 @@ const FEATURES = [
 // how the page groups the commands, by how their names start. a new command left out of here shows under Other,
 // which the test fails on
 const AREAS = [
-  ['Setup', ['t-o auto-posts', 't-o schedule', 't-o feature-select', 't-o role', 't-o cleanup', 'sama-status', 'help', 'data', 'socials', 't-o socials']],
+  ['Setup', ['t-o auto-posts', 't-o schedule', 't-o channels', 't-o feature-select', 't-o role', 't-o cleanup', 'sama-status', 'help', 'data', 'socials', 't-o socials']],
   ['Players', ['track', 't-o list', 'link', 'unlink', 'get-roles']],
   ['Tournaments', ['t-o tournament', 'upcoming', 'bracket', 'stream_link', 'who-registered', 'registration-warn']],
   ['Stats', ['profile', 'stats', 'recent', 'run', 'progress', 'h2h', 'predict', 'scout', 'doubles', 'characters']],
@@ -119,6 +119,7 @@ const COVERS = { slash: commands.filter((each) => !each.type).length, menus: com
 function readSnapshot() {
   return structuredClone({
     channelId: postsChannelId(),
+    areaChannels: state.channels,
     settings: messageSettings(),
     players: state.players,
     links: state.links,
@@ -188,8 +189,8 @@ export function masterSnapshot(guildId) {
   const data = withGuild(current, readSnapshot);
   return {
     servers: masterServers(), current, multi: isMultiGuild(), commands: COMMANDS, covers: COVERS,
-    switches: MESSAGE_TYPES, threadModes: THREAD_MODES, startingLists: STARTING_LISTS, groups: COMMAND_GROUPS, features: FEATURES,
-    tournamentKinds: TOURNAMENT_POSTS, about: SWITCH_ABOUT, listPosts: LIST_POSTS,
+    switches: MESSAGE_TYPES, threadModes: THREAD_MODES, startingLists: STARTING_LISTS, statReplyModes: STAT_REPLY_MODES, channelAreas: CHANNEL_AREAS,
+    groups: COMMAND_GROUPS, features: FEATURES, tournamentKinds: TOURNAMENT_POSTS, about: SWITCH_ABOUT, listPosts: LIST_POSTS,
     ...pickers(client?.guilds.cache.get(current)), ...data,
   };
 }

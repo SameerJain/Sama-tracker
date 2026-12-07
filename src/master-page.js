@@ -254,9 +254,24 @@ export function masterScript(doc, win) {
         posts.length ? posts.map((key) => `${settingSwitch(key, s.switches[key], settings[key])} ${esc(s.switches[key])}<small>${esc(s.about[key])}</small>`).join('') : mute('Nothing posted'),
       ];
     });
+    const statReplyOptions = Object.entries(s.statReplyModes).map(([value, label]) => `<option value="${esc(value)}"${settings.statReplies === value ? ' selected' : ''}>${esc(label)}</option>`).join('');
     html += section('Features', 'Turn each feature on or off for this server. Commands that are off answer that they\'re off, and automatic posts that are off don\'t go out, at any tournament. Setup, tracking, /t-o and /get-roles always stay on.',
       table(['Feature', 'Commands', 'Commands on', 'Automatic posts'], features, '')
+      + `<dl><dt>Who sees stat answers</dt><dd><select data-stat-replies aria-label="Who sees stat answers">${statReplyOptions}</select><small>/scout and /run always answer privately in every mode.</small></dd></dl>`
       + actions(fill('t-o feature-select', 'Change command groups'), fill('t-o auto-posts', 'Change posts')));
+
+    const textChannels = s.channels.filter((channel) => channel.type === 0 || channel.type === 5 || channel.type === undefined);
+    const channelPicker = (attr, current, fallbackLabel) => `<select ${attr}>${fallbackLabel ? `<option value=""${!current ? ' selected' : ''}>${esc(fallbackLabel)}</option>` : ''}${
+      textChannels.map((channel) => `<option value="${esc(channel.id)}"${current === channel.id ? ' selected' : ''}>#${esc(channel.name)}</option>`).join('')}</select>`;
+    const channelRows = [
+      ['Main bot channel', 'Default channel for commands and any area left on the main channel', channelPicker('data-main-channel aria-label="Main bot channel"', s.channelId, s.channelId ? '' : 'Not picked yet')],
+      ...Object.entries(s.channelAreas).map(([area, { label, about }]) => [
+        esc(label), esc(about), channelPicker(`data-area-channel="${esc(area)}" aria-label="${esc(label)}"`, s.areaChannels?.[area] ?? '', 'Same as main channel'),
+      ]),
+    ];
+    html += section('Channels', 'Put everything in one channel (the default), or split the tournament feed, bot updates, other automatic posts and stat commands into separate channels.',
+      table(['Area', 'What goes there', 'Channel'], channelRows, '')
+      + actions(fill('t-o channels', 'Change channels'), command('t-o channels', 'Put all in same channel', { same: 'all' })));
 
     html += section('Auto-post settings', 'How the automatic posts look and where they go, from /t-o auto-posts.',
       `<dl><dt>Threads</dt><dd>${esc(s.threadModes[settings.threads])}</dd>`
@@ -388,6 +403,19 @@ export function masterScript(doc, win) {
     await run('t-o feature-select', { group: input.dataset.groupSwitch, on: input.checked });
   }
 
+  async function statRepliesChanged(select) {
+    await run('t-o feature-select', { stat_replies: select.value });
+  }
+
+  async function mainChannelChanged(select) {
+    if (select.value) await run('t-o auto-posts', { channel: select.value });
+  }
+
+  async function areaChannelChanged(select) {
+    const area = select.dataset.areaChannel;
+    await run('t-o channels', select.value ? { [area]: select.value } : { same: area });
+  }
+
   // on a phone the command list folds away behind the Commands button
   function showMenu(on) {
     $('layout').classList.toggle('menu-open', on);
@@ -470,6 +498,12 @@ export function masterScript(doc, win) {
     if (group) groupFlipped(group);
     const listed = event.target.closest('[data-list-switch]');
     if (listed) listFlipped(listed);
+    const statReplies = event.target.closest('[data-stat-replies]');
+    if (statReplies) statRepliesChanged(statReplies);
+    const mainChannel = event.target.closest('[data-main-channel]');
+    if (mainChannel) mainChannelChanged(mainChannel);
+    const areaChannel = event.target.closest('[data-area-channel]');
+    if (areaChannel) areaChannelChanged(areaChannel);
   };
   $('out').onclick = (event) => {
     const button = event.target.closest('[data-press]');

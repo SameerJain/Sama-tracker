@@ -116,11 +116,11 @@ test('single-player options are optional, and h2h and predict take the opponent 
     assert.ok(!verbose.required);
   }
   for (const name of ['progress']) {
-    const melee = commands.find(c => c.name === name).options.at(-1);
+    const melee = commands.find(c => c.name === name).options.filter((opt) => opt.name !== 'private').at(-1);
     assert.deepEqual([melee.name, melee.type, melee.required], ['melee', 5, undefined], name);
   }
   for (const name of ['h2h', 'stats', 'scout', 'predict']) {
-    const [melee, since, venue] = commands.find(c => c.name === name).options.slice(-3);
+    const [melee, since, venue] = commands.find(c => c.name === name).options.filter((opt) => opt.name !== 'private').slice(-3);
     assert.deepEqual([melee.name, melee.type, melee.required], ['melee', 5, undefined], name);
     assert.deepEqual([since.name, since.required], ['since', undefined], name);
     assert.deepEqual([venue.name, venue.required], ['venue', undefined], name);

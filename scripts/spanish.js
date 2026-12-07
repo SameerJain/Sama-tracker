@@ -186,7 +186,7 @@ export function check(es, nouns, dynamic = []) {
 // the multi-server commands, which have everything the single-server ones do
 export async function dynamicKeys() {
   const { commands } = await import('../src/commands/definitions.js');
-  const { MESSAGE_TYPES, THREAD_MODES, WEEKDAYS } = await import('../src/message-settings.js');
+  const { CHANNEL_AREAS, MESSAGE_TYPES, STAT_REPLY_MODES, THREAD_MODES, WEEKDAYS } = await import('../src/message-settings.js');
   const { POSTING_PERMISSIONS, THREAD_PERMISSIONS } = await import('../src/tracker/shared.js');
   const { funCommands } = await import('../src/fun/index.js');
   const { TITLES } = await import('../src/fun/bills.js');
@@ -198,7 +198,8 @@ export async function dynamicKeys() {
   };
   commands.forEach(walk);
   return [...new Set([
-    ...keys, ...Object.values(MESSAGE_TYPES), ...Object.values(THREAD_MODES), ...WEEKDAYS,
+    ...keys, ...Object.values(MESSAGE_TYPES), ...Object.values(THREAD_MODES), ...Object.values(STAT_REPLY_MODES),
+    ...Object.values(CHANNEL_AREAS).flatMap(({ label, about }) => [label, about]), ...WEEKDAYS,
     ...Object.values(POSTING_PERMISSIONS), ...Object.values(THREAD_PERMISSIONS),
     ...Object.values(funCommands).map((fun) => fun.line), ...TITLES,
   ])];

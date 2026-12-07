@@ -16,7 +16,7 @@ import { bracket, streamLink, registered, regWarn, tournamentChoices } from './r
 import { tournamentAdd, tournamentRemove, tournamentEvent, tournamentList } from './tournaments.js';
 // opt-out off: tournamentPosts, for /t-o tournament posts
 import { toAdd, toSet, toRemove, toList } from './to.js';
-import { configureSettings, configureSchedule, commandGroups, timezoneChoices, socialsAdd, socialsRemove, notify } from './settings.js';
+import { configureSettings, configureSchedule, configureChannels, commandGroups, timezoneChoices, socialsAdd, socialsRemove, notify } from './settings.js';
 // opt-out off: trackPosts, for /track posts
 import { slippiAdd, slippiRemove, slippiRank, slippiLeaderboard, slippiChoices } from './slippi.js';
 import { matchmakingRole, matchmakingSearch, matchmakingChannel } from './matchmaking.js';
@@ -27,7 +27,7 @@ import {
 import { handleChoice, isChoice } from './confirm.js';
 
 import { ANYWHERE, COMMAND_GROUPS, MEMBER_H2H, MEMBER_SCOUT, commands, groupOf } from './definitions.js';
-import { commandsOn, messageEnabled } from '../message-settings.js';
+import { commandsOn, messageEnabled, messageSettings } from '../message-settings.js';
 import { commandsFor, language } from '../i18n.js';
 
 export { commands } from './definitions.js';
@@ -86,6 +86,7 @@ const handlers = new Map([
   ['help', (interaction) => sendEmbeds(interaction, embeds.help(flag(interaction, 'verbose')))],
   ['t-o auto-posts', configureSettings],
   ['t-o schedule', configureSchedule],
+  ['t-o channels', configureChannels],
   ['t-o feature-select', commandGroups],
   ['t-o list show', listShow],
   ['t-o list add', listAdd],
@@ -142,19 +143,47 @@ const handlers = new Map([
   ...Object.values(funCommands).map((fun) => [fun.name, (interaction) => post(interaction, fun)]),
 ]);
 
-// every public reply stays in the posts channel or its threads. settings stay reachable for setup,
-// matchmaking has its own channel choice, and /t-o list only ever answers privately
-function wrongChannel(interaction) {
+// /scout, /run and Scout them always answer privately, whatever /t-o feature-select stat_replies says
+const ALWAYS_PRIVATE = new Set(['scout', 'run', MEMBER_SCOUT]);
+const STAT_COMMANDS = new Set(COMMAND_GROUPS.stats.commands);
+
+// every public reply stays in the posts channel or its threads, or the stats channel when /t-o channels sets one.
+// settings stay reachable for setup, matchmaking has its own channel choice, and /t-o list only ever answers privately
+function wrongChannel(interaction, name = interaction.commandName) {
   if ([ANYWHERE, 'matchmaking'].includes(interaction.commandName)) return null;
-  if (interaction.commandName === 't-o' && (['t-o auto-posts', 't-o schedule', 't-o feature-select'].includes(commandName(interaction)) || commandName(interaction).startsWith('t-o list '))) return null;
-  const channelId = postsChannelId();
+  if (interaction.commandName === 't-o' && (['t-o auto-posts', 't-o schedule', 't-o channels', 't-o feature-select'].includes(commandName(interaction)) || commandName(interaction).startsWith('t-o list '))) return null;
+  const statsId = STAT_COMMANDS.has(name) ? state.channels?.stats ?? null : null;
+  const channelId = statsId || postsChannelId();
   // partial interactions in tests have no channel; real server interactions always do
   if (!interaction.channelId) return null;
   const parent = interaction.channel?.isThread?.() ? interaction.channel.parentId : null;
   if (channelId && (interaction.channelId === channelId || parent === channelId)) return null;
+  if (statsId) return t`Use stat commands in <#${statsId}>. A TO picks that channel with \`/t-o channels\`.`;
   return channelId
     ? t`Use the bot in <#${channelId}>. A TO picks the channel with \`/t-o auto-posts channel:\`.`
     : t('A TO needs to pick the bot channel with `/t-o auto-posts channel:` first.');
+}
+
+const withEphemeral = (payload) => ({ ...payload, flags: MessageFlags.Ephemeral });
+
+// forces ephemeral replies and defers at the dispatcher so /scout, /run and private stat replies can never leak
+function forcePrivate(interaction) {
+  return new Proxy(interaction, {
+    get(target, prop, receiver) {
+      if (prop === 'ephemeral') return true;
+      if (prop === 'deferReply') return (options = {}) => { target.ephemeral = true; return target.deferReply(withEphemeral(options)); };
+      if (prop === 'reply' || prop === 'followUp') return (payload) => { target.ephemeral = true; return target[prop](withEphemeral(payload)); };
+      const value = Reflect.get(target, prop, receiver);
+      return typeof value === 'function' ? value.bind(target) : value;
+    },
+  });
+}
+
+function isPrivateStat(interaction) {
+  if (ALWAYS_PRIVATE.has(interaction.commandName)) return true;
+  if (!STAT_COMMANDS.has(interaction.commandName)) return false;
+  const mode = messageSettings().statReplies;
+  return mode === 'private' || (mode === 'both' && Boolean(interaction.options?.getBoolean?.('private')));
 }
 
 // a command whose group /t-o feature-select turned off in this server says so privately, by its top-level name
@@ -172,7 +201,8 @@ export async function handleCommand(interaction) {
     if (off) return replyEphemeral(interaction, off);
     const elsewhere = wrongChannel(interaction);
     if (elsewhere) return replyEphemeral(interaction, elsewhere);
-    return handlers.get(commandName(interaction))?.(interaction);
+    const active = isPrivateStat(interaction) ? forcePrivate(interaction) : interaction;
+    return handlers.get(commandName(interaction))?.(active);
   });
 }
 
@@ -202,7 +232,7 @@ async function deferButtonOrRetry(interaction, action) {
     // already answered, so the press is still alive
     if (err.code === RESTJSONErrorCodes.InteractionHasAlreadyBeenAcknowledged) return true;
     if (err.code === RESTJSONErrorCodes.UnknownInteraction || err instanceof HTTPError) {
-      await retryExpiredButton(interaction);
+      await retryExpiredButton(interaction, action);
       return false;
     }
     throw err;
@@ -212,10 +242,10 @@ async function deferButtonOrRetry(interaction, action) {
 // one more try for an expired press. public reports go to the channel pinging whoever pressed, and
 // private or ephemeral ones go by DM so they stay private. failures here only log, the press itself
 // is already dead
-async function retryExpiredButton(interaction) {
+async function retryExpiredButton(interaction, effectiveAction = readButton(interaction.customId).action) {
   const { action, command } = readButton(interaction.customId);
   const ephemeral = interaction.message.flags.has(MessageFlags.Ephemeral);
-  const toChannel = action !== 'private' && !ephemeral && interaction.channel?.send ? interaction.channel : null;
+  const toChannel = effectiveAction !== 'private' && !ephemeral && interaction.channel?.send ? interaction.channel : null;
   let target = null;
   if (toChannel) {
     target = { channel: toChannel, ping: `<@${interaction.user.id}> ` };
@@ -295,11 +325,11 @@ async function relaySend(relay, target, payload) {
   return { id: null };
 }
 
-async function answerButton(interaction) {
+async function answerButton(interaction, effectiveAction = readButton(interaction.customId).action) {
   const { action, command, player, opponent, melee, game, since: sinceText, venue } = readButton(interaction.customId);
   // buttons only ever hold dates the command accepted, so a bad one just means no filter
   const { since } = parseSince(sinceText);
-  if (action === 'more') await interaction.editReply({ components: disabled(interaction.message) });
+  if (effectiveAction === 'more') await interaction.editReply({ components: disabled(interaction.message) });
   const report = reports[command];
   if (!report || !['more', 'new', 'private'].includes(action)) return buttonFailed(interaction, t('That button doesn\'t work anymore, run the command again.'));
 
@@ -328,14 +358,20 @@ async function pressButton(interaction) {
   // a report button from before its group was turned off
   const off = turnedOff(command);
   if (off) return replyEphemeral(interaction, off);
-  const elsewhere = action !== 'private' && !interaction.message?.flags?.has(MessageFlags.Ephemeral) && wrongChannel(interaction);
+  const sourcePrivate = Boolean(interaction.message?.flags?.has(MessageFlags.Ephemeral));
+  const statPrivate = STAT_COMMANDS.has(command) && messageSettings().statReplies === 'private';
+  const alwaysPrivate = ALWAYS_PRIVATE.has(command);
+  // private messages' buttons and Private-mode stat buttons never post publicly
+  const effective = (action === 'new' && (sourcePrivate || statPrivate || alwaysPrivate)) || (action === 'more' && !sourcePrivate && statPrivate) ? 'private' : action;
+  const elsewhere = effective !== 'private' && !sourcePrivate && wrongChannel(interaction, command);
   if (elsewhere) return replyEphemeral(interaction, elsewhere);
+  const active = effective === 'private' || sourcePrivate || statPrivate || alwaysPrivate ? forcePrivate(interaction) : interaction;
   const press = async () => {
-    if (await deferButtonOrRetry(interaction, action)) return answerButton(interaction);
+    if (await deferButtonOrRetry(active, effective)) return answerButton(active, effective);
   };
   // only a Full report swaps the message it's on, so only that can be pressed twice before it's done
   const messageId = interaction.message?.id;
-  if (action !== 'more' || !messageId) return press();
+  if (effective !== 'more' || !messageId) return press();
   const key = `${interaction.customId} ${messageId}`;
   const running = inflightButtons.get(key);
   if (running) return sameReport(interaction, running, key);

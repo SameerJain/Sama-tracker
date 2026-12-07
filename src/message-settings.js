@@ -78,17 +78,33 @@ export const DEFAULT_STARTING_MAX = 32;
 export const MIN_STARTING_MAX = 3;
 export const MAX_STARTING_MAX = 100;
 
+// who sees stat lookup replies, set by /t-o feature-select stat_replies. /scout and /run stay private in every mode
+export const STAT_REPLY_MODES = {
+  both: 'Both (public, or private:True)',
+  private: 'Private (only whoever ran it)',
+  public: 'Public (everyone sees them)',
+};
+
+// optional separate channels set by /t-o channels. any area left unset falls back to the main posts channel
+export const CHANNEL_AREAS = {
+  tournaments: { label: 'Tournament feed', about: 'Set results, stream alerts, match calls, next opponents, Tournament starting, placements, top 8s and threads' },
+  updates: { label: 'Bot updates', about: 'New bot versions and back-online posts' },
+  posts: { label: 'Other automatic posts', about: 'Registration reminders, Slippi ranks, weekly recap, Upcoming this week and Bills finals' },
+  stats: { label: 'Stat lookups', about: 'Stat lookup commands and their buttons only work here' },
+};
+
 export function messageSettings() {
   const defaults = Object.fromEntries(Object.entries(SWITCHES).map(([type, { startsOff }]) => [type, !startsOff]));
   const saved = state.messages.threads;
   // saved as true or false before there were three modes
   const threads = saved === true ? 'tournament' : Object.hasOwn(THREAD_MODES, saved) ? saved : 'off';
   const startingList = Object.hasOwn(STARTING_LISTS, state.messages.startingList) ? state.messages.startingList : 'members';
+  const statReplies = Object.hasOwn(STAT_REPLY_MODES, state.messages.statReplies) ? state.messages.statReplies : 'both';
   const commandsOff = Array.isArray(state.messages.commandsOff) ? state.messages.commandsOff : [];
   const autoTrackNames = Array.isArray(state.messages.autoTrackNames) ? state.messages.autoTrackNames.filter((name) => typeof name === 'string' && name) : [];
   return {
     ...defaults, ...DEFAULT_RECAP_SCHEDULE, ...DEFAULT_UPCOMING_SCHEDULE, eventLength: DEFAULT_EVENT_LENGTH_HOURS, startingMax: DEFAULT_STARTING_MAX, autoTrackPlayers: 0,
-    ...state.messages, threads, startingList, commandsOff, autoTrackNames,
+    ...state.messages, threads, startingList, statReplies, commandsOff, autoTrackNames,
   };
 }
 

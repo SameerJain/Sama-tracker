@@ -17,5 +17,5 @@ export { billsDelay, postBillsResults } from './tracker/bills.js';
 export {
   recordDeploy, deployedAt, startTracking, stopTracking, migrateTracking, newTracked,
   trackTournament, pruneInactive, checkTournaments, checkRegReminders, checkDmReminders,
-  guildChannel, dropGuildChannel, setBotClient, eachGuild, lastOutage, postStartNotice, outagePresence, updatePresence, checkBillsNow,
+  guildChannel, dropGuildChannel, areaChannel, dropAreaChannels, setBotClient, eachGuild, lastOutage, postStartNotice, outagePresence, updatePresence, checkBillsNow,
 } from './tracker/maintenance.js';

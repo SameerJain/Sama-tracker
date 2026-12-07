@@ -634,6 +634,36 @@ test('command groups flip as switches that run /t-o feature-select, and the over
   back.dispatch('change');
   await until(() => /^Ran \/t-o feature-select/.test($('msg').textContent));
   assert.deepEqual(state.messages.commandsOff, []);
+
+  // stat answers dropdown under Features runs /t-o feature-select stat_replies
+  const statSel = $('view').querySelector('[data-stat-replies]');
+  assert.match($('view').innerHTML, /data-stat-replies[^>]*>[\s\S]*value="both" selected/);
+  statSel.value = 'private';
+  statSel.dispatch('change');
+  await until(() => state.messages.statReplies === 'private');
+  assert.match($('view').innerHTML, /data-stat-replies[^>]*>[\s\S]*value="private" selected/);
+
+  // Channels table dropdowns run /t-o auto-posts channel: and /t-o channels
+  $('msg').textContent = '';
+  const mainSel = $('view').querySelector('[data-main-channel]');
+  mainSel.value = TEXT;
+  mainSel.dispatch('change');
+  await until(() => /^Ran \/t-o auto-posts/.test($('msg').textContent));
+  assert.equal(state.channelId, TEXT);
+
+  $('msg').textContent = '';
+  const areaSel = $('view').querySelector('[data-area-channel="updates"]');
+  areaSel.value = TEXT;
+  areaSel.dispatch('change');
+  await until(() => /^Ran \/t-o channels/.test($('msg').textContent));
+  // selecting empty ("Same as main channel") runs /t-o channels same:
+  state.channels = { updates: 'other' };
+  $('msg').textContent = '';
+  const areaClear = $('view').querySelector('[data-area-channel="updates"]');
+  areaClear.value = '';
+  areaClear.dispatch('change');
+  await until(() => /^Ran \/t-o channels/.test($('msg').textContent));
+  assert.equal(state.channels.updates, undefined);
 });
 
 test('the saved list shows who\'s on it, and its switches narrow a post to it', async () => {
