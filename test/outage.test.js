@@ -84,4 +84,6 @@ test('/status says when start.gg isn\'t answering', () => {
   const info = { startedAt: 100, setCheck: 200, tournamentCheck: 300, players: 2, tournaments: 1, queued: 0 };
   assert.doesNotMatch(embeds.status(info).data.description, /not answering/);
   assert.match(embeds.status({ ...info, startggDownSince: now }).data.description, new RegExp(`\\*\\*start\\.gg:\\*\\* not answering since <t:${now}:R>`));
+  assert.equal(embeds.status(info).data.title, 'Status: Active');
+  assert.equal(embeds.status({ ...info, startggDownSince: now }).data.title, 'Status: Down');
 });

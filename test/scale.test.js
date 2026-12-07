@@ -98,6 +98,7 @@ test('/status names the deployed version like the bot update post, never the sta
   else process.env.RAILWAY_DEPLOYMENT_ID = keptEnv;
   const text = reply.embeds[0].data.description;
   assert.doesNotMatch(text, /\*\*State:\*\*/);
-  assert.match(text, /\*\*Latest version deployed:\*\* <t:92:R>\nFixed a few bugs/);
+  assert.match(text, /\*\*Latest version deployed:\*\* <t:92:R>\n\*\*Last commit:\*\* Fixed a few bugs/);
+  assert.equal(reply.embeds[0].data.title, 'Status: Active');
   assert.equal(reply.embeds[0].data.color, 0xec4899);
 });
