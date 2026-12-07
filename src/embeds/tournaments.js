@@ -258,19 +258,23 @@ export function regReminder(tournament, deadline, lastCall) {
   return withBanner(embed, tournament);
 }
 
-// DM 1 hour before the start, with the same picture, link and location as the reg reminder
+// DM 1 hour before the start, with the same picture, link and location as the reg reminder. once the start time
+// passes it reads in past tense, which is what the DM gets edited to when the tournament starts
 export function startReminder(tournament) {
   const page = startggUrl(tournament.slug);
   const register = startggUrl(`${tournament.slug}/register`);
-  const lines = [t`## Starts <t:${tournament.startAt}:R>`, t`**Starts:** <t:${tournament.startAt}:F>`, t`**Location:** ${locationText(tournament)}`];
-  if (tournament.numAttendees) lines.push(t`**Registered so far:** ${tournament.numAttendees}`);
+  const started = tournament.startAt <= Math.floor(Date.now() / 1000);
+  const lines = started
+    ? [t`## Started <t:${tournament.startAt}:R>`, t`**Started:** <t:${tournament.startAt}:F>`, t`**Location:** ${locationText(tournament)}`]
+    : [t`## Starts <t:${tournament.startAt}:R>`, t`**Starts:** <t:${tournament.startAt}:F>`, t`**Location:** ${locationText(tournament)}`];
+  if (tournament.numAttendees) lines.push(started ? t`**Registered:** ${tournament.numAttendees}` : t`**Registered so far:** ${tournament.numAttendees}`);
   lines.push('', t`**[Tournament page on start.gg](${page})**`);
-  if (tournament.isRegistrationOpen !== false) lines.push(t`**[Register on start.gg](${register})**`);
+  if (!started && tournament.isRegistrationOpen !== false) lines.push(t`**[Register on start.gg](${register})**`);
 
-  // a reminder like the reg ones, not a live card. it hasn't started yet
+  // a reminder like the reg ones, not a live card
   const embed = baseEmbed(colors.regEarly)
-    .setAuthor({ name: t('Tournament starts soon') })
-    .setTitle(t`Starts soon · ${escapeMarkdown(tournament.name)}`.slice(0, 256))
+    .setAuthor({ name: started ? t('Tournament started') : t('Tournament starts soon') })
+    .setTitle((started ? t`Started · ${escapeMarkdown(tournament.name)}` : t`Starts soon · ${escapeMarkdown(tournament.name)}`).slice(0, 256))
     .setURL(page)
     .setDescription(lines.join('\n'));
   return withBanner(embed, tournament);
