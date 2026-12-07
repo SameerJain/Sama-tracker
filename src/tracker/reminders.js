@@ -75,6 +75,8 @@ export async function postRegReminders(postChannel = currentChannel()) {
 // TO moving one sends it again for the new time
 export async function postDmReminders(postChannel = currentChannel()) {
   const client = postChannel?.client;
+  // before the checks below, since start DMs already sent still get edited after people turn them off
+  if (client) await pastTenseStartDms(client);
   // DMs only go to members of the posts channel's server, so with no server to check against nobody gets one
   const guild = postChannel?.guild;
   if (!client || !guild || (!state.regDmPings.length && !state.startDmPings.length)) return;
@@ -122,7 +124,13 @@ export async function postDmReminders(postChannel = currentChannel()) {
         const to = notSentYet(await stillInServer(guild, state.startDmPings), tournament, 'start', startAt);
         tournament.dmStartSentFor = startAt;
         const embed = embeds.startReminder(latest);
-        for (const discordId of to) await dmUser(client, discordId, embed);
+        const sent = [];
+        for (const discordId of to) {
+          const message = await dmUser(client, discordId, embed);
+          if (message?.id) sent.push([message.channelId, message.id]);
+        }
+        // so they can say Started once it does, see pastTenseStartDms
+        if (sent.length) tournament.startDms = [...(tournament.startDms ?? []), ...sent];
       }
     } catch (err) {
       console.error(`start DMs for ${named(tournament)} failed:`, err.message);
@@ -167,12 +175,42 @@ function notSentYet(ids, tournament, kind, at) {
   return to;
 }
 
-// one DM, skipped when DMs are closed or the user left. failures stay in the logs, the rest still go out
+// one DM, skipped when DMs are closed or the user left. failures stay in the logs, the rest still go out.
+// the message it sent, or null
 async function dmUser(client, discordId, embed) {
   try {
     const user = await client.users.fetch(discordId);
-    await user.send({ embeds: embeds.withImage([embed]) });
+    return await user.send({ embeds: embeds.withImage([embed]) });
   } catch (err) {
     console.error(`DM to ${discordId} failed:`, err.message);
+    return null;
+  }
+}
+
+// a start DM says Starts in an hour, so once the tournament starts each one gets edited to say Started, with the
+// latest from start.gg. a lookup that fails tries again next check. one DM that won't edit, like a deleted one, is skipped
+async function pastTenseStartDms(client, now = secondsNow()) {
+  for (const tournament of Object.values(state.tournaments)) {
+    if (!tournament.startDms?.length || tournament.startAt > now) continue;
+    let latest;
+    try {
+      latest = await startgg.getRegistration(tournament.slug);
+    } catch (err) {
+      console.error(`start DM edits for ${named(tournament)} failed:`, err.message);
+      continue;
+    }
+    // moved later, so it hasn't started after all
+    if (latest && latest.startAt > now) continue;
+    const embed = embeds.withImage([embeds.startReminder(latest ?? tournament)]);
+    for (const [channelId, messageId] of tournament.startDms) {
+      try {
+        const channel = await client.channels.fetch(channelId);
+        await channel.messages.edit(messageId, { embeds: embed });
+      } catch (err) {
+        console.error(`editing a start DM for ${named(tournament)} failed:`, err.message);
+      }
+    }
+    delete tournament.startDms;
+    save();
   }
 }

@@ -470,3 +470,49 @@ test('someone in two servers that track the same tournament gets each DM once', 
   }
   assert.deepEqual(again.map((each) => each.to).sort(), ['fan', 'only-server-a', 'only-server-b']);
 });
+
+test('a start DM gets edited to past tense once the tournament starts', async () => {
+  reset();
+  const now = Math.floor(Date.now() / 1000);
+  state.startDmPings = ['fan'];
+  let startAt = now + 1800;
+  const latest = () => ({
+    id: 1, name: 'Local', slug: 'tournament/local', startAt, endAt: startAt + 3600, registrationClosesAt: startAt,
+    isRegistrationOpen: true, images, numAttendees: 5, events: [], city: 'Buffalo', addrState: 'NY', isOnline: false,
+  });
+  state.tournaments = { 1: { ...latest(), entries: [], userIds: [], tracked: { ...tracked }, reminder: {} } };
+  const answer = () => mockApi(({ query }) => {
+    if (query.includes('registrationClosesAt')) return { tournament: latest() };
+    throw new Error(`no fake for ${query.slice(0, 60)}`);
+  });
+  answer();
+  const sent = [];
+  const edits = [];
+  const channel = dmChannel(sent);
+  // DMs come back with ids, and edits land in edits
+  channel.client.users.fetch = async (id) => ({
+    send: async (payload) => {
+      sent.push({ to: id, ...payload });
+      return { channelId: `dm-${id}`, id: 'm1' };
+    },
+  });
+  channel.client.channels = { fetch: async (channelId) => ({ messages: { edit: async (messageId, payload) => edits.push({ channelId, messageId, ...payload }) } }) };
+  await tracker.postDmReminders(channel);
+  assert.match(sent[0].embeds[0].data.title, /^Starts soon · Local/);
+  assert.deepEqual(state.tournaments[1].startDms, [['dm-fan', 'm1']]);
+
+  startAt = now - 60;
+  state.tournaments[1].startAt = startAt;
+  answer();
+  await tracker.postDmReminders(channel);
+  assert.equal(edits.length, 1);
+  assert.equal(edits[0].channelId, 'dm-fan');
+  assert.equal(edits[0].messageId, 'm1');
+  const card = edits[0].embeds[0].data;
+  assert.match(card.title, /^Started · Local/);
+  assert.equal(card.author.name, 'Tournament started');
+  assert.match(card.description, /^## Started <t:\d+:R>\n\*\*Started:\*\* <t:\d+:F>/);
+  assert.match(card.description, /\*\*Registered:\*\* 5/);
+  assert.doesNotMatch(card.description, /Register on start\.gg/);
+  assert.equal(state.tournaments[1].startDms, undefined);
+});

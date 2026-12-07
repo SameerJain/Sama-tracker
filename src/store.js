@@ -36,6 +36,7 @@ export const isMultiGuild = () => process.env.MULTI_GUILD === 'true';
 //   times in hours before registration closes, most first, left out for the default.
 //   reminder: { deadline, next } is its reg reminder progress, next being the index into that schedule.
 //   dmRegSentFor and dmStartSentFor are the close and start times its 1-hour DMs went out for.
+//   startDms are [channelId, messageId] of its start DMs, kept until they get edited to past tense once it starts.
 //   events are all its events from start.gg. notableUpsets are tracked players' big upset wins, saved as their sets
 //   posted, for the results card. crew is the registered server members who aren't tracked, keyed by user id as
 //   { userId, slug, tag }, so cards can name them. lastCheck is when its sets were last checked, like a player's.
