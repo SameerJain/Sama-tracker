@@ -6,6 +6,7 @@ import {
   forGuild, guildId, guildIds, guildLocal, isMultiGuild, migrateLegacyToGuild, postsChannelId, readHeartbeat, writeHeartbeat, state, save,
 } from '../store.js';
 import { syncDiscordEvents } from '../discord-events.js';
+import { messageEnabled } from '../message-settings.js';
 import { checkMatchmakingExpiry } from '../commands/matchmaking.js';
 import {
   currentChannel, inChannel, setChannel, secondsNow, health, queued, OUTAGE_MINUTES, HEARTBEAT_SECONDS, SET_CHECK_SECONDS, TOURNAMENT_CHECK_MINUTES,
@@ -57,7 +58,14 @@ export async function postStartNotice({ deploy = null, outage = null }, postChan
   if (!deploy && !outage) return;
   const send = async (target, where = '') => {
     const key = guildId() ?? 'single';
-    const update = deploy && state.deployNotice?.id !== deploy.id;
+    const fresh = deploy && state.deployNotice?.id !== deploy.id;
+    // /t-o auto-posts updates off: no bot update card, though an outage still gets its back online one. marked
+    // seen, so turning it back on doesn't post this version late
+    const update = fresh && messageEnabled('updates');
+    if (fresh && !update) {
+      state.deployNotice = { id: deploy.id };
+      save();
+    }
     if (noticesSending.has(key) || (!update && !outage)) return;
     noticesSending.add(key);
     try {

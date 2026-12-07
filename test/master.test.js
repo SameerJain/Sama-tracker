@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
 import { EventEmitter } from 'node:events';
+import { createHash } from 'node:crypto';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -304,6 +305,64 @@ test('every server gets its own data, and the checks run in each', async () => {
   }
 });
 
+test('wrong passwords lock out that address for 15 minutes, right password included, and nobody else', async () => {
+  master.forgetMisses();
+  const from = (ip, key) => {
+    const req = mockReq({ url: '/api/master/snapshot', key });
+    req.headers['x-real-ip'] = ip;
+    return req;
+  };
+  for (let i = 0; i < 10; i += 1) {
+    const res = mockRes();
+    await master.handleMaster(from('203.0.113.9', 'guess'), res);
+    assert.equal(res.code, 403);
+  }
+  let res = mockRes();
+  await master.handleMaster(from('203.0.113.9', 'test-key'), res);
+  assert.equal(res.code, 429);
+  assert.match(JSON.parse(res.body).error, /^Too many wrong passwords\. Try again in 15 minutes\.$/);
+  assert.equal(res.headers['retry-after'], '900');
+  res = mockRes();
+  await master.handleMaster(from('198.51.100.4', 'test-key'), res);
+  assert.equal(res.code, 200);
+  assert.equal(master.lockedFor('203.0.113.9', Date.now() + 15 * 60 * 1000 + 1), 0);
+  master.forgetMisses();
+});
+
+test('the page only runs its own script, and nothing keeps a copy of the page or the data', async () => {
+  const res = mockRes();
+  await master.handleMaster(mockReq({ url: '/master' }), res);
+  const policy = res.headers['content-security-policy'];
+  const script = res.body.match(/<script>([\s\S]*)<\/script>/)[1];
+  const hash = createHash('sha256').update(script).digest('base64');
+  assert.match(policy, new RegExp(`script-src 'sha256-${hash.replace(/[+/]/g, '\\$&')}';`));
+  assert.doesNotMatch(policy, /script-src[^;]*unsafe-inline/);
+  assert.match(policy, /base-uri 'none'; form-action 'none'/);
+  assert.equal(res.headers['cache-control'], 'no-store');
+  assert.equal(res.headers['referrer-policy'], 'no-referrer');
+  const api = mockRes();
+  await master.handleMaster(mockReq({ url: '/api/master/snapshot' }), api);
+  assert.equal(api.headers['cache-control'], 'no-store');
+});
+
+test('on a phone the command list folds behind Commands, and Lock forgets the password', async () => {
+  const storage = fakeStorage({ master_pw: 'test-key' });
+  const { $, win } = page({ storage });
+  await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
+  assert.equal($('menu').hidden, false);
+  $('menu').click();
+  assert.equal($('layout').classList.contains('menu-open'), true);
+  assert.equal($('menu').getAttribute('aria-expanded'), 'true');
+  $('nav').querySelector('[data-open="stats"]').click();
+  assert.equal($('layout').classList.contains('menu-open'), false);
+  assert.match($('view').innerHTML, /<h2>\/stats<\/h2>/);
+  let reloaded = false;
+  win.location = { reload: () => { reloaded = true; } };
+  $('lock').click();
+  assert.equal(storage.getItem('master_pw'), null);
+  assert.equal(reloaded, true);
+});
+
 function mockRes() {
   return { code: null, headers: null, body: null, writeHead(code, headers) { this.code = code; this.headers = headers; }, end(body) { this.body = body; } };
 }
@@ -376,6 +435,8 @@ test('the health server answers the master view', async () => {
 // the page's script against a fake document, talking to the real handler. answers holds a reply to hand back once
 // instead, for the parts of a message no test command makes
 function page({ storage = fakeStorage({ master_pw: 'test-key' }) } = {}) {
+  // the wrong passwords other tests send would otherwise lock the page out
+  master.forgetMisses();
   const doc = fakeDocument();
   const answers = [];
   const sent = [];
@@ -413,7 +474,7 @@ test('the page loads the server, lists what it tracks and runs commands from its
   assert.match($('view').innerHTML, /Tracked players \(1\)/);
   assert.match($('view').innerHTML, /Tracked tournaments \(1\)/);
   // opt-out off: a tournament's own reminder schedule showed here
-  assert.match($('view').innerHTML, /<td>By a TO<\/td>/);
+  assert.match($('view').innerHTML, /<td data-label="Tracked">By a TO<\/td>/);
   // a tournament the crew entered that nobody tracks, with a button that tracks it
   assert.match($('view').innerHTML, /Not tracked \(0\)/);
   assert.match($('view').innerHTML, /<dt>Auto-track<\/dt><dd><span class="mute">Off<\/span>/);
@@ -510,8 +571,8 @@ test('tournaments tracked players entered that nobody tracks get their own list,
     await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
     const view = $('view').innerHTML;
     assert.match(view, /Not tracked \(2\)/);
-    assert.match(view, /Weekly<\/a><\/td><td>[^<]+<\/td><td>Crew<\/td><td><button data-run="t-o tournament add" data-tournament="tournament\/weekly">Track it<\/button>/);
-    assert.match(view, /Online<\/a><\/td><td><span class="mute">Not set<\/span><\/td><td><span class="mute">Nobody now<\/span><\/td>/);
+    assert.match(view, /Weekly<\/a><\/td><td data-label="Starts">[^<]+<\/td><td data-label="Tracked players in it">Crew<\/td><td><button data-run="t-o tournament add" data-tournament="tournament\/weekly">Track it<\/button>/);
+    assert.match(view, /Online<\/a><\/td><td data-label="Starts"><span class="mute">Not set<\/span><\/td><td data-label="Tracked players in it"><span class="mute">Nobody now<\/span><\/td>/);
   } finally {
     delete state.tournaments[8];
     delete state.tournaments[9];

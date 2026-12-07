@@ -426,7 +426,7 @@ export function help(verbose = false) {
       t('**Slippi ranks.** Watchlist changes, checked every 10 minutes. Tracked players can be discovered from connect codes entered on start.gg. When a season ends, a wrap-up with the final ranks, biggest climbers and most played characters'),
       t('**Bills finals.** The final score with the other team\'s logo, green for a win and red for a loss, checked daily and every 5 minutes on game day. Off unless `/t-o auto-posts bills` turns it on'),
       t('**Weekly recap.** Tracked players with a non-DQ singles set that week. Sunday 9 pm ET unless `/t-o auto-posts` changes it'),
-      t('**Bot updates.** Once per new version in every server\'s bot channel, with when it deployed and the commit message. A missed one retries every minute, including after channel setup or a restart'),
+      t('**Bot updates.** Once per new version in every server\'s bot channel, with when it deployed and the commit message. A missed one retries every minute, including after channel setup or a restart. `/t-o auto-posts updates:False` turns them off'),
       t('**Back online.** After the bot was off 10 minutes or more, for how long and that commands sent then need sending again. While start.gg is down, commands say so right away and the bot\'s status shows it'),
     ],
   ];

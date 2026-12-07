@@ -20,6 +20,7 @@ export const SWITCHES = {
   slippi: { label: 'Slippi ranks', about: 'Slippi rank changes and the season wrap-up' },
   recap: { label: 'Weekly recap', about: 'The crew\'s week in one post, once a week' },
   bills: { label: 'Bills finals', about: 'The Bills final score after each game', startsOff: true },
+  updates: { label: 'Bot updates', about: 'A post when a new version of the bot goes live' },
 };
 export const MESSAGE_TYPES = Object.fromEntries(Object.entries(SWITCHES).map(([type, { label }]) => [type, label]));
 // what each one posts, in a line, so the switches read as different things
