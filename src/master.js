@@ -60,7 +60,7 @@ const FEATURES = [
 // which the test fails on
 const AREAS = [
   ['Setup', ['t-o auto-posts', 't-o feature-select', 't-o role', 't-o cleanup', 'status', 'help', 'data', 'socials', 't-o socials']],
-  ['Players', ['track', 't-o-list', 'link', 'unlink', 'get-roles']],
+  ['Players', ['track', 't-o list', 'link', 'unlink', 'get-roles']],
   ['Tournaments', ['t-o tournament', 'upcoming', 'bracket', 'stream_link', 'who-registered', 'registration-warn']],
   ['Stats', ['profile', 'stats', 'recent', 'run', 'progress', 'h2h', 'predict', 'scout', 'doubles', 'characters']],
   ['Slippi', ['slippi']],

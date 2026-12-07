@@ -68,10 +68,10 @@ On a big server, everyone tracked can be more than you want posts about. The sav
 
 | Command | What it does |
 | --- | --- |
-| `/t-o-list show` | The list's name, who's on it, and which posts only cover it. Anyone can look. |
-| `/t-o-list add player:<tracked player>` | Put a tracked player on the list. TOs only. |
-| `/t-o-list remove player:<tracked player>` | Take someone off the list. TOs only. |
-| `/t-o-list settings` | `name:` renames the list. `streams:`, `sets:`, `placements:`, `recap:` and `colors:` each pick **Saved list only** or **Everyone tracked**. Left blank, it shows the list. TOs only to change. |
+| `/t-o list show` | The list's name, who's on it, and which posts only cover it. Anyone can look. |
+| `/t-o list add player:<tracked player>` | Put a tracked player on the list. TOs only. |
+| `/t-o list remove player:<tracked player>` | Take someone off the list. TOs only. |
+| `/t-o list settings` | `name:` renames the list. `streams:`, `sets:`, `placements:`, `recap:` and `colors:` each pick **Saved list only** or **Everyone tracked**. Left blank, it shows the list. TOs only to change. |
 
 Narrowed to the list, stream alerts only cover sets with someone from it, even at a tracked tournament that otherwise announces every set on stream. Set results work the same way, and crew placements only show the people on it and their upsets. The weekly recap only covers them. With `colors:`, the `set_colors` green and red only go by how someone on the list did, so a list member beating another tracked player shows green instead of gold. Every post not narrowed still covers everyone tracked. Someone untracked stops counting, and comes off the list the next time a TO changes it. All its replies are private and work in any channel. The master web view shows the list with a switch for each post.
 
@@ -88,7 +88,7 @@ TOs can change `/t-o auto-posts`, manage tracking and pings for anyone, remove a
 
 The bot makes the TO role when first needed. A role named `TO` also counts, and `/t-o role set` can select any role. Renaming the selected role does not break it. Until the role exists, **Manage Server** counts as TO access. Afterward, **Manage Server** can change the selected role but grants no other TO tools. `/t-o role list` shows TOs after they use a command.
 
-`/t-o` and `/t-o-list` are hidden from everyone without **Manage Server**, so members only see the commands they can use. To let TOs without Manage Server see them, go to Server Settings > Integrations > Sama-tracker and allow the TO role on both. Discord decides who sees them, and the bot still checks for the TO role.
+`/t-o` is hidden from everyone without **Manage Server**, so members only see the commands they can use. To let TOs without Manage Server see it, go to Server Settings > Integrations > Sama-tracker and allow the TO role on `/t-o`. Discord decides who sees them, and the bot still checks for the TO role.
 
 On the bot's first start, Samatron gets the role through the Discord connected to their start.gg.
 

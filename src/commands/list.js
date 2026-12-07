@@ -4,7 +4,7 @@ import { LIST_POSTS, savedList } from '../message-settings.js';
 import { count, listOf, readTracked, replyEphemeral, replyInParts, replyNotTracked, t } from './shared.js';
 import { isTO, notTO } from './to.js';
 
-// /t-o-list: the saved list, a TO-picked part of the tracked players that chosen posts can be narrowed to. anyone can
+// /t-o list: the saved list, a TO-picked part of the tracked players that chosen posts can be narrowed to. anyone can
 // look, TOs change it. someone untracked stops counting, and the next change drops them for good
 const onList = (userIds, userId) => userIds.map(String).includes(String(userId));
 
@@ -19,9 +19,9 @@ function summary() {
   const { name, userIds, posts } = savedList();
   const players = userIds.map((id) => state.players[id]).filter(Boolean).sort((a, b) => a.tag.localeCompare(b.tag));
   const lines = [t`**${name ? escapeMarkdown(name) : t('Saved list')}** · ${count(players.length, 'player')}`];
-  lines.push(players.length ? listOf(players.map((player) => escapeMarkdown(player.tag))) : t('Nobody on it yet. `/t-o-list add` puts a tracked player on it.'), '');
+  lines.push(players.length ? listOf(players.map((player) => escapeMarkdown(player.tag))) : t('Nobody on it yet. `/t-o list add` puts a tracked player on it.'), '');
   if (!posts.length) {
-    lines.push(t('No posts are narrowed to it yet, so every post covers everyone tracked. `/t-o-list settings` picks which ones only cover it.'));
+    lines.push(t('No posts are narrowed to it yet, so every post covers everyone tracked. `/t-o list settings` picks which ones only cover it.'));
     return lines;
   }
   lines.push(t`**Only covers the list:** ${posts.map((kind) => t(LIST_POSTS[kind])).join(', ')}`, t('-# Every other post covers everyone tracked.'));
@@ -55,7 +55,7 @@ function listRemove(interaction) {
   return replyInParts(interaction, [t`Took ${tag} off the list.`, '', ...summary()], { ephemeral: true });
 }
 
-// nothing picked shows it, like /t-o-list show
+// nothing picked shows it, like /t-o list show
 function listSettings(interaction) {
   const typed = interaction.options.getString('name')?.trim();
   const scopes = Object.keys(LIST_POSTS).map((kind) => [kind, interaction.options.getString(kind)]).filter(([, scope]) => scope);

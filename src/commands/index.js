@@ -57,7 +57,7 @@ export async function clearLeftoverCommands(managers) {
 }
 
 // these change what gets posted, so only tracked players can be picked. the rest are lookups, where linked people can be too
-const TRACKED_ONLY = ['track remove', 'track posts', 'get-roles', 't-o-list add', 't-o-list remove'];
+const TRACKED_ONLY = ['track remove', 'track posts', 'get-roles', 't-o list add', 't-o list remove'];
 // all means everyone tracked
 const TAKES_ALL = ['upcoming', 'recent', 'track posts', 'get-roles'];
 // the stat commands, whose player boxes also take a start.gg profile link or ID for anyone, tracked or not
@@ -86,10 +86,10 @@ const handlers = new Map([
   ['help', (interaction) => sendEmbeds(interaction, embeds.help(flag(interaction, 'verbose')))],
   ['t-o auto-posts', configureSettings],
   ['t-o feature-select', commandGroups],
-  ['t-o-list show', listShow],
-  ['t-o-list add', listAdd],
-  ['t-o-list remove', listRemove],
-  ['t-o-list settings', listSettings],
+  ['t-o list show', listShow],
+  ['t-o list add', listAdd],
+  ['t-o list remove', listRemove],
+  ['t-o list settings', listSettings],
   ['data', (interaction) => sendEmbeds(interaction, embeds.dataPages())],
   ['socials', (interaction) => sendEmbeds(interaction, embeds.socials(state.socials))],
   ['t-o socials add', socialsAdd],
@@ -142,9 +142,10 @@ const handlers = new Map([
 ]);
 
 // every public reply stays in the posts channel or its threads. settings stay reachable for setup,
-// matchmaking has its own channel choice, and /t-o-list only ever answers privately
+// matchmaking has its own channel choice, and /t-o list only ever answers privately
 function wrongChannel(interaction) {
-  if ([ANYWHERE, 'matchmaking', 't-o-list'].includes(interaction.commandName) || (interaction.commandName === 't-o' && ['t-o auto-posts', 't-o feature-select'].includes(commandName(interaction)))) return null;
+  if ([ANYWHERE, 'matchmaking'].includes(interaction.commandName)) return null;
+  if (interaction.commandName === 't-o' && (['t-o auto-posts', 't-o feature-select'].includes(commandName(interaction)) || commandName(interaction).startsWith('t-o list '))) return null;
   const channelId = postsChannelId();
   // partial interactions in tests have no channel; real server interactions always do
   if (!interaction.channelId) return null;

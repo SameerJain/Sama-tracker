@@ -50,13 +50,13 @@ test('slash commands fit discord limits', async () => {
       }
     });
 
-    // names, descriptions and choices under 4000 chars combined per command
+    // names, descriptions and choices under 8000 chars combined per command, discord's limit
     let chars = command.name.length + command.description.length;
     walkOptions(command.options, (option) => {
       chars += option.name.length + (option.description?.length ?? 0);
       for (const choice of option.choices ?? []) chars += choice.name.length + String(choice.value).length;
     });
-    assert.ok(chars <= 4000, `too much text: ${command.name} has ${chars} chars`);
+    assert.ok(chars <= 8000, `too much text: ${command.name} has ${chars} chars`);
   }
 });
 

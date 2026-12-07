@@ -315,39 +315,38 @@ const commands = [
           },
         ],
       },
-    ],
-  },
-  // a TO-picked part of the tracked players, for a big server where everyone tracked is too many. its own command
-  // since /t-o is at discord's size limit, named so it still comes up next to /t-o
-  {
-    name: 't-o-list',
-    description: 'The saved list: tracked players a TO picks, that chosen posts can be narrowed to',
-    default_member_permissions: PermissionFlagsBits.ManageGuild.toString(),
-    options: [
-      { type: Option.Subcommand, name: 'show', description: 'Who\'s on the saved list and which posts only cover them' },
+      // a TO-picked part of the tracked players, for a big server where everyone tracked is too many
       {
-        type: Option.Subcommand,
-        name: 'add',
-        description: 'Put a tracked player on the saved list. TOs only',
-        options: [playerOption('Tracked player')],
-      },
-      {
-        type: Option.Subcommand,
-        name: 'remove',
-        description: 'Take a player off the saved list. TOs only',
-        options: [playerOption('Player on the saved list')],
-      },
-      {
-        type: Option.Subcommand,
-        name: 'settings',
-        description: 'The list\'s name and which posts only cover it. TOs only',
+        type: Option.SubcommandGroup,
+        name: 'list',
+        description: 'The saved list: tracked players a TO picks, that chosen posts can be narrowed to',
         options: [
-          { type: Option.String, name: 'name', description: 'What to call the list, like Buffalo', max_length: 40 },
-          scopeOption('streams', 'Stream alerts: only sets with someone on the list'),
-          scopeOption('sets', 'Set results: only sets with someone on the list'),
-          scopeOption('placements', 'Crew placements: only where people on the list placed'),
-          scopeOption('recap', 'Weekly recap: only people on the list'),
-          scopeOption('colors', 'Set result colors: green and red only go by people on the list'),
+          { type: Option.Subcommand, name: 'show', description: 'Who\'s on the saved list and which posts only cover them' },
+          {
+            type: Option.Subcommand,
+            name: 'add',
+            description: 'Put a tracked player on the saved list. TOs only',
+            options: [playerOption('Tracked player')],
+          },
+          {
+            type: Option.Subcommand,
+            name: 'remove',
+            description: 'Take a player off the saved list. TOs only',
+            options: [playerOption('Player on the saved list')],
+          },
+          {
+            type: Option.Subcommand,
+            name: 'settings',
+            description: 'The list\'s name and which posts only cover it. TOs only',
+            options: [
+              { type: Option.String, name: 'name', description: 'What to call the list, like Buffalo', max_length: 40 },
+              scopeOption('streams', 'Stream alerts: only sets with someone on the list'),
+              scopeOption('sets', 'Set results: only sets with someone on the list'),
+              scopeOption('placements', 'Crew placements: only where people on the list placed'),
+              scopeOption('recap', 'Weekly recap: only people on the list'),
+              scopeOption('colors', 'Set result colors: green and red only go by people on the list'),
+            ],
+          },
         ],
       },
     ],

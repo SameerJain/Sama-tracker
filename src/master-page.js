@@ -213,7 +213,7 @@ export function masterScript(doc, win) {
   const fill = (name, label, options) => command(name, label, options, true);
   // one switch per command group. flipping it runs /t-o feature-select for that group, on or off
   const groupSwitch = (key, label, on) => `<label class="flip"><input type="checkbox" role="switch" aria-label="${esc(label)}" data-group-switch="${esc(key)}"${on ? ' checked' : ''}><span aria-hidden="true"></span></label>`;
-  // one switch per post /t-o-list can narrow. on means only the saved list, and flipping it runs /t-o-list settings
+  // one switch per post /t-o list can narrow. on means only the saved list, and flipping it runs /t-o list settings
   const listSwitch = (key, label, on) => `<label class="flip"><input type="checkbox" role="switch" aria-label="${esc(label)} only cover the saved list" data-list-switch="${esc(key)}"${on ? ' checked' : ''}><span aria-hidden="true"></span></label>`;
   const actions = (...buttons) => `<div class="row">${buttons.join('')}</div>`;
   const person = (id) => esc(people.get(id) ?? id);
@@ -323,9 +323,9 @@ export function masterScript(doc, win) {
     const list = s.savedList;
     const listed = list.userIds.map((id) => s.players[id]).filter(Boolean).sort((a, b) => a.tag.localeCompare(b.tag));
     html += section(`${list.name ?? 'Saved list'} (${listed.length})`, 'The saved list: tracked players you pick, for when everyone tracked is too many. Each post switched on here only covers the people on it. The rest cover everyone tracked.',
-      table(['Player', ''], listed.map((player) => [profile(player), command('t-o-list remove', 'Remove', { player: player.userId })]), 'Nobody on it yet.')
+      table(['Player', ''], listed.map((player) => [profile(player), command('t-o list remove', 'Remove', { player: player.userId })]), 'Nobody on it yet.')
       + `<dl>${Object.entries(s.listPosts).map(([kind, label]) => `<dt>${esc(label)}</dt><dd>${listSwitch(kind, label, list.posts.includes(kind))}<small>${list.posts.includes(kind) ? 'Only the saved list' : 'Everyone tracked'}</small></dd>`).join('')}</dl>`
-      + actions(fill('t-o-list add', 'Add a player'), fill('t-o-list settings', 'Rename it')));
+      + actions(fill('t-o list add', 'Add a player'), fill('t-o list settings', 'Rename it')));
 
     const watchlist = Object.values(s.slippi);
     html += section(`Slippi watchlist (${watchlist.length})`, 'Melee netplay players. Their rank changes and season wrap-ups get posted.',
@@ -374,9 +374,9 @@ export function masterScript(doc, win) {
     await run('t-o auto-posts', { [input.dataset.settingsSwitch]: input.checked });
   }
 
-  // flipping a post's saved list switch runs /t-o-list settings for that one post
+  // flipping a post's saved list switch runs /t-o list settings for that one post
   async function listFlipped(input) {
-    await run('t-o-list settings', { [input.dataset.listSwitch]: input.checked ? 'list' : 'everyone' });
+    await run('t-o list settings', { [input.dataset.listSwitch]: input.checked ? 'list' : 'everyone' });
   }
 
   // flipping a command group's switch runs /t-o feature-select for that group
