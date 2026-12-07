@@ -206,9 +206,8 @@ function characterLine(sets) {
   return t`**Game record by character:** ${shown.join(' · ')}`;
 }
 
-// upcoming is [{ tournament, players }] for the active players' entries before the next recap.
 // only notable wins show, the same major upsets as set result cards, tracked vs tracked included
-export function weeklyRecap(crew, upcoming, { since, until }) {
+export function weeklyRecap(crew, { since, until }) {
   const lines = [t`${`<t:${since}:d>`} to ${`<t:${until}:d>`} · ${count(crew.length, 'active player')}`];
   const wins = crew.flatMap(({ player, summary }) => summary.played.filter((result) => result.won).map((result) => ({ ...result, player })));
   const upset = wins.filter(({ me, them }) => upsetFactor(me, them) >= MAJOR_UPSET)
@@ -223,11 +222,18 @@ export function weeklyRecap(crew, upcoming, { since, until }) {
     lines.push(...summary.finishes.map(placementLine));
     if (!summary.finishes.length) lines.push(t('No final placements reported for this week\'s events yet.'));
   }
-  const next = upcoming.map(({ tournament, players }) => `[${escapeMarkdown(tournament.name)}](${startggUrl(tournament.slug)}) · `
-    + `<t:${tournament.startAt}:f> · ${players.map((player) => escapeMarkdown(player.tag)).join(', ')}`);
-  section(lines, t('Upcoming this week'), next.length ? next : [t('Nobody who played this week is signed up for anything yet.')]);
-  lines.push(t('-# Singles only, and only people who played a set that wasn\'t a DQ'));
+  lines.push('', t('-# Singles only, and only people who played a set that wasn\'t a DQ'));
   return withLines(baseEmbed(colors.results).setTitle(t('Weekly crew recap')), lines);
+}
+
+// upcoming is [{ tournament, players }]: tournaments starting before the next one of these, soonest first,
+// with the tracked players registered for each
+export function weeklyUpcoming(upcoming, { next }) {
+  const lines = [t`Until ${`<t:${next}:d>`} · ${count(upcoming.length, 'tournament')}`, ''];
+  lines.push(...upcoming.map(({ tournament, players }) => `[${escapeMarkdown(tournament.name)}](${startggUrl(tournament.slug)}) · `
+    + `<t:${tournament.startAt}:f> · ${players.map((player) => escapeMarkdown(player.tag)).join(', ')}`));
+  lines.push('', t('-# Tracked players registered on start.gg'));
+  return withLines(baseEmbed(colors.brand).setTitle(t('Upcoming this week')), lines);
 }
 
 // beat Foo (seed 2) 3-1 as seed 9 at Tournament, with the VOD when the TO added one

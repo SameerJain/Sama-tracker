@@ -14,7 +14,7 @@ const { commands, handleCommand } = await import('../src/commands/index.js');
 const api = await import('../src/startgg.js');
 api.setRequestGap(0);
 const embeds = await import('../src/embeds/index.js');
-const { postWeeklyRecap } = await import('../src/tracker.js');
+const { postWeeklyRecap, postWeeklyUpcoming } = await import('../src/tracker.js');
 const { periodSummary } = await import('../src/reports.js');
 const originalFetch = globalThis.fetch;
 after(() => { globalThis.fetch = originalFetch; rmSync(directory, { recursive: true, force: true }); });
@@ -652,17 +652,56 @@ test('recap includes spanning-week finishes, excludes inactive players, and pers
   assert.deepEqual(sent[0].allowedMentions, { parse: [] });
   const text = sent.flatMap(r => r.embeds.map(e => (e.data ?? e).description)).join('\n');
   assert.match(text, /Active/);
-  assert.match(text, /Next local/);
-  assert.match(text, /Late Sunday/);
   assert.match(text, /Notable upset/);
   assert.match(text, /Best finish/);
-  assert.doesNotMatch(text, /Inactive|DQ-only|Following week/);
+  // Upcoming this week is its own post now
+  assert.doesNotMatch(text, /Inactive|DQ-only|Next local|Late Sunday|Upcoming this week/);
   assert.deepEqual(histories.sort(), [10, 30]);
   flushSave();
   state.weeklyRecap = JSON.parse(readFileSync(join(directory, 'state.json'), 'utf8')).weeklyRecap;
   mockApi(() => assert.fail('A completed recap must not be fetched again'));
   await postWeeklyRecap(channel, until + 60);
   assert.equal(sent.length, 1);
+});
+
+test('Upcoming this week is its own post: everyone tracked who registered, until the next one, once each time', async () => {
+  const until = Date.parse('2026-10-26T01:00:00Z') / 1000;
+  const next = Date.parse('2026-11-02T02:00:00Z') / 1000;
+  state.messages = {};
+  state.players = { 1: crewPlayer, 2: { userId: 2, playerId: 20, tag: 'Inactive' } };
+  state.tournaments = {
+    1: { name: 'Next local', slug: 'tournament/next', startAt: until + 86400, entries: [{ userId: 1 }, { userId: 2 }] },
+    2: { name: 'Late Sunday', slug: 'tournament/late', startAt: next - 1800, entries: [{ userId: 1 }] },
+    3: { name: 'Following week', slug: 'tournament/following', startAt: next, entries: [{ userId: 1 }] },
+    4: { name: 'Nobody tracked', slug: 'tournament/nobody', startAt: until + 3600, entries: [{ userId: 99 }] },
+  };
+  const sent = [];
+  const channel = { send: async (r) => sent.push(r) };
+  // the first run after it existed starts with the next one, right after the recap that used to carry it
+  state.weeklyUpcoming = undefined;
+  await postWeeklyUpcoming(channel, until);
+  assert.equal(sent.length, 0);
+  assert.equal(state.weeklyUpcoming.until, until);
+
+  state.weeklyUpcoming = { until: until - 7 * 86400 };
+  await postWeeklyUpcoming(channel, until);
+  assert.equal(sent.length, 1);
+  const card = sent[0].embeds[0].data ?? sent[0].embeds[0];
+  assert.equal(card.title, 'Upcoming this week');
+  assert.match(card.description, /Next local.*Active, Inactive[\s\S]*Late Sunday.*Active/);
+  assert.doesNotMatch(card.description, /Following week|Nobody tracked/);
+  await postWeeklyUpcoming(channel, until + 60);
+  assert.equal(sent.length, 1);
+
+  // off, nothing goes out, and turning it back on waits for the next one
+  state.weeklyUpcoming = { until: until - 7 * 86400 };
+  state.messages = { upcoming: false };
+  await postWeeklyUpcoming(channel, until);
+  assert.equal(sent.length, 1);
+  state.messages = { upcoming: true, enabledAt: { upcoming: until + 30 } };
+  await postWeeklyUpcoming(channel, until + 60);
+  assert.equal(sent.length, 1);
+  state.messages = {};
 });
 
 test('recap only calls major upset wins notable, and leaves out small ones and losses', async () => {

@@ -138,7 +138,9 @@ const SETTINGS_OPTIONS = [
   { type: Option.Integer, name: 'event_length', description: 'Discord event hours when start.gg has no end time, 2 to 12', min_value: 2, max_value: 12 },
   { type: Option.Integer, name: 'day', description: 'Weekly recap day', choices: WEEKDAYS.map((name, value) => ({ name, value })) },
   { type: Option.String, name: 'time', description: 'Weekly recap time in 24-hour HH:MM, like 21:00' },
-  { type: Option.String, name: 'timezone', description: 'Weekly recap timezone, like America/New_York or Europe/London', autocomplete: true },
+  { type: Option.Integer, name: 'upcoming_day', description: 'Upcoming this week day', choices: WEEKDAYS.map((name, value) => ({ name, value })) },
+  { type: Option.String, name: 'upcoming_time', description: 'Upcoming this week time in 24-hour HH:MM, like 12:00' },
+  { type: Option.String, name: 'timezone', description: 'Timezone for the weekly recap and upcoming posts, like America/New_York', autocomplete: true },
   {
     type: Option.String, name: 'language', description: 'English or Spanish for this server',
     choices: [{ name: 'English', value: 'en' }, { name: 'Español', value: 'es' }],
@@ -344,6 +346,7 @@ const commands = [
               scopeOption('sets', 'Set results: only sets with someone on the list'),
               scopeOption('placements', 'Crew placements: only where people on the list placed'),
               scopeOption('recap', 'Weekly recap: only people on the list'),
+              scopeOption('upcoming', 'Upcoming this week: only people on the list'),
               scopeOption('colors', 'Set result colors: green and red only go by people on the list'),
             ],
           },
@@ -513,7 +516,7 @@ const commands = [
       { type: Option.Subcommand, name: 'leaderboard', description: 'Everyone on the watchlist, best rank first' },
     ],
   },
-  { name: 'status', description: 'Uptime, when the latest version was deployed, and the last start.gg and Slippi checks' },
+  { name: 'sama-status', description: 'Uptime, when the latest version was deployed, and the last start.gg and Slippi checks' },
   { name: 'bracket', description: 'Bracket links for tracked tournaments, 30 min before start to 6 hours after the end' },
   { name: 'stream_link', description: 'Stream links for tournaments that are tracked or have tracked players, live or starting soon' },
   {

@@ -99,7 +99,7 @@ async function tournamentThread(event, byEvent, postChannel) {
 
   // checked before the card goes out, or every set would leave another card with no thread on it
   const missing = missingThreadPermissions(postChannel);
-  // in english, since it's logged, and /status shows it like the other errors it quotes
+  // in english, since it's logged, and /sama-status shows it like the other errors it quotes
   if (!missing) throw new Error('threads can\'t be started in this channel');
   if (missing.length) throw new Error(`missing ${missing.join(' and ')}`);
 

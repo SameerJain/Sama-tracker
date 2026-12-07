@@ -34,15 +34,15 @@ export default {
   '**More**': '**Más**',
   '`/slippi leaderboard` netplay ranks · `/matchmaking role game:` get game pings · `/matchmaking search game:` find games':
     '`/slippi leaderboard` rangos de netplay · `/matchmaking role game:` recibe pings para jugar · `/matchmaking search game:` busca partidas',
-  '`/data` the MNSB and UB Smash data pages · `/t-o auto-posts` what posts here · `/status` uptime and last checks':
-    '`/data` las páginas de datos de MNSB y UB Smash · `/t-o auto-posts` qué se publica aquí · `/status` tiempo encendido y últimas revisiones',
+  '`/data` the MNSB and UB Smash data pages · `/t-o auto-posts` what posts here · `/sama-status` uptime and last checks':
+    '`/data` las páginas de datos de MNSB y UB Smash · `/t-o auto-posts` qué se publica aquí · `/sama-status` tiempo encendido y últimas revisiones',
   '-# `/socials` saved links · `/profile` start.gg profiles · `/view_pfp` my picture · `/samai` ask sam.ai · `/64` `/melee` `/brawl` `/sm4sh` `/ult` `/pplus` `/go-bills` for fun':
     '-# `/socials` enlaces guardados · `/profile` perfiles de start.gg · `/view_pfp` mi foto · `/samai` pregúntale a sam.ai · `/64` `/melee` `/brawl` `/sm4sh` `/ult` `/pplus` `/go-bills` para divertirse',
   // the full list
   '**General**': '**General**',
   '`/help` this list': '`/help` esta lista',
-  '`/status` uptime, when the latest version was deployed, the last start.gg and Slippi checks, and whether start.gg is down':
-    '`/status` tiempo encendido, cuándo se publicó la última versión, las últimas revisiones de start.gg y Slippi, y si start.gg está caído',
+  '`/sama-status` uptime, when the latest version was deployed, the last start.gg and Slippi checks, and whether start.gg is down':
+    '`/sama-status` tiempo encendido, cuándo se publicó la última versión, las últimas revisiones de start.gg y Slippi, y si start.gg está caído',
   '`/data` links to the MNSB and UB Smash data pages: every tournament\'s attendance, winners, who came to the most nights and characters':
     '`/data` enlaces a las páginas de datos de MNSB y UB Smash: asistencia de cada torneo, ganadores, quién vino a más noches y personajes',
   '`/socials` saved streams and social links': '`/socials` streams y redes guardados',
@@ -192,6 +192,8 @@ export default {
     '**Finales de los Bills.** El marcador final con el logo del otro equipo, en verde si ganan y en rojo si pierden, revisado cada día y cada 5 minutos el día del partido. Apagado salvo que `/t-o auto-posts bills` lo encienda',
   '**Weekly recap.** Tracked players with a non-DQ singles set that week. Sunday 9 pm ET unless `/t-o auto-posts` changes it':
     '**Resumen semanal.** Los jugadores seguidos con un set de singles sin DQ esa semana. Domingo 9 pm ET salvo que `/t-o auto-posts` lo cambie',
+  '**Upcoming this week.** The tournaments tracked players registered for, until the next one. Its own switch, `upcoming`, and its own `upcoming_day` and `upcoming_time`, Sunday 9 pm ET by default':
+    '**Próximos esta semana.** Los torneos en los que se inscribieron los jugadores seguidos, hasta el siguiente. Tiene su propio interruptor, `upcoming`, y su propio `upcoming_day` y `upcoming_time`, domingo 9 pm ET por defecto',
   '**Back online.** After the bot was off 10 minutes or more, for how long and that commands sent then need sending again. While start.gg is down, commands say so right away and the bot\'s status shows it':
     '**De vuelta en línea.** Cuando el bot estuvo apagado 10 minutos o más, por cuánto tiempo y que los comandos de ese rato hay que mandarlos otra vez. Mientras start.gg está caído, los comandos lo avisan enseguida y el estado del bot lo muestra',
   '-# Set results, stream alerts, match calls, next opponents, top 8s and registration reminders follow `/t-o auto-posts` at every tournament, and `/t-o tournament posts` turns them on or off for one. Off means none of those cards from it and no pings. Live ones still going on post when turned back on':

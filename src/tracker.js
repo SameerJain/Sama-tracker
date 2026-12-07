@@ -11,11 +11,11 @@ export { postMatchCalls, followCalls } from './tracker/calls.js';
 export { postNextOpponents, followNextOpponents } from './tracker/next.js';
 export { makeTournamentEvents, refreshCrew, postRollCall, updateStartingStreams, postResults, verifyTopEight, correctPlacements, autoTrack } from './tracker/tournaments.js';
 export { postRegReminders, postDmReminders } from './tracker/reminders.js';
-export { postWeeklyRecap } from './tracker/recap.js';
+export { postWeeklyRecap, postWeeklyUpcoming } from './tracker/recap.js';
 export { slippiEntry, findSlippiCodes, postRankChanges } from './tracker/slippi.js';
 export { billsDelay, postBillsResults } from './tracker/bills.js';
 export {
   recordDeploy, deployedAt, startTracking, stopTracking, migrateTracking, newTracked,
   trackTournament, pruneInactive, checkTournaments, checkRegReminders, checkDmReminders,
-  guildChannel, dropGuildChannel, setBotClient, eachGuild, lastOutage, postStartNotice, outagePresence, updatePresence,
+  guildChannel, dropGuildChannel, setBotClient, eachGuild, lastOutage, postStartNotice, outagePresence, updatePresence, checkBillsNow,
 } from './tracker/maintenance.js';

@@ -46,7 +46,8 @@ export const isMultiGuild = () => process.env.MULTI_GUILD === 'true';
 //   top8Posted means its top 8 went out or was switched off, and top8Failed that it's being retried hourly for 3 days.
 //
 // socials are { name, url } in the order they were added. messages holds the /t-o auto-posts switches, recap schedule and language,
-// and weeklyRecap is the recap partway through sending, built once so a restart sends the rest.
+// and weeklyRecap is the recap partway through sending, built once so a restart sends the rest. weeklyUpcoming
+// is { until }, the last Upcoming this week that went out.
 // slippi is the /slippi watchlist keyed by slippi user id, which outlasts a code change, with the ranked numbers from
 // the last check. userId is set when the code came from that start.gg player's netplay registrations, and discordId
 // when someone who isn't a TO typed it in as theirs. lastSeason is { at, characters, global, regional } from the last
@@ -99,9 +100,9 @@ const emptyGuild = {
   regPings: [], streamPings: [], callPings: [], regDmPings: [], startDmPings: [],
   toRole: { id: null, members: [], seeded: false },
   tournaments: {},
-  socials: [], messages: {}, weeklyRecap: null,
+  socials: [], messages: {}, weeklyRecap: null, weeklyUpcoming: null,
   slippi: {}, slippiSkipped: [], slippiWrapped: [],
-  threads: {}, recentPicks: {}, buttons: [], resultPosts: [], callPosts: [], streamPinged: [], regWarned: [], billsPosted: [],
+  threads: {}, recentPicks: {}, buttons: [], resultPosts: [], callPosts: [], streamPinged: [], regWarned: [], billsPosted: [], billsSent: [],
   nextPings: [], nextPosted: [], nextPosts: [],
   matchmaking: {}, matchmakingChannels: {}, matchmakingExpiry: {}, discordEvents: {},
   savedList: { name: null, userIds: [], posts: [] },
@@ -275,7 +276,7 @@ export const state = new Proxy(raw, {
   },
 });
 
-// saves so far, for /status
+// saves so far, for /sama-status
 export let saveCount = 0;
 let backedUpAt = 0;
 // a backup every hour at most, so a corrupt main file falls back to something recent

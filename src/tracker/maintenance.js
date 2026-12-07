@@ -22,7 +22,7 @@ import { postMatchCalls, followCalls } from './calls.js';
 import { postNextOpponents, followNextOpponents } from './next.js';
 import { clearFinishedButtons } from './buttons.js';
 import { postRegReminders, postDmReminders } from './reminders.js';
-import { postWeeklyRecap } from './recap.js';
+import { postWeeklyRecap, postWeeklyUpcoming } from './recap.js';
 import { findSlippiCodes, postRankChanges } from './slippi.js';
 import { postBillsResults } from './bills.js';
 
@@ -230,6 +230,7 @@ function startChecks() {
     [checkRegReminders, TOURNAMENT_CHECK_MINUTES * 60],
     [checkDmReminders, TOURNAMENT_CHECK_MINUTES * 60],
     [checkWeeklyRecap, 60],
+    [checkWeeklyUpcoming, 60],
     [checkSlippiCodes, PROFILE_CHECK_HOURS * HOUR],
     [checkSlippiRanks, SLIPPI_CHECK_MINUTES * 60],
     [checkPrune, PRUNE_CHECK_DAYS * DAY],
@@ -404,12 +405,19 @@ const checkProfiles = queued(() => runScoped(() => updateProfiles()));
 export const checkRegReminders = queued(() => runScoped(() => postRegReminders()));
 export const checkDmReminders = queued(() => runScoped(() => postDmReminders()));
 const checkWeeklyRecap = queued(() => runScoped(() => postWeeklyRecap()));
+const checkWeeklyUpcoming = queued(() => runScoped(() => postWeeklyUpcoming()));
 const checkSlippiCodes = queued(() => runScoped(() => findSlippiCodes()));
 const checkSlippiRanks = queued(() => runScoped(() => postRankChanges()));
 const checkPrune = queued(() => runScoped(() => pruneInactive()));
 const checkDiscordEvents = queued(() => runScoped(() => syncDiscordEvents(currentChannel()?.guild)));
 // discord only, no start.gg, but queued keeps one run at a time like the rest
 const checkMatchmaking = queued(() => runScoped(() => checkMatchmakingExpiry(currentChannel()?.guild)));
+
+// /t-o auto-posts bills:True looks right away, so a final from the last few hours goes out now instead of at the
+// next daily check. only once the loop is running, which tests and a stopping bot skip
+export function checkBillsNow() {
+  if (billsTimeout && !stopping) loopBills();
+}
 
 // Bills runs on its own loop since game day polls tighter than the baseline. each server's results say when
 // to look next, and the soonest wins. stopping skips the next round, so a shutdown doesn't leave a timer running

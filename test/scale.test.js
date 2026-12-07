@@ -79,7 +79,7 @@ test('untracked tournaments a month past their end are forgotten, tracked ones s
   assert.equal(tracker.shouldForgetTournament({ ...old, startAt: now - 10 * 86400, endAt: now - 86400 }, now), false);
 });
 
-test('/status names the deployed version like the bot update post, never the state size', async () => {
+test('/sama-status names the deployed version like the bot update post, never the state size', async () => {
   state.players = {};
   state.tournaments = {};
   const kept = state.deploy;
@@ -88,7 +88,7 @@ test('/status names the deployed version like the bot update post, never the sta
   process.env.RAILWAY_DEPLOYMENT_ID = 'd9';
   let reply;
   await handleCommand({
-    commandName: 'status',
+    commandName: 'sama-status',
     options: { getSubcommandGroup: () => null, getSubcommand: () => null },
     client: { user: { displayAvatarURL: () => 'https://example.com/a.png' } },
     reply: async (result) => { reply = result; },

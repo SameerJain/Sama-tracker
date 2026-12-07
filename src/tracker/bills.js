@@ -17,8 +17,14 @@ export function billsDelay(nextDate, now = secondsNow()) {
   return opensIn > 0 ? Math.min(daily, opensIn) : BILLS_GAMEDAY_MINUTES * 60 * 1000;
 }
 
+// a final skipped while the switch was off still goes out if it's turned on within this long of kickoff, so
+// turning it on after a game posts that game. anything older stays skipped
+export const BILLS_RECENT_HOURS = 12;
+
 // Bills finals, one request for the schedule and one per new final for quarters
-// and yards. off by default, and anything final while it was off stays skipped.
+// and yards. off by default, and anything final while it was off stays skipped, unless it kicked off
+// within BILLS_RECENT_HOURS of turning it on. billsPosted are the finals already dealt with, posted or
+// skipped, and billsSent the ones that went out.
 // returns when to check again so the loop stays daily except near kickoff. a failed check tries again
 // in 15 minutes, since without the schedule it can't tell a game isn't on right now
 export async function postBillsResults(postChannel = currentChannel()) {
@@ -27,8 +33,9 @@ export async function postBillsResults(postChannel = currentChannel()) {
     const { finals, nextDate } = await bills.getScheduleState();
     finals.sort((a, b) => a.date - b.date);
     for (const game of finals) {
-      if (state.billsPosted.includes(game.id)) continue;
-      if (messageEnabled('bills', game.date)) {
+      const recent = game.date >= checkedAt - BILLS_RECENT_HOURS * HOUR;
+      if (state.billsPosted.includes(game.id) && !(recent && !state.billsSent.includes(game.id))) continue;
+      if (messageEnabled('bills', game.date + BILLS_RECENT_HOURS * HOUR)) {
         let details = null;
         try {
           details = await bills.getDetails(game.id);
@@ -36,11 +43,13 @@ export async function postBillsResults(postChannel = currentChannel()) {
           console.error(`bills details for ${game.id} failed:`, err.message);
         }
         await postChannel.send({ embeds: embeds.withImage([embeds.billsFinal(game, details)]), allowedMentions: { parse: [] } });
+        state.billsSent.push(game.id);
       }
-      state.billsPosted.push(game.id);
+      if (!state.billsPosted.includes(game.id)) state.billsPosted.push(game.id);
       save();
     }
     state.billsPosted = state.billsPosted.slice(-50);
+    state.billsSent = state.billsSent.slice(-50);
     health.billsCheck = checkedAt;
     health.billsError = null;
     save();

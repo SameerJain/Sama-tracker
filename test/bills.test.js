@@ -75,7 +75,7 @@ function channel() {
 beforeEach(() => {
   scheduled = [];
   detailsFail = false;
-  Object.assign(state, { messages: {}, billsPosted: [] });
+  Object.assign(state, { messages: {}, billsPosted: [], billsSent: [] });
   health.billsError = null;
 });
 
@@ -146,11 +146,29 @@ test('finals while the switch is off stay skipped after it turns back on', async
   assert.equal(posts.sent.length, 0);
   assert.deepEqual(state.billsPosted, ['1']);
 
-  state.messages = { bills: true, enabledAt: { bills: unix + 60 } };
+  // turned on more than 12 hours after kickoff
+  state.messages = { bills: true, enabledAt: { bills: unix + 13 * 3600 } };
   scheduled = [event({ id: '2' })];
   await postBillsResults(posts);
   assert.equal(posts.sent.length, 0, 'came due while off');
   assert.deepEqual(state.billsPosted, ['1', '2']);
+});
+
+test('a final skipped while the switch was off still posts once, when it\'s turned on within 12 hours of kickoff', async () => {
+  const kickoff = new Date(Date.now() - 4 * 3600 * 1000).toISOString();
+  scheduled = [{ ...event({ id: '7' }), date: kickoff }];
+  state.messages = { bills: false };
+  const posts = channel();
+  await postBillsResults(posts);
+  assert.equal(posts.sent.length, 0);
+  assert.deepEqual(state.billsPosted, ['7']);
+
+  state.messages = { bills: true, enabledAt: { bills: Math.floor(Date.now() / 1000) } };
+  await postBillsResults(posts);
+  assert.equal(posts.sent.length, 1);
+  assert.deepEqual(state.billsSent, ['7']);
+  await postBillsResults(posts);
+  assert.equal(posts.sent.length, 1, 'only once');
 });
 
 test('bills finals start off server-wide', () => {

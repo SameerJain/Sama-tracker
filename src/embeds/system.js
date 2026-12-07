@@ -178,6 +178,14 @@ export function status(info) {
     if (info.slippiError) slippiCheck += t`, last try failed (${escapeMarkdown(info.slippiError)})`;
     lines.push(t`**Slippi ranks checked:** ${slippiCheck} · ${count(info.slippi, 'player')} on the watchlist`);
   }
+  // a missing Bills final is either the switch or ESPN, and this says which
+  if (info.billsOn) {
+    let billsCheck = ago(info.billsCheck);
+    if (info.billsError) billsCheck += t`, last try failed (${escapeMarkdown(info.billsError)})`;
+    lines.push(t`**Bills finals checked:** ${billsCheck}`);
+  } else {
+    lines.push(t('**Bills finals:** off. `/t-o auto-posts bills:True` turns them on'));
+  }
   if (info.threadError) lines.push(t`**Threads:** last post went in the channel (${escapeMarkdown(info.threadError)})`);
   if (info.queued) lines.push(t`**Waiting on start.gg:** ${count(info.queued, 'request')}`);
   if (info.startggDownSince) lines.push(t`**start.gg:** not answering since <t:${info.startggDownSince}:R>. Commands that need it say so right away until it's back`);
@@ -282,7 +290,7 @@ function shortHelp() {
     '',
     t('**More**'),
     t('`/slippi leaderboard` netplay ranks · `/matchmaking role game:` get game pings · `/matchmaking search game:` find games'),
-    t('`/data` the MNSB and UB Smash data pages · `/t-o auto-posts` what posts here · `/status` uptime and last checks'),
+    t('`/data` the MNSB and UB Smash data pages · `/t-o auto-posts` what posts here · `/sama-status` uptime and last checks'),
     t('-# `/socials` saved links · `/profile` start.gg profiles · `/view_pfp` my picture · `/samai` ask sam.ai · `/64` `/melee` `/brawl` `/sm4sh` `/ult` `/pplus` `/go-bills` for fun'),
   ];
   return [baseEmbed(colors.brand).setTitle(t('Sama-tracker')).setDescription(lines.join('\n'))];
@@ -297,7 +305,7 @@ export function help(verbose = false) {
     [
       t('**General**'),
       t('`/help` this list'),
-      t('`/status` uptime, when the latest version was deployed, the last start.gg and Slippi checks, and whether start.gg is down'),
+      t('`/sama-status` uptime, when the latest version was deployed, the last start.gg and Slippi checks, and whether start.gg is down'),
       t('`/profile` someone\'s start.gg profile. They need `/track add` or `/link` with their profile link first. `user:` picks a server member, `player:` a tracked or linked player'),
       t('`/data` links to the MNSB and UB Smash data pages: every tournament\'s attendance, winners, who came to the most nights and characters'),
       t('`/socials` saved streams and social links'),
@@ -426,6 +434,7 @@ export function help(verbose = false) {
       t('**Slippi ranks.** Watchlist changes, checked every 10 minutes. Tracked players can be discovered from connect codes entered on start.gg. When a season ends, a wrap-up with the final ranks, biggest climbers and most played characters'),
       t('**Bills finals.** The final score with the other team\'s logo, green for a win and red for a loss, checked daily and every 5 minutes on game day. Off unless `/t-o auto-posts bills` turns it on'),
       t('**Weekly recap.** Tracked players with a non-DQ singles set that week. Sunday 9 pm ET unless `/t-o auto-posts` changes it'),
+      t('**Upcoming this week.** The tournaments tracked players registered for, until the next one. Its own switch, `upcoming`, and its own `upcoming_day` and `upcoming_time`, Sunday 9 pm ET by default'),
       t('**Bot updates.** Once per new version in every server\'s bot channel, with when it deployed and the commit message. A missed one retries every minute, including after channel setup or a restart. `/t-o auto-posts updates:False` turns them off'),
       t('**Back online.** After the bot was off 10 minutes or more, for how long and that commands sent then need sending again. While start.gg is down, commands say so right away and the bot\'s status shows it'),
     ],

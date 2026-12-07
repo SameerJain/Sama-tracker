@@ -239,7 +239,7 @@ test('a code change keeps the same watchlist entry, and the slippi switch skips 
   assert.equal(state.slippi.d.code, 'NEW#9');
 });
 
-test('a slippi outage keeps the watchlist as it was and shows on /status', async (t) => {
+test('a slippi outage keeps the watchlist as it was and shows on /sama-status', async (t) => {
   watching('e', 'EEE#5', 'Gold 1', 1450);
   t.mock.method(globalThis, 'fetch', async () => ({ ok: true, status: 200, json: async () => { throw new SyntaxError('Unexpected token <'); } }));
   await postRankChanges(channel());

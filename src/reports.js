@@ -2,6 +2,8 @@ import { singles } from './startgg.js';
 
 const DAY = 86400;
 export const DEFAULT_RECAP_SCHEDULE = { recapDay: 0, recapTime: '21:00', timezone: 'America/New_York' };
+// Upcoming this week goes out on its own schedule, in the same timezone. by default when the recap does, like it used to
+export const DEFAULT_UPCOMING_SCHEDULE = { upcomingDay: 0, upcomingTime: '21:00' };
 
 // since counts and until doesn't, so a set right on the line lands in one period, not both
 export function periodSummary(player, sets, events, since, until) {

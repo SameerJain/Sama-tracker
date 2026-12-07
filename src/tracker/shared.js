@@ -93,7 +93,7 @@ export function secondsNow() {
   return Math.floor(Date.now() / 1000);
 }
 
-// for /status
+// for /sama-status
 export const health = {
   startedAt: secondsNow(), downSince: null, skippedBefore: null, setCheck: null, setError: null, tournamentCheck: null, slippiCheck: null, slippiError: null, threadError: null,
   billsCheck: null, billsError: null,

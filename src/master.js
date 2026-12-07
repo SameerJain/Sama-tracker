@@ -78,6 +78,7 @@ const FEATURES = [
   { label: 'Tournament starting', posts: ['starting'] },
   { label: 'Placements and top 8s', posts: ['placements', 'top8'] },
   { label: 'Weekly crew recap', posts: ['recap'] },
+  { label: 'Upcoming this week', posts: ['upcoming'] },
   { label: 'Bills', group: 'bills', posts: ['bills'] },
   { label: 'Bot updates', posts: ['updates'] },
 ];
@@ -85,7 +86,7 @@ const FEATURES = [
 // how the page groups the commands, by how their names start. a new command left out of here shows under Other,
 // which the test fails on
 const AREAS = [
-  ['Setup', ['t-o auto-posts', 't-o feature-select', 't-o role', 't-o cleanup', 'status', 'help', 'data', 'socials', 't-o socials']],
+  ['Setup', ['t-o auto-posts', 't-o feature-select', 't-o role', 't-o cleanup', 'sama-status', 'help', 'data', 'socials', 't-o socials']],
   ['Players', ['track', 't-o list', 'link', 'unlink', 'get-roles']],
   ['Tournaments', ['t-o tournament', 'upcoming', 'bracket', 'stream_link', 'who-registered', 'registration-warn']],
   ['Stats', ['profile', 'stats', 'recent', 'run', 'progress', 'h2h', 'predict', 'scout', 'doubles', 'characters']],
