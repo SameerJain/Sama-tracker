@@ -84,7 +84,7 @@ async function configureSettings(interaction) {
   if (autoTrackNames !== null) {
     const names = /^\s*(none|off)\s*$/i.test(autoTrackNames) ? [] : [...new Set(autoTrackNames.split(',').map((name) => name.trim()).filter(Boolean))];
     if (names.length > MAX_AUTO_TRACK_NAMES || names.some((name) => name.length > MAX_AUTO_TRACK_NAME_LENGTH)) {
-      return fail(t`Auto-track takes up to ${MAX_AUTO_TRACK_NAMES} names of up to ${MAX_AUTO_TRACK_NAME_LENGTH} characters, comma-separated, like JBROC, Monday Night.`);
+      return fail(t`Auto-track takes up to ${MAX_AUTO_TRACK_NAMES} names of up to ${MAX_AUTO_TRACK_NAME_LENGTH} characters, comma-separated, like MNSB, Monday Night.`);
     }
     changes.autoTrackNames = names;
   }
