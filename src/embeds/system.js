@@ -381,7 +381,7 @@ export function help(verbose = false) {
       t('**Tournaments**'),
       // opt-out off: t('`/t-o tournament add` track a tournament. What it posts follows `/t-o auto-posts`, and `registration:` sets reg reminders and 1-hour DMs for it alone. `schedule:` sets custom reminder times, `add_event:on` also makes a Discord event'),
       t('`/t-o tournament add` track a tournament, so every set in it posts, whoever plays. What else it posts follows `/t-o auto-posts`. `add_event:on` also makes a Discord event'),
-      t('`/t-o auto-posts auto_track:` tracks tournaments on their own whose name has a word you list, like `JBROC, MNSB`, and `auto_track_players:` once that many tracked players register, any number up to 20. Never ones with 128+ entrants'),
+      t('`/t-o auto-posts auto_track:` tracks tournaments on their own whose name has a word you list, like `MNSB`, and `auto_track_players:` once that many tracked players register, any number up to 20. Never ones with 128+ entrants'),
       t('`/t-o tournament remove` stop tracking one. Asks first, then Undo puts it back for a minute'),
       // opt-out off: t('`/t-o tournament posts` one tracked tournament\'s sets, streams, calls, next opponents, top 8s and registration on or off. `default` follows `/t-o auto-posts` again. `schedule:` changes the reminder times, `schedule:default` goes back to the usual four'),
       t('`/who-registered` who here is registered, by name so nobody gets pinged. `by_event:True` groups it by event'),

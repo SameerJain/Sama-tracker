@@ -128,7 +128,7 @@ const SETTINGS_OPTIONS = [
     min_value: MIN_STARTING_MAX, max_value: MAX_STARTING_MAX,
   },
   {
-    type: Option.String, name: 'auto_track', description: 'Track tournaments on their own whose name has one of these, like JBROC, MNSB. none clears',
+    type: Option.String, name: 'auto_track', description: 'Track tournaments on their own whose name has one of these, like MNSB. none clears',
     max_length: 400,
   },
   {
