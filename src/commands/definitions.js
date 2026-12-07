@@ -136,11 +136,6 @@ const SETTINGS_OPTIONS = [
     min_value: 0, max_value: MAX_AUTO_TRACK_PLAYERS,
   },
   { type: Option.Integer, name: 'event_length', description: 'Discord event hours when start.gg has no end time, 2 to 12', min_value: 2, max_value: 12 },
-  { type: Option.Integer, name: 'day', description: 'Weekly recap day', choices: WEEKDAYS.map((name, value) => ({ name, value })) },
-  { type: Option.String, name: 'time', description: 'Weekly recap time in 24-hour HH:MM, like 21:00' },
-  { type: Option.Integer, name: 'upcoming_day', description: 'Upcoming this week day', choices: WEEKDAYS.map((name, value) => ({ name, value })) },
-  { type: Option.String, name: 'upcoming_time', description: 'Upcoming this week time in 24-hour HH:MM, like 12:00' },
-  { type: Option.String, name: 'timezone', description: 'Timezone for the weekly recap and upcoming posts, like America/New_York', autocomplete: true },
   {
     type: Option.String, name: 'language', description: 'English or Spanish for this server',
     choices: [{ name: 'English', value: 'en' }, { name: 'Español', value: 'es' }],
@@ -149,6 +144,15 @@ const SETTINGS_OPTIONS = [
     type: Option.Channel, name: 'channel', description: 'The server channel for bot replies and automatic posts, except matchmaking',
     channel_types: [ChannelType.GuildText, ChannelType.GuildAnnouncement],
   },
+];
+
+// kept separate from /t-o auto-posts so neither subcommand crosses discord's 25-option limit
+const SCHEDULE_OPTIONS = [
+  { type: Option.Integer, name: 'day', description: 'Weekly recap day', choices: WEEKDAYS.map((name, value) => ({ name, value })) },
+  { type: Option.String, name: 'time', description: 'Weekly recap time in 24-hour HH:MM, like 21:00' },
+  { type: Option.Integer, name: 'upcoming_day', description: 'Upcoming this week day', choices: WEEKDAYS.map((name, value) => ({ name, value })) },
+  { type: Option.String, name: 'upcoming_time', description: 'Upcoming this week time in 24-hour HH:MM, like 12:00' },
+  { type: Option.String, name: 'timezone', description: 'Timezone for the weekly recap and upcoming posts, like America/New_York', autocomplete: true },
 ];
 
 const commands = [
@@ -282,6 +286,12 @@ const commands = [
         name: 'auto-posts',
         description: 'What posts on its own: each kind on or off, threads, auto-track, posts channel, language. TOs only',
         options: SETTINGS_OPTIONS,
+      },
+      {
+        type: Option.Subcommand,
+        name: 'schedule',
+        description: 'Day, time and timezone for the weekly recap and Upcoming this week. TOs only',
+        options: SCHEDULE_OPTIONS,
       },
       {
         type: Option.Subcommand,

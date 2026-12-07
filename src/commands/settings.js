@@ -44,24 +44,6 @@ async function configureSettings(interaction) {
   }
   const setColors = interaction.options.getBoolean('set_colors');
   if (setColors !== null) changes.setColors = setColors;
-  const day = interaction.options.getInteger('day');
-  if (day !== null) changes.recapDay = day;
-  const upcomingDay = interaction.options.getInteger('upcoming_day');
-  if (upcomingDay !== null) changes.upcomingDay = upcomingDay;
-  for (const [option, key] of [['time', 'recapTime'], ['upcoming_time', 'upcomingTime']]) {
-    const time = interaction.options.getString(option)?.trim();
-    if (time === undefined) continue;
-    if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) return fail(t('Use a 24-hour time in HH:MM format, like 09:00 or 21:30.'));
-    changes[key] = time;
-  }
-  const timezone = interaction.options.getString('timezone')?.trim();
-  if (timezone !== undefined) {
-    try {
-      changes.timezone = new Intl.DateTimeFormat('en-US', { timeZone: timezone }).resolvedOptions().timeZone;
-    } catch {
-      return fail(t('Unknown timezone. Use one like America/New_York, America/Los_Angeles, Europe/London or UTC.'));
-    }
-  }
   const threads = interaction.options.getString('threads');
   if (threads !== null) changes.threads = threads;
   const eventLength = interaction.options.getInteger('event_length');
@@ -141,6 +123,46 @@ async function configureSettings(interaction) {
   const tracked = applySettings(asked);
   await replyInParts(interaction, [...settingsLines(), ...tracked, ...channelLines], { ephemeral: true });
   await registerLanguage(interaction.guild, pickedLanguage);
+}
+
+// /t-o schedule: day, time and timezone for the weekly recap and Upcoming this week
+function scheduleLines() {
+  const settings = messageSettings();
+  const onOff = (on) => (on ? t('on') : t('off'));
+  return [
+    t('**Weekly recap**'),
+    t`**Posts:** ${onOff(settings.recap)} · **Day and time:** ${t(WEEKDAYS[settings.recapDay])} ${settings.recapTime} ${zoneLabel(settings.timezone)}`,
+    '', t('**Upcoming this week**'),
+    t`**Posts:** ${onOff(settings.upcoming)} · **Day and time:** ${t(WEEKDAYS[settings.upcomingDay])} ${settings.upcomingTime} ${zoneLabel(settings.timezone)}`,
+    t('-# Schedule changes apply to the next recap and Upcoming this week. `/t-o auto-posts` turns each post on or off.'),
+  ];
+}
+
+async function configureSchedule(interaction) {
+  const fail = (content) => replyEphemeral(interaction, content);
+  const changes = {};
+  const day = interaction.options.getInteger('day');
+  if (day !== null) changes.recapDay = day;
+  const upcomingDay = interaction.options.getInteger('upcoming_day');
+  if (upcomingDay !== null) changes.upcomingDay = upcomingDay;
+  for (const [option, key] of [['time', 'recapTime'], ['upcoming_time', 'upcomingTime']]) {
+    const time = interaction.options.getString(option)?.trim();
+    if (time === undefined) continue;
+    if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) return fail(t('Use a 24-hour time in HH:MM format, like 09:00 or 21:30.'));
+    changes[key] = time;
+  }
+  const timezone = interaction.options.getString('timezone')?.trim();
+  if (timezone !== undefined) {
+    try {
+      changes.timezone = new Intl.DateTimeFormat('en-US', { timeZone: timezone }).resolvedOptions().timeZone;
+    } catch {
+      return fail(t('Unknown timezone. Use one like America/New_York, America/Los_Angeles, Europe/London or UTC.'));
+    }
+  }
+  if (!Object.keys(changes).length) return replyEphemeral(interaction, scheduleLines().join('\n'));
+  if (!isTO(interaction)) return notTO(interaction, t('change server settings'));
+  applySettings({ changes });
+  return replyEphemeral(interaction, scheduleLines().join('\n'));
 }
 
 // turning off this many kinds of post in one go asks first. one at a time is the usual change, and a misclick that
@@ -750,5 +772,5 @@ function pinNote(postChannel, me) {
   return has && !has.has(PermissionFlagsBits.PinMessages) ? [t('-# Without Pin Messages there, thread cards don\'t get pinned.')] : [];
 }
 
-export { configureSettings, commandGroups, timezoneChoices, socialsAdd, socialsRemove, notify };
+export { configureSettings, configureSchedule, commandGroups, timezoneChoices, socialsAdd, socialsRemove, notify };
 // opt-out off: trackPosts goes back in the exports

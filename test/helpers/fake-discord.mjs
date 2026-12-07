@@ -59,7 +59,13 @@ function fakeGuild(spec = {}) {
 }
 
 function commandManager(fails) {
-  return { set: async (list) => { if (fails) throw failure(fails); say('registered', list.length); } };
+  let left = fails?.once ? 1 : Infinity;
+  return {
+    set: async (list) => {
+      if (fails && left-- > 0) throw failure(fails);
+      say('registered', list.length);
+    },
+  };
 }
 
 // a slash command, button or autocomplete as discord would hand it over. each answer gets printed for the test

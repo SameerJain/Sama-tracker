@@ -162,6 +162,13 @@ test('a multi-server start with no servers yet says to invite it, and still goes
   assert.match(out, /FAKE registered \d+/);
 });
 
+test('a rejected /go-bills DM registration logs a warning and falls back to server-only commands', (t) => {
+  const { status, out, err } = runBot(t, MULTI, { register: { once: true, message: 'User Install disabled' } });
+  assert.equal(status, 0, err);
+  assert.match(err, /couldn't register \/go-bills for DMs and group chats/);
+  assert.match(out, /FAKE registered \d+/);
+});
+
 test('a multi-server start goes through each server\'s channel, skipping what it can\'t use', async (t) => {
   const { writeFileSync } = await import('node:fs');
   const dir = mkdtempSync(join(tmpdir(), 'sama-bot-multi-'));

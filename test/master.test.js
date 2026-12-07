@@ -140,12 +140,13 @@ test('the snapshot names the server and offers its text channels, its roles and 
 });
 
 test('commands run the bot\'s own handlers as the owner, so they do what discord does, reminders and all', async () => {
-  let out = await command('t-o auto-posts', { sets: false, day: 5, time: '20:00', channel: TEXT, unknown: 'ignored' });
-  assert.match(text(out), /Friday 20:00/);
+  let out = await command('t-o auto-posts', { sets: false, channel: TEXT, unknown: 'ignored' });
   assert.match(text(out), new RegExp(`Automatic posts go in <#${TEXT}>`));
   assert.equal(state.messages.sets, false);
   assert.equal(state.channelId, TEXT);
   assert.equal(master.masterSnapshot().channelId, TEXT);
+  out = await command('t-o schedule', { day: 5, time: '20:00' });
+  assert.match(text(out), /Friday 20:00/);
 
   out = await command('track add', { profile: 'https://start.gg/user/crew' });
   assert.equal(state.players[1].tag, 'Crew');
@@ -237,7 +238,7 @@ test('autocomplete answers with the bot\'s own choices', async () => {
   // opt-out off: this asked track posts, which is gone for now
   let out = await master.masterAction(null, 'autocomplete', { name: 'track remove', option: 'player', value: 'cr' });
   assert.ok(out.choices.some((choice) => choice.value === '1'));
-  out = await master.masterAction(null, 'autocomplete', { name: 't-o auto-posts', option: 'timezone', value: 'New_Y' });
+  out = await master.masterAction(null, 'autocomplete', { name: 't-o schedule', option: 'timezone', value: 'New_Y' });
   assert.ok(out.choices.some((choice) => choice.value === 'America/New_York'));
   assert.equal((await master.masterAction(null, 'autocomplete', { name: 'nope' })).error, 'unknown command');
 });
@@ -493,7 +494,8 @@ test('the page loads the server, lists what it tracks and runs commands from its
   assert.match(settingsForm, new RegExp(`<option value="${TEXT}">#bot<\/option>`));
   assert.doesNotMatch(settingsForm, new RegExp(VOICE));
   assert.match(settingsForm, /type="number"/);
-  assert.match(settingsForm, /list="ac-timezone"/);
+  $('nav').querySelector('[data-open="t-o schedule"]').click();
+  assert.match($('opts').innerHTML, /list="ac-timezone"/);
   $('nav').querySelector('[data-open="t-o role set"]').click();
   assert.match($('opts').innerHTML, new RegExp(`<option value="${TO_ROLE}">@TO<\/option>`));
   $('nav').querySelector('[data-open="samai"]').click();
@@ -517,10 +519,10 @@ test('the page loads the server, lists what it tracks and runs commands from its
   $('opts').querySelector('[data-opt="event_length"]').dispatch('input');
   $('opts').querySelector('[data-opt="bills"]').value = 'true';
   $('opts').querySelector('[data-opt="event_length"]').value = '6';
-  $('opts').querySelector('[data-opt="time"]').value = '19:30';
+  $('opts').querySelector('[data-opt="auto_track"]').value = 'MNSB';
   $('run').onclick();
   await until(() => $('msg').textContent === 'Ran /t-o auto-posts. Its answer is in Answers.');
-  assert.deepEqual(sent.find((body) => body?.params?.name === 't-o auto-posts').params.values, { bills: true, event_length: 6, time: '19:30' });
+  assert.deepEqual(sent.find((body) => body?.params?.name === 't-o auto-posts').params.values, { bills: true, event_length: 6, auto_track: 'MNSB' });
   assert.equal(state.messages.bills, true);
   assert.match($('out').innerHTML, /<b>Automatic posts<\/b>/);
 

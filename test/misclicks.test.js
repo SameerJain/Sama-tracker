@@ -454,11 +454,11 @@ test('/t-o auto-posts asks before turning off two or more kinds of post, and one
   assert.deepEqual(state.messages, {});
 
   // confirmed, the rest of the same command goes through with it
-  const again = await settings({ sets: false, streams: false, calls: false, time: '20:00' });
+  const again = await settings({ sets: false, streams: false, calls: false, event_length: 6 });
   const done = (await press(again, 'Turn them off')).calls[0][1];
   assert.equal(done.content, 'Turned off **Set results**, **Stream alerts**, and **Match calls**.\n-# `/t-o auto-posts` with no options shows every setting.');
   assert.deepEqual(done.components, []);
-  assert.deepEqual([state.messages.sets, state.messages.streams, state.messages.calls, state.messages.recapTime], [false, false, false, '20:00']);
+  assert.deepEqual([state.messages.sets, state.messages.streams, state.messages.calls, state.messages.eventLength], [false, false, false, 6]);
   // a second press of the same button has nothing left to do
   assert.match((await press(again, 'Turn them off')).calls[0][1].content, /doesn't work anymore/);
 

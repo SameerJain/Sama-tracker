@@ -99,6 +99,8 @@ export default {
   'Also untrack players with no Discord connected on start.gg': 'También deja de seguir a quien no tenga Discord conectado en start.gg',
   'What posts on its own: each kind on or off, threads, auto-track, posts channel, language. TOs only':
     'Lo que se publica solo: cada tipo sí o no, hilos, seguimiento automático, canal e idioma. Solo TOs',
+  'Day, time and timezone for the weekly recap and Upcoming this week. TOs only':
+    'Día, hora y zona horaria del resumen semanal y Próximos esta semana. Solo TOs',
   'Your pings for calls, next opponents, streams, reg reminders and 1-hour DMs. TOs can set anyone\'s': 'Pings de llamados, próximo rival, streams, inscripción y DMs 1 hora antes. Los TOs, los de quien sea',
   'Server member. Leave out for yourself. Someone else needs a TO': 'Miembro del servidor. Vacío para ti. Para otra persona hace falta un TO',
   'Tracked player or all, leave out for yourself. Someone else needs a TO': 'Jugador seguido o all, vacío para ti. Para otra persona hace falta un TO',
