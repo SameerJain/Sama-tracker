@@ -9,7 +9,7 @@ const directory = mkdtempSync(join(tmpdir(), 'sama-outage-'));
 process.env.STATE_DIR = directory;
 // the fun posts would call Claude on import
 delete process.env.ANTHROPIC_API_KEY;
-const { writeHeartbeat, readHeartbeat } = await import('../src/store.js');
+const { writeHeartbeat, readHeartbeat, state } = await import('../src/store.js');
 const tracker = await import('../src/tracker.js');
 const embeds = await import('../src/embeds/index.js');
 after(() => rmSync(directory, { recursive: true, force: true }));
@@ -64,6 +64,26 @@ test('a new version after an outage says both on one card, and an outage alone g
 
   // a failed send logs instead of throwing
   await tracker.postStartNotice({ outage }, { send: async () => { throw new Error('down'); } });
+});
+
+test('/t-o auto-posts updates:False skips the bot update card, keeps the back online one, and never posts it late', async () => {
+  state.messages = { ...state.messages, updates: false };
+  const outage = { from: now - 5 * HOUR, to: now };
+  const off = channel();
+  await tracker.postStartNotice({ deploy: { id: 'd10', at: now, message: 'Quiet' } }, off);
+  assert.equal(off.sent.length, 0);
+  const down = channel();
+  await tracker.postStartNotice({ deploy: { id: 'd11', at: now, message: 'Quiet again' }, outage }, down);
+  assert.equal(down.sent.length, 1);
+  assert.equal(down.sent[0].embeds[0].data.title, 'Back online');
+
+  // turned back on, the versions that went out while it was off stay unannounced
+  state.messages = { ...state.messages, updates: true };
+  const later = channel();
+  await tracker.postStartNotice({ deploy: { id: 'd11', at: now, message: 'Quiet again' } }, later);
+  assert.equal(later.sent.length, 0);
+  await tracker.postStartNotice({ deploy: { id: 'd12', at: now, message: 'Loud' } }, later);
+  assert.equal(later.sent[0].embeds[0].data.title, 'Bot updated');
 });
 
 test('the bot\'s discord status says when start.gg is down, and changes only when that does', () => {

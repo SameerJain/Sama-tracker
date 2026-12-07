@@ -15,6 +15,31 @@ import { masterScript } from './master-page.js';
 // sent as Authorization: Bearer, checked on every API call. the page itself holds no data.
 export const masterKey = (env = process.env) => env.MASTER_KEY ?? env.ADMIN_SECRET ?? '';
 
+// wrong passwords per caller, so the public port can't be used to guess MASTER_KEY. railway's edge sets x-real-ip
+// to the caller's address and replaces any copy they send. 10 misses in 15 minutes locks that address out until
+// the oldest one ages out, the right password included, so guessing stays slow either way
+const MISS_LIMIT = 10;
+const MISS_WINDOW_MS = 15 * 60 * 1000;
+// past this many addresses the oldest go, so made-up addresses off railway can't grow memory
+const MISS_ADDRESSES = 5000;
+const misses = new Map();
+const callerOf = (req) => String(req.headers?.['x-real-ip'] ?? req.socket?.remoteAddress ?? 'unknown');
+
+// ms until this caller can try again, or 0
+export function lockedFor(caller, now = Date.now()) {
+  const recent = (misses.get(caller) ?? []).filter((at) => at > now - MISS_WINDOW_MS);
+  if (recent.length) misses.set(caller, recent);
+  else misses.delete(caller);
+  return recent.length >= MISS_LIMIT ? recent[0] + MISS_WINDOW_MS - now : 0;
+}
+
+function noteMiss(caller, now = Date.now()) {
+  misses.set(caller, [...(misses.get(caller) ?? []), now]);
+  while (misses.size > MISS_ADDRESSES) misses.delete(misses.keys().next().value);
+}
+
+export const forgetMisses = () => misses.clear();
+
 export function masterAuthorized(req, env = process.env) {
   const key = masterKey(env);
   if (!key) return false;
@@ -54,6 +79,7 @@ const FEATURES = [
   { label: 'Placements and top 8s', posts: ['placements', 'top8'] },
   { label: 'Weekly crew recap', posts: ['recap'] },
   { label: 'Bills', group: 'bills', posts: ['bills'] },
+  { label: 'Bot updates', posts: ['updates'] },
 ];
 
 // how the page groups the commands, by how their names start. a new command left out of here shows under Other,
@@ -427,6 +453,11 @@ async function checkAction(name) {
   return { ok: true };
 }
 
+// the page's one script. its hash goes in the content security policy, so no other script can run on the page,
+// even one slipped into its html
+const PAGE_SCRIPT = `(${masterScript})(document, window);`;
+const SCRIPT_HASH = crypto.createHash('sha256').update(PAGE_SCRIPT).digest('base64');
+
 // tiny single-page UI. no build step, no deps: password in, Bearer out, like sam.ai/admin. the script is
 // masterScript from master-page.js, put in with toString so the test runs the same code
 export const MASTER_PAGE = `<!doctype html>
@@ -513,12 +544,18 @@ button:disabled{opacity:.5;cursor:default}
 .card img.big{display:block;max-width:100%;max-height:360px;margin-top:6px}
 .card .field{display:block;margin-top:6px}
 small.tiny{color:var(--mute)}
-@media (pointer:coarse){input,select{font-size:16px}}
+@media (pointer:coarse){input,select{font-size:16px}button,a.button,input,select{min-height:44px}#nav .item{padding:10px}}
+.menu{display:none}
+@media (max-width:800px){.menu{display:inline-block}#nav{display:none;max-height:none}#layout.menu-open #nav{display:block}}
+@media (max-width:640px){.brand span,.server span{display:none}.bar{gap:8px;padding:8px 14px}td:empty{display:none}td:first-child{font-weight:600}td:first-child::before{display:none!important}dl{grid-template-columns:minmax(0,1fr);gap:2px 0}dt{margin-top:10px}
+.scroll{overflow:visible}table,tbody,tr,td{display:block;width:100%}tr.head{display:none}tr{border-bottom:1px solid var(--line);padding:10px 0}
+td{border:0;padding:3px 0}td[data-label]::before{content:attr(data-label);display:block;font-size:12px;font-weight:600;color:var(--mute)}#view{padding:16px 14px 32px}#answers{padding:16px 14px 32px}}
 </style>
 </head><body>
-<header><div class="bar"><div class="brand">Sama-tracker <span>control panel</span></div>
-<label id="server" class="server" hidden>Server <select id="guild"></select></label>
-<div id="signin" class="signin"><input id="pw" type="password" autocomplete="current-password" placeholder="Master password" aria-label="Master password"><button id="load" class="primary">Open</button></div></div></header>
+<header><div class="bar"><button id="menu" class="menu" aria-expanded="false" aria-controls="nav" hidden>Commands</button><div class="brand">Sama-tracker <span>control panel</span></div>
+<label id="server" class="server" hidden><span>Server</span> <select id="guild" aria-label="Server"></select></label>
+<div id="signin" class="signin"><input id="pw" type="password" autocomplete="current-password" placeholder="Master password" aria-label="Master password"><button id="load" class="primary">Open</button></div>
+<button id="lock" hidden>Lock</button></div></header>
 <p id="msg" role="status" aria-live="polite"></p>
 <div id="intro" class="intro"><h1>Run the Discord bot from here</h1>
 <p>Every slash command the bot has is on this page, and each one works the way it does in Discord. You're the bot's owner here, so the TO-only commands work too.</p>
@@ -528,7 +565,15 @@ small.tiny{color:var(--mute)}
 <div id="layout" hidden><nav id="nav" aria-label="Commands"></nav><main id="view"></main>
 <aside id="answers" aria-label="Answers"><h2>Answers</h2><p class="hint">What the bot said back, newest at the top. Its buttons work the way they do in Discord.</p><div id="out"></div></aside></div>
 <datalist id="people"></datalist>
-<script>(${masterScript})(document, window);</script></body></html>`;
+<script>${PAGE_SCRIPT}</script></body></html>`;
+
+// a short MASTER_KEY is the weak spot, so the logs say so once
+let warnedShortKey = false;
+function warnShortKey() {
+  if (warnedShortKey || masterKey().length >= 16) return;
+  warnedShortKey = true;
+  console.error('MASTER_KEY is under 16 characters. A longer random one keeps the web view safe from guessing');
+}
 
 // http handler shared with health.js. true when this answered, false for other paths
 export async function handleMaster(req, res) {
@@ -537,22 +582,36 @@ export async function handleMaster(req, res) {
   // uploads shown as data. only the samatracker shell (web/) may frame it
   const pageHeaders = {
     'content-type': 'text/html; charset=utf-8',
-    'content-security-policy': "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src https: data:; connect-src 'self'; frame-ancestors 'self' https://samatracker.vercel.app",
+    'content-security-policy': `default-src 'none'; script-src 'sha256-${SCRIPT_HASH}'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; img-src https: data:; connect-src 'self'; frame-ancestors 'self' https://samatracker.vercel.app`,
     'x-content-type-options': 'nosniff',
+    'referrer-policy': 'no-referrer',
+    'cache-control': 'no-store',
   };
-  const apiHeaders = { 'content-type': 'application/json', 'x-content-type-options': 'nosniff' };
+  // the snapshot is the server's data, so nothing in between keeps a copy
+  const apiHeaders = { 'content-type': 'application/json', 'x-content-type-options': 'nosniff', 'cache-control': 'no-store' };
   if (req.method === 'GET' && path === '/master') {
     res.writeHead(200, pageHeaders);
     res.end(MASTER_PAGE);
     return true;
   }
   if (path === '/api/master/snapshot' || path === '/api/master/action') {
+    const caller = callerOf(req);
+    const wait = lockedFor(caller);
+    if (wait) {
+      const minutes = Math.ceil(wait / 60000);
+      res.writeHead(429, { ...apiHeaders, 'retry-after': String(Math.ceil(wait / 1000)) });
+      res.end(JSON.stringify({ error: `Too many wrong passwords. Try again in ${minutes} minute${minutes === 1 ? '' : 's'}.` }));
+      return true;
+    }
     if (!masterAuthorized(req)) {
       const missing = !masterKey();
+      if (!missing) noteMiss(caller);
       res.writeHead(missing ? 503 : 403, apiHeaders);
       res.end(JSON.stringify({ error: missing ? 'This page stays locked until MASTER_KEY is set on Railway.' : 'forbidden' }));
       return true;
     }
+    misses.delete(caller);
+    warnShortKey();
     try {
       if (req.method === 'GET' && path === '/api/master/snapshot') {
         // params on the query half, not new URL(): //[ throws, and split('guildId=') also matches ?xguildId=

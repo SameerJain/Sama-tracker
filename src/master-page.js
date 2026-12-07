@@ -71,7 +71,9 @@ export function masterScript(doc, win) {
   function message(reply) {
     const picture = (url) => (url?.startsWith('attachment://') ? reply.files?.[url.slice(13)] : url);
     const img = (url, kind) => (picture(url) ? `<img class="${kind}" src="${esc(picture(url))}" alt="">` : '');
-    const cards = (reply.embeds ?? []).map((card) => `<div class="card" style="border-color:#${(card.color ?? 0x00338d).toString(16).padStart(6, '0')}">`
+    // a number only, so nothing but a color can land in the style
+    const color = (card) => ((Number(card.color) || 0x00338d) & 0xffffff).toString(16).padStart(6, '0');
+    const cards = (reply.embeds ?? []).map((card) => `<div class="card" style="border-color:#${color(card)}">`
       + img(card.thumbnail?.url, 'thumb')
       + (card.author?.name ? `<div class="mute">${esc(card.author.name)}</div>` : '')
       + (card.title ? `<b>${link(card.url, md(card.title))}</b>` : '')
@@ -199,8 +201,9 @@ export function masterScript(doc, win) {
   }
 
   const section = (title, about, body) => `<section><h2>${esc(title)}</h2><p class="about">${about}</p>${body}</section>`;
+  // each cell carries its column's name, which a phone shows above it once the rows stack
   const table = (heads, rows, empty) => (rows.length
-    ? `<div class="scroll"><table><tr>${heads.map((head) => `<th>${esc(head)}</th>`).join('')}</tr>${rows.map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join('')}</tr>`).join('')}</table></div>`
+    ? `<div class="scroll"><table><tr class="head">${heads.map((head) => `<th>${esc(head)}</th>`).join('')}</tr>${rows.map((row) => `<tr>${row.map((cell, i) => `<td${heads[i] ? ` data-label="${esc(heads[i])}"` : ''}>${cell}</td>`).join('')}</tr>`).join('')}</table></div>`
     : `<p class="mute">${empty}</p>`);
   const pill = (on) => `<span class="pill ${on ? 'on' : 'off'}">${on ? 'On' : 'Off'}</span>`;
   const mute = (text) => `<span class="mute">${text}</span>`;
@@ -384,11 +387,21 @@ export function masterScript(doc, win) {
     await run('t-o feature-select', { group: input.dataset.groupSwitch, on: input.checked });
   }
 
+  // on a phone the command list folds away behind the Commands button
+  function showMenu(on) {
+    $('layout').classList.toggle('menu-open', on);
+    $('menu').setAttribute('aria-expanded', String(on));
+  }
+
   async function clicked(event) {
     const button = event.target.closest('[data-open],[data-run],[data-fill],[data-check]');
     if (!button) return;
     const { open: page, run: name, fill: form, check, ...values } = button.dataset;
-    if (button.hasAttribute('data-open')) return page ? openCommand(page) : openOverview();
+    if (button.hasAttribute('data-open')) {
+      showMenu(false);
+      win.scrollTo?.(0, 0);
+      return page ? openCommand(page) : openOverview();
+    }
     if (form) return openCommand(form, values);
     if (name) return run(name, typed(name, values));
     say('Checking...');
@@ -416,6 +429,8 @@ export function masterScript(doc, win) {
     $('intro').hidden = true;
     $('server').hidden = false;
     $('layout').hidden = false;
+    $('menu').hidden = false;
+    $('lock').hidden = false;
     $('guild').innerHTML = snap.servers.map((server) => `<option value="${esc(server.id)}"${server.id === snap.current ? ' selected' : ''}>${esc(server.name)}</option>`).join('') || '<option value="">This server</option>';
     $('guild').value = snap.current ?? '';
     people = new Map([
@@ -435,6 +450,12 @@ export function masterScript(doc, win) {
   }
 
   $('load').onclick = () => load();
+  $('menu').onclick = () => showMenu(!$('layout').classList.contains('menu-open'));
+  // forgets the password in this tab, for a shared phone or computer
+  $('lock').onclick = () => {
+    try { win.sessionStorage.removeItem('master_pw'); } catch { /* blocked */ }
+    win.location.reload();
+  };
   $('guild').onchange = () => load();
   $('pw').onkeydown = (event) => { if (event.key === 'Enter') load(); };
   $('nav').onclick = clicked;

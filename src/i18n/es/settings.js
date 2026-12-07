@@ -53,6 +53,7 @@ export default {
   'Weekly crew recap': 'Resumen semanal de la crew',
   'Bills finals':
     'Finales de los Bills',
+  'Bot updates': 'Actualizaciones del bot',
   // THREAD_MODES, same as the /t-o auto-posts choices
   'Off, post in the channel': 'Apagado, se publica en el canal',
   'One thread per tournament': 'Un hilo por torneo',
@@ -238,4 +239,5 @@ export default {
   'Slippi rank changes and the season wrap-up': 'Cambios de rango en Slippi y el cierre de temporada',
   'The crew\'s week in one post, once a week': 'La semana de la crew en un post, una vez por semana',
   'The Bills final score after each game': 'El marcador final de los Bills después de cada partido',
+  'A post when a new version of the bot goes live': 'Un post cuando sale una nueva versión del bot',
 };
