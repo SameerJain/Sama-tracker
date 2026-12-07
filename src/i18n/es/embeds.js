@@ -231,7 +231,7 @@ export default {
     '-# Cada torneo de cada serie: asistencia con el tiempo, las fechas más llenas, ganadores, quién vino a más noches, de Ultimate o Melee, y los personajes reportados en start.gg',
   'Data pages': 'Páginas de datos',
   Socials: 'Redes',
-  'Nothing yet. Add a link with `/socials_edit add`.': 'Nada todavía. Agrega un enlace con `/socials_edit add`.',
+  'Nothing yet. Add a link with `/t-o socials add`.': 'Nada todavía. Agrega un enlace con `/t-o socials add`.',
   'not yet': 'todavía no',
   ', last try failed ({0})': ', el último intento falló ({0})',
   '**Latest version deployed:** <t:{0}:R>': '**Última versión publicada:** <t:{0}:R>',

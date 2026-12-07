@@ -485,7 +485,7 @@ test('/t-o tournament commands go by the TO role once the server has one, and Ma
   for (const options of [{ manager: true, to: false }, { manager: false }]) {
     const refused = interaction('t-o', { tournament: 'local' }, undefined, undefined, { group: 'tournament', subcommand: 'add', ...options });
     await handleCommand(refused);
-    assert.deepEqual(refused.calls, [['reply', { content: 'Only TOs can track tournaments. `/t-o role list` shows who they are.', flags: MessageFlags.Ephemeral, allowedMentions: { parse: [] } }]]);
+    assert.deepEqual(refused.calls, [['reply', { content: 'Only TOs can track tournaments.', flags: MessageFlags.Ephemeral, allowedMentions: { parse: [] } }]]);
   }
   assert.deepEqual(state.tournaments, {});
   // the role's saved, so renaming it in server settings keeps it

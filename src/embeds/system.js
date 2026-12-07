@@ -153,7 +153,7 @@ export function dataPages() {
 
 export function socials(links) {
   const embed = baseEmbed(colors.brand).setTitle(t('Socials'));
-  if (!links.length) return [embed.setDescription(t('Nothing yet. Add a link with `/socials_edit add`.'))];
+  if (!links.length) return [embed.setDescription(t('Nothing yet. Add a link with `/t-o socials add`.'))];
   // a line per name, in the order they were added
   const lines = [...Map.groupBy(links, (link) => link.name)]
     .map(([name, group]) => `**${escapeMarkdown(name)}** · ${group.map((link) => socialLink(link.url)).join(' · ')}`);
@@ -276,7 +276,7 @@ function shortHelp() {
     // opt-out off: t('`/t-o tournament add tournament:` post every set, stream, call and top 8 from it · `/t-o tournament posts` change what one posts'),
     t('`/t-o tournament add tournament:` post every set, stream, call and top 8 from it · `/t-o auto-posts auto_track:` track them on their own'),
     t('`/t-o role add user:` hand out the TO role · `/t-o role set role:` use an existing role'),
-    t('`/t-o features` turn groups of commands on or off, like the fun commands or stat lookups'),
+    t('`/t-o feature-select` turn groups of commands on or off, like the fun commands or stat lookups'),
     t('`/t-o-list add player:` the saved list · `/t-o-list settings` narrow posts to the people on it'),
     t('-# TOs can use `/t-o auto-posts`, track, untrack, change posts and set pings for anyone. Until the server has a TO role, Manage Server counts as one'),
     '',
@@ -301,13 +301,13 @@ export function help(verbose = false) {
       t('`/profile` someone\'s start.gg profile. They need `/track add` or `/link` with their profile link first. `user:` picks a server member, `player:` a tracked or linked player'),
       t('`/data` links to the MNSB and UB Smash data pages: every tournament\'s attendance, winners, who came to the most nights and characters'),
       t('`/socials` saved streams and social links'),
-      t('`/socials_edit` add or remove those links. Manage Server by default'),
+      t('`/t-o socials` add or remove those links. TOs only'),
     ],
     [
       t('**TO settings**'),
       t('`/t-o auto-posts` automatic posts for every tournament, auto-track, threads, set result colors, Discord event length, weekly recap schedule, language and the one bot channel. Turning off two or more posts at once asks first'),
       t('`channel:` picks the one channel for bot replies and automatic posts, with its threads. Settings work privately anywhere; matchmaking can use another channel'),
-      t('`/t-o features` which groups of commands are on here: fun, Bills, sam.ai, data pages, socials, matchmaking, Slippi, stat lookups and tournament lookups. Anyone can look, TOs turn them on or off'),
+      t('`/t-o feature-select` which groups of commands are on here: fun, Bills, sam.ai, data pages, socials, matchmaking, Slippi, stat lookups and tournament lookups. Anyone can look, TOs turn them on or off'),
       t('-# Leave every option blank to see the current settings. Only TOs can change them'),
     ],
     [

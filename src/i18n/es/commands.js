@@ -133,7 +133,8 @@ export default {
   'No sets found.': 'No encontré sets.',
   '{0} has no current tournament run on start.gg.': '{0} no tiene un torneo en curso en start.gg.',
   // to.js
-  'Only TOs can {0}. `/t-o role list` shows who they are.': 'Solo los TOs pueden {0}. `/t-o role list` muestra quiénes son.',
+  'Only TOs can {0}.': 'Solo los TOs pueden {0}.',
+  'edit the socials': 'editar las redes',
   'Bots can\'t be TOs.': 'Los bots no pueden ser TOs.',
   'add TOs': 'agregar TOs',
   '{0} is already a TO.': '{0} ya es TO.',
@@ -359,7 +360,7 @@ export default {
   'That doesn\'t look like a picture. Pick an image file.': 'Eso no parece una foto. Elige un archivo de imagen.',
   'Ask something, or add a picture.': 'Pregunta algo o agrega una foto.',
   'Talk to sam.ai here: {0}': 'Habla con sam.ai aquí: {0}',
-  'That\'s turned off in this server (**{0}**). A TO can turn it back on with `/t-o features`.': 'Eso está apagado en este servidor (**{0}**). Un TO puede volver a activarlo con `/t-o features`.',
+  'That\'s turned off in this server (**{0}**). A TO can turn it back on with `/t-o feature-select`.': 'Eso está apagado en este servidor (**{0}**). Un TO puede volver a activarlo con `/t-o feature-select`.',
   '-# Every set, stream alert, match call, next opponent, top 8 and reg reminder that `/t-o auto-posts` has on posts from it.': '-# Cada set, aviso de stream, llamado de partida, próximo rival, top 8 y recordatorio de inscripción que tenga activado `/t-o auto-posts` se publica de este torneo.',
   '{0} is already tracked. `/t-o auto-posts` changes what every tournament posts.': '{0} ya está seguido. `/t-o auto-posts` cambia lo que publican todos los torneos.',
   'Saved list': 'Lista guardada',

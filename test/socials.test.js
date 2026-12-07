@@ -21,26 +21,27 @@ async function run(commandName, subcommand, values = {}) {
     user: { id: 'manager' },
     memberPermissions: { has: () => true },
     editReply: async () => {},
-    options: { getSubcommand: () => subcommand, getString: name => values[name] ?? null },
+    options: { getSubcommandGroup: () => (commandName === 't-o' ? 'socials' : null), getSubcommand: () => subcommand, getString: name => values[name] ?? null },
     reply: async result => { reply = result; },
   });
   return reply;
 }
 
-const add = (name, link) => run('socials_edit', 'add', { name, link });
-const remove = link => run('socials_edit', 'remove', { link });
+const add = (name, link) => run('t-o', 'add', { name, link });
+const remove = link => run('t-o', 'remove', { link });
 const shown = async () => (await run('socials', null)).embeds[0].data.description;
 
-test('socials runs on its own and editing is for server managers by default', () => {
+test('socials runs on its own and editing is under /t-o, hidden from everyone without Manage Server', () => {
   assert.equal(commands.find(c => c.name === 'socials')?.options, undefined);
-  const edit = commands.find(c => c.name === 'socials_edit');
-  assert.equal(edit?.default_member_permissions, PermissionFlagsBits.ManageGuild.toString());
-  assert.deepEqual(edit.options.map(o => o.name), ['add', 'remove']);
+  const to = commands.find(c => c.name === 't-o');
+  assert.equal(to.default_member_permissions, PermissionFlagsBits.ManageGuild.toString());
+  assert.deepEqual(to.options.find(o => o.name === 'socials').options.map(o => o.name), ['add', 'remove']);
+  assert.equal(commands.some(c => c.name === 'socials_edit'), false);
 });
 
 test('an empty list says how to add a link', async () => {
   state.socials = [];
-  assert.match(await shown(), /\/socials_edit add/);
+  assert.match(await shown(), /\/t-o socials add/);
 });
 
 test('links save without https and share a line under the first spelling of a name', async () => {
@@ -103,8 +104,8 @@ test('remove autocompletes by name or link and accepts a typed link', async () =
   ];
   let choices;
   await handleAutocomplete({
-    commandName: 'socials_edit',
-    options: { getSubcommand: () => 'remove', getFocused: () => 'Winter' },
+    commandName: 't-o',
+    options: { getSubcommandGroup: () => 'socials', getSubcommand: () => 'remove', getFocused: () => 'Winter' },
     respond: async result => { choices = result; },
   });
   assert.deepEqual(choices, [{ name: 'Winters HQ · twitch.tv/wintershq', value: 'https://twitch.tv/wintershq' }]);

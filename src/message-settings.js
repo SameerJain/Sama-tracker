@@ -96,7 +96,7 @@ export const MAX_AUTO_TRACK_NAMES = 10;
 export const MAX_AUTO_TRACK_NAME_LENGTH = 40;
 export const MAX_AUTO_TRACK_PLAYERS = 20;
 
-// whether a command group is on in this server. /t-o features turns them off, by its key in COMMAND_GROUPS
+// whether a command group is on in this server. /t-o feature-select turns them off, by its key in COMMAND_GROUPS
 export const commandsOn = (group) => !messageSettings().commandsOff.includes(group);
 
 // the role /get-roles registration hands out and reg reminders ping, so one ping reaches everyone

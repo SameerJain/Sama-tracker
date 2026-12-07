@@ -475,8 +475,8 @@ test('/link with the profile left out finds your start.gg by the Discord connect
 //   // someone else's, by someone who isn't a TO, changes nothing
 //   const refused = await run('track', 'someone', { player: '1', sets: 'on' }, 'posts');
 //   assert.ok(refused.flags);
-//   assert.equal(refused.content, 'Only TOs can change someone else\'s posts. Leave out `player` to change yours. `/t-o role list` shows who they are.');
-//   assert.equal((await run('track', 'someone', { player: 'all', sets: 'on' }, 'posts')).content, 'Only TOs can change everyone\'s posts. `/t-o role list` shows who they are.');
+//   assert.equal(refused.content, 'Only TOs can change someone else\'s posts. Leave out `player` to change yours.');
+//   assert.equal((await run('track', 'someone', { player: 'all', sets: 'on' }, 'posts')).content, 'Only TOs can change everyone\'s posts.');
 //   assert.equal(state.players[1].setResults, false);
 //
 //   // their own, left out or picked, by the discord on their start.gg or their /link
@@ -582,7 +582,7 @@ test('/get-roles lets TOs look at and change anyone\'s pings', async () => {
   // someone who isn't a TO gets nothing about someone else, look or change
   const refused = await run('get-roles', 'someone', { user: as('me-discord'), member: membership('Me'), calls: 'on' });
   assert.ok(refused.flags);
-  assert.equal(refused.content, 'Only TOs can see or change someone else\'s pings. Leave out `user` for yours. `/t-o role list` shows who they are.');
+  assert.equal(refused.content, 'Only TOs can see or change someone else\'s pings. Leave out `user` for yours.');
   assert.deepEqual(state.callPings, []);
   assert.equal((await run('get-roles', 'someone', { user: as('me-discord'), member: membership('Me') })).content, refused.content);
 
@@ -678,7 +678,7 @@ test('/get-roles lets TOs pick a tracked player without a member mention', async
   state.streamPings = [];
 
   const refused = await run('get-roles', 'someone', { player: '1', calls: 'on' });
-  assert.equal(refused.content, 'Only TOs can see or change a tracked player\'s pings. Leave out `player` for yours. `/t-o role list` shows who they are.');
+  assert.equal(refused.content, 'Only TOs can see or change a tracked player\'s pings. Leave out `player` for yours.');
   assert.deepEqual(state.callPings, []);
 
   const changed = await run('get-roles', 'to-discord', { player: '1', calls: 'on', streams: 'on' });
@@ -731,7 +731,7 @@ test('/track add and remove let anyone track or untrack themselves, and only TOs
 
   // untracking: someone else can't, they can, left out or by name
   const blocked = await run('track', 'someone', { player: '8' }, 'remove');
-  assert.equal(blocked.content, 'Only TOs can untrack someone else. Leave out `player` to untrack yourself. `/t-o role list` shows who they are.');
+  assert.equal(blocked.content, 'Only TOs can untrack someone else. Leave out `player` to untrack yourself.');
   assert.match((await run('track', 'new-discord', {}, 'remove')).content, /^Stop tracking New\?/);
   assert.match((await run('track', 'to-discord', { player: '8' }, 'remove')).content, /^Stop tracking New\?/);
   assert.equal((await run('track', 'someone', {}, 'remove')).content, 'You aren\'t tracked. `/track add` tracks you.');
@@ -752,7 +752,7 @@ test('/track add user: picks a server member, found by the Discord on their star
   const pick = (id, displayName = 'New') => ({ user: { id }, member: { displayName } });
 
   const refused = await run('track', 'someone', pick('new-discord'), 'add');
-  assert.equal(refused.content, 'Only TOs can track someone else. Leave out `user` to track yourself. `/t-o role list` shows who they are.');
+  assert.equal(refused.content, 'Only TOs can track someone else. Leave out `user` to track yourself.');
   assert.ok(refused.flags);
   assert.equal(state.players[8], undefined);
 

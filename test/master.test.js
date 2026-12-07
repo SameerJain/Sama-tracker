@@ -120,7 +120,7 @@ test('the snapshot names the server and offers its text channels, its roles and 
   assert.deepEqual(snap.roles, [{ id: TO_ROLE, name: 'TO' }]);
   assert.deepEqual(snap.members, [{ id: OWNER, name: 'Sammy' }, { id: MEMBER, name: 'Crew Discord' }]);
   const names = snap.commands.map(({ name }) => name);
-  for (const name of ['t-o auto-posts', 't-o tournament add', 't-o role add', 'get-roles', 'slippi add', 'socials_edit add', 'matchmaking channel', 'stats', 'link']) assert.ok(names.includes(name), name);
+  for (const name of ['t-o auto-posts', 't-o tournament add', 't-o role add', 'get-roles', 'slippi add', 't-o socials add', 'matchmaking channel', 'stats', 'link']) assert.ok(names.includes(name), name);
   // every command has an area, so none lands under Other
   for (const entry of snap.commands) assert.notEqual(entry.area, 'Other', entry.name);
   // the bot's picture isn't a stat
@@ -185,7 +185,7 @@ test('options get discord\'s checks before a handler sees them', async () => {
   await fails('t-o auto-posts', { sets: 'yes' }, /sets/);
   await fails('t-o auto-posts', { channel: VOICE }, /channel/);
   await fails('t-o auto-posts', { channel: '1' }, /channel/);
-  await fails('socials_edit add', { name: 'x'.repeat(51), link: 'https://twitch.tv/x' }, /name/);
+  await fails('t-o socials add', { name: 'x'.repeat(51), link: 'https://twitch.tv/x' }, /name/);
   await fails('get-roles', { user: 'abc' }, /user/);
   await fails('get-roles', { user: '399999999999999999' }, /user/);
   await fails('t-o role set', { role: '1' }, /role/);
@@ -293,7 +293,7 @@ test('every server gets its own data, and the checks run in each', async () => {
     assert.equal(snap.current, 'g1');
     assert.equal(snap.multi, true);
     // a command lands in the server it ran for, and nowhere else
-    await command('socials_edit add', { name: 'Stream', link: 'https://twitch.tv/buffalo' }, 'g1');
+    await command('t-o socials add', { name: 'Stream', link: 'https://twitch.tv/buffalo' }, 'g1');
     assert.equal(forGuild('g1').socials[0].url, 'https://twitch.tv/buffalo');
     assert.equal(master.masterSnapshot('guild-1').socials.length, 0);
     // no posts channel in g1, so the checks skip it and still answer
@@ -551,7 +551,7 @@ test('the Features list has every command group and every automatic post once', 
   assert.deepEqual([...posts].sort(), Object.keys(snap.switches).sort());
 });
 
-test('command groups flip as switches that run /t-o features, and the overview shows the Tournament starting list', async () => {
+test('command groups flip as switches that run /t-o feature-select, and the overview shows the Tournament starting list', async () => {
   const { $ } = page();
   await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
   assert.match($('view').innerHTML, /<dt>Tournament starting<\/dt><dd>Server members who entered, skipped past 32 people/);
@@ -562,14 +562,14 @@ test('command groups flip as switches that run /t-o features, and the overview s
   assert.equal(fun.checked, true);
   fun.checked = false;
   fun.dispatch('change');
-  await until(() => /^Ran \/t-o features/.test($('msg').textContent));
+  await until(() => /^Ran \/t-o feature-select/.test($('msg').textContent));
   assert.deepEqual(state.messages.commandsOff, ['fun']);
   assert.equal($('view').querySelector('[data-group-switch="fun"]').checked, false);
   $('msg').textContent = '';
   const back = $('view').querySelector('[data-group-switch="fun"]');
   back.checked = true;
   back.dispatch('change');
-  await until(() => /^Ran \/t-o features/.test($('msg').textContent));
+  await until(() => /^Ran \/t-o feature-select/.test($('msg').textContent));
   assert.deepEqual(state.messages.commandsOff, []);
 });
 

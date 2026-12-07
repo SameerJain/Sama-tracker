@@ -141,7 +141,8 @@ test('/t-o auto-posts includes the posts channel and shows in help', async () =>
   const to = commands.find((command) => command.name === 't-o');
   const settings = to.options.find((option) => option.name === 'auto-posts');
   assert.ok(settings?.options.some((option) => option.name === 'channel'), 'no channel option');
-  assert.equal(to.default_member_permissions, undefined);
+  // hidden from everyone without Manage Server, so only TOs see it once a server lets its TO role in
+  assert.equal(to.default_member_permissions, PermissionFlagsBits.ManageGuild.toString());
   const short = JSON.stringify(help(false));
   assert.match(short, /\/t-o auto-posts channel:/);
   const verbose = JSON.stringify(help(true));

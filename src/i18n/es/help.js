@@ -46,8 +46,8 @@ export default {
   '`/data` links to the MNSB and UB Smash data pages: every tournament\'s attendance, winners, who came to the most nights and characters':
     '`/data` enlaces a las páginas de datos de MNSB y UB Smash: asistencia de cada torneo, ganadores, quién vino a más noches y personajes',
   '`/socials` saved streams and social links': '`/socials` streams y redes guardados',
-  '`/socials_edit` add or remove those links. Manage Server by default':
-    '`/socials_edit` agrega o quita esos enlaces. Por defecto, con Gestionar servidor',
+  '`/t-o socials` add or remove those links. TOs only':
+    '`/t-o socials` agrega o quita esos enlaces. Solo TOs',
   '**TO settings**': '**Ajustes de TO**',
   '-# Leave every option blank to see the current settings. Only TOs can change them':
     '-# Deja todas las opciones vacías para ver los ajustes actuales. Solo los TOs pueden cambiarlos',
@@ -207,8 +207,8 @@ export default {
   '-# `user:` picks a Discord member for `/stats`, `/progress`, `/characters`, `/doubles`, `/recent`, `/upcoming` and `/run` instead of `player:`, and for `/h2h`, `/predict` and `/scout` instead of `opponent:`. Use `/track add` or `/link` first': '-# `user:` elige un miembro de Discord para `/stats`, `/progress`, `/characters`, `/doubles`, `/recent`, `/upcoming` y `/run` en vez de `player:`, y para `/h2h`, `/predict` y `/scout` en vez de `opponent:`. Usa primero `/track add` o `/link`',
   '**Bot updates.** Once per new version in every server\'s bot channel, with when it deployed and the commit message. A missed one retries every minute, including after channel setup or a restart':
     '**Actualizaciones del bot.** Una vez por versión nueva en el canal del bot de cada servidor, con cuándo se publicó y el mensaje del commit. Si una no sale, se reintenta cada minuto, incluso después de configurar el canal o reiniciar',
-  '`/t-o features` turn groups of commands on or off, like the fun commands or stat lookups': '`/t-o features` activa o apaga grupos de comandos, como los de diversión o las estadísticas',
-  '`/t-o features` which groups of commands are on here: fun, Bills, sam.ai, data pages, socials, matchmaking, Slippi, stat lookups and tournament lookups. Anyone can look, TOs turn them on or off': '`/t-o features` qué grupos de comandos están activos aquí: diversión, Bills, sam.ai, páginas de datos, redes, matchmaking, Slippi, estadísticas y consultas de torneos. Cualquiera puede verlo, los TOs los activan o apagan',
+  '`/t-o feature-select` turn groups of commands on or off, like the fun commands or stat lookups': '`/t-o feature-select` activa o apaga grupos de comandos, como los de diversión o las estadísticas',
+  '`/t-o feature-select` which groups of commands are on here: fun, Bills, sam.ai, data pages, socials, matchmaking, Slippi, stat lookups and tournament lookups. Anyone can look, TOs turn them on or off': '`/t-o feature-select` qué grupos de comandos están activos aquí: diversión, Bills, sam.ai, páginas de datos, redes, matchmaking, Slippi, estadísticas y consultas de torneos. Cualquiera puede verlo, los TOs los activan o apagan',
   '`/track add` post your placements, set results and stream alerts here · `/track remove` stop': '`/track add` publica aquí tus posiciones, resultados de sets y avisos de stream · `/track remove` para dejarlo',
   '-# `player:all` works with upcoming and recent. Leaving `player` out means you': '-# `player:all` funciona con upcoming y recent. Dejar `player` vacío significa tú',
   '`/t-o tournament add tournament:` post every set, stream, call and top 8 from it · `/t-o auto-posts auto_track:` track them on their own': '`/t-o tournament add tournament:` publica cada set, stream, llamado y top 8 de un torneo · `/t-o auto-posts auto_track:` los sigue solo',
