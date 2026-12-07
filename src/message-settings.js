@@ -108,7 +108,7 @@ export const REG_ROLE = 'Reg Reminders';
 // each member at a glance, big servers leave it off
 export const setResultColors = () => messageSettings().setColors === true;
 
-// what /t-o-list can narrow to the players on it, in the order it lists them. colors is set_colors' green and red,
+// what /t-o list can narrow to the players on it, in the order it lists them. colors is set_colors' green and red,
 // which then only go by how someone on the list did
 export const LIST_POSTS = { streams: 'Stream alerts', sets: 'Set results', placements: 'Crew placements', recap: 'Weekly recap', colors: 'Set result colors' };
 

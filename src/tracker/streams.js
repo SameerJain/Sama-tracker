@@ -10,7 +10,7 @@ import { tournamentPosts } from './threads.js';
 import { h2hRow, rememberButton } from './buttons.js';
 
 // sets on stream with someone who has alerts on, by id. a set in a stream queue goes by the queue's
-// stream, since the set's own can still name a stream it was moved off. narrowed by /t-o-list, only sets with
+// stream, since the set's own can still name a stream it was moved off. narrowed by /t-o list, only sets with
 // someone from the list
 async function streamedNow() {
   const found = new Map();

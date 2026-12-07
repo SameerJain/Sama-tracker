@@ -144,7 +144,7 @@ export function nextOpponent(set, players, now = Math.floor(Date.now() / 1000)) 
   return onFirstLine(card, `${stationText(set)}${time}`);
 }
 
-// colorPlayers are whose wins and losses the colors go by, the saved list when /t-o-list narrows colors to it
+// colorPlayers are whose wins and losses the colors go by, the saved list when /t-o list narrows colors to it
 export function setResult(set, players, { setColors = false, colorPlayers = players } = {}) {
   const [a, b] = set.sides;
   const trackedA = findTracked(a, players);

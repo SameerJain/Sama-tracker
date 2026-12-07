@@ -580,14 +580,14 @@ test('the saved list shows who\'s on it, and its switches narrow a post to it', 
   try {
     const { $ } = page();
     await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
-    assert.match($('view').innerHTML, /<h2>Buffalo \(1\)<\/h2>[\s\S]*Crew[\s\S]*data-run="t-o-list remove" data-player="1"/);
+    assert.match($('view').innerHTML, /<h2>Buffalo \(1\)<\/h2>[\s\S]*Crew[\s\S]*data-run="t-o list remove" data-player="1"/);
     assert.doesNotMatch($('view').innerHTML.split('<h2>Buffalo (1)</h2>')[1].split('<h2>')[0], /Rival/);
     assert.equal($('view').querySelector('[data-list-switch="recap"]').checked, true);
     const streams = $('view').querySelector('[data-list-switch="streams"]');
     assert.equal(streams.checked, false);
     streams.checked = true;
     streams.dispatch('change');
-    await until(() => /^Ran \/t-o-list settings/.test($('msg').textContent));
+    await until(() => /^Ran \/t-o list settings/.test($('msg').textContent));
     assert.deepEqual(state.savedList.posts, ['streams', 'recap']);
     assert.equal($('view').querySelector('[data-list-switch="streams"]').checked, true);
   } finally {

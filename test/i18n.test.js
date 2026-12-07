@@ -81,7 +81,8 @@ test('the spanish commands fit discord, keep their names and leave the definitio
         (item.options ?? []).forEach(walk);
       };
       walk(command);
-      assert.ok(size <= 4000, `${command.name} is ${size} characters in ${lang}`);
+      // discord's limit is 8000, counting the longest language of each text, so each language on its own fits too
+      assert.ok(size <= 8000, `${command.name} is ${size} characters in ${lang}`);
     }
   }
   const spanish = commandsFor(commands, 'es');

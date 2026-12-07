@@ -94,7 +94,7 @@ export async function postNewSets(postChannel = currentChannel()) {
       // every set at a tracked tournament. otherwise one finished before /track posts turned results on for
       // everyone tracked in it stays out of the channel. it still counts as posted so the next check doesn't look at it again
       const resultsWereOn = set.sides.some((side) => side.playerIds.some((id) => set.completedAt >= (showingSince.get(id) ?? Infinity)));
-      // narrowed by /t-o-list, a set with nobody from the list in it still counts as posted, so it isn't looked at again
+      // narrowed by /t-o list, a set with nobody from the list in it still counts as posted, so it isn't looked at again
       if ((covered.has(set.id) || resultsWereOn) && setCounts('sets', set) && postsOn('sets', trackedFor(set), set.completedAt)) {
         // no head to head button, the set's over
         try {
