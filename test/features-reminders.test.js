@@ -64,7 +64,7 @@ test('a bot update posts the date and commit message, never the commit id', asyn
   await tracker.postStartNotice({ deploy: { id: 'd2', at: 90 } }, { send: async () => { throw new Error('down'); } });
 });
 
-test('/status shows when the latest version was deployed, and a local run shows its computer instead', () => {
+test('/sama-status shows when the latest version was deployed, and a local run shows its computer instead', () => {
   const info = { startedAt: 100, setCheck: 200, tournamentCheck: 300, players: 2, tournaments: 1, queued: 0 };
   const lines = (more) => embeds.status({ ...info, ...more }).data.description.split('\n');
   assert.deepEqual(lines({ host: null, deployedAt: 90 }).slice(0, 2), ['**Started:** <t:100:R>', '**Latest version deployed:** <t:90:R>']);

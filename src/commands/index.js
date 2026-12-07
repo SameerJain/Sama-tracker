@@ -27,7 +27,7 @@ import {
 import { handleChoice, isChoice } from './confirm.js';
 
 import { ANYWHERE, COMMAND_GROUPS, MEMBER_H2H, MEMBER_SCOUT, commands, groupOf } from './definitions.js';
-import { commandsOn } from '../message-settings.js';
+import { commandsOn, messageEnabled } from '../message-settings.js';
 import { commandsFor, language } from '../i18n.js';
 
 export { commands } from './definitions.js';
@@ -124,7 +124,7 @@ const handlers = new Map([
   ['slippi remove', slippiRemove],
   ['slippi rank', slippiRank],
   ['slippi leaderboard', slippiLeaderboard],
-  ['status', status],
+  ['sama-status', status],
   ['t-o tournament add', tournamentAdd],
   ['t-o tournament remove', tournamentRemove],
   // opt-out off: ['t-o tournament posts', tournamentPosts],
@@ -464,6 +464,7 @@ function status(interaction) {
     tournaments: tournaments.length,
     queued: startgg.queueLength(),
     startggDownSince: startgg.startggDownSince(),
+    billsOn: messageEnabled('bills'),
   };
   return interaction.reply({ embeds: [embeds.status(info)], allowedMentions: { parse: [] } });
 }

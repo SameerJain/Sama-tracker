@@ -1,5 +1,5 @@
 import { state } from './store.js';
-import { DEFAULT_RECAP_SCHEDULE } from './reports.js';
+import { DEFAULT_RECAP_SCHEDULE, DEFAULT_UPCOMING_SCHEDULE } from './reports.js';
 
 // every /t-o auto-posts switch, in the order it lists them. tournament means /t-o tournament posts can change it for
 // one tracked tournament, which then follows this switch until it does. discord events show in the server's event
@@ -19,6 +19,7 @@ export const SWITCHES = {
   events: { label: 'Discord events', about: 'A Discord event in the server for each tracked tournament', startsOff: true },
   slippi: { label: 'Slippi ranks', about: 'Slippi rank changes and the season wrap-up' },
   recap: { label: 'Weekly recap', about: 'The crew\'s week in one post, once a week' },
+  upcoming: { label: 'Upcoming this week', about: 'The crew\'s tournaments in the week ahead, once a week' },
   bills: { label: 'Bills finals', about: 'The Bills final score after each game', startsOff: true },
   updates: { label: 'Bot updates', about: 'A post when a new version of the bot goes live' },
 };
@@ -86,7 +87,7 @@ export function messageSettings() {
   const commandsOff = Array.isArray(state.messages.commandsOff) ? state.messages.commandsOff : [];
   const autoTrackNames = Array.isArray(state.messages.autoTrackNames) ? state.messages.autoTrackNames.filter((name) => typeof name === 'string' && name) : [];
   return {
-    ...defaults, ...DEFAULT_RECAP_SCHEDULE, eventLength: DEFAULT_EVENT_LENGTH_HOURS, startingMax: DEFAULT_STARTING_MAX, autoTrackPlayers: 0,
+    ...defaults, ...DEFAULT_RECAP_SCHEDULE, ...DEFAULT_UPCOMING_SCHEDULE, eventLength: DEFAULT_EVENT_LENGTH_HOURS, startingMax: DEFAULT_STARTING_MAX, autoTrackPlayers: 0,
     ...state.messages, threads, startingList, commandsOff, autoTrackNames,
   };
 }
@@ -111,7 +112,7 @@ export const setResultColors = () => messageSettings().setColors === true;
 
 // what /t-o list can narrow to the players on it, in the order it lists them. colors is set_colors' green and red,
 // which then only go by how someone on the list did
-export const LIST_POSTS = { streams: 'Stream alerts', sets: 'Set results', placements: 'Crew placements', recap: 'Weekly recap', colors: 'Set result colors' };
+export const LIST_POSTS = { streams: 'Stream alerts', sets: 'Set results', placements: 'Crew placements', recap: 'Weekly recap', upcoming: 'Upcoming this week', colors: 'Set result colors' };
 
 // the saved list: a TO-picked part of the tracked players, for a big server where everyone tracked is too many
 export function savedList() {

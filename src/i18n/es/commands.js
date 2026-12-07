@@ -3,8 +3,8 @@ export default {
   // shared.js: failureMessage
   'start.gg turned down the bot\'s API token, so nothing from start.gg works until whoever runs the bot makes a new one.':
     'start.gg rechazó el token de API del bot, así que nada de start.gg funciona hasta que quien maneja el bot cree uno nuevo.',
-  'start.gg has been down since <t:{0}:R>, so anything that needs it can\'t run right now. The bot is fine and picks back up on its own once start.gg answers. `/status` shows if it\'s still down.':
-    'start.gg está caído desde <t:{0}:R>, así que nada que lo necesite puede funcionar ahora. El bot está bien y retoma solo cuando start.gg responda. `/status` muestra si sigue caído.',
+  'start.gg has been down since <t:{0}:R>, so anything that needs it can\'t run right now. The bot is fine and picks back up on its own once start.gg answers. `/sama-status` shows if it\'s still down.':
+    'start.gg está caído desde <t:{0}:R>, así que nada que lo necesite puede funcionar ahora. El bot está bien y retoma solo cuando start.gg responda. `/sama-status` muestra si sigue caído.',
   '{0} is limiting how fast the bot can ask right now. Try again in a minute.':
     '{0} está limitando qué tan rápido puede preguntar el bot. Vuelve a intentarlo en un minuto.',
   '{0} didn\'t answer in time. Try again in a minute.': '{0} no respondió a tiempo. Vuelve a intentarlo en un minuto.',

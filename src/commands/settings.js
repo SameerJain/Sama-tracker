@@ -1,6 +1,6 @@
 import { MessageFlags, PermissionFlagsBits, escapeMarkdown } from 'discord.js';
 import { isMultiGuild, postsChannelId, state, save } from '../store.js';
-import { autoTrack, currentChannel, missingThreadPermissions, secondsNow } from '../tracker.js';
+import { autoTrack, checkBillsNow, currentChannel, missingThreadPermissions, secondsNow } from '../tracker.js';
 import { POSTING_PERMISSIONS, setChannel } from '../tracker/shared.js';
 import {
   MAX_AUTO_TRACK_NAME_LENGTH, MAX_AUTO_TRACK_NAMES, MAX_AUTO_TRACK_PLAYERS, MAX_EVENT_LENGTH_HOURS, MAX_STARTING_MAX, MESSAGE_TYPES,
@@ -46,10 +46,13 @@ async function configureSettings(interaction) {
   if (setColors !== null) changes.setColors = setColors;
   const day = interaction.options.getInteger('day');
   if (day !== null) changes.recapDay = day;
-  const time = interaction.options.getString('time')?.trim();
-  if (time !== undefined) {
+  const upcomingDay = interaction.options.getInteger('upcoming_day');
+  if (upcomingDay !== null) changes.upcomingDay = upcomingDay;
+  for (const [option, key] of [['time', 'recapTime'], ['upcoming_time', 'upcomingTime']]) {
+    const time = interaction.options.getString(option)?.trim();
+    if (time === undefined) continue;
     if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) return fail(t('Use a 24-hour time in HH:MM format, like 09:00 or 21:30.'));
-    changes.recapTime = time;
+    changes[key] = time;
   }
   const timezone = interaction.options.getString('timezone')?.trim();
   if (timezone !== undefined) {
@@ -164,6 +167,10 @@ function applySettings({ changes, channel }) {
   if (['recapDay', 'recapTime', 'timezone'].some((key) => Object.hasOwn(saved, key) && saved[key] !== previous[key])) {
     saved.recapChangedAt = now;
   }
+  // and with the next Upcoming this week
+  if (['upcomingDay', 'upcomingTime', 'timezone'].some((key) => Object.hasOwn(saved, key) && saved[key] !== previous[key])) {
+    saved.upcomingChangedAt = now;
+  }
   state.messages = { ...state.messages, ...saved };
   // new auto-track rules reach the tournaments the crew is already in right away, not at their next check
   const autoTracked = ['autoTrackNames', 'autoTrackPlayers'].some((key) => Object.hasOwn(saved, key))
@@ -175,6 +182,7 @@ function applySettings({ changes, channel }) {
   delete state.messages.commandChannels;
   save();
   if (saved.language) switchFunLanguage(saved.language);
+  if (reenabled.includes('bills')) checkBillsNow();
   return autoTracked.length ? [t`Tracking now: ${listOf(autoTracked.map((tournament) => escapeMarkdown(tournament.name)))}.`] : [];
 }
 
@@ -215,7 +223,7 @@ function settingsLines() {
   // opt-out off: a tournament with its own setting doesn't follow this one, so say which, or turning one off here looks broken
   // const live = Object.values(state.tournaments).filter((tournament) => tournament.tracked && !tournament.resultsPosted);
   for (const [key, { label, about }] of Object.entries(SWITCHES)) {
-    if (key === 'recap') continue;
+    if (key === 'recap' || key === 'upcoming') continue;
     // opt-out off: const differ = tournament ? live.filter((each) => postsOn(key, each) !== settings[key]).map((each) => escapeMarkdown(each.name)) : [];
     // let except = '';
     // if (differ.length) except = settings[key] ? t` · off for ${listOf(differ)}` : t` · on for ${listOf(differ)}`;
@@ -234,9 +242,11 @@ function settingsLines() {
   lines.push(postsChannelId() ? t`**Posts channel:** <#${postsChannelId()}>` : t('**Posts channel:** not set'));
   lines.push('', t('**Weekly recap**'),
     t`**Posts:** ${onOff(settings.recap)} · **Day and time:** ${t(WEEKDAYS[settings.recapDay])} ${settings.recapTime} ${zoneLabel(settings.timezone)}`,
+    '', t('**Upcoming this week**'),
+    t`**Posts:** ${onOff(settings.upcoming)} · **Day and time:** ${t(WEEKDAYS[settings.upcomingDay])} ${settings.upcomingTime} ${zoneLabel(settings.timezone)}`,
     // opt-out off: t('-# Set results, stream alerts, match calls, next opponents, top 8s and reg reminders here are the default for every tournament. /t-o tournament posts changes one tournament.'),
     t('-# Every tracked tournament follows these. `auto_track` and `auto_track_players` track tournaments on their own, never ones with 128+ entrants.'),
-    t('-# Stream alerts, match calls and next opponents still going on post when switched back on. Anything else missed while off stays skipped. Recap schedule changes apply to future recaps.'),
+    t('-# Stream alerts, match calls and next opponents still going on post when switched back on. Anything else missed while off stays skipped. Schedule changes apply to the next recap and Upcoming this week.'),
     t('-# `events` makes a Discord event for each upcoming tracked tournament, once each. Needs Manage Events'),
     t('-# `threads` has three modes for set results, stream alerts, match calls and next opponents. Off posts them here, except a tracked tournament\'s, which always get a thread. One per tournament gives each tournament a thread, and one per event gives each event its own, like Genesis 11 · Ultimate Singles. Each thread pins its channel card until the tournament ends.'),
     t('-# `set_colors` paints set result cards green for a tracked win, red for a loss, gold when two tracked players meet and blue when nobody tracked played. Off leaves every card blue.'),

@@ -100,10 +100,13 @@ test('the bot\'s discord status says when start.gg is down, and changes only whe
   assert.deepEqual(calls[1], { status: 'online', activities: [] });
 });
 
-test('/status says when start.gg isn\'t answering', () => {
+test('/sama-status says when start.gg isn\'t answering', () => {
   const info = { startedAt: 100, setCheck: 200, tournamentCheck: 300, players: 2, tournaments: 1, queued: 0 };
   assert.doesNotMatch(embeds.status(info).data.description, /not answering/);
   assert.match(embeds.status({ ...info, startggDownSince: now }).data.description, new RegExp(`\\*\\*start\\.gg:\\*\\* not answering since <t:${now}:R>`));
   assert.equal(embeds.status(info).data.title, 'Status: Active');
+  // the Bills line says whether it's the switch or ESPN
+  assert.match(embeds.status(info).data.description, /\*\*Bills finals:\*\* off\. `\/t-o auto-posts bills:True` turns them on/);
+  assert.match(embeds.status({ ...info, billsOn: true, billsCheck: now, billsError: 'ESPN returned 500' }).data.description, new RegExp(`\\*\\*Bills finals checked:\\*\\* <t:${now}:R>, last try failed \\(ESPN returned 500\\)`));
   assert.equal(embeds.status({ ...info, startggDownSince: now }).data.title, 'Status: Down');
 });

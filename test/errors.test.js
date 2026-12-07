@@ -73,7 +73,7 @@ test('once start.gg has been down 2 minutes, commands hear so right away, one a 
   assert.equal(seen.length, before + 1);
   const skipped = await command();
   assert.equal(seen.length, before + 1);
-  assert.equal(failureMessage(skipped), 'start.gg has been down since <t:1000000:R>, so anything that needs it can\'t run right now. The bot is fine and picks back up on its own once start.gg answers. `/status` shows if it\'s still down.');
+  assert.equal(failureMessage(skipped), 'start.gg has been down since <t:1000000:R>, so anything that needs it can\'t run right now. The bot is fine and picks back up on its own once start.gg answers. `/sama-status` shows if it\'s still down.');
   // background checks keep asking
   await startgg.inBackground(() => startgg.checkToken()).catch(() => null);
   assert.equal(seen.length, before + 4);

@@ -100,7 +100,7 @@ function failureMessage(err) {
     if (source === 'start.gg' && startgg.badToken(err)) return t('start.gg turned down the bot\'s API token, so nothing from start.gg works until whoever runs the bot makes a new one.');
     // the whole site, not one slow request. says so plainly, so nobody keeps retrying or blames the bot
     const down = source === 'start.gg' && (status === null || status >= 500) && startgg.startggDownSince();
-    if (down) return t`start.gg has been down since <t:${down}:R>, so anything that needs it can't run right now. The bot is fine and picks back up on its own once start.gg answers. \`/status\` shows if it's still down.`;
+    if (down) return t`start.gg has been down since <t:${down}:R>, so anything that needs it can't run right now. The bot is fine and picks back up on its own once start.gg answers. \`/sama-status\` shows if it's still down.`;
     if (status === 429) return t`${source} is limiting how fast the bot can ask right now. Try again in a minute.`;
     if (status === null) return t`${source} didn't answer in time. Try again in a minute.`;
     if (status >= 500) return t`${source} is having trouble right now. Try again in a few minutes.`;

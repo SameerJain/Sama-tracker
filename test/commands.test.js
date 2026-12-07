@@ -210,7 +210,7 @@ function interaction(commandName, { group = null, subcommand = null, values = {}
 // [command, options, what the answer should have in it]. players left out mean whoever ran it, which is Crew
 const runs = [
   ['help', {}, /\/help verbose:True/], ['help', { values: { verbose: true } }, /Linking yourself/],
-  ['status', {}, /Status/],
+  ['sama-status', {}, /Status/],
   ['t-o', { subcommand: 'auto-posts', values: { channel: { id: 'channel-9', isTextBased: () => true }, events: false, day: 5, time: '20:00', language: 'en' } }, /Friday 20:00.*Automatic posts go in <#channel-9>/s],
   ['t-o', { subcommand: 'auto-posts', values: { channel: { id: 'channel-1', isTextBased: () => true } } }, /Automatic posts go in <#channel-1>/],
   ['socials', {}, /Nothing yet/],

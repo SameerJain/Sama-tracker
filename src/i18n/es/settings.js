@@ -24,11 +24,12 @@ export default {
   '-# Without Pin Messages there, thread cards don\'t get pinned.': '-# Sin Fijar mensajes ahí, las tarjetas de los hilos no se fijan.',
   // commandsChange
   '**Weekly recap**': '**Resumen semanal**',
+  '**Upcoming this week**': '**Próximos esta semana**',
   '**Posts:** {0} · **Day and time:** {1} {2} {3}': '**Se publica:** {0} · **Día y hora:** {1} {2} {3}',
   '-# Set results, stream alerts, match calls, next opponents, top 8s and reg reminders here are the default for every tournament. /t-o tournament posts changes one tournament.':
     '-# Los resultados de sets, avisos de stream, llamados de partida, próximos rivales, top 8 y recordatorios de inscripción de aquí son el valor por defecto de todos los torneos. /t-o tournament posts cambia un solo torneo.',
-  '-# Stream alerts, match calls and next opponents still going on post when switched back on. Anything else missed while off stays skipped. Recap schedule changes apply to future recaps.':
-    '-# Los avisos de stream, llamados de partida y próximos rivales que siguen en curso se publican al volver a encenderlos. Lo demás que pasó con el tipo apagado no se publica. Los cambios de horario del resumen aplican a los siguientes.',
+  '-# Stream alerts, match calls and next opponents still going on post when switched back on. Anything else missed while off stays skipped. Schedule changes apply to the next recap and Upcoming this week.':
+    '-# Los avisos de stream, llamados de partida y próximos rivales que siguen en curso se publican al volver a encenderlos. Lo demás que pasó con el tipo apagado no se publica. Los cambios de horario aplican al siguiente resumen y al siguiente Próximos esta semana.',
   'next opponents off': 'próximos rivales desactivados',
   '-# `events` makes a Discord event for each upcoming tracked tournament, once each. Needs Manage Events':
     '-# `events` crea un evento de Discord para cada próximo torneo seguido, una vez por torneo. Necesita Gestionar eventos',
@@ -238,6 +239,7 @@ export default {
   'A Discord event in the server for each tracked tournament': 'Un evento de Discord en el servidor por cada torneo seguido',
   'Slippi rank changes and the season wrap-up': 'Cambios de rango en Slippi y el cierre de temporada',
   'The crew\'s week in one post, once a week': 'La semana de la crew en un post, una vez por semana',
+  'The crew\'s tournaments in the week ahead, once a week': 'Los torneos de la crew en la semana que viene, una vez por semana',
   'The Bills final score after each game': 'El marcador final de los Bills después de cada partido',
   'A post when a new version of the bot goes live': 'Un post cuando sale una nueva versión del bot',
 };

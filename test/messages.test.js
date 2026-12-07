@@ -34,7 +34,7 @@ test('all server settings are options on one /t-o auto-posts command', () => {
   const to = commands.find(c => c.name === 't-o');
   const command = to.options.find(o => o.name === 'auto-posts');
   assert.deepEqual(command.options.filter(o => o.type === 5).map(o => o.name),
-    ['sets', 'streams', 'calls', 'next', 'starting', 'placements', 'top8', 'registration', 'events', 'slippi', 'recap', 'bills', 'updates', 'set_colors']);
+    ['sets', 'streams', 'calls', 'next', 'starting', 'placements', 'top8', 'registration', 'events', 'slippi', 'recap', 'upcoming', 'bills', 'updates', 'set_colors']);
   assert.ok(['day', 'time', 'timezone', 'language', 'channel'].every(name => command.options.some(o => o.name === name)));
   assert.equal(command.options.find(o => o.name === 'timezone').autocomplete, true);
   // three modes, picked by name
@@ -52,7 +52,7 @@ test('all server settings are options on one /t-o auto-posts command', () => {
 test('status answers where everyone sees it', async () => {
   let reply;
   await handleCommand({
-    commandName: 'status',
+    commandName: 'sama-status',
     options: { getSubcommand: () => null },
     client: { user: { displayAvatarURL: () => 'https://cdn.example/avatar.png' } },
     reply: async (result) => { reply = result; },

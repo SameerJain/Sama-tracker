@@ -247,7 +247,7 @@ test('a handler that throws gets the same line discord would show', async (t) =>
   const { user } = client;
   client.user = null;
   try {
-    const out = await command('status', {});
+    const out = await command('sama-status', {});
     assert.match(out.messages.at(-1).content, /went wrong|bug/i);
   } finally {
     client.user = user;
