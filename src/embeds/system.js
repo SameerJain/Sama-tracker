@@ -167,7 +167,7 @@ export function status(info) {
 
   const lines = [info.host ? t`**Started:** ${ago(info.startedAt)} on ${escapeMarkdown(info.host)}` : t`**Started:** ${ago(info.startedAt)}`];
   if (info.deployedAt) lines.push(t`**Latest version deployed:** <t:${info.deployedAt}:R>`);
-  if (info.deployMessage) lines.push(escapeMarkdown(info.deployMessage));
+  if (info.deployMessage) lines.push(t`**Last commit:** ${escapeMarkdown(info.deployMessage)}`);
   lines.push(
     t`**Last set check:** ${setCheck}`,
     t`**Signups and placements updated:** ${ago(info.tournamentCheck)}`,
@@ -181,10 +181,9 @@ export function status(info) {
   if (info.threadError) lines.push(t`**Threads:** last post went in the channel (${escapeMarkdown(info.threadError)})`);
   if (info.queued) lines.push(t`**Waiting on start.gg:** ${count(info.queued, 'request')}`);
   if (info.startggDownSince) lines.push(t`**start.gg:** not answering since <t:${info.startggDownSince}:R>. Commands that need it say so right away until it's back`);
-  if (info.downSince) lines.push(t`-# Was down from <t:${info.downSince}:f> until it started`);
-  if (info.skippedBefore) lines.push(t`-# Sets from then until <t:${info.skippedBefore}:f> didn't get posted`);
 
-  return baseEmbed(colors.system).setTitle(t('Status')).setThumbnail(info.avatar).setDescription(lines.join('\n'));
+  // down while start.gg isn't answering, the same as the bot's presence
+  return baseEmbed(colors.system).setTitle(info.startggDownSince ? t('Status: Down') : t('Status: Active')).setThumbnail(info.avatar).setDescription(lines.join('\n'));
 }
 
 // how long the bot was off, in words
@@ -382,7 +381,7 @@ export function help(verbose = false) {
       t('**Tournaments**'),
       // opt-out off: t('`/t-o tournament add` track a tournament. What it posts follows `/t-o auto-posts`, and `registration:` sets reg reminders and 1-hour DMs for it alone. `schedule:` sets custom reminder times, `add_event:on` also makes a Discord event'),
       t('`/t-o tournament add` track a tournament, so every set in it posts, whoever plays. What else it posts follows `/t-o auto-posts`. `add_event:on` also makes a Discord event'),
-      t('`/t-o auto-posts auto_track:` tracks tournaments on their own whose name has a word you list, like `JRock, MNSB`, and `auto_track_players:3` once 3 tracked players register. Never ones with 128+ entrants'),
+      t('`/t-o auto-posts auto_track:` tracks tournaments on their own whose name has a word you list, like `JBROC, MNSB`, and `auto_track_players:` once that many tracked players register, any number up to 20. Never ones with 128+ entrants'),
       t('`/t-o tournament remove` stop tracking one. Asks first, then Undo puts it back for a minute'),
       // opt-out off: t('`/t-o tournament posts` one tracked tournament\'s sets, streams, calls, next opponents, top 8s and registration on or off. `default` follows `/t-o auto-posts` again. `schedule:` changes the reminder times, `schedule:default` goes back to the usual four'),
       t('`/who-registered` who here is registered, by name so nobody gets pinged. `by_event:True` groups it by event'),

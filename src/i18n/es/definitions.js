@@ -196,7 +196,7 @@ export default {
   // opt-out off: 'Next opponents on or off': 'Próximos rivales, sí o no',
   // opt-out off: 'Top 8s on or off': 'Top 8, sí o no',
   // opt-out off: 'Registration reminders on or off': 'Recordatorios de inscripción, sí o no',
-  'Track tournaments on their own whose name has one of these, like JRock, MNSB. none clears': 'Sigue solos los torneos cuyo nombre tenga uno de estos, como JRock, MNSB. none lo borra',
+  'Track tournaments on their own whose name has one of these, like JBROC, MNSB. none clears': 'Sigue solos los torneos cuyo nombre tenga uno de estos, como JBROC, MNSB. none lo borra',
   'Track tournaments on their own once this many tracked players register. 0 is off': 'Sigue solos los torneos cuando se inscriban tantos jugadores seguidos. 0 lo apaga',
   'The saved list: tracked players a TO picks, that chosen posts can be narrowed to': 'La lista guardada: jugadores seguidos que elige un TO, para limitar ciertas publicaciones',
   'Who\'s on the saved list and which posts only cover them': 'Quién está en la lista guardada y qué publicaciones solo los cubren',

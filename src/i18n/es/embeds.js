@@ -245,9 +245,9 @@ export default {
   '**Waiting on start.gg:** {0}': '**Esperando a start.gg:** {0}',
   '**start.gg:** not answering since <t:{0}:R>. Commands that need it say so right away until it\'s back':
     '**start.gg:** no responde desde <t:{0}:R>. Los comandos que lo necesitan lo avisan enseguida hasta que vuelva',
-  '-# Was down from <t:{0}:f> until it started': '-# Estuvo apagado desde <t:{0}:f> hasta que arrancó',
-  '-# Sets from then until <t:{0}:f> didn\'t get posted': '-# Los sets de ese tiempo, hasta <t:{0}:f>, no se publicaron',
-  Status: 'Estado',
+  '**Last commit:** {0}': '**Último commit:** {0}',
+  'Status: Active': 'Estado: Activo',
+  'Status: Down': 'Estado: Caído',
   'about {0}': 'unos {0}',
   '**Down:** <t:{0}:f> to <t:{1}:f>, {2}': '**Apagado:** de <t:{0}:f> a <t:{1}:f>, {2}',
   'Commands sent then got Discord\'s "The application did not respond" and never reached the bot, so send them again.':

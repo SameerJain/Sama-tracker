@@ -13,7 +13,7 @@ delete process.env.ANTHROPIC_API_KEY;
 const { state, save, forGuild, guildIds, guildLocal, migrateLegacyToGuild, cleanState, postsChannelId } = await import('../src/store.js');
 const { commands } = await import('../src/commands/definitions.js');
 const { help } = await import('../src/embeds/system.js');
-const { handleCommand } = await import('../src/commands/index.js');
+const { handleCommand, anywhereCommands } = await import('../src/commands/index.js');
 const tracker = await import('../src/tracker.js');
 const { PermissionFlagsBits } = await import('discord.js');
 after(() => rmSync(directory, { recursive: true, force: true }));
@@ -130,8 +130,11 @@ test('keys nothing reads anymore come out of old files, root and servers alike',
 });
 
 test('global commands only work in a server, never in a DM with the bot, except /go-bills', () => {
-  for (const command of commands.filter((each) => each.name !== 'go-bills')) assert.deepEqual(command.contexts, [InteractionContextType.Guild], command.name);
-  assert.deepEqual(commands.find((each) => each.name === 'go-bills').contexts, [InteractionContextType.Guild, InteractionContextType.BotDM, InteractionContextType.PrivateChannel]);
+  for (const command of commands) assert.deepEqual(command.contexts, [InteractionContextType.Guild], command.name);
+  const anywhere = anywhereCommands();
+  assert.equal(anywhere.length, commands.length);
+  assert.deepEqual(anywhere.find((each) => each.name === 'go-bills').contexts, [InteractionContextType.Guild, InteractionContextType.BotDM, InteractionContextType.PrivateChannel]);
+  assert.ok(anywhere.filter((each) => each.name !== 'go-bills').every((each) => !each.integration_types));
 });
 
 test('/t-o auto-posts includes the posts channel and shows in help', async () => {

@@ -1,5 +1,5 @@
 import { hostname } from 'node:os';
-import { HTTPError, MessageFlags, RESTJSONErrorCodes } from 'discord.js';
+import { ApplicationIntegrationType, HTTPError, InteractionContextType, MessageFlags, RESTJSONErrorCodes } from 'discord.js';
 import * as startgg from '../startgg.js';
 import * as embeds from '../embeds/index.js';
 import { forGuild, guildLocal, isMultiGuild, postsChannelId, state } from '../store.js';
@@ -35,10 +35,19 @@ export { commands } from './definitions.js';
 // what gets registered with discord at startup. a single-server build registers the server's saved language, so a
 // restart or a new deploy comes back in whatever a TO picked. multi-server commands are global, so they keep english
 // bases and each person's discord language picks the spanish
-// a single-server build leaves out /go-bills, which goes in the global ones so it works in DMs too
-export const registeredCommands = () => commandsFor(isMultiGuild() ? commands : commands.filter((command) => command.name !== ANYWHERE), isMultiGuild() ? 'en' : language());
-// the global commands a single-server build registers, just /go-bills
-export const anywhereCommands = () => commandsFor(commands.filter((command) => command.name === ANYWHERE), language());
+export const registeredCommands = () => commandsFor(commands, isMultiGuild() ? 'en' : language());
+
+// /go-bills also in DMs and group chats, as a user-installed app too. on a multi-server build that's every global
+// command with it opened up. a single-server build already has it in the server, so its global one is just DMs
+export function anywhereCommands() {
+  const anywhere = (command) => ({
+    ...command,
+    integration_types: [ApplicationIntegrationType.GuildInstall, ApplicationIntegrationType.UserInstall],
+    contexts: [...(isMultiGuild() ? [InteractionContextType.Guild] : []), InteractionContextType.BotDM, InteractionContextType.PrivateChannel],
+  });
+  if (isMultiGuild()) return registeredCommands().map((command) => (command.name === ANYWHERE ? anywhere(command) : command));
+  return registeredCommands().filter((command) => command.name === ANYWHERE).map(anywhere);
+}
 
 // switching modes leaves the other mode's commands registered, and discord lists both, so every command shows
 // twice. multi-server clears each server's own copies and single-server the global ones. one that won't clear

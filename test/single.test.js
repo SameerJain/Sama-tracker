@@ -19,10 +19,10 @@ test('single-server builds can pick one channel and read the root', async () => 
   assert.equal(isMultiGuild(), false);
   const settings = commands.find((command) => command.name === 't-o').options.find((option) => option.name === 'auto-posts');
   assert.equal(settings.options.some((option) => option.name === 'channel'), true, 'single-server builds can replace CHANNEL_ID with their saved channel');
-  // registered to the one server, so they never show in DMs and need no contexts. /go-bills goes globally instead
-  assert.ok(commands.filter((command) => command.name !== 'go-bills').every((command) => command.contexts === undefined));
-  assert.ok(registeredCommands().every((command) => command.name !== 'go-bills'));
-  assert.deepEqual(anywhereCommands().map((command) => command.name), ['go-bills']);
+  // registered to the one server, so they never show in DMs and need no contexts. /go-bills also goes globally for DMs
+  assert.ok(commands.every((command) => command.contexts === undefined));
+  assert.ok(registeredCommands().some((command) => command.name === 'go-bills'));
+  assert.deepEqual(anywhereCommands().map((command) => [command.name, command.contexts]), [['go-bills', [1, 2]]]);
   assert.match(JSON.stringify(help(false)), /\/t-o auto-posts channel:/);
 });
 

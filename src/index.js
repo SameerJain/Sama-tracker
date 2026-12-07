@@ -1,4 +1,4 @@
-import { ActivityType, ApplicationIntegrationType, Client, Events, GatewayIntentBits, InteractionContextType, MessageFlags, PermissionFlagsBits, RESTJSONErrorCodes } from 'discord.js';
+import { ActivityType, Client, Events, GatewayIntentBits, MessageFlags, PermissionFlagsBits, RESTJSONErrorCodes } from 'discord.js';
 import { anywhereCommands, buttonFailed, clearLeftoverCommands, handleAutocomplete, handleButton, handleCommand, registeredCommands } from './commands/index.js';
 import { ANYWHERE } from './commands/definitions.js';
 import { inTurn } from './commands/turns.js';
@@ -74,23 +74,25 @@ const client = new Client({
   allowedMentions: { parse: [] },
 });
 
-// /go-bills installed to servers only, for when User Install is off in the Developer Portal. it still works in
-// servers and DMs with the bot, just not in group chats or as a user-installed app
-const serverInstallOnly = (list) => list.map((command) => (command.name === ANYWHERE
-  ? { ...command, integration_types: [ApplicationIntegrationType.GuildInstall], contexts: [InteractionContextType.Guild, InteractionContextType.BotDM] }
-  : command));
-
 // replaces whatever was registered before, so old commands go away
-async function registerCommands(manager, list = registeredCommands()) {
-  await manager.set(list).catch((err) => {
-    if (!list.some((command) => command.name === ANYWHERE)) throw err;
-    console.error(`couldn't register /go-bills for user installs, so it goes without. turn on User Install in the Developer Portal (${err.message})`);
-    return manager.set(serverInstallOnly(list));
-  }).catch((err) => {
+async function registerCommands(manager) {
+  await manager.set(registeredCommands()).catch((err) => {
     if (err.code === RESTJSONErrorCodes.MissingAccess) quit('couldn\'t register the commands, re-invite the bot with the applications.commands scope');
     // usually a command in definitions.js breaking one of discord's limits, which the message names
     quit(`couldn't register the commands (${err.message})`);
   });
+}
+
+// /go-bills in DMs and group chats too. never worth quitting over, since without it everything else still works:
+// false when discord turned it down, usually User Install being off in the Developer Portal
+async function registerAnywhere(manager) {
+  try {
+    await manager.set(anywhereCommands());
+    return true;
+  } catch (err) {
+    console.error(`couldn't register /go-bills for DMs and group chats, so it only works in servers. Turn on User Install in the Developer Portal (${err.message})`);
+    return false;
+  }
 }
 
 // what the bot can't post in the channel at all without
@@ -131,7 +133,7 @@ async function bootMulti() {
   // one registration for every server. global commands can take up to an hour to show up
   // on a server that just invited the bot, which is why /t-o auto-posts says to wait a little
   await client.application.fetch().catch(() => null);
-  await registerCommands(client.application.commands);
+  if (!await registerAnywhere(client.application.commands)) await registerCommands(client.application.commands);
 
   const guilds = [...client.guilds.cache.values()];
   // a server that ran the single-server build still has its own copy of every command
@@ -177,8 +179,8 @@ async function bootSingle() {
     quit(`couldn't load server ${process.env.GUILD_ID} from Discord (${err.message})`);
   });
   await registerCommands(guild.commands);
-  // global ones are just /go-bills, so it works in DMs. this also clears ones left from a multi-server run
-  await registerCommands(client.application.commands, anywhereCommands());
+  // the global ones are just /go-bills for DMs. either way, global ones left from a multi-server run go away
+  if (!await registerAnywhere(client.application.commands)) await clearLeftoverCommands([client.application.commands]);
 
   const channel = await client.channels.fetch(postsChannelId()).catch((err) => {
     if (NOT_THERE.includes(err.code)) return null;

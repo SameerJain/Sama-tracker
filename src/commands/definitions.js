@@ -1,4 +1,4 @@
-import { ApplicationCommandOptionType as Option, ApplicationCommandType, ApplicationIntegrationType, ChannelType, InteractionContextType, PermissionFlagsBits } from 'discord.js';
+import { ApplicationCommandOptionType as Option, ApplicationCommandType, ChannelType, InteractionContextType, PermissionFlagsBits } from 'discord.js';
 import * as startgg from '../startgg.js';
 import {
   MAX_AUTO_TRACK_PLAYERS, MAX_STARTING_MAX, MESSAGE_TYPES, MIN_STARTING_MAX, STARTING_LISTS, SWITCH_ABOUT, THREAD_MODES, WEEKDAYS,
@@ -128,7 +128,7 @@ const SETTINGS_OPTIONS = [
     min_value: MIN_STARTING_MAX, max_value: MAX_STARTING_MAX,
   },
   {
-    type: Option.String, name: 'auto_track', description: 'Track tournaments on their own whose name has one of these, like JRock, MNSB. none clears',
+    type: Option.String, name: 'auto_track', description: 'Track tournaments on their own whose name has one of these, like JBROC, MNSB. none clears',
     max_length: 400,
   },
   {
@@ -554,12 +554,7 @@ if (isMultiGuild()) {
   for (const command of commands) command.contexts = [InteractionContextType.Guild];
 }
 
-// the one exception: /go-bills works anywhere. any channel, DMs and group chats, and as a user-installed app.
-// it's always registered globally, even on a single-server build, see anywhereCommands in index.js
+// the one command that works anywhere: any channel, DMs and group chats. see anywhereCommands in index.js
 const ANYWHERE = 'go-bills';
-Object.assign(commands.find((command) => command.name === ANYWHERE), {
-  integration_types: [ApplicationIntegrationType.GuildInstall, ApplicationIntegrationType.UserInstall],
-  contexts: [InteractionContextType.Guild, InteractionContextType.BotDM, InteractionContextType.PrivateChannel],
-});
 
 export { commands, ANYWHERE, PICKABLE_GAMES, MEMBER_H2H, MEMBER_SCOUT, MATCHMAKING, ALL_GAMES, COMMAND_GROUPS, groupOf };
