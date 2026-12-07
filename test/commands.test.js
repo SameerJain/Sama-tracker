@@ -370,8 +370,9 @@ const runs = [
   ['samai', { values: { prompt: 'x'.repeat(5000) } }, /> x{4000}\\n\\nlucina/],
   ['samai', { values: {} }, /Ask something, or add a picture/],
   ['samai', { values: { prompt: 'whats your main', link: true } }, /Talk to sam\.ai here: https:\/\/sam-ai-olive\.vercel\.app/],
-  ['t-o', { subcommand: 'feature-select' }, /\*\*Fun commands:\*\* on · `\/64`/],
+  ['t-o', { subcommand: 'feature-select' }, /\*\*Fun commands:\*\* on · `\/64`.*Who sees stat answers/s],
   ['t-o', { subcommand: 'schedule' }, /\*\*Weekly recap\*\*.*Upcoming this week/],
+  ['t-o', { subcommand: 'channels' }, /\*\*Main posts channel:\*\*.*Tournament feed/s],
 ];
 
 test('every command and subcommand answers without throwing', async () => {

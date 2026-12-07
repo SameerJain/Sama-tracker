@@ -82,6 +82,8 @@ export const isMultiGuild = () => process.env.MULTI_GUILD === 'true';
 // deployNotice is { id } for the latest deployment successfully announced in this server, so missed updates retry.
 // savedList is the /t-o list a TO keeps: { name, userIds, posts }, userIds being tracked players' start.gg user ids and
 // posts the kinds from LIST_POSTS that only cover them. someone untracked stays in userIds but doesn't count.
+// channels holds optional per-area channel ids from /t-o channels: { tournaments, updates, posts, stats }. unset areas
+// use the main posts channel.
 //
 // and once per bot, in GLOBAL_KEYS below:
 //
@@ -106,6 +108,7 @@ const emptyGuild = {
   nextPings: [], nextPosted: [], nextPosts: [],
   matchmaking: {}, matchmakingChannels: {}, matchmakingExpiry: {}, discordEvents: {},
   savedList: { name: null, userIds: [], posts: [] },
+  channels: {},
 };
 
 // the root also keeps a copy of every guild key so old state files and tests keep working, and live servers
