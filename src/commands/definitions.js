@@ -1,9 +1,8 @@
-import { ApplicationCommandOptionType as Option, ApplicationCommandType, ChannelType, InteractionContextType, PermissionFlagsBits } from 'discord.js';
+import { ApplicationCommandOptionType as Option, ApplicationCommandType, ChannelType, PermissionFlagsBits } from 'discord.js';
 import * as startgg from '../startgg.js';
 import {
   CHANNEL_AREAS, MAX_AUTO_TRACK_PLAYERS, MAX_STARTING_MAX, MESSAGE_TYPES, MIN_STARTING_MAX, STARTING_LISTS, STAT_REPLY_MODES, SWITCH_ABOUT, THREAD_MODES, WEEKDAYS,
 } from '../message-settings.js';
-import { isMultiGuild } from '../store.js';
 import { funCommands } from '../fun/index.js';
 
 // /characters game choices. left out, it goes with whichever has more reported
@@ -603,12 +602,6 @@ const commands = [
   { type: ApplicationCommandType.User, name: MEMBER_H2H },
   { type: ApplicationCommandType.User, name: MEMBER_SCOUT },
 ];
-
-// global commands also show in DMs with the bot, where the answer would be a DM to someone who might not be in
-// any of its servers. single-server builds register to the one server, so theirs only ever show there
-if (isMultiGuild()) {
-  for (const command of commands) command.contexts = [InteractionContextType.Guild];
-}
 
 // the one command that works anywhere: any channel, DMs and group chats. see anywhereCommands in index.js
 const ANYWHERE = 'go-bills';

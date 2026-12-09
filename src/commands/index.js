@@ -32,26 +32,19 @@ import { commandsFor, language } from '../i18n.js';
 
 export { commands } from './definitions.js';
 
-// what gets registered with discord at startup. a single-server build registers the server's saved language, so a
-// restart or a new deploy comes back in whatever a TO picked. multi-server commands are global, so they keep english
-// bases and each person's discord language picks the spanish
-export const registeredCommands = () => commandsFor(commands, isMultiGuild() ? 'en' : language());
+// Guild registration uses the same saved switches as the handlers.
+export const registeredCommands = () => commandsFor(commands.filter((command) => commandsOn(groupOf(command.name))), language());
 
-// /go-bills also in DMs and group chats, as a user-installed app too. on a multi-server build that's every global
-// command with it opened up. a single-server build already has it in the server, so its global one is just DMs
 export function anywhereCommands() {
-  const anywhere = (command) => ({
+  const bills = commandsFor(commands.filter((command) => command.name === ANYWHERE), 'en');
+  return bills.map((command) => ({
     ...command,
     integration_types: [ApplicationIntegrationType.GuildInstall, ApplicationIntegrationType.UserInstall],
-    contexts: [...(isMultiGuild() ? [InteractionContextType.Guild] : []), InteractionContextType.BotDM, InteractionContextType.PrivateChannel],
-  });
-  if (isMultiGuild()) return registeredCommands().map((command) => (command.name === ANYWHERE ? anywhere(command) : command));
-  return registeredCommands().filter((command) => command.name === ANYWHERE).map(anywhere);
+    contexts: [InteractionContextType.BotDM, InteractionContextType.PrivateChannel],
+  }));
 }
 
-// switching modes leaves the other mode's commands registered, and discord lists both, so every command shows
-// twice. multi-server clears each server's own copies and single-server the global ones. one that won't clear
-// only gets logged, since the commands still work, just listed twice
+// Clear old global registrations if Discord refuses the separate DM command.
 export async function clearLeftoverCommands(managers) {
   await Promise.all(managers.map((manager) => manager.set([]).catch((err) => console.error(`couldn't clear the old commands (${err.message})`))));
 }
@@ -433,6 +426,7 @@ export function handleAutocomplete(interaction) {
 }
 
 async function autocomplete(interaction) {
+  if (turnedOff(interaction.commandName)) return interaction.respond([]);
   const focused = interaction.options.getFocused();
   const typed = focused.toLowerCase();
   const name = commandName(interaction);

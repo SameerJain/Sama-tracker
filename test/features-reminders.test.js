@@ -82,7 +82,11 @@ test('/help is one short card by default, and verbose lists every command', () =
   assert.match(short.data.description, /`\/track add`/);
   assert.doesNotMatch(short.data.description, /Page \d+\//);
 
+  const previous = state.messages;
+  assert.doesNotMatch(embeds.help(true).map((card) => card.data.description).join('\n'), /\*\*Bills finals\.\*\*/);
+  state.messages = { ...previous, bills: true, events: true };
   const cards = embeds.help(true);
+  state.messages = previous;
   assert.equal(cards[0].data.title, 'Sama-tracker');
   assert.ok(cards.length > 1);
   for (const [i, card] of cards.entries()) {
@@ -92,7 +96,7 @@ test('/help is one short card by default, and verbose lists every command', () =
     assert.ok(card.data.description.endsWith(`\n${page}`));
   }
   const text = cards.map(card => card.data.description).join('\n');
-  for (const title of ['Set results', 'Stream alerts', 'Match calls', 'Tournament starting', 'Crew placements', 'Top 8s', 'Registration reminders', 'Slippi ranks', 'Bills finals', 'Weekly recap', 'Bot updates']) {
+  for (const title of ['Set results', 'Stream alerts', 'Match calls', 'Tournament starting', 'Crew placements', 'Top 8s', 'Registration reminders', 'Slippi ranks', 'Bills finals', 'Weekly recap', 'Bot updates', 'Discord events']) {
     assert.match(text, new RegExp(`\\*\\*${title}\\.\\*\\*`));
   }
   for (const { name, type } of commands) {

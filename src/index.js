@@ -1,17 +1,17 @@
 import { ActivityType, Client, Events, GatewayIntentBits, MessageFlags, PermissionFlagsBits, RESTJSONErrorCodes } from 'discord.js';
 import { anywhereCommands, buttonFailed, clearLeftoverCommands, handleAutocomplete, handleButton, handleCommand, registeredCommands } from './commands/index.js';
-import { ANYWHERE } from './commands/definitions.js';
+import { ANYWHERE, COMMAND_GROUPS } from './commands/definitions.js';
 import { inTurn } from './commands/turns.js';
 import { failureMessage } from './commands/shared.js';
 import { seedFirstTO } from './commands/to.js';
 import { badToken, checkToken } from './startgg.js';
 import { missingThreadPermissions, startTracking, stopTracking, dropGuildChannel } from './tracker.js';
-import { messageSettings } from './message-settings.js';
+import { MESSAGE_TYPES, messageSettings } from './message-settings.js';
 import { setFallbackImage } from './embeds/index.js';
 import { warmFunPosts } from './fun/index.js';
 import { setHealthReady, startHealth, stopHealth } from './health.js';
 import { setMasterClient } from './master.js';
-import { flushSave, forGuild, guildLocal, isMultiGuild, migrateLegacyToGuild, postsChannelId, save } from './store.js';
+import { flushSave, forGuild, guildLocal, isMultiGuild, migrateLegacyToGuild, postsChannelId, save, state } from './store.js';
 
 // answered until the bot is logged in and tracking, so railway only switches
 // traffic to a new deploy once it can post. set in service settings as the healthcheck path
@@ -75,8 +75,12 @@ const client = new Client({
 });
 
 // replaces whatever was registered before, so old commands go away
-async function registerCommands(manager) {
+async function registerCommands(manager, guildId) {
   await manager.set(registeredCommands()).catch((err) => {
+    if (guildId) {
+      console.error(`could not register commands for ${guildId} (${err.message})`);
+      return;
+    }
     if (err.code === RESTJSONErrorCodes.MissingAccess) quit('couldn\'t register the commands, re-invite the bot with the applications.commands scope');
     // usually a command in definitions.js breaking one of discord's limits, which the message names
     quit(`couldn't register the commands (${err.message})`);
@@ -125,20 +129,26 @@ function goLive(singleChannel) {
   setHealthReady(true);
 }
 
+async function registerGuild(guild) {
+  if (!state.guilds[guild.id]) {
+    const entry = forGuild(guild.id);
+    entry.messages.commandsOff = Object.keys(COMMAND_GROUPS);
+    for (const type of Object.keys(MESSAGE_TYPES)) entry.messages[type] = false;
+    save();
+  }
+  await guildLocal.run(guild.id, () => registerCommands(guild.commands, guild.id));
+}
+
 // every server the bot is in, each posting in the channel /t-o auto-posts picked there
 async function bootMulti() {
   // before the first await, since a command that lands while the commands register makes the server's entry,
   // and the migration only copies into one that doesn't exist yet
   if (process.env.GUILD_ID) migrateLegacyToGuild(process.env.GUILD_ID, process.env.CHANNEL_ID);
-  // one registration for every server. global commands can take up to an hour to show up
-  // on a server that just invited the bot, which is why /t-o auto-posts says to wait a little
   await client.application.fetch().catch(() => null);
-  if (!await registerAnywhere(client.application.commands)) await registerCommands(client.application.commands);
+  if (!await registerAnywhere(client.application.commands)) await clearLeftoverCommands([client.application.commands]);
 
   const guilds = [...client.guilds.cache.values()];
-  // a server that ran the single-server build still has its own copy of every command
-  await clearLeftoverCommands(guilds.map((guild) => guild.commands));
-  for (const guild of guilds) forGuild(guild.id);
+  for (const guild of guilds) await registerGuild(guild);
   if (!guilds.length) console.error('bot isn\'t in any server yet, invite it with the invite link in the README, then run /t-o auto-posts there');
 
   for (const guild of guilds) {
@@ -199,12 +209,10 @@ async function bootSingle() {
 
 client.once(Events.ClientReady, () => (isMultiGuild() ? bootMulti() : bootSingle()));
 
-// multi-server only: a server that invites the bot later gets its own empty entry. global
-// commands can take up to an hour to appear there, and /t-o auto-posts picks its posts channel
+// Start optional commands off for new servers. Rejoining servers keep their saved settings.
 if (isMultiGuild()) {
   client.on(Events.GuildCreate, async (guild) => {
-    forGuild(guild.id);
-    save();
+    await registerGuild(guild);
     console.log(`joined ${guild.name}, run /t-o auto-posts channel:#channel there`);
     guildLocal.run(guild.id, () => seedFirstTO(guild)).catch(console.error);
   });

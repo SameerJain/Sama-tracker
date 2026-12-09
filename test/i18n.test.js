@@ -136,7 +136,7 @@ test('a registration that fails after the switch only gets logged, since the lan
   const reply = await switchLanguage('es', { commands: { set: async () => { throw new Error('rate limited'); } } });
   assert.match(reply.content, /Idioma:\*\* Español/);
   assert.equal(state.messages.language, 'es');
-  assert.match(logged.join('\n'), /registering the commands in the new language failed: rate limited/);
+  assert.match(logged.join('\n'), /registering the commands failed: rate limited/);
 });
 
 test('/help reads in spanish, short and full, within discord\'s card limit', () => {

@@ -228,15 +228,15 @@ test('a tracked tournament posts every called set by default', async () => {
 // });
 
 // the TO commands
-const { handleButton, handleCommand } = await import('../src/commands/index.js');
+const { handleAutocomplete, handleButton, handleCommand } = await import('../src/commands/index.js');
 const { cleanState } = await import('../src/store.js');
 const said = (calls) => calls.findLast(([kind]) => kind !== 'defer')[1].content;
 const to = 'to-discord';
-async function run(commandName, user, { group = null, subcommand = null, values = {}, manage = true } = {}) {
+async function run(commandName, user, { group = null, subcommand = null, values = {}, manage = true, guild = { id: 'guild' } } = {}) {
   const calls = [];
   const interaction = {
     calls, commandName, user: { id: user }, member: { id: user, roles: { cache: new Map() } },
-    guild: { id: 'guild' }, memberPermissions: { has: () => manage },
+    guild, memberPermissions: { has: () => manage },
     options: {
       getSubcommandGroup: () => group, getSubcommand: () => subcommand,
       getString: (name) => values[name] ?? null, getBoolean: (name) => values[name] ?? null,
@@ -422,6 +422,21 @@ test('/t-o feature-select turns a group of commands off and on, and anyone can l
 
   await run('t-o', to, { subcommand: 'feature-select', values: { group: 'fun', on: true } });
   assert.deepEqual(state.messages.commandsOff, ['stats']);
+
+  // a flip registers the server's commands again, so the picker changes right away
+  const registered = [];
+  const guild = { id: 'guild', commands: { set: async (list) => registered.push(list.map((command) => command.name)) } };
+  let calls = await run('t-o', to, { subcommand: 'feature-select', values: { group: 'fun', on: false }, guild });
+  assert.equal(registered.length, 1);
+  assert.ok(!registered[0].includes('melee') && !registered[0].includes('stats') && registered[0].includes('help'));
+  assert.ok(!calls.some(([kind]) => kind === 'followUp'));
+  // discord turning the list down, like past its daily limit, still saves and says the picker didn't change
+  guild.commands.set = async () => { throw new Error('Max number of daily application command creates has been reached (200)'); };
+  calls = await run('t-o', to, { subcommand: 'feature-select', values: { group: 'fun', on: true }, guild });
+  assert.deepEqual(state.messages.commandsOff, ['stats']);
+  const [, note] = calls.find(([kind]) => kind === 'followUp');
+  assert.equal(note.flags, MessageFlags.Ephemeral);
+  assert.match(note.content, /^Saved, but Discord didn't take the new command list/);
 });
 
 test('a command or button from a group that\'s off answers privately that it\'s off', async () => {
@@ -433,6 +448,9 @@ test('a command or button from a group that\'s off answers privately that it\'s 
     assert.equal(calls[0][1].flags, MessageFlags.Ephemeral, name);
     assert.match(calls[0][1].content, /That's turned off in this server \(\*\*(Fun commands|Stat lookups)\*\*\)\. A TO can turn it back on with `\/t-o feature-select`\./, name);
   }
+  const choices = [];
+  await handleAutocomplete({ commandName: 'stats', respond: (result) => choices.push(result) });
+  assert.deepEqual(choices, [[]]);
   // a head to head button on a match call from before stats went off
   const pressed = [];
   await handleButton({

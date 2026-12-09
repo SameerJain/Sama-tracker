@@ -9,10 +9,11 @@ const directory = mkdtempSync(join(tmpdir(), 'sama-single-'));
 process.env.STATE_DIR = directory;
 delete process.env.MULTI_GUILD;
 delete process.env.ANTHROPIC_API_KEY;
-const { isMultiGuild } = await import('../src/store.js');
+const { isMultiGuild, state } = await import('../src/store.js');
 const { commands } = await import('../src/commands/definitions.js');
 const { registeredCommands, anywhereCommands } = await import('../src/commands/index.js');
 const { help } = await import('../src/embeds/system.js');
+const { MESSAGE_TYPES } = await import('../src/message-settings.js');
 after(() => rmSync(directory, { recursive: true, force: true }));
 
 test('single-server builds can pick one channel and read the root', async () => {
@@ -40,5 +41,32 @@ test('the saved single-server channel overrides the environment default', async 
     state.channelId = null;
     if (previous === undefined) delete process.env.CHANNEL_ID;
     else process.env.CHANNEL_ID = previous;
+  }
+});
+
+test('off groups are omitted from registration and both help views until enabled again', () => {
+  const previous = state.messages;
+  try {
+    for (const off of [true, false]) {
+      const posts = Object.fromEntries(Object.keys(MESSAGE_TYPES).map((type) => [type, !off]));
+      state.messages = { commandsOff: off ? ['stats', 'matchmaking', 'slippi', 'fun', 'data', 'socials', 'samai', 'bills', 'tournaments'] : [], ...posts };
+      const names = registeredCommands().map((command) => command.name);
+      for (const name of ['stats', 'slippi', 'matchmaking', 'view_pfp', 'data', 'socials', 'samai', 'go-bills', 'upcoming']) {
+        assert.equal(names.includes(name), !off, name);
+        for (const verbose of [false, true]) {
+          assert.equal(JSON.stringify(help(verbose)).includes(`\`/${name}`), !off, `${name} in help (verbose: ${verbose})`);
+        }
+      }
+      assert.ok(names.includes('help'));
+      assert.equal(JSON.stringify(help(true)).includes('**Set results.**'), !off);
+      // the short card's run-on lines keep whatever is on, and a section with nothing on drops out whole
+      const short = help(false)[0].data.description;
+      assert.equal(short.includes('`/slippi leaderboard` netplay ranks · `/matchmaking role game:` get game pings'), !off);
+      assert.match(short, /`\/t-o auto-posts` what posts here · `\/sama-status`/);
+      assert.doesNotMatch(short, /^-# ?$/m);
+      assert.equal(JSON.stringify(help(true)).includes('Posted here for tournaments'), !off);
+    }
+  } finally {
+    state.messages = previous;
   }
 });

@@ -163,14 +163,16 @@ test('a multi-server start with no servers yet says to invite it, and still goes
 });
 
 test('a rejected /go-bills DM registration logs a warning and falls back to server-only commands', (t) => {
-  const { status, out, err } = runBot(t, MULTI, { register: { once: true, message: 'User Install disabled' } });
+  const { status, out, err } = runBot(t, MULTI, {
+    register: { once: true, message: 'User Install disabled' }, guilds: [{ id: 'guild' }],
+  });
   assert.equal(status, 0, err);
   assert.match(err, /couldn't register \/go-bills for DMs and group chats/);
   assert.match(out, /FAKE registered \d+/);
 });
 
 test('a multi-server start goes through each server\'s channel, skipping what it can\'t use', async (t) => {
-  const { writeFileSync } = await import('node:fs');
+  const { readFileSync, writeFileSync } = await import('node:fs');
   const dir = mkdtempSync(join(tmpdir(), 'sama-bot-multi-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const saved = (channelId) => ({ channelId });
@@ -179,18 +181,19 @@ test('a multi-server start goes through each server\'s channel, skipping what it
   }));
   const { status, out, err } = runBot(t, { ...MULTI, STATE_DIR: dir }, {
     guilds: [
-      { id: 'none', name: 'No Channel' }, { id: 'broken', name: 'Broken' }, { id: 'gone', name: 'Gone' },
+      { id: 'none', name: 'No Channel', register: { message: 'Registration unavailable' } }, { id: 'broken', name: 'Broken' }, { id: 'gone', name: 'Gone' },
       { id: 'voice', name: 'Voice' }, { id: 'locked', name: 'Locked' }, { id: 'good', name: 'Good' },
     ],
     channels: [
       { id: 'c-broken', fails: { message: 'Discord is out' } }, { id: 'c-gone', fails: { code: 10003, message: 'Unknown Channel' } },
       { id: 'c-voice', text: false }, { id: 'c-locked', name: 'locked', denied: ['SendMessages'] }, { id: 'c-good', name: 'good' },
     ],
-    joins: [{ id: 'new', name: 'New Server' }],
+    joins: [{ id: 'new', name: 'New Server' }, { id: 'good', name: 'Good' }],
     leaves: [{ id: 'good', name: 'Good' }, { id: 'nameless', name: null }],
     settle: 60,
   });
   assert.equal(status, 0, err);
+  assert.match(err, /could not register commands for none/);
   assert.match(err, /no posts channel set in No Channel/);
   assert.match(err, /couldn't load posts channel for Broken \(Discord is out\)/);
   // a channel that's just gone isn't worth a second line
@@ -200,6 +203,10 @@ test('a multi-server start goes through each server\'s channel, skipping what it
   assert.match(err, /missing permissions in #locked \(Locked\): SendMessages/);
   assert.match(out, /posting in #good \(Good\)/);
   assert.match(out, /joined New Server, run \/t-o auto-posts/);
+  const { guilds } = JSON.parse(readFileSync(join(dir, 'state.json'), 'utf8'));
+  assert.ok(guilds.new.messages.commandsOff.includes('stats'));
+  assert.equal(guilds.new.messages.sets, false);
+  assert.equal(guilds.good.messages.commandsOff, undefined);
   assert.match(out, /left Good, keeping its saved entry/);
   assert.match(out, /left nameless, keeping its saved entry/);
 });
