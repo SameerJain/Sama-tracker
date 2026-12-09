@@ -32,12 +32,18 @@ export default {
   '`/upcoming` tournaments the crew is in · `/bracket` bracket links · `/stream_link` stream links':
     '`/upcoming` torneos donde juega la crew · `/bracket` enlaces de brackets · `/stream_link` enlaces de streams',
   '**More**': '**Más**',
-  '`/slippi leaderboard` netplay ranks · `/matchmaking role game:` get game pings · `/matchmaking search game:` find games':
-    '`/slippi leaderboard` rangos de netplay · `/matchmaking role game:` recibe pings para jugar · `/matchmaking search game:` busca partidas',
-  '`/data` the MNSB and UB Smash data pages · `/t-o auto-posts` what posts here · `/sama-status` uptime and last checks':
-    '`/data` las páginas de datos de MNSB y UB Smash · `/t-o auto-posts` qué se publica aquí · `/sama-status` tiempo encendido y últimas revisiones',
-  '-# `/socials` saved links · `/profile` start.gg profiles · `/view_pfp` my picture · `/samai` ask sam.ai · `/64` `/melee` `/brawl` `/sm4sh` `/ult` `/pplus` `/go-bills` for fun':
-    '-# `/socials` enlaces guardados · `/profile` perfiles de start.gg · `/view_pfp` mi foto · `/samai` pregúntale a sam.ai · `/64` `/melee` `/brawl` `/sm4sh` `/ult` `/pplus` `/go-bills` para divertirse',
+  '`/slippi leaderboard` netplay ranks': '`/slippi leaderboard` rangos de netplay',
+  '`/matchmaking role game:` get game pings': '`/matchmaking role game:` recibe pings para jugar',
+  '`/matchmaking search game:` find games': '`/matchmaking search game:` busca partidas',
+  '`/data` the MNSB and UB Smash data pages': '`/data` las páginas de datos de MNSB y UB Smash',
+  '`/t-o auto-posts` what posts here': '`/t-o auto-posts` qué se publica aquí',
+  '`/sama-status` uptime and last checks': '`/sama-status` tiempo encendido y últimas revisiones',
+  '`/socials` saved links': '`/socials` enlaces guardados',
+  '`/profile` start.gg profiles': '`/profile` perfiles de start.gg',
+  '`/view_pfp` my picture': '`/view_pfp` mi foto',
+  '`/samai` ask sam.ai': '`/samai` pregúntale a sam.ai',
+  '`/64` `/melee` `/brawl` `/sm4sh` `/ult` `/pplus`': '`/64` `/melee` `/brawl` `/sm4sh` `/ult` `/pplus`',
+  '`/go-bills` for fun': '`/go-bills` para divertirse',
   // the full list
   '**General**': '**General**',
   '`/help` this list': '`/help` esta lista',
@@ -61,8 +67,8 @@ export default {
     '`/track posts` enciende o apaga tus resultados de sets y avisos de stream. Los TOs pueden cambiar los de cualquiera, o los de todos con `player:all`, que pregunta primero. Cualquiera puede verlos',
   '`/t-o cleanup` untrack everyone whose start.gg Discord isn\'t in this server. Asks first. TOs only':
     '`/t-o cleanup` deja de seguir a todos los que no tengan su Discord de start.gg en este servidor. Pregunta primero. Solo TOs',
-  '`/upcoming` tracked tournaments, and any other with 3 or more of the crew. `player:` checks one person, live from start.gg when linked but not tracked':
-    '`/upcoming` torneos seguidos, y cualquier otro con 3 o más de la crew. `player:` revisa a una persona, en vivo desde start.gg si está vinculada pero no la sigo',
+  '`/upcoming` tracked tournaments, and any other with 3 or more of the crew. `player:` checks one person, live from start.gg when linked but not tracked, and `user:` a server member':
+    '`/upcoming` torneos seguidos, y cualquier otro con 3 o más de la crew. `player:` revisa a una persona, en vivo desde start.gg si está vinculada pero no la sigo, y `user:` a un miembro del servidor',
   '`/recent` latest sets': '`/recent` últimos sets',
   '`/run` your run and next opponent in each bracket, soonest first, with the station and scheduled time when the TO sets them. Only you see it, and its head-to-head buttons too':
     '`/run` tu recorrido y próximo rival en cada bracket, el más próximo primero, con la estación y la hora programada cuando el TO las pone. Solo tú lo ves, y sus botones de cara a cara también',
@@ -95,8 +101,8 @@ export default {
   '`/link` tie your Discord to your start.gg. Leave out the link and it finds yours':
     '`/link` vincula tu Discord con tu start.gg. Si dejas el enlace vacío, encuentra el tuyo',
   '`/unlink` undo that, with an Undo button for a minute': '`/unlink` deshace eso, con un botón Deshacer durante un minuto',
-  '-# Tracking posts someone\'s results here. Linking posts nothing, it just tells commands who you are: a blank player means you, `/scout` works and others can pick you. Tracked players with Discord on start.gg don\'t need it':
-    '-# Seguir a alguien publica sus resultados aquí. Vincular no publica nada, solo le dice a los comandos quién eres: un jugador vacío eres tú, `/scout` funciona y otros pueden elegirte. Los jugadores seguidos con Discord en start.gg no lo necesitan',
+  '-# Tracking posts someone\'s results here. Linking posts nothing, it just tells commands who you are: a blank player means you, and others can pick you. Tracked players with Discord on start.gg don\'t need it':
+    '-# Seguir a alguien publica sus resultados aquí. Vincular no publica nada, solo le dice a los comandos quién eres: un jugador vacío eres tú y otros pueden elegirte. Los jugadores seguidos con Discord en start.gg no lo necesitan',
   '**Player stats**': '**Estadísticas de jugadores**',
   '`/stats` set record, placements and best upset': '`/stats` récord de sets, posiciones y mejor upset',
   '`/doubles` one player\'s 2v2 record, partners and placements': '`/doubles` récord en 2v2 de un jugador, sus compañeros y posiciones',
@@ -212,7 +218,7 @@ export default {
   '`channel:` picks the main channel for bot replies and automatic posts, with its threads. Settings work privately anywhere; matchmaking can use another channel': '`channel:` elige el canal principal para respuestas y publicaciones automáticas del bot, con sus hilos. Los ajustes funcionan en privado desde cualquier canal; matchmaking puede usar otro',
   '-# `private:True` on `/stats`, `/h2h`, `/predict`, `/progress`, `/doubles`, `/characters`, `/recent` and `/profile` answers only to you unless a TO set `stat_replies` to public. `/scout` and `/run` always answer privately':
     '-# `private:True` en `/stats`, `/h2h`, `/predict`, `/progress`, `/doubles`, `/characters`, `/recent` y `/profile` responde solo para ti salvo que un TO ponga `stat_replies` en público. `/scout` y `/run` siempre responden en privado',
-  '-# `user:` picks a Discord member for `/stats`, `/progress`, `/characters`, `/doubles`, `/recent`, `/upcoming` and `/run` instead of `player:`, and for `/h2h`, `/predict` and `/scout` instead of `opponent:`. Use `/track add` or `/link` first': '-# `user:` elige un miembro de Discord para `/stats`, `/progress`, `/characters`, `/doubles`, `/recent`, `/upcoming` y `/run` en vez de `player:`, y para `/h2h`, `/predict` y `/scout` en vez de `opponent:`. Usa primero `/track add` o `/link`',
+  '-# `user:` picks a Discord member for `/stats`, `/progress`, `/characters`, `/doubles`, `/recent` and `/run` instead of `player:`, and for `/h2h`, `/predict` and `/scout` instead of `opponent:`. Use `/track add` or `/link` first': '-# `user:` elige un miembro de Discord para `/stats`, `/progress`, `/characters`, `/doubles`, `/recent` y `/run` en vez de `player:`, y para `/h2h`, `/predict` y `/scout` en vez de `opponent:`. Usa primero `/track add` o `/link`',
   '**Bot updates.** Once per new version in every server\'s bot channel, with when it deployed and the commit message. A missed one retries every minute, including after channel setup or a restart. `/t-o auto-posts updates:False` turns them off':
     '**Actualizaciones del bot.** Una vez por versión nueva en el canal del bot de cada servidor, con cuándo se publicó y el mensaje del commit. Si una no sale, se reintenta cada minuto, incluso después de configurar el canal o reiniciar. `/t-o auto-posts updates:False` las apaga',
   '`/t-o feature-select` turn groups of commands on or off, like the fun commands or stat lookups': '`/t-o feature-select` activa o apaga grupos de comandos, como los de diversión o las estadísticas',

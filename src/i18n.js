@@ -55,7 +55,7 @@ export const permissionList = (names) => listOf(names.map((name) => t(name)));
 const DISCORD_SPANISH = ['es-ES', 'es-419'];
 
 // the commands with spanish next to every description and choice. lang picks the base one, which every
-// other discord language shows: a single-server build registers the server's own language, so switching
+// other discord language shows: guild commands use the server's own language, so switching
 // it switches the descriptions. names stay english, since they're what the handlers and /help go by,
 // except the Apps menu ones, which are only ever read
 export function commandsFor(commands, lang = 'en') {

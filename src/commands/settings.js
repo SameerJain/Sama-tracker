@@ -10,7 +10,7 @@ import { COMMAND_GROUPS } from './definitions.js';
 import { cantMakeEvents } from '../discord-events.js';
 import { switchFunLanguage } from '../fun/index.js';
 import { count } from '../embeds/shared.js';
-import { commandsFor, LANGUAGES, language, listOf, permissionList, t } from '../i18n.js';
+import { LANGUAGES, language, listOf, permissionList, t } from '../i18n.js';
 import { isSelf, linkedPlayer, readTracked, replyEphemeral, replyInParts, replyNotTracked } from './shared.js';
 import { askFirst, confirmable, undoRow } from './confirm.js';
 import { isTO, notTO } from './to.js';
@@ -122,7 +122,7 @@ async function configureSettings(interaction) {
   }
   const tracked = applySettings(asked);
   await replyInParts(interaction, [...settingsLines(), ...tracked, ...channelLines], { ephemeral: true });
-  await registerLanguage(interaction.guild, pickedLanguage);
+  if (pickedLanguage) await refreshCommands(interaction.guild);
 }
 
 // /t-o schedule: day, time and timezone for the weekly recap and Upcoming this week
@@ -208,14 +208,14 @@ function applySettings({ changes, channel }) {
   return autoTracked.length ? [t`Tracking now: ${listOf(autoTracked.map((tournament) => escapeMarkdown(tournament.name)))}.`] : [];
 }
 
-// a single-server build registers its commands in the server's language, so their descriptions switch too.
-// multi-server commands are global, so there each person's own discord language picks. the setting already
-// saved either way, so a failed registration only gets logged
-async function registerLanguage(guild, picked) {
-  if (!picked || isMultiGuild()) return;
-  const { commands } = await import('./definitions.js');
-  await guild?.commands?.set(commandsFor(commands, picked))
-    .catch((err) => console.error('registering the commands in the new language failed:', err.message));
+// false when discord turned the list down, like past its 200 new commands a server a day, which turning groups
+// on and off while testing can reach. the switch is saved either way
+async function refreshCommands(guild) {
+  const { registeredCommands } = await import('./index.js');
+  return guild?.commands?.set(registeredCommands()).then(() => true, (err) => {
+    console.error('registering the commands failed:', err.message);
+    return false;
+  });
 }
 
 // the full list would run past what one message holds, so the answer is what changed and where to see the rest
@@ -227,7 +227,7 @@ confirmable('settings', {
     if (!asked) return { content: t('That button doesn\'t work anymore. Run `/t-o auto-posts` again.') };
     const off = Object.keys(MESSAGE_TYPES).filter((type) => asked.changes[type] === false);
     const tracked = applySettings(asked);
-    registerLanguage(press?.guild, asked.changes.language).catch((err) => console.error('registering the commands failed:', err.message));
+    if (asked.changes.language) refreshCommands(press?.guild).catch((err) => console.error('registering the commands failed:', err.message));
     return { content: [t`Turned off ${postNames(off)}.`, ...tracked, ...asked.channelLines, t('-# `/t-o auto-posts` with no options shows every setting.')].join('\n') };
   },
   cancel: (target) => {
@@ -289,13 +289,12 @@ function commandGroupLines() {
   return lines;
 }
 
-// /t-o feature-select: which groups of commands are on in this server, and who sees stat answers. a group that's
-// off still shows in discord's list, since multi-server commands are shared, and answers privately that it's off
-function commandGroups(interaction) {
+// /t-o feature-select changes which commands are registered and who sees stat answers.
+async function commandGroups(interaction) {
   const group = interaction.options.getString('group');
   const on = interaction.options.getBoolean('on');
   const statReplies = interaction.options.getString('stat_replies');
-  const note = t('-# A group that\'s off still shows in Discord\'s command list and answers that it\'s off. `/scout` and `/run` always answer privately. Server Settings > Integrations can also hide commands from roles or channels.');
+  const note = t('-# Disabled groups are hidden from Discord and help. `/scout` and `/run` always answer privately. Server Settings > Integrations can also hide commands from roles or channels.');
   if (on === null && statReplies === null) return replyEphemeral(interaction, [...commandGroupLines(), note].join('\n'));
   if (on !== null && !Object.hasOwn(COMMAND_GROUPS, group ?? '')) return replyEphemeral(interaction, t('Pick a `group` to turn on or off.'));
   if (statReplies !== null && !Object.hasOwn(STAT_REPLY_MODES, statReplies)) return replyEphemeral(interaction, t('Pick both, private or public for stat answers.'));
@@ -316,7 +315,10 @@ function commandGroups(interaction) {
   }
   state.messages = next;
   save();
-  return replyEphemeral(interaction, [...changed, '', ...commandGroupLines()].join('\n'));
+  await replyEphemeral(interaction, [...changed, '', ...commandGroupLines()].join('\n'));
+  if (on !== null && await refreshCommands(interaction.guild) === false) {
+    await interaction.followUp({ content: t('Saved, but Discord didn\'t take the new command list, so its command picker hasn\'t changed yet. Flip it again later to try again.'), flags: MessageFlags.Ephemeral });
+  }
 }
 
 // /t-o channels: route tournament feed, bot updates, other automatic posts or stat lookups to separate channels.

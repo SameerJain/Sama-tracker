@@ -255,7 +255,7 @@ export function masterScript(doc, win) {
       ];
     });
     const statReplyOptions = Object.entries(s.statReplyModes).map(([value, label]) => `<option value="${esc(value)}"${settings.statReplies === value ? ' selected' : ''}>${esc(label)}</option>`).join('');
-    html += section('Features', 'Turn each feature on or off for this server. Commands that are off answer that they\'re off, and automatic posts that are off don\'t go out, at any tournament. Setup, tracking, /t-o and /get-roles always stay on.',
+    html += section('Features', 'Turn each feature on or off for this server. Commands that are off come off the server\'s command list and /help right away, saved data stays for when they\'re back on, and automatic posts that are off don\'t go out, at any tournament. Setup, tracking, /t-o and /get-roles always stay on.',
       table(['Feature', 'Commands', 'Commands on', 'Automatic posts'], features, '')
       + `<dl><dt>Who sees stat answers</dt><dd><select data-stat-replies aria-label="Who sees stat answers">${statReplyOptions}</select><small>/scout and /run always answer privately in every mode.</small></dd></dl>`
       + actions(fill('t-o feature-select', 'Change command groups'), fill('t-o auto-posts', 'Change posts')));

@@ -62,6 +62,7 @@ const users = {
 };
 const guild = {
   id: 'guild-1', name: 'Buffalo Smash',
+  commands: { set: async () => {} },
   channels: { cache: new Map([[TEXT, channel(TEXT, 'bot', 0)], [VOICE, channel(VOICE, 'voice', 2, false)], [THREAD, channel(THREAD, 'thread', 11)]]) },
   roles: { cache: new Map([['guild-1', { id: 'guild-1', name: '@everyone' }], [TO_ROLE, { id: TO_ROLE, name: 'TO' }]]) },
   members: {
@@ -614,7 +615,8 @@ test('the Features list has every command group and every automatic post once', 
   assert.deepEqual([...posts].sort(), Object.keys(snap.switches).sort());
 });
 
-test('command groups flip as switches that run /t-o feature-select, and the overview shows the Tournament starting list', async () => {
+test('command groups flip as switches that run /t-o feature-select, and the overview shows the Tournament starting list', async (t) => {
+  const set = t.mock.method(guild.commands, 'set');
   const { $ } = page();
   await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
   assert.match($('view').innerHTML, /<dt>Tournament starting<\/dt><dd>Server members who entered, skipped past 32 people/);
@@ -627,6 +629,7 @@ test('command groups flip as switches that run /t-o feature-select, and the over
   fun.dispatch('change');
   await until(() => /^Ran \/t-o feature-select/.test($('msg').textContent));
   assert.deepEqual(state.messages.commandsOff, ['fun']);
+  assert.equal(set.mock.calls[0].arguments[0].some((command) => command.name === '64'), false);
   assert.equal($('view').querySelector('[data-group-switch="fun"]').checked, false);
   $('msg').textContent = '';
   const back = $('view').querySelector('[data-group-switch="fun"]');
@@ -634,6 +637,7 @@ test('command groups flip as switches that run /t-o feature-select, and the over
   back.dispatch('change');
   await until(() => /^Ran \/t-o feature-select/.test($('msg').textContent));
   assert.deepEqual(state.messages.commandsOff, []);
+  assert.equal(set.mock.calls[1].arguments[0].some((command) => command.name === '64'), true);
 
   // stat answers dropdown under Features runs /t-o feature-select stat_replies
   const statSel = $('view').querySelector('[data-stat-replies]');
