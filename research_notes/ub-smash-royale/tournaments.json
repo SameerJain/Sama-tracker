@@ -813,5 +813,22 @@
       "id": 792375,
       "slug": "user/17eb61f6"
     }
+  },
+  {
+    "id": 980254,
+    "name": "SMASH ROYALE #53",
+    "slug": "tournament/smash-royale-53",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Clemens Hall, Buffalo, NY 14228, USA",
+    "numAttendees": 37,
+    "startAt": 1796430600,
+    "endAt": 1796446740,
+    "isOnline": false,
+    "owner": {
+      "id": 792375,
+      "slug": "user/17eb61f6"
+    }
   }
 ]

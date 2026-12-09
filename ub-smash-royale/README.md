@@ -5,7 +5,7 @@ Charts are static SVGs in `images/`, raw numbers in `data/` (JSON + CSV).
 
 ## What's inside
 
-- 82 events: 51 numbered (series numbered 1–52; #13 skipped over summer 2024)
+- 83 events: 52 numbered (series numbered 1–53; #13 skipped over summer 2024)
   plus 31 off-week club events in between them during term. On weeks are the traditional
   competitive 1v1 ranked events, and off weeks are fun events with extra modes. Every view with off weeks
   counts them in every card, and the numbers at the top of a page always count that view,
@@ -49,7 +49,7 @@ Charts are static SVGs in `images/`, raw numbers in `data/` (JSON + CSV).
 - Largest Attendance: Smash Royale #1 - UB Smash Club, 65 attendees, 2023-09-06.
 - Winners merged by start.gg player id across alias/sponsor changes.
 - Events-attended ranking from full Ultimate, side bracket and Melee entrant lists plus the
-  off-week brackets, once per person per date (Unique lifetime players: ~335, a best guess).
+  off-week brackets, once per person per date (Unique lifetime players: ~339, a best guess).
   Two tournaments on one date share a night. Aliases merge by player id, saved
   profile links or the confirmed ids in `series/player-aliases.json`. Guests with the
   same name count as one person, joined to a start.gg account with that name if there is one.
@@ -65,7 +65,7 @@ Charts are static SVGs in `images/`, raw numbers in `data/` (JSON + CSV).
 - The attendance chart shows every event by default, with an optional Play and speed control, and numbers that build up as it plays.
 - The player map on every page shows totals per place, from the locations people put on their start.gg profile. A city with
   fewer than 3 people counts toward its region or state, and no per-player location is saved in this repo or on the pages.
-- Redemption bracket, another nickname for an amateur bracket, ranked separately (36 events).
+- Redemption bracket, another nickname for an amateur bracket, ranked separately (37 events).
 - Page also has most played H2Hs from every singles set (a switch narrows them
   to sets with characters reported), top-8 consistency and
   notable upsets, school-year retention, seasonality, character usage

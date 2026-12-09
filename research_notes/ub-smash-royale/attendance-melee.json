@@ -604,5 +604,128 @@
         ]
       }
     ]
+  },
+  {
+    "eventId": 1767126,
+    "tournamentId": 980254,
+    "entrants": [
+      {
+        "name": "MF | | Silktail",
+        "players": [
+          {
+            "id": 276378,
+            "tag": "Silktail"
+          }
+        ]
+      },
+      {
+        "name": "RedPikmin64",
+        "players": [
+          {
+            "id": 5655866,
+            "tag": "RedPikmin64"
+          }
+        ]
+      },
+      {
+        "name": "Drü",
+        "players": [
+          {
+            "id": 5598918,
+            "tag": "Drü"
+          }
+        ]
+      },
+      {
+        "name": "FlaagrasMiddleNut2",
+        "players": [
+          {
+            "id": 5597541,
+            "tag": "FlaagrasMiddleNut2"
+          }
+        ]
+      },
+      {
+        "name": "Shrek 2 on VHS",
+        "players": [
+          {
+            "id": 216922,
+            "tag": "Shrek 2 on VHS"
+          }
+        ]
+      },
+      {
+        "name": "CORNCOBTV | Legion",
+        "players": [
+          {
+            "id": 180890,
+            "tag": "Legion"
+          }
+        ]
+      },
+      {
+        "name": "BK_Rib",
+        "players": [
+          {
+            "id": 1442352,
+            "tag": "BK_Rib"
+          }
+        ]
+      },
+      {
+        "name": "TommyDee",
+        "players": [
+          {
+            "id": 4955361,
+            "tag": "TommyDee"
+          }
+        ]
+      },
+      {
+        "name": "Squeegee",
+        "players": [
+          {
+            "id": 2454881,
+            "tag": "Squeegee"
+          }
+        ]
+      },
+      {
+        "name": "Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
+          }
+        ]
+      },
+      {
+        "name": "PandaForce",
+        "players": [
+          {
+            "id": 3674958,
+            "tag": "PandaForce"
+          }
+        ]
+      },
+      {
+        "name": "Mike Snickerpippets",
+        "players": [
+          {
+            "id": 5653056,
+            "tag": "I love Malik Nabers"
+          }
+        ]
+      },
+      {
+        "name": "MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      }
+    ]
   }
 ]
