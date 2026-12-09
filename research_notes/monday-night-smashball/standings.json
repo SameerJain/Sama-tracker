@@ -21457,7 +21457,7 @@
         "players": [
           {
             "id": 3331431,
-            "tag": "lucipawbz"
+            "tag": "super sonic4420"
           }
         ]
       },
@@ -21561,7 +21561,7 @@
         "players": [
           {
             "id": 3331431,
-            "tag": "lucipawbz"
+            "tag": "super sonic4420"
           }
         ]
       },
@@ -21645,7 +21645,7 @@
         "players": [
           {
             "id": 997342,
-            "tag": "winters"
+            "tag": "Pirate token"
           }
         ]
       },
@@ -21863,7 +21863,7 @@
         "players": [
           {
             "id": 3331431,
-            "tag": "lucipawbz"
+            "tag": "super sonic4420"
           }
         ]
       }
@@ -21968,12 +21968,93 @@
     "tournamentName": "Monday Night SmashBall 190 @ Heart Of The Game",
     "slug": "tournament/monday-night-smashball-190-heart-of-the-game",
     "startAt": 1796686200,
-    "numAttendees": 12,
+    "numAttendees": 24,
     "eventId": 1768226,
     "eventName": "Ultimate Singles",
-    "numEntrants": 12,
+    "numEntrants": 24,
     "game": "Ultimate",
     "eventSlug": "tournament/monday-night-smashball-190-heart-of-the-game/event/ultimate-singles",
-    "standings": []
+    "standings": [
+      {
+        "placement": 1,
+        "name": "Balls | CAT",
+        "players": [
+          {
+            "id": 1423851,
+            "tag": "CAT"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "MRW",
+        "players": [
+          {
+            "id": 297614,
+            "tag": "MRW"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "DrkF | Sauce",
+        "players": [
+          {
+            "id": 2276114,
+            "tag": "Sauce"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Mufasa",
+        "players": [
+          {
+            "id": 126235,
+            "tag": "Mufasa"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "DG",
+        "players": [
+          {
+            "id": 2450682,
+            "tag": "DG"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "PPB | Tone",
+        "players": [
+          {
+            "id": 1285997,
+            "tag": "Tone"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      }
+    ]
   }
 ]

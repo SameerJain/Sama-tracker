@@ -6017,7 +6017,7 @@
       "addrState": "NY",
       "venueName": null,
       "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
-      "numAttendees": 12,
+      "numAttendees": 24,
       "startAt": 1796686200,
       "endAt": 1796705940,
       "isOnline": false,
@@ -6030,7 +6030,7 @@
           "id": 1768226,
           "name": "Ultimate Singles",
           "slug": "tournament/monday-night-smashball-190-heart-of-the-game/event/ultimate-singles",
-          "numEntrants": 12,
+          "numEntrants": 24,
           "videogame": {
             "id": 1386,
             "displayName": "Ultimate"
