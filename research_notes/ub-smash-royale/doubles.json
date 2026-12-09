@@ -7017,6 +7017,55 @@
           }
         }
       ]
+    },
+    {
+      "id": 980254,
+      "name": "SMASH ROYALE #53",
+      "slug": "tournament/smash-royale-53",
+      "city": "Buffalo",
+      "addrState": "NY",
+      "venueName": null,
+      "venueAddress": "Clemens Hall, Buffalo, NY 14228, USA",
+      "numAttendees": 37,
+      "startAt": 1796430600,
+      "endAt": 1796446740,
+      "isOnline": false,
+      "owner": {
+        "id": 792375,
+        "slug": "user/17eb61f6"
+      },
+      "events": [
+        {
+          "id": 1767124,
+          "name": "Ultimate Singles",
+          "slug": "tournament/smash-royale-53/event/ultimate-singles",
+          "numEntrants": 27,
+          "videogame": {
+            "id": 1386,
+            "displayName": "Ultimate"
+          }
+        },
+        {
+          "id": 1767126,
+          "name": "Melee Singles",
+          "slug": "tournament/smash-royale-53/event/melee-singles",
+          "numEntrants": 13,
+          "videogame": {
+            "id": 1,
+            "displayName": "Melee"
+          }
+        },
+        {
+          "id": 1767125,
+          "name": "Redemption Bracket",
+          "slug": "tournament/smash-royale-53/event/redemption-bracket",
+          "numEntrants": 11,
+          "videogame": {
+            "id": 1386,
+            "displayName": "Ultimate"
+          }
+        }
+      ]
     }
   ],
   "events": [

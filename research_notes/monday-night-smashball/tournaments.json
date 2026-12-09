@@ -2461,5 +2461,22 @@
       "id": 629994,
       "slug": "user/7564dbcc"
     }
+  },
+  {
+    "id": 980771,
+    "name": "Monday Night SmashBall 190 @ Heart Of The Game",
+    "slug": "tournament/monday-night-smashball-190-heart-of-the-game",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 12,
+    "startAt": 1796686200,
+    "endAt": 1796705940,
+    "isOnline": false,
+    "owner": {
+      "id": 629994,
+      "slug": "user/7564dbcc"
+    }
   }
 ]

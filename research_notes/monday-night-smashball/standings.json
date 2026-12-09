@@ -21962,5 +21962,18 @@
         ]
       }
     ]
+  },
+  {
+    "tournamentId": 980771,
+    "tournamentName": "Monday Night SmashBall 190 @ Heart Of The Game",
+    "slug": "tournament/monday-night-smashball-190-heart-of-the-game",
+    "startAt": 1796686200,
+    "numAttendees": 12,
+    "eventId": 1768226,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 12,
+    "game": "Ultimate",
+    "eventSlug": "tournament/monday-night-smashball-190-heart-of-the-game/event/ultimate-singles",
+    "standings": []
   }
 ]
