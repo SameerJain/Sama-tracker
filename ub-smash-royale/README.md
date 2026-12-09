@@ -5,12 +5,15 @@ Charts are static SVGs in `images/`, raw numbers in `data/` (JSON + CSV).
 
 ## What's inside
 
-- 80 tournaments: 49 numbered (series numbered 1–50; #13 skipped over summer 2024)
+- 80 events: 49 numbered (series numbered 1–50; #13 skipped over summer 2024)
   plus 31 off-week club events in between them during term. Every view with off weeks
-  counts them in every card, and the numbers at the top of a page always count that view.
+  counts them in every card, and the numbers at the top of a page always count that view,
+  in any game. Its running totals finish on the same numbers.
   The options at the top of the page change the whole dataset:
-  - `index.html`: all of UB Smash, every start.gg tournament since fall 2019, on and off
-    weeks counted in every card, with a by-the-numbers card for the whole history.
+  - `index.html`: all of UB Smash, every start.gg tournament since fall 2019. The numbers at the
+    top, the running totals and the by-the-numbers card are one count of all of it, Melee-only
+    events and Misc. Events included, with each date, bracket, set and person counted once.
+    Click a number to see what it counts. The cards below count on and off weeks, and
     Melee-only events are on the Melee page instead.
   - `on-weeks.html`: the same, only the regular numbered events.
   - `off-weeks.html`: the same, only off-week club events.
@@ -68,7 +71,7 @@ Charts are static SVGs in `images/`, raw numbers in `data/` (JSON + CSV).
 
 ## Data files
 
-- `data/tournaments.json/.csv`: all 80 tournaments + winners
+- `data/tournaments.json/.csv`: every tournament + winners
 - `data/standings.json`: top 8 of each event (Ultimate, Redemption, Melee)
 - `data/winners.json/.csv`: singles wins and every top-8 finish per player
 - `data/matchups.json/.csv`: character vs character game records (every pair with a reported game)
@@ -94,11 +97,15 @@ new doubles and rechecks recent results.
 
 Notable upsets rank local sets by the pregame prediction's estimated winner
 chance, lowest first, using cached start.gg singles from other tournaments as
-well as UB. Each view shows 10, and an arrow opens up to 25 when there are enough real
-upsets, meaning a pregame chance under 30%, so some views have fewer or no arrow.
-Records and head-to-heads are from before each set. The numbers
+well as UB. Each view shows up to 10, only sets with a pregame chance under 30%,
+so some views have fewer. Records and head-to-heads are from before each set. The numbers
 behind each ranking are in each view's `global-upsets.json`; records include
 no results after the target set.
+
+The Melee page has its own list, from Melee sets and Melee history only, with its
+numbers in `data/melee/global-upsets.json`. A set counts once both players' histories
+are cached, and `node --env-file=.env series/backfill-upsets.mjs --game melee --fetch`
+adds anyone new.
 
 Discovery requires a verified Buffalo/Amherst NY campus venue or a
 Buffalo-specific institution name. Online archives also accept recognized club

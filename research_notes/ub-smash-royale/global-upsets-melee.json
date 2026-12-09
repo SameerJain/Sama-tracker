@@ -1,0 +1,7536 @@
+{
+  "schemaVersion": 1,
+  "method": {
+    "id": "cached-global-elo-v1",
+    "label": "Upsets by pre-set cached start.gg form",
+    "scope": "Completed, non-DQ singles in the cached start.gg result graph; not an official rank or all of start.gg.",
+    "ranking": "The 60 lowest pre-set Elo win probabilities; only winners rated below their opponents, with prior sets for both. The page orders them by pregame prediction.",
+    "elo": {
+      "initialRating": 1500,
+      "k": 32,
+      "scale": 400,
+      "decay": "none",
+      "games": "separate ratings"
+    },
+    "timing": "Only completedAt strictly before the target; equal-second results update together. No night-date fallback.",
+    "prediction": "Unmodified src/predict.js on pre-set game-matched history: H2H, softened common opponents and historical seeds. Diagnostic only, not blended into Elo.",
+    "limits": [
+      "Elo probabilities are model estimates, not calibrated historical odds or subjective reputation.",
+      "Opponents start at 1500; their strength is learned only from cached edges. Uncached opponents are not recursively fetched.",
+      "All pages means all API-accessible pages in a saved snapshot, not proof of every set ever played.",
+      "Historical seeds are the values currently returned for old sets; start.gg does not provide seed revision history.",
+      "Partial candidate pools and incomplete cache coverage are reported explicitly. Small records remain provisional."
+    ]
+  },
+  "coverage": {
+    "localSets": 448,
+    "candidateSets": 448,
+    "excluded": {
+      "dq": 0,
+      "teams": 0,
+      "invalid": 0,
+      "duplicate": 0
+    },
+    "historyPlayers": 189,
+    "completeHistoryPlayers": 189,
+    "globalSets": 90290,
+    "globalPlayers": 21807,
+    "invalidHistorySets": 8947,
+    "conflictingSetIds": [],
+    "evaluated": 429,
+    "upsets": 86,
+    "skipped": {
+      "missingHistory": 0,
+      "incompleteHistory": 0,
+      "missingCompletionTime": 0,
+      "conflictingTarget": 0,
+      "noPriorHistory": 19
+    }
+  },
+  "top": [
+    {
+      "setId": "97022450",
+      "game": "Melee",
+      "eventId": 1516100,
+      "tournamentId": 858121,
+      "tournamentName": "Midweek Melee at UB 2025 Finale",
+      "eventName": "Melee Singles",
+      "startAt": 1764809100,
+      "completedAt": 1764813912,
+      "winner": {
+        "playerId": "1055253",
+        "tag": "Clibs",
+        "history": {
+          "sourcePlayerIds": [
+            "1055253"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1055253",
+              "totalPages": 96,
+              "pagesFetched": 96,
+              "fetchedAt": 1793577476
+            }
+          ]
+        },
+        "rating": 1145.9725261745339,
+        "record": {
+          "wins": 36,
+          "losses": 164,
+          "total": 200
+        }
+      },
+      "loser": {
+        "playerId": "2238020",
+        "tag": "Composure",
+        "history": {
+          "sourcePlayerIds": [
+            "2238020"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2238020",
+              "totalPages": 2,
+              "pagesFetched": 2,
+              "fetchedAt": 1793632308
+            }
+          ]
+        },
+        "rating": 1433.8849994627176,
+        "record": {
+          "wins": 6,
+          "losses": 13,
+          "total": 19
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 2
+      },
+      "probability": 0.16011705052666947,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 79908,
+        "cachedGameSetsBefore": 16154,
+        "winnerOpponents": 93,
+        "loserOpponents": 14
+      },
+      "botPrediction": {
+        "probability": 0.5084451389147885,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 5,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 2,
+          "ratio": 1.587142109573069,
+          "seededSets": 219
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 5,
+            "share": 0.38166693714829747,
+            "chance": 0.49054650898415486
+          },
+          {
+            "key": "seeding",
+            "n": 2,
+            "share": 0.4533974035903648,
+            "chance": 0.5209425619567869
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.16493565926133766
+      }
+    },
+    {
+      "setId": "65683133",
+      "game": "Melee",
+      "eventId": 992689,
+      "tournamentId": 594121,
+      "tournamentName": "UB Playing Melee #7",
+      "eventName": "Melee Singles",
+      "startAt": 1695852000,
+      "completedAt": 1695862272,
+      "winner": {
+        "playerId": "1278911",
+        "tag": "bufu",
+        "history": {
+          "sourcePlayerIds": [
+            "1278911"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1278911",
+              "totalPages": 7,
+              "pagesFetched": 7,
+              "fetchedAt": 1793633860
+            }
+          ]
+        },
+        "rating": 1263.3650874048349,
+        "record": {
+          "wins": 18,
+          "losses": 104,
+          "total": 122
+        }
+      },
+      "loser": {
+        "playerId": "3653818",
+        "tag": "Christoker",
+        "history": {
+          "sourcePlayerIds": [
+            "3653818"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "3653818",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629947
+            }
+          ]
+        },
+        "rating": 1481.2682589706542,
+        "record": {
+          "wins": 0,
+          "losses": 1,
+          "total": 1
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 0
+      },
+      "probability": 0.22194778472511276,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 47692,
+        "cachedGameSetsBefore": 8917,
+        "winnerOpponents": 61,
+        "loserOpponents": 1
+      },
+      "botPrediction": {
+        "probability": 0.49355895464918176,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 1,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 1.2222222222222223,
+          "seededSets": 123
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 1,
+            "share": 0.12737263686330438,
+            "chance": 0.4658599235309651
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.6166501542189523,
+            "chance": 0.5121680304170622
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.25597720891774334
+      }
+    },
+    {
+      "setId": "99470466",
+      "game": "Melee",
+      "eventId": 1562167,
+      "tournamentId": 881775,
+      "tournamentName": "Midweek Melee at UB #7",
+      "eventName": "Melee Singles",
+      "startAt": 1771461900,
+      "completedAt": 1771470523,
+      "winner": {
+        "playerId": "2454881",
+        "tag": "Squeegee",
+        "history": {
+          "sourcePlayerIds": [
+            "2454881"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2454881",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793630227
+            }
+          ]
+        },
+        "rating": 1520.615621255698,
+        "record": {
+          "wins": 163,
+          "losses": 179,
+          "total": 342
+        }
+      },
+      "loser": {
+        "playerId": "6747",
+        "tag": "Athos",
+        "history": {
+          "sourcePlayerIds": [
+            "6747"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "6747",
+              "totalPages": 22,
+              "pagesFetched": 22,
+              "fetchedAt": 1793634131
+            }
+          ]
+        },
+        "rating": 1734.170153672314,
+        "record": {
+          "wins": 518,
+          "losses": 118,
+          "total": 636
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 0
+      },
+      "probability": 0.22630069014745366,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 82202,
+        "cachedGameSetsBefore": 16482,
+        "winnerOpponents": 178,
+        "loserOpponents": 434
+      },
+      "botPrediction": {
+        "probability": 0.21410382955921536,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 4,
+          "better": 0,
+          "worse": 2
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 0.6,
+          "seededSets": 978
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 4,
+            "share": 0.3089811568465572,
+            "chance": 0.23688508492763044
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.5821278894227381,
+            "chance": 0.2716190297373136
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.10889095373070472
+      }
+    },
+    {
+      "setId": "97022445",
+      "game": "Melee",
+      "eventId": 1516100,
+      "tournamentId": 858121,
+      "tournamentName": "Midweek Melee at UB 2025 Finale",
+      "eventName": "Melee Singles",
+      "startAt": 1764809100,
+      "completedAt": 1764811725,
+      "winner": {
+        "playerId": "276378",
+        "tag": "Silktail",
+        "history": {
+          "sourcePlayerIds": [
+            "276378"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "276378",
+              "totalPages": 6,
+              "pagesFetched": 6,
+              "fetchedAt": 1793633985
+            }
+          ]
+        },
+        "rating": 1313.4323366135293,
+        "record": {
+          "wins": 4,
+          "losses": 20,
+          "total": 24
+        }
+      },
+      "loser": {
+        "playerId": "5115873",
+        "tag": "Dennis Hopper",
+        "history": {
+          "sourcePlayerIds": [
+            "5115873"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "5115873",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629952
+            }
+          ]
+        },
+        "rating": 1480.611068458896,
+        "record": {
+          "wins": 0,
+          "losses": 1,
+          "total": 1
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 0
+      },
+      "probability": 0.2764063045593933,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 79890,
+        "cachedGameSetsBefore": 16148,
+        "winnerOpponents": 20,
+        "loserOpponents": 1
+      },
+      "botPrediction": {
+        "probability": 0.5456407738428312,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 1.5,
+          "seededSets": 25
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.8218721865187698,
+            "chance": 0.5456407738428312
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.17812781348123027
+      }
+    },
+    {
+      "setId": "93722100",
+      "game": "Melee",
+      "eventId": 1455581,
+      "tournamentId": 827323,
+      "tournamentName": "Midweek Melee at UB",
+      "eventName": "Melee Singles",
+      "startAt": 1757503800,
+      "completedAt": 1757551822,
+      "winner": {
+        "playerId": "2308594",
+        "tag": "Plum",
+        "history": {
+          "sourcePlayerIds": [
+            "2308594"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2308594",
+              "totalPages": 9,
+              "pagesFetched": 9,
+              "fetchedAt": 1793630341
+            }
+          ]
+        },
+        "rating": 1316.4885881212037,
+        "record": {
+          "wins": 52,
+          "losses": 184,
+          "total": 236
+        }
+      },
+      "loser": {
+        "playerId": "2022234",
+        "tag": "KnockedArrow",
+        "history": {
+          "sourcePlayerIds": [
+            "2022234"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2022234",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629938
+            }
+          ]
+        },
+        "rating": 1482.5391998136683,
+        "record": {
+          "wins": 0,
+          "losses": 1,
+          "total": 1
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 0
+      },
+      "probability": 0.2777070230229917,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 76741,
+        "cachedGameSetsBefore": 15553,
+        "winnerOpponents": 110,
+        "loserOpponents": 1
+      },
+      "botPrediction": {
+        "probability": 0.49303787599951443,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 1.5,
+          "seededSets": 237
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.8431212950275231,
+            "chance": 0.49303787599951443
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.15687870497247697
+      }
+    },
+    {
+      "setId": "109278505",
+      "game": "Melee",
+      "eventId": 1738932,
+      "tournamentId": 966964,
+      "tournamentName": "SMASH ROYALE #49",
+      "eventName": "Melee Singles",
+      "startAt": 1792798200,
+      "completedAt": 1792802205,
+      "winner": {
+        "playerId": "297614",
+        "tag": "MRW",
+        "history": {
+          "sourcePlayerIds": [
+            "297614",
+            "2484417",
+            "2528424",
+            "2538981",
+            "2556029",
+            "3361937"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "297614",
+              "totalPages": 92,
+              "pagesFetched": 92,
+              "fetchedAt": 1793572299
+            },
+            {
+              "playerId": "2484417",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793571275
+            },
+            {
+              "playerId": "2528424",
+              "totalPages": 0,
+              "pagesFetched": 1,
+              "fetchedAt": 1793571276
+            },
+            {
+              "playerId": "2538981",
+              "totalPages": 0,
+              "pagesFetched": 1,
+              "fetchedAt": 1793571278
+            },
+            {
+              "playerId": "2556029",
+              "totalPages": 0,
+              "pagesFetched": 1,
+              "fetchedAt": 1793571279
+            },
+            {
+              "playerId": "3361937",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793571281
+            }
+          ]
+        },
+        "rating": 1327.3624280753922,
+        "record": {
+          "wins": 0,
+          "losses": 12,
+          "total": 12
+        }
+      },
+      "loser": {
+        "playerId": "5640220",
+        "tag": "RalphieTheRat",
+        "history": {
+          "sourcePlayerIds": [
+            "5640220"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "5640220",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629955
+            }
+          ]
+        },
+        "rating": 1486.6601382137271,
+        "record": {
+          "wins": 0,
+          "losses": 1,
+          "total": 1
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 0
+      },
+      "probability": 0.28557132760929055,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 89898,
+        "cachedGameSetsBefore": 17901,
+        "winnerOpponents": 10,
+        "loserOpponents": 1
+      },
+      "botPrediction": {
+        "probability": 0.4137101410377244,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 1.2727272727272727,
+          "seededSets": 13
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.8215667241913605,
+            "chance": 0.4137101410377244
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.17843327580863946
+      }
+    },
+    {
+      "setId": "109278507",
+      "game": "Melee",
+      "eventId": 1738932,
+      "tournamentId": 966964,
+      "tournamentName": "SMASH ROYALE #49",
+      "eventName": "Melee Singles",
+      "startAt": 1792798200,
+      "completedAt": 1792803914,
+      "winner": {
+        "playerId": "276378",
+        "tag": "Silktail",
+        "history": {
+          "sourcePlayerIds": [
+            "276378"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "276378",
+              "totalPages": 6,
+              "pagesFetched": 6,
+              "fetchedAt": 1793633985
+            }
+          ]
+        },
+        "rating": 1229.7049566273442,
+        "record": {
+          "wins": 10,
+          "losses": 49,
+          "total": 59
+        }
+      },
+      "loser": {
+        "playerId": "861679",
+        "tag": "Dook",
+        "history": {
+          "sourcePlayerIds": [
+            "861679",
+            "1652111"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "861679",
+              "totalPages": 27,
+              "pagesFetched": 27,
+              "fetchedAt": 1793575702
+            },
+            {
+              "playerId": "1652111",
+              "totalPages": 0,
+              "pagesFetched": 1,
+              "fetchedAt": 1793575703
+            }
+          ]
+        },
+        "rating": 1387.9689528081847,
+        "record": {
+          "wins": 2,
+          "losses": 9,
+          "total": 11
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 0
+      },
+      "probability": 0.2867869054361997,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 89921,
+        "cachedGameSetsBefore": 17906,
+        "winnerOpponents": 49,
+        "loserOpponents": 11
+      },
+      "botPrediction": {
+        "probability": 0.4692859987427443,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 3,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 1.7142857142857142,
+          "seededSets": 70
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 3,
+            "share": 0.1397317330891913,
+            "chance": 0.4139442832368561
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.7481222860219191,
+            "chance": 0.4988962134416577
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.1121459808888896
+      }
+    },
+    {
+      "setId": "58123940",
+      "game": "Melee",
+      "eventId": 874904,
+      "tournamentId": 529614,
+      "tournamentName": "UB Playing Melee #1",
+      "eventName": "Melee Singles",
+      "startAt": 1678915800,
+      "completedAt": 1678924854,
+      "winner": {
+        "playerId": "1278911",
+        "tag": "bufu",
+        "history": {
+          "sourcePlayerIds": [
+            "1278911"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1278911",
+              "totalPages": 7,
+              "pagesFetched": 7,
+              "fetchedAt": 1793633860
+            }
+          ]
+        },
+        "rating": 1228.2771691660068,
+        "record": {
+          "wins": 14,
+          "losses": 94,
+          "total": 108
+        }
+      },
+      "loser": {
+        "playerId": "2194031",
+        "tag": "Dorian <3",
+        "history": {
+          "sourcePlayerIds": [
+            "2194031"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2194031",
+              "totalPages": 9,
+              "pagesFetched": 9,
+              "fetchedAt": 1793633955
+            }
+          ]
+        },
+        "rating": 1384.1621270535916,
+        "record": {
+          "wins": 52,
+          "losses": 135,
+          "total": 187
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 2
+      },
+      "probability": 0.2895962105435409,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 38830,
+        "cachedGameSetsBefore": 7063,
+        "winnerOpponents": 52,
+        "loserOpponents": 161
+      },
+      "botPrediction": {
+        "probability": 0.26385435255833817,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 1,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 0.5,
+          "seededSets": 295
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 1,
+            "share": 0.030315087635350076,
+            "chance": 0.4588250662772608
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.8811303904004048,
+            "chance": 0.26489437877873473
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.08855452196424514
+      }
+    },
+    {
+      "setId": "73795196",
+      "game": "Melee",
+      "eventId": 1122124,
+      "tournamentId": 660638,
+      "tournamentName": "UB Playing Melee #22",
+      "eventName": "Melee Singles",
+      "startAt": 1713999600,
+      "completedAt": 1714004925,
+      "winner": {
+        "playerId": "1278911",
+        "tag": "bufu",
+        "history": {
+          "sourcePlayerIds": [
+            "1278911"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1278911",
+              "totalPages": 7,
+              "pagesFetched": 7,
+              "fetchedAt": 1793633860
+            }
+          ]
+        },
+        "rating": 1156.121551533678,
+        "record": {
+          "wins": 19,
+          "losses": 130,
+          "total": 149
+        }
+      },
+      "loser": {
+        "playerId": "2696527",
+        "tag": "Gutman",
+        "history": {
+          "sourcePlayerIds": [
+            "2696527"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2696527",
+              "totalPages": 2,
+              "pagesFetched": 2,
+              "fetchedAt": 1793634311
+            }
+          ]
+        },
+        "rating": 1308.033359148617,
+        "record": {
+          "wins": 8,
+          "losses": 36,
+          "total": 44
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 0
+      },
+      "probability": 0.2943240723055343,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 57733,
+        "cachedGameSetsBefore": 11062,
+        "winnerOpponents": 71,
+        "loserOpponents": 23
+      },
+      "botPrediction": {
+        "probability": 0.4463721858538044,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 1,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 1.0833333333333333,
+          "seededSets": 193
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 1,
+            "share": 0.09529217724689805,
+            "chance": 0.5162083948250391
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.6687887813112966,
+            "chance": 0.4341127671309882
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.23591904144180537
+      }
+    },
+    {
+      "setId": "57882194",
+      "game": "Melee",
+      "eventId": 874646,
+      "tournamentId": 529444,
+      "tournamentName": "UB Playing Melee #0",
+      "eventName": "Melee Singles",
+      "startAt": 1678318200,
+      "completedAt": 1678329391,
+      "winner": {
+        "playerId": "2194031",
+        "tag": "Dorian <3",
+        "history": {
+          "sourcePlayerIds": [
+            "2194031"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2194031",
+              "totalPages": 9,
+              "pagesFetched": 9,
+              "fetchedAt": 1793633955
+            }
+          ]
+        },
+        "rating": 1350.2813675175173,
+        "record": {
+          "wins": 50,
+          "losses": 134,
+          "total": 184
+        }
+      },
+      "loser": {
+        "playerId": "3728791",
+        "tag": "Doug Dimadome",
+        "history": {
+          "sourcePlayerIds": [
+            "3728791"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "3728791",
+              "totalPages": 0,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629919
+            }
+          ]
+        },
+        "rating": 1498.0953010195565,
+        "record": {
+          "wins": 1,
+          "losses": 1,
+          "total": 2
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 2
+      },
+      "probability": 0.29924715775420135,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 38561,
+        "cachedGameSetsBefore": 7005,
+        "winnerOpponents": 159,
+        "loserOpponents": 2
+      },
+      "botPrediction": {
+        "probability": 0.3779080459255239,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 1,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 0.8571428571428571,
+          "seededSets": 186
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 1,
+            "share": 0.02302348931134283,
+            "chance": 0.539039155123932
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.9025682004766963,
+            "chance": 0.36900625354129485
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.07440831021196098
+      }
+    },
+    {
+      "setId": "70487676",
+      "game": "Melee",
+      "eventId": 1072910,
+      "tournamentId": 635727,
+      "tournamentName": "UB Playing Melee #16",
+      "eventName": "Melee Singles",
+      "startAt": 1707346800,
+      "completedAt": 1707360934,
+      "winner": {
+        "playerId": "2621867",
+        "tag": "Broot",
+        "history": {
+          "sourcePlayerIds": [
+            "2621867"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2621867",
+              "totalPages": 5,
+              "pagesFetched": 5,
+              "fetchedAt": 1793633118
+            }
+          ]
+        },
+        "rating": 1368.3751603967169,
+        "record": {
+          "wins": 25,
+          "losses": 52,
+          "total": 77
+        }
+      },
+      "loser": {
+        "playerId": "3874906",
+        "tag": "Dagger",
+        "history": {
+          "sourcePlayerIds": [
+            "3874906"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "3874906",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629935
+            }
+          ]
+        },
+        "rating": 1507.8699140607732,
+        "record": {
+          "wins": 1,
+          "losses": 1,
+          "total": 2
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 2
+      },
+      "probability": 0.30938493549128177,
+      "h2h": {
+        "wins": 0,
+        "losses": 1,
+        "total": 1
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 53921,
+        "cachedGameSetsBefore": 10362,
+        "winnerOpponents": 54,
+        "loserOpponents": 2
+      },
+      "botPrediction": {
+        "probability": 0.4159178944747649,
+        "h2h": {
+          "wins": 0,
+          "total": 1
+        },
+        "commonOpponents": {
+          "total": 1,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 1.25,
+          "seededSets": 78
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 1,
+            "share": 0.22219311315398876,
+            "chance": 0.2731047263311158
+          },
+          {
+            "key": "common",
+            "n": 1,
+            "share": 0.053999765993038636,
+            "chance": 0.4510856281141339
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.6211078052974798,
+            "chance": 0.5335997816642699
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.10269931555549286
+      }
+    },
+    {
+      "setId": "65978984",
+      "game": "Melee",
+      "eventId": 998297,
+      "tournamentId": 597064,
+      "tournamentName": "UB Playing Melee #8",
+      "eventName": "Melee Singles",
+      "startAt": 1696456800,
+      "completedAt": 1696467169,
+      "winner": {
+        "playerId": "2454881",
+        "tag": "Squeegee",
+        "history": {
+          "sourcePlayerIds": [
+            "2454881"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2454881",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793630227
+            }
+          ]
+        },
+        "rating": 1394.495366031822,
+        "record": {
+          "wins": 10,
+          "losses": 22,
+          "total": 32
+        }
+      },
+      "loser": {
+        "playerId": "1536812",
+        "tag": "ayeMerks",
+        "history": {
+          "sourcePlayerIds": [
+            "1536812"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1536812",
+              "totalPages": 7,
+              "pagesFetched": 7,
+              "fetchedAt": 1793633564
+            }
+          ]
+        },
+        "rating": 1530.220022058959,
+        "record": {
+          "wins": 29,
+          "losses": 28,
+          "total": 57
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 0
+      },
+      "probability": 0.3140410827734828,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 48063,
+        "cachedGameSetsBefore": 9045,
+        "winnerOpponents": 24,
+        "loserOpponents": 27
+      },
+      "botPrediction": {
+        "probability": 0.4243594192329574,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 1,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 1.1,
+          "seededSets": 89
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 1,
+            "share": 0.08247959018775795,
+            "chance": 0.46880641088606817
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.7523333772030035,
+            "chance": 0.43081346051691355
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.1651870326092385
+      }
+    },
+    {
+      "setId": "60024933",
+      "game": "Melee",
+      "eventId": 906864,
+      "tournamentId": 547053,
+      "tournamentName": "UB Playing Melee #3",
+      "eventName": "Melee Singles",
+      "startAt": 1683153000,
+      "completedAt": 1683157984,
+      "winner": {
+        "playerId": "585248",
+        "tag": "magnumgunn3r",
+        "history": {
+          "sourcePlayerIds": [
+            "585248",
+            "1735742"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "585248",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793630306
+            },
+            {
+              "playerId": "1735742",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629628
+            }
+          ]
+        },
+        "rating": 1528.3639616917806,
+        "record": {
+          "wins": 177,
+          "losses": 202,
+          "total": 379
+        }
+      },
+      "loser": {
+        "playerId": "26934",
+        "tag": "Clay",
+        "history": {
+          "sourcePlayerIds": [
+            "26934"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "26934",
+              "totalPages": 24,
+              "pagesFetched": 24,
+              "fetchedAt": 1793631252
+            }
+          ]
+        },
+        "rating": 1659.7212130317366,
+        "record": {
+          "wins": 240,
+          "losses": 206,
+          "total": 446
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 0
+      },
+      "probability": 0.3194820471130301,
+      "h2h": {
+        "wins": 4,
+        "losses": 4,
+        "total": 8
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 41482,
+        "cachedGameSetsBefore": 7495,
+        "winnerOpponents": 248,
+        "loserOpponents": 262
+      },
+      "botPrediction": {
+        "probability": 0.28218995726467855,
+        "h2h": {
+          "wins": 4,
+          "total": 8
+        },
+        "commonOpponents": {
+          "total": 51,
+          "better": 3,
+          "worse": 23
+        },
+        "seeding": {
+          "sharedBrackets": 25,
+          "ratio": 0.7454932383544097,
+          "seededSets": 817
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 8,
+            "share": 0.13989187041834283,
+            "chance": 0.5383671358496045
+          },
+          {
+            "key": "common",
+            "n": 51,
+            "share": 0.6289391099413725,
+            "chance": 0.2245024861041054
+          },
+          {
+            "key": "seeding",
+            "n": 25,
+            "share": 0.21656115394991823,
+            "chance": 0.3247473954999569
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.01460786569036641
+      }
+    },
+    {
+      "setId": "59232348",
+      "game": "Melee",
+      "eventId": 894253,
+      "tournamentId": 540165,
+      "tournamentName": "UB Playing Melee #2",
+      "eventName": "Melee Singles",
+      "startAt": 1681338600,
+      "completedAt": 1681347760,
+      "winner": {
+        "playerId": "2194031",
+        "tag": "Dorian <3",
+        "history": {
+          "sourcePlayerIds": [
+            "2194031"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2194031",
+              "totalPages": 9,
+              "pagesFetched": 9,
+              "fetchedAt": 1793633955
+            }
+          ]
+        },
+        "rating": 1351.9562125654131,
+        "record": {
+          "wins": 53,
+          "losses": 140,
+          "total": 193
+        }
+      },
+      "loser": {
+        "playerId": "3371063",
+        "tag": "LayAnEgg",
+        "history": {
+          "sourcePlayerIds": [
+            "3371063"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "3371063",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629946
+            }
+          ]
+        },
+        "rating": 1479.0787217028064,
+        "record": {
+          "wins": 0,
+          "losses": 1,
+          "total": 1
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 0
+      },
+      "probability": 0.324805120503337,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 40175,
+        "cachedGameSetsBefore": 7247,
+        "winnerOpponents": 164,
+        "loserOpponents": 1
+      },
+      "botPrediction": {
+        "probability": 0.4587839306816681,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 1.2,
+          "seededSets": 194
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.918931401139256,
+            "chance": 0.4587839306816681
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.081068598860744
+      }
+    },
+    {
+      "setId": "70487674",
+      "game": "Melee",
+      "eventId": 1072910,
+      "tournamentId": 635727,
+      "tournamentName": "UB Playing Melee #16",
+      "eventName": "Melee Singles",
+      "startAt": 1707346800,
+      "completedAt": 1707358490,
+      "winner": {
+        "playerId": "2621867",
+        "tag": "Broot",
+        "history": {
+          "sourcePlayerIds": [
+            "2621867"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2621867",
+              "totalPages": 5,
+              "pagesFetched": 5,
+              "fetchedAt": 1793633118
+            }
+          ]
+        },
+        "rating": 1346.899882496355,
+        "record": {
+          "wins": 24,
+          "losses": 52,
+          "total": 76
+        }
+      },
+      "loser": {
+        "playerId": "1176894",
+        "tag": "Samatron",
+        "history": {
+          "sourcePlayerIds": [
+            "1176894",
+            "3320911"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1176894",
+              "totalPages": 13,
+              "pagesFetched": 13,
+              "fetchedAt": 1793579171
+            },
+            {
+              "playerId": "3320911",
+              "totalPages": 0,
+              "pagesFetched": 1,
+              "fetchedAt": 1793579172
+            }
+          ]
+        },
+        "rating": 1470.7911445768782,
+        "record": {
+          "wins": 12,
+          "losses": 15,
+          "total": 27
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 2
+      },
+      "probability": 0.3288975656136916,
+      "h2h": {
+        "wins": 1,
+        "losses": 4,
+        "total": 5
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 53892,
+        "cachedGameSetsBefore": 10356,
+        "winnerOpponents": 54,
+        "loserOpponents": 15
+      },
+      "botPrediction": {
+        "probability": 0.37595556366750277,
+        "h2h": {
+          "wins": 1,
+          "total": 5
+        },
+        "commonOpponents": {
+          "total": 8,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 8,
+          "ratio": 0.983807394785378,
+          "seededSets": 98
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 5,
+            "share": 0.31094290592956214,
+            "chance": 0.2655362956548352
+          },
+          {
+            "key": "common",
+            "n": 8,
+            "share": 0.15564459467141514,
+            "chance": 0.44053815936503454
+          },
+          {
+            "key": "seeding",
+            "n": 8,
+            "share": 0.49689075117554726,
+            "chance": 0.4686236860592623
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.03652174822347539
+      }
+    },
+    {
+      "setId": "108716135",
+      "game": "Melee",
+      "eventId": 1728272,
+      "tournamentId": 961896,
+      "tournamentName": "SMASH ROYALE #48",
+      "eventName": "Melee Singles",
+      "startAt": 1791588600,
+      "completedAt": 1791594202,
+      "winner": {
+        "playerId": "5597541",
+        "tag": "FlaagrasMiddleNut2",
+        "history": {
+          "sourcePlayerIds": [
+            "5597541"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "5597541",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629911
+            }
+          ]
+        },
+        "rating": 1521.024106921433,
+        "record": {
+          "wins": 4,
+          "losses": 2,
+          "total": 6
+        }
+      },
+      "loser": {
+        "playerId": "216922",
+        "tag": "Shrek 2 on VHS",
+        "history": {
+          "sourcePlayerIds": [
+            "216922"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "216922",
+              "totalPages": 13,
+              "pagesFetched": 13,
+              "fetchedAt": 1793630150
+            }
+          ]
+        },
+        "rating": 1641.9458969702905,
+        "record": {
+          "wins": 248,
+          "losses": 206,
+          "total": 454
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 2
+      },
+      "probability": 0.33268151984687294,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 89382,
+        "cachedGameSetsBefore": 17769,
+        "winnerOpponents": 4,
+        "loserOpponents": 220
+      },
+      "botPrediction": {
+        "probability": 0.3103885894704453,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 3,
+          "better": 0,
+          "worse": 1
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 1.5,
+          "seededSets": 460
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 3,
+            "share": 0.4479721829318023,
+            "chance": 0.17284169096599997
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.4440210954021391,
+            "chance": 0.5654124576251239
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.10800672166605856
+      }
+    },
+    {
+      "setId": "97022422",
+      "game": "Melee",
+      "eventId": 1516100,
+      "tournamentId": 858121,
+      "tournamentName": "Midweek Melee at UB 2025 Finale",
+      "eventName": "Melee Singles",
+      "startAt": 1764809100,
+      "completedAt": 1764815366,
+      "winner": {
+        "playerId": "13995",
+        "tag": "Skitter",
+        "history": {
+          "sourcePlayerIds": [
+            "13995"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "13995",
+              "totalPages": 24,
+              "pagesFetched": 24,
+              "fetchedAt": 1793630093
+            }
+          ]
+        },
+        "rating": 1580.4378911744654,
+        "record": {
+          "wins": 347,
+          "losses": 322,
+          "total": 669
+        }
+      },
+      "loser": {
+        "playerId": "14579",
+        "tag": "Jank",
+        "history": {
+          "sourcePlayerIds": [
+            "14579",
+            "4029828"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "14579",
+              "totalPages": 33,
+              "pagesFetched": 33,
+              "fetchedAt": 1793630923
+            },
+            {
+              "playerId": "4029828",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629664
+            }
+          ]
+        },
+        "rating": 1700.8292414295415,
+        "record": {
+          "wins": 664,
+          "losses": 357,
+          "total": 1021
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 1
+      },
+      "probability": 0.3333597470794536,
+      "h2h": {
+        "wins": 4,
+        "losses": 8,
+        "total": 12
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 79915,
+        "cachedGameSetsBefore": 16156,
+        "winnerOpponents": 365,
+        "loserOpponents": 626
+      },
+      "botPrediction": {
+        "probability": 0.18380665024270879,
+        "h2h": {
+          "wins": 4,
+          "total": 12
+        },
+        "commonOpponents": {
+          "total": 104,
+          "better": 7,
+          "worse": 56
+        },
+        "seeding": {
+          "sharedBrackets": 55,
+          "ratio": 0.4799901598977034,
+          "seededSets": 1678
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 12,
+            "share": 0.077890481452704,
+            "chance": 0.41401526452635395
+          },
+          {
+            "key": "common",
+            "n": 104,
+            "share": 0.6386450619954249,
+            "chance": 0.176563157407133
+          },
+          {
+            "key": "seeding",
+            "n": 55,
+            "share": 0.2725411457361533,
+            "chance": 0.16719813629763944
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.0109233108157178
+      }
+    },
+    {
+      "setId": "85309354",
+      "game": "Melee",
+      "eventId": 1309580,
+      "tournamentId": 755833,
+      "tournamentName": "Melee @ UB Smash Club #1 - The Return",
+      "eventName": "Melee Singles",
+      "startAt": 1739401200,
+      "completedAt": 1739408809,
+      "winner": {
+        "playerId": "4374455",
+        "tag": "Rakewell",
+        "history": {
+          "sourcePlayerIds": [
+            "4374455"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "4374455",
+              "totalPages": 10,
+              "pagesFetched": 10,
+              "fetchedAt": 1793632121
+            }
+          ]
+        },
+        "rating": 1541.139038057516,
+        "record": {
+          "wins": 20,
+          "losses": 16,
+          "total": 36
+        }
+      },
+      "loser": {
+        "playerId": "26546",
+        "tag": "エイヴィ Avie",
+        "history": {
+          "sourcePlayerIds": [
+            "26546"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "26546",
+              "totalPages": 26,
+              "pagesFetched": 26,
+              "fetchedAt": 1793630615
+            }
+          ]
+        },
+        "rating": 1661.0164085096476,
+        "record": {
+          "wins": 395,
+          "losses": 352,
+          "total": 747
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 1
+      },
+      "probability": 0.33401758711784163,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 69359,
+        "cachedGameSetsBefore": 13891,
+        "winnerOpponents": 27,
+        "loserOpponents": 488
+      },
+      "botPrediction": {
+        "probability": 0.41668280411420844,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 14,
+          "better": 1,
+          "worse": 5
+        },
+        "seeding": {
+          "sharedBrackets": 2,
+          "ratio": 0.3852236500700096,
+          "seededSets": 783
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 14,
+            "share": 0.4308076238545175,
+            "chance": 0.4363314367052212
+          },
+          {
+            "key": "seeding",
+            "n": 2,
+            "share": 0.5316081085706513,
+            "chance": 0.41289932458975753
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.03758426757483104
+      }
+    },
+    {
+      "setId": "85309356",
+      "game": "Melee",
+      "eventId": 1309580,
+      "tournamentId": 755833,
+      "tournamentName": "Melee @ UB Smash Club #1 - The Return",
+      "eventName": "Melee Singles",
+      "startAt": 1739401200,
+      "completedAt": 1739409689,
+      "winner": {
+        "playerId": "4374455",
+        "tag": "Rakewell",
+        "history": {
+          "sourcePlayerIds": [
+            "4374455"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "4374455",
+              "totalPages": 10,
+              "pagesFetched": 10,
+              "fetchedAt": 1793632121
+            }
+          ]
+        },
+        "rating": 1562.450475269745,
+        "record": {
+          "wins": 21,
+          "losses": 16,
+          "total": 37
+        }
+      },
+      "loser": {
+        "playerId": "13995",
+        "tag": "Skitter",
+        "history": {
+          "sourcePlayerIds": [
+            "13995"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "13995",
+              "totalPages": 24,
+              "pagesFetched": 24,
+              "fetchedAt": 1793630093
+            }
+          ]
+        },
+        "rating": 1676.2017760133501,
+        "record": {
+          "wins": 285,
+          "losses": 266,
+          "total": 551
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 0
+      },
+      "probability": 0.3419075321325929,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 69367,
+        "cachedGameSetsBefore": 13895,
+        "winnerOpponents": 28,
+        "loserOpponents": 315
+      },
+      "botPrediction": {
+        "probability": 0.4329587641121692,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 13,
+          "better": 3,
+          "worse": 4
+        },
+        "seeding": {
+          "sharedBrackets": 3,
+          "ratio": 0.7176883297451141,
+          "seededSets": 588
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 13,
+            "share": 0.3598823243631656,
+            "chance": 0.32579311845534176
+          },
+          {
+            "key": "seeding",
+            "n": 3,
+            "share": 0.6125708478104744,
+            "chance": 0.5101387435518088
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.02754682782635986
+      }
+    },
+    {
+      "setId": "99470464",
+      "game": "Melee",
+      "eventId": 1562167,
+      "tournamentId": 881775,
+      "tournamentName": "Midweek Melee at UB #7",
+      "eventName": "Melee Singles",
+      "startAt": 1771461900,
+      "completedAt": 1771467410,
+      "winner": {
+        "playerId": "13995",
+        "tag": "Skitter",
+        "history": {
+          "sourcePlayerIds": [
+            "13995"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "13995",
+              "totalPages": 24,
+              "pagesFetched": 24,
+              "fetchedAt": 1793630093
+            }
+          ]
+        },
+        "rating": 1531.5012879624758,
+        "record": {
+          "wins": 358,
+          "losses": 336,
+          "total": 694
+        }
+      },
+      "loser": {
+        "playerId": "216922",
+        "tag": "Shrek 2 on VHS",
+        "history": {
+          "sourcePlayerIds": [
+            "216922"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "216922",
+              "totalPages": 13,
+              "pagesFetched": 13,
+              "fetchedAt": 1793630150
+            }
+          ]
+        },
+        "rating": 1640.715010041888,
+        "record": {
+          "wins": 236,
+          "losses": 199,
+          "total": 435
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 2
+      },
+      "probability": 0.3478088331062365,
+      "h2h": {
+        "wins": 12,
+        "losses": 15,
+        "total": 27
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 82194,
+        "cachedGameSetsBefore": 16477,
+        "winnerOpponents": 375,
+        "loserOpponents": 214
+      },
+      "botPrediction": {
+        "probability": 0.4938658315549033,
+        "h2h": {
+          "wins": 12,
+          "total": 27
+        },
+        "commonOpponents": {
+          "total": 102,
+          "better": 18,
+          "worse": 19
+        },
+        "seeding": {
+          "sharedBrackets": 59,
+          "ratio": 1.0766173462893773,
+          "seededSets": 1102
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 27,
+            "share": 0.2225391727860957,
+            "chance": 0.3758481471756176
+          },
+          {
+            "key": "common",
+            "n": 102,
+            "share": 0.5862608419817018,
+            "chance": 0.5528106738393067
+          },
+          {
+            "key": "seeding",
+            "n": 59,
+            "share": 0.1830514402287463,
+            "chance": 0.46122270685215716
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.008148545003456149
+      }
+    },
+    {
+      "setId": "97022424",
+      "game": "Melee",
+      "eventId": 1516100,
+      "tournamentId": 858121,
+      "tournamentName": "Midweek Melee at UB 2025 Finale",
+      "eventName": "Melee Singles",
+      "startAt": 1764809100,
+      "completedAt": 1764818604,
+      "winner": {
+        "playerId": "13995",
+        "tag": "Skitter",
+        "history": {
+          "sourcePlayerIds": [
+            "13995"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "13995",
+              "totalPages": 24,
+              "pagesFetched": 24,
+              "fetchedAt": 1793630093
+            }
+          ]
+        },
+        "rating": 1589.5029008155798,
+        "record": {
+          "wins": 348,
+          "losses": 323,
+          "total": 671
+        }
+      },
+      "loser": {
+        "playerId": "14579",
+        "tag": "Jank",
+        "history": {
+          "sourcePlayerIds": [
+            "14579",
+            "4029828"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "14579",
+              "totalPages": 33,
+              "pagesFetched": 33,
+              "fetchedAt": 1793630923
+            },
+            {
+              "playerId": "4029828",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629664
+            }
+          ]
+        },
+        "rating": 1696.6087704803615,
+        "record": {
+          "wins": 666,
+          "losses": 358,
+          "total": 1024
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 0
+      },
+      "probability": 0.3505662905041167,
+      "h2h": {
+        "wins": 5,
+        "losses": 9,
+        "total": 14
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 79929,
+        "cachedGameSetsBefore": 16160,
+        "winnerOpponents": 365,
+        "loserOpponents": 626
+      },
+      "botPrediction": {
+        "probability": 0.18914244456721405,
+        "h2h": {
+          "wins": 5,
+          "total": 14
+        },
+        "commonOpponents": {
+          "total": 104,
+          "better": 7,
+          "worse": 56
+        },
+        "seeding": {
+          "sharedBrackets": 55,
+          "ratio": 0.4799901598977028,
+          "seededSets": 1681
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 14,
+            "share": 0.10549185879567818,
+            "chance": 0.4341093184515229
+          },
+          {
+            "key": "common",
+            "n": 104,
+            "share": 0.6226414089654109,
+            "chance": 0.17625639241449864
+          },
+          {
+            "key": "seeding",
+            "n": 55,
+            "share": 0.26133176070564806,
+            "chance": 0.1565172488678019
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.010534971533262891
+      }
+    },
+    {
+      "setId": "108716160",
+      "game": "Melee",
+      "eventId": 1728272,
+      "tournamentId": 961896,
+      "tournamentName": "SMASH ROYALE #48",
+      "eventName": "Melee Singles",
+      "startAt": 1791588600,
+      "completedAt": 1791592692,
+      "winner": {
+        "playerId": "2308594",
+        "tag": "Plum",
+        "history": {
+          "sourcePlayerIds": [
+            "2308594"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2308594",
+              "totalPages": 9,
+              "pagesFetched": 9,
+              "fetchedAt": 1793630341
+            }
+          ]
+        },
+        "rating": 1389.0471155534253,
+        "record": {
+          "wins": 71,
+          "losses": 211,
+          "total": 282
+        }
+      },
+      "loser": {
+        "playerId": "5598918",
+        "tag": "Drü",
+        "history": {
+          "sourcePlayerIds": [
+            "5598918"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "5598918",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629937
+            }
+          ]
+        },
+        "rating": 1491.9798797474207,
+        "record": {
+          "wins": 1,
+          "losses": 2,
+          "total": 3
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 0
+      },
+      "probability": 0.3560548817822019,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 89366,
+        "cachedGameSetsBefore": 17764,
+        "winnerOpponents": 136,
+        "loserOpponents": 3
+      },
+      "botPrediction": {
+        "probability": 0.558454340618562,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 2,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 1.7142857142857142,
+          "seededSets": 285
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 2,
+            "share": 0.13416005248933877,
+            "chance": 0.4222578506155617
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.7202903708936267,
+            "chance": 0.5997261635565464
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.1455495766170347
+      }
+    },
+    {
+      "setId": "85309357",
+      "game": "Melee",
+      "eventId": 1309580,
+      "tournamentId": 755833,
+      "tournamentName": "Melee @ UB Smash Club #1 - The Return",
+      "eventName": "Melee Singles",
+      "startAt": 1739401200,
+      "completedAt": 1739413824,
+      "winner": {
+        "playerId": "4374455",
+        "tag": "Rakewell",
+        "history": {
+          "sourcePlayerIds": [
+            "4374455"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "4374455",
+              "totalPages": 10,
+              "pagesFetched": 10,
+              "fetchedAt": 1793632121
+            }
+          ]
+        },
+        "rating": 1583.509434241502,
+        "record": {
+          "wins": 22,
+          "losses": 16,
+          "total": 38
+        }
+      },
+      "loser": {
+        "playerId": "26546",
+        "tag": "エイヴィ Avie",
+        "history": {
+          "sourcePlayerIds": [
+            "26546"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "26546",
+              "totalPages": 26,
+              "pagesFetched": 26,
+              "fetchedAt": 1793630615
+            }
+          ]
+        },
+        "rating": 1671.8392014095475,
+        "record": {
+          "wins": 398,
+          "losses": 353,
+          "total": 751
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 2
+      },
+      "probability": 0.37555296219978035,
+      "h2h": {
+        "wins": 1,
+        "losses": 0,
+        "total": 1
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 69397,
+        "cachedGameSetsBefore": 13901,
+        "winnerOpponents": 29,
+        "loserOpponents": 490
+      },
+      "botPrediction": {
+        "probability": 0.44482808831025306,
+        "h2h": {
+          "wins": 1,
+          "total": 1
+        },
+        "commonOpponents": {
+          "total": 15,
+          "better": 2,
+          "worse": 5
+        },
+        "seeding": {
+          "sharedBrackets": 2,
+          "ratio": 0.3852236500700096,
+          "seededSets": 788
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 1,
+            "share": 0.07248367704157894,
+            "chance": 0.7269000931167878
+          },
+          {
+            "key": "common",
+            "n": 15,
+            "share": 0.4301060803179704,
+            "chance": 0.4410454581766764
+          },
+          {
+            "key": "seeding",
+            "n": 2,
+            "share": 0.46474855268581167,
+            "chance": 0.38500938373272175
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.032661689954639035
+      }
+    },
+    {
+      "setId": "99470457",
+      "game": "Melee",
+      "eventId": 1562167,
+      "tournamentId": 881775,
+      "tournamentName": "Midweek Melee at UB #7",
+      "eventName": "Melee Singles",
+      "startAt": 1771461900,
+      "completedAt": 1771464975,
+      "winner": {
+        "playerId": "1442352",
+        "tag": "BK_Rib",
+        "history": {
+          "sourcePlayerIds": [
+            "1442352"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1442352",
+              "totalPages": 8,
+              "pagesFetched": 8,
+              "fetchedAt": 1793631719
+            }
+          ]
+        },
+        "rating": 1401.691864422242,
+        "record": {
+          "wins": 51,
+          "losses": 130,
+          "total": 181
+        }
+      },
+      "loser": {
+        "playerId": "5222453",
+        "tag": "Gio",
+        "history": {
+          "sourcePlayerIds": [
+            "5222453"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "5222453",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629953
+            }
+          ]
+        },
+        "rating": 1486.1431688426803,
+        "record": {
+          "wins": 0,
+          "losses": 1,
+          "total": 1
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 0
+      },
+      "probability": 0.3808031201735824,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 82179,
+        "cachedGameSetsBefore": 16470,
+        "winnerOpponents": 114,
+        "loserOpponents": 1
+      },
+      "botPrediction": {
+        "probability": 0.6034107954874824,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 1.5,
+          "seededSets": 182
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.8945706156545826,
+            "chance": 0.6034107954874824
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.10542938434541743
+      }
+    },
+    {
+      "setId": "109278484",
+      "game": "Melee",
+      "eventId": 1738932,
+      "tournamentId": 966964,
+      "tournamentName": "SMASH ROYALE #49",
+      "eventName": "Melee Singles",
+      "startAt": 1792798200,
+      "completedAt": 1792815227,
+      "winner": {
+        "playerId": "1997639",
+        "tag": "yungrick",
+        "history": {
+          "sourcePlayerIds": [
+            "1997639"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1997639",
+              "totalPages": 6,
+              "pagesFetched": 6,
+              "fetchedAt": 1793633898
+            }
+          ]
+        },
+        "rating": 1596.7848929735505,
+        "record": {
+          "wins": 106,
+          "losses": 100,
+          "total": 206
+        }
+      },
+      "loser": {
+        "playerId": "2454881",
+        "tag": "Squeegee",
+        "history": {
+          "sourcePlayerIds": [
+            "2454881"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2454881",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793630227
+            }
+          ]
+        },
+        "rating": 1675.9795376892655,
+        "record": {
+          "wins": 231,
+          "losses": 230,
+          "total": 461
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 0
+      },
+      "probability": 0.3879634138788899,
+      "h2h": {
+        "wins": 0,
+        "losses": 4,
+        "total": 4
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 89974,
+        "cachedGameSetsBefore": 17921,
+        "winnerOpponents": 172,
+        "loserOpponents": 242
+      },
+      "botPrediction": {
+        "probability": 0.49126791308917545,
+        "h2h": {
+          "wins": 0,
+          "total": 4
+        },
+        "commonOpponents": {
+          "total": 26,
+          "better": 7,
+          "worse": 4
+        },
+        "seeding": {
+          "sharedBrackets": 6,
+          "ratio": 0.613770063796235,
+          "seededSets": 663
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 4,
+            "share": 0.16531159828185588,
+            "chance": 0.1441715593497994
+          },
+          {
+            "key": "common",
+            "n": 26,
+            "share": 0.3231476684119584,
+            "chance": 0.7240579959194889
+          },
+          {
+            "key": "seeding",
+            "n": 6,
+            "share": 0.4927582487129529,
+            "chance": 0.469355112851908
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.01878248459323277
+      }
+    },
+    {
+      "setId": "64788898",
+      "game": "Melee",
+      "eventId": 979457,
+      "tournamentId": 587122,
+      "tournamentName": "UB Playing Melee #5",
+      "eventName": "Melee Singles",
+      "startAt": 1694037600,
+      "completedAt": 1694044530,
+      "winner": {
+        "playerId": "1278911",
+        "tag": "bufu",
+        "history": {
+          "sourcePlayerIds": [
+            "1278911"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1278911",
+              "totalPages": 7,
+              "pagesFetched": 7,
+              "fetchedAt": 1793633860
+            }
+          ]
+        },
+        "rating": 1208.8960885860492,
+        "record": {
+          "wins": 15,
+          "losses": 99,
+          "total": 114
+        }
+      },
+      "loser": {
+        "playerId": "1385888",
+        "tag": "PEACEPRIZE",
+        "history": {
+          "sourcePlayerIds": [
+            "1385888"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1385888",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793633095
+            }
+          ]
+        },
+        "rating": 1281.1519817073608,
+        "record": {
+          "wins": 5,
+          "losses": 31,
+          "total": 36
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 1
+      },
+      "probability": 0.39748907322423777,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 46526,
+        "cachedGameSetsBefore": 8666,
+        "winnerOpponents": 56,
+        "loserOpponents": 35
+      },
+      "botPrediction": {
+        "probability": 0.4994303454961122,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 1,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 0,
+          "ratio": 1,
+          "seededSets": 150
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 1,
+            "share": 0.27964577483768344,
+            "chance": 0.4994303454961122
+          },
+          {
+            "key": "seeding",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.7203542251623166
+      }
+    },
+    {
+      "setId": "72611155",
+      "game": "Melee",
+      "eventId": 1107000,
+      "tournamentId": 652951,
+      "tournamentName": "UB Playing Melee #20",
+      "eventName": "Melee Singles + Extra Stage",
+      "startAt": 1711580400,
+      "completedAt": 1711588938,
+      "winner": {
+        "playerId": "2621867",
+        "tag": "Broot",
+        "history": {
+          "sourcePlayerIds": [
+            "2621867"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2621867",
+              "totalPages": 5,
+              "pagesFetched": 5,
+              "fetchedAt": 1793633118
+            }
+          ]
+        },
+        "rating": 1355.7441663123652,
+        "record": {
+          "wins": 28,
+          "losses": 59,
+          "total": 87
+        }
+      },
+      "loser": {
+        "playerId": "1176894",
+        "tag": "Samatron",
+        "history": {
+          "sourcePlayerIds": [
+            "1176894",
+            "3320911"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1176894",
+              "totalPages": 13,
+              "pagesFetched": 13,
+              "fetchedAt": 1793579171
+            },
+            {
+              "playerId": "3320911",
+              "totalPages": 0,
+              "pagesFetched": 1,
+              "fetchedAt": 1793579172
+            }
+          ]
+        },
+        "rating": 1424.2063437654933,
+        "record": {
+          "wins": 16,
+          "losses": 22,
+          "total": 38
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 1
+      },
+      "probability": 0.4027307064953953,
+      "h2h": {
+        "wins": 2,
+        "losses": 5,
+        "total": 7
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 56285,
+        "cachedGameSetsBefore": 10833,
+        "winnerOpponents": 56,
+        "loserOpponents": 16
+      },
+      "botPrediction": {
+        "probability": 0.39637063910070386,
+        "h2h": {
+          "wins": 2,
+          "total": 7
+        },
+        "commonOpponents": {
+          "total": 9,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 11,
+          "ratio": 1.0529446795591364,
+          "seededSets": 118
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 7,
+            "share": 0.36118458253907376,
+            "chance": 0.3291117012687462
+          },
+          {
+            "key": "common",
+            "n": 9,
+            "share": 0.15338262387215318,
+            "chance": 0.44064427175691073
+          },
+          {
+            "key": "seeding",
+            "n": 11,
+            "share": 0.45514263247772224,
+            "chance": 0.46473445061877233
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.030290161111050866
+      }
+    },
+    {
+      "setId": "58123938",
+      "game": "Melee",
+      "eventId": 874904,
+      "tournamentId": 529614,
+      "tournamentName": "UB Playing Melee #1",
+      "eventName": "Melee Singles",
+      "startAt": 1678915800,
+      "completedAt": 1678924361,
+      "winner": {
+        "playerId": "2194031",
+        "tag": "Dorian <3",
+        "history": {
+          "sourcePlayerIds": [
+            "2194031"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2194031",
+              "totalPages": 9,
+              "pagesFetched": 9,
+              "fetchedAt": 1793633955
+            }
+          ]
+        },
+        "rating": 1365.1227588949764,
+        "record": {
+          "wins": 51,
+          "losses": 135,
+          "total": 186
+        }
+      },
+      "loser": {
+        "playerId": "3208968",
+        "tag": "Logarithm",
+        "history": {
+          "sourcePlayerIds": [
+            "3208968"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "3208968",
+              "totalPages": 7,
+              "pagesFetched": 7,
+              "fetchedAt": 1793631515
+            }
+          ]
+        },
+        "rating": 1431.9333018985044,
+        "record": {
+          "wins": 4,
+          "losses": 11,
+          "total": 15
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 1
+      },
+      "probability": 0.40501974504327526,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 38825,
+        "cachedGameSetsBefore": 7062,
+        "winnerOpponents": 160,
+        "loserOpponents": 12
+      },
+      "botPrediction": {
+        "probability": 0.49276517132281833,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 2,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 1.1428571428571428,
+          "seededSets": 201
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 2,
+            "share": 0.04674262959314297,
+            "chance": 0.5633247928469571
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.8945466438089863,
+            "chance": 0.48142900241255854
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.05871072659787078
+      }
+    },
+    {
+      "setId": "94801660",
+      "game": "Melee",
+      "eventId": 1476158,
+      "tournamentId": 837589,
+      "tournamentName": "Midweek Melee at UB #3",
+      "eventName": "Melee Singles",
+      "startAt": 1759896000,
+      "completedAt": 1759976884,
+      "winner": {
+        "playerId": "4968016",
+        "tag": "FlaagrasMiddleNut",
+        "history": {
+          "sourcePlayerIds": [
+            "4968016"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "4968016",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629910
+            }
+          ]
+        },
+        "rating": 1551.3969850745602,
+        "record": {
+          "wins": 7,
+          "losses": 5,
+          "total": 12
+        }
+      },
+      "loser": {
+        "playerId": "216922",
+        "tag": "Shrek 2 on VHS",
+        "history": {
+          "sourcePlayerIds": [
+            "216922"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "216922",
+              "totalPages": 13,
+              "pagesFetched": 13,
+              "fetchedAt": 1793630150
+            }
+          ]
+        },
+        "rating": 1617.1373655928417,
+        "record": {
+          "wins": 228,
+          "losses": 195,
+          "total": 423
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 2
+      },
+      "probability": 0.40650512301933067,
+      "h2h": {
+        "wins": 1,
+        "losses": 2,
+        "total": 3
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 77845,
+        "cachedGameSetsBefore": 15792,
+        "winnerOpponents": 6,
+        "loserOpponents": 213
+      },
+      "botPrediction": {
+        "probability": 0.3910289322884965,
+        "h2h": {
+          "wins": 1,
+          "total": 3
+        },
+        "commonOpponents": {
+          "total": 5,
+          "better": 1,
+          "worse": 1
+        },
+        "seeding": {
+          "sharedBrackets": 3,
+          "ratio": 0.40481531561978357,
+          "seededSets": 432
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 3,
+            "share": 0.25616377711997756,
+            "chance": 0.3851591349344918
+          },
+          {
+            "key": "common",
+            "n": 5,
+            "share": 0.38998591871614297,
+            "chance": 0.5051721546621881
+          },
+          {
+            "key": "seeding",
+            "n": 3,
+            "share": 0.31302237744308453,
+            "chance": 0.3212061931370003
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.040827926720794966
+      }
+    },
+    {
+      "setId": "73795175",
+      "game": "Melee",
+      "eventId": 1122124,
+      "tournamentId": 660638,
+      "tournamentName": "UB Playing Melee #22",
+      "eventName": "Melee Singles",
+      "startAt": 1713999600,
+      "completedAt": 1714006659,
+      "winner": {
+        "playerId": "63992",
+        "tag": "MOOSE",
+        "history": {
+          "sourcePlayerIds": [
+            "63992"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "63992",
+              "totalPages": 39,
+              "pagesFetched": 39,
+              "fetchedAt": 1793631126
+            }
+          ]
+        },
+        "rating": 1843.6295226691502,
+        "record": {
+          "wins": 568,
+          "losses": 372,
+          "total": 940
+        }
+      },
+      "loser": {
+        "playerId": "47727",
+        "tag": "BING",
+        "history": {
+          "sourcePlayerIds": [
+            "47727"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "47727",
+              "totalPages": 19,
+              "pagesFetched": 19,
+              "fetchedAt": 1793632656
+            }
+          ]
+        },
+        "rating": 1909.1854512115242,
+        "record": {
+          "wins": 211,
+          "losses": 53,
+          "total": 264
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 2
+      },
+      "probability": 0.4067613147346961,
+      "h2h": {
+        "wins": 0,
+        "losses": 7,
+        "total": 7
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 57762,
+        "cachedGameSetsBefore": 11068,
+        "winnerOpponents": 511,
+        "loserOpponents": 181
+      },
+      "botPrediction": {
+        "probability": 0.2452685507300681,
+        "h2h": {
+          "wins": 0,
+          "total": 7
+        },
+        "commonOpponents": {
+          "total": 21,
+          "better": 2,
+          "worse": 12
+        },
+        "seeding": {
+          "sharedBrackets": 6,
+          "ratio": 0.7782324881971698,
+          "seededSets": 1185
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 7,
+            "share": 0.21100071669748338,
+            "chance": 0.10985392018101668
+          },
+          {
+            "key": "common",
+            "n": 21,
+            "share": 0.37249411309224245,
+            "chance": 0.17693772626518042
+          },
+          {
+            "key": "seeding",
+            "n": 6,
+            "share": 0.395937618488757,
+            "chance": 0.5055663538675119
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.020567551721517106
+      }
+    },
+    {
+      "setId": "66838136",
+      "game": "Melee",
+      "eventId": 1011739,
+      "tournamentId": 604320,
+      "tournamentName": "UB Playing Melee #11",
+      "eventName": "Melee Singles",
+      "startAt": 1698271200,
+      "completedAt": 1698280192,
+      "winner": {
+        "playerId": "3208968",
+        "tag": "Logarithm",
+        "history": {
+          "sourcePlayerIds": [
+            "3208968"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "3208968",
+              "totalPages": 7,
+              "pagesFetched": 7,
+              "fetchedAt": 1793631515
+            }
+          ]
+        },
+        "rating": 1426.7407845426196,
+        "record": {
+          "wins": 48,
+          "losses": 73,
+          "total": 121
+        }
+      },
+      "loser": {
+        "playerId": "1176894",
+        "tag": "Samatron",
+        "history": {
+          "sourcePlayerIds": [
+            "1176894",
+            "3320911"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1176894",
+              "totalPages": 13,
+              "pagesFetched": 13,
+              "fetchedAt": 1793579171
+            },
+            {
+              "playerId": "3320911",
+              "totalPages": 0,
+              "pagesFetched": 1,
+              "fetchedAt": 1793579172
+            }
+          ]
+        },
+        "rating": 1491.732402760515,
+        "record": {
+          "wins": 6,
+          "losses": 7,
+          "total": 13
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 0
+      },
+      "probability": 0.40754541928902766,
+      "h2h": {
+        "wins": 1,
+        "losses": 0,
+        "total": 1
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 49273,
+        "cachedGameSetsBefore": 9285,
+        "winnerOpponents": 73,
+        "loserOpponents": 11
+      },
+      "botPrediction": {
+        "probability": 0.711049482816357,
+        "h2h": {
+          "wins": 1,
+          "total": 1
+        },
+        "commonOpponents": {
+          "total": 8,
+          "better": 3,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 1.8,
+          "seededSets": 133
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 1,
+            "share": 0.1401287505185508,
+            "chance": 0.7200523726833016
+          },
+          {
+            "key": "common",
+            "n": 8,
+            "share": 0.4671156000651608,
+            "chance": 0.6852065511886952
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.30701422267266054,
+            "chance": 0.5759390320670569
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.08574142674362788
+      }
+    },
+    {
+      "setId": "94801658",
+      "game": "Melee",
+      "eventId": 1476158,
+      "tournamentId": 837589,
+      "tournamentName": "Midweek Melee at UB #3",
+      "eventName": "Melee Singles",
+      "startAt": 1759896000,
+      "completedAt": 1759972653,
+      "winner": {
+        "playerId": "4968016",
+        "tag": "FlaagrasMiddleNut",
+        "history": {
+          "sourcePlayerIds": [
+            "4968016"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "4968016",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629910
+            }
+          ]
+        },
+        "rating": 1546.836840106689,
+        "record": {
+          "wins": 6,
+          "losses": 4,
+          "total": 10
+        }
+      },
+      "loser": {
+        "playerId": "216922",
+        "tag": "Shrek 2 on VHS",
+        "history": {
+          "sourcePlayerIds": [
+            "216922"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "216922",
+              "totalPages": 13,
+              "pagesFetched": 13,
+              "fetchedAt": 1793630150
+            }
+          ]
+        },
+        "rating": 1609.5225673108205,
+        "record": {
+          "wins": 226,
+          "losses": 194,
+          "total": 420
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 1
+      },
+      "probability": 0.4107542918557228,
+      "h2h": {
+        "wins": 0,
+        "losses": 1,
+        "total": 1
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 77824,
+        "cachedGameSetsBefore": 15787,
+        "winnerOpponents": 6,
+        "loserOpponents": 213
+      },
+      "botPrediction": {
+        "probability": 0.3769775528460799,
+        "h2h": {
+          "wins": 0,
+          "total": 1
+        },
+        "commonOpponents": {
+          "total": 5,
+          "better": 1,
+          "worse": 1
+        },
+        "seeding": {
+          "sharedBrackets": 3,
+          "ratio": 0.40481531561978357,
+          "seededSets": 429
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 1,
+            "share": 0.09921403655880918,
+            "chance": 0.27857831000149463
+          },
+          {
+            "key": "common",
+            "n": 5,
+            "share": 0.4732469569246727,
+            "chance": 0.5133104072524928
+          },
+          {
+            "key": "seeding",
+            "n": 3,
+            "share": 0.37749669221889365,
+            "chance": 0.32701089631163593
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.05004231429762446
+      }
+    },
+    {
+      "setId": "60278409",
+      "game": "Melee",
+      "eventId": 910796,
+      "tournamentId": 549110,
+      "tournamentName": "UB Playing Melee #4",
+      "eventName": "Melee Singles",
+      "startAt": 1683757800,
+      "completedAt": 1683764354,
+      "winner": {
+        "playerId": "1446066",
+        "tag": "Rek",
+        "history": {
+          "sourcePlayerIds": [
+            "1446066"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1446066",
+              "totalPages": 6,
+              "pagesFetched": 6,
+              "fetchedAt": 1793631576
+            }
+          ]
+        },
+        "rating": 1416.9893532468914,
+        "record": {
+          "wins": 25,
+          "losses": 39,
+          "total": 64
+        }
+      },
+      "loser": {
+        "playerId": "3728791",
+        "tag": "Doug Dimadome",
+        "history": {
+          "sourcePlayerIds": [
+            "3728791"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "3728791",
+              "totalPages": 0,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629919
+            }
+          ]
+        },
+        "rating": 1479.2101262934411,
+        "record": {
+          "wins": 2,
+          "losses": 3,
+          "total": 5
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 2
+      },
+      "probability": 0.41140225135592545,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 41921,
+        "cachedGameSetsBefore": 7569,
+        "winnerOpponents": 51,
+        "loserOpponents": 5
+      },
+      "botPrediction": {
+        "probability": 0.6208167929295041,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 3,
+          "better": 1,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 2,
+          "ratio": 1.3975841175618724,
+          "seededSets": 69
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 3,
+            "share": 0.1610069210520115,
+            "chance": 0.7011209708181899
+          },
+          {
+            "key": "seeding",
+            "n": 2,
+            "share": 0.7560826444705595,
+            "chance": 0.5641799108804086
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.08291043447742893
+      }
+    },
+    {
+      "setId": "93722075",
+      "game": "Melee",
+      "eventId": 1455581,
+      "tournamentId": 827323,
+      "tournamentName": "Midweek Melee at UB",
+      "eventName": "Melee Singles",
+      "startAt": 1757503800,
+      "completedAt": 1757552223,
+      "winner": {
+        "playerId": "4968016",
+        "tag": "FlaagrasMiddleNut",
+        "history": {
+          "sourcePlayerIds": [
+            "4968016"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "4968016",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629910
+            }
+          ]
+        },
+        "rating": 1516.6889820563813,
+        "record": {
+          "wins": 1,
+          "losses": 0,
+          "total": 1
+        }
+      },
+      "loser": {
+        "playerId": "13995",
+        "tag": "Skitter",
+        "history": {
+          "sourcePlayerIds": [
+            "13995"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "13995",
+              "totalPages": 24,
+              "pagesFetched": 24,
+              "fetchedAt": 1793630093
+            }
+          ]
+        },
+        "rating": 1577.9602395618626,
+        "record": {
+          "wins": 322,
+          "losses": 302,
+          "total": 624
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 2
+      },
+      "probability": 0.4127264474938341,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 76744,
+        "cachedGameSetsBefore": 15554,
+        "winnerOpponents": 1,
+        "loserOpponents": 348
+      },
+      "botPrediction": {
+        "probability": 0.23745131664112004,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 1,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 0.2,
+          "seededSets": 625
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 1,
+            "share": 0.06379372599534527,
+            "chance": 0.3828706279580951
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.8296920789231472,
+            "chance": 0.2497352556857305
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.10651419508150739
+      }
+    },
+    {
+      "setId": "72893240",
+      "game": "Melee",
+      "eventId": 1108750,
+      "tournamentId": 653902,
+      "tournamentName": "UB Playing Melee #21",
+      "eventName": "Melee Singles",
+      "startAt": 1712185200,
+      "completedAt": 1712212562,
+      "winner": {
+        "playerId": "216922",
+        "tag": "Shrek 2 on VHS",
+        "history": {
+          "sourcePlayerIds": [
+            "216922"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "216922",
+              "totalPages": 13,
+              "pagesFetched": 13,
+              "fetchedAt": 1793630150
+            }
+          ]
+        },
+        "rating": 1519.2746996213273,
+        "record": {
+          "wins": 90,
+          "losses": 85,
+          "total": 175
+        }
+      },
+      "loser": {
+        "playerId": "1446066",
+        "tag": "Rek",
+        "history": {
+          "sourcePlayerIds": [
+            "1446066"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1446066",
+              "totalPages": 6,
+              "pagesFetched": 6,
+              "fetchedAt": 1793631576
+            }
+          ]
+        },
+        "rating": 1580.0901811208257,
+        "record": {
+          "wins": 74,
+          "losses": 84,
+          "total": 158
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 1
+      },
+      "probability": 0.4133625236314171,
+      "h2h": {
+        "wins": 2,
+        "losses": 1,
+        "total": 3
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 56650,
+        "cachedGameSetsBefore": 10886,
+        "winnerOpponents": 97,
+        "loserOpponents": 105
+      },
+      "botPrediction": {
+        "probability": 0.6284849508254409,
+        "h2h": {
+          "wins": 2,
+          "total": 3
+        },
+        "commonOpponents": {
+          "total": 31,
+          "better": 7,
+          "worse": 4
+        },
+        "seeding": {
+          "sharedBrackets": 7,
+          "ratio": 1.4152373950159518,
+          "seededSets": 330
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 3,
+            "share": 0.08573730405793678,
+            "chance": 0.5728025543019138
+          },
+          {
+            "key": "common",
+            "n": 31,
+            "share": 0.6698009890491987,
+            "chance": 0.6235633249729247
+          },
+          {
+            "key": "seeding",
+            "n": 7,
+            "share": 0.22175227844563283,
+            "chance": 0.6182328425011527
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.02270942844723172
+      }
+    },
+    {
+      "setId": "94801657",
+      "game": "Melee",
+      "eventId": 1476158,
+      "tournamentId": 837589,
+      "tournamentName": "Midweek Melee at UB #3",
+      "eventName": "Melee Singles",
+      "startAt": 1759896000,
+      "completedAt": 1759970868,
+      "winner": {
+        "playerId": "4968016",
+        "tag": "FlaagrasMiddleNut",
+        "history": {
+          "sourcePlayerIds": [
+            "4968016"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "4968016",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629910
+            }
+          ]
+        },
+        "rating": 1528.282359093546,
+        "record": {
+          "wins": 5,
+          "losses": 4,
+          "total": 9
+        }
+      },
+      "loser": {
+        "playerId": "13995",
+        "tag": "Skitter",
+        "history": {
+          "sourcePlayerIds": [
+            "13995"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "13995",
+              "totalPages": 24,
+              "pagesFetched": 24,
+              "fetchedAt": 1793630093
+            }
+          ]
+        },
+        "rating": 1584.2308554515464,
+        "record": {
+          "wins": 337,
+          "losses": 315,
+          "total": 652
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 2
+      },
+      "probability": 0.42017246833928107,
+      "h2h": {
+        "wins": 1,
+        "losses": 2,
+        "total": 3
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 77808,
+        "cachedGameSetsBefore": 15784,
+        "winnerOpponents": 6,
+        "loserOpponents": 361
+      },
+      "botPrediction": {
+        "probability": 0.34303645377569697,
+        "h2h": {
+          "wins": 1,
+          "total": 3
+        },
+        "commonOpponents": {
+          "total": 5,
+          "better": 0,
+          "worse": 2
+        },
+        "seeding": {
+          "sharedBrackets": 3,
+          "ratio": 0.469108676001273,
+          "seededSets": 658
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 3,
+            "share": 0.23401867647989444,
+            "chance": 0.37981927287639844
+          },
+          {
+            "key": "common",
+            "n": 5,
+            "share": 0.18849229039983376,
+            "chance": 0.2803290929474053
+          },
+          {
+            "key": "seeding",
+            "n": 3,
+            "share": 0.5366986071288012,
+            "chance": 0.40289864744182863
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.04079042599147063
+      }
+    },
+    {
+      "setId": "99470429",
+      "game": "Melee",
+      "eventId": 1562167,
+      "tournamentId": 881775,
+      "tournamentName": "Midweek Melee at UB #7",
+      "eventName": "Melee Singles",
+      "startAt": 1771461900,
+      "completedAt": 1771464744,
+      "winner": {
+        "playerId": "2454881",
+        "tag": "Squeegee",
+        "history": {
+          "sourcePlayerIds": [
+            "2454881"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2454881",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793630227
+            }
+          ]
+        },
+        "rating": 1477.9822160444892,
+        "record": {
+          "wins": 160,
+          "losses": 178,
+          "total": 338
+        }
+      },
+      "loser": {
+        "playerId": "13995",
+        "tag": "Skitter",
+        "history": {
+          "sourcePlayerIds": [
+            "13995"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "13995",
+              "totalPages": 24,
+              "pagesFetched": 24,
+              "fetchedAt": 1793630093
+            }
+          ]
+        },
+        "rating": 1532.3113124311444,
+        "record": {
+          "wins": 357,
+          "losses": 335,
+          "total": 692
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 1
+      },
+      "probability": 0.4224452431333291,
+      "h2h": {
+        "wins": 1,
+        "losses": 21,
+        "total": 22
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 82177,
+        "cachedGameSetsBefore": 16469,
+        "winnerOpponents": 178,
+        "loserOpponents": 375
+      },
+      "botPrediction": {
+        "probability": 0.3199512993376361,
+        "h2h": {
+          "wins": 1,
+          "total": 22
+        },
+        "commonOpponents": {
+          "total": 84,
+          "better": 10,
+          "worse": 29
+        },
+        "seeding": {
+          "sharedBrackets": 47,
+          "ratio": 0.6360980750390052,
+          "seededSets": 1008
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 22,
+            "share": 0.1677463305668887,
+            "chance": 0.14474566461647992
+          },
+          {
+            "key": "common",
+            "n": 84,
+            "share": 0.5858234182108898,
+            "chance": 0.34584010356734896
+          },
+          {
+            "key": "seeding",
+            "n": 47,
+            "share": 0.23743730578535505,
+            "chance": 0.4330985522336173
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.0089929454368665
+      }
+    },
+    {
+      "setId": "72893199",
+      "game": "Melee",
+      "eventId": 1108750,
+      "tournamentId": 653902,
+      "tournamentName": "UB Playing Melee #21",
+      "eventName": "Melee Singles",
+      "startAt": 1712185200,
+      "completedAt": 1712188794,
+      "winner": {
+        "playerId": "1176894",
+        "tag": "Samatron",
+        "history": {
+          "sourcePlayerIds": [
+            "1176894",
+            "3320911"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1176894",
+              "totalPages": 13,
+              "pagesFetched": 13,
+              "fetchedAt": 1793579171
+            },
+            {
+              "playerId": "3320911",
+              "totalPages": 0,
+              "pagesFetched": 1,
+              "fetchedAt": 1793579172
+            }
+          ]
+        },
+        "rating": 1405.093726373346,
+        "record": {
+          "wins": 16,
+          "losses": 23,
+          "total": 39
+        }
+      },
+      "loser": {
+        "playerId": "1210907",
+        "tag": "Drip",
+        "history": {
+          "sourcePlayerIds": [
+            "1210907"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1210907",
+              "totalPages": 27,
+              "pagesFetched": 27,
+              "fetchedAt": 1793578904
+            }
+          ]
+        },
+        "rating": 1459.174439304782,
+        "record": {
+          "wins": 4,
+          "losses": 6,
+          "total": 10
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 1
+      },
+      "probability": 0.4227941343513068,
+      "h2h": {
+        "wins": 1,
+        "losses": 0,
+        "total": 1
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 56599,
+        "cachedGameSetsBefore": 10869,
+        "winnerOpponents": 16,
+        "loserOpponents": 10
+      },
+      "botPrediction": {
+        "probability": 0.6927618231175486,
+        "h2h": {
+          "wins": 1,
+          "total": 1
+        },
+        "commonOpponents": {
+          "total": 2,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 1.4,
+          "seededSets": 48
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 1,
+            "share": 0.19668169857565493,
+            "chance": 0.6928039748525173
+          },
+          {
+            "key": "common",
+            "n": 2,
+            "share": 0.1356136214522925,
+            "chance": 0.5780199243998552
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.5118473103262505,
+            "chance": 0.6059094603006722
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.15585736964580207
+      }
+    },
+    {
+      "setId": "85309386",
+      "game": "Melee",
+      "eventId": 1309580,
+      "tournamentId": 755833,
+      "tournamentName": "Melee @ UB Smash Club #1 - The Return",
+      "eventName": "Melee Singles",
+      "startAt": 1739401200,
+      "completedAt": 1739409756,
+      "winner": {
+        "playerId": "2454881",
+        "tag": "Squeegee",
+        "history": {
+          "sourcePlayerIds": [
+            "2454881"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2454881",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793630227
+            }
+          ]
+        },
+        "rating": 1483.471505239479,
+        "record": {
+          "wins": 109,
+          "losses": 123,
+          "total": 232
+        }
+      },
+      "loser": {
+        "playerId": "216922",
+        "tag": "Shrek 2 on VHS",
+        "history": {
+          "sourcePlayerIds": [
+            "216922"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "216922",
+              "totalPages": 13,
+              "pagesFetched": 13,
+              "fetchedAt": 1793630150
+            }
+          ]
+        },
+        "rating": 1536.7747222171624,
+        "record": {
+          "wins": 189,
+          "losses": 166,
+          "total": 355
+        }
+      },
+      "score": {
+        "winner": 2,
+        "loser": 0
+      },
+      "probability": 0.423886738620321,
+      "h2h": {
+        "wins": 1,
+        "losses": 7,
+        "total": 8
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 69368,
+        "cachedGameSetsBefore": 13896,
+        "winnerOpponents": 125,
+        "loserOpponents": 184
+      },
+      "botPrediction": {
+        "probability": 0.2977310870292392,
+        "h2h": {
+          "wins": 1,
+          "total": 8
+        },
+        "commonOpponents": {
+          "total": 66,
+          "better": 8,
+          "worse": 20
+        },
+        "seeding": {
+          "sharedBrackets": 23,
+          "ratio": 0.7759825735005412,
+          "seededSets": 579
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 8,
+            "share": 0.11059899672168949,
+            "chance": 0.2276406866582057
+          },
+          {
+            "key": "common",
+            "n": 66,
+            "share": 0.6718848787944913,
+            "chance": 0.32211248330663156
+          },
+          {
+            "key": "seeding",
+            "n": 23,
+            "share": 0.20614448862487195,
+            "chance": 0.3159105591150092
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.011371635858947295
+      }
+    },
+    {
+      "setId": "65360120",
+      "game": "Melee",
+      "eventId": 987597,
+      "tournamentId": 591606,
+      "tournamentName": "UB Playing Melee #6",
+      "eventName": "Melee Singles",
+      "startAt": 1695252600,
+      "completedAt": 1695258055,
+      "winner": {
+        "playerId": "3208968",
+        "tag": "Logarithm",
+        "history": {
+          "sourcePlayerIds": [
+            "3208968"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "3208968",
+              "totalPages": 7,
+              "pagesFetched": 7,
+              "fetchedAt": 1793631515
+            }
+          ]
+        },
+        "rating": 1460.4347048450531,
+        "record": {
+          "wins": 40,
+          "losses": 60,
+          "total": 100
+        }
+      },
+      "loser": {
+        "playerId": "1176894",
+        "tag": "Samatron",
+        "history": {
+          "sourcePlayerIds": [
+            "1176894",
+            "3320911"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1176894",
+              "totalPages": 13,
+              "pagesFetched": 13,
+              "fetchedAt": 1793579171
+            },
+            {
+              "playerId": "3320911",
+              "totalPages": 0,
+              "pagesFetched": 1,
+              "fetchedAt": 1793579172
+            }
+          ]
+        },
+        "rating": 1512.4335954976125,
+        "record": {
+          "wins": 1,
+          "losses": 1,
+          "total": 2
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 0
+      },
+      "probability": 0.4257213575909072,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 47301,
+        "cachedGameSetsBefore": 8812,
+        "winnerOpponents": 62,
+        "loserOpponents": 2
+      },
+      "botPrediction": {
+        "probability": 0.6021938522834756,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 1,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 1.8,
+          "seededSets": 102
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 1,
+            "share": 0.0757044245802678,
+            "chance": 0.4260883215324026
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.7395346232212149,
+            "chance": 0.6385462903932017
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.18476095219851726
+      }
+    },
+    {
+      "setId": "108716162",
+      "game": "Melee",
+      "eventId": 1728272,
+      "tournamentId": 961896,
+      "tournamentName": "SMASH ROYALE #48",
+      "eventName": "Melee Singles",
+      "startAt": 1791588600,
+      "completedAt": 1791592967,
+      "winner": {
+        "playerId": "2238020",
+        "tag": "Composure",
+        "history": {
+          "sourcePlayerIds": [
+            "2238020"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2238020",
+              "totalPages": 2,
+              "pagesFetched": 2,
+              "fetchedAt": 1793632308
+            }
+          ]
+        },
+        "rating": 1371.2233633530673,
+        "record": {
+          "wins": 12,
+          "losses": 27,
+          "total": 39
+        }
+      },
+      "loser": {
+        "playerId": "3331431",
+        "tag": "lucipawz",
+        "history": {
+          "sourcePlayerIds": [
+            "3331431"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "3331431",
+              "totalPages": 23,
+              "pagesFetched": 23,
+              "fetchedAt": 1793575330
+            }
+          ]
+        },
+        "rating": 1422.7835908897544,
+        "record": {
+          "wins": 0,
+          "losses": 5,
+          "total": 5
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 0
+      },
+      "probability": 0.4263388280074222,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 89370,
+        "cachedGameSetsBefore": 17766,
+        "winnerOpponents": 25,
+        "loserOpponents": 5
+      },
+      "botPrediction": {
+        "probability": 0.6699077281651235,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 1.375,
+          "seededSets": 44
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.8541040240667696,
+            "chance": 0.6699077281651235
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.14589597593323037
+      }
+    },
+    {
+      "setId": "99470465",
+      "game": "Melee",
+      "eventId": 1562167,
+      "tournamentId": 881775,
+      "tournamentName": "Midweek Melee at UB #7",
+      "eventName": "Melee Singles",
+      "startAt": 1771461900,
+      "completedAt": 1771469561,
+      "winner": {
+        "playerId": "2454881",
+        "tag": "Squeegee",
+        "history": {
+          "sourcePlayerIds": [
+            "2454881"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2454881",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793630227
+            }
+          ]
+        },
+        "rating": 1502.3267888442049,
+        "record": {
+          "wins": 162,
+          "losses": 179,
+          "total": 341
+        }
+      },
+      "loser": {
+        "playerId": "13995",
+        "tag": "Skitter",
+        "history": {
+          "sourcePlayerIds": [
+            "13995"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "13995",
+              "totalPages": 24,
+              "pagesFetched": 24,
+              "fetchedAt": 1793630093
+            }
+          ]
+        },
+        "rating": 1552.3714053030762,
+        "record": {
+          "wins": 359,
+          "losses": 336,
+          "total": 695
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 1
+      },
+      "probability": 0.42847398714083984,
+      "h2h": {
+        "wins": 2,
+        "losses": 21,
+        "total": 23
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 82199,
+        "cachedGameSetsBefore": 16479,
+        "winnerOpponents": 178,
+        "loserOpponents": 375
+      },
+      "botPrediction": {
+        "probability": 0.32098537739582306,
+        "h2h": {
+          "wins": 2,
+          "total": 23
+        },
+        "commonOpponents": {
+          "total": 84,
+          "better": 10,
+          "worse": 29
+        },
+        "seeding": {
+          "sharedBrackets": 48,
+          "ratio": 0.6427208168196759,
+          "seededSets": 1013
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 23,
+            "share": 0.17967695049473076,
+            "chance": 0.21126255785700787
+          },
+          {
+            "key": "common",
+            "n": 84,
+            "share": 0.5803671866640269,
+            "chance": 0.33510433340330104
+          },
+          {
+            "key": "seeding",
+            "n": 48,
+            "share": 0.2312504870434365,
+            "chance": 0.412668267564019
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.008705375797805866
+      }
+    },
+    {
+      "setId": "96184226",
+      "game": "Melee",
+      "eventId": 1502463,
+      "tournamentId": 850928,
+      "tournamentName": "Midweek Melee at UB #4",
+      "eventName": "Melee Singles",
+      "startAt": 1762950600,
+      "completedAt": 1763000256,
+      "winner": {
+        "playerId": "26447",
+        "tag": "Ethan",
+        "history": {
+          "sourcePlayerIds": [
+            "26447"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "26447",
+              "totalPages": 6,
+              "pagesFetched": 6,
+              "fetchedAt": 1793632540
+            }
+          ]
+        },
+        "rating": 1550.1389158909358,
+        "record": {
+          "wins": 94,
+          "losses": 91,
+          "total": 185
+        }
+      },
+      "loser": {
+        "playerId": "13995",
+        "tag": "Skitter",
+        "history": {
+          "sourcePlayerIds": [
+            "13995"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "13995",
+              "totalPages": 24,
+              "pagesFetched": 24,
+              "fetchedAt": 1793630093
+            }
+          ]
+        },
+        "rating": 1598.2953378935294,
+        "record": {
+          "wins": 345,
+          "losses": 320,
+          "total": 665
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 1
+      },
+      "probability": 0.43113775496208656,
+      "h2h": {
+        "wins": 0,
+        "losses": 2,
+        "total": 2
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 79230,
+        "cachedGameSetsBefore": 16064,
+        "winnerOpponents": 137,
+        "loserOpponents": 365
+      },
+      "botPrediction": {
+        "probability": 0.3285317701089785,
+        "h2h": {
+          "wins": 0,
+          "total": 2
+        },
+        "commonOpponents": {
+          "total": 62,
+          "better": 7,
+          "worse": 18
+        },
+        "seeding": {
+          "sharedBrackets": 19,
+          "ratio": 0.7341539786137802,
+          "seededSets": 848
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 2,
+            "share": 0.031126703498086144,
+            "chance": 0.26867573199932976
+          },
+          {
+            "key": "common",
+            "n": 62,
+            "share": 0.6173185568485768,
+            "chance": 0.2637366652899372
+          },
+          {
+            "key": "seeding",
+            "n": 19,
+            "share": 0.3364340368984186,
+            "chance": 0.5050158157130542
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.015120702754918496
+      }
+    },
+    {
+      "setId": "109278513",
+      "game": "Melee",
+      "eventId": 1738932,
+      "tournamentId": 966964,
+      "tournamentName": "SMASH ROYALE #49",
+      "eventName": "Melee Singles",
+      "startAt": 1792798200,
+      "completedAt": 1792806388,
+      "winner": {
+        "playerId": "5597541",
+        "tag": "FlaagrasMiddleNut2",
+        "history": {
+          "sourcePlayerIds": [
+            "5597541"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "5597541",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629911
+            }
+          ]
+        },
+        "rating": 1526.0839246139408,
+        "record": {
+          "wins": 7,
+          "losses": 5,
+          "total": 12
+        }
+      },
+      "loser": {
+        "playerId": "4382665",
+        "tag": "Mook",
+        "history": {
+          "sourcePlayerIds": [
+            "4382665"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "4382665",
+              "totalPages": 2,
+              "pagesFetched": 2,
+              "fetchedAt": 1793633454
+            }
+          ]
+        },
+        "rating": 1574.2390695310912,
+        "record": {
+          "wins": 32,
+          "losses": 25,
+          "total": 57
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 0
+      },
+      "probability": 0.43113955797583664,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 89946,
+        "cachedGameSetsBefore": 17911,
+        "winnerOpponents": 9,
+        "loserOpponents": 44
+      },
+      "botPrediction": {
+        "probability": 0.5865392282895326,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 4,
+          "better": 1,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 4.5,
+          "seededSets": 69
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 4,
+            "share": 0.15863822220399154,
+            "chance": 0.6918050619757493
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.7810877500962699,
+            "chance": 0.5363492958101526
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.06027402769973869
+      }
+    },
+    {
+      "setId": "109278508",
+      "game": "Melee",
+      "eventId": 1738932,
+      "tournamentId": 966964,
+      "tournamentName": "SMASH ROYALE #49",
+      "eventName": "Melee Singles",
+      "startAt": 1792798200,
+      "completedAt": 1792802656,
+      "winner": {
+        "playerId": "1176894",
+        "tag": "Samatron",
+        "history": {
+          "sourcePlayerIds": [
+            "1176894",
+            "3320911"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1176894",
+              "totalPages": 13,
+              "pagesFetched": 13,
+              "fetchedAt": 1793579171
+            },
+            {
+              "playerId": "3320911",
+              "totalPages": 0,
+              "pagesFetched": 1,
+              "fetchedAt": 1793579172
+            }
+          ]
+        },
+        "rating": 1437.1502837455457,
+        "record": {
+          "wins": 37,
+          "losses": 53,
+          "total": 90
+        }
+      },
+      "loser": {
+        "playerId": "5641452",
+        "tag": "Soda",
+        "history": {
+          "sourcePlayerIds": [
+            "5641452"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "5641452",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629956
+            }
+          ]
+        },
+        "rating": 1484.9365199796664,
+        "record": {
+          "wins": 0,
+          "losses": 1,
+          "total": 1
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 0
+      },
+      "probability": 0.431660466579685,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 89905,
+        "cachedGameSetsBefore": 17902,
+        "winnerOpponents": 46,
+        "loserOpponents": 1
+      },
+      "botPrediction": {
+        "probability": 0.7395098820373627,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 1,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 2.9999999999999996,
+          "seededSets": 91
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 1,
+            "share": 0.0730992451484527,
+            "chance": 0.4672966248936869
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.7267343676659783,
+            "chance": 0.7652336205375855
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.20016638718556895
+      }
+    },
+    {
+      "setId": "99470434",
+      "game": "Melee",
+      "eventId": 1562167,
+      "tournamentId": 881775,
+      "tournamentName": "Midweek Melee at UB #7",
+      "eventName": "Melee Singles",
+      "startAt": 1771461900,
+      "completedAt": 1771466883,
+      "winner": {
+        "playerId": "14579",
+        "tag": "Jank",
+        "history": {
+          "sourcePlayerIds": [
+            "14579",
+            "4029828"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "14579",
+              "totalPages": 33,
+              "pagesFetched": 33,
+              "fetchedAt": 1793630923
+            },
+            {
+              "playerId": "4029828",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629664
+            }
+          ]
+        },
+        "rating": 1705.384181800723,
+        "record": {
+          "wins": 687,
+          "losses": 366,
+          "total": 1053
+        }
+      },
+      "loser": {
+        "playerId": "6747",
+        "tag": "Athos",
+        "history": {
+          "sourcePlayerIds": [
+            "6747"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "6747",
+              "totalPages": 22,
+              "pagesFetched": 22,
+              "fetchedAt": 1793634131
+            }
+          ]
+        },
+        "rating": 1752.3185068511602,
+        "record": {
+          "wins": 518,
+          "losses": 117,
+          "total": 635
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 1
+      },
+      "probability": 0.4328639631610529,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 82192,
+        "cachedGameSetsBefore": 16476,
+        "winnerOpponents": 648,
+        "loserOpponents": 433
+      },
+      "botPrediction": {
+        "probability": 0.7218502539232307,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 6,
+          "better": 1,
+          "worse": 1
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 2.9999999999999996,
+          "seededSets": 1688
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 6,
+            "share": 0.1207149852959739,
+            "chance": 0.5724864510667852
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.7633471637309786,
+            "chance": 0.722458853495093
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.11593785097304753
+      }
+    },
+    {
+      "setId": "66838142",
+      "game": "Melee",
+      "eventId": 1011739,
+      "tournamentId": 604320,
+      "tournamentName": "UB Playing Melee #11",
+      "eventName": "Melee Singles",
+      "startAt": 1698271200,
+      "completedAt": 1698279100,
+      "winner": {
+        "playerId": "13995",
+        "tag": "Skitter",
+        "history": {
+          "sourcePlayerIds": [
+            "13995"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "13995",
+              "totalPages": 24,
+              "pagesFetched": 24,
+              "fetchedAt": 1793630093
+            }
+          ]
+        },
+        "rating": 1506.9855302444316,
+        "record": {
+          "wins": 112,
+          "losses": 142,
+          "total": 254
+        }
+      },
+      "loser": {
+        "playerId": "216922",
+        "tag": "Shrek 2 on VHS",
+        "history": {
+          "sourcePlayerIds": [
+            "216922"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "216922",
+              "totalPages": 13,
+              "pagesFetched": 13,
+              "fetchedAt": 1793630150
+            }
+          ]
+        },
+        "rating": 1553.0099357252936,
+        "record": {
+          "wins": 54,
+          "losses": 51,
+          "total": 105
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 2
+      },
+      "probability": 0.4341502834886338,
+      "h2h": {
+        "wins": 2,
+        "losses": 2,
+        "total": 4
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 49258,
+        "cachedGameSetsBefore": 9278,
+        "winnerOpponents": 186,
+        "loserOpponents": 58
+      },
+      "botPrediction": {
+        "probability": 0.5843116245167483,
+        "h2h": {
+          "wins": 2,
+          "total": 4
+        },
+        "commonOpponents": {
+          "total": 36,
+          "better": 8,
+          "worse": 3
+        },
+        "seeding": {
+          "sharedBrackets": 17,
+          "ratio": 1.1920169236951481,
+          "seededSets": 355
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 4,
+            "share": 0.11592502176933071,
+            "chance": 0.5123652221890133
+          },
+          {
+            "key": "common",
+            "n": 36,
+            "share": 0.4340044731276751,
+            "chance": 0.6254048647664637
+          },
+          {
+            "key": "seeding",
+            "n": 17,
+            "share": 0.4353656650533243,
+            "chance": 0.5522907258355109
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.014704840049669878
+      }
+    },
+    {
+      "setId": "60024915",
+      "game": "Melee",
+      "eventId": 906864,
+      "tournamentId": 547053,
+      "tournamentName": "UB Playing Melee #3",
+      "eventName": "Melee Singles",
+      "startAt": 1683153000,
+      "completedAt": 1683155914,
+      "winner": {
+        "playerId": "1631186",
+        "tag": "SmellyToes",
+        "history": {
+          "sourcePlayerIds": [
+            "1631186"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1631186",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629839
+            }
+          ]
+        },
+        "rating": 1492.6206945208778,
+        "record": {
+          "wins": 11,
+          "losses": 16,
+          "total": 27
+        }
+      },
+      "loser": {
+        "playerId": "585248",
+        "tag": "magnumgunn3r",
+        "history": {
+          "sourcePlayerIds": [
+            "585248",
+            "1735742"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "585248",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793630306
+            },
+            {
+              "playerId": "1735742",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629628
+            }
+          ]
+        },
+        "rating": 1537.349259709798,
+        "record": {
+          "wins": 176,
+          "losses": 201,
+          "total": 377
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 1
+      },
+      "probability": 0.43598369406713117,
+      "h2h": {
+        "wins": 1,
+        "losses": 0,
+        "total": 1
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 41442,
+        "cachedGameSetsBefore": 7488,
+        "winnerOpponents": 22,
+        "loserOpponents": 248
+      },
+      "botPrediction": {
+        "probability": 0.6841388430692702,
+        "h2h": {
+          "wins": 1,
+          "total": 1
+        },
+        "commonOpponents": {
+          "total": 9,
+          "better": 3,
+          "worse": 1
+        },
+        "seeding": {
+          "sharedBrackets": 2,
+          "ratio": 1.0610520294027432,
+          "seededSets": 403
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 1,
+            "share": 0.08802874052096042,
+            "chance": 0.6644769183871253
+          },
+          {
+            "key": "common",
+            "n": 9,
+            "share": 0.5142893037092977,
+            "chance": 0.7125020337411104
+          },
+          {
+            "key": "seeding",
+            "n": 2,
+            "share": 0.30999305924350523,
+            "chance": 0.5042033168923676
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.08768889652623674
+      }
+    },
+    {
+      "setId": "57882199",
+      "game": "Melee",
+      "eventId": 874646,
+      "tournamentId": 529444,
+      "tournamentName": "UB Playing Melee #0",
+      "eventName": "Melee Singles",
+      "startAt": 1678318200,
+      "completedAt": 1678331982,
+      "winner": {
+        "playerId": "20375",
+        "tag": "be love now",
+        "history": {
+          "sourcePlayerIds": [
+            "20375"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "20375",
+              "totalPages": 10,
+              "pagesFetched": 10,
+              "fetchedAt": 1793631772
+            }
+          ]
+        },
+        "rating": 1597.3443803093878,
+        "record": {
+          "wins": 117,
+          "losses": 96,
+          "total": 213
+        }
+      },
+      "loser": {
+        "playerId": "14579",
+        "tag": "Jank",
+        "history": {
+          "sourcePlayerIds": [
+            "14579",
+            "4029828"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "14579",
+              "totalPages": 33,
+              "pagesFetched": 33,
+              "fetchedAt": 1793630923
+            },
+            {
+              "playerId": "4029828",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629664
+            }
+          ]
+        },
+        "rating": 1641.3566818502732,
+        "record": {
+          "wins": 466,
+          "losses": 249,
+          "total": 715
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 2
+      },
+      "probability": 0.436997849555689,
+      "h2h": {
+        "wins": 0,
+        "losses": 7,
+        "total": 7
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 38565,
+        "cachedGameSetsBefore": 7009,
+        "winnerOpponents": 155,
+        "loserOpponents": 480
+      },
+      "botPrediction": {
+        "probability": 0.25553851213189266,
+        "h2h": {
+          "wins": 0,
+          "total": 7
+        },
+        "commonOpponents": {
+          "total": 50,
+          "better": 6,
+          "worse": 22
+        },
+        "seeding": {
+          "sharedBrackets": 25,
+          "ratio": 0.5884847662957906,
+          "seededSets": 921
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 7,
+            "share": 0.11274345923490194,
+            "chance": 0.13478924542992218
+          },
+          {
+            "key": "common",
+            "n": 50,
+            "share": 0.5205476275989784,
+            "chance": 0.22944123791700752
+          },
+          {
+            "key": "seeding",
+            "n": 25,
+            "share": 0.3515902569844109,
+            "chance": 0.40976007883451365
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.01511865618170876
+      }
+    },
+    {
+      "setId": "60024932",
+      "game": "Melee",
+      "eventId": 906864,
+      "tournamentId": 547053,
+      "tournamentName": "UB Playing Melee #3",
+      "eventName": "Melee Singles",
+      "startAt": 1683153000,
+      "completedAt": 1683156648,
+      "winner": {
+        "playerId": "1446066",
+        "tag": "Rek",
+        "history": {
+          "sourcePlayerIds": [
+            "1446066"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1446066",
+              "totalPages": 6,
+              "pagesFetched": 6,
+              "fetchedAt": 1793631576
+            }
+          ]
+        },
+        "rating": 1416.1154745442911,
+        "record": {
+          "wins": 22,
+          "losses": 35,
+          "total": 57
+        }
+      },
+      "loser": {
+        "playerId": "3208968",
+        "tag": "Logarithm",
+        "history": {
+          "sourcePlayerIds": [
+            "3208968"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "3208968",
+              "totalPages": 7,
+              "pagesFetched": 7,
+              "fetchedAt": 1793631515
+            }
+          ]
+        },
+        "rating": 1459.680829498403,
+        "record": {
+          "wins": 12,
+          "losses": 19,
+          "total": 31
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 1
+      },
+      "probability": 0.4376309474054628,
+      "h2h": {
+        "wins": 0,
+        "losses": 1,
+        "total": 1
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 41457,
+        "cachedGameSetsBefore": 7491,
+        "winnerOpponents": 48,
+        "loserOpponents": 25
+      },
+      "botPrediction": {
+        "probability": 0.5309854661024993,
+        "h2h": {
+          "wins": 0,
+          "total": 1
+        },
+        "commonOpponents": {
+          "total": 7,
+          "better": 1,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 3,
+          "ratio": 1.214098850988433,
+          "seededSets": 87
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 1,
+            "share": 0.10912149480917205,
+            "chance": 0.2840424083312975
+          },
+          {
+            "key": "common",
+            "n": 7,
+            "share": 0.22240828255776202,
+            "chance": 0.6428547684433977
+          },
+          {
+            "key": "seeding",
+            "n": 3,
+            "share": 0.6142944283805246,
+            "chance": 0.5475426520325269
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.05417579425254131
+      }
+    },
+    {
+      "setId": "65683134",
+      "game": "Melee",
+      "eventId": 992689,
+      "tournamentId": 594121,
+      "tournamentName": "UB Playing Melee #7",
+      "eventName": "Melee Singles",
+      "startAt": 1695852000,
+      "completedAt": 1695863630,
+      "winner": {
+        "playerId": "2621867",
+        "tag": "Broot",
+        "history": {
+          "sourcePlayerIds": [
+            "2621867"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2621867",
+              "totalPages": 5,
+              "pagesFetched": 5,
+              "fetchedAt": 1793633118
+            }
+          ]
+        },
+        "rating": 1463.1587904639375,
+        "record": {
+          "wins": 8,
+          "losses": 10,
+          "total": 18
+        }
+      },
+      "loser": {
+        "playerId": "1176894",
+        "tag": "Samatron",
+        "history": {
+          "sourcePlayerIds": [
+            "1176894",
+            "3320911"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1176894",
+              "totalPages": 13,
+              "pagesFetched": 13,
+              "fetchedAt": 1793579171
+            },
+            {
+              "playerId": "3320911",
+              "totalPages": 0,
+              "pagesFetched": 1,
+              "fetchedAt": 1793579172
+            }
+          ]
+        },
+        "rating": 1505.4581058062868,
+        "record": {
+          "wins": 3,
+          "losses": 3,
+          "total": 6
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 2
+      },
+      "probability": 0.4394253833355778,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 47711,
+        "cachedGameSetsBefore": 8924,
+        "winnerOpponents": 15,
+        "loserOpponents": 6
+      },
+      "botPrediction": {
+        "probability": 0.5377897355917164,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 2,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 2,
+          "ratio": 1.3217699629481727,
+          "seededSets": 24
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 2,
+            "share": 0.09458728829825727,
+            "chance": 0.5010544164342012
+          },
+          {
+            "key": "seeding",
+            "n": 2,
+            "share": 0.8001277248881917,
+            "chance": 0.5408213171184669
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.10528498681355106
+      }
+    },
+    {
+      "setId": "108716166",
+      "game": "Melee",
+      "eventId": 1728272,
+      "tournamentId": 961896,
+      "tournamentName": "SMASH ROYALE #48",
+      "eventName": "Melee Singles",
+      "startAt": 1791588600,
+      "completedAt": 1791594816,
+      "winner": {
+        "playerId": "1997639",
+        "tag": "yungrick",
+        "history": {
+          "sourcePlayerIds": [
+            "1997639"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1997639",
+              "totalPages": 6,
+              "pagesFetched": 6,
+              "fetchedAt": 1793633898
+            }
+          ]
+        },
+        "rating": 1580.0355070304354,
+        "record": {
+          "wins": 94,
+          "losses": 92,
+          "total": 186
+        }
+      },
+      "loser": {
+        "playerId": "216922",
+        "tag": "Shrek 2 on VHS",
+        "history": {
+          "sourcePlayerIds": [
+            "216922"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "216922",
+              "totalPages": 13,
+              "pagesFetched": 13,
+              "fetchedAt": 1793630150
+            }
+          ]
+        },
+        "rating": 1620.5917056053904,
+        "record": {
+          "wins": 248,
+          "losses": 207,
+          "total": 455
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 1
+      },
+      "probability": 0.4418985942389021,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 89386,
+        "cachedGameSetsBefore": 17771,
+        "winnerOpponents": 159,
+        "loserOpponents": 221
+      },
+      "botPrediction": {
+        "probability": 0.4862736941655868,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 17,
+          "better": 4,
+          "worse": 6
+        },
+        "seeding": {
+          "sharedBrackets": 2,
+          "ratio": 0.6993272928155176,
+          "seededSets": 641
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 17,
+            "share": 0.4001156315872178,
+            "chance": 0.45262430101573026
+          },
+          {
+            "key": "seeding",
+            "n": 2,
+            "share": 0.5632352353518745,
+            "chance": 0.5136786707188763
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.036649133060907634
+      }
+    },
+    {
+      "setId": "96184242",
+      "game": "Melee",
+      "eventId": 1502463,
+      "tournamentId": 850928,
+      "tournamentName": "Midweek Melee at UB #4",
+      "eventName": "Melee Singles",
+      "startAt": 1762950600,
+      "completedAt": 1763002665,
+      "winner": {
+        "playerId": "2454881",
+        "tag": "Squeegee",
+        "history": {
+          "sourcePlayerIds": [
+            "2454881"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2454881",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793630227
+            }
+          ]
+        },
+        "rating": 1539.7581499780651,
+        "record": {
+          "wins": 148,
+          "losses": 161,
+          "total": 309
+        }
+      },
+      "loser": {
+        "playerId": "13995",
+        "tag": "Skitter",
+        "history": {
+          "sourcePlayerIds": [
+            "13995"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "13995",
+              "totalPages": 24,
+              "pagesFetched": 24,
+              "fetchedAt": 1793630093
+            }
+          ]
+        },
+        "rating": 1580.0917460523162,
+        "record": {
+          "wins": 345,
+          "losses": 321,
+          "total": 666
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 2
+      },
+      "probability": 0.4422146427496507,
+      "h2h": {
+        "wins": 0,
+        "losses": 20,
+        "total": 20
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 79239,
+        "cachedGameSetsBefore": 16066,
+        "winnerOpponents": 162,
+        "loserOpponents": 365
+      },
+      "botPrediction": {
+        "probability": 0.32244378549089864,
+        "h2h": {
+          "wins": 0,
+          "total": 20
+        },
+        "commonOpponents": {
+          "total": 77,
+          "better": 9,
+          "worse": 26
+        },
+        "seeding": {
+          "sharedBrackets": 43,
+          "ratio": 0.5878527762070938,
+          "seededSets": 955
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 20,
+            "share": 0.16518312115668887,
+            "chance": 0.08611903132695645
+          },
+          {
+            "key": "common",
+            "n": 77,
+            "share": 0.5830112442705203,
+            "chance": 0.3385344424034703
+          },
+          {
+            "key": "seeding",
+            "n": 43,
+            "share": 0.2427821693997596,
+            "chance": 0.5186514210373605
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.009023465173031348
+      }
+    },
+    {
+      "setId": "71097760",
+      "game": "Melee",
+      "eventId": 1082332,
+      "tournamentId": 640430,
+      "tournamentName": "UB Playing Melee #17",
+      "eventName": "Melee Singles",
+      "startAt": 1708560000,
+      "completedAt": 1708568625,
+      "winner": {
+        "playerId": "479991",
+        "tag": "True",
+        "history": {
+          "sourcePlayerIds": [
+            "479991"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "479991",
+              "totalPages": 8,
+              "pagesFetched": 8,
+              "fetchedAt": 1793630451
+            }
+          ]
+        },
+        "rating": 1506.4113983630637,
+        "record": {
+          "wins": 67,
+          "losses": 97,
+          "total": 164
+        }
+      },
+      "loser": {
+        "playerId": "3208968",
+        "tag": "Logarithm",
+        "history": {
+          "sourcePlayerIds": [
+            "3208968"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "3208968",
+              "totalPages": 7,
+              "pagesFetched": 7,
+              "fetchedAt": 1793631515
+            }
+          ]
+        },
+        "rating": 1546.5655657360603,
+        "record": {
+          "wins": 86,
+          "losses": 101,
+          "total": 187
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 0
+      },
+      "probability": 0.4424694276710648,
+      "h2h": {
+        "wins": 1,
+        "losses": 0,
+        "total": 1
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 54600,
+        "cachedGameSetsBefore": 10498,
+        "winnerOpponents": 123,
+        "loserOpponents": 106
+      },
+      "botPrediction": {
+        "probability": 0.875235130771084,
+        "h2h": {
+          "wins": 1,
+          "total": 1
+        },
+        "commonOpponents": {
+          "total": 21,
+          "better": 14,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 4,
+          "ratio": 1.508459714820117,
+          "seededSets": 350
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 1,
+            "share": 0.02084900662960802,
+            "chance": 0.6737655679470347
+          },
+          {
+            "key": "common",
+            "n": 21,
+            "share": 0.6008989470626921,
+            "chance": 0.9362814102586053
+          },
+          {
+            "key": "seeding",
+            "n": 4,
+            "share": 0.33869300695005666,
+            "chance": 0.5754817003582371
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.039559039357643246
+      }
+    },
+    {
+      "setId": "109278485",
+      "game": "Melee",
+      "eventId": 1738932,
+      "tournamentId": 966964,
+      "tournamentName": "SMASH ROYALE #49",
+      "eventName": "Melee Singles",
+      "startAt": 1792798200,
+      "completedAt": 1792815237,
+      "winner": {
+        "playerId": "1997639",
+        "tag": "yungrick",
+        "history": {
+          "sourcePlayerIds": [
+            "1997639"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1997639",
+              "totalPages": 6,
+              "pagesFetched": 6,
+              "fetchedAt": 1793633898
+            }
+          ]
+        },
+        "rating": 1616.370063729426,
+        "record": {
+          "wins": 107,
+          "losses": 100,
+          "total": 207
+        }
+      },
+      "loser": {
+        "playerId": "2454881",
+        "tag": "Squeegee",
+        "history": {
+          "sourcePlayerIds": [
+            "2454881"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2454881",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793630227
+            }
+          ]
+        },
+        "rating": 1656.39436693339,
+        "record": {
+          "wins": 231,
+          "losses": 231,
+          "total": 462
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 2
+      },
+      "probability": 0.44265385091294124,
+      "h2h": {
+        "wins": 1,
+        "losses": 4,
+        "total": 5
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 89975,
+        "cachedGameSetsBefore": 17922,
+        "winnerOpponents": 172,
+        "loserOpponents": 242
+      },
+      "botPrediction": {
+        "probability": 0.5114193763224224,
+        "h2h": {
+          "wins": 1,
+          "total": 5
+        },
+        "commonOpponents": {
+          "total": 26,
+          "better": 7,
+          "worse": 4
+        },
+        "seeding": {
+          "sharedBrackets": 6,
+          "ratio": 0.6137700637962351,
+          "seededSets": 664
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 5,
+            "share": 0.1980006124134256,
+            "chance": 0.2654644052608994
+          },
+          {
+            "key": "common",
+            "n": 26,
+            "share": 0.3098094789004356,
+            "chance": 0.7240579830007503
+          },
+          {
+            "key": "seeding",
+            "n": 6,
+            "share": 0.4742682198114904,
+            "chance": 0.4700145875126412
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.017921688874648446
+      }
+    },
+    {
+      "setId": "99470462",
+      "game": "Melee",
+      "eventId": 1562167,
+      "tournamentId": 881775,
+      "tournamentName": "Midweek Melee at UB #7",
+      "eventName": "Melee Singles",
+      "startAt": 1771461900,
+      "completedAt": 1771465527,
+      "winner": {
+        "playerId": "13995",
+        "tag": "Skitter",
+        "history": {
+          "sourcePlayerIds": [
+            "13995"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "13995",
+              "totalPages": 24,
+              "pagesFetched": 24,
+              "fetchedAt": 1793630093
+            }
+          ]
+        },
+        "rating": 1513.829560211411,
+        "record": {
+          "wins": 357,
+          "losses": 336,
+          "total": 693
+        }
+      },
+      "loser": {
+        "playerId": "4382665",
+        "tag": "Mook",
+        "history": {
+          "sourcePlayerIds": [
+            "4382665"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "4382665",
+              "totalPages": 2,
+              "pagesFetched": 2,
+              "fetchedAt": 1793633454
+            }
+          ]
+        },
+        "rating": 1550.2636351493734,
+        "record": {
+          "wins": 20,
+          "losses": 17,
+          "total": 37
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 0
+      },
+      "probability": 0.4477585077792304,
+      "h2h": {
+        "wins": 2,
+        "losses": 0,
+        "total": 2
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 82183,
+        "cachedGameSetsBefore": 16471,
+        "winnerOpponents": 375,
+        "loserOpponents": 31
+      },
+      "botPrediction": {
+        "probability": 0.7201201072971015,
+        "h2h": {
+          "wins": 2,
+          "total": 2
+        },
+        "commonOpponents": {
+          "total": 10,
+          "better": 6,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 5,
+          "ratio": 2.422885736351887,
+          "seededSets": 728
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 2,
+            "share": 0.08281769006319942,
+            "chance": 0.7740396654827119
+          },
+          {
+            "key": "common",
+            "n": 10,
+            "share": 0.29252145676775226,
+            "chance": 0.8314613499688057
+          },
+          {
+            "key": "seeding",
+            "n": 5,
+            "share": 0.5952561772554377,
+            "chance": 0.5797662709125684
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.029404675913610685
+      }
+    },
+    {
+      "setId": "67139113",
+      "game": "Melee",
+      "eventId": 1014118,
+      "tournamentId": 605611,
+      "tournamentName": "UB Playing Melee #12",
+      "eventName": "Melee Singles",
+      "startAt": 1698876000,
+      "completedAt": 1698901913,
+      "winner": {
+        "playerId": "3208968",
+        "tag": "Logarithm",
+        "history": {
+          "sourcePlayerIds": [
+            "3208968"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "3208968",
+              "totalPages": 7,
+              "pagesFetched": 7,
+              "fetchedAt": 1793631515
+            }
+          ]
+        },
+        "rating": 1466.0478008725245,
+        "record": {
+          "wins": 53,
+          "losses": 77,
+          "total": 130
+        }
+      },
+      "loser": {
+        "playerId": "1176894",
+        "tag": "Samatron",
+        "history": {
+          "sourcePlayerIds": [
+            "1176894",
+            "3320911"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1176894",
+              "totalPages": 13,
+              "pagesFetched": 13,
+              "fetchedAt": 1793579171
+            },
+            {
+              "playerId": "3320911",
+              "totalPages": 0,
+              "pagesFetched": 1,
+              "fetchedAt": 1793579172
+            }
+          ]
+        },
+        "rating": 1500.715744160626,
+        "record": {
+          "wins": 10,
+          "losses": 11,
+          "total": 21
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 0
+      },
+      "probability": 0.4502737431580004,
+      "h2h": {
+        "wins": 2,
+        "losses": 0,
+        "total": 2
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 49676,
+        "cachedGameSetsBefore": 9363,
+        "winnerOpponents": 78,
+        "loserOpponents": 13
+      },
+      "botPrediction": {
+        "probability": 0.6435895457870735,
+        "h2h": {
+          "wins": 2,
+          "total": 2
+        },
+        "commonOpponents": {
+          "total": 10,
+          "better": 3,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 3,
+          "ratio": 1.4347903812869611,
+          "seededSets": 149
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 2,
+            "share": 0.2088484267306683,
+            "chance": 0.7922698786152628
+          },
+          {
+            "key": "common",
+            "n": 10,
+            "share": 0.38266578584649424,
+            "chance": 0.619706816790024
+          },
+          {
+            "key": "seeding",
+            "n": 3,
+            "share": 0.35464482504740064,
+            "chance": 0.4681332321102418
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.05384096237543689
+      }
+    },
+    {
+      "setId": "96184238",
+      "game": "Melee",
+      "eventId": 1502463,
+      "tournamentId": 850928,
+      "tournamentName": "Midweek Melee at UB #4",
+      "eventName": "Melee Singles",
+      "startAt": 1762950600,
+      "completedAt": 1762997712,
+      "winner": {
+        "playerId": "2238020",
+        "tag": "Composure",
+        "history": {
+          "sourcePlayerIds": [
+            "2238020"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2238020",
+              "totalPages": 2,
+              "pagesFetched": 2,
+              "fetchedAt": 1793632308
+            }
+          ]
+        },
+        "rating": 1421.8269420546294,
+        "record": {
+          "wins": 4,
+          "losses": 11,
+          "total": 15
+        }
+      },
+      "loser": {
+        "playerId": "4619553",
+        "tag": "Trav",
+        "history": {
+          "sourcePlayerIds": [
+            "4619553"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "4619553",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629951
+            }
+          ]
+        },
+        "rating": 1454.463693607171,
+        "record": {
+          "wins": 2,
+          "losses": 5,
+          "total": 7
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 2
+      },
+      "probability": 0.45316960176621457,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 79207,
+        "cachedGameSetsBefore": 16059,
+        "winnerOpponents": 12,
+        "loserOpponents": 6
+      },
+      "botPrediction": {
+        "probability": 0.444870223491493,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 1,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 0.8571428571428571,
+          "seededSets": 22
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 1,
+            "share": 0.08129867949472629,
+            "chance": 0.4716870237675683
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.757403743580462,
+            "chance": 0.4516127879548891
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.1612975769248118
+      }
+    },
+    {
+      "setId": "108716129",
+      "game": "Melee",
+      "eventId": 1728272,
+      "tournamentId": 961896,
+      "tournamentName": "SMASH ROYALE #48",
+      "eventName": "Melee Singles",
+      "startAt": 1791588600,
+      "completedAt": 1791591286,
+      "winner": {
+        "playerId": "1176894",
+        "tag": "Samatron",
+        "history": {
+          "sourcePlayerIds": [
+            "1176894",
+            "3320911"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1176894",
+              "totalPages": 13,
+              "pagesFetched": 13,
+              "fetchedAt": 1793579171
+            },
+            {
+              "playerId": "3320911",
+              "totalPages": 0,
+              "pagesFetched": 1,
+              "fetchedAt": 1793579172
+            }
+          ]
+        },
+        "rating": 1407.8897909256777,
+        "record": {
+          "wins": 33,
+          "losses": 50,
+          "total": 83
+        }
+      },
+      "loser": {
+        "playerId": "3331431",
+        "tag": "lucipawz",
+        "history": {
+          "sourcePlayerIds": [
+            "3331431"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "3331431",
+              "totalPages": 23,
+              "pagesFetched": 23,
+              "fetchedAt": 1793575330
+            }
+          ]
+        },
+        "rating": 1440.270473880646,
+        "record": {
+          "wins": 0,
+          "losses": 4,
+          "total": 4
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 0
+      },
+      "probability": 0.4535349065346349,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 89348,
+        "cachedGameSetsBefore": 17757,
+        "winnerOpponents": 42,
+        "loserOpponents": 4
+      },
+      "botPrediction": {
+        "probability": 0.5,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 0,
+          "ratio": 1,
+          "seededSets": 87
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "seeding",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 1
+      }
+    },
+    {
+      "setId": "72611152",
+      "game": "Melee",
+      "eventId": 1107000,
+      "tournamentId": 652951,
+      "tournamentName": "UB Playing Melee #20",
+      "eventName": "Melee Singles + Extra Stage",
+      "startAt": 1711580400,
+      "completedAt": 1711590611,
+      "winner": {
+        "playerId": "1446066",
+        "tag": "Rek",
+        "history": {
+          "sourcePlayerIds": [
+            "1446066"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1446066",
+              "totalPages": 6,
+              "pagesFetched": 6,
+              "fetchedAt": 1793631576
+            }
+          ]
+        },
+        "rating": 1548.970212593683,
+        "record": {
+          "wins": 72,
+          "losses": 84,
+          "total": 156
+        }
+      },
+      "loser": {
+        "playerId": "3208968",
+        "tag": "Logarithm",
+        "history": {
+          "sourcePlayerIds": [
+            "3208968"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "3208968",
+              "totalPages": 7,
+              "pagesFetched": 7,
+              "fetchedAt": 1793631515
+            }
+          ]
+        },
+        "rating": 1581.1503446677193,
+        "record": {
+          "wins": 95,
+          "losses": 105,
+          "total": 200
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 1
+      },
+      "probability": 0.4538210452772602,
+      "h2h": {
+        "wins": 5,
+        "losses": 7,
+        "total": 12
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 56302,
+        "cachedGameSetsBefore": 10834,
+        "winnerOpponents": 105,
+        "loserOpponents": 106
+      },
+      "botPrediction": {
+        "probability": 0.46396324407912926,
+        "h2h": {
+          "wins": 5,
+          "total": 12
+        },
+        "commonOpponents": {
+          "total": 34,
+          "better": 6,
+          "worse": 4
+        },
+        "seeding": {
+          "sharedBrackets": 16,
+          "ratio": 0.9979965330310137,
+          "seededSets": 344
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 12,
+            "share": 0.32569591517802715,
+            "chance": 0.4006976500117783
+          },
+          {
+            "key": "common",
+            "n": 34,
+            "share": 0.3889199687649168,
+            "chance": 0.4881376508474768
+          },
+          {
+            "key": "seeding",
+            "n": 16,
+            "share": 0.268897876187035,
+            "chance": 0.5158074587501982
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.016486239870021013
+      }
+    }
+  ],
+  "generatedAt": 1793634323,
+  "series": "ub-smash-royale",
+  "candidatePool": {
+    "label": "All saved eligible local singles; ranking limited to cached history coverage",
+    "selection": "All saved completed non-DQ Melee singles by default. With --candidates N: first N sets by the smaller participant appearance count (descending), then newest night, then set id. Appearances prioritize cache reuse, not upset strength.",
+    "totalSets": 448,
+    "selectedSets": 448,
+    "remainingSets": 0,
+    "selectedPlayers": 78,
+    "pendingPlayers": 0,
+    "remainingPlayersOutsidePool": 0
+  },
+  "cache": {
+    "file": "research_notes/global-player-history.json",
+    "immutable": false,
+    "note": "Completed player snapshots are reused, not refreshed. Paging is resumable but start.gg pagination is not transactional. Cache expansion can change rankings; never use these estimates as official reputation."
+  }
+}

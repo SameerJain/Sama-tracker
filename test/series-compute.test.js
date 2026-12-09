@@ -653,7 +653,9 @@ test('unique lifetime players read as a best guess everywhere they show', async 
     assert.match(value, /^~[\d,]+$/, file);
   }
   const index = await royalePage('index.html');
-  assert.match(index, /Growth and return rates \(~[\d,]+ unique lifetime players\)/);
+  // the home page's number counts all of UB Smash, and this card counts less, so it says what it counts
+  assert.match(index, /Growth and return rates \(~[\d,]+ players at on-week and off-week events\)/);
+  assert.match(await royalePage('on-weeks.html'), /Growth and return rates \(~[\d,]+ unique lifetime players\)/);
   assert.match(index, /data-stat="uniqueEntrants">~[\d,]+</);
   assert.match(readFileSync('web/app.js', 'utf8'), /tile\('Unique lifetime players', `~\$\{/);
   assert.match(readFileSync('ub-smash-royale/README.md', 'utf8'), /Unique lifetime players: ~[\d,]+, a best guess/);
@@ -671,10 +673,13 @@ test('a banner counts its own view, so on weeks plus off weeks add up to both', 
   const wins = (text) => Number(String(text).match(/\((\d+)\)/)[1]);
   for (const [both, on, off] of [['index.html', 'on-weeks.html', 'off-weeks.html'], ['offline.html', 'offline-on-weeks.html', 'offline-off-weeks.html'], ['royale.html', 'royale-on-weeks.html', 'royale-off-weeks.html']]) {
     const [all, ons, offs] = await Promise.all([both, on, off].map(async (view) => bannerTiles(await royalePage(view))));
-    assert.equal(number(all.Sets), number(ons.Sets) + number(offs.Sets), `${both} sets`);
-    assert.ok(number(all.Events) >= Math.max(number(ons.Events), number(offs.Events)) && number(all.Events) <= number(ons.Events) + number(offs.Events), `${both} events`);
+    // the home page counts all of UB Smash, so it's those two and then Melee-only events and Misc. Events
+    const home = both === 'index.html';
+    if (home) assert.ok(number(all.Sets) > number(ons.Sets) + number(offs.Sets), `${both} sets`);
+    else assert.equal(number(all.Sets), number(ons.Sets) + number(offs.Sets), `${both} sets`);
+    assert.ok(number(all.Events) >= Math.max(number(ons.Events), number(offs.Events)) && (home || number(all.Events) <= number(ons.Events) + number(offs.Events)), `${both} events`);
     const [p, pn, pf] = [all, ons, offs].map((t) => number(t['Unique lifetime players']));
-    assert.ok(p > Math.max(pn, pf) && p <= pn + pf, `${both} players`);
+    assert.ok(p > Math.max(pn, pf) && (home || p <= pn + pf), `${both} players`);
     assert.ok(wins(all['Most wins']) >= Math.max(wins(ons['Most wins']), wins(offs['Most wins'])), `${both} wins`);
     assert.equal(number(all['Largest Attendance']), Math.max(number(ons['Largest Attendance']), number(offs['Largest Attendance'])), `${both} largest`);
     // the bug this guards: Sets and Most wins stood still when off weeks came in
@@ -688,19 +693,70 @@ test('all of UB Smash has a by-the-numbers card, and brackets pass events since 
   const card = html.slice(start, html.indexOf('<div class="sectionhead"', start));
   const tiles = Object.fromEntries([...card.matchAll(/<span>([^<]+)<\/span><b>([^<]*)<\/b>/g)].map((m) => [m[1], Number(m[2].replace(/[^\d]/g, ''))]));
   assert.ok(tiles['Brackets run'] > tiles['Events held'], 'brackets pass events');
-  assert.ok(tiles['Events held'] >= number(bannerTiles(html).Events), 'it counts melee and casual nights too');
-  assert.ok(tiles['Tournaments on start.gg'] >= tiles['Events held']);
+  const banner = bannerTiles(html);
+  assert.equal(tiles['Events held'], number(banner.Events));
+  assert.equal(tiles['Sets played'], number(banner.Sets));
+  assert.equal(tiles['Unique lifetime players'], number(banner['Unique lifetime players']));
+  // an event is the unit, so there's no separate count of tournaments
+  assert.equal(tiles['Tournaments on start.gg'], undefined);
+  // every number on it opens what it counts
+  assert.equal((card.match(/<button type="button" class="viewtile clickable" data-k="/g) ?? []).length, 7);
+  assert.doesNotMatch(card, /<div class="viewtile">/);
+  // why they don't match each other, or the cards below, in the note under them
+  assert.match(card, /two tournaments on one date are one event/);
+  assert.match(card, new RegExp(`${tiles['Brackets run']} brackets pass ${tiles['Events held']} events`));
+  assert.match(card, /The numbers at the top of the page are this same count\. The cards below count on and off weeks only, so theirs are lower\. Click a number to see what it counts\./);
   assert.match(card, /Unique lifetime players<\/span><b>~/);
   for (const view of ROYALE_VIEWS.filter((each) => each !== 'index.html')) assert.equal(await royaleCard(view, 'numbers'), null, view);
   // the running count on the series chart goes by the same rule
   const tally = Object.fromEntries([...html.matchAll(/<dt>([^<]+)<\/dt><dd data-stat="[^"]+">([^<]*)</g)].map((m) => [m[1], Number(m[2].replace(/[^\d]/g, ''))]));
   assert.ok(tally.Brackets > tally.Events, 'brackets pass events on the timeline');
-  // the whole-history card is the chart's totals plus the casual nights, which aren't on the chart
-  assert.ok(tiles['Events held'] >= tally.Events && tiles['Brackets run'] >= tally.Brackets && tiles['Sets played'] >= tally['Recorded sets'] && tiles['Games played'] >= tally['Games played']);
+  // the same count as the chart's totals, which finish on all of it, nights off the chart too
+  assert.deepEqual([tally.Events, tally.Brackets, tally['Recorded sets'], tally['Games played'], tally['Unique lifetime players']],
+    [tiles['Events held'], tiles['Brackets run'], tiles['Sets played'], tiles['Games played'], tiles['Unique lifetime players']]);
   assert.doesNotMatch(card, /<td>/);
   // the chart's own notes are gone: the options and marks say it
   assert.doesNotMatch(html, /Press Play to watch it|started the count over|Melee is only on this chart/);
   function number(text) { return Number(String(text).replace(/[^\d]/g, '')); }
+});
+
+test('every view\'s running totals finish on the numbers at the top of it', async () => {
+  const number = (text) => Number(String(text).replace(/[^\d]/g, ''));
+  let checked = 0;
+  for (const view of ROYALE_VIEWS) {
+    const html = await royalePage(view);
+    const tally = Object.fromEntries([...html.matchAll(/<dt>([^<]+)<\/dt><dd data-stat="[^"]+">([^<]*)</g)].map((m) => [m[1], number(m[2])]));
+    if (!Object.keys(tally).length) continue;
+    checked++;
+    const banner = bannerTiles(html);
+    assert.equal(tally.Events, number(banner.Events), `${view} events`);
+    assert.equal(tally['Unique lifetime players'], number(banner['Unique lifetime players']), `${view} players`);
+    assert.equal(tally['Recorded sets'], number(banner.Sets), `${view} sets`);
+  }
+  assert.ok(checked >= 8, 'most views have running totals');
+});
+
+test('a page counts events and never a separate number of tournaments', async () => {
+  const { readFileSync } = await import('node:fs');
+  for (const file of ['monday-night-smashball/index.html', 'monday-night-smashball/melee.html', ...ROYALE_VIEWS.filter((view) => view !== 'nasb.html').map((view) => `ub-smash-royale/${view}`)]) {
+    const shown = readFileSync(file, 'utf8').replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    assert.deepEqual([...shown.matchAll(/\b[\d,]+ (?:source )?tournaments?\b/g)].map((m) => m[0]), [], file);
+    const events = Number(bannerTiles(readFileSync(file, 'utf8')).Events.replace(/[^\d]/g, ''));
+    assert.ok(shown.includes(`(${events} event`), `${file} tab title`);
+    assert.ok(shown.includes(`Built ${shown.match(/Built (\S+)/)[1]} · ${events} event`), `${file} footer`);
+  }
+});
+
+test('the hub says what each series\' home page says', async () => {
+  const { readFileSync } = await import('node:fs');
+  const number = (text) => Number(String(text).replace(/[^\d]/g, ''));
+  const bundle = JSON.parse(readFileSync('web/data/buffalo.json', 'utf8'));
+  for (const [slug, file] of [['ub-smash-royale', 'ub-smash-royale/index.html'], ['monday-night-smashball', 'monday-night-smashball/index.html']]) {
+    const series = bundle.series.find((each) => each.slug === slug);
+    const banner = bannerTiles(readFileSync(file, 'utf8'));
+    assert.equal(series.nights, number(banner.Events), `${slug} events`);
+    assert.equal(series.distinctPlayers, number(banner['Unique lifetime players']), `${slug} players`);
+  }
 });
 
 test('the both-series card names the two the same way on each series\' page', async () => {
@@ -1010,7 +1066,7 @@ test('the built rivalries views each pair their headline with their own table, a
 test('built pages expose global-history coverage and rank lower pregame chances first', async () => {
   const { readFileSync } = await import('node:fs');
   // the slim one-offs page and the NASB page keep no upsets card: 8 casual nights carry no favourites table
-  for (const page of ['monday-night-smashball/index.html', ...ROYALE_VIEWS.filter((view) => view !== 'one-offs.html' && view !== 'nasb.html').map((view) => `ub-smash-royale/${view}`)]) {
+  for (const page of ['monday-night-smashball/index.html', 'monday-night-smashball/melee.html', ...ROYALE_VIEWS.filter((view) => view !== 'one-offs.html' && view !== 'nasb.html').map((view) => `ub-smash-royale/${view}`)]) {
     const html = readFileSync(page, 'utf8');
     assert.doesNotMatch(html, /haven't been back|lapsed-tbl/, page);
     assert.doesNotMatch(html, /Biggest upsets|Elo estimate|Bot estimate| Elo\)/, page);
@@ -1020,36 +1076,20 @@ test('built pages expose global-history coverage and rank lower pregame chances 
       assert.match(table, /<h3>Notable upsets<\/h3><p>No global-history snapshot is saved for this view yet\.<\/p>/, page);
       continue;
     }
-    // too little saved history to rank anything
-    if (page.endsWith('melee.html')) {
-      assert.match(table, /<h3>Notable upsets<\/h3><p>No upsets to show here yet\.<\/p>/, page);
-      continue;
-    }
-    assert.match(table, /The lowest pregame chances out of [\d,]+ singles sets, lowest first/, page);
-    assert.doesNotMatch(table.slice(0, table.indexOf('<h3>First tournament wins')), /API-accessible|cached|snapshots|usual pregame model/, page);
-    const rows = [...table.slice(0, table.indexOf('</table>')).matchAll(/<td>\d+–\d+<\/td><td>([0-9.]+)%<\/td>/g)].map((r) => Number(r[1]));
-    assert.ok(rows.length >= 10 && rows.length <= 25, page);
+    const list = table.slice(0, table.indexOf('<h3>First tournament wins'));
+    assert.match(list, /Up to 10 sets won at a pregame chance under 30%, out of [\d,]+ singles sets, lowest first/, page);
+    assert.doesNotMatch(list, /API-accessible|cached|snapshots|usual pregame model|showmore|upset-more/, page);
+    const rows = [...list.matchAll(/<td>\d+–\d+<\/td><td>([0-9.]+)%<\/td>/g)].map((r) => Number(r[1]));
+    assert.ok(rows.length >= 1 && rows.length <= 10, page);
     assert.deepEqual(rows, [...rows].sort((a, b) => a - b), page);
-    assert.ok(rows.every((p) => p < 50), page);
+    assert.ok(rows.every((p) => p < 30), page);
   }
 });
 
-test('the upset arrow opens as many real upsets as a view has, and only shows when it adds something', { skip: !HAS_UPSET_HISTORY && 'needs the gitignored history snapshot' }, async () => {
+test('the hub has the UB Smash tab icon', async () => {
   const { readFileSync } = await import('node:fs');
-  const listOf = (file) => {
-    const html = readFileSync(file, 'utf8');
-    return html.slice(html.indexOf('<h3>Notable upsets</h3>'), html.indexOf('<h3>First tournament wins</h3>'));
-  };
-  const more = (list) => (list.match(/<tr class="upset-more">/g) ?? []).length;
-  for (const file of ['monday-night-smashball/index.html', 'ub-smash-royale/index.html', 'ub-smash-royale/royale.html']) {
-    assert.equal(more(listOf(file)), 15, file);
-    assert.match(listOf(file), /▸ Show 15 more/, file);
-  }
-  // off weeks run out of real upsets before 25, so it stops there instead of padding the list
-  const off = listOf('ub-smash-royale/off-weeks.html');
-  assert.ok(more(off) >= 3 && more(off) < 15);
-  assert.match(off, new RegExp(`▸ Show ${more(off)} more`));
-  for (const file of ['ub-smash-royale/melee.html', 'monday-night-smashball/melee.html']) assert.doesNotMatch(listOf(file), /showmore/, file);
+  assert.match(readFileSync('web/index.html', 'utf8'), /<link rel="icon" type="image\/svg\+xml" href="lib\/favicon\.svg">/);
+  assert.equal(readFileSync('web/lib/favicon.svg', 'utf8'), readFileSync('ub-smash-royale/favicon.svg', 'utf8'));
 });
 
 test('every UB view has its own blue tab icon while MNSB keeps the shared picture', async () => {

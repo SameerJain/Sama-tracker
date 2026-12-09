@@ -19,6 +19,7 @@ import { loadPlayerIdentities } from './players.mjs';
 import { characterPicker } from './character-picker.mjs';
 import { miscBrackets, miscCard, nasbStats, nasbCard } from './misc.mjs';
 import { cumulativeSnapshots, timelinePlayer, attendancePlayer } from './timeline.mjs';
+import { ALL_OF_IT, playedBrackets, totalsOf, wholeSeries } from './totals.mjs';
 import { loadSeriesPlayers } from './player-data.mjs';
 import { loadSeriesDoubles, doublesCard, doublesAttendance } from './doubles.mjs';
 import { rankGlobalUpsets } from './global-upsets.mjs';
@@ -32,8 +33,6 @@ const PRE_REBRAND = 'pre-rebrand';
 const onlineNight = (t) => Boolean(t.isOnline);
 // reading every saved list takes a moment and a build runs a dozen views, so it happens once
 let identities = null;
-// each game or format at a night is its own bracket. one with fewer than 2 entrants never ran
-const playedBrackets = (t) => (t.events ?? []).filter((e) => e.id != null && (e.numEntrants ?? 0) >= 2).map((e) => ({ eventId: e.id, startAt: e.startAt ?? t.startAt }));
 // the page's sections, in order, and the cards in each. the side menu goes by these too.
 // most interesting first for a casual reader, the competitive deep cuts last
 const SECTIONS = [
@@ -372,6 +371,20 @@ export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, ht
   const has = (x) => cfg.extras.includes(x);
   // which of cfg.views this page is, and how it names its game
   const view = (cfg.views ?? []).find((each) => each.file === htmlFile);
+  // the view with all of UB Smash in it counts all of it, Melee-only events and Misc. Events too
+  const whole = view?.numbers ? wholeSeries(SRC, { folded: ghostFold, dayOf }) : null;
+  // what a page's numbers count: its own nights, everyone at them, and every bracket and set there in any game.
+  // the numbers at the top and the running totals both read this, so they finish on the same numbers
+  const counted = whole?.sources ?? {
+    tournaments, rows: attendanceRows,
+    brackets: [...tourEvents.flatMap(playedBrackets), ...allStandings.filter((s) => s.standings?.length), ...doubleRows.filter((r) => r.entrants?.length || r.standings?.length)],
+    charRows: melee ? charRows : [...readBothLines('chars-by-event.jsonl'), ...(everyNight ? offSingles : [])],
+    startAtOf: (r) => r.startAt ?? startOf.get(r.tournamentId), dayOf,
+  };
+  const shown = totalsOf(counted);
+  const countedNights = [...counted.tournaments].sort((a, b) => a.startAt - b.startAt);
+  // how the whole breaks down, each part only what the ones before it didn't have
+  const addsUp = (key) => `${whole.parts[0][key].toLocaleString('en-US')} from ${whole.parts[0].label}, ${whole.parts.slice(1).map((part) => `${part[key].toLocaleString('en-US')} more from ${part.label}`).join(' and ')}.`;
   const gameName = melee ? 'Melee' : 'Ultimate';
   const gameTag = melee ? 'Melee' : 'Ultimate';
   const singlesName = melee ? 'Melee' : 'Ultimate Singles';
@@ -387,7 +400,9 @@ export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, ht
   // a date for page html: the year rides bold so year-first dates scan faster. downloads and tooltips keep plain dstr
   const dhtml = (ts) => `<b>${dstr(ts).slice(0, 4)}</b>${dstr(ts).slice(4)}`;
   const tLink = (t) => ({ n: esc(t.name), d: dhtml(t.startAt), u: 'https://www.start.gg/' + t.slug });
-  const resultLink = (s, place) => ({ n: esc(`${s.tournamentName ?? tById.get(s.tournamentId)?.name ?? s.eventName} · ${s.eventName}${place ? ' · ' + ordinal(place) : ''}`), d: dhtml(s.startAt), u: 'https://www.start.gg/' + (s.eventSlug ?? s.slug ?? tById.get(s.tournamentId)?.slug) });
+  const anyNight = new Map(counted.tournaments.map((t) => [String(t.id), t]));
+  const nightOfRow = (s) => tById.get(s.tournamentId) ?? anyNight.get(String(s.tournamentId));
+  const resultLink = (s, place) => ({ n: esc(`${s.tournamentName ?? nightOfRow(s)?.name ?? s.eventName} · ${s.eventName}${place ? ' · ' + ordinal(place) : ''}`), d: dhtml(s.startAt), u: 'https://www.start.gg/' + (s.eventSlug ?? s.slug ?? nightOfRow(s)?.slug) });
   const sourceButton = (key, value) => `<button type="button" class="sourcecell clickable" data-k="${esc(key)}">${esc(value)}</button>`;
   // a set's page only opens under its event's path. start.gg sends a bare /set/id to a 404
   // off-week tournaments keep no events list, so theirs come from the standings
@@ -542,7 +557,7 @@ export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, ht
   for (const r of season) {
     if (!r.tournaments) continue;
     const links = byDate.filter((t) => new Date(t.startAt * 1000).getUTCMonth() === r.month).map((t) => tLink(t));
-    if (links.length) winInfo['m:' + r.month] = { title: `${r.name} · ${count(links.length, 'tournament')}, avg ${Math.round(r.avgAttendees)}`, links };
+    if (links.length) winInfo['m:' + r.month] = { title: `${r.name} · ${count(r.tournaments, 'event')}, avg ${Math.round(r.avgAttendees)}`, links };
   }
   const seasonItems = season.map((r) => ({ label: r.short, value: r.avgAttendees == null ? 0 : Math.round(r.avgAttendees), color: r.tournaments ? '#4c78a8' : '#cccccc', key: r.month }));
   writeOut(`${OUT}/images/seasonality.svg`, hbars(seasonItems, { labelW: 50, valueFn: (it) => it.value ? String(it.value) : '—' }));
@@ -805,7 +820,7 @@ export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, ht
   const allSeries = JSON.parse(readFileSync(path.join(ROOT, 'series', 'series.json'), 'utf8'));
   const switcher = seriesSwitcher(slug, allSeries, HUB);
   const builtDay = new Date().toISOString().slice(0, 10);
-  const rangeText = nasbOnly ? `${miscRows.length} NASB brackets` : n ? `${n} tournaments, ${dstr(byDate[0].startAt)} → ${dstr(byDate[byDate.length - 1].startAt)}` : `${n} tournaments`;
+  const rangeText = nasbOnly ? `${miscRows.length} NASB brackets` : n ? `${count(shown.nights, 'event')}, ${dstr(countedNights[0].startAt)} → ${dstr(countedNights.at(-1).startAt)}` : count(shown.nights, 'event');
   const cards = [];
   const add = (id, label, html) => cards.push({ id, label, html });
   // the source and what this view includes
@@ -843,7 +858,7 @@ export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, ht
       + `<h3>Average attendance per academic year</h3><p><small>${avgNote}</small></p><div class="scroll">${avgAcadChart}</div>`;
   }
   const sharedDates = crowds.length < n;
-  add('att', 'Attendance', card('att', `Attendance over time (${sharedDates ? `${crowds.length} events from ${n} tournaments` : `${n} tournaments`}, avg ${avg})`,
+  add('att', 'Attendance', card('att', `Attendance over time (${count(crowds.length, 'event')}, avg ${avg})`,
     (sharedDates ? '<p><small>Two tournaments on the same date are one event here, and anyone at both counts once.</small></p>' : '') + attBody));
   const playedMonths = season.filter((r) => r.tournaments > 0);
   const bigMonth = playedMonths.reduce((a, b) => (!a || b.avgAttendees > a.avgAttendees ? b : a), null);
@@ -851,16 +866,16 @@ export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, ht
   const darkMonths = season.filter((r) => r.tournaments === 0).map((r) => r.name);
   const seasonTbl = season.map((r) => `<tr><td>${r.name}</td><td>${r.tournaments}</td><td>${r.avgAttendees == null ? '—' : Math.round(r.avgAttendees)}</td><td>${r.tournaments ? r.totalAttendees : '—'}</td></tr>`).join('\n');
   if (bigMonth && quietMonth) add('season', 'Seasonality', card('season', 'Seasonality (average attendance by month of year)',
-    `<p>Biggest month: <b>${esc(bigMonth.name)}</b>, ${Math.round(bigMonth.avgAttendees)} average over ${count(bigMonth.tournaments, 'tournament')}. `
+    `<p>Biggest month: <b>${esc(bigMonth.name)}</b>, ${Math.round(bigMonth.avgAttendees)} average over ${count(bigMonth.tournaments, 'event')}. `
     + `Quietest month with any: <b>${esc(quietMonth.name)}</b>, ${Math.round(quietMonth.avgAttendees)} over ${quietMonth.tournaments}.`
-    + `${darkMonths.length ? ` No tournaments at all in ${esc(darkMonths.join(', '))}.` : ''}</p>`
-    + '<p><small>Click a bar to see every tournament that ran that month, across all years. Grey months never ran a tournament. Pooled over all years.</small></p>'
-    + `<div class="scroll">${seasonChart}</div>${scrollTable('<th>Month</th><th>Tournaments</th><th>Avg att.</th><th>Total att.</th>', seasonTbl)}`));
+    + `${darkMonths.length ? ` No events at all in ${esc(darkMonths.join(', '))}.` : ''}</p>`
+    + '<p><small>Click a bar to see every tournament that ran that month, across all years. Grey months never ran an event. Pooled over all years.</small></p>'
+    + `<div class="scroll">${seasonChart}</div>${scrollTable('<th>Month</th><th>Events</th><th>Avg att.</th><th>Total att.</th>', seasonTbl)}`));
   const crowTop = top10.map((t, i) => `<tr><td>${i + 1}</td><td>${t.date}</td><td><a href="https://www.start.gg/${esc(t.slug)}">${esc(trunc(t.name, 55))}</a></td><td>${t.attendees}</td></tr>`).join('\n');
   if (top) add('crowds', 'Crowds', card('crowds', `Largest Attendance: ${top.attendees}`,
     `<p><a href="https://www.start.gg/${esc(top.slug)}">${esc(top.name)}</a> · ${top.date}</p><h3>Top 10 crowds</h3>${scrollTable('<th>#</th><th>Date</th><th class="tx">Tournament</th><th>Att.</th>', crowTop)}`));
   const latestRows = latest10.map((t) => `<tr><td>${dhtml(t.startAt)}</td><td><a href="https://www.start.gg/${esc(t.slug)}">${esc(trunc(t.name, 45))}</a></td><td>${t.numAttendees}</td><td>${t.entrants}</td><td>${t.winner ? (t.winner.id != null ? profileOf(t.winner.id, t.winner.tag) : esc(t.winner.tag)) : t.offweek ? '<i>off week</i>' : '<i>unknown</i>'}</td></tr>`).join('\n');
-  add('recent', 'Recent', card('recent', 'Last 10 tournaments', scrollTable(`<th>Date</th><th class="tx">Tournament</th><th>Att.</th><th class="lo">${gameTag} entrants</th><th class="tx">Winner</th>`, latestRows, false, 'class="wrap2"')));
+  add('recent', 'Recent', card('recent', 'Last 10 events', scrollTable(`<th>Date</th><th class="tx">Tournament</th><th>Att.</th><th class="lo">${gameTag} entrants</th><th class="tx">Winner</th>`, latestRows, false, 'class="wrap2"')));
   // the winner's name goes to start.gg: one link for one account, or a popup listing each account
   // when early start.gg days split them across several. slugs come from player-slugs.json, filled by
   // series/backfill-slugs.mjs; ids with no account behind them stay plain
@@ -1050,7 +1065,7 @@ export function buildSite(slug, { countOffweeks = true, offweeksOnly = false, ht
     const flowYearTbl = yearRowsShown.map((r) => `<tr><td>${r.year}</td><td>${r.entrants}</td>${shareOf(r, r.first)}${shareOf(r, r.second)}${shareOf(r, r.returning)}</tr>`).join('\n');
     const secondRate = rates.stages.find((s) => s.stage === 2)?.conversion ?? 0;
     const thirdRate = rates.stages.find((s) => s.stage === 3)?.conversion ?? 0;
-    add('returns', 'Return visits', card('returns', `Growth and return rates (${aboutCount(rates.distinct)} unique lifetime players)`,
+    add('returns', 'Return visits', card('returns', `Growth and return rates (${aboutCount(rates.distinct)} ${whole ? 'players at on-week and off-week events' : 'unique lifetime players'})`,
       `<p>First-time rate: <b>${pct1(rates.firstTimeRate)}</b> of all entries are a player's first event here. `
       + `Second-time rate: <b>${pct1(secondRate)}</b> of first-timers came back for a 2nd event. `
       + `Third-time rate: <b>${pct1(thirdRate)}</b> of those came back for a 3rd.</p>`
@@ -1352,22 +1367,10 @@ showPick();</script>`;
       + `<td>${Math.round(run.avgAttendance)}</td><td>${run.peak}</td><td>${dhtml(run.from)}</td><td>${esc(runBy(run))}</td></tr>`).join('\n');
     const extraStandings = meleeSeries.length ? readJson('melee/standings.json', []) : [];
     for (const s of extraStandings) for (const p of s.standings) for (const pl of p.players ?? []) pl.id = foldId(pl.id);
-    const timelineTournaments = [...tournaments, ...meleeSeries];
-    const timelineStarts = new Map(timelineTournaments.map((t) => [t.id, t.startAt]));
-    // brackets count every event played at a night, whatever game or format: melee, NASB, side brackets, redemption
-    // and doubles too, so the count passes the number of events. the set dedupes, so overlap with the winners'
-    // standings is harmless
-    const playedEvents = [...tourEvents, ...(meleeSeries.length ? readJson('melee/tournaments-events.json', []) : [])].flatMap(playedBrackets);
-    // the chart has melee's own nights on it, so the running count of people has theirs too
-    const meleeSeriesRows = meleeSeries.length ? readJson('melee/attendance-melee.json', []) : [];
-    for (const r of meleeSeriesRows) for (const e of r.entrants ?? []) for (const p of e.players ?? []) p.id = foldId(p.id);
-    // the tally counts people from the same attendance rows the tiles and rankings use, so every
-    // Unique lifetime players number on the page is the same one
-    const snapshots = cumulativeSnapshots({ moments: nights.map((n) => n.startAt), tournaments: timelineTournaments,
-      rows: [...attendanceRows, ...meleeSeriesRows], standings: [...ultStandings, ...allStandings.filter((s) => s.game === 'Melee'), ...extraStandings],
-      brackets: [...playedEvents, ...[...allStandings, ...extraStandings].filter((s) => s.standings?.length), ...doubleRows.filter((r) => r.entrants?.length || r.standings?.length)],
-      charRows: [...readBothLines('chars-by-event.jsonl'), ...(everyNight ? offSingles : []), ...(meleeSeries.length ? readJsonl('melee/chars-by-event.jsonl') : [])],
-      startAtOf: (r) => timelineStarts.get(r.tournamentId), dayOf });
+    // the chart's last step has all of the page's count, so the totals finish on the numbers at the top, even with a
+    // night off the chart after it. melee's own nights on a narrower view's chart reach its winners and none of its counts
+    const snapshots = cumulativeSnapshots({ ...counted, moments: nights.map((night, i) => (i === nights.length - 1 ? ALL_OF_IT : night.startAt)),
+      standings: [...ultStandings, ...allStandings.filter((s) => s.game === 'Melee')], boardOnly: extraStandings });
     add('runs', 'The series', card('runs', `The series: ${runs.length} numbered runs as students came and went`,
       timelinePlayer({ nights, steps, snapshots })
       + `<div class="scroll" id="runs-chart">${lineCharts(svg, svgNarrow)}</div>`
@@ -1435,43 +1438,45 @@ showPick();</script>`;
     }
     return row + '</tr>';
   }).join('\n');
-  add('all', `All ${n}`, card('all', `All ${n} tournaments`,
-    `<p><small>${esc(view?.listNote ?? cfg.allNote)}</small></p>${filterInput('all-q', 'all-tbl', 'Search tournaments…')}${scrollTable(`<th>Date</th><th class="tx">Tournament</th><th>Att.</th><th class="lo">${gameTag} entrants</th>${meleeColumn ? '<th class="lo">Melee entrants</th>' : ''}` + allCols.map((k) => allHeads[k]).join(''), trows, true, 'class="wrap2" id="all-tbl"')}`));
+  add('all', `All ${crowds.length}`, card('all', `All ${count(crowds.length, 'event')}`,
+    `<p><small>${esc(view?.listNote ?? cfg.allNote)}${sharedDates ? ' Two tournaments on one date are one event, and each has its own row.' : ''}</small></p>${filterInput('all-q', 'all-tbl', 'Search tournaments…')}${scrollTable(`<th>Date</th><th class="tx">Tournament</th><th>Att.</th><th class="lo">${gameTag} entrants</th>${meleeColumn ? '<th class="lo">Melee entrants</th>' : ''}` + allCols.map((k) => allHeads[k]).join(''), trows, true, 'class="wrap2" id="all-tbl"')}`));
 
   // the cards in their sections, for the page and the side menu. a card no section names goes in the last one.
   // a slim page only keeps its explainer, crowds and lists
   // the NASB page keeps only its numbers, explainer and bracket list, none of the other sections
   const NASB_KEEP = new Set(NASB_SECTIONS.flatMap(([, ids]) => ids));
-  // the whole of a series, whatever this view narrows it to: every saved folder and every game
-  const allOfSeries = () => {
-    const every = (file, read = readJson) => ['', `${PRE_REBRAND}/`, 'melee/', 'one-offs/'].flatMap((dir) => read(dir + file, []));
-    const nights = [...new Map([...every('tournaments-events.json'), ...every('offweek-tournaments.json')].map((t) => [t.id, t])).values()];
-    const doubles = loadSeriesDoubles(SRC, { folded: ghostFold }).filter((r) => r.entrants?.length || r.standings?.length);
-    const saved = [...every('standings.json'), ...every('offweek-standings.json')].filter((s) => s.eventId != null && s.standings?.length);
-    const brackets = new Set([...nights.flatMap(playedBrackets), ...saved, ...doubles].map((r) => String(r.eventId)));
-    const singles = [...new Map([...every('chars-by-event.jsonl', readJsonl), ...every('offweek-chars-by-event.jsonl', readJsonl)].filter((r) => !isDoubles(r)).map((r) => [r.eventId, r])).values()];
-    const people = new Set();
-    for (const row of [...every('attendance-ultimate.json'), ...every('attendance-melee.json'), ...every('attendance-offweek.json'), ...doubles]) {
-      for (const id of entrantIds(row).keys()) people.add(String(foldId(id)));
-    }
-    for (const row of readJson('misc-standings.json', [])) for (const s of row.standings ?? []) for (const p of s.players ?? []) if (p.id != null) people.add(String(foldId(p.id)));
-    const sum = (rows, key) => rows.reduce((total, r) => total + (r[key] ?? 0), 0);
-    return {
-      tournaments: nights.length, events: new Set(nights.map((t) => dayOf(t.startAt))).size, brackets: brackets.size, players: people.size,
-      sets: characterCoverage(singles).sets + sum(doubles, 'recordedSets'), games: sum(singles, 'gamesPlayed'),
-      years: new Set(nights.map((t) => academicStartYear(t.startAt))).size, first: Math.min(...nights.map((t) => t.startAt)),
-    };
-  };
+  const tile = (label, value, key) => `<button type="button" class="viewtile clickable" data-k="${esc(key)}"><span>${esc(label)}</span><b>${esc(value)}</b></button>`;
   // how long the club's been at it, on the view with all of UB Smash in it
-  if (view?.numbers) {
-    const all = allOfSeries();
-    const tiles = [['Events held', all.events], ['Brackets run', all.brackets], ['Sets played', all.sets.toLocaleString('en-US')], ['Games played', all.games.toLocaleString('en-US')],
-      ['Unique lifetime players', aboutCount(all.players)], ['School years', all.years], ['Tournaments on start.gg', all.tournaments], ['Running since', dstr(all.first).slice(0, 4)]];
+  if (whole) {
+    const first = countedNights[0];
+    const started = dstr(first.startAt);
+    const years = new Map();
+    for (const t of countedNights) {
+      const year = academicStartYear(t.startAt);
+      if (!years.has(year)) years.set(year, new Set());
+      years.get(year).add(dayOf(t.startAt));
+    }
+    const number = (value) => value.toLocaleString('en-US');
+    const bracketLinks = new Map();
+    for (const t of countedNights) for (const e of t.events ?? []) bracketLinks.set(String(e.id), { n: esc(`${t.name} · ${e.name}`), d: dhtml(e.startAt ?? t.startAt), u: 'https://www.start.gg/' + (e.slug ?? t.slug) });
+    const ran = [...new Map(counted.brackets.map((b) => [String(b.eventId), b])).values()].sort((a, b) => a.startAt - b.startAt);
+    winInfo['numbers:brackets'] = { title: `${number(shown.brackets)} brackets run`,
+      items: [`<small>Each game or format at an event is its own bracket, so brackets pass events. One with fewer than 2 entrants never ran and isn't counted. A bracket counts once, however many pages show it. ${addsUp('brackets')}</small>`],
+      links: ran.map((b) => bracketLinks.get(String(b.eventId)) ?? resultLink(b)) };
+    winInfo['numbers:games'] = { title: `${number(shown.games)} games played`,
+      items: [`<small>Games from the set scores in saved singles brackets. A set with no reported score adds none, and doubles brackets save no game scores. ${addsUp('games')}</small>`],
+      links: counted.charRows.filter((r) => r.gamesPlayed > 0).sort((a, b) => a.startAt - b.startAt).map((r) => resultLink(r)) };
+    winInfo['numbers:years'] = { title: `${count(years.size, 'school year')}`,
+      items: ['<small>A school year starts in August. June and July count toward the year just ended.</small>', ...[...years].map(([year, days]) => `${periodLabel(year)} · ${count(days.size, 'event')}`)] };
+    winInfo['numbers:since'] = { title: `Running since ${started.slice(0, 4)}`,
+      items: ["<small>The first UB tournament on start.gg. UB ran Smash events before that, going back to Smash 64 in 1999, and those aren't counted here.</small>"], links: [tLink(first)] };
+    const tiles = [['Events held', shown.nights, 'metric:events'], ['Brackets run', number(shown.brackets), 'numbers:brackets'], ['Sets played', number(shown.sets), 'metric:sets'], ['Games played', number(shown.games), 'numbers:games'],
+      ['Unique lifetime players', aboutCount(shown.uniqueEntrants), 'metric:players'], ['School years', years.size, 'numbers:years'], ['Running since', started.slice(0, 4), 'numbers:since']];
     add('numbers', 'By the numbers', card('numbers', `${esc(cfg.short)} by the numbers`,
-      `<p class="stat"><b>${count(all.events, 'event')}</b> held and <b>${count(all.brackets, 'bracket')}</b> run across <b>${all.years} school years</b>, since ${dstr(all.first)}.</p>`
-      + `<div class="viewtiles numbertiles">${tiles.map(([label, value]) => `<div class="viewtile"><span>${esc(label)}</span><b>${esc(value)}</b></div>`).join('')}</div>`
-      + '<p><small>Every UB tournament on start.gg: Ultimate, Melee, NASB and the casual events on the Misc. page. Each game or format at an event is its own bracket, so brackets pass events. '
-      + 'Two tournaments on one date are one event. Sets and games are the ones saved from singles and doubles brackets, so side brackets without saved sets add to neither.</small></p>'));
+      `<p class="stat"><b>${count(shown.nights, 'event')}</b> held and <b>${count(shown.brackets, 'bracket')}</b> run across <b>${years.size} school years</b>, since ${started}.</p>`
+      + `<div class="viewtiles numbertiles">${tiles.map(([label, value, key]) => tile(label, value, key)).join('')}</div>`
+      + `<p><small>Every UB event on start.gg: Ultimate, Melee, NASB and the casual events on the Misc. page. Each date, bracket, set and person counts once, so two tournaments on one date are one event. Each game or format at an event is its own bracket, so ${number(shown.brackets)} brackets pass ${number(shown.nights)} events. `
+      + 'The numbers at the top of the page are this same count. The cards below count on and off weeks only, so theirs are lower. Click a number to see what it counts.</small></p>'));
   }
   const kept = nasbOnly ? cards.filter((c) => NASB_KEEP.has(c.id)) : slim ? cards.filter((c) => SLIM_KEEP.has(c.id)) : cards;
   const active = nasbOnly ? NASB_SECTIONS : slim ? SLIM_SECTIONS : SECTIONS;
@@ -1505,14 +1510,34 @@ showPick();</script>`;
     return `<div class="viewrow"><span class="viewlabel">${esc(axes[key].label)}</span><div class="viewseg" role="group" aria-label="${esc(axes[key].label)}">${buttons.join('')}</div></div>`;
   };
   const topWinner = winners.find((w) => w.wins > 0);
-  winInfo['metric:events'] = { title: `${crowds.length} events · ${n} source tournaments`, links: tournaments.map(tLink) };
-  winInfo['metric:players'] = { title: `Unique lifetime players · ${aboutCount(enteredList.length)}`, items: [`<small>${esc(PLAYER_COUNT_NOTE)}</small>`, ...enteredList.map((p) => `${profileOf(p.id, p.tag)} · ${sourceButton('e:' + p.id, count(p.events, 'event'))}`)] };
+  // one row per event. two tournaments on one date are one event, and each keeps its link
+  const eventRows = new Map();
+  for (const t of countedNights) {
+    const day = dayOf(t.startAt);
+    if (eventRows.has(day)) (eventRows.get(day).also ??= []).push({ n: esc(t.name), u: 'https://www.start.gg/' + t.slug });
+    else eventRows.set(day, tLink(t));
+  }
+  winInfo['metric:events'] = { title: count(shown.nights, 'event'),
+    ...(whole ? { items: [`<small>Two tournaments on one date are one event. ${addsUp('nights')}</small>`] } : {}),
+    links: [...eventRows.values()] };
+  // the view counting all of it has people its cards don't, so it keeps its own list of each one's events
+  const people = whole?.everyone ?? enteredList;
+  const eventsKey = whole ? 'all-e:' : 'e:';
+  if (whole) {
+    const entered = {};
+    for (const r of counted.rows) {
+      const t = nightOfRow(r);
+      if (!t) continue;
+      for (const pid of new Set((r.entrants ?? []).flatMap((e) => (e.players ?? []).map((p) => (p.id != null ? String(p.id) : 'name:' + (p.tag ?? e.name)))))) (entered[pid] ??= []).push(tLink(t));
+    }
+    for (const p of people) if (entered[p.id]) winInfo[eventsKey + p.id] = { title: `${p.tag} · entered ${count(entered[p.id].length, 'event')}`, links: entered[p.id] };
+  }
+  winInfo['metric:players'] = { title: `Unique lifetime players · ${aboutCount(shown.uniqueEntrants)}`, items: [`<small>${esc(PLAYER_COUNT_NOTE)}${whole ? ` A person counts once, whichever pages they're on. ${addsUp('uniqueEntrants')}` : ''}</small>`, ...people.map((p) => `${profileOf(p.id, p.tag)} · ${sourceButton(eventsKey + p.id, count(p.events, 'event'))}`)] };
   winInfo['metric:attendance'] = { title: `Largest Attendance${top ? ` · ${top.attendees}` : ''}`, links: top ? tournaments.filter((t) => dayOf(t.startAt) === dayOf(top.startAt)).map(tLink) : [] };
-  // every set the page's game has saved, singles and doubles alike, so a doubles night moves the number too
-  const doublesSets = shownDoubles.reduce((sum, r) => sum + (r.recordedSets ?? 0), 0);
-  const setsShown = totalSets + doublesSets;
-  winInfo['metric:sets'] = { title: `${setsShown.toLocaleString('en-US')} completed sets · source brackets`, links: [...charRows, ...shownDoubles.filter((r) => r.recordedSets)].map((r) => resultLink(r)) };
-  const tile = (label, value, key) => `<button type="button" class="viewtile clickable" data-k="${esc(key)}"><span>${esc(label)}</span><b>${esc(value)}</b></button>`;
+  // every set saved at these nights in any game, singles and doubles alike, so a doubles night moves the number too
+  winInfo['metric:sets'] = { title: `${shown.sets.toLocaleString('en-US')} completed sets · source brackets`,
+    ...(whole ? { items: [`<small>Completed sets saved from singles and doubles brackets. A DQ was never played, so it isn't counted. A side bracket with no saved sets adds none. ${addsUp('sets')}</small>`] } : {}),
+    links: [...counted.charRows, ...counted.brackets.filter((r) => r.recordedSets)].map((r) => resultLink(r)) };
   const viewing = shownAxes.map((key) => axes[key].options[view[key]].label).join(' · ');
   // the NASB page has its own numbers: the night's other brackets say nothing about it
   if (nasb) {
@@ -1526,9 +1551,9 @@ showPick();</script>`;
     ? tile('Brackets played', nasb.played.length, 'nasb:brackets') + tile('Unique players', aboutCount(nasb.board.length), 'nasb:players') + tile('Entries', nasb.entries, 'nasb:brackets')
       + tile('Most wins', nasb.leader ? `${nasb.leader.tag} (${nasb.leader.wins})` : '—', 'nasb:wins') + tile('Biggest bracket', nasb.biggest?.entrants ?? '—', 'nasb:biggest')
       + tile('Dates', nasb.played.length ? `${dstr(nasb.first).slice(0, 7)} to ${dstr(nasb.last).slice(0, 7)}` : '—', 'nasb:brackets')
-    : tile('Events', crowds.length, 'metric:events') + tile('Unique lifetime players', aboutCount(enteredList.length), 'metric:players') + tile('Sets', setsShown.toLocaleString('en-US'), 'metric:sets')
+    : tile('Events', shown.nights, 'metric:events') + tile('Unique lifetime players', aboutCount(shown.uniqueEntrants), 'metric:players') + tile('Sets', shown.sets.toLocaleString('en-US'), 'metric:sets')
       + tile('Most wins', topWinner ? `${topWinner.tag} (${topWinner.wins})` : '—', topWinner ? 'p1:' + topWinner.id : 'metric:events') + tile('Largest Attendance', top?.attendees ?? '—', 'metric:attendance')
-      + tile('Dates', n ? `${dstr(byDate[0].startAt).slice(0, 7)} to ${dstr(byDate.at(-1).startAt).slice(0, 7)}` : '—', 'metric:events');
+      + tile('Dates', n ? `${dstr(countedNights[0].startAt).slice(0, 7)} to ${dstr(countedNights.at(-1).startAt).slice(0, 7)}` : '—', 'metric:events');
   // switching views always lands at the top of the next page, never mid-page
   const viewBox = `<div class="viewswitch" id="viewswitch">${shownAxes.map(viewRow).join('')}`
     + `<div class="viewtiles">${bannerTiles}</div>`
@@ -1536,7 +1561,7 @@ showPick();</script>`;
   const headline = cfg.formalTitle ?? `${cfg.title} · Data Analysis`;
   const html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(headline)}${viewing ? ` · ${esc(viewing)}` : ''} (${nasbOnly ? `${miscRows.length} NASB brackets` : `${n} tournaments`})</title>${favicon}
+<title>${esc(headline)}${viewing ? ` · ${esc(viewing)}` : ''} (${nasbOnly ? `${miscRows.length} NASB brackets` : count(shown.nights, 'event')})</title>${favicon}
 <style>${CSS}${CSS_EXTRA}</style>
 </head><body${view ? ` data-view="${view.events}"` : ''}>
 <header class="pagehead"><h1>${esc(headline)}</h1>${cfg.lede ? `<p class="lede">${esc(cfg.lede)}</p>` : ''}${switcher}</header>
@@ -1555,7 +1580,7 @@ ${clientModal(winInfo)}
   writeRetrying(path.join(OUT, htmlFile), html);
   // the newest night's number, which a new night moves, so nobody has to keep it up by hand
   const highest = (numberRe) => Math.max(0, ...tournaments.map((t) => Number(t.name.match(numberRe)?.[1] ?? 0)));
-  writeOut(`${OUT}/README.md`, cfg.readme({ n, highest, numbered: numberedTournaments.length, offweeks: offweekTournaments.length, top: { ...top }, ultEvents: ultStandings.length, meleeEvents: meleeStandings.length, redemptionEvents: redStandings.length, totalSets, totalGames, charCount: charList.length, enteredCount: enteredList.length }));
+  writeOut(`${OUT}/README.md`, cfg.readme({ n, events: crowds.length, highest, numbered: numberedTournaments.length, offweeks: offweekTournaments.length, top: { ...top }, ultEvents: ultStandings.length, meleeEvents: meleeStandings.length, redemptionEvents: redStandings.length, totalSets, totalGames, charCount: charList.length, enteredCount: enteredList.length }));
 
   const checks = validateSeries({ standings: allStandings, attendanceRows: ratedRows, tournaments, entrantsOf, mainEventRe: MAIN_RE });
   if (checks.length) { console.log(`DATA CHECKS (${checks.length}):`); for (const c of checks.slice(0, 30)) console.log(' -', c); }

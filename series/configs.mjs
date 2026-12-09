@@ -44,7 +44,7 @@ Charts are static SVGs in \`images/\`, raw numbers in \`data/\` (JSON + CSV).
 
 ## What's inside
 
-- ${c.n} tournaments at the Buffalo local, Heart of the Game, 85 S Rossler Ave, Buffalo, NY (series numbers 1–${c.highest(/smashball (\d+)/i)}).
+- ${c.events} events at the Buffalo local, Heart of the Game, 85 S Rossler Ave, Buffalo, NY (series numbers 1–${c.highest(/smashball (\d+)/i)}).
   The Ultimate | Melee toggle at the top switches the whole page between games:
   \`index.html\` is Ultimate brackets only, \`melee.html\` is Melee brackets only.
 - Largest Attendance: ${c.top.name}, ${c.top.attendees} attendees, ${c.top.date}.
@@ -68,7 +68,7 @@ Charts are static SVGs in \`images/\`, raw numbers in \`data/\` (JSON + CSV).
 
 ## Data files
 
-- \`data/tournaments.json/.csv\`: all ${c.n} tournaments + Ultimate winner
+- \`data/tournaments.json/.csv\`: every tournament + Ultimate winner
 - \`data/standings-ultimate.json\`: top 8 of each Ultimate event
 - \`data/winners.json/.csv\`: singles wins and every top-8 finish per player, signature character
 - \`data/characters.json/.csv\`: games + game-wins per character
@@ -95,8 +95,8 @@ new doubles and rechecks recent results.
 
 Notable upsets rank local sets by the pregame prediction's estimated winner
 chance, lowest first, using cached start.gg singles from other tournaments as
-well as this local. The page shows 10, and an arrow opens up to 25 when there are enough real
-upsets, meaning a pregame chance under 30%. Records and head-to-heads are from before each set.
+well as this local. The page shows up to 10, only sets with a pregame chance under 30%,
+so it can show fewer. Records and head-to-heads are from before each set.
 The numbers behind each ranking are in \`data/global-upsets.json\`; records
 include no results after the target set.
 
@@ -175,8 +175,8 @@ events, standings, character games).
     views: [
       {
         file: 'index.html', events: 'all', nights: 'both', where: 'both', numbers: true,
-        note: 'Every tournament, before and after the rebrand and consolidation into Smash Royale, on and off weeks together. Every card counts all of them: winners, characters, matchups and rivalries too. Melee has its own page.',
-        listNote: 'Every tournament, with a link to its start.gg page and its own attendance. Click any header to sort. An off week\'s winner is its main bracket\'s, with the format beside it.',
+        note: 'The numbers here count every UB tournament once: on and off weeks, Melee-only events and Misc. Events. The cards below count on and off weeks, before and after the rebrand and consolidation into Smash Royale: winners, characters, matchups and rivalries too. Melee and Misc. Events have their own pages.',
+        listNote: 'Every on-week and off-week event, with a link to its start.gg page and its own attendance. Click any header to sort. An off week\'s winner is its main bracket\'s, with the format beside it.',
       },
       {
         file: 'on-weeks.html', events: 'all', nights: 'on', where: 'both',
@@ -272,12 +272,15 @@ Charts are static SVGs in \`images/\`, raw numbers in \`data/\` (JSON + CSV).
 
 ## What's inside
 
-- ${c.n} tournaments: ${c.numbered} numbered (series numbered 1–${c.highest(/royale #(\d+)/i)}; #13 skipped over summer 2024)
+- ${c.events} events: ${c.numbered} numbered (series numbered 1–${c.highest(/royale #(\d+)/i)}; #13 skipped over summer 2024)
   plus ${c.offweeks} off-week club events in between them during term. Every view with off weeks
-  counts them in every card, and the numbers at the top of a page always count that view.
+  counts them in every card, and the numbers at the top of a page always count that view,
+  in any game. Its running totals finish on the same numbers.
   The options at the top of the page change the whole dataset:
-  - \`index.html\`: all of UB Smash, every start.gg tournament since fall 2019, on and off
-    weeks counted in every card, with a by-the-numbers card for the whole history.
+  - \`index.html\`: all of UB Smash, every start.gg tournament since fall 2019. The numbers at the
+    top, the running totals and the by-the-numbers card are one count of all of it, Melee-only
+    events and Misc. Events included, with each date, bracket, set and person counted once.
+    Click a number to see what it counts. The cards below count on and off weeks, and
     Melee-only events are on the Melee page instead.
   - \`on-weeks.html\`: the same, only the regular numbered events.
   - \`off-weeks.html\`: the same, only off-week club events.
@@ -335,7 +338,7 @@ Charts are static SVGs in \`images/\`, raw numbers in \`data/\` (JSON + CSV).
 
 ## Data files
 
-- \`data/tournaments.json/.csv\`: all ${c.n} tournaments + winners
+- \`data/tournaments.json/.csv\`: every tournament + winners
 - \`data/standings.json\`: top 8 of each event (Ultimate, Redemption, Melee)
 - \`data/winners.json/.csv\`: singles wins and every top-8 finish per player
 - \`data/matchups.json/.csv\`: character vs character game records (every pair with a reported game)
@@ -361,9 +364,8 @@ new doubles and rechecks recent results.
 
 Notable upsets rank local sets by the pregame prediction's estimated winner
 chance, lowest first, using cached start.gg singles from other tournaments as
-well as UB. Each view shows 10, and an arrow opens up to 25 when there are enough real
-upsets, meaning a pregame chance under 30%, so some views have fewer or no arrow.
-Records and head-to-heads are from before each set. The numbers
+well as UB. Each view shows up to 10, only sets with a pregame chance under 30%,
+so some views have fewer. Records and head-to-heads are from before each set. The numbers
 behind each ranking are in each view's \`global-upsets.json\`; records include
 no results after the target set.
 

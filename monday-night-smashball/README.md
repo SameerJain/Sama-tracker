@@ -5,7 +5,7 @@ Charts are static SVGs in `images/`, raw numbers in `data/` (JSON + CSV).
 
 ## What's inside
 
-- 183 tournaments at the Buffalo local, Heart of the Game, 85 S Rossler Ave, Buffalo, NY (series numbers 1–184).
+- 182 events at the Buffalo local, Heart of the Game, 85 S Rossler Ave, Buffalo, NY (series numbers 1–184).
   The Ultimate | Melee toggle at the top switches the whole page between games:
   `index.html` is Ultimate brackets only, `melee.html` is Melee brackets only.
 - Largest Attendance: Monday Night SmashBall 100 $100 POT BONUS @ Heart Of The Game, 58 attendees, 2025-02-03.
@@ -29,7 +29,7 @@ Charts are static SVGs in `images/`, raw numbers in `data/` (JSON + CSV).
 
 ## Data files
 
-- `data/tournaments.json/.csv`: all 183 tournaments + Ultimate winner
+- `data/tournaments.json/.csv`: every tournament + Ultimate winner
 - `data/standings-ultimate.json`: top 8 of each Ultimate event
 - `data/winners.json/.csv`: singles wins and every top-8 finish per player, signature character
 - `data/characters.json/.csv`: games + game-wins per character
@@ -56,10 +56,15 @@ new doubles and rechecks recent results.
 
 Notable upsets rank local sets by the pregame prediction's estimated winner
 chance, lowest first, using cached start.gg singles from other tournaments as
-well as this local. The page shows 10, and an arrow opens up to 25 when there are enough real
-upsets, meaning a pregame chance under 30%. Records and head-to-heads are from before each set.
+well as this local. The page shows up to 10, only sets with a pregame chance under 30%,
+so it can show fewer. Records and head-to-heads are from before each set.
 The numbers behind each ranking are in `data/global-upsets.json`; records
 include no results after the target set.
+
+The Melee page has its own list, from Melee sets and Melee history only, with its
+numbers in `data/melee/global-upsets.json`. A set counts once both players' histories
+are cached, and `node --env-file=.env series/backfill-upsets.mjs --game melee --fetch`
+adds anyone new.
 
 ## Rebuild
 

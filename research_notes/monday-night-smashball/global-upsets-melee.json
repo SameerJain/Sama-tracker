@@ -1,0 +1,7592 @@
+{
+  "schemaVersion": 1,
+  "method": {
+    "id": "cached-global-elo-v1",
+    "label": "Upsets by pre-set cached start.gg form",
+    "scope": "Completed, non-DQ singles in the cached start.gg result graph; not an official rank or all of start.gg.",
+    "ranking": "The 60 lowest pre-set Elo win probabilities; only winners rated below their opponents, with prior sets for both. The page orders them by pregame prediction.",
+    "elo": {
+      "initialRating": 1500,
+      "k": 32,
+      "scale": 400,
+      "decay": "none",
+      "games": "separate ratings"
+    },
+    "timing": "Only completedAt strictly before the target; equal-second results update together. No night-date fallback.",
+    "prediction": "Unmodified src/predict.js on pre-set game-matched history: H2H, softened common opponents and historical seeds. Diagnostic only, not blended into Elo.",
+    "limits": [
+      "Elo probabilities are model estimates, not calibrated historical odds or subjective reputation.",
+      "Opponents start at 1500; their strength is learned only from cached edges. Uncached opponents are not recursively fetched.",
+      "All pages means all API-accessible pages in a saved snapshot, not proof of every set ever played.",
+      "Historical seeds are the values currently returned for old sets; start.gg does not provide seed revision history.",
+      "Partial candidate pools and incomplete cache coverage are reported explicitly. Small records remain provisional."
+    ]
+  },
+  "coverage": {
+    "localSets": 703,
+    "candidateSets": 703,
+    "excluded": {
+      "dq": 0,
+      "teams": 0,
+      "invalid": 0,
+      "duplicate": 0
+    },
+    "historyPlayers": 189,
+    "completeHistoryPlayers": 189,
+    "globalSets": 90290,
+    "globalPlayers": 21807,
+    "invalidHistorySets": 8947,
+    "conflictingSetIds": [],
+    "evaluated": 693,
+    "upsets": 125,
+    "skipped": {
+      "missingHistory": 0,
+      "incompleteHistory": 0,
+      "missingCompletionTime": 1,
+      "conflictingTarget": 0,
+      "noPriorHistory": 9
+    }
+  },
+  "top": [
+    {
+      "setId": "71931307",
+      "game": "Melee",
+      "eventId": 1093446,
+      "tournamentId": 646029,
+      "tournamentName": "Monday Night SmashBall @ Heart of The Game 52 ft. Ultimate & Street fighter 6",
+      "eventName": "Melee Singles",
+      "startAt": 1710194400,
+      "completedAt": 1710204417,
+      "winner": {
+        "playerId": "1750182",
+        "tag": "Tonedawg",
+        "history": {
+          "sourcePlayerIds": [
+            "1750182"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1750182",
+              "totalPages": 6,
+              "pagesFetched": 6,
+              "fetchedAt": 1793631548
+            }
+          ]
+        },
+        "rating": 1057.1931673578122,
+        "record": {
+          "wins": 8,
+          "losses": 122,
+          "total": 130
+        }
+      },
+      "loser": {
+        "playerId": "585248",
+        "tag": "magnumgunn3r",
+        "history": {
+          "sourcePlayerIds": [
+            "585248",
+            "1735742"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "585248",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793630306
+            },
+            {
+              "playerId": "1735742",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629628
+            }
+          ]
+        },
+        "rating": 1659.4426078405236,
+        "record": {
+          "wins": 247,
+          "losses": 248,
+          "total": 495
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 2
+      },
+      "probability": 0.030271000960599863,
+      "h2h": {
+        "wins": 0,
+        "losses": 3,
+        "total": 3
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 55578,
+        "cachedGameSetsBefore": 10725,
+        "winnerOpponents": 115,
+        "loserOpponents": 295
+      },
+      "botPrediction": {
+        "probability": 0.04095695016410019,
+        "h2h": {
+          "wins": 0,
+          "total": 3
+        },
+        "commonOpponents": {
+          "total": 26,
+          "better": 0,
+          "worse": 15
+        },
+        "seeding": {
+          "sharedBrackets": 10,
+          "ratio": 0.6296621573851277,
+          "seededSets": 622
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 3,
+            "share": 0.026710032221349753,
+            "chance": 0.2017259192113142
+          },
+          {
+            "key": "common",
+            "n": 26,
+            "share": 0.5240455249383941,
+            "chance": 0.03813863378661539
+          },
+          {
+            "key": "seeding",
+            "n": 10,
+            "share": 0.40230421383886933,
+            "chance": 0.09618197265286785
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.04694022900138698
+      }
+    },
+    {
+      "setId": "57016843",
+      "game": "Melee",
+      "eventId": 858942,
+      "tournamentId": 520988,
+      "tournamentName": "Monday Night Smashball @ Heart of the Game 3",
+      "eventName": "Melee Singles",
+      "startAt": 1676329200,
+      "completedAt": 1676334545,
+      "winner": {
+        "playerId": "1750182",
+        "tag": "Tonedawg",
+        "history": {
+          "sourcePlayerIds": [
+            "1750182"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1750182",
+              "totalPages": 6,
+              "pagesFetched": 6,
+              "fetchedAt": 1793631548
+            }
+          ]
+        },
+        "rating": 1065.480219194279,
+        "record": {
+          "wins": 6,
+          "losses": 104,
+          "total": 110
+        }
+      },
+      "loser": {
+        "playerId": "2165112",
+        "tag": "Liakk at home",
+        "history": {
+          "sourcePlayerIds": [
+            "2165112"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2165112",
+              "totalPages": 13,
+              "pagesFetched": 13,
+              "fetchedAt": 1793633645
+            }
+          ]
+        },
+        "rating": 1478.851957068767,
+        "record": {
+          "wins": 1,
+          "losses": 3,
+          "total": 4
+        }
+      },
+      "score": {
+        "winner": 2,
+        "loser": 1
+      },
+      "probability": 0.08474476450005775,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 37592,
+        "cachedGameSetsBefore": 6871,
+        "winnerOpponents": 105,
+        "loserOpponents": 4
+      },
+      "botPrediction": {
+        "probability": 0.34210835252835003,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 1.2727272727272727,
+          "seededSets": 114
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.7953197388253307,
+            "chance": 0.34210835252835003
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.20468026117466936
+      }
+    },
+    {
+      "setId": "100765469",
+      "game": "Melee",
+      "eventId": 1587544,
+      "tournamentId": 893039,
+      "tournamentName": "Monday Night SmashBall 157 @ Heart Of The Game",
+      "eventName": "Melee",
+      "startAt": 1774305000,
+      "completedAt": 1774306830,
+      "winner": {
+        "playerId": "4374451",
+        "tag": "Loagnnnn",
+        "history": {
+          "sourcePlayerIds": [
+            "4374451"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "4374451",
+              "totalPages": 3,
+              "pagesFetched": 3,
+              "fetchedAt": 1793632509
+            }
+          ]
+        },
+        "rating": 1120.500545235625,
+        "record": {
+          "wins": 0,
+          "losses": 51,
+          "total": 51
+        }
+      },
+      "loser": {
+        "playerId": "5243968",
+        "tag": "TyAGuy",
+        "history": {
+          "sourcePlayerIds": [
+            "5243968"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "5243968",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629893
+            }
+          ]
+        },
+        "rating": 1486.106281990881,
+        "record": {
+          "wins": 0,
+          "losses": 1,
+          "total": 1
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 0
+      },
+      "probability": 0.10865093574886055,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 83333,
+        "cachedGameSetsBefore": 16633,
+        "winnerOpponents": 44,
+        "loserOpponents": 1
+      },
+      "botPrediction": {
+        "probability": 0.22637349666583242,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 0.8571428571428571,
+          "seededSets": 52
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.7988851025760043,
+            "chance": 0.22637349666583242
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.20111489742399558
+      }
+    },
+    {
+      "setId": "61199250",
+      "game": "Melee",
+      "eventId": 923208,
+      "tournamentId": 556166,
+      "tournamentName": "Monday Night Smashball @ Heart of The Game 18",
+      "eventName": "Melee Singles",
+      "startAt": 1686002400,
+      "completedAt": 1686008109,
+      "winner": {
+        "playerId": "1750182",
+        "tag": "Tonedawg",
+        "history": {
+          "sourcePlayerIds": [
+            "1750182"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1750182",
+              "totalPages": 6,
+              "pagesFetched": 6,
+              "fetchedAt": 1793631548
+            }
+          ]
+        },
+        "rating": 1059.874139149295,
+        "record": {
+          "wins": 7,
+          "losses": 114,
+          "total": 121
+        }
+      },
+      "loser": {
+        "playerId": "1010035",
+        "tag": "DerkDurski",
+        "history": {
+          "sourcePlayerIds": [
+            "1010035"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1010035",
+              "totalPages": 20,
+              "pagesFetched": 20,
+              "fetchedAt": 1793581606
+            }
+          ]
+        },
+        "rating": 1419.4711097311338,
+        "record": {
+          "wins": 0,
+          "losses": 6,
+          "total": 6
+        }
+      },
+      "score": {
+        "winner": 2,
+        "loser": 0
+      },
+      "probability": 0.11204638590089652,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 42796,
+        "cachedGameSetsBefore": 7777,
+        "winnerOpponents": 112,
+        "loserOpponents": 6
+      },
+      "botPrediction": {
+        "probability": 0.4154183756929306,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 1.0833333333333333,
+          "seededSets": 127
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.7755221834177705,
+            "chance": 0.4154183756929306
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.22447781658222954
+      }
+    },
+    {
+      "setId": "84996317",
+      "game": "Melee",
+      "eventId": 1299971,
+      "tournamentId": 751177,
+      "tournamentName": "Monday Night SmashBall 100 $100 POT BONUS @ Heart Of The Game",
+      "eventName": "Melee Singles",
+      "startAt": 1738623600,
+      "completedAt": 1738629744,
+      "winner": {
+        "playerId": "1176894",
+        "tag": "Samatron",
+        "history": {
+          "sourcePlayerIds": [
+            "1176894",
+            "3320911"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1176894",
+              "totalPages": 13,
+              "pagesFetched": 13,
+              "fetchedAt": 1793579171
+            },
+            {
+              "playerId": "3320911",
+              "totalPages": 0,
+              "pagesFetched": 1,
+              "fetchedAt": 1793579172
+            }
+          ]
+        },
+        "rating": 1375.7785843433405,
+        "record": {
+          "wins": 25,
+          "losses": 38,
+          "total": 63
+        }
+      },
+      "loser": {
+        "playerId": "585248",
+        "tag": "magnumgunn3r",
+        "history": {
+          "sourcePlayerIds": [
+            "585248",
+            "1735742"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "585248",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793630306
+            },
+            {
+              "playerId": "1735742",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629628
+            }
+          ]
+        },
+        "rating": 1663.5799089401132,
+        "record": {
+          "wins": 282,
+          "losses": 267,
+          "total": 549
+        }
+      },
+      "score": {
+        "winner": 2,
+        "loser": 1
+      },
+      "probability": 0.1602031124082447,
+      "h2h": {
+        "wins": 0,
+        "losses": 2,
+        "total": 2
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 69018,
+        "cachedGameSetsBefore": 13777,
+        "winnerOpponents": 29,
+        "loserOpponents": 310
+      },
+      "botPrediction": {
+        "probability": 0.05292513914594137,
+        "h2h": {
+          "wins": 0,
+          "total": 2
+        },
+        "commonOpponents": {
+          "total": 12,
+          "better": 0,
+          "worse": 8
+        },
+        "seeding": {
+          "sharedBrackets": 4,
+          "ratio": 0.3681363941520094,
+          "seededSets": 610
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 2,
+            "share": 0.021451298709941453,
+            "chance": 0.2629591417397101
+          },
+          {
+            "key": "common",
+            "n": 12,
+            "share": 0.508436033802695,
+            "chance": 0.043729014785896275
+          },
+          {
+            "key": "seeding",
+            "n": 4,
+            "share": 0.4151680227673116,
+            "chance": 0.13750350998120894
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.05494464472005215
+      }
+    },
+    {
+      "setId": "84996325",
+      "game": "Melee",
+      "eventId": 1299971,
+      "tournamentId": 751177,
+      "tournamentName": "Monday Night SmashBall 100 $100 POT BONUS @ Heart Of The Game",
+      "eventName": "Melee Singles",
+      "startAt": 1738623600,
+      "completedAt": 1738626323,
+      "winner": {
+        "playerId": "2308594",
+        "tag": "Plum",
+        "history": {
+          "sourcePlayerIds": [
+            "2308594"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2308594",
+              "totalPages": 9,
+              "pagesFetched": 9,
+              "fetchedAt": 1793630341
+            }
+          ]
+        },
+        "rating": 1307.0298557831884,
+        "record": {
+          "wins": 47,
+          "losses": 173,
+          "total": 220
+        }
+      },
+      "loser": {
+        "playerId": "11847",
+        "tag": "HotSauce",
+        "history": {
+          "sourcePlayerIds": [
+            "11847"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "11847",
+              "totalPages": 9,
+              "pagesFetched": 9,
+              "fetchedAt": 1793630490
+            }
+          ]
+        },
+        "rating": 1580.3949280050372,
+        "record": {
+          "wins": 109,
+          "losses": 121,
+          "total": 230
+        }
+      },
+      "score": {
+        "winner": 2,
+        "loser": 1
+      },
+      "probability": 0.17170153442058433,
+      "h2h": {
+        "wins": 1,
+        "losses": 7,
+        "total": 8
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 68954,
+        "cachedGameSetsBefore": 13756,
+        "winnerOpponents": 107,
+        "loserOpponents": 161
+      },
+      "botPrediction": {
+        "probability": 0.1498671977062943,
+        "h2h": {
+          "wins": 1,
+          "total": 8
+        },
+        "commonOpponents": {
+          "total": 35,
+          "better": 1,
+          "worse": 14
+        },
+        "seeding": {
+          "sharedBrackets": 22,
+          "ratio": 0.5482451696495543,
+          "seededSets": 442
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 8,
+            "share": 0.0953305163852647,
+            "chance": 0.26424502653065973
+          },
+          {
+            "key": "common",
+            "n": 35,
+            "share": 0.4377255590081257,
+            "chance": 0.11425551004899773
+          },
+          {
+            "key": "seeding",
+            "n": 22,
+            "share": 0.4459044639342814,
+            "chance": 0.21387692641553357
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.021039460672328095
+      }
+    },
+    {
+      "setId": "58075115",
+      "game": "Melee",
+      "eventId": 875587,
+      "tournamentId": 529971,
+      "tournamentName": "Monday Night SmashBall @ Heart of The Game #7",
+      "eventName": "Melee Singles",
+      "startAt": 1678744800,
+      "completedAt": 1678756065,
+      "winner": {
+        "playerId": "782008",
+        "tag": "RingWorm",
+        "history": {
+          "sourcePlayerIds": [
+            "782008"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "782008",
+              "totalPages": 15,
+              "pagesFetched": 15,
+              "fetchedAt": 1793632041
+            }
+          ]
+        },
+        "rating": 1663.8552346667377,
+        "record": {
+          "wins": 91,
+          "losses": 59,
+          "total": 150
+        }
+      },
+      "loser": {
+        "playerId": "266892",
+        "tag": "Zanya",
+        "history": {
+          "sourcePlayerIds": [
+            "266892"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "266892",
+              "totalPages": 28,
+              "pagesFetched": 28,
+              "fetchedAt": 1793630762
+            }
+          ]
+        },
+        "rating": 1922.4916709808563,
+        "record": {
+          "wins": 216,
+          "losses": 69,
+          "total": 285
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 1
+      },
+      "probability": 0.18409725171860064,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 38755,
+        "cachedGameSetsBefore": 7058,
+        "winnerOpponents": 113,
+        "loserOpponents": 201
+      },
+      "botPrediction": {
+        "probability": 0.0987749787293821,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 23,
+          "better": 0,
+          "worse": 13
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 0.25,
+          "seededSets": 435
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 23,
+            "share": 0.4823515734110122,
+            "chance": 0.08001754982105896
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.47234941464198543,
+            "chance": 0.17890099618684016
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.045299011947002414
+      }
+    },
+    {
+      "setId": "84996382",
+      "game": "Melee",
+      "eventId": 1299971,
+      "tournamentId": 751177,
+      "tournamentName": "Monday Night SmashBall 100 $100 POT BONUS @ Heart Of The Game",
+      "eventName": "Melee Singles",
+      "startAt": 1738623600,
+      "completedAt": 1738629525,
+      "winner": {
+        "playerId": "479991",
+        "tag": "True",
+        "history": {
+          "sourcePlayerIds": [
+            "479991"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "479991",
+              "totalPages": 8,
+              "pagesFetched": 8,
+              "fetchedAt": 1793630451
+            }
+          ]
+        },
+        "rating": 1574.7292893143951,
+        "record": {
+          "wins": 97,
+          "losses": 123,
+          "total": 220
+        }
+      },
+      "loser": {
+        "playerId": "14579",
+        "tag": "Jank",
+        "history": {
+          "sourcePlayerIds": [
+            "14579",
+            "4029828"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "14579",
+              "totalPages": 33,
+              "pagesFetched": 33,
+              "fetchedAt": 1793630923
+            },
+            {
+              "playerId": "4029828",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629664
+            }
+          ]
+        },
+        "rating": 1823.6248804122115,
+        "record": {
+          "wins": 592,
+          "losses": 316,
+          "total": 908
+        }
+      },
+      "score": {
+        "winner": 2,
+        "loser": 1
+      },
+      "probability": 0.19266928934607863,
+      "h2h": {
+        "wins": 0,
+        "losses": 3,
+        "total": 3
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 69017,
+        "cachedGameSetsBefore": 13776,
+        "winnerOpponents": 156,
+        "loserOpponents": 559
+      },
+      "botPrediction": {
+        "probability": 0.16384217317545552,
+        "h2h": {
+          "wins": 0,
+          "total": 3
+        },
+        "commonOpponents": {
+          "total": 59,
+          "better": 2,
+          "worse": 30
+        },
+        "seeding": {
+          "sharedBrackets": 24,
+          "ratio": 0.404529920127638,
+          "seededSets": 1125
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 3,
+            "share": 0.04289594436134336,
+            "chance": 0.21567592102880945
+          },
+          {
+            "key": "common",
+            "n": 59,
+            "share": 0.5728354699265059,
+            "chance": 0.16803873975665679
+          },
+          {
+            "key": "seeding",
+            "n": 24,
+            "share": 0.36370393572454895,
+            "chance": 0.2084415690466046
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.0205646499876017
+      }
+    },
+    {
+      "setId": "80436565",
+      "game": "Melee",
+      "eventId": 1226227,
+      "tournamentId": 714644,
+      "tournamentName": "Monday Night SmashBall @ Heart of The Game 82 ft. Ult, Melee, SF6",
+      "eventName": "Melee Singles",
+      "startAt": 1727733600,
+      "completedAt": 1727740682,
+      "winner": {
+        "playerId": "2161187",
+        "tag": "BigRigBlues",
+        "history": {
+          "sourcePlayerIds": [
+            "2161187"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2161187",
+              "totalPages": 2,
+              "pagesFetched": 2,
+              "fetchedAt": 1793631280
+            }
+          ]
+        },
+        "rating": 1326.712057615385,
+        "record": {
+          "wins": 10,
+          "losses": 32,
+          "total": 42
+        }
+      },
+      "loser": {
+        "playerId": "11847",
+        "tag": "HotSauce",
+        "history": {
+          "sourcePlayerIds": [
+            "11847"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "11847",
+              "totalPages": 9,
+              "pagesFetched": 9,
+              "fetchedAt": 1793630490
+            }
+          ]
+        },
+        "rating": 1556.370333950431,
+        "record": {
+          "wins": 92,
+          "losses": 108,
+          "total": 200
+        }
+      },
+      "score": {
+        "winner": 2,
+        "loser": 0
+      },
+      "probability": 0.21048252927649694,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 63876,
+        "cachedGameSetsBefore": 12476,
+        "winnerOpponents": 31,
+        "loserOpponents": 149
+      },
+      "botPrediction": {
+        "probability": 0.13563928205549913,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 13,
+          "better": 0,
+          "worse": 7
+        },
+        "seeding": {
+          "sharedBrackets": 3,
+          "ratio": 0.4756545639526744,
+          "seededSets": 242
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 13,
+            "share": 0.3338321843413443,
+            "chance": 0.10492194155897425
+          },
+          {
+            "key": "seeding",
+            "n": 3,
+            "share": 0.6194628132111546,
+            "chance": 0.20345124066954456
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.04670500244750111
+      }
+    },
+    {
+      "setId": "57016841",
+      "game": "Melee",
+      "eventId": 858942,
+      "tournamentId": 520988,
+      "tournamentName": "Monday Night Smashball @ Heart of the Game 3",
+      "eventName": "Melee Singles",
+      "startAt": 1676329200,
+      "completedAt": 1676334837,
+      "winner": {
+        "playerId": "2308594",
+        "tag": "Plum",
+        "history": {
+          "sourcePlayerIds": [
+            "2308594"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2308594",
+              "totalPages": 9,
+              "pagesFetched": 9,
+              "fetchedAt": 1793630341
+            }
+          ]
+        },
+        "rating": 1199.1571784210378,
+        "record": {
+          "wins": 8,
+          "losses": 56,
+          "total": 64
+        }
+      },
+      "loser": {
+        "playerId": "29685",
+        "tag": "junk",
+        "history": {
+          "sourcePlayerIds": [
+            "29685"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "29685",
+              "totalPages": 2,
+              "pagesFetched": 2,
+              "fetchedAt": 1793632311
+            }
+          ]
+        },
+        "rating": 1419.8759243710554,
+        "record": {
+          "wins": 1,
+          "losses": 7,
+          "total": 8
+        }
+      },
+      "score": {
+        "winner": 2,
+        "loser": 0
+      },
+      "probability": 0.21916153523584214,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 37599,
+        "cachedGameSetsBefore": 6873,
+        "winnerOpponents": 40,
+        "loserOpponents": 8
+      },
+      "botPrediction": {
+        "probability": 0.38646933372684383,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 1.0833333333333333,
+          "seededSets": 72
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.7780278799189148,
+            "chance": 0.38646933372684383
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.2219721200810852
+      }
+    },
+    {
+      "setId": "63060951",
+      "game": "Melee",
+      "eventId": 950960,
+      "tournamentId": 571740,
+      "tournamentName": "Monday Night Smashball @ Heart of the Game 24",
+      "eventName": "Melee Singles",
+      "startAt": 1690236000,
+      "completedAt": 1690247477,
+      "winner": {
+        "playerId": "2308594",
+        "tag": "Plum",
+        "history": {
+          "sourcePlayerIds": [
+            "2308594"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2308594",
+              "totalPages": 9,
+              "pagesFetched": 9,
+              "fetchedAt": 1793630341
+            }
+          ]
+        },
+        "rating": 1260.6464232258552,
+        "record": {
+          "wins": 19,
+          "losses": 94,
+          "total": 113
+        }
+      },
+      "loser": {
+        "playerId": "297614",
+        "tag": "MRW",
+        "history": {
+          "sourcePlayerIds": [
+            "297614",
+            "2484417",
+            "2528424",
+            "2538981",
+            "2556029",
+            "3361937"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "297614",
+              "totalPages": 92,
+              "pagesFetched": 92,
+              "fetchedAt": 1793572299
+            },
+            {
+              "playerId": "2484417",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793571275
+            },
+            {
+              "playerId": "2528424",
+              "totalPages": 0,
+              "pagesFetched": 1,
+              "fetchedAt": 1793571276
+            },
+            {
+              "playerId": "2538981",
+              "totalPages": 0,
+              "pagesFetched": 1,
+              "fetchedAt": 1793571278
+            },
+            {
+              "playerId": "2556029",
+              "totalPages": 0,
+              "pagesFetched": 1,
+              "fetchedAt": 1793571279
+            },
+            {
+              "playerId": "3361937",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793571281
+            }
+          ]
+        },
+        "rating": 1477.1267544375783,
+        "record": {
+          "wins": 0,
+          "losses": 2,
+          "total": 2
+        }
+      },
+      "score": {
+        "winner": 2,
+        "loser": 0
+      },
+      "probability": 0.22336540261073556,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 44714,
+        "cachedGameSetsBefore": 8292,
+        "winnerOpponents": 64,
+        "loserOpponents": 2
+      },
+      "botPrediction": {
+        "probability": 0.5285837006482995,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 2,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 1.5,
+          "seededSets": 115
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 2,
+            "share": 0.14647200004258282,
+            "chance": 0.44193539170796153
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.6939647304613783,
+            "chance": 0.5599476220576068
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.1595632694960389
+      }
+    },
+    {
+      "setId": "93088580",
+      "game": "Melee",
+      "eventId": 1442165,
+      "tournamentId": 820517,
+      "tournamentName": "Monday Night SmashBall 129 @ Heart Of The Game",
+      "eventName": "Melee",
+      "startAt": 1756161000,
+      "completedAt": 1756166435,
+      "winner": {
+        "playerId": "1055253",
+        "tag": "Clibs",
+        "history": {
+          "sourcePlayerIds": [
+            "1055253"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1055253",
+              "totalPages": 96,
+              "pagesFetched": 96,
+              "fetchedAt": 1793577476
+            }
+          ]
+        },
+        "rating": 1132.4801711760801,
+        "record": {
+          "wins": 19,
+          "losses": 108,
+          "total": 127
+        }
+      },
+      "loser": {
+        "playerId": "997342",
+        "tag": "winters",
+        "history": {
+          "sourcePlayerIds": [
+            "997342"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "997342",
+              "totalPages": 63,
+              "pagesFetched": 63,
+              "fetchedAt": 1793571859
+            }
+          ]
+        },
+        "rating": 1343.508053032952,
+        "record": {
+          "wins": 0,
+          "losses": 11,
+          "total": 11
+        }
+      },
+      "score": {
+        "winner": 2,
+        "loser": 0
+      },
+      "probability": 0.22885741261376885,
+      "h2h": {
+        "wins": 1,
+        "losses": 0,
+        "total": 1
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 75976,
+        "cachedGameSetsBefore": 15376,
+        "winnerOpponents": 66,
+        "loserOpponents": 11
+      },
+      "botPrediction": {
+        "probability": 0.6428927547400336,
+        "h2h": {
+          "wins": 1,
+          "total": 1
+        },
+        "commonOpponents": {
+          "total": 5,
+          "better": 2,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 4,
+          "ratio": 1.3375570486722848,
+          "seededSets": 137
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 1,
+            "share": 0.12599224482406585,
+            "chance": 0.6594030306163622
+          },
+          {
+            "key": "common",
+            "n": 5,
+            "share": 0.32058379148243743,
+            "chance": 0.5779469763944893
+          },
+          {
+            "key": "seeding",
+            "n": 4,
+            "share": 0.42979815385273507,
+            "chance": 0.5786131127849047
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.12362580984076155
+      }
+    },
+    {
+      "setId": "87312936",
+      "game": "Melee",
+      "eventId": 1343792,
+      "tournamentId": 772391,
+      "tournamentName": "Monday Night SmashBall 108 + Melee Monthly @ Heart Of The Game",
+      "eventName": "Melee Singles",
+      "startAt": 1743460200,
+      "completedAt": 1743462867,
+      "winner": {
+        "playerId": "1442352",
+        "tag": "BK_Rib",
+        "history": {
+          "sourcePlayerIds": [
+            "1442352"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1442352",
+              "totalPages": 8,
+              "pagesFetched": 8,
+              "fetchedAt": 1793631719
+            }
+          ]
+        },
+        "rating": 1394.9288345137516,
+        "record": {
+          "wins": 40,
+          "losses": 114,
+          "total": 154
+        }
+      },
+      "loser": {
+        "playerId": "13995",
+        "tag": "Skitter",
+        "history": {
+          "sourcePlayerIds": [
+            "13995"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "13995",
+              "totalPages": 24,
+              "pagesFetched": 24,
+              "fetchedAt": 1793630093
+            }
+          ]
+        },
+        "rating": 1590.4003561973668,
+        "record": {
+          "wins": 288,
+          "losses": 272,
+          "total": 560
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 2
+      },
+      "probability": 0.24504347337084417,
+      "h2h": {
+        "wins": 0,
+        "losses": 2,
+        "total": 2
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 71162,
+        "cachedGameSetsBefore": 14243,
+        "winnerOpponents": 97,
+        "loserOpponents": 318
+      },
+      "botPrediction": {
+        "probability": 0.3125173513395122,
+        "h2h": {
+          "wins": 0,
+          "total": 2
+        },
+        "commonOpponents": {
+          "total": 25,
+          "better": 1,
+          "worse": 12
+        },
+        "seeding": {
+          "sharedBrackets": 6,
+          "ratio": 0.7608791005964334,
+          "seededSets": 712
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 2,
+            "share": 0.02661646762986741,
+            "chance": 0.345325420083049
+          },
+          {
+            "key": "common",
+            "n": 25,
+            "share": 0.42245826483718735,
+            "chance": 0.3059514283217525
+          },
+          {
+            "key": "seeding",
+            "n": 6,
+            "share": 0.5222186585563177,
+            "chance": 0.35506184402297425
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.02870660897662751
+      }
+    },
+    {
+      "setId": "57016822",
+      "game": "Melee",
+      "eventId": 858942,
+      "tournamentId": 520988,
+      "tournamentName": "Monday Night Smashball @ Heart of the Game 3",
+      "eventName": "Melee Singles",
+      "startAt": 1676329200,
+      "completedAt": 1676342450,
+      "winner": {
+        "playerId": "331113",
+        "tag": "h0rsebladder",
+        "history": {
+          "sourcePlayerIds": [
+            "331113"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "331113",
+              "totalPages": 4,
+              "pagesFetched": 4,
+              "fetchedAt": 1793632305
+            }
+          ]
+        },
+        "rating": 1715.9638743884943,
+        "record": {
+          "wins": 72,
+          "losses": 38,
+          "total": 110
+        }
+      },
+      "loser": {
+        "playerId": "266892",
+        "tag": "Zanya",
+        "history": {
+          "sourcePlayerIds": [
+            "266892"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "266892",
+              "totalPages": 28,
+              "pagesFetched": 28,
+              "fetchedAt": 1793630762
+            }
+          ]
+        },
+        "rating": 1907.2018524030268,
+        "record": {
+          "wins": 208,
+          "losses": 68,
+          "total": 276
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 2
+      },
+      "probability": 0.24957985976353042,
+      "h2h": {
+        "wins": 0,
+        "losses": 4,
+        "total": 4
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 37649,
+        "cachedGameSetsBefore": 6886,
+        "winnerOpponents": 78,
+        "loserOpponents": 199
+      },
+      "botPrediction": {
+        "probability": 0.18591873460530584,
+        "h2h": {
+          "wins": 0,
+          "total": 4
+        },
+        "commonOpponents": {
+          "total": 23,
+          "better": 3,
+          "worse": 4
+        },
+        "seeding": {
+          "sharedBrackets": 5,
+          "ratio": 0.47531212025477093,
+          "seededSets": 382
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 4,
+            "share": 0.11183548656047637,
+            "chance": 0.1664877451954723
+          },
+          {
+            "key": "common",
+            "n": 23,
+            "share": 0.36208973199138816,
+            "chance": 0.2788224375485193
+          },
+          {
+            "key": "seeding",
+            "n": 5,
+            "share": 0.4973000575913442,
+            "chance": 0.18893307535437243
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.028774723856791192
+      }
+    },
+    {
+      "setId": "79180548",
+      "game": "Melee",
+      "eventId": 1205510,
+      "tournamentId": 704021,
+      "tournamentName": "Monday Night SmashBall @ Heart of The Game 78 ft. Ult, Melee, SF6",
+      "eventName": "Melee Singles",
+      "startAt": 1725314400,
+      "completedAt": 1725321023,
+      "winner": {
+        "playerId": "2161187",
+        "tag": "BigRigBlues",
+        "history": {
+          "sourcePlayerIds": [
+            "2161187"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2161187",
+              "totalPages": 2,
+              "pagesFetched": 2,
+              "fetchedAt": 1793631280
+            }
+          ]
+        },
+        "rating": 1285.4510143527893,
+        "record": {
+          "wins": 7,
+          "losses": 29,
+          "total": 36
+        }
+      },
+      "loser": {
+        "playerId": "2266420",
+        "tag": "DJOheb",
+        "history": {
+          "sourcePlayerIds": [
+            "2266420"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2266420",
+              "totalPages": 3,
+              "pagesFetched": 3,
+              "fetchedAt": 1793581511
+            }
+          ]
+        },
+        "rating": 1463.826204275739,
+        "record": {
+          "wins": 0,
+          "losses": 2,
+          "total": 2
+        }
+      },
+      "score": {
+        "winner": 2,
+        "loser": 0
+      },
+      "probability": 0.2637029935712324,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 62320,
+        "cachedGameSetsBefore": 12048,
+        "winnerOpponents": 28,
+        "loserOpponents": 2
+      },
+      "botPrediction": {
+        "probability": 0.5141292048224684,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 1,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 0,
+          "ratio": 1,
+          "seededSets": 38
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 1,
+            "share": 0.25807730516364197,
+            "chance": 0.5141292048224684
+          },
+          {
+            "key": "seeding",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.7419226948363581
+      }
+    },
+    {
+      "setId": "58075109",
+      "game": "Melee",
+      "eventId": 875587,
+      "tournamentId": 529971,
+      "tournamentName": "Monday Night SmashBall @ Heart of The Game #7",
+      "eventName": "Melee Singles",
+      "startAt": 1678744800,
+      "completedAt": 1678749078,
+      "winner": {
+        "playerId": "216922",
+        "tag": "Shrek 2 on VHS",
+        "history": {
+          "sourcePlayerIds": [
+            "216922"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "216922",
+              "totalPages": 13,
+              "pagesFetched": 13,
+              "fetchedAt": 1793630150
+            }
+          ]
+        },
+        "rating": 1480.8855811235537,
+        "record": {
+          "wins": 9,
+          "losses": 9,
+          "total": 18
+        }
+      },
+      "loser": {
+        "playerId": "782008",
+        "tag": "RingWorm",
+        "history": {
+          "sourcePlayerIds": [
+            "782008"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "782008",
+              "totalPages": 15,
+              "pagesFetched": 15,
+              "fetchedAt": 1793632041
+            }
+          ]
+        },
+        "rating": 1652.4772109212972,
+        "record": {
+          "wins": 87,
+          "losses": 58,
+          "total": 145
+        }
+      },
+      "score": {
+        "winner": 2,
+        "loser": 1
+      },
+      "probability": 0.27135458401159107,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 38670,
+        "cachedGameSetsBefore": 7044,
+        "winnerOpponents": 15,
+        "loserOpponents": 111
+      },
+      "botPrediction": {
+        "probability": 0.26467738085934095,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 3,
+          "better": 0,
+          "worse": 1
+        },
+        "seeding": {
+          "sharedBrackets": 0,
+          "ratio": 1,
+          "seededSets": 163
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 3,
+            "share": 0.6115698630740373,
+            "chance": 0.26467738085934095
+          },
+          {
+            "key": "seeding",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.3884301369259627
+      }
+    },
+    {
+      "setId": "59712052",
+      "game": "Melee",
+      "eventId": 900507,
+      "tournamentId": 543534,
+      "tournamentName": "Monday Night Smash Ball @ Heart of The Game #13",
+      "eventName": "Melee Singles",
+      "startAt": 1682373660,
+      "completedAt": 1682380238,
+      "winner": {
+        "playerId": "11847",
+        "tag": "HotSauce",
+        "history": {
+          "sourcePlayerIds": [
+            "11847"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "11847",
+              "totalPages": 9,
+              "pagesFetched": 9,
+              "fetchedAt": 1793630490
+            }
+          ]
+        },
+        "rating": 1407.310209312581,
+        "record": {
+          "wins": 57,
+          "losses": 77,
+          "total": 134
+        }
+      },
+      "loser": {
+        "playerId": "585248",
+        "tag": "magnumgunn3r",
+        "history": {
+          "sourcePlayerIds": [
+            "585248",
+            "1735742"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "585248",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793630306
+            },
+            {
+              "playerId": "1735742",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629628
+            }
+          ]
+        },
+        "rating": 1572.1232846438522,
+        "record": {
+          "wins": 174,
+          "losses": 198,
+          "total": 372
+        }
+      },
+      "score": {
+        "winner": 2,
+        "loser": 1
+      },
+      "probability": 0.27913822314722386,
+      "h2h": {
+        "wins": 0,
+        "losses": 2,
+        "total": 2
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 40930,
+        "cachedGameSetsBefore": 7338,
+        "winnerOpponents": 118,
+        "loserOpponents": 246
+      },
+      "botPrediction": {
+        "probability": 0.2688759275620818,
+        "h2h": {
+          "wins": 0,
+          "total": 2
+        },
+        "commonOpponents": {
+          "total": 22,
+          "better": 2,
+          "worse": 8
+        },
+        "seeding": {
+          "sharedBrackets": 9,
+          "ratio": 0.7271145610574199,
+          "seededSets": 504
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 2,
+            "share": 0.06569885520997516,
+            "chance": 0.2545606861391769
+          },
+          {
+            "key": "common",
+            "n": 22,
+            "share": 0.48707493725000833,
+            "chance": 0.28658204333781034
+          },
+          {
+            "key": "seeding",
+            "n": 9,
+            "share": 0.41538606609890866,
+            "chance": 0.32068617742728267
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.031840141441107944
+      }
+    },
+    {
+      "setId": "80441880",
+      "game": "Melee",
+      "eventId": 1226227,
+      "tournamentId": 714644,
+      "tournamentName": "Monday Night SmashBall @ Heart of The Game 82 ft. Ult, Melee, SF6",
+      "eventName": "Melee Singles",
+      "startAt": 1727733600,
+      "completedAt": 1727743585,
+      "winner": {
+        "playerId": "2308594",
+        "tag": "Plum",
+        "history": {
+          "sourcePlayerIds": [
+            "2308594"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2308594",
+              "totalPages": 9,
+              "pagesFetched": 9,
+              "fetchedAt": 1793630341
+            }
+          ]
+        },
+        "rating": 1353.232693563258,
+        "record": {
+          "wins": 42,
+          "losses": 155,
+          "total": 197
+        }
+      },
+      "loser": {
+        "playerId": "11847",
+        "tag": "HotSauce",
+        "history": {
+          "sourcePlayerIds": [
+            "11847"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "11847",
+              "totalPages": 9,
+              "pagesFetched": 9,
+              "fetchedAt": 1793630490
+            }
+          ]
+        },
+        "rating": 1517.4821489287274,
+        "record": {
+          "wins": 92,
+          "losses": 110,
+          "total": 202
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 1
+      },
+      "probability": 0.2797915406748519,
+      "h2h": {
+        "wins": 0,
+        "losses": 4,
+        "total": 4
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 63888,
+        "cachedGameSetsBefore": 12481,
+        "winnerOpponents": 101,
+        "loserOpponents": 150
+      },
+      "botPrediction": {
+        "probability": 0.1465470572221299,
+        "h2h": {
+          "wins": 0,
+          "total": 4
+        },
+        "commonOpponents": {
+          "total": 30,
+          "better": 0,
+          "worse": 13
+        },
+        "seeding": {
+          "sharedBrackets": 17,
+          "ratio": 0.5487367534615466,
+          "seededSets": 395
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 4,
+            "share": 0.02891749478429059,
+            "chance": 0.2663234129264462
+          },
+          {
+            "key": "common",
+            "n": 30,
+            "share": 0.43875235029562626,
+            "chance": 0.08696506879158435
+          },
+          {
+            "key": "seeding",
+            "n": 17,
+            "share": 0.5068960222388841,
+            "chance": 0.2709411221385728
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.025434132681198884
+      }
+    },
+    {
+      "setId": "79185979",
+      "game": "Melee",
+      "eventId": 1205510,
+      "tournamentId": 704021,
+      "tournamentName": "Monday Night SmashBall @ Heart of The Game 78 ft. Ult, Melee, SF6",
+      "eventName": "Melee Singles",
+      "startAt": 1725314400,
+      "completedAt": 1725322851,
+      "winner": {
+        "playerId": "2161187",
+        "tag": "BigRigBlues",
+        "history": {
+          "sourcePlayerIds": [
+            "2161187"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2161187",
+              "totalPages": 2,
+              "pagesFetched": 2,
+              "fetchedAt": 1793631280
+            }
+          ]
+        },
+        "rating": 1309.01251855851,
+        "record": {
+          "wins": 8,
+          "losses": 29,
+          "total": 37
+        }
+      },
+      "loser": {
+        "playerId": "4295915",
+        "tag": "Player8",
+        "history": {
+          "sourcePlayerIds": [
+            "4295915"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "4295915",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629830
+            }
+          ]
+        },
+        "rating": 1471.0608894656398,
+        "record": {
+          "wins": 0,
+          "losses": 2,
+          "total": 2
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 0
+      },
+      "probability": 0.28235185221271103,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 62333,
+        "cachedGameSetsBefore": 12052,
+        "winnerOpponents": 29,
+        "loserOpponents": 2
+      },
+      "botPrediction": {
+        "probability": 0.7603183838270959,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 1,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 6,
+          "seededSets": 39
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 1,
+            "share": 0.0597319263712883,
+            "chance": 0.4591786112801248
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.7679650288194835,
+            "chance": 0.7847658618442851
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.1723030448092282
+      }
+    },
+    {
+      "setId": "82768661",
+      "game": "Melee",
+      "eventId": 1264730,
+      "tournamentId": 733653,
+      "tournamentName": "Monday Night SmashBall @ Heart of The Game 90 ft. Ult, Melee,SF6",
+      "eventName": "Melee Singles",
+      "startAt": 1732575600,
+      "completedAt": 1732587988,
+      "winner": {
+        "playerId": "216922",
+        "tag": "Shrek 2 on VHS",
+        "history": {
+          "sourcePlayerIds": [
+            "216922"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "216922",
+              "totalPages": 13,
+              "pagesFetched": 13,
+              "fetchedAt": 1793630150
+            }
+          ]
+        },
+        "rating": 1572.2447461638326,
+        "record": {
+          "wins": 157,
+          "losses": 142,
+          "total": 299
+        }
+      },
+      "loser": {
+        "playerId": "13995",
+        "tag": "Skitter",
+        "history": {
+          "sourcePlayerIds": [
+            "13995"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "13995",
+              "totalPages": 24,
+              "pagesFetched": 24,
+              "fetchedAt": 1793630093
+            }
+          ]
+        },
+        "rating": 1720.8875465186284,
+        "record": {
+          "wins": 264,
+          "losses": 255,
+          "total": 519
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 1
+      },
+      "probability": 0.29824757500121896,
+      "h2h": {
+        "wins": 6,
+        "losses": 8,
+        "total": 14
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 66397,
+        "cachedGameSetsBefore": 13223,
+        "winnerOpponents": 157,
+        "loserOpponents": 300
+      },
+      "botPrediction": {
+        "probability": 0.3516059240532506,
+        "h2h": {
+          "wins": 6,
+          "total": 14
+        },
+        "commonOpponents": {
+          "total": 72,
+          "better": 11,
+          "worse": 16
+        },
+        "seeding": {
+          "sharedBrackets": 44,
+          "ratio": 0.7473158521948324,
+          "seededSets": 804
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 14,
+            "share": 0.18238628146413347,
+            "chance": 0.40948097844317854
+          },
+          {
+            "key": "common",
+            "n": 72,
+            "share": 0.6086946667408408,
+            "chance": 0.3575485735951359
+          },
+          {
+            "key": "seeding",
+            "n": 44,
+            "share": 0.19928349395064213,
+            "chance": 0.3145907477094939
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.0096355578443836
+      }
+    },
+    {
+      "setId": "73728176",
+      "game": "Melee",
+      "eventId": 1124841,
+      "tournamentId": 662099,
+      "tournamentName": "Monday Night Smashball @ Heart of The Game 58",
+      "eventName": "Melee Singles",
+      "startAt": 1713823200,
+      "completedAt": 1713833828,
+      "winner": {
+        "playerId": "2308594",
+        "tag": "Plum",
+        "history": {
+          "sourcePlayerIds": [
+            "2308594"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2308594",
+              "totalPages": 9,
+              "pagesFetched": 9,
+              "fetchedAt": 1793630341
+            }
+          ]
+        },
+        "rating": 1276.267184785167,
+        "record": {
+          "wins": 35,
+          "losses": 146,
+          "total": 181
+        }
+      },
+      "loser": {
+        "playerId": "1176894",
+        "tag": "Samatron",
+        "history": {
+          "sourcePlayerIds": [
+            "1176894",
+            "3320911"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1176894",
+              "totalPages": 13,
+              "pagesFetched": 13,
+              "fetchedAt": 1793579171
+            },
+            {
+              "playerId": "3320911",
+              "totalPages": 0,
+              "pagesFetched": 1,
+              "fetchedAt": 1793579172
+            }
+          ]
+        },
+        "rating": 1423.9605246625547,
+        "record": {
+          "wins": 19,
+          "losses": 26,
+          "total": 45
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 1
+      },
+      "probability": 0.2993927490659188,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 57621,
+        "cachedGameSetsBefore": 11048,
+        "winnerOpponents": 90,
+        "loserOpponents": 17
+      },
+      "botPrediction": {
+        "probability": 0.42508984420080703,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 8,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 1.75,
+          "seededSets": 226
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 8,
+            "share": 0.3744958042021846,
+            "chance": 0.42656898823777545
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.5300258201983953,
+            "chance": 0.4464386986699967
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.09547837559942025
+      }
+    },
+    {
+      "setId": "87312973",
+      "game": "Melee",
+      "eventId": 1343792,
+      "tournamentId": 772391,
+      "tournamentName": "Monday Night SmashBall 108 + Melee Monthly @ Heart Of The Game",
+      "eventName": "Melee Singles",
+      "startAt": 1743460200,
+      "completedAt": 1743466886,
+      "winner": {
+        "playerId": "13995",
+        "tag": "Skitter",
+        "history": {
+          "sourcePlayerIds": [
+            "13995"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "13995",
+              "totalPages": 24,
+              "pagesFetched": 24,
+              "fetchedAt": 1793630093
+            }
+          ]
+        },
+        "rating": 1602.6284340892828,
+        "record": {
+          "wins": 291,
+          "losses": 273,
+          "total": 564
+        }
+      },
+      "loser": {
+        "playerId": "180890",
+        "tag": "Legion",
+        "history": {
+          "sourcePlayerIds": [
+            "180890"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "180890",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793630419
+            }
+          ]
+        },
+        "rating": 1749.3571864947655,
+        "record": {
+          "wins": 208,
+          "losses": 125,
+          "total": 333
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 2
+      },
+      "probability": 0.30055874256969467,
+      "h2h": {
+        "wins": 0,
+        "losses": 1,
+        "total": 1
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 71199,
+        "cachedGameSetsBefore": 14257,
+        "winnerOpponents": 318,
+        "loserOpponents": 218
+      },
+      "botPrediction": {
+        "probability": 0.1388348942729255,
+        "h2h": {
+          "wins": 0,
+          "total": 1
+        },
+        "commonOpponents": {
+          "total": 60,
+          "better": 1,
+          "worse": 37
+        },
+        "seeding": {
+          "sharedBrackets": 25,
+          "ratio": 0.35116368133939047,
+          "seededSets": 896
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 1,
+            "share": 0.004747999806207345,
+            "chance": 0.3832347066007963
+          },
+          {
+            "key": "common",
+            "n": 60,
+            "share": 0.5819282248506268,
+            "chance": 0.10283194612684124
+          },
+          {
+            "key": "seeding",
+            "n": 25,
+            "share": 0.3989348583113039,
+            "chance": 0.23486820063887015
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.01438891703186201
+      }
+    },
+    {
+      "setId": "58609873",
+      "game": "Melee",
+      "eventId": 883390,
+      "tournamentId": 534246,
+      "tournamentName": "Monday Night SmashBall @ Heart of The Game #9",
+      "eventName": "Melee Singles",
+      "startAt": 1679932800,
+      "completedAt": 1679958599,
+      "winner": {
+        "playerId": "13995",
+        "tag": "Skitter",
+        "history": {
+          "sourcePlayerIds": [
+            "13995"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "13995",
+              "totalPages": 24,
+              "pagesFetched": 24,
+              "fetchedAt": 1793630093
+            }
+          ]
+        },
+        "rating": 1422.0583049070424,
+        "record": {
+          "wins": 45,
+          "losses": 77,
+          "total": 122
+        }
+      },
+      "loser": {
+        "playerId": "585248",
+        "tag": "magnumgunn3r",
+        "history": {
+          "sourcePlayerIds": [
+            "585248",
+            "1735742"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "585248",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793630306
+            },
+            {
+              "playerId": "1735742",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629628
+            }
+          ]
+        },
+        "rating": 1567.336624723274,
+        "record": {
+          "wins": 167,
+          "losses": 193,
+          "total": 360
+        }
+      },
+      "score": {
+        "winner": 2,
+        "loser": 0
+      },
+      "probability": 0.3023168893259545,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 39336,
+        "cachedGameSetsBefore": 7119,
+        "winnerOpponents": 117,
+        "loserOpponents": 242
+      },
+      "botPrediction": {
+        "probability": 0.3136193274831293,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 15,
+          "better": 1,
+          "worse": 6
+        },
+        "seeding": {
+          "sharedBrackets": 4,
+          "ratio": 0.7950608788528503,
+          "seededSets": 482
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 15,
+            "share": 0.32377125488297576,
+            "chance": 0.2802014239235284
+          },
+          {
+            "key": "seeding",
+            "n": 4,
+            "share": 0.6426021986260145,
+            "chance": 0.35460322650683085
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.033626546491009664
+      }
+    },
+    {
+      "setId": "98910315",
+      "game": "Melee",
+      "eventId": 1286643,
+      "tournamentId": 744603,
+      "tournamentName": "Monday Night SmashBall @ Heart Of The Game 96",
+      "eventName": "Melee Singles",
+      "startAt": 1736204400,
+      "completedAt": 1770070352,
+      "winner": {
+        "playerId": "2454881",
+        "tag": "Squeegee",
+        "history": {
+          "sourcePlayerIds": [
+            "2454881"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2454881",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793630227
+            }
+          ]
+        },
+        "rating": 1459.071622505652,
+        "record": {
+          "wins": 156,
+          "losses": 174,
+          "total": 330
+        }
+      },
+      "loser": {
+        "playerId": "216922",
+        "tag": "Shrek 2 on VHS",
+        "history": {
+          "sourcePlayerIds": [
+            "216922"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "216922",
+              "totalPages": 13,
+              "pagesFetched": 13,
+              "fetchedAt": 1793630150
+            }
+          ]
+        },
+        "rating": 1598.1455295294602,
+        "record": {
+          "wins": 228,
+          "losses": 196,
+          "total": 424
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 1
+      },
+      "probability": 0.3099027988165167,
+      "h2h": {
+        "wins": 2,
+        "losses": 9,
+        "total": 11
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 81531,
+        "cachedGameSetsBefore": 16409,
+        "winnerOpponents": 178,
+        "loserOpponents": 213
+      },
+      "botPrediction": {
+        "probability": 0.3308599753650095,
+        "h2h": {
+          "wins": 2,
+          "total": 11
+        },
+        "commonOpponents": {
+          "total": 91,
+          "better": 11,
+          "worse": 26
+        },
+        "seeding": {
+          "sharedBrackets": 32,
+          "ratio": 0.8441054505207493,
+          "seededSets": 743
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 11,
+            "share": 0.10048704338901078,
+            "chance": 0.27711742887176805
+          },
+          {
+            "key": "common",
+            "n": 91,
+            "share": 0.6894064073043579,
+            "chance": 0.3188365716737286
+          },
+          {
+            "key": "seeding",
+            "n": 32,
+            "share": 0.19850887222363975,
+            "chance": 0.449987003244882
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.01159767708299176
+      }
+    },
+    {
+      "setId": "64727611",
+      "game": "Melee",
+      "eventId": 976892,
+      "tournamentId": 585865,
+      "tournamentName": "Monday Night Smashball @ Heart of The Game 30",
+      "eventName": "Melee Singles",
+      "startAt": 1693864800,
+      "completedAt": 1693870854,
+      "winner": {
+        "playerId": "519266",
+        "tag": "ayeGiohh",
+        "history": {
+          "sourcePlayerIds": [
+            "519266"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "519266",
+              "totalPages": 34,
+              "pagesFetched": 34,
+              "fetchedAt": 1793631477
+            }
+          ]
+        },
+        "rating": 1632.2155895496442,
+        "record": {
+          "wins": 255,
+          "losses": 162,
+          "total": 417
+        }
+      },
+      "loser": {
+        "playerId": "180890",
+        "tag": "Legion",
+        "history": {
+          "sourcePlayerIds": [
+            "180890"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "180890",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793630419
+            }
+          ]
+        },
+        "rating": 1767.1788871521835,
+        "record": {
+          "wins": 156,
+          "losses": 97,
+          "total": 253
+        }
+      },
+      "score": {
+        "winner": 2,
+        "loser": 1
+      },
+      "probability": 0.3149859762035578,
+      "h2h": {
+        "wins": 1,
+        "losses": 0,
+        "total": 1
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 46404,
+        "cachedGameSetsBefore": 8640,
+        "winnerOpponents": 202,
+        "loserOpponents": 183
+      },
+      "botPrediction": {
+        "probability": 0.27978421216411886,
+        "h2h": {
+          "wins": 1,
+          "total": 1
+        },
+        "commonOpponents": {
+          "total": 39,
+          "better": 4,
+          "worse": 21
+        },
+        "seeding": {
+          "sharedBrackets": 10,
+          "ratio": 0.653736163525606,
+          "seededSets": 669
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 1,
+            "share": 0.022710472124195042,
+            "chance": 0.7018668411706233
+          },
+          {
+            "key": "common",
+            "n": 39,
+            "share": 0.6145710430120029,
+            "chance": 0.228608535197619
+          },
+          {
+            "key": "seeding",
+            "n": 10,
+            "share": 0.34655627359325913,
+            "chance": 0.35394756062489763
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.016162211270542924
+      }
+    },
+    {
+      "setId": "82768663",
+      "game": "Melee",
+      "eventId": 1264730,
+      "tournamentId": 733653,
+      "tournamentName": "Monday Night SmashBall @ Heart of The Game 90 ft. Ult, Melee,SF6",
+      "eventName": "Melee Singles",
+      "startAt": 1732575600,
+      "completedAt": 1732591506,
+      "winner": {
+        "playerId": "216922",
+        "tag": "Shrek 2 on VHS",
+        "history": {
+          "sourcePlayerIds": [
+            "216922"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "216922",
+              "totalPages": 13,
+              "pagesFetched": 13,
+              "fetchedAt": 1793630150
+            }
+          ]
+        },
+        "rating": 1583.5983622936528,
+        "record": {
+          "wins": 158,
+          "losses": 143,
+          "total": 301
+        }
+      },
+      "loser": {
+        "playerId": "13995",
+        "tag": "Skitter",
+        "history": {
+          "sourcePlayerIds": [
+            "13995"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "13995",
+              "totalPages": 24,
+              "pagesFetched": 24,
+              "fetchedAt": 1793630093
+            }
+          ]
+        },
+        "rating": 1715.6736292168107,
+        "record": {
+          "wins": 266,
+          "losses": 256,
+          "total": 522
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 1
+      },
+      "probability": 0.3185840993373566,
+      "h2h": {
+        "wins": 7,
+        "losses": 9,
+        "total": 16
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 66405,
+        "cachedGameSetsBefore": 13227,
+        "winnerOpponents": 157,
+        "loserOpponents": 300
+      },
+      "botPrediction": {
+        "probability": 0.3571748979864591,
+        "h2h": {
+          "wins": 7,
+          "total": 16
+        },
+        "commonOpponents": {
+          "total": 72,
+          "better": 11,
+          "worse": 16
+        },
+        "seeding": {
+          "sharedBrackets": 44,
+          "ratio": 0.7473158521948324,
+          "seededSets": 807
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 16,
+            "share": 0.21426258590813854,
+            "chance": 0.42400108042787443
+          },
+          {
+            "key": "common",
+            "n": 72,
+            "share": 0.5854362407899888,
+            "chance": 0.3567785284726962
+          },
+          {
+            "key": "seeding",
+            "n": 44,
+            "share": 0.19106159983157153,
+            "chance": 0.31668591225455744
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.009239573470301068
+      }
+    },
+    {
+      "setId": "79448289",
+      "game": "Melee",
+      "eventId": 1178256,
+      "tournamentId": 690294,
+      "tournamentName": "Monday Night SmashBall @ Heart of The Game 72 ft Ult&Melee",
+      "eventName": "Melee Singles",
+      "startAt": 1721642400,
+      "completedAt": 1725754638,
+      "winner": {
+        "playerId": "479991",
+        "tag": "True",
+        "history": {
+          "sourcePlayerIds": [
+            "479991"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "479991",
+              "totalPages": 8,
+              "pagesFetched": 8,
+              "fetchedAt": 1793630451
+            }
+          ]
+        },
+        "rating": 1515.3378675760232,
+        "record": {
+          "wins": 80,
+          "losses": 112,
+          "total": 192
+        }
+      },
+      "loser": {
+        "playerId": "585248",
+        "tag": "magnumgunn3r",
+        "history": {
+          "sourcePlayerIds": [
+            "585248",
+            "1735742"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "585248",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793630306
+            },
+            {
+              "playerId": "1735742",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629628
+            }
+          ]
+        },
+        "rating": 1638.8992048899622,
+        "record": {
+          "wins": 268,
+          "losses": 261,
+          "total": 529
+        }
+      },
+      "score": {
+        "winner": 2,
+        "loser": 1
+      },
+      "probability": 0.3293169006096765,
+      "h2h": {
+        "wins": 1,
+        "losses": 8,
+        "total": 9
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 62593,
+        "cachedGameSetsBefore": 12112,
+        "winnerOpponents": 142,
+        "loserOpponents": 306
+      },
+      "botPrediction": {
+        "probability": 0.37083250736244866,
+        "h2h": {
+          "wins": 1,
+          "total": 9
+        },
+        "commonOpponents": {
+          "total": 37,
+          "better": 10,
+          "worse": 8
+        },
+        "seeding": {
+          "sharedBrackets": 22,
+          "ratio": 0.7121594693274176,
+          "seededSets": 712
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 9,
+            "share": 0.16389131829705125,
+            "chance": 0.2019754345880183
+          },
+          {
+            "key": "common",
+            "n": 37,
+            "share": 0.5598773349380547,
+            "chance": 0.46291400349753037
+          },
+          {
+            "key": "seeding",
+            "n": 22,
+            "share": 0.2539276336593628,
+            "chance": 0.36788725654172444
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.022303713105531236
+      }
+    },
+    {
+      "setId": "60689474",
+      "game": "Melee",
+      "eventId": 915478,
+      "tournamentId": 551789,
+      "tournamentName": "Monday Night Smashball @ Heart of the Game #17: Me When It's Corey's Birthday",
+      "eventName": "Melee Singles",
+      "startAt": 1684792800,
+      "completedAt": 1684797250,
+      "winner": {
+        "playerId": "585248",
+        "tag": "magnumgunn3r",
+        "history": {
+          "sourcePlayerIds": [
+            "585248",
+            "1735742"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "585248",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793630306
+            },
+            {
+              "playerId": "1735742",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629628
+            }
+          ]
+        },
+        "rating": 1529.320406872234,
+        "record": {
+          "wins": 181,
+          "losses": 205,
+          "total": 386
+        }
+      },
+      "loser": {
+        "playerId": "26934",
+        "tag": "Clay",
+        "history": {
+          "sourcePlayerIds": [
+            "26934"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "26934",
+              "totalPages": 24,
+              "pagesFetched": 24,
+              "fetchedAt": 1793631252
+            }
+          ]
+        },
+        "rating": 1649.9062159975506,
+        "record": {
+          "wins": 246,
+          "losses": 211,
+          "total": 457
+        }
+      },
+      "score": {
+        "winner": 2,
+        "loser": 1
+      },
+      "probability": 0.333111029147647,
+      "h2h": {
+        "wins": 5,
+        "losses": 4,
+        "total": 9
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 42182,
+        "cachedGameSetsBefore": 7616,
+        "winnerOpponents": 249,
+        "loserOpponents": 264
+      },
+      "botPrediction": {
+        "probability": 0.29205952568314975,
+        "h2h": {
+          "wins": 5,
+          "total": 9
+        },
+        "commonOpponents": {
+          "total": 52,
+          "better": 3,
+          "worse": 25
+        },
+        "seeding": {
+          "sharedBrackets": 27,
+          "ratio": 0.733909019936328,
+          "seededSets": 834
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 9,
+            "share": 0.15276443320322364,
+            "chance": 0.5991203260550966
+          },
+          {
+            "key": "common",
+            "n": 52,
+            "share": 0.6280614222787572,
+            "chance": 0.23087036077836798
+          },
+          {
+            "key": "seeding",
+            "n": 27,
+            "share": 0.20556343607211477,
+            "chance": 0.2878859519378585
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.013610708445904424
+      }
+    },
+    {
+      "setId": "94496494",
+      "game": "Melee",
+      "eventId": 1467885,
+      "tournamentId": 833295,
+      "tournamentName": "Monday Night SmashBall 134 @ Heart Of The Game",
+      "eventName": "Melee",
+      "startAt": 1759185000,
+      "completedAt": 1759188237,
+      "winner": {
+        "playerId": "2308594",
+        "tag": "Plum",
+        "history": {
+          "sourcePlayerIds": [
+            "2308594"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2308594",
+              "totalPages": 9,
+              "pagesFetched": 9,
+              "fetchedAt": 1793630341
+            }
+          ]
+        },
+        "rating": 1330.5081276314972,
+        "record": {
+          "wins": 53,
+          "losses": 185,
+          "total": 238
+        }
+      },
+      "loser": {
+        "playerId": "2066733",
+        "tag": "Themail",
+        "history": {
+          "sourcePlayerIds": [
+            "2066733"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2066733",
+              "totalPages": 8,
+              "pagesFetched": 8,
+              "fetchedAt": 1793633414
+            }
+          ]
+        },
+        "rating": 1443.440978682553,
+        "record": {
+          "wins": 0,
+          "losses": 4,
+          "total": 4
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 1
+      },
+      "probability": 0.3429684116613485,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 77502,
+        "cachedGameSetsBefore": 15736,
+        "winnerOpponents": 112,
+        "loserOpponents": 4
+      },
+      "botPrediction": {
+        "probability": 0.466623415560254,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 4,
+          "better": 1,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 2,
+          "ratio": 1.2446978509612445,
+          "seededSets": 242
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 4,
+            "share": 0.1811460978995803,
+            "chance": 0.45076200829722224
+          },
+          {
+            "key": "seeding",
+            "n": 2,
+            "share": 0.7247776681875016,
+            "chance": 0.481074442212274
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.09407623391291822
+      }
+    },
+    {
+      "setId": "60227956",
+      "game": "Melee",
+      "eventId": 908094,
+      "tournamentId": 547689,
+      "tournamentName": "Monday Night Smash Ball @ heart of The Game #15",
+      "eventName": "Melee Singles",
+      "startAt": 1683583260,
+      "completedAt": 1683586699,
+      "winner": {
+        "playerId": "1446066",
+        "tag": "Rek",
+        "history": {
+          "sourcePlayerIds": [
+            "1446066"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1446066",
+              "totalPages": 6,
+              "pagesFetched": 6,
+              "fetchedAt": 1793631576
+            }
+          ]
+        },
+        "rating": 1421.459914894539,
+        "record": {
+          "wins": 23,
+          "losses": 36,
+          "total": 59
+        }
+      },
+      "loser": {
+        "playerId": "585248",
+        "tag": "magnumgunn3r",
+        "history": {
+          "sourcePlayerIds": [
+            "585248",
+            "1735742"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "585248",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793630306
+            },
+            {
+              "playerId": "1735742",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629628
+            }
+          ]
+        },
+        "rating": 1532.7819377186852,
+        "record": {
+          "wins": 178,
+          "losses": 203,
+          "total": 381
+        }
+      },
+      "score": {
+        "winner": 2,
+        "loser": 1
+      },
+      "probability": 0.3450609577027836,
+      "h2h": {
+        "wins": 0,
+        "losses": 2,
+        "total": 2
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 41717,
+        "cachedGameSetsBefore": 7520,
+        "winnerOpponents": 49,
+        "loserOpponents": 248
+      },
+      "botPrediction": {
+        "probability": 0.14508803989890856,
+        "h2h": {
+          "wins": 0,
+          "total": 2
+        },
+        "commonOpponents": {
+          "total": 15,
+          "better": 0,
+          "worse": 9
+        },
+        "seeding": {
+          "sharedBrackets": 8,
+          "ratio": 0.5282884813441298,
+          "seededSets": 438
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 2,
+            "share": 0.06876480650407044,
+            "chance": 0.2153187255578793
+          },
+          {
+            "key": "common",
+            "n": 15,
+            "share": 0.45331959495521,
+            "chance": 0.11065201905555029
+          },
+          {
+            "key": "seeding",
+            "n": 8,
+            "share": 0.4400168872151385,
+            "chance": 0.27578945182340203
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.03789871132558108
+      }
+    },
+    {
+      "setId": "93088581",
+      "game": "Melee",
+      "eventId": 1442165,
+      "tournamentId": 820517,
+      "tournamentName": "Monday Night SmashBall 129 @ Heart Of The Game",
+      "eventName": "Melee",
+      "startAt": 1756161000,
+      "completedAt": 1756164717,
+      "winner": {
+        "playerId": "2161187",
+        "tag": "BigRigBlues",
+        "history": {
+          "sourcePlayerIds": [
+            "2161187"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2161187",
+              "totalPages": 2,
+              "pagesFetched": 2,
+              "fetchedAt": 1793631280
+            }
+          ]
+        },
+        "rating": 1288.596065861965,
+        "record": {
+          "wins": 11,
+          "losses": 41,
+          "total": 52
+        }
+      },
+      "loser": {
+        "playerId": "280213",
+        "tag": "GeminiWolf",
+        "history": {
+          "sourcePlayerIds": [
+            "280213"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "280213",
+              "totalPages": 2,
+              "pagesFetched": 2,
+              "fetchedAt": 1793632316
+            }
+          ]
+        },
+        "rating": 1399.0426803369246,
+        "record": {
+          "wins": 0,
+          "losses": 7,
+          "total": 7
+        }
+      },
+      "score": {
+        "winner": 2,
+        "loser": 0
+      },
+      "probability": 0.34620068614283467,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 75959,
+        "cachedGameSetsBefore": 15370,
+        "winnerOpponents": 35,
+        "loserOpponents": 7
+      },
+      "botPrediction": {
+        "probability": 0.5560693225406246,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 0,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 1.2727272727272727,
+          "seededSets": 59
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.8725550905259587,
+            "chance": 0.5560693225406246
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.12744490947404136
+      }
+    },
+    {
+      "setId": "82768676",
+      "game": "Melee",
+      "eventId": 1264730,
+      "tournamentId": 733653,
+      "tournamentName": "Monday Night SmashBall @ Heart of The Game 90 ft. Ult, Melee,SF6",
+      "eventName": "Melee Singles",
+      "startAt": 1732575600,
+      "completedAt": 1732589600,
+      "winner": {
+        "playerId": "704402",
+        "tag": "Swoggles",
+        "history": {
+          "sourcePlayerIds": [
+            "704402"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "704402",
+              "totalPages": 18,
+              "pagesFetched": 18,
+              "fetchedAt": 1793631676
+            }
+          ]
+        },
+        "rating": 1427.7858467274675,
+        "record": {
+          "wins": 166,
+          "losses": 283,
+          "total": 449
+        }
+      },
+      "loser": {
+        "playerId": "2454881",
+        "tag": "Squeegee",
+        "history": {
+          "sourcePlayerIds": [
+            "2454881"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2454881",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793630227
+            }
+          ]
+        },
+        "rating": 1536.5426680317169,
+        "record": {
+          "wins": 96,
+          "losses": 107,
+          "total": 203
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 1
+      },
+      "probability": 0.34840568522116977,
+      "h2h": {
+        "wins": 2,
+        "losses": 4,
+        "total": 6
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 66400,
+        "cachedGameSetsBefore": 13224,
+        "winnerOpponents": 386,
+        "loserOpponents": 108
+      },
+      "botPrediction": {
+        "probability": 0.29866935459349925,
+        "h2h": {
+          "wins": 2,
+          "total": 6
+        },
+        "commonOpponents": {
+          "total": 23,
+          "better": 0,
+          "worse": 8
+        },
+        "seeding": {
+          "sharedBrackets": 10,
+          "ratio": 0.47812096790769926,
+          "seededSets": 646
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 6,
+            "share": 0.12996812904170668,
+            "chance": 0.3129102257254868
+          },
+          {
+            "key": "common",
+            "n": 23,
+            "share": 0.23869395623867734,
+            "chance": 0.22692871064279124
+          },
+          {
+            "key": "seeding",
+            "n": 10,
+            "share": 0.6147696418306495,
+            "chance": 0.35407349449903025
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.016568272888966413
+      }
+    },
+    {
+      "setId": "64727613",
+      "game": "Melee",
+      "eventId": 976892,
+      "tournamentId": 585865,
+      "tournamentName": "Monday Night Smashball @ Heart of The Game 30",
+      "eventName": "Melee Singles",
+      "startAt": 1693864800,
+      "completedAt": 1693874433,
+      "winner": {
+        "playerId": "519266",
+        "tag": "ayeGiohh",
+        "history": {
+          "sourcePlayerIds": [
+            "519266"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "519266",
+              "totalPages": 34,
+              "pagesFetched": 34,
+              "fetchedAt": 1793631477
+            }
+          ]
+        },
+        "rating": 1654.1360383111303,
+        "record": {
+          "wins": 256,
+          "losses": 162,
+          "total": 418
+        }
+      },
+      "loser": {
+        "playerId": "23728",
+        "tag": "LordTet",
+        "history": {
+          "sourcePlayerIds": [
+            "23728"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "23728",
+              "totalPages": 26,
+              "pagesFetched": 26,
+              "fetchedAt": 1793631958
+            }
+          ]
+        },
+        "rating": 1761.5827878717098,
+        "record": {
+          "wins": 164,
+          "losses": 81,
+          "total": 245
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 0
+      },
+      "probability": 0.35011967417426676,
+      "h2h": {
+        "wins": 4,
+        "losses": 3,
+        "total": 7
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 46427,
+        "cachedGameSetsBefore": 8646,
+        "winnerOpponents": 202,
+        "loserOpponents": 141
+      },
+      "botPrediction": {
+        "probability": 0.3994690403392465,
+        "h2h": {
+          "wins": 4,
+          "total": 7
+        },
+        "commonOpponents": {
+          "total": 49,
+          "better": 7,
+          "worse": 18
+        },
+        "seeding": {
+          "sharedBrackets": 17,
+          "ratio": 0.8286015686020424,
+          "seededSets": 656
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 7,
+            "share": 0.06993474387459162,
+            "chance": 0.707142729462546
+          },
+          {
+            "key": "common",
+            "n": 49,
+            "share": 0.7437543115008732,
+            "chance": 0.36763436684762113
+          },
+          {
+            "key": "seeding",
+            "n": 17,
+            "share": 0.17530152455780978,
+            "chance": 0.40007774510812166
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.011009420066725468
+      }
+    },
+    {
+      "setId": "94496535",
+      "game": "Melee",
+      "eventId": 1467885,
+      "tournamentId": 833295,
+      "tournamentName": "Monday Night SmashBall 134 @ Heart Of The Game",
+      "eventName": "Melee",
+      "startAt": 1759185000,
+      "completedAt": 1759196952,
+      "winner": {
+        "playerId": "13995",
+        "tag": "Skitter",
+        "history": {
+          "sourcePlayerIds": [
+            "13995"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "13995",
+              "totalPages": 24,
+              "pagesFetched": 24,
+              "fetchedAt": 1793630093
+            }
+          ]
+        },
+        "rating": 1562.0737738049988,
+        "record": {
+          "wins": 335,
+          "losses": 314,
+          "total": 649
+        }
+      },
+      "loser": {
+        "playerId": "4374455",
+        "tag": "Rakewell",
+        "history": {
+          "sourcePlayerIds": [
+            "4374455"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "4374455",
+              "totalPages": 10,
+              "pagesFetched": 10,
+              "fetchedAt": 1793632121
+            }
+          ]
+        },
+        "rating": 1666.800513165606,
+        "record": {
+          "wins": 109,
+          "losses": 70,
+          "total": 179
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 2
+      },
+      "probability": 0.3536906559150285,
+      "h2h": {
+        "wins": 1,
+        "losses": 2,
+        "total": 3
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 77541,
+        "cachedGameSetsBefore": 15760,
+        "winnerOpponents": 361,
+        "loserOpponents": 123
+      },
+      "botPrediction": {
+        "probability": 0.3433278606594561,
+        "h2h": {
+          "wins": 1,
+          "total": 3
+        },
+        "commonOpponents": {
+          "total": 40,
+          "better": 6,
+          "worse": 12
+        },
+        "seeding": {
+          "sharedBrackets": 7,
+          "ratio": 0.8238074287089768,
+          "seededSets": 825
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 3,
+            "share": 0.08192359827929692,
+            "chance": 0.3670125269037973
+          },
+          {
+            "key": "common",
+            "n": 40,
+            "share": 0.5062390833371876,
+            "chance": 0.3387976248395223
+          },
+          {
+            "key": "seeding",
+            "n": 7,
+            "share": 0.39458571289742167,
+            "chance": 0.3729240706881888
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.017251605486093724
+      }
+    },
+    {
+      "setId": "88692249",
+      "game": "Melee",
+      "eventId": 1369686,
+      "tournamentId": 785058,
+      "tournamentName": "Monday Night SmashBall 113 + Melee Monthly @ Heart Of The Game",
+      "eventName": "Melee Singles",
+      "startAt": 1746484200,
+      "completedAt": 1746487812,
+      "winner": {
+        "playerId": "216922",
+        "tag": "Shrek 2 on VHS",
+        "history": {
+          "sourcePlayerIds": [
+            "216922"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "216922",
+              "totalPages": 13,
+              "pagesFetched": 13,
+              "fetchedAt": 1793630150
+            }
+          ]
+        },
+        "rating": 1508.1438632143113,
+        "record": {
+          "wins": 206,
+          "losses": 184,
+          "total": 390
+        }
+      },
+      "loser": {
+        "playerId": "26546",
+        "tag": "エイヴィ Avie",
+        "history": {
+          "sourcePlayerIds": [
+            "26546"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "26546",
+              "totalPages": 26,
+              "pagesFetched": 26,
+              "fetchedAt": 1793630615
+            }
+          ]
+        },
+        "rating": 1609.34939215577,
+        "record": {
+          "wins": 427,
+          "losses": 372,
+          "total": 799
+        }
+      },
+      "score": {
+        "winner": 2,
+        "loser": 0
+      },
+      "probability": 0.3583378056069776,
+      "h2h": {
+        "wins": 0,
+        "losses": 4,
+        "total": 4
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 72626,
+        "cachedGameSetsBefore": 14622,
+        "winnerOpponents": 204,
+        "loserOpponents": 512
+      },
+      "botPrediction": {
+        "probability": 0.22097811744479962,
+        "h2h": {
+          "wins": 0,
+          "total": 4
+        },
+        "commonOpponents": {
+          "total": 83,
+          "better": 9,
+          "worse": 31
+        },
+        "seeding": {
+          "sharedBrackets": 31,
+          "ratio": 0.5829242277304244,
+          "seededSets": 1185
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 4,
+            "share": 0.03856236716535797,
+            "chance": 0.19041351128730072
+          },
+          {
+            "key": "common",
+            "n": 83,
+            "share": 0.698089999799383,
+            "chance": 0.2301718185045005
+          },
+          {
+            "key": "seeding",
+            "n": 31,
+            "share": 0.25233579344732016,
+            "chance": 0.2522958848942255
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.01101183958793893
+      }
+    },
+    {
+      "setId": "93088554",
+      "game": "Melee",
+      "eventId": 1442165,
+      "tournamentId": 820517,
+      "tournamentName": "Monday Night SmashBall 129 @ Heart Of The Game",
+      "eventName": "Melee",
+      "startAt": 1756161000,
+      "completedAt": 1756164540,
+      "winner": {
+        "playerId": "2454881",
+        "tag": "Squeegee",
+        "history": {
+          "sourcePlayerIds": [
+            "2454881"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2454881",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793630227
+            }
+          ]
+        },
+        "rating": 1501.5423263337782,
+        "record": {
+          "wins": 130,
+          "losses": 146,
+          "total": 276
+        }
+      },
+      "loser": {
+        "playerId": "585248",
+        "tag": "magnumgunn3r",
+        "history": {
+          "sourcePlayerIds": [
+            "585248",
+            "1735742"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "585248",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793630306
+            },
+            {
+              "playerId": "1735742",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629628
+            }
+          ]
+        },
+        "rating": 1601.5728645020088,
+        "record": {
+          "wins": 292,
+          "losses": 276,
+          "total": 568
+        }
+      },
+      "score": {
+        "winner": 2,
+        "loser": 0
+      },
+      "probability": 0.35989450195750394,
+      "h2h": {
+        "wins": 0,
+        "losses": 9,
+        "total": 9
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 75956,
+        "cachedGameSetsBefore": 15369,
+        "winnerOpponents": 145,
+        "loserOpponents": 321
+      },
+      "botPrediction": {
+        "probability": 0.1971602051776064,
+        "h2h": {
+          "wins": 0,
+          "total": 9
+        },
+        "commonOpponents": {
+          "total": 48,
+          "better": 7,
+          "worse": 21
+        },
+        "seeding": {
+          "sharedBrackets": 14,
+          "ratio": 0.6999779211582656,
+          "seededSets": 835
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 9,
+            "share": 0.09478527352525756,
+            "chance": 0.14626229203109742
+          },
+          {
+            "key": "common",
+            "n": 48,
+            "share": 0.6487671373716203,
+            "chance": 0.20738535317205256
+          },
+          {
+            "key": "seeding",
+            "n": 14,
+            "share": 0.2385166340220278,
+            "chance": 0.288330578392138
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.017930955081094387
+      }
+    },
+    {
+      "setId": "60689508",
+      "game": "Melee",
+      "eventId": 915478,
+      "tournamentId": 551789,
+      "tournamentName": "Monday Night Smashball @ Heart of the Game #17: Me When It's Corey's Birthday",
+      "eventName": "Melee Singles",
+      "startAt": 1684792800,
+      "completedAt": 1684803453,
+      "winner": {
+        "playerId": "585248",
+        "tag": "magnumgunn3r",
+        "history": {
+          "sourcePlayerIds": [
+            "585248",
+            "1735742"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "585248",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793630306
+            },
+            {
+              "playerId": "1735742",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629628
+            }
+          ]
+        },
+        "rating": 1556.0236281080468,
+        "record": {
+          "wins": 183,
+          "losses": 206,
+          "total": 389
+        }
+      },
+      "loser": {
+        "playerId": "26934",
+        "tag": "Clay",
+        "history": {
+          "sourcePlayerIds": [
+            "26934"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "26934",
+              "totalPages": 24,
+              "pagesFetched": 24,
+              "fetchedAt": 1793631252
+            }
+          ]
+        },
+        "rating": 1655.9692843230057,
+        "record": {
+          "wins": 249,
+          "losses": 212,
+          "total": 461
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 2
+      },
+      "probability": 0.3600070732247789,
+      "h2h": {
+        "wins": 6,
+        "losses": 4,
+        "total": 10
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 42281,
+        "cachedGameSetsBefore": 7632,
+        "winnerOpponents": 249,
+        "loserOpponents": 264
+      },
+      "botPrediction": {
+        "probability": 0.29841706763041753,
+        "h2h": {
+          "wins": 6,
+          "total": 10
+        },
+        "commonOpponents": {
+          "total": 52,
+          "better": 3,
+          "worse": 25
+        },
+        "seeding": {
+          "sharedBrackets": 27,
+          "ratio": 0.7339090199363278,
+          "seededSets": 840
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 10,
+            "share": 0.17406739873420604,
+            "chance": 0.6469856579494876
+          },
+          {
+            "key": "common",
+            "n": 52,
+            "share": 0.6165295010497834,
+            "chance": 0.22389173447368704
+          },
+          {
+            "key": "seeding",
+            "n": 27,
+            "share": 0.19625828863525133,
+            "chance": 0.26541513565368896
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.013144811580759195
+      }
+    },
+    {
+      "setId": "79185982",
+      "game": "Melee",
+      "eventId": 1205510,
+      "tournamentId": 704021,
+      "tournamentName": "Monday Night SmashBall @ Heart of The Game 78 ft. Ult, Melee, SF6",
+      "eventName": "Melee Singles",
+      "startAt": 1725314400,
+      "completedAt": 1725325633,
+      "winner": {
+        "playerId": "13995",
+        "tag": "Skitter",
+        "history": {
+          "sourcePlayerIds": [
+            "13995"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "13995",
+              "totalPages": 24,
+              "pagesFetched": 24,
+              "fetchedAt": 1793630093
+            }
+          ]
+        },
+        "rating": 1556.2231277111428,
+        "record": {
+          "wins": 217,
+          "losses": 232,
+          "total": 449
+        }
+      },
+      "loser": {
+        "playerId": "585248",
+        "tag": "magnumgunn3r",
+        "history": {
+          "sourcePlayerIds": [
+            "585248",
+            "1735742"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "585248",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793630306
+            },
+            {
+              "playerId": "1735742",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629628
+            }
+          ]
+        },
+        "rating": 1650.1489742715187,
+        "record": {
+          "wins": 265,
+          "losses": 259,
+          "total": 524
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 2
+      },
+      "probability": 0.36802926334621655,
+      "h2h": {
+        "wins": 2,
+        "losses": 5,
+        "total": 7
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 62347,
+        "cachedGameSetsBefore": 12057,
+        "winnerOpponents": 280,
+        "loserOpponents": 306
+      },
+      "botPrediction": {
+        "probability": 0.3435352145309146,
+        "h2h": {
+          "wins": 2,
+          "total": 7
+        },
+        "commonOpponents": {
+          "total": 65,
+          "better": 9,
+          "worse": 15
+        },
+        "seeding": {
+          "sharedBrackets": 29,
+          "ratio": 0.9002146576753329,
+          "seededSets": 966
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 7,
+            "share": 0.10683585078929306,
+            "chance": 0.2975836957245162
+          },
+          {
+            "key": "common",
+            "n": 65,
+            "share": 0.6366737360483427,
+            "chance": 0.33016472907076677
+          },
+          {
+            "key": "seeding",
+            "n": 29,
+            "share": 0.24432565877874612,
+            "chance": 0.4385224294903923
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.012164754383618302
+      }
+    },
+    {
+      "setId": "81002986",
+      "game": "Melee",
+      "eventId": 1233894,
+      "tournamentId": 718379,
+      "tournamentName": "Monday Night SmashBall @ Heart of The Game 84 ft. Ult, Melee, SF6",
+      "eventName": "Melee Singles",
+      "startAt": 1728943200,
+      "completedAt": 1729018987,
+      "winner": {
+        "playerId": "13995",
+        "tag": "Skitter",
+        "history": {
+          "sourcePlayerIds": [
+            "13995"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "13995",
+              "totalPages": 24,
+              "pagesFetched": 24,
+              "fetchedAt": 1793630093
+            }
+          ]
+        },
+        "rating": 1590.9428198696232,
+        "record": {
+          "wins": 237,
+          "losses": 245,
+          "total": 482
+        }
+      },
+      "loser": {
+        "playerId": "585248",
+        "tag": "magnumgunn3r",
+        "history": {
+          "sourcePlayerIds": [
+            "585248",
+            "1735742"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "585248",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793630306
+            },
+            {
+              "playerId": "1735742",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629628
+            }
+          ]
+        },
+        "rating": 1681.4506073806297,
+        "record": {
+          "wins": 280,
+          "losses": 265,
+          "total": 545
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 2
+      },
+      "probability": 0.37261732989407037,
+      "h2h": {
+        "wins": 4,
+        "losses": 7,
+        "total": 11
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 64464,
+        "cachedGameSetsBefore": 12620,
+        "winnerOpponents": 288,
+        "loserOpponents": 310
+      },
+      "botPrediction": {
+        "probability": 0.36500873753971846,
+        "h2h": {
+          "wins": 4,
+          "total": 11
+        },
+        "commonOpponents": {
+          "total": 69,
+          "better": 10,
+          "worse": 17
+        },
+        "seeding": {
+          "sharedBrackets": 32,
+          "ratio": 0.9122949675784822,
+          "seededSets": 1016
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 11,
+            "share": 0.17040180314680575,
+            "chance": 0.3790900382813712
+          },
+          {
+            "key": "common",
+            "n": 69,
+            "share": 0.6152098888991274,
+            "chance": 0.33619176211682267
+          },
+          {
+            "key": "seeding",
+            "n": 32,
+            "share": 0.2038598592328643,
+            "chance": 0.46973950987334184
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.010528448721202465
+      }
+    },
+    {
+      "setId": "73728178",
+      "game": "Melee",
+      "eventId": 1124841,
+      "tournamentId": 662099,
+      "tournamentName": "Monday Night Smashball @ Heart of The Game 58",
+      "eventName": "Melee Singles",
+      "startAt": 1713823200,
+      "completedAt": 1713836218,
+      "winner": {
+        "playerId": "216922",
+        "tag": "Shrek 2 on VHS",
+        "history": {
+          "sourcePlayerIds": [
+            "216922"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "216922",
+              "totalPages": 13,
+              "pagesFetched": 13,
+              "fetchedAt": 1793630150
+            }
+          ]
+        },
+        "rating": 1552.3002265298126,
+        "record": {
+          "wins": 99,
+          "losses": 90,
+          "total": 189
+        }
+      },
+      "loser": {
+        "playerId": "585248",
+        "tag": "magnumgunn3r",
+        "history": {
+          "sourcePlayerIds": [
+            "585248",
+            "1735742"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "585248",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793630306
+            },
+            {
+              "playerId": "1735742",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629628
+            }
+          ]
+        },
+        "rating": 1642.6192966794652,
+        "record": {
+          "wins": 253,
+          "losses": 252,
+          "total": 505
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 2
+      },
+      "probability": 0.37287132373195986,
+      "h2h": {
+        "wins": 0,
+        "losses": 9,
+        "total": 9
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 57626,
+        "cachedGameSetsBefore": 11051,
+        "winnerOpponents": 101,
+        "loserOpponents": 296
+      },
+      "botPrediction": {
+        "probability": 0.2406119890443817,
+        "h2h": {
+          "wins": 0,
+          "total": 9
+        },
+        "commonOpponents": {
+          "total": 39,
+          "better": 5,
+          "worse": 15
+        },
+        "seeding": {
+          "sharedBrackets": 16,
+          "ratio": 0.6618091877689646,
+          "seededSets": 685
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 9,
+            "share": 0.17694846238920114,
+            "chance": 0.1085059327631803
+          },
+          {
+            "key": "common",
+            "n": 39,
+            "share": 0.6264346714414543,
+            "chance": 0.30168804090047086
+          },
+          {
+            "key": "seeding",
+            "n": 16,
+            "share": 0.17954833990891564,
+            "chance": 0.30486997395977156
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.01706852626042885
+      }
+    },
+    {
+      "setId": "79448291",
+      "game": "Melee",
+      "eventId": 1178256,
+      "tournamentId": 690294,
+      "tournamentName": "Monday Night SmashBall @ Heart of The Game 72 ft Ult&Melee",
+      "eventName": "Melee Singles",
+      "startAt": 1721642400,
+      "completedAt": 1725754658,
+      "winner": {
+        "playerId": "479991",
+        "tag": "True",
+        "history": {
+          "sourcePlayerIds": [
+            "479991"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "479991",
+              "totalPages": 8,
+              "pagesFetched": 8,
+              "fetchedAt": 1793630451
+            }
+          ]
+        },
+        "rating": 1536.7997267565136,
+        "record": {
+          "wins": 81,
+          "losses": 112,
+          "total": 193
+        }
+      },
+      "loser": {
+        "playerId": "13995",
+        "tag": "Skitter",
+        "history": {
+          "sourcePlayerIds": [
+            "13995"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "13995",
+              "totalPages": 24,
+              "pagesFetched": 24,
+              "fetchedAt": 1793630093
+            }
+          ]
+        },
+        "rating": 1626.3310842097028,
+        "record": {
+          "wins": 222,
+          "losses": 232,
+          "total": 454
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 1
+      },
+      "probability": 0.37393225895240173,
+      "h2h": {
+        "wins": 3,
+        "losses": 2,
+        "total": 5
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 62596,
+        "cachedGameSetsBefore": 12115,
+        "winnerOpponents": 142,
+        "loserOpponents": 281
+      },
+      "botPrediction": {
+        "probability": 0.4707274913380081,
+        "h2h": {
+          "wins": 3,
+          "total": 5
+        },
+        "commonOpponents": {
+          "total": 35,
+          "better": 8,
+          "worse": 3
+        },
+        "seeding": {
+          "sharedBrackets": 19,
+          "ratio": 0.8429330149303026,
+          "seededSets": 642
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 5,
+            "share": 0.1020954807381264,
+            "chance": 0.44285670722971127
+          },
+          {
+            "key": "common",
+            "n": 35,
+            "share": 0.4735233163564855,
+            "chance": 0.5526024670656227
+          },
+          {
+            "key": "seeding",
+            "n": 19,
+            "share": 0.40623708720041396,
+            "chance": 0.3931861907319965
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.01814411570497417
+      }
+    },
+    {
+      "setId": "61730591",
+      "game": "Melee",
+      "eventId": 930678,
+      "tournamentId": 560617,
+      "tournamentName": "Monday Night Smashball @ Heart of The Game #20",
+      "eventName": "Melee Singles",
+      "startAt": 1687212000,
+      "completedAt": 1687217006,
+      "winner": {
+        "playerId": "3208968",
+        "tag": "Logarithm",
+        "history": {
+          "sourcePlayerIds": [
+            "3208968"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "3208968",
+              "totalPages": 7,
+              "pagesFetched": 7,
+              "fetchedAt": 1793631515
+            }
+          ]
+        },
+        "rating": 1424.3260553440114,
+        "record": {
+          "wins": 18,
+          "losses": 30,
+          "total": 48
+        }
+      },
+      "loser": {
+        "playerId": "11847",
+        "tag": "HotSauce",
+        "history": {
+          "sourcePlayerIds": [
+            "11847"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "11847",
+              "totalPages": 9,
+              "pagesFetched": 9,
+              "fetchedAt": 1793630490
+            }
+          ]
+        },
+        "rating": 1510.1839404196357,
+        "record": {
+          "wins": 71,
+          "losses": 87,
+          "total": 158
+        }
+      },
+      "score": {
+        "winner": 2,
+        "loser": 0
+      },
+      "probability": 0.37889577947100683,
+      "h2h": {
+        "wins": 0,
+        "losses": 1,
+        "total": 1
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 43361,
+        "cachedGameSetsBefore": 7908,
+        "winnerOpponents": 38,
+        "loserOpponents": 127
+      },
+      "botPrediction": {
+        "probability": 0.25030141738704786,
+        "h2h": {
+          "wins": 0,
+          "total": 1
+        },
+        "commonOpponents": {
+          "total": 11,
+          "better": 0,
+          "worse": 5
+        },
+        "seeding": {
+          "sharedBrackets": 4,
+          "ratio": 0.6029919241082298,
+          "seededSets": 205
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 1,
+            "share": 0.05363860032621725,
+            "chance": 0.28311060434224966
+          },
+          {
+            "key": "common",
+            "n": 11,
+            "share": 0.2995316868525745,
+            "chance": 0.17006615412835427
+          },
+          {
+            "key": "seeding",
+            "n": 4,
+            "share": 0.6105887613157422,
+            "chance": 0.3591145814897436
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.0362409515054661
+      }
+    },
+    {
+      "setId": "79185995",
+      "game": "Melee",
+      "eventId": 1205510,
+      "tournamentId": 704021,
+      "tournamentName": "Monday Night SmashBall @ Heart of The Game 78 ft. Ult, Melee, SF6",
+      "eventName": "Melee Singles",
+      "startAt": 1725314400,
+      "completedAt": 1725324406,
+      "winner": {
+        "playerId": "2161187",
+        "tag": "BigRigBlues",
+        "history": {
+          "sourcePlayerIds": [
+            "2161187"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2161187",
+              "totalPages": 2,
+              "pagesFetched": 2,
+              "fetchedAt": 1793631280
+            }
+          ]
+        },
+        "rating": 1327.459553342205,
+        "record": {
+          "wins": 9,
+          "losses": 30,
+          "total": 39
+        }
+      },
+      "loser": {
+        "playerId": "2266420",
+        "tag": "DJOheb",
+        "history": {
+          "sourcePlayerIds": [
+            "2266420"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2266420",
+              "totalPages": 3,
+              "pagesFetched": 3,
+              "fetchedAt": 1793581511
+            }
+          ]
+        },
+        "rating": 1412.8704231440176,
+        "record": {
+          "wins": 0,
+          "losses": 5,
+          "total": 5
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 0
+      },
+      "probability": 0.3795015350573626,
+      "h2h": {
+        "wins": 1,
+        "losses": 0,
+        "total": 1
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 62343,
+        "cachedGameSetsBefore": 12056,
+        "winnerOpponents": 31,
+        "loserOpponents": 5
+      },
+      "botPrediction": {
+        "probability": 0.7688408607133715,
+        "h2h": {
+          "wins": 1,
+          "total": 1
+        },
+        "commonOpponents": {
+          "total": 3,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 5,
+          "seededSets": 43
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 1,
+            "share": 0.16435943781600895,
+            "chance": 0.7269037979395531
+          },
+          {
+            "key": "common",
+            "n": 3,
+            "share": 0.11838101697745265,
+            "chance": 0.4447355498730398
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.6001107428653082,
+            "chance": 0.7754951930424215
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.11714880234123017
+      }
+    },
+    {
+      "setId": "63060958",
+      "game": "Melee",
+      "eventId": 950960,
+      "tournamentId": 571740,
+      "tournamentName": "Monday Night Smashball @ Heart of the Game 24",
+      "eventName": "Melee Singles",
+      "startAt": 1690236000,
+      "completedAt": 1690247895,
+      "winner": {
+        "playerId": "2161187",
+        "tag": "BigRigBlues",
+        "history": {
+          "sourcePlayerIds": [
+            "2161187"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2161187",
+              "totalPages": 2,
+              "pagesFetched": 2,
+              "fetchedAt": 1793631280
+            }
+          ]
+        },
+        "rating": 1367.8299782325594,
+        "record": {
+          "wins": 2,
+          "losses": 12,
+          "total": 14
+        }
+      },
+      "loser": {
+        "playerId": "297614",
+        "tag": "MRW",
+        "history": {
+          "sourcePlayerIds": [
+            "297614",
+            "2484417",
+            "2528424",
+            "2538981",
+            "2556029",
+            "3361937"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "297614",
+              "totalPages": 92,
+              "pagesFetched": 92,
+              "fetchedAt": 1793572299
+            },
+            {
+              "playerId": "2484417",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793571275
+            },
+            {
+              "playerId": "2528424",
+              "totalPages": 0,
+              "pagesFetched": 1,
+              "fetchedAt": 1793571276
+            },
+            {
+              "playerId": "2538981",
+              "totalPages": 0,
+              "pagesFetched": 1,
+              "fetchedAt": 1793571278
+            },
+            {
+              "playerId": "2556029",
+              "totalPages": 0,
+              "pagesFetched": 1,
+              "fetchedAt": 1793571279
+            },
+            {
+              "playerId": "3361937",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793571281
+            }
+          ]
+        },
+        "rating": 1452.274447321122,
+        "record": {
+          "wins": 0,
+          "losses": 3,
+          "total": 3
+        }
+      },
+      "score": {
+        "winner": 2,
+        "loser": 0
+      },
+      "probability": 0.3808123980075725,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 44716,
+        "cachedGameSetsBefore": 8293,
+        "winnerOpponents": 14,
+        "loserOpponents": 3
+      },
+      "botPrediction": {
+        "probability": 0.5184725386881491,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 2,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 1.2,
+          "seededSets": 17
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 2,
+            "share": 0.12337416866055154,
+            "chance": 0.500002135560907
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.7407449515930413,
+            "chance": 0.5206052579717706
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.13588087974640714
+      }
+    },
+    {
+      "setId": "64727614",
+      "game": "Melee",
+      "eventId": 976892,
+      "tournamentId": 585865,
+      "tournamentName": "Monday Night Smashball @ Heart of The Game 30",
+      "eventName": "Melee Singles",
+      "startAt": 1693864800,
+      "completedAt": 1693876538,
+      "winner": {
+        "playerId": "519266",
+        "tag": "ayeGiohh",
+        "history": {
+          "sourcePlayerIds": [
+            "519266"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "519266",
+              "totalPages": 34,
+              "pagesFetched": 34,
+              "fetchedAt": 1793631477
+            }
+          ]
+        },
+        "rating": 1674.9322087375538,
+        "record": {
+          "wins": 257,
+          "losses": 162,
+          "total": 419
+        }
+      },
+      "loser": {
+        "playerId": "23728",
+        "tag": "LordTet",
+        "history": {
+          "sourcePlayerIds": [
+            "23728"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "23728",
+              "totalPages": 26,
+              "pagesFetched": 26,
+              "fetchedAt": 1793631958
+            }
+          ]
+        },
+        "rating": 1757.7520517132896,
+        "record": {
+          "wins": 165,
+          "losses": 82,
+          "total": 247
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 2
+      },
+      "probability": 0.38302001458792023,
+      "h2h": {
+        "wins": 5,
+        "losses": 3,
+        "total": 8
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 46435,
+        "cachedGameSetsBefore": 8649,
+        "winnerOpponents": 202,
+        "loserOpponents": 141
+      },
+      "botPrediction": {
+        "probability": 0.4047424758634665,
+        "h2h": {
+          "wins": 5,
+          "total": 8
+        },
+        "commonOpponents": {
+          "total": 49,
+          "better": 7,
+          "worse": 18
+        },
+        "seeding": {
+          "sharedBrackets": 17,
+          "ratio": 0.8286015686020423,
+          "seededSets": 658
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 8,
+            "share": 0.09116790680858311,
+            "chance": 0.7595994175933096
+          },
+          {
+            "key": "common",
+            "n": 49,
+            "share": 0.725985538505544,
+            "chance": 0.36243969768891654
+          },
+          {
+            "key": "seeding",
+            "n": 17,
+            "share": 0.17217849546564018,
+            "chance": 0.3788587161269301
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.010668059220232751
+      }
+    },
+    {
+      "setId": "61730566",
+      "game": "Melee",
+      "eventId": 930678,
+      "tournamentId": 560617,
+      "tournamentName": "Monday Night Smashball @ Heart of The Game #20",
+      "eventName": "Melee Singles",
+      "startAt": 1687212000,
+      "completedAt": 1687218243,
+      "winner": {
+        "playerId": "26934",
+        "tag": "Clay",
+        "history": {
+          "sourcePlayerIds": [
+            "26934"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "26934",
+              "totalPages": 24,
+              "pagesFetched": 24,
+              "fetchedAt": 1793631252
+            }
+          ]
+        },
+        "rating": 1659.182422565625,
+        "record": {
+          "wins": 258,
+          "losses": 217,
+          "total": 475
+        }
+      },
+      "loser": {
+        "playerId": "297788",
+        "tag": "Asylum",
+        "history": {
+          "sourcePlayerIds": [
+            "297788"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "297788",
+              "totalPages": 6,
+              "pagesFetched": 6,
+              "fetchedAt": 1793631277
+            }
+          ]
+        },
+        "rating": 1735.0329953280439,
+        "record": {
+          "wins": 137,
+          "losses": 53,
+          "total": 190
+        }
+      },
+      "score": {
+        "winner": 2,
+        "loser": 1
+      },
+      "probability": 0.3925440277591194,
+      "h2h": {
+        "wins": 1,
+        "losses": 6,
+        "total": 7
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 43379,
+        "cachedGameSetsBefore": 7913,
+        "winnerOpponents": 266,
+        "loserOpponents": 100
+      },
+      "botPrediction": {
+        "probability": 0.1918685533232764,
+        "h2h": {
+          "wins": 1,
+          "total": 7
+        },
+        "commonOpponents": {
+          "total": 36,
+          "better": 1,
+          "worse": 16
+        },
+        "seeding": {
+          "sharedBrackets": 15,
+          "ratio": 0.34056065782041894,
+          "seededSets": 658
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 7,
+            "share": 0.11302489337693686,
+            "chance": 0.2836510049888472
+          },
+          {
+            "key": "common",
+            "n": 36,
+            "share": 0.5763962125672378,
+            "chance": 0.19456833306550822
+          },
+          {
+            "key": "seeding",
+            "n": 15,
+            "share": 0.2895164750369351,
+            "chance": 0.216419726601933
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.021062419018890076
+      }
+    },
+    {
+      "setId": "64727633",
+      "game": "Melee",
+      "eventId": 976892,
+      "tournamentId": 585865,
+      "tournamentName": "Monday Night Smashball @ Heart of The Game 30",
+      "eventName": "Melee Singles",
+      "startAt": 1693864800,
+      "completedAt": 1693869376,
+      "winner": {
+        "playerId": "2308594",
+        "tag": "Plum",
+        "history": {
+          "sourcePlayerIds": [
+            "2308594"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2308594",
+              "totalPages": 9,
+              "pagesFetched": 9,
+              "fetchedAt": 1793630341
+            }
+          ]
+        },
+        "rating": 1225.82765496418,
+        "record": {
+          "wins": 20,
+          "losses": 104,
+          "total": 124
+        }
+      },
+      "loser": {
+        "playerId": "1385888",
+        "tag": "PEACEPRIZE",
+        "history": {
+          "sourcePlayerIds": [
+            "1385888"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1385888",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793633095
+            }
+          ]
+        },
+        "rating": 1300.5405663673919,
+        "record": {
+          "wins": 5,
+          "losses": 30,
+          "total": 35
+        }
+      },
+      "score": {
+        "winner": 2,
+        "loser": 0
+      },
+      "probability": 0.394106729374031,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 46386,
+        "cachedGameSetsBefore": 8634,
+        "winnerOpponents": 68,
+        "loserOpponents": 34
+      },
+      "botPrediction": {
+        "probability": 0.5887598766224699,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 11,
+          "better": 2,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 4,
+          "ratio": 0.7629644436547087,
+          "seededSets": 159
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 11,
+            "share": 0.33378821419643984,
+            "chance": 0.6399253816223348
+          },
+          {
+            "key": "seeding",
+            "n": 4,
+            "share": 0.5986954883857345,
+            "chance": 0.5347826170488521
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.06751629741782575
+      }
+    },
+    {
+      "setId": "84996313",
+      "game": "Melee",
+      "eventId": 1299971,
+      "tournamentId": 751177,
+      "tournamentName": "Monday Night SmashBall 100 $100 POT BONUS @ Heart Of The Game",
+      "eventName": "Melee Singles",
+      "startAt": 1738623600,
+      "completedAt": 1738626994,
+      "winner": {
+        "playerId": "2308594",
+        "tag": "Plum",
+        "history": {
+          "sourcePlayerIds": [
+            "2308594"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2308594",
+              "totalPages": 9,
+              "pagesFetched": 9,
+              "fetchedAt": 1793630341
+            }
+          ]
+        },
+        "rating": 1333.5354066817297,
+        "record": {
+          "wins": 48,
+          "losses": 173,
+          "total": 221
+        }
+      },
+      "loser": {
+        "playerId": "1176894",
+        "tag": "Samatron",
+        "history": {
+          "sourcePlayerIds": [
+            "1176894",
+            "3320911"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1176894",
+              "totalPages": 13,
+              "pagesFetched": 13,
+              "fetchedAt": 1793579171
+            },
+            {
+              "playerId": "3320911",
+              "totalPages": 0,
+              "pagesFetched": 1,
+              "fetchedAt": 1793579172
+            }
+          ]
+        },
+        "rating": 1407.5062008776247,
+        "record": {
+          "wins": 25,
+          "losses": 35,
+          "total": 60
+        }
+      },
+      "score": {
+        "winner": 2,
+        "loser": 0
+      },
+      "probability": 0.39512727875876025,
+      "h2h": {
+        "wins": 1,
+        "losses": 0,
+        "total": 1
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 68968,
+        "cachedGameSetsBefore": 13759,
+        "winnerOpponents": 107,
+        "loserOpponents": 28
+      },
+      "botPrediction": {
+        "probability": 0.4854951875120707,
+        "h2h": {
+          "wins": 1,
+          "total": 1
+        },
+        "commonOpponents": {
+          "total": 12,
+          "better": 1,
+          "worse": 1
+        },
+        "seeding": {
+          "sharedBrackets": 2,
+          "ratio": 1.4206093963822908,
+          "seededSets": 280
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 1,
+            "share": 0.07955388407497609,
+            "chance": 0.6715509864600973
+          },
+          {
+            "key": "common",
+            "n": 12,
+            "share": 0.4120574438774916,
+            "chance": 0.409622244500552
+          },
+          {
+            "key": "seeding",
+            "n": 2,
+            "share": 0.44735226235436426,
+            "chance": 0.4947490201621293
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.06103640969316801
+      }
+    },
+    {
+      "setId": "87312970",
+      "game": "Melee",
+      "eventId": 1343792,
+      "tournamentId": 772391,
+      "tournamentName": "Monday Night SmashBall 108 + Melee Monthly @ Heart Of The Game",
+      "eventName": "Melee Singles",
+      "startAt": 1743460200,
+      "completedAt": 1743467641,
+      "winner": {
+        "playerId": "2454881",
+        "tag": "Squeegee",
+        "history": {
+          "sourcePlayerIds": [
+            "2454881"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2454881",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793630227
+            }
+          ]
+        },
+        "rating": 1485.0960321785876,
+        "record": {
+          "wins": 117,
+          "losses": 132,
+          "total": 249
+        }
+      },
+      "loser": {
+        "playerId": "479991",
+        "tag": "True",
+        "history": {
+          "sourcePlayerIds": [
+            "479991"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "479991",
+              "totalPages": 8,
+              "pagesFetched": 8,
+              "fetchedAt": 1793630451
+            }
+          ]
+        },
+        "rating": 1558.5091362436754,
+        "record": {
+          "wins": 101,
+          "losses": 128,
+          "total": 229
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 2
+      },
+      "probability": 0.3958948090717619,
+      "h2h": {
+        "wins": 0,
+        "losses": 3,
+        "total": 3
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 71202,
+        "cachedGameSetsBefore": 14258,
+        "winnerOpponents": 134,
+        "loserOpponents": 160
+      },
+      "botPrediction": {
+        "probability": 0.24435327505703813,
+        "h2h": {
+          "wins": 0,
+          "total": 3
+        },
+        "commonOpponents": {
+          "total": 45,
+          "better": 2,
+          "worse": 17
+        },
+        "seeding": {
+          "sharedBrackets": 12,
+          "ratio": 0.7651089944279177,
+          "seededSets": 475
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 3,
+            "share": 0.046608090077107873,
+            "chance": 0.23562125758417043
+          },
+          {
+            "key": "common",
+            "n": 45,
+            "share": 0.6041585587971503,
+            "chance": 0.18607118463256592
+          },
+          {
+            "key": "seeding",
+            "n": 12,
+            "share": 0.3293742835746938,
+            "chance": 0.4438535196438592
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.01985906755104814
+      }
+    },
+    {
+      "setId": "94496524",
+      "game": "Melee",
+      "eventId": 1467885,
+      "tournamentId": 833295,
+      "tournamentName": "Monday Night SmashBall 134 @ Heart Of The Game",
+      "eventName": "Melee",
+      "startAt": 1759185000,
+      "completedAt": 1759189145,
+      "winner": {
+        "playerId": "2066733",
+        "tag": "Themail",
+        "history": {
+          "sourcePlayerIds": [
+            "2066733"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2066733",
+              "totalPages": 8,
+              "pagesFetched": 8,
+              "fetchedAt": 1793633414
+            }
+          ]
+        },
+        "rating": 1422.415967855716,
+        "record": {
+          "wins": 0,
+          "losses": 5,
+          "total": 5
+        }
+      },
+      "loser": {
+        "playerId": "4137348",
+        "tag": "kaydeeaye",
+        "history": {
+          "sourcePlayerIds": [
+            "4137348"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "4137348",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629892
+            }
+          ]
+        },
+        "rating": 1492.8631896076017,
+        "record": {
+          "wins": 2,
+          "losses": 3,
+          "total": 5
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 2
+      },
+      "probability": 0.39998519244808173,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 77511,
+        "cachedGameSetsBefore": 15742,
+        "winnerOpponents": 5,
+        "loserOpponents": 5
+      },
+      "botPrediction": {
+        "probability": 0.3312896978379822,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 1,
+          "better": 0,
+          "worse": 1
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 1.5,
+          "seededSets": 10
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 1,
+            "share": 0.1306511406054536,
+            "chance": 0.21707657115289022
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.7451847284274762,
+            "chance": 0.4302217829574206
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.12416413096707023
+      }
+    },
+    {
+      "setId": "80441883",
+      "game": "Melee",
+      "eventId": 1226227,
+      "tournamentId": 714644,
+      "tournamentName": "Monday Night SmashBall @ Heart of The Game 82 ft. Ult, Melee, SF6",
+      "eventName": "Melee Singles",
+      "startAt": 1727733600,
+      "completedAt": 1727749653,
+      "winner": {
+        "playerId": "216922",
+        "tag": "Shrek 2 on VHS",
+        "history": {
+          "sourcePlayerIds": [
+            "216922"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "216922",
+              "totalPages": 13,
+              "pagesFetched": 13,
+              "fetchedAt": 1793630150
+            }
+          ]
+        },
+        "rating": 1512.63303578522,
+        "record": {
+          "wins": 132,
+          "losses": 120,
+          "total": 252
+        }
+      },
+      "loser": {
+        "playerId": "2454881",
+        "tag": "Squeegee",
+        "history": {
+          "sourcePlayerIds": [
+            "2454881"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2454881",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793630227
+            }
+          ]
+        },
+        "rating": 1581.068594363033,
+        "record": {
+          "wins": 68,
+          "losses": 81,
+          "total": 149
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 1
+      },
+      "probability": 0.4027675649229159,
+      "h2h": {
+        "wins": 3,
+        "losses": 0,
+        "total": 3
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 63898,
+        "cachedGameSetsBefore": 12485,
+        "winnerOpponents": 139,
+        "loserOpponents": 89
+      },
+      "botPrediction": {
+        "probability": 0.6661977493136253,
+        "h2h": {
+          "wins": 3,
+          "total": 3
+        },
+        "commonOpponents": {
+          "total": 51,
+          "better": 13,
+          "worse": 6
+        },
+        "seeding": {
+          "sharedBrackets": 15,
+          "ratio": 1.4689959991512278,
+          "seededSets": 398
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 3,
+            "share": 0.05126512873454613,
+            "chance": 0.7612533276189137
+          },
+          {
+            "key": "common",
+            "n": 51,
+            "share": 0.737396837633367,
+            "chance": 0.6282514298146725
+          },
+          {
+            "key": "seeding",
+            "n": 15,
+            "share": 0.19286871814941947,
+            "chance": 0.6852924459684102
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.018469315482667243
+      }
+    },
+    {
+      "setId": "58609906",
+      "game": "Melee",
+      "eventId": 883390,
+      "tournamentId": 534246,
+      "tournamentName": "Monday Night SmashBall @ Heart of The Game #9",
+      "eventName": "Melee Singles",
+      "startAt": 1679932800,
+      "completedAt": 1679960814,
+      "winner": {
+        "playerId": "585248",
+        "tag": "magnumgunn3r",
+        "history": {
+          "sourcePlayerIds": [
+            "585248",
+            "1735742"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "585248",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793630306
+            },
+            {
+              "playerId": "1735742",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629628
+            }
+          ]
+        },
+        "rating": 1546.9710910113665,
+        "record": {
+          "wins": 168,
+          "losses": 194,
+          "total": 362
+        }
+      },
+      "loser": {
+        "playerId": "519266",
+        "tag": "ayeGiohh",
+        "history": {
+          "sourcePlayerIds": [
+            "519266"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "519266",
+              "totalPages": 34,
+              "pagesFetched": 34,
+              "fetchedAt": 1793631477
+            }
+          ]
+        },
+        "rating": 1614.0321216937662,
+        "record": {
+          "wins": 197,
+          "losses": 129,
+          "total": 326
+        }
+      },
+      "score": {
+        "winner": 2,
+        "loser": 0
+      },
+      "probability": 0.40467231988379143,
+      "h2h": {
+        "wins": 1,
+        "losses": 2,
+        "total": 3
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 39361,
+        "cachedGameSetsBefore": 7129,
+        "winnerOpponents": 244,
+        "loserOpponents": 174
+      },
+      "botPrediction": {
+        "probability": 0.2607001381641076,
+        "h2h": {
+          "wins": 1,
+          "total": 3
+        },
+        "commonOpponents": {
+          "total": 49,
+          "better": 3,
+          "worse": 19
+        },
+        "seeding": {
+          "sharedBrackets": 18,
+          "ratio": 0.7822232472478148,
+          "seededSets": 685
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 3,
+            "share": 0.04857925924260626,
+            "chance": 0.4891138185001868
+          },
+          {
+            "key": "common",
+            "n": 49,
+            "share": 0.7046358941371413,
+            "chance": 0.2140991171663586
+          },
+          {
+            "key": "seeding",
+            "n": 18,
+            "share": 0.2320878769217651,
+            "chance": 0.4004345181185359
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.014696969698487347
+      }
+    },
+    {
+      "setId": "70442280",
+      "game": "Melee",
+      "eventId": 1069121,
+      "tournamentId": 633784,
+      "tournamentName": "Monday Night Smashball @ Heart of The Game 47",
+      "eventName": "Melee Singles",
+      "startAt": 1707174000,
+      "completedAt": 1707236792,
+      "winner": {
+        "playerId": "2621867",
+        "tag": "Broot",
+        "history": {
+          "sourcePlayerIds": [
+            "2621867"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2621867",
+              "totalPages": 5,
+              "pagesFetched": 5,
+              "fetchedAt": 1793633118
+            }
+          ]
+        },
+        "rating": 1357.533365715368,
+        "record": {
+          "wins": 23,
+          "losses": 49,
+          "total": 72
+        }
+      },
+      "loser": {
+        "playerId": "3861523",
+        "tag": "GarboZarbo",
+        "history": {
+          "sourcePlayerIds": [
+            "3861523"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "3861523",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629776
+            }
+          ]
+        },
+        "rating": 1424.0445182321423,
+        "record": {
+          "wins": 0,
+          "losses": 5,
+          "total": 5
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 0
+      },
+      "probability": 0.40543512298681267,
+      "h2h": {
+        "wins": 0,
+        "losses": 0,
+        "total": 0
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 53712,
+        "cachedGameSetsBefore": 10325,
+        "winnerOpponents": 51,
+        "loserOpponents": 5
+      },
+      "botPrediction": {
+        "probability": 0.6391546457145383,
+        "h2h": {
+          "wins": 0,
+          "total": 0
+        },
+        "commonOpponents": {
+          "total": 4,
+          "better": 0,
+          "worse": 0
+        },
+        "seeding": {
+          "sharedBrackets": 1,
+          "ratio": 2,
+          "seededSets": 77
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          },
+          {
+            "key": "common",
+            "n": 4,
+            "share": 0.2063734359269169,
+            "chance": 0.3750599582238558
+          },
+          {
+            "key": "seeding",
+            "n": 1,
+            "share": 0.6694777143225699,
+            "chance": 0.7293601595282188
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.1241488497505133
+      }
+    },
+    {
+      "setId": "57016852",
+      "game": "Melee",
+      "eventId": 858942,
+      "tournamentId": 520988,
+      "tournamentName": "Monday Night Smashball @ Heart of the Game 3",
+      "eventName": "Melee Singles",
+      "startAt": 1676329200,
+      "completedAt": 1676339291,
+      "winner": {
+        "playerId": "180890",
+        "tag": "Legion",
+        "history": {
+          "sourcePlayerIds": [
+            "180890"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "180890",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793630419
+            }
+          ]
+        },
+        "rating": 1633.5684650706478,
+        "record": {
+          "wins": 113,
+          "losses": 79,
+          "total": 192
+        }
+      },
+      "loser": {
+        "playerId": "297788",
+        "tag": "Asylum",
+        "history": {
+          "sourcePlayerIds": [
+            "297788"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "297788",
+              "totalPages": 6,
+              "pagesFetched": 6,
+              "fetchedAt": 1793631277
+            }
+          ]
+        },
+        "rating": 1699.3921402054493,
+        "record": {
+          "wins": 120,
+          "losses": 42,
+          "total": 162
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 1
+      },
+      "probability": 0.40638944891345574,
+      "h2h": {
+        "wins": 1,
+        "losses": 0,
+        "total": 1
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 37639,
+        "cachedGameSetsBefore": 6884,
+        "winnerOpponents": 159,
+        "loserOpponents": 92
+      },
+      "botPrediction": {
+        "probability": 0.43854951348759985,
+        "h2h": {
+          "wins": 1,
+          "total": 1
+        },
+        "commonOpponents": {
+          "total": 18,
+          "better": 2,
+          "worse": 8
+        },
+        "seeding": {
+          "sharedBrackets": 8,
+          "ratio": 0.6371240892928638,
+          "seededSets": 353
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 1,
+            "share": 0.04614960690505768,
+            "chance": 0.6856680974761705
+          },
+          {
+            "key": "common",
+            "n": 18,
+            "share": 0.33064816714614453,
+            "chance": 0.43083854592023074
+          },
+          {
+            "key": "seeding",
+            "n": 8,
+            "share": 0.5919914040000288,
+            "chance": 0.41245661516778537
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.03121082194876896
+      }
+    },
+    {
+      "setId": "98910334",
+      "game": "Melee",
+      "eventId": 1286643,
+      "tournamentId": 744603,
+      "tournamentName": "Monday Night SmashBall @ Heart Of The Game 96",
+      "eventName": "Melee Singles",
+      "startAt": 1736204400,
+      "completedAt": 1770070402,
+      "winner": {
+        "playerId": "216922",
+        "tag": "Shrek 2 on VHS",
+        "history": {
+          "sourcePlayerIds": [
+            "216922"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "216922",
+              "totalPages": 13,
+              "pagesFetched": 13,
+              "fetchedAt": 1793630150
+            }
+          ]
+        },
+        "rating": 1601.8488585197156,
+        "record": {
+          "wins": 230,
+          "losses": 197,
+          "total": 427
+        }
+      },
+      "loser": {
+        "playerId": "180890",
+        "tag": "Legion",
+        "history": {
+          "sourcePlayerIds": [
+            "180890"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "180890",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793630419
+            }
+          ]
+        },
+        "rating": 1666.6435369623334,
+        "record": {
+          "wins": 267,
+          "losses": 158,
+          "total": 425
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 0
+      },
+      "probability": 0.40781917657652217,
+      "h2h": {
+        "wins": 1,
+        "losses": 7,
+        "total": 8
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 81537,
+        "cachedGameSetsBefore": 16415,
+        "winnerOpponents": 213,
+        "loserOpponents": 264
+      },
+      "botPrediction": {
+        "probability": 0.1221539111930797,
+        "h2h": {
+          "wins": 1,
+          "total": 8
+        },
+        "commonOpponents": {
+          "total": 59,
+          "better": 1,
+          "worse": 33
+        },
+        "seeding": {
+          "sharedBrackets": 25,
+          "ratio": 0.3886022907748053,
+          "seededSets": 844
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 8,
+            "share": 0.027725953529098225,
+            "chance": 0.22351439979812304
+          },
+          {
+            "key": "common",
+            "n": 59,
+            "share": 0.6006197845324659,
+            "chance": 0.08170950240442192
+          },
+          {
+            "key": "seeding",
+            "n": 25,
+            "share": 0.3532197007712449,
+            "chance": 0.27799830484635324
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.01843456116719104
+      }
+    },
+    {
+      "setId": "85003493",
+      "game": "Melee",
+      "eventId": 1299971,
+      "tournamentId": 751177,
+      "tournamentName": "Monday Night SmashBall 100 $100 POT BONUS @ Heart Of The Game",
+      "eventName": "Melee Singles",
+      "startAt": 1738623600,
+      "completedAt": 1738633019,
+      "winner": {
+        "playerId": "180890",
+        "tag": "Legion",
+        "history": {
+          "sourcePlayerIds": [
+            "180890"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "180890",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793630419
+            }
+          ]
+        },
+        "rating": 1745.4156588914118,
+        "record": {
+          "wins": 202,
+          "losses": 122,
+          "total": 324
+        }
+      },
+      "loser": {
+        "playerId": "14579",
+        "tag": "Jank",
+        "history": {
+          "sourcePlayerIds": [
+            "14579",
+            "4029828"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "14579",
+              "totalPages": 33,
+              "pagesFetched": 33,
+              "fetchedAt": 1793630923
+            },
+            {
+              "playerId": "4029828",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629664
+            }
+          ]
+        },
+        "rating": 1809.9791011862417,
+        "record": {
+          "wins": 595,
+          "losses": 317,
+          "total": 912
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 0
+      },
+      "probability": 0.4081406807641827,
+      "h2h": {
+        "wins": 2,
+        "losses": 2,
+        "total": 4
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 69051,
+        "cachedGameSetsBefore": 13800,
+        "winnerOpponents": 215,
+        "loserOpponents": 560
+      },
+      "botPrediction": {
+        "probability": 0.5328089871187779,
+        "h2h": {
+          "wins": 2,
+          "total": 4
+        },
+        "commonOpponents": {
+          "total": 73,
+          "better": 13,
+          "worse": 25
+        },
+        "seeding": {
+          "sharedBrackets": 20,
+          "ratio": 0.9360010890110024,
+          "seededSets": 1232
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 4,
+            "share": 0.051373453635515584,
+            "chance": 0.45582071786470085
+          },
+          {
+            "key": "common",
+            "n": 73,
+            "share": 0.6234458684825087,
+            "chance": 0.5469868471338851
+          },
+          {
+            "key": "seeding",
+            "n": 20,
+            "share": 0.31024962150816093,
+            "chance": 0.5181398796885329
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.014931056373814753
+      }
+    },
+    {
+      "setId": "79185983",
+      "game": "Melee",
+      "eventId": 1205510,
+      "tournamentId": 704021,
+      "tournamentName": "Monday Night SmashBall @ Heart of The Game 78 ft. Ult, Melee, SF6",
+      "eventName": "Melee Singles",
+      "startAt": 1725314400,
+      "completedAt": 1725327851,
+      "winner": {
+        "playerId": "13995",
+        "tag": "Skitter",
+        "history": {
+          "sourcePlayerIds": [
+            "13995"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "13995",
+              "totalPages": 24,
+              "pagesFetched": 24,
+              "fetchedAt": 1793630093
+            }
+          ]
+        },
+        "rating": 1576.4461912840638,
+        "record": {
+          "wins": 218,
+          "losses": 232,
+          "total": 450
+        }
+      },
+      "loser": {
+        "playerId": "585248",
+        "tag": "magnumgunn3r",
+        "history": {
+          "sourcePlayerIds": [
+            "585248",
+            "1735742"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "585248",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793630306
+            },
+            {
+              "playerId": "1735742",
+              "totalPages": 1,
+              "pagesFetched": 1,
+              "fetchedAt": 1793629628
+            }
+          ]
+        },
+        "rating": 1639.014631593605,
+        "record": {
+          "wins": 266,
+          "losses": 260,
+          "total": 526
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 1
+      },
+      "probability": 0.41091771361277263,
+      "h2h": {
+        "wins": 3,
+        "losses": 5,
+        "total": 8
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 62353,
+        "cachedGameSetsBefore": 12061,
+        "winnerOpponents": 280,
+        "loserOpponents": 306
+      },
+      "botPrediction": {
+        "probability": 0.3584904904278297,
+        "h2h": {
+          "wins": 3,
+          "total": 8
+        },
+        "commonOpponents": {
+          "total": 65,
+          "better": 9,
+          "worse": 15
+        },
+        "seeding": {
+          "sharedBrackets": 29,
+          "ratio": 0.9002146576753329,
+          "seededSets": 968
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 8,
+            "share": 0.12984580737958282,
+            "chance": 0.40309289737098475
+          },
+          {
+            "key": "common",
+            "n": 65,
+            "share": 0.6208991790631546,
+            "chance": 0.3295399815938788
+          },
+          {
+            "key": "seeding",
+            "n": 29,
+            "share": 0.23747913819797004,
+            "chance": 0.4374191793197341
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.011775875359292502
+      }
+    },
+    {
+      "setId": "93088588",
+      "game": "Melee",
+      "eventId": 1442165,
+      "tournamentId": 820517,
+      "tournamentName": "Monday Night SmashBall 129 @ Heart Of The Game",
+      "eventName": "Melee",
+      "startAt": 1756161000,
+      "completedAt": 1756169581,
+      "winner": {
+        "playerId": "2454881",
+        "tag": "Squeegee",
+        "history": {
+          "sourcePlayerIds": [
+            "2454881"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "2454881",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793630227
+            }
+          ]
+        },
+        "rating": 1513.5220205760086,
+        "record": {
+          "wins": 131,
+          "losses": 147,
+          "total": 278
+        }
+      },
+      "loser": {
+        "playerId": "3208968",
+        "tag": "Logarithm",
+        "history": {
+          "sourcePlayerIds": [
+            "3208968"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "3208968",
+              "totalPages": 7,
+              "pagesFetched": 7,
+              "fetchedAt": 1793631515
+            }
+          ]
+        },
+        "rating": 1573.6985822140593,
+        "record": {
+          "wins": 98,
+          "losses": 107,
+          "total": 205
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 2
+      },
+      "probability": 0.41425467985252534,
+      "h2h": {
+        "wins": 1,
+        "losses": 1,
+        "total": 2
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 75999,
+        "cachedGameSetsBefore": 15386,
+        "winnerOpponents": 145,
+        "loserOpponents": 108
+      },
+      "botPrediction": {
+        "probability": 0.49336926106553947,
+        "h2h": {
+          "wins": 1,
+          "total": 2
+        },
+        "commonOpponents": {
+          "total": 41,
+          "better": 12,
+          "worse": 8
+        },
+        "seeding": {
+          "sharedBrackets": 8,
+          "ratio": 1.0382612410844314,
+          "seededSets": 481
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 2,
+            "share": 0.026827323425236776,
+            "chance": 0.4910437312298217
+          },
+          {
+            "key": "common",
+            "n": 41,
+            "share": 0.6265397822614275,
+            "chance": 0.5369645738583981
+          },
+          {
+            "key": "seeding",
+            "n": 8,
+            "share": 0.3210580282586166,
+            "chance": 0.4189824816685331
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.025574866054719196
+      }
+    },
+    {
+      "setId": "65914757",
+      "game": "Melee",
+      "eventId": 995666,
+      "tournamentId": 595725,
+      "tournamentName": "Monday Night SmashBall @ Heart of The Game #33",
+      "eventName": "Melee Singles",
+      "startAt": 1696284000,
+      "completedAt": 1696291126,
+      "winner": {
+        "playerId": "26546",
+        "tag": "エイヴィ Avie",
+        "history": {
+          "sourcePlayerIds": [
+            "26546"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "26546",
+              "totalPages": 26,
+              "pagesFetched": 26,
+              "fetchedAt": 1793630615
+            }
+          ]
+        },
+        "rating": 1650.5975402006484,
+        "record": {
+          "wins": 224,
+          "losses": 225,
+          "total": 449
+        }
+      },
+      "loser": {
+        "playerId": "180890",
+        "tag": "Legion",
+        "history": {
+          "sourcePlayerIds": [
+            "180890"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "180890",
+              "totalPages": 17,
+              "pagesFetched": 17,
+              "fetchedAt": 1793630419
+            }
+          ]
+        },
+        "rating": 1710.1777763836646,
+        "record": {
+          "wins": 162,
+          "losses": 102,
+          "total": 264
+        }
+      },
+      "score": {
+        "winner": 3,
+        "loser": 1
+      },
+      "probability": 0.4150878673010885,
+      "h2h": {
+        "wins": 0,
+        "losses": 1,
+        "total": 1
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 47965,
+        "cachedGameSetsBefore": 9032,
+        "winnerOpponents": 346,
+        "loserOpponents": 188
+      },
+      "botPrediction": {
+        "probability": 0.2295749747452105,
+        "h2h": {
+          "wins": 0,
+          "total": 1
+        },
+        "commonOpponents": {
+          "total": 52,
+          "better": 6,
+          "worse": 22
+        },
+        "seeding": {
+          "sharedBrackets": 21,
+          "ratio": 0.37868319291702873,
+          "seededSets": 712
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 1,
+            "share": 0.02168063069807991,
+            "chance": 0.27857252366965723
+          },
+          {
+            "key": "common",
+            "n": 52,
+            "share": 0.5277967741636731,
+            "chance": 0.15987463226645077
+          },
+          {
+            "key": "seeding",
+            "n": 21,
+            "share": 0.4359156888600096,
+            "chance": 0.3700840117760525
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.014606906278237554
+      }
+    },
+    {
+      "setId": "62504939",
+      "game": "Melee",
+      "eventId": 942011,
+      "tournamentId": 566812,
+      "tournamentName": "Monday Night Smashball @ Heart of The Game #22",
+      "eventName": "Melee Singles",
+      "startAt": 1689026400,
+      "completedAt": 1689035440,
+      "winner": {
+        "playerId": "1442352",
+        "tag": "BK_Rib",
+        "history": {
+          "sourcePlayerIds": [
+            "1442352"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "1442352",
+              "totalPages": 8,
+              "pagesFetched": 8,
+              "fetchedAt": 1793631719
+            }
+          ]
+        },
+        "rating": 1353.2953412322388,
+        "record": {
+          "wins": 31,
+          "losses": 100,
+          "total": 131
+        }
+      },
+      "loser": {
+        "playerId": "3208968",
+        "tag": "Logarithm",
+        "history": {
+          "sourcePlayerIds": [
+            "3208968"
+          ],
+          "complete": true,
+          "missingPlayerIds": [],
+          "incompletePlayerIds": [],
+          "snapshots": [
+            {
+              "playerId": "3208968",
+              "totalPages": 7,
+              "pagesFetched": 7,
+              "fetchedAt": 1793631515
+            }
+          ]
+        },
+        "rating": 1412.8409055860898,
+        "record": {
+          "wins": 20,
+          "losses": 34,
+          "total": 54
+        }
+      },
+      "score": {
+        "winner": 2,
+        "loser": 1
+      },
+      "probability": 0.41513632585832333,
+      "h2h": {
+        "wins": 0,
+        "losses": 1,
+        "total": 1
+      },
+      "evidence": {
+        "cachedGraphSetsBefore": 44012,
+        "cachedGameSetsBefore": 8027,
+        "winnerOpponents": 82,
+        "loserOpponents": 43
+      },
+      "botPrediction": {
+        "probability": 0.5372370405059002,
+        "h2h": {
+          "wins": 0,
+          "total": 1
+        },
+        "commonOpponents": {
+          "total": 12,
+          "better": 4,
+          "worse": 1
+        },
+        "seeding": {
+          "sharedBrackets": 3,
+          "ratio": 1.3187527373695493,
+          "seededSets": 184
+        },
+        "factors": [
+          {
+            "key": "h2h",
+            "n": 1,
+            "share": 0.07104556972215953,
+            "chance": 0.2772152191477194
+          },
+          {
+            "key": "common",
+            "n": 12,
+            "share": 0.27585870662829876,
+            "chance": 0.7079195478257679
+          },
+          {
+            "key": "seeding",
+            "n": 3,
+            "share": 0.6200279037540214,
+            "chance": 0.49464530815154034
+          },
+          {
+            "key": "slippi",
+            "n": 0,
+            "share": 0,
+            "chance": 0.5
+          }
+        ],
+        "priorShare": 0.03306781989552036
+      }
+    }
+  ],
+  "generatedAt": 1793634319,
+  "series": "monday-night-smashball",
+  "candidatePool": {
+    "label": "All saved eligible local singles; ranking limited to cached history coverage",
+    "selection": "All saved completed non-DQ Melee singles by default. With --candidates N: first N sets by the smaller participant appearance count (descending), then newest night, then set id. Appearances prioritize cache reuse, not upset strength.",
+    "totalSets": 703,
+    "selectedSets": 703,
+    "remainingSets": 0,
+    "selectedPlayers": 82,
+    "pendingPlayers": 0,
+    "remainingPlayersOutsidePool": 0
+  },
+  "cache": {
+    "file": "research_notes/global-player-history.json",
+    "immutable": false,
+    "note": "Completed player snapshots are reused, not refreshed. Paging is resumable but start.gg pagination is not transactional. Cache expansion can change rankings; never use these estimates as official reputation."
+  }
+}

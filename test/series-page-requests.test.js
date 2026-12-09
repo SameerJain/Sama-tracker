@@ -89,6 +89,41 @@ test('zero-win alias entries link their appearances instead of ending at zero', 
   assert.ok(checked > 0);
 });
 
+test('every number on by-the-numbers opens what it counts, and how it adds up', () => {
+  const page = html('ub-smash-royale/index.html');
+  const info = popups(page);
+  const start = page.indexOf('id="numbers"');
+  const card = page.slice(start, page.indexOf('<div class="sectionhead"', start));
+  const tiles = Object.fromEntries([...card.matchAll(/data-k="([^"]+)"><span>([^<]+)<\/span><b>([^<]*)<\/b>/g)].map((m) => [m[2], { key: m[1], value: Number(m[3].replace(/[^\d]/g, '')) }]));
+  assert.equal(Object.keys(tiles).length, 7);
+  for (const [label, { key }] of Object.entries(tiles)) assert.match(info[key]?.items?.[0] ?? '', /^<small>.+<\/small>$/, label);
+  const popup = (label) => info[tiles[label].key];
+  // each of these says how its number breaks down, and the parts add up to it
+  for (const label of ['Events held', 'Brackets run', 'Sets played', 'Games played', 'Unique lifetime players']) {
+    const parts = popup(label).items[0].match(/([\d,]+) from on and off weeks, ([\d,]+) more from Melee-only events and ([\d,]+) more from Misc\. Events\./);
+    assert.ok(parts, label);
+    assert.equal(parts.slice(1).reduce((sum, part) => sum + Number(part.replace(/,/g, '')), 0), tiles[label].value, label);
+  }
+  // the lists behind them are as long as the numbers, and every link goes somewhere
+  assert.equal(popup('Brackets run').links.length, tiles['Brackets run'].value);
+  assert.equal(popup('Events held').links.length, tiles['Events held'].value);
+  assert.match(popup('Events held').title, new RegExp(`^${tiles['Events held'].value} events$`));
+  // two tournaments on one date share a row, and neither loses its link
+  const shared = popup('Events held').links.filter((link) => link.also?.length);
+  assert.ok(shared.length > 0);
+  assert.ok(shared.every((link) => link.also.every((other) => other.u.startsWith('https://www.start.gg/tournament/'))));
+  for (const label of ['Events held', 'Brackets run', 'Sets played', 'Games played', 'Running since']) {
+    assert.ok(popup(label).links.length > 0, label);
+    assert.ok(popup(label).links.every((link) => /^https:\/\/www\.start\.gg\/(?:tournament\/)/.test(link.u) && !link.u.includes('undefined')), label);
+  }
+  // a year each, and together they hold every event
+  const years = popup('School years').items.slice(1);
+  assert.equal(years.length, tiles['School years'].value);
+  assert.equal(years.reduce((sum, line) => sum + Number(line.match(/· (\d+) event/)[1]), 0), tiles['Events held'].value);
+  // someone only at a Melee-only event or a Misc. Event still has their events behind them
+  assert.ok(popup('Unique lifetime players').items.slice(1).every((item) => info[item.match(/data-k="([^"]+)"/)[1]]?.links.length));
+});
+
 test('shared overview and top-8 result cells have source lists, and character popups name actual players', () => {
   for (const file of ['monday-night-smashball/index.html', 'ub-smash-royale/index.html', 'ub-smash-royale/off-weeks.html']) {
     const page = html(file);
@@ -102,7 +137,10 @@ test('shared overview and top-8 result cells have source lists, and character po
     const players = info['metric:players'].items;
     // why the count is a guess comes first, above the long list
     assert.match(players[0], /The player count is a best guess/, file);
-    assert.ok(players.slice(1).every((item) => /data-k="e:/.test(item)), file);
+    assert.ok(players.slice(1).every((item) => /data-k="(?:all-)?e:/.test(item)), file);
+    // the list is as long as the number on the tile
+    const tiles = Object.fromEntries([...page.slice(page.indexOf('class="viewtiles"')).matchAll(/data-k="([^"]+)"><span>[^<]+<\/span><b>([^<]*)<\/b>/g)].map((m) => [m[1], m[2]]));
+    assert.equal(players.length - 1, Number(tiles['metric:players'].replace(/[^\d]/g, '')), file);
     const top8 = Object.values(info).find((r) => /top 8/.test(r.title) && r.links?.length);
     assert.ok(top8?.links.every((l) => l.u.startsWith('https://www.start.gg/')), file);
     const characters = Object.entries(info).filter(([key]) => key.startsWith('c:'));

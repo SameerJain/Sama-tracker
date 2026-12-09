@@ -44,10 +44,3 @@ button:focus-visible,a:focus-visible{outline:2px solid #4c78a8;outline-offset:3p
   #recent-tbl td:nth-child(2){white-space:normal;min-width:120px;overflow-wrap:anywhere}
   .tablefilter{font-size:16px;box-sizing:border-box}
 }
-
-/* the notable upsets list opens from 10 to as many as 25 */
-.upsetlist tr.upset-more{display:none}
-.upsetlist.open tr.upset-more{display:table-row}
-.showmore{font:inherit;font-size:13px;background:none;border:0;color:var(--accent,#4c78a8);cursor:pointer;padding:6px 0}
-.showmore .more-open,.upsetlist.open .showmore .more-closed{display:none}
-.upsetlist.open .showmore .more-open{display:inline}
