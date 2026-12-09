@@ -11,6 +11,7 @@ process.env.STATE_DIR = directory;
 delete process.env.ANTHROPIC_API_KEY;
 const { state } = await import('../src/store.js');
 const { handleCommand } = await import('../src/commands/index.js');
+const { handleChoice } = await import('../src/commands/confirm.js');
 const { rememberAccounts, forgetParticipants } = await import('../src/accounts.js');
 const tracker = await import('../src/tracker.js');
 const startgg = await import('../src/startgg.js');
@@ -86,6 +87,22 @@ test('a tracked player comes up by the discord on their start.gg, with their pro
   assert.deepEqual(asked, ['profiles']);
 });
 
+test('removing a tracked player keeps their account available to /profile', async () => {
+  state.players = { 1: { userId: 1, playerId: 10, tag: 'Herbert', slug: 'user/herb', discordId: HERB } };
+  users = { 1: user('user/herb', 'Herbert', HERB) };
+
+  await handleChoice({
+    customId: `confirm:untrack:1:${HERB}`,
+    user: { id: HERB },
+    update: async () => {},
+    editReply: async () => {},
+  });
+
+  assert.deepEqual(state.players, {});
+  const calls = await profile({ picked: { id: HERB, bot: false } });
+  assert.equal(calls[1][1].embeds[0].data.url, 'https://www.start.gg/user/herb');
+});
+
 test('leaving the user out looks up whoever ran it, through /link', async () => {
   state.links = { [ME]: { userId: 4, slug: 'user/me', tag: 'Me' } };
   users = { 4: user('user/me', 'Me', ME) };
@@ -124,9 +141,8 @@ test('a start.gg that disconnected their discord does not count, and gets forgot
   const calls = await profile({ picked: { id: HERB, bot: false } });
   const [, miss] = calls[1];
   assert.match(miss.content, /^Couldn't find a start\.gg with Herb's Discord connected/);
-  // says what they have to do, since start.gg has no way to search by discord
-  assert.match(miss.content, /Ask them to run `\/link` with their start\.gg link once/);
-  assert.match(miss.content, /register for a tournament the bot checks/);
+  assert.match(miss.content, /They must first run `\/track add` or `\/link` with their start\.gg profile link/);
+  assert.match(miss.content, /start\.gg can't be searched by Discord/);
   // by name, so they don't get pinged or even mentioned
   assert.doesNotMatch(miss.content, /<@/);
   assert.deepEqual(miss.allowedMentions, { parse: [] });
@@ -135,7 +151,8 @@ test('a start.gg that disconnected their discord does not count, and gets forgot
 
 test('not finding yourself says how to fix it', async () => {
   const calls = await profile();
-  assert.match(calls[1][1], /Connect it on your start\.gg profile if you haven't, then `\/link` it/);
+  assert.match(calls[1][1], /First run `\/track add` or `\/link` with your start\.gg profile link/);
+  assert.match(calls[1][1], /start\.gg can't be searched by Discord/);
   // nothing saved for them and no reg reminder tournaments to look through
   assert.deepEqual(asked, []);
 });

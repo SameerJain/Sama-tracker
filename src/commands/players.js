@@ -69,6 +69,7 @@ confirmable('untrack', {
   run: (userId) => {
     const player = state.players[userId];
     if (!player) return { content: t('They aren\'t tracked anymore.') };
+    if (player.discordId) state.accounts[player.discordId] = player.userId;
     delete state.players[userId];
     save();
     return { content: t`Stopped tracking ${escapeMarkdown(player.tag)}.`, undo: player };
@@ -129,7 +130,10 @@ confirmable('cleanup', {
     cleanups.delete(target);
     if (!userIds) return { content: t('That button doesn\'t work anymore. Run `/t-o cleanup` again.') };
     const removed = userIds.map((userId) => state.players[userId]).filter(Boolean);
-    for (const player of removed) delete state.players[player.userId];
+    for (const player of removed) {
+      if (player.discordId) state.accounts[player.discordId] = player.userId;
+      delete state.players[player.userId];
+    }
     save();
     return { content: t`Untracked ${count(removed.length, 'player')}.`, undo: removed };
   },
@@ -265,11 +269,11 @@ async function profile(interaction) {
     return interaction.editReply({ content: null, embeds: embeds.withImage([card]), allowedMentions: { parse: [] } });
   }
   if (user.id === interaction.user.id) {
-    return interaction.editReply(t('Couldn\'t find a start.gg with your Discord connected. Connect it on your start.gg profile if you haven\'t, then `/link` it.'));
+    return interaction.editReply(t('Couldn\'t find a start.gg with your Discord connected. First run `/track add` or `/link` with your start.gg profile link. start.gg can\'t be searched by Discord.'));
   }
   // their name and not a mention, so nobody gets pinged. a name can spell out a role mention, so mentions are off too
   return interaction.editReply({
-    content: t`Couldn't find a start.gg with ${escapeMarkdown(member.displayName)}'s Discord connected.\n-# Ask them to run \`/link\` with their start.gg link once, or to register for a tournament the bot checks, and then this finds them. start.gg can't be searched by Discord`,
+    content: t`Couldn't find a start.gg with ${escapeMarkdown(member.displayName)}'s Discord connected.\n-# They must first run \`/track add\` or \`/link\` with their start.gg profile link. start.gg can't be searched by Discord.`,
     allowedMentions: { parse: [] },
   });
 }

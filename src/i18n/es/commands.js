@@ -128,10 +128,10 @@ export default {
   'Too late to undo. `/link` again with your start.gg profile link.':
     'Ya es tarde para deshacer. Usa `/link` otra vez con el enlace de tu perfil de start.gg.',
   'Bots don\'t have start.gg accounts.': 'Los bots no tienen cuentas de start.gg.',
-  'Couldn\'t find a start.gg with your Discord connected. Connect it on your start.gg profile if you haven\'t, then `/link` it.':
-    'No encontré un start.gg con tu Discord conectado. Conéctalo en tu perfil de start.gg si no lo has hecho y luego vincúlalo con `/link`.',
-  'Couldn\'t find a start.gg with {0}\'s Discord connected.\n-# Ask them to run `/link` with their start.gg link once, or to register for a tournament the bot checks, and then this finds them. start.gg can\'t be searched by Discord':
-    'No encontré un start.gg con el Discord de {0} conectado.\n-# Pídele que use `/link` una vez con su enlace de start.gg, o que se inscriba en un torneo que el bot revise, y entonces esto lo encuentra. start.gg no se puede buscar por Discord',
+  'Couldn\'t find a start.gg with your Discord connected. First run `/track add` or `/link` with your start.gg profile link. start.gg can\'t be searched by Discord.':
+    'No encontré un start.gg con tu Discord conectado. Primero usa `/track add` o `/link` con el enlace de tu perfil de start.gg. start.gg no se puede buscar por Discord.',
+  'Couldn\'t find a start.gg with {0}\'s Discord connected.\n-# They must first run `/track add` or `/link` with their start.gg profile link. start.gg can\'t be searched by Discord.':
+    'No encontré un start.gg con el Discord de {0} conectado.\n-# Primero debe usar `/track add` o `/link` con el enlace de su perfil de start.gg. start.gg no se puede buscar por Discord.',
   'No sets found.': 'No encontré sets.',
   '{0} has no current tournament run on start.gg.': '{0} no tiene un torneo en curso en start.gg.',
   // to.js
