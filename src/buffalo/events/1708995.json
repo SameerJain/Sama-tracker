@@ -1,0 +1,365 @@
+{
+  "tournament": {
+    "id": 947428,
+    "name": "Buffalo Monthly 09/12/26",
+    "slug": "tournament/buffalo-monthly-09-12-26",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 14,
+    "startAt": 1789246800,
+    "endAt": 1789264800,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1708995,
+    "name": "Tekken 8",
+    "slug": "tournament/buffalo-monthly-09-12-26/event/tekken-8",
+    "numEntrants": 6,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  "entrants": [
+    {
+      "name": "ThuhRealMak",
+      "players": [
+        {
+          "id": 311769,
+          "tag": "ThuhRealMak",
+          "slug": "user/b4d27784"
+        }
+      ]
+    },
+    {
+      "name": "JJBREEZE",
+      "players": [
+        {
+          "id": 688460,
+          "tag": "JJBREEZE",
+          "slug": "user/285fb23d"
+        }
+      ]
+    },
+    {
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    },
+    {
+      "name": "585Z | AresInferno",
+      "players": [
+        {
+          "id": 4498831,
+          "tag": "AresInferno",
+          "slug": "user/4c834f3c"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Menis Puncher",
+      "players": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher",
+          "slug": "user/0d9483c3"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Themail",
+      "players": [
+        {
+          "id": 2066733,
+          "tag": "Themail",
+          "slug": "user/45848e30"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "JJBREEZE",
+      "players": [
+        {
+          "id": 688460,
+          "tag": "JJBREEZE",
+          "slug": "user/285fb23d"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "ThuhRealMak",
+      "players": [
+        {
+          "id": 311769,
+          "tag": "ThuhRealMak",
+          "slug": "user/b4d27784"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "BFGC | Menis Puncher",
+      "players": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher",
+          "slug": "user/0d9483c3"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "585Z | AresInferno",
+      "players": [
+        {
+          "id": 4498831,
+          "tag": "AresInferno",
+          "slug": "user/4c834f3c"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "BFGC | Themail",
+      "players": [
+        {
+          "id": 2066733,
+          "tag": "Themail",
+          "slug": "user/45848e30"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "107681214",
+      "wPlayers": [
+        {
+          "id": 688460,
+          "tag": "JJBREEZE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 311769,
+          "tag": "ThuhRealMak"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107681213",
+      "wPlayers": [
+        {
+          "id": 311769,
+          "tag": "ThuhRealMak"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 688460,
+          "tag": "JJBREEZE"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "107681228",
+      "wPlayers": [
+        {
+          "id": 311769,
+          "tag": "ThuhRealMak"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "107681212",
+      "wPlayers": [
+        {
+          "id": 688460,
+          "tag": "JJBREEZE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 311769,
+          "tag": "ThuhRealMak"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "107681227",
+      "wPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107681225",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4498831,
+          "tag": "AresInferno"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "107681226",
+      "wPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2066733,
+          "tag": "Themail"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107681211",
+      "wPlayers": [
+        {
+          "id": 311769,
+          "tag": "ThuhRealMak"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "107681210",
+      "wPlayers": [
+        {
+          "id": 688460,
+          "tag": "JJBREEZE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107681209",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2066733,
+          "tag": "Themail"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "107681207",
+      "wPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4498831,
+          "tag": "AresInferno"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1796901649646,
+  "source": "start.gg"
+}

@@ -1,0 +1,1323 @@
+{
+  "tournament": {
+    "id": 271339,
+    "name": "UB Smash Winter 2021 ONLINE #6",
+    "slug": "tournament/ub-smash-winter-2021-online-6",
+    "startAt": 1613005200,
+    "isOnline": false
+  },
+  "event": {
+    "id": 552851,
+    "name": "Ultimate Singles",
+    "slug": "tournament/ub-smash-winter-2021-online-6/event/ultimate-singles",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "3H | AKFirez",
+      "players": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez",
+          "slug": "user/bdd6b8eb"
+        }
+      ]
+    },
+    {
+      "name": "TP",
+      "players": [
+        {
+          "id": 1512891,
+          "tag": "TP",
+          "slug": "user/2b7ea748"
+        }
+      ]
+    },
+    {
+      "name": "Gravity",
+      "players": [
+        {
+          "id": 1523908,
+          "tag": "Gravity",
+          "slug": "user/2b48b5e3"
+        }
+      ]
+    },
+    {
+      "name": "TwitterDotCom/ | SaucySus69",
+      "players": [
+        {
+          "id": 33814,
+          "tag": "SaucySus69",
+          "slug": "user/8ca53d2a"
+        }
+      ]
+    },
+    {
+      "name": "Pernicious | Alex",
+      "players": [
+        {
+          "id": 2091974,
+          "tag": "Legoshi",
+          "slug": "user/ef33205a"
+        }
+      ]
+    },
+    {
+      "name": "Combat",
+      "players": [
+        {
+          "id": 1643987,
+          "tag": "Francesco",
+          "slug": "user/c0b5b5ed"
+        }
+      ]
+    },
+    {
+      "name": "rats | Dionysian",
+      "players": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian",
+          "slug": "user/bd0b5e7b"
+        }
+      ]
+    },
+    {
+      "name": "LoopZoop",
+      "players": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop",
+          "slug": "user/a15db8b5"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "3H | AKFirez",
+      "players": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez",
+          "slug": "user/bdd6b8eb"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "TwitterDotCom/ | SaucySus69",
+      "players": [
+        {
+          "id": 33814,
+          "tag": "SaucySus69",
+          "slug": "user/8ca53d2a"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Pernicious | Alex",
+      "players": [
+        {
+          "id": 2091974,
+          "tag": "Legoshi",
+          "slug": "user/ef33205a"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "rats | Dionysian",
+      "players": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian",
+          "slug": "user/bd0b5e7b"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Combat",
+      "players": [
+        {
+          "id": 1643987,
+          "tag": "Francesco",
+          "slug": "user/c0b5b5ed"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Gravity",
+      "players": [
+        {
+          "id": 1523908,
+          "tag": "Gravity",
+          "slug": "user/2b48b5e3"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "LoopZoop",
+      "players": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop",
+          "slug": "user/a15db8b5"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "TP",
+      "players": [
+        {
+          "id": 1512891,
+          "tag": "TP",
+          "slug": "user/2b7ea748"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "35239371",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 33814,
+          "tag": "SaucySus69"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "35239386",
+      "wPlayers": [
+        {
+          "id": 33814,
+          "tag": "SaucySus69"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2091974,
+          "tag": "Legoshi"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "35239385",
+      "wPlayers": [
+        {
+          "id": 33814,
+          "tag": "SaucySus69"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "35239370",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2091974,
+          "tag": "Legoshi"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "35239383",
+      "wPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1643987,
+          "tag": "Francesco"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "35239369",
+      "wPlayers": [
+        {
+          "id": 2091974,
+          "tag": "Legoshi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "35239384",
+      "wPlayers": [
+        {
+          "id": 33814,
+          "tag": "SaucySus69"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "35239381",
+      "wPlayers": [
+        {
+          "id": 1643987,
+          "tag": "Francesco"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "35239382",
+      "wPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "35239368",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 33814,
+          "tag": "SaucySus69"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "35239367",
+      "wPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "35239364",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1643987,
+          "tag": "Francesco"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "35239365",
+      "wPlayers": [
+        {
+          "id": 33814,
+          "tag": "SaucySus69"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "35239366",
+      "wPlayers": [
+        {
+          "id": 2091974,
+          "tag": "Legoshi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Wii Fit Trainer",
+      "lChar": "Steve",
+      "wEntrant": "6831314",
+      "lEntrant": "6831330",
+      "wPlayers": [
+        {
+          "id": 33814,
+          "tag": "SaucySus69"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "setId": "35239371"
+    },
+    {
+      "wChar": "Wii Fit Trainer",
+      "lChar": "Steve",
+      "wEntrant": "6831314",
+      "lEntrant": "6831330",
+      "wPlayers": [
+        {
+          "id": 33814,
+          "tag": "SaucySus69"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "setId": "35239371"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Wii Fit Trainer",
+      "wEntrant": "6831330",
+      "lEntrant": "6831314",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 33814,
+          "tag": "SaucySus69"
+        }
+      ],
+      "setId": "35239371"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Wii Fit Trainer",
+      "wEntrant": "6831330",
+      "lEntrant": "6831314",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 33814,
+          "tag": "SaucySus69"
+        }
+      ],
+      "setId": "35239371"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Wii Fit Trainer",
+      "wEntrant": "6831330",
+      "lEntrant": "6831314",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 33814,
+          "tag": "SaucySus69"
+        }
+      ],
+      "setId": "35239371"
+    },
+    {
+      "wChar": "Wii Fit Trainer",
+      "lChar": "Joker",
+      "wEntrant": "6831314",
+      "lEntrant": "6831621",
+      "wPlayers": [
+        {
+          "id": 33814,
+          "tag": "SaucySus69"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2091974,
+          "tag": "Legoshi"
+        }
+      ],
+      "setId": "35239386"
+    },
+    {
+      "wChar": "Wii Fit Trainer",
+      "lChar": "Wolf",
+      "wEntrant": "6831314",
+      "lEntrant": "6831621",
+      "wPlayers": [
+        {
+          "id": 33814,
+          "tag": "SaucySus69"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2091974,
+          "tag": "Legoshi"
+        }
+      ],
+      "setId": "35239386"
+    },
+    {
+      "wChar": "Wii Fit Trainer",
+      "lChar": "Wolf",
+      "wEntrant": "6831314",
+      "lEntrant": "6831621",
+      "wPlayers": [
+        {
+          "id": 33814,
+          "tag": "SaucySus69"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2091974,
+          "tag": "Legoshi"
+        }
+      ],
+      "setId": "35239386"
+    },
+    {
+      "wChar": "Ice Climbers",
+      "lChar": "Wii Fit Trainer",
+      "wEntrant": "6831565",
+      "lEntrant": "6831314",
+      "wPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 33814,
+          "tag": "SaucySus69"
+        }
+      ],
+      "setId": "35239385"
+    },
+    {
+      "wChar": "Inkling",
+      "lChar": "Ice Climbers",
+      "wEntrant": "6831314",
+      "lEntrant": "6831565",
+      "wPlayers": [
+        {
+          "id": 33814,
+          "tag": "SaucySus69"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "setId": "35239385"
+    },
+    {
+      "wChar": "Ice Climbers",
+      "lChar": "Wii Fit Trainer",
+      "wEntrant": "6831565",
+      "lEntrant": "6831314",
+      "wPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 33814,
+          "tag": "SaucySus69"
+        }
+      ],
+      "setId": "35239385"
+    },
+    {
+      "wChar": "Wii Fit Trainer",
+      "lChar": "Ice Climbers",
+      "wEntrant": "6831314",
+      "lEntrant": "6831565",
+      "wPlayers": [
+        {
+          "id": 33814,
+          "tag": "SaucySus69"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "setId": "35239385"
+    },
+    {
+      "wChar": "Wii Fit Trainer",
+      "lChar": "Ice Climbers",
+      "wEntrant": "6831314",
+      "lEntrant": "6831565",
+      "wPlayers": [
+        {
+          "id": 33814,
+          "tag": "SaucySus69"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "setId": "35239385"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Wolf",
+      "wEntrant": "6831330",
+      "lEntrant": "6831621",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2091974,
+          "tag": "Legoshi"
+        }
+      ],
+      "setId": "35239370"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Wolf",
+      "wEntrant": "6831330",
+      "lEntrant": "6831621",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2091974,
+          "tag": "Legoshi"
+        }
+      ],
+      "setId": "35239370"
+    },
+    {
+      "wChar": "Joker",
+      "lChar": "Steve",
+      "wEntrant": "6831621",
+      "lEntrant": "6831330",
+      "wPlayers": [
+        {
+          "id": 2091974,
+          "tag": "Legoshi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "setId": "35239370"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Joker",
+      "wEntrant": "6831330",
+      "lEntrant": "6831621",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2091974,
+          "tag": "Legoshi"
+        }
+      ],
+      "setId": "35239370"
+    },
+    {
+      "wChar": "Zero Suit Samus",
+      "lChar": "Ice Climbers",
+      "wEntrant": "6831597",
+      "lEntrant": "6831565",
+      "wPlayers": [
+        {
+          "id": 1643987,
+          "tag": "Francesco"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "setId": "35239383"
+    },
+    {
+      "wChar": "Ice Climbers",
+      "lChar": "Zero Suit Samus",
+      "wEntrant": "6831565",
+      "lEntrant": "6831597",
+      "wPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1643987,
+          "tag": "Francesco"
+        }
+      ],
+      "setId": "35239383"
+    },
+    {
+      "wChar": "Ice Climbers",
+      "lChar": "Zero Suit Samus",
+      "wEntrant": "6831565",
+      "lEntrant": "6831597",
+      "wPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1643987,
+          "tag": "Francesco"
+        }
+      ],
+      "setId": "35239383"
+    },
+    {
+      "wChar": "Ice Climbers",
+      "lChar": "Wolf",
+      "wEntrant": "6831565",
+      "lEntrant": "6831597",
+      "wPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1643987,
+          "tag": "Francesco"
+        }
+      ],
+      "setId": "35239383"
+    },
+    {
+      "wChar": "Ice Climbers",
+      "lChar": "Joker",
+      "wEntrant": "6831565",
+      "lEntrant": "6831621",
+      "wPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2091974,
+          "tag": "Legoshi"
+        }
+      ],
+      "setId": "35239369"
+    },
+    {
+      "wChar": "Wolf",
+      "lChar": "Diddy Kong",
+      "wEntrant": "6831621",
+      "lEntrant": "6831565",
+      "wPlayers": [
+        {
+          "id": 2091974,
+          "tag": "Legoshi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "setId": "35239369"
+    },
+    {
+      "wChar": "Wolf",
+      "lChar": "Diddy Kong",
+      "wEntrant": "6831621",
+      "lEntrant": "6831565",
+      "wPlayers": [
+        {
+          "id": 2091974,
+          "tag": "Legoshi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "setId": "35239369"
+    },
+    {
+      "wChar": "Pikachu",
+      "lChar": "Wolf",
+      "wEntrant": "6831565",
+      "lEntrant": "6831621",
+      "wPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2091974,
+          "tag": "Legoshi"
+        }
+      ],
+      "setId": "35239369"
+    },
+    {
+      "wChar": "Wolf",
+      "lChar": "Ice Climbers",
+      "wEntrant": "6831621",
+      "lEntrant": "6831565",
+      "wPlayers": [
+        {
+          "id": 2091974,
+          "tag": "Legoshi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "setId": "35239369"
+    },
+    {
+      "wChar": "Ken",
+      "lChar": "Wii Fit Trainer",
+      "wEntrant": "6829382",
+      "lEntrant": "6831314",
+      "wPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 33814,
+          "tag": "SaucySus69"
+        }
+      ],
+      "setId": "35239384"
+    },
+    {
+      "wChar": "Mii Brawler",
+      "lChar": "Ken",
+      "wEntrant": "6831314",
+      "lEntrant": "6829382",
+      "wPlayers": [
+        {
+          "id": 33814,
+          "tag": "SaucySus69"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "setId": "35239384"
+    },
+    {
+      "wChar": "Mii Swordfighter",
+      "lChar": "Ryu",
+      "wEntrant": "6831314",
+      "lEntrant": "6829382",
+      "wPlayers": [
+        {
+          "id": 33814,
+          "tag": "SaucySus69"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "setId": "35239384"
+    },
+    {
+      "wChar": "Mii Gunner",
+      "lChar": "Snake",
+      "wEntrant": "6831314",
+      "lEntrant": "6829382",
+      "wPlayers": [
+        {
+          "id": 33814,
+          "tag": "SaucySus69"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "setId": "35239384"
+    },
+    {
+      "wChar": "Zero Suit Samus",
+      "lChar": "Falco",
+      "wEntrant": "6831597",
+      "lEntrant": "6831506",
+      "wPlayers": [
+        {
+          "id": 1643987,
+          "tag": "Francesco"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "setId": "35239381"
+    },
+    {
+      "wChar": "Zero Suit Samus",
+      "lChar": "Zero Suit Samus",
+      "wEntrant": "6831597",
+      "lEntrant": "6831506",
+      "wPlayers": [
+        {
+          "id": 1643987,
+          "tag": "Francesco"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "setId": "35239381"
+    },
+    {
+      "wChar": "Zero Suit Samus",
+      "lChar": "R.O.B.",
+      "wEntrant": "6831597",
+      "lEntrant": "6831506",
+      "wPlayers": [
+        {
+          "id": 1643987,
+          "tag": "Francesco"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "setId": "35239381"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Inkling",
+      "wEntrant": "6831330",
+      "lEntrant": "6831314",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 33814,
+          "tag": "SaucySus69"
+        }
+      ],
+      "setId": "35239368"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Wii Fit Trainer",
+      "wEntrant": "6831330",
+      "lEntrant": "6831314",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 33814,
+          "tag": "SaucySus69"
+        }
+      ],
+      "setId": "35239368"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Inkling",
+      "wEntrant": "6831330",
+      "lEntrant": "6831314",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 33814,
+          "tag": "SaucySus69"
+        }
+      ],
+      "setId": "35239368"
+    },
+    {
+      "wChar": "Ken",
+      "lChar": "Ice Climbers",
+      "wEntrant": "6829382",
+      "lEntrant": "6831565",
+      "wPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "setId": "35239367"
+    },
+    {
+      "wChar": "Ice Climbers",
+      "lChar": "Ken",
+      "wEntrant": "6831565",
+      "lEntrant": "6829382",
+      "wPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "setId": "35239367"
+    },
+    {
+      "wChar": "Ice Climbers",
+      "lChar": "Ryu",
+      "wEntrant": "6831565",
+      "lEntrant": "6829382",
+      "wPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "setId": "35239367"
+    },
+    {
+      "wChar": "Ice Climbers",
+      "lChar": "Snake",
+      "wEntrant": "6831565",
+      "lEntrant": "6829382",
+      "wPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "setId": "35239367"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Zero Suit Samus",
+      "wEntrant": "6831330",
+      "lEntrant": "6831597",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1643987,
+          "tag": "Francesco"
+        }
+      ],
+      "setId": "35239364"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Zero Suit Samus",
+      "wEntrant": "6831330",
+      "lEntrant": "6831597",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1643987,
+          "tag": "Francesco"
+        }
+      ],
+      "setId": "35239364"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Zero Suit Samus",
+      "wEntrant": "6831330",
+      "lEntrant": "6831597",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1643987,
+          "tag": "Francesco"
+        }
+      ],
+      "setId": "35239364"
+    },
+    {
+      "wChar": "Wii Fit Trainer",
+      "lChar": "R.O.B.",
+      "wEntrant": "6831314",
+      "lEntrant": "6831506",
+      "wPlayers": [
+        {
+          "id": 33814,
+          "tag": "SaucySus69"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "setId": "35239365"
+    },
+    {
+      "wChar": "Wii Fit Trainer",
+      "lChar": "Falco",
+      "wEntrant": "6831314",
+      "lEntrant": "6831506",
+      "wPlayers": [
+        {
+          "id": 33814,
+          "tag": "SaucySus69"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "setId": "35239365"
+    },
+    {
+      "wChar": "Wii Fit Trainer",
+      "lChar": "Zero Suit Samus",
+      "wEntrant": "6831314",
+      "lEntrant": "6831506",
+      "wPlayers": [
+        {
+          "id": 33814,
+          "tag": "SaucySus69"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "setId": "35239365"
+    }
+  ],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

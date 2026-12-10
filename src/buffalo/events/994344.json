@@ -1,0 +1,153 @@
+{
+  "tournament": {
+    "id": 594975,
+    "name": "Ub Smash Club Off Week #2 - Fall 2023 (Doubles)",
+    "slug": "tournament/ub-smash-club-off-week-2-fall-2023-doubles",
+    "startAt": 1696460400,
+    "isOnline": false
+  },
+  "event": {
+    "id": 994344,
+    "name": "Ultimate Doubles",
+    "slug": "tournament/ub-smash-club-off-week-2-fall-2023-doubles/event/ultimate-doubles",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "SWISH / PolarChan",
+      "players": [
+        {
+          "id": 148134,
+          "tag": "SWISH",
+          "slug": "user/b325655c"
+        },
+        {
+          "id": 155979,
+          "tag": "PolarChan",
+          "slug": "user/8b77ad32"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Samatron / MEGA CHAD",
+      "players": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD",
+          "slug": "user/1744b404"
+        },
+        {
+          "id": 1176894,
+          "tag": "Samatron",
+          "slug": "user/f64a83c8"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Redsaw / Crisis",
+      "players": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87",
+          "slug": "user/f51ce922"
+        },
+        {
+          "id": 2842804,
+          "tag": "Redsaw",
+          "slug": "user/542550f2"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Sauce / UpTilted",
+      "players": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted",
+          "slug": "user/e4fd7bcb"
+        },
+        {
+          "id": 2276114,
+          "tag": "Sauce",
+          "slug": "user/813de782"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Playmaker / DG",
+      "players": [
+        {
+          "id": 2025333,
+          "tag": "Playmaker",
+          "slug": "user/ed019b4e"
+        },
+        {
+          "id": 2450682,
+          "tag": "DG",
+          "slug": "user/8f20fe51"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "9th Life / Dagel",
+      "players": [
+        {
+          "id": 179750,
+          "tag": "Dagel",
+          "slug": "user/a8a237c3"
+        },
+        {
+          "id": 3666243,
+          "tag": "9th Life"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Zanya / King David",
+      "players": [
+        {
+          "id": 266892,
+          "tag": "Zanya",
+          "slug": "user/99a355dd"
+        },
+        {
+          "id": 1075630,
+          "tag": "King David",
+          "slug": "user/f5213d7a"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Interstellar / astra",
+      "players": [
+        {
+          "id": 2994579,
+          "tag": "astra",
+          "slug": "user/017ae864"
+        },
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW",
+          "slug": "user/4c99d3df"
+        }
+      ]
+    }
+  ],
+  "sets": [],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

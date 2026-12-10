@@ -1,0 +1,538 @@
+{
+  "tournament": {
+    "id": 827323,
+    "name": "Midweek Melee at UB",
+    "slug": "tournament/midweek-melee-at-ub",
+    "startAt": 1757503800,
+    "isOnline": false
+  },
+  "event": {
+    "id": 1455581,
+    "name": "Melee Singles",
+    "slug": "tournament/midweek-melee-at-ub/event/melee-singles",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "SU | Swoggles",
+      "players": [
+        {
+          "id": 704402,
+          "tag": "Swoggles",
+          "slug": "user/22590b9b"
+        }
+      ]
+    },
+    {
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "name": "FlaagrasMiddleNut",
+      "players": [
+        {
+          "id": 4968016,
+          "tag": "FlaagrasMiddleNut",
+          "slug": "user/a9e3c381"
+        }
+      ]
+    },
+    {
+      "name": "716 | Plum",
+      "players": [
+        {
+          "id": 2308594,
+          "tag": "Plum",
+          "slug": "user/6512a980"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Themail",
+      "players": [
+        {
+          "id": 2066733,
+          "tag": "Themail",
+          "slug": "user/45848e30"
+        }
+      ]
+    },
+    {
+      "name": "Composure",
+      "players": [
+        {
+          "id": 2238020,
+          "tag": "Composure",
+          "slug": "user/ae1b615c"
+        }
+      ]
+    },
+    {
+      "name": "KnockedArrow",
+      "players": [
+        {
+          "id": 2022234,
+          "tag": "KnockedArrow",
+          "slug": "user/674dfecf"
+        }
+      ]
+    },
+    {
+      "name": "Tire",
+      "players": [
+        {
+          "id": 4968153,
+          "tag": "Tire"
+        }
+      ]
+    },
+    {
+      "name": "20XX | Soulja",
+      "players": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS",
+          "slug": "user/99fd1616"
+        }
+      ]
+    },
+    {
+      "name": "Skitter",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "20XX | Soulja",
+      "players": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS",
+          "slug": "user/99fd1616"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Skitter",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "FlaagrasMiddleNut",
+      "players": [
+        {
+          "id": 4968016,
+          "tag": "FlaagrasMiddleNut",
+          "slug": "user/a9e3c381"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Tire",
+      "players": [
+        {
+          "id": 4968153,
+          "tag": "Tire"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "SU | Swoggles",
+      "players": [
+        {
+          "id": 704402,
+          "tag": "Swoggles",
+          "slug": "user/22590b9b"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Composure",
+      "players": [
+        {
+          "id": 2238020,
+          "tag": "Composure",
+          "slug": "user/ae1b615c"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "716 | Plum",
+      "players": [
+        {
+          "id": 2308594,
+          "tag": "Plum",
+          "slug": "user/6512a980"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "93722078",
+      "wPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "93722109",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4968016,
+          "tag": "FlaagrasMiddleNut"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "93722108",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "93722107",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 704402,
+          "tag": "Swoggles"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "93722077",
+      "wPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4968016,
+          "tag": "FlaagrasMiddleNut"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "93722106",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4968153,
+          "tag": "Tire"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93722102",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2066733,
+          "tag": "Themail"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "93722105",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2238020,
+          "tag": "Composure"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93722104",
+      "wPlayers": [
+        {
+          "id": 4968153,
+          "tag": "Tire"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2308594,
+          "tag": "Plum"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93722076",
+      "wPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 704402,
+          "tag": "Swoggles"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93722075",
+      "wPlayers": [
+        {
+          "id": 4968016,
+          "tag": "FlaagrasMiddleNut"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "93722100",
+      "wPlayers": [
+        {
+          "id": 2308594,
+          "tag": "Plum"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2022234,
+          "tag": "KnockedArrow"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93722074",
+      "wPlayers": [
+        {
+          "id": 704402,
+          "tag": "Swoggles"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2308594,
+          "tag": "Plum"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "93722073",
+      "wPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4968153,
+          "tag": "Tire"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93722072",
+      "wPlayers": [
+        {
+          "id": 4968016,
+          "tag": "FlaagrasMiddleNut"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "93722068",
+      "wPlayers": [
+        {
+          "id": 4968153,
+          "tag": "Tire"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2066733,
+          "tag": "Themail"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "93722071",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2238020,
+          "tag": "Composure"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93722064",
+      "wPlayers": [
+        {
+          "id": 2238020,
+          "tag": "Composure"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2022234,
+          "tag": "KnockedArrow"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

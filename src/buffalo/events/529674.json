@@ -1,0 +1,1188 @@
+{
+  "tournament": {
+    "id": 253255,
+    "name": "UB Smash Offline #7",
+    "slug": "tournament/ub-smash-offline-7",
+    "startAt": 1604530500,
+    "isOnline": false
+  },
+  "event": {
+    "id": 529674,
+    "name": "Ultimate Singles",
+    "slug": "tournament/ub-smash-offline-7/event/ultimate-singles",
+    "numEntrants": 14,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "TP",
+      "players": [
+        {
+          "id": 1512891,
+          "tag": "TP",
+          "slug": "user/2b7ea748"
+        }
+      ]
+    },
+    {
+      "name": "KingKirb64",
+      "players": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64",
+          "slug": "user/023cc333"
+        }
+      ]
+    },
+    {
+      "name": "LB | Riiiiii",
+      "players": [
+        {
+          "id": 990260,
+          "tag": "Riiiiii",
+          "slug": "user/3da363cf"
+        }
+      ]
+    },
+    {
+      "name": "16bit",
+      "players": [
+        {
+          "id": 391675,
+          "tag": "16bit",
+          "slug": "user/4f4bea49"
+        }
+      ]
+    },
+    {
+      "name": "amerks",
+      "players": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks",
+          "slug": "user/8d6a2ea4"
+        }
+      ]
+    },
+    {
+      "name": "Danny_Rapps",
+      "players": [
+        {
+          "id": 2081662,
+          "tag": "Danny_Rapps"
+        }
+      ]
+    },
+    {
+      "name": "Sakho",
+      "players": [
+        {
+          "id": 2081648,
+          "tag": "Sakho"
+        }
+      ]
+    },
+    {
+      "name": "LoopZoop",
+      "players": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop",
+          "slug": "user/a15db8b5"
+        }
+      ]
+    },
+    {
+      "name": "Exo | funny",
+      "players": [
+        {
+          "id": 232362,
+          "tag": "funny",
+          "slug": "user/e9f9031b"
+        }
+      ]
+    },
+    {
+      "name": "Donut",
+      "players": [
+        {
+          "id": 2016698,
+          "tag": "Donut",
+          "slug": "user/c5faa487"
+        }
+      ]
+    },
+    {
+      "name": "MrSmarty",
+      "players": [
+        {
+          "id": 2016696,
+          "tag": "MrSmarty",
+          "slug": "user/205faa50"
+        }
+      ]
+    },
+    {
+      "name": "Kabayeezy",
+      "players": [
+        {
+          "id": 2236909,
+          "tag": "Kabayeezy"
+        }
+      ]
+    },
+    {
+      "name": "flipflop",
+      "players": [
+        {
+          "id": 1393083,
+          "tag": "flipflop",
+          "slug": "user/280609a5"
+        }
+      ]
+    },
+    {
+      "name": "MRW",
+      "players": [
+        {
+          "id": 297614,
+          "tag": "MRW",
+          "slug": "user/81aaff42"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Kabayeezy",
+      "players": [
+        {
+          "id": 2236909,
+          "tag": "Kabayeezy"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "flipflop",
+      "players": [
+        {
+          "id": 1393083,
+          "tag": "flipflop",
+          "slug": "user/280609a5"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "KingKirb64",
+      "players": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64",
+          "slug": "user/023cc333"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "MRW",
+      "players": [
+        {
+          "id": 297614,
+          "tag": "MRW",
+          "slug": "user/81aaff42"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "TP",
+      "players": [
+        {
+          "id": 1512891,
+          "tag": "TP",
+          "slug": "user/2b7ea748"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "LB | Riiiiii",
+      "players": [
+        {
+          "id": 990260,
+          "tag": "Riiiiii",
+          "slug": "user/3da363cf"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Exo | funny",
+      "players": [
+        {
+          "id": 232362,
+          "tag": "funny",
+          "slug": "user/e9f9031b"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "LoopZoop",
+      "players": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop",
+          "slug": "user/a15db8b5"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "33232933",
+      "wPlayers": [
+        {
+          "id": 2236909,
+          "tag": "Kabayeezy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "33232948",
+      "wPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33232932",
+      "wPlayers": [
+        {
+          "id": 2236909,
+          "tag": "Kabayeezy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "33232947",
+      "wPlayers": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33232946",
+      "wPlayers": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33232930",
+      "wPlayers": [
+        {
+          "id": 2236909,
+          "tag": "Kabayeezy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "33232945",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 990260,
+          "tag": "Riiiiii"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "33232927",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 990260,
+          "tag": "Riiiiii"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33232931",
+      "wPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33232929",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33228794",
+      "wPlayers": [
+        {
+          "id": 990260,
+          "tag": "Riiiiii"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2016696,
+          "tag": "MrSmarty"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33228798",
+      "wPlayers": [
+        {
+          "id": 990260,
+          "tag": "Riiiiii"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "33228783",
+      "wPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2016696,
+          "tag": "MrSmarty"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33228790",
+      "wPlayers": [
+        {
+          "id": 391675,
+          "tag": "16bit"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2016696,
+          "tag": "MrSmarty"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33228765",
+      "wPlayers": [
+        {
+          "id": 2236909,
+          "tag": "Kabayeezy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2016698,
+          "tag": "Donut"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33228801",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "33228788",
+      "wPlayers": [
+        {
+          "id": 990260,
+          "tag": "Riiiiii"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33228771",
+      "wPlayers": [
+        {
+          "id": 2236909,
+          "tag": "Kabayeezy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2081648,
+          "tag": "Sakho"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33228797",
+      "wPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33228780",
+      "wPlayers": [
+        {
+          "id": 2236909,
+          "tag": "Kabayeezy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33228802",
+      "wPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2016696,
+          "tag": "MrSmarty"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33228785",
+      "wPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 391675,
+          "tag": "16bit"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33228773",
+      "wPlayers": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2016698,
+          "tag": "Donut"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33228782",
+      "wPlayers": [
+        {
+          "id": 2081648,
+          "tag": "Sakho"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2081662,
+          "tag": "Danny_Rapps"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33228786",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2016696,
+          "tag": "MrSmarty"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33228791",
+      "wPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 990260,
+          "tag": "Riiiiii"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33228769",
+      "wPlayers": [
+        {
+          "id": 2016698,
+          "tag": "Donut"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2081648,
+          "tag": "Sakho"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "33228789",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "33228770",
+      "wPlayers": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "33228774",
+      "wPlayers": [
+        {
+          "id": 2236909,
+          "tag": "Kabayeezy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33228803",
+      "wPlayers": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 391675,
+          "tag": "16bit"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "33228799",
+      "wPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33228777",
+      "wPlayers": [
+        {
+          "id": 2236909,
+          "tag": "Kabayeezy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33228776",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2081662,
+          "tag": "Danny_Rapps"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33228767",
+      "wPlayers": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33228764",
+      "wPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2081648,
+          "tag": "Sakho"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33228762",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2016698,
+          "tag": "Donut"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33228768",
+      "wPlayers": [
+        {
+          "id": 2236909,
+          "tag": "Kabayeezy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2081662,
+          "tag": "Danny_Rapps"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33228792",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 391675,
+          "tag": "16bit"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "33228800",
+      "wPlayers": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2016696,
+          "tag": "MrSmarty"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33228778",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33228779",
+      "wPlayers": [
+        {
+          "id": 2016698,
+          "tag": "Donut"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2081662,
+          "tag": "Danny_Rapps"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33228775",
+      "wPlayers": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2081648,
+          "tag": "Sakho"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33228795",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33228796",
+      "wPlayers": [
+        {
+          "id": 990260,
+          "tag": "Riiiiii"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 391675,
+          "tag": "16bit"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33228781",
+      "wPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2016698,
+          "tag": "Donut"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "33228787",
+      "wPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 391675,
+          "tag": "16bit"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33228784",
+      "wPlayers": [
+        {
+          "id": 990260,
+          "tag": "Riiiiii"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33228766",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2081648,
+          "tag": "Sakho"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33228763",
+      "wPlayers": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2081662,
+          "tag": "Danny_Rapps"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33228793",
+      "wPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "33228772",
+      "wPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2081662,
+          "tag": "Danny_Rapps"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

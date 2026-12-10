@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1716080,
+    "name": "Guilty Gear Strive",
+    "slug": "tournament/buffalo-weekly-09-26-2026/event/guilty-gear-strive",
+    "numEntrants": 6,
+    "videogame": {
+      "id": 33945,
+      "displayName": "Guilty Gear: Strive"
+    }
+  },
+  {
+    "id": 1716081,
+    "name": "Marvel Tokon",
+    "slug": "tournament/buffalo-weekly-09-26-2026/event/marvel-tokon",
+    "numEntrants": 6,
+    "videogame": {
+      "id": 107706,
+      "displayName": "Marvel Tokon: Fighting Souls"
+    }
+  }
+]

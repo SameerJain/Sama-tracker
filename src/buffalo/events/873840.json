@@ -1,0 +1,25 @@
+{
+  "tournament": {
+    "id": 529013,
+    "name": "UB Smash Club #16 Fall 2022 (Offline)",
+    "slug": "tournament/ub-smash-club-16-fall-2022-offline",
+    "startAt": 1678320000,
+    "isOnline": false
+  },
+  "event": {
+    "id": 873840,
+    "name": "Ultimate Singles",
+    "slug": "tournament/ub-smash-club-16-fall-2022-offline/event/ultimate-singles",
+    "numEntrants": 20,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [],
+  "standings": [],
+  "sets": [],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

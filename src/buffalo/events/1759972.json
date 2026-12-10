@@ -1,0 +1,347 @@
+{
+  "tournament": {
+    "id": 976779,
+    "name": "Buffalo Weekly 11/21/2026",
+    "slug": "tournament/buffalo-weekly-11-21-2026",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 12,
+    "startAt": 1795298400,
+    "endAt": 1795318200,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1759972,
+    "name": "Virtua Fighter 5",
+    "slug": "tournament/buffalo-weekly-11-21-2026/event/virtua-fighter-5",
+    "numEntrants": 6,
+    "videogame": {
+      "id": 5388,
+      "displayName": "Virtua Fighter 5"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Wis'adel's ATM | James Granblue",
+      "players": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue",
+          "slug": "user/aa0a2b57"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Bourgeois Tag",
+      "players": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "McMoney",
+      "players": [
+        {
+          "id": 155175,
+          "tag": "McMoney",
+          "slug": "user/ecccc1e7"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | ATKofOpportunity",
+      "players": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity",
+          "slug": "user/17d4400c"
+        }
+      ]
+    },
+    {
+      "name": "Cheesenut",
+      "players": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut",
+          "slug": "user/ce6501b3"
+        }
+      ]
+    },
+    {
+      "name": "McCent",
+      "players": [
+        {
+          "id": 157391,
+          "tag": "McCent",
+          "slug": "user/b401e2d5"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "McMoney",
+      "players": [
+        {
+          "id": 155175,
+          "tag": "McMoney",
+          "slug": "user/ecccc1e7"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "McCent",
+      "players": [
+        {
+          "id": 157391,
+          "tag": "McCent",
+          "slug": "user/b401e2d5"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "BFGC | Bourgeois Tag",
+      "players": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "BFGC | ATKofOpportunity",
+      "players": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity",
+          "slug": "user/17d4400c"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Cheesenut",
+      "players": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut",
+          "slug": "user/ce6501b3"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Wis'adel's ATM | James Granblue",
+      "players": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue",
+          "slug": "user/aa0a2b57"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "110463915",
+      "wPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "110463930",
+      "wPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110463914",
+      "wPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110463929",
+      "wPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110463928",
+      "wPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110463927",
+      "wPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110463913",
+      "wPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110463912",
+      "wPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110463911",
+      "wPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110463909",
+      "wPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1796901649646,
+  "source": "start.gg"
+}

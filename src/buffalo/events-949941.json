@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1702871,
+    "name": "Marvel Tokon",
+    "slug": "tournament/buffalo-weekly-09-05-2026/event/marvel-tokon",
+    "numEntrants": 9,
+    "videogame": {
+      "id": 107706,
+      "displayName": "Marvel Tokon: Fighting Souls"
+    }
+  },
+  {
+    "id": 1702875,
+    "name": "Blazblue Centralfiction",
+    "slug": "tournament/buffalo-weekly-09-05-2026/event/blazblue-centralfiction",
+    "numEntrants": 4,
+    "videogame": {
+      "id": 37,
+      "displayName": "BlazBlue: Central Fiction"
+    }
+  }
+]

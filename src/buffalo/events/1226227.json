@@ -1,0 +1,444 @@
+{
+  "tournament": {
+    "id": 714644,
+    "name": "Monday Night SmashBall @ Heart of The Game 82 ft. Ult, Melee, SF6",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-82-ft-ult",
+    "startAt": 1727733600,
+    "city": "Buffalo",
+    "venueName": null,
+    "isOnline": false
+  },
+  "event": {
+    "id": 1226227,
+    "name": "Melee Singles",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-82-ft-ult/event/melee-singles",
+    "numEntrants": 6,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Skitter",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    },
+    {
+      "name": "HotSauce",
+      "players": [
+        {
+          "id": 11847,
+          "tag": "HotSauce",
+          "slug": "user/0c3dcb0f"
+        }
+      ]
+    },
+    {
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "name": "BFLO | Soulja",
+      "players": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS",
+          "slug": "user/99fd1616"
+        }
+      ]
+    },
+    {
+      "name": "716 | Plum",
+      "players": [
+        {
+          "id": 2308594,
+          "tag": "Plum",
+          "slug": "user/6512a980"
+        }
+      ]
+    },
+    {
+      "name": "BigRigBlues",
+      "players": [
+        {
+          "id": 2161187,
+          "tag": "BigRigBlues",
+          "slug": "user/bb8abd8b"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Skitter",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "BFLO | Soulja",
+      "players": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS",
+          "slug": "user/99fd1616"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "716 | Plum",
+      "players": [
+        {
+          "id": 2308594,
+          "tag": "Plum",
+          "slug": "user/6512a980"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "HotSauce",
+      "players": [
+        {
+          "id": 11847,
+          "tag": "HotSauce",
+          "slug": "user/0c3dcb0f"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "BigRigBlues",
+      "players": [
+        {
+          "id": 2161187,
+          "tag": "BigRigBlues",
+          "slug": "user/bb8abd8b"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "80441868",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80441883",
+      "wPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "80441867",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80441882",
+      "wPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2308594,
+          "tag": "Plum"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80441881",
+      "wPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2161187,
+          "tag": "BigRigBlues"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "80441880",
+      "wPlayers": [
+        {
+          "id": 2308594,
+          "tag": "Plum"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "80441866",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "80441865",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80441862",
+      "wPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2308594,
+          "tag": "Plum"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80441864",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2161187,
+          "tag": "BigRigBlues"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80436565",
+      "wPlayers": [
+        {
+          "id": 2161187,
+          "tag": "BigRigBlues"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80436552",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2308594,
+          "tag": "Plum"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80436551",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2308594,
+          "tag": "Plum"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80436564",
+      "wPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2161187,
+          "tag": "BigRigBlues"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80436566",
+      "wPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80436553",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/monday-night-smashball"
+}

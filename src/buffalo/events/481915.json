@@ -1,0 +1,1060 @@
+{
+  "tournament": {
+    "id": 217574,
+    "name": "UB Smash Ultimate Singles Online #8",
+    "slug": "tournament/ub-smash-ultimate-singles-online-8",
+    "startAt": 1589412600,
+    "isOnline": false
+  },
+  "event": {
+    "id": 481915,
+    "name": "Ultimate Singles",
+    "slug": "tournament/ub-smash-ultimate-singles-online-8/event/ultimate-singles",
+    "numEntrants": 18,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "GuitarLord",
+      "players": [
+        {
+          "id": 12977,
+          "tag": "GuitarLord",
+          "slug": "user/f85c4e29"
+        }
+      ]
+    },
+    {
+      "name": "Plated",
+      "players": [
+        {
+          "id": 1009048,
+          "tag": "Plated",
+          "slug": "user/bd1156ba"
+        }
+      ]
+    },
+    {
+      "name": "Lamp!",
+      "players": [
+        {
+          "id": 160369,
+          "tag": "Lamp!",
+          "slug": "user/6a79ad26"
+        }
+      ]
+    },
+    {
+      "name": "Crimson Jim",
+      "players": [
+        {
+          "id": 1102920,
+          "tag": "Crimson Jim",
+          "slug": "user/d96ddca5"
+        }
+      ]
+    },
+    {
+      "name": "Gravity",
+      "players": [
+        {
+          "id": 1523908,
+          "tag": "Gravity",
+          "slug": "user/2b48b5e3"
+        }
+      ]
+    },
+    {
+      "name": "Forseti",
+      "players": [
+        {
+          "id": 483987,
+          "tag": "Forseti",
+          "slug": "user/6eaaa399"
+        }
+      ]
+    },
+    {
+      "name": "Snowy",
+      "players": [
+        {
+          "id": 213665,
+          "tag": "Evil | Snowflake",
+          "slug": "user/dbc03117"
+        }
+      ]
+    },
+    {
+      "name": "Me1251",
+      "players": [
+        {
+          "id": 1023661,
+          "tag": "Me",
+          "slug": "user/e563db83"
+        }
+      ]
+    },
+    {
+      "name": "Asher",
+      "players": [
+        {
+          "id": 213567,
+          "tag": "Asher",
+          "slug": "user/e0e71f1d"
+        }
+      ]
+    },
+    {
+      "name": "beerus",
+      "players": [
+        {
+          "id": 1804433,
+          "tag": "Hakai",
+          "slug": "user/bcd52942"
+        }
+      ]
+    },
+    {
+      "name": "GaRbAgE | Aqua",
+      "players": [
+        {
+          "id": 1720252,
+          "tag": "Aqua",
+          "slug": "user/bc48a152"
+        }
+      ]
+    },
+    {
+      "name": "DC5 | NessDaGawd",
+      "players": [
+        {
+          "id": 1722817,
+          "tag": "NessDaGawd",
+          "slug": "user/4f2fc1bc"
+        }
+      ]
+    },
+    {
+      "name": "magnumgunn3r",
+      "players": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r",
+          "slug": "user/09da061a"
+        }
+      ]
+    },
+    {
+      "name": "Wiener Hunter",
+      "players": [
+        {
+          "id": 1836250,
+          "tag": "Wet Slopster",
+          "slug": "user/bd87b2bf"
+        }
+      ]
+    },
+    {
+      "name": "The Great Ali",
+      "players": [
+        {
+          "id": 1776542,
+          "tag": "The Great Ali",
+          "slug": "user/4ecec4cb"
+        }
+      ]
+    },
+    {
+      "name": "SYR | Papa Bingles",
+      "players": [
+        {
+          "id": 1772897,
+          "tag": "Papa Bingles",
+          "slug": "user/4007411a"
+        }
+      ]
+    },
+    {
+      "name": "Snoot",
+      "players": [
+        {
+          "id": 1720255,
+          "tag": "Snoot",
+          "slug": "user/19339d7a"
+        }
+      ]
+    },
+    {
+      "name": "VM | Smashmouth",
+      "players": [
+        {
+          "id": 1729898,
+          "tag": "Smashmouth",
+          "slug": "user/4cfd2261"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Plated",
+      "players": [
+        {
+          "id": 1009048,
+          "tag": "Plated",
+          "slug": "user/bd1156ba"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "GuitarLord",
+      "players": [
+        {
+          "id": 12977,
+          "tag": "GuitarLord",
+          "slug": "user/f85c4e29"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "SYR | Papa Bingles",
+      "players": [
+        {
+          "id": 1772897,
+          "tag": "Papa Bingles",
+          "slug": "user/4007411a"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "DC5 | NessDaGawd",
+      "players": [
+        {
+          "id": 1722817,
+          "tag": "NessDaGawd",
+          "slug": "user/4f2fc1bc"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "The Great Ali",
+      "players": [
+        {
+          "id": 1776542,
+          "tag": "The Great Ali",
+          "slug": "user/4ecec4cb"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Snowy",
+      "players": [
+        {
+          "id": 213665,
+          "tag": "Evil | Snowflake",
+          "slug": "user/dbc03117"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Me1251",
+      "players": [
+        {
+          "id": 1023661,
+          "tag": "Me",
+          "slug": "user/e563db83"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Lamp!",
+      "players": [
+        {
+          "id": 160369,
+          "tag": "Lamp!",
+          "slug": "user/6a79ad26"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "28931143",
+      "wPlayers": [
+        {
+          "id": 1009048,
+          "tag": "Plated"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 12977,
+          "tag": "GuitarLord"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "28931142",
+      "wPlayers": [
+        {
+          "id": 1009048,
+          "tag": "Plated"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 12977,
+          "tag": "GuitarLord"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "28931205",
+      "wPlayers": [
+        {
+          "id": 1009048,
+          "tag": "Plated"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1772897,
+          "tag": "Papa Bingles"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "28931204",
+      "wPlayers": [
+        {
+          "id": 1009048,
+          "tag": "Plated"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1722817,
+          "tag": "NessDaGawd"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "28931203",
+      "wPlayers": [
+        {
+          "id": 1722817,
+          "tag": "NessDaGawd"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 213665,
+          "tag": "Evil | Snowflake"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "28931202",
+      "wPlayers": [
+        {
+          "id": 1009048,
+          "tag": "Plated"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1776542,
+          "tag": "The Great Ali"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "28931200",
+      "wPlayers": [
+        {
+          "id": 1009048,
+          "tag": "Plated"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 160369,
+          "tag": "Lamp!"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "28931201",
+      "wPlayers": [
+        {
+          "id": 1722817,
+          "tag": "NessDaGawd"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1023661,
+          "tag": "Me"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "28931141",
+      "wPlayers": [
+        {
+          "id": 12977,
+          "tag": "GuitarLord"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1772897,
+          "tag": "Papa Bingles"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "28931197",
+      "wPlayers": [
+        {
+          "id": 1009048,
+          "tag": "Plated"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 213567,
+          "tag": "Asher"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "28931199",
+      "wPlayers": [
+        {
+          "id": 1023661,
+          "tag": "Me"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "28931198",
+      "wPlayers": [
+        {
+          "id": 1722817,
+          "tag": "NessDaGawd"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1804433,
+          "tag": "Hakai"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "28931140",
+      "wPlayers": [
+        {
+          "id": 1772897,
+          "tag": "Papa Bingles"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1776542,
+          "tag": "The Great Ali"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "28931193",
+      "wPlayers": [
+        {
+          "id": 1009048,
+          "tag": "Plated"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1720252,
+          "tag": "Aqua"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "28931137",
+      "wPlayers": [
+        {
+          "id": 1776542,
+          "tag": "The Great Ali"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1023661,
+          "tag": "Me"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "28931196",
+      "wPlayers": [
+        {
+          "id": 160369,
+          "tag": "Lamp!"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1720255,
+          "tag": "Snoot"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "28931194",
+      "wPlayers": [
+        {
+          "id": 1722817,
+          "tag": "NessDaGawd"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1102920,
+          "tag": "Crimson Jim"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "28931139",
+      "wPlayers": [
+        {
+          "id": 12977,
+          "tag": "GuitarLord"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 213665,
+          "tag": "Evil | Snowflake"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "28931195",
+      "wPlayers": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "28931188",
+      "wPlayers": [
+        {
+          "id": 1722817,
+          "tag": "NessDaGawd"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1729898,
+          "tag": "Smashmouth"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "28931192",
+      "wPlayers": [
+        {
+          "id": 160369,
+          "tag": "Lamp!"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 483987,
+          "tag": "Forseti"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "28931135",
+      "wPlayers": [
+        {
+          "id": 12977,
+          "tag": "GuitarLord"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 213567,
+          "tag": "Asher"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "28931131",
+      "wPlayers": [
+        {
+          "id": 1776542,
+          "tag": "The Great Ali"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1009048,
+          "tag": "Plated"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "28931136",
+      "wPlayers": [
+        {
+          "id": 213665,
+          "tag": "Evil | Snowflake"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1720255,
+          "tag": "Snoot"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "28931138",
+      "wPlayers": [
+        {
+          "id": 1772897,
+          "tag": "Papa Bingles"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1804433,
+          "tag": "Hakai"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "28931127",
+      "wPlayers": [
+        {
+          "id": 12977,
+          "tag": "GuitarLord"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "28931184",
+      "wPlayers": [
+        {
+          "id": 483987,
+          "tag": "Forseti"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1836250,
+          "tag": "Wet Slopster"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "28931120",
+      "wPlayers": [
+        {
+          "id": 1776542,
+          "tag": "The Great Ali"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1722817,
+          "tag": "NessDaGawd"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "28931133",
+      "wPlayers": [
+        {
+          "id": 1772897,
+          "tag": "Papa Bingles"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 160369,
+          "tag": "Lamp!"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "28931128",
+      "wPlayers": [
+        {
+          "id": 213567,
+          "tag": "Asher"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "28931134",
+      "wPlayers": [
+        {
+          "id": 1804433,
+          "tag": "Hakai"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 483987,
+          "tag": "Forseti"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "28931130",
+      "wPlayers": [
+        {
+          "id": 213665,
+          "tag": "Evil | Snowflake"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1729898,
+          "tag": "Smashmouth"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "28931132",
+      "wPlayers": [
+        {
+          "id": 1023661,
+          "tag": "Me"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1720252,
+          "tag": "Aqua"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "28931129",
+      "wPlayers": [
+        {
+          "id": 1720255,
+          "tag": "Snoot"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1102920,
+          "tag": "Crimson Jim"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "28931112",
+      "wPlayers": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1836250,
+          "tag": "Wet Slopster"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [
+    {
+      "wChar": "R.O.B.",
+      "lChar": "Cloud",
+      "wEntrant": "5258131",
+      "lEntrant": "5257843",
+      "wPlayers": [
+        {
+          "id": 12977,
+          "tag": "GuitarLord"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 213665,
+          "tag": "Evil | Snowflake"
+        }
+      ],
+      "setId": "28931139"
+    },
+    {
+      "wChar": "Snake",
+      "lChar": "Wolf",
+      "wEntrant": "5258256",
+      "lEntrant": "5258231",
+      "wPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "setId": "28931195"
+    },
+    {
+      "wChar": "Wolf",
+      "lChar": "Dr. Mario",
+      "wEntrant": "5258231",
+      "lEntrant": "5258256",
+      "wPlayers": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "setId": "28931195"
+    },
+    {
+      "wChar": "Wolf",
+      "lChar": "Palutena",
+      "wEntrant": "5258231",
+      "lEntrant": "5258256",
+      "wPlayers": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "setId": "28931195"
+    },
+    {
+      "wChar": "R.O.B.",
+      "lChar": "Wolf",
+      "wEntrant": "5258131",
+      "lEntrant": "5258231",
+      "wPlayers": [
+        {
+          "id": 12977,
+          "tag": "GuitarLord"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "setId": "28931127"
+    },
+    {
+      "wChar": "R.O.B.",
+      "lChar": "Wolf",
+      "wEntrant": "5258131",
+      "lEntrant": "5258231",
+      "wPlayers": [
+        {
+          "id": 12977,
+          "tag": "GuitarLord"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "setId": "28931127"
+    },
+    {
+      "wChar": "Mr. Game & Watch",
+      "lChar": "Joker",
+      "wEntrant": "5229976",
+      "lEntrant": "5258256",
+      "wPlayers": [
+        {
+          "id": 213567,
+          "tag": "Asher"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "setId": "28931128"
+    }
+  ],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

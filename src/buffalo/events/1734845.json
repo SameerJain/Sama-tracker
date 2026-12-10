@@ -1,0 +1,1202 @@
+{
+  "tournament": {
+    "id": 964666,
+    "name": "Pool Party! #3 (ft. Smash 64)",
+    "slug": "tournament/pool-party-3-ft-smash-64",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "2444 Clinton St, Buffalo, NY 14224, USA",
+    "numAttendees": 15,
+    "startAt": 1794672000,
+    "endAt": 1794704400,
+    "isOnline": false,
+    "lat": 42.8720007,
+    "lng": -78.7852515,
+    "owner": {
+      "id": 1615416
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1734845,
+    "name": "Melee Singles",
+    "slug": "tournament/pool-party-3-ft-smash-64/event/melee-singles",
+    "numEntrants": 14,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "BaikenMain69",
+      "players": [
+        {
+          "id": 4530137,
+          "tag": "BaikenMain69",
+          "slug": "user/7a93fb43"
+        }
+      ]
+    },
+    {
+      "name": "GoGooGhost",
+      "players": [
+        {
+          "id": 5676162,
+          "tag": "GoGooGhost",
+          "slug": "user/e698331b"
+        }
+      ]
+    },
+    {
+      "name": "Drü",
+      "players": [
+        {
+          "id": 5598918,
+          "tag": "Drü",
+          "slug": "user/4a074ede"
+        }
+      ]
+    },
+    {
+      "name": "Plankton",
+      "players": [
+        {
+          "id": 5598873,
+          "tag": "Plankton",
+          "slug": "user/efc5649c"
+        }
+      ]
+    },
+    {
+      "name": "TommyDee",
+      "players": [
+        {
+          "id": 4955361,
+          "tag": "TommyDee",
+          "slug": "user/18e1f512"
+        }
+      ]
+    },
+    {
+      "name": "DNMC | DynamicMeme",
+      "players": [
+        {
+          "id": 409328,
+          "tag": "DynamicMeme",
+          "slug": "user/8d5d873e"
+        }
+      ]
+    },
+    {
+      "name": "Shrek 2 on VHS",
+      "players": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS",
+          "slug": "user/99fd1616"
+        }
+      ]
+    },
+    {
+      "name": "MF | | Silktail",
+      "players": [
+        {
+          "id": 276378,
+          "tag": "Silktail",
+          "slug": "user/a01aface"
+        }
+      ]
+    },
+    {
+      "name": "PandaForce",
+      "players": [
+        {
+          "id": 3674958,
+          "tag": "PandaForce",
+          "slug": "user/34fd601a"
+        }
+      ]
+    },
+    {
+      "name": "RedPikmin64",
+      "players": [
+        {
+          "id": 5655866,
+          "tag": "RedPikmin64",
+          "slug": "user/36962fd6"
+        }
+      ]
+    },
+    {
+      "name": "fLc | Jank",
+      "players": [
+        {
+          "id": 14579,
+          "tag": "Jank",
+          "slug": "user/85f4b8dd"
+        }
+      ]
+    },
+    {
+      "name": "yungrick",
+      "players": [
+        {
+          "id": 1997639,
+          "tag": "yungrick",
+          "slug": "user/2daa5e90"
+        }
+      ]
+    },
+    {
+      "name": "Bobakanoosh",
+      "players": [
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh",
+          "slug": "user/0c8b2000"
+        }
+      ]
+    },
+    {
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "fLc | Jank",
+      "players": [
+        {
+          "id": 14579,
+          "tag": "Jank",
+          "slug": "user/85f4b8dd"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Bobakanoosh",
+      "players": [
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh",
+          "slug": "user/0c8b2000"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "yungrick",
+      "players": [
+        {
+          "id": 1997639,
+          "tag": "yungrick",
+          "slug": "user/2daa5e90"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "BaikenMain69",
+      "players": [
+        {
+          "id": 4530137,
+          "tag": "BaikenMain69",
+          "slug": "user/7a93fb43"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Shrek 2 on VHS",
+      "players": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS",
+          "slug": "user/99fd1616"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "DNMC | DynamicMeme",
+      "players": [
+        {
+          "id": 409328,
+          "tag": "DynamicMeme",
+          "slug": "user/8d5d873e"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "TommyDee",
+      "players": [
+        {
+          "id": 4955361,
+          "tag": "TommyDee",
+          "slug": "user/18e1f512"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "MF | | Silktail",
+      "players": [
+        {
+          "id": 276378,
+          "tag": "Silktail",
+          "slug": "user/a01aface"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "PandaForce",
+      "players": [
+        {
+          "id": 3674958,
+          "tag": "PandaForce",
+          "slug": "user/34fd601a"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "RedPikmin64",
+      "players": [
+        {
+          "id": 5655866,
+          "tag": "RedPikmin64",
+          "slug": "user/36962fd6"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Drü",
+      "players": [
+        {
+          "id": 5598918,
+          "tag": "Drü",
+          "slug": "user/4a074ede"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Plankton",
+      "players": [
+        {
+          "id": 5598873,
+          "tag": "Plankton",
+          "slug": "user/efc5649c"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "GoGooGhost",
+      "players": [
+        {
+          "id": 5676162,
+          "tag": "GoGooGhost",
+          "slug": "user/e698331b"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "110149935",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "110149934",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "110149965",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1997639,
+          "tag": "yungrick"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "110149964",
+      "wPlayers": [
+        {
+          "id": 1997639,
+          "tag": "yungrick"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110149963",
+      "wPlayers": [
+        {
+          "id": 1997639,
+          "tag": "yungrick"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4530137,
+          "tag": "BaikenMain69"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "110149962",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "110149961",
+      "wPlayers": [
+        {
+          "id": 4530137,
+          "tag": "BaikenMain69"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 409328,
+          "tag": "DynamicMeme"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110149960",
+      "wPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4955361,
+          "tag": "TommyDee"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110149933",
+      "wPlayers": [
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "110149957",
+      "wPlayers": [
+        {
+          "id": 4955361,
+          "tag": "TommyDee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5655866,
+          "tag": "RedPikmin64"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110149958",
+      "wPlayers": [
+        {
+          "id": 4530137,
+          "tag": "BaikenMain69"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3674958,
+          "tag": "PandaForce"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110149959",
+      "wPlayers": [
+        {
+          "id": 409328,
+          "tag": "DynamicMeme"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5598918,
+          "tag": "Drü"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110149953",
+      "wPlayers": [
+        {
+          "id": 5655866,
+          "tag": "RedPikmin64"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5598873,
+          "tag": "Plankton"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "110149931",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "110149932",
+      "wPlayers": [
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1997639,
+          "tag": "yungrick"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110149955",
+      "wPlayers": [
+        {
+          "id": 5598918,
+          "tag": "Drü"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5676162,
+          "tag": "GoGooGhost"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110149928",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4530137,
+          "tag": "BaikenMain69"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "110149927",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 409328,
+          "tag": "DynamicMeme"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110149956",
+      "wPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 276378,
+          "tag": "Silktail"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110149929",
+      "wPlayers": [
+        {
+          "id": 1997639,
+          "tag": "yungrick"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4955361,
+          "tag": "TommyDee"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "110149930",
+      "wPlayers": [
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "110149922",
+      "wPlayers": [
+        {
+          "id": 4530137,
+          "tag": "BaikenMain69"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5655866,
+          "tag": "RedPikmin64"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110149920",
+      "wPlayers": [
+        {
+          "id": 409328,
+          "tag": "DynamicMeme"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 276378,
+          "tag": "Silktail"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "110149921",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5598873,
+          "tag": "Plankton"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "110149925",
+      "wPlayers": [
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5676162,
+          "tag": "GoGooGhost"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "110149926",
+      "wPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5598918,
+          "tag": "Drü"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110149924",
+      "wPlayers": [
+        {
+          "id": 4955361,
+          "tag": "TommyDee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3674958,
+          "tag": "PandaForce"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Fox",
+      "lChar": "Jigglypuff",
+      "wEntrant": "25225510",
+      "lEntrant": "25234130",
+      "wPlayers": [
+        {
+          "id": 1997639,
+          "tag": "yungrick"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "setId": "110149965"
+    },
+    {
+      "wChar": "Jigglypuff",
+      "lChar": "Fox",
+      "wEntrant": "25234130",
+      "lEntrant": "25225510",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1997639,
+          "tag": "yungrick"
+        }
+      ],
+      "setId": "110149965"
+    },
+    {
+      "wChar": "Jigglypuff",
+      "lChar": "Fox",
+      "wEntrant": "25234130",
+      "lEntrant": "25225510",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1997639,
+          "tag": "yungrick"
+        }
+      ],
+      "setId": "110149965"
+    },
+    {
+      "wChar": "Jigglypuff",
+      "lChar": "Fox",
+      "wEntrant": "25234130",
+      "lEntrant": "25225510",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1997639,
+          "tag": "yungrick"
+        }
+      ],
+      "setId": "110149965"
+    },
+    {
+      "wChar": "Jigglypuff",
+      "lChar": "Captain Falcon",
+      "wEntrant": "25234130",
+      "lEntrant": "25004596",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "setId": "110149933"
+    },
+    {
+      "wChar": "Jigglypuff",
+      "lChar": "Captain Falcon",
+      "wEntrant": "25234130",
+      "lEntrant": "25004596",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "setId": "110149933"
+    },
+    {
+      "wChar": "Captain Falcon",
+      "lChar": "Jigglypuff",
+      "wEntrant": "25004596",
+      "lEntrant": "25234130",
+      "wPlayers": [
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "setId": "110149933"
+    },
+    {
+      "wChar": "Captain Falcon",
+      "lChar": "Jigglypuff",
+      "wEntrant": "25004596",
+      "lEntrant": "25234130",
+      "wPlayers": [
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "setId": "110149933"
+    },
+    {
+      "wChar": "Captain Falcon",
+      "lChar": "Jigglypuff",
+      "wEntrant": "25004596",
+      "lEntrant": "25234130",
+      "wPlayers": [
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "setId": "110149933"
+    },
+    {
+      "wChar": "Jigglypuff",
+      "lChar": "Fox",
+      "wEntrant": "25004596",
+      "lEntrant": "25225510",
+      "wPlayers": [
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1997639,
+          "tag": "yungrick"
+        }
+      ],
+      "setId": "110149932"
+    },
+    {
+      "wChar": "Fox",
+      "lChar": "Fox",
+      "wEntrant": "25004596",
+      "lEntrant": "25225510",
+      "wPlayers": [
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1997639,
+          "tag": "yungrick"
+        }
+      ],
+      "setId": "110149932"
+    },
+    {
+      "wChar": "Captain Falcon",
+      "lChar": "Fox",
+      "wEntrant": "25004596",
+      "lEntrant": "25225510",
+      "wPlayers": [
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1997639,
+          "tag": "yungrick"
+        }
+      ],
+      "setId": "110149932"
+    },
+    {
+      "wChar": "Captain Falcon",
+      "lChar": "Falco",
+      "wEntrant": "25004596",
+      "lEntrant": "25264567",
+      "wPlayers": [
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "setId": "110149930"
+    },
+    {
+      "wChar": "Jigglypuff",
+      "lChar": "Fox",
+      "wEntrant": "25004596",
+      "lEntrant": "25264567",
+      "wPlayers": [
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "setId": "110149930"
+    },
+    {
+      "wChar": "Fox",
+      "lChar": "Fox",
+      "wEntrant": "25264567",
+      "lEntrant": "25004596",
+      "wPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "setId": "110149930"
+    },
+    {
+      "wChar": "Jigglypuff",
+      "lChar": "Fox",
+      "wEntrant": "25004596",
+      "lEntrant": "25264567",
+      "wPlayers": [
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "setId": "110149930"
+    },
+    {
+      "wChar": "Captain Falcon",
+      "lChar": "Captain Falcon",
+      "wEntrant": "25004596",
+      "lEntrant": "25293527",
+      "wPlayers": [
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5676162,
+          "tag": "GoGooGhost"
+        }
+      ],
+      "setId": "110149925"
+    },
+    {
+      "wChar": "Captain Falcon",
+      "lChar": "Captain Falcon",
+      "wEntrant": "25004596",
+      "lEntrant": "25293527",
+      "wPlayers": [
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5676162,
+          "tag": "GoGooGhost"
+        }
+      ],
+      "setId": "110149925"
+    },
+    {
+      "wChar": "Captain Falcon",
+      "lChar": "Captain Falcon",
+      "wEntrant": "25293527",
+      "lEntrant": "25004596",
+      "wPlayers": [
+        {
+          "id": 5676162,
+          "tag": "GoGooGhost"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "setId": "110149925"
+    },
+    {
+      "wChar": "Captain Falcon",
+      "lChar": "Captain Falcon",
+      "wEntrant": "25004596",
+      "lEntrant": "25293527",
+      "wPlayers": [
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5676162,
+          "tag": "GoGooGhost"
+        }
+      ],
+      "setId": "110149925"
+    }
+  ],
+  "complete": true,
+  "fetchedAt": 1796899474490,
+  "source": "start.gg"
+}

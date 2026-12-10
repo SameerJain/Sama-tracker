@@ -167,8 +167,8 @@ export default {
   'You\'ll get pinged when your set is on stream.': 'Te llegará un ping cuando tu set esté en stream.',
   'They\'ll get pinged when their set is on stream.': 'Le llegará un ping cuando su set esté en stream.',
   'No more stream alert pings.': 'Ya no habrá pings de avisos de stream.',
-  'You\'ll get the Reg Reminders role and its pings for tracked tournaments.': 'Tendrás el rol Reg Reminders y sus pings de los torneos seguidos.',
-  'They\'ll get the Reg Reminders role and its pings for tracked tournaments.': 'Tendrá el rol Reg Reminders y sus pings de los torneos seguidos.',
+  'You\'ll get the {0} role and its pings for tracked tournaments.': 'Tendrás el rol {0} y sus pings de los torneos seguidos.',
+  'They\'ll get the {0} role and its pings for tracked tournaments.': 'Tendrá el rol {0} y sus pings de los torneos seguidos.',
   'No more reg reminder pings.': 'Ya no habrá pings de recordatorios de inscripción.',
   'You\'ll get a DM 1 hour before registration closes, with the link, location and tournament image. Skipped once you\'re registered.':
     'Te llegará un DM 1 hora antes de que cierre la inscripción, con el enlace, el lugar y la imagen del torneo. No llega si ya estás inscrito.',

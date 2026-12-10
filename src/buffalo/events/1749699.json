@@ -1,0 +1,461 @@
+{
+  "tournament": {
+    "id": 972085,
+    "name": "Buffalo Weekly 11/07/2026",
+    "slug": "tournament/buffalo-weekly-11-07-2026",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 16,
+    "startAt": 1794088800,
+    "endAt": 1794106800,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1749699,
+    "name": "Tekken 8",
+    "slug": "tournament/buffalo-weekly-11-07-2026/event/tekken-8",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  "entrants": [
+    {
+      "name": "JJBREEZE",
+      "players": [
+        {
+          "id": 688460,
+          "tag": "JJBREEZE",
+          "slug": "user/285fb23d"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Menis Puncher",
+      "players": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher",
+          "slug": "user/0d9483c3"
+        }
+      ]
+    },
+    {
+      "name": "kombokenji",
+      "players": [
+        {
+          "id": 5665141,
+          "tag": "kombokenji",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Tain",
+      "players": [
+        {
+          "id": 3541914,
+          "tag": "Tain",
+          "slug": "user/007ad889"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Themail",
+      "players": [
+        {
+          "id": 2066733,
+          "tag": "Themail",
+          "slug": "user/45848e30"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | ATKofOpportunity",
+      "players": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity",
+          "slug": "user/17d4400c"
+        }
+      ]
+    },
+    {
+      "name": "Knighter",
+      "players": [
+        {
+          "id": 4211294,
+          "tag": "Knighter",
+          "slug": "user/28aa0de7"
+        }
+      ]
+    },
+    {
+      "name": "thewildvegetable",
+      "players": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable",
+          "slug": "user/bbb722c6"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "JJBREEZE",
+      "players": [
+        {
+          "id": 688460,
+          "tag": "JJBREEZE",
+          "slug": "user/285fb23d"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "BFGC | Tain",
+      "players": [
+        {
+          "id": 3541914,
+          "tag": "Tain",
+          "slug": "user/007ad889"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "BFGC | Menis Puncher",
+      "players": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher",
+          "slug": "user/0d9483c3"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "BFGC | Themail",
+      "players": [
+        {
+          "id": 2066733,
+          "tag": "Themail",
+          "slug": "user/45848e30"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Knighter",
+      "players": [
+        {
+          "id": 4211294,
+          "tag": "Knighter",
+          "slug": "user/28aa0de7"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "BFGC | ATKofOpportunity",
+      "players": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity",
+          "slug": "user/17d4400c"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "kombokenji",
+      "players": [
+        {
+          "id": 5665141,
+          "tag": "kombokenji",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "thewildvegetable",
+      "players": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable",
+          "slug": "user/bbb722c6"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "109879054",
+      "wPlayers": [
+        {
+          "id": 688460,
+          "tag": "JJBREEZE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3541914,
+          "tag": "Tain"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109879069",
+      "wPlayers": [
+        {
+          "id": 3541914,
+          "tag": "Tain"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "109879068",
+      "wPlayers": [
+        {
+          "id": 3541914,
+          "tag": "Tain"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2066733,
+          "tag": "Themail"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109879067",
+      "wPlayers": [
+        {
+          "id": 2066733,
+          "tag": "Themail"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109879053",
+      "wPlayers": [
+        {
+          "id": 688460,
+          "tag": "JJBREEZE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "109879066",
+      "wPlayers": [
+        {
+          "id": 3541914,
+          "tag": "Tain"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4211294,
+          "tag": "Knighter"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109879051",
+      "wPlayers": [
+        {
+          "id": 688460,
+          "tag": "JJBREEZE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2066733,
+          "tag": "Themail"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109879064",
+      "wPlayers": [
+        {
+          "id": 4211294,
+          "tag": "Knighter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5665141,
+          "tag": "kombokenji"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109879052",
+      "wPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3541914,
+          "tag": "Tain"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "109879065",
+      "wPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "109879048",
+      "wPlayers": [
+        {
+          "id": 2066733,
+          "tag": "Themail"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4211294,
+          "tag": "Knighter"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109879049",
+      "wPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109879050",
+      "wPlayers": [
+        {
+          "id": 3541914,
+          "tag": "Tain"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109879047",
+      "wPlayers": [
+        {
+          "id": 688460,
+          "tag": "JJBREEZE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5665141,
+          "tag": "kombokenji"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1796901649646,
+  "source": "start.gg"
+}

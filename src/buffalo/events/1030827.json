@@ -1,0 +1,68 @@
+{
+  "tournament": {
+    "id": 614399,
+    "name": "Monday Night Smashball @ Heart of The Game 40",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-40",
+    "startAt": 1701126000,
+    "city": "Buffalo",
+    "venueName": null,
+    "isOnline": false
+  },
+  "event": {
+    "id": 1030827,
+    "name": "Melee Singles",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-40/event/melee-singles",
+    "numEntrants": 4,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "dodo | Zanya",
+      "players": [
+        {
+          "id": 266892,
+          "tag": "Zanya",
+          "slug": "user/99a355dd"
+        }
+      ]
+    },
+    {
+      "name": "BFLO | Soulja",
+      "players": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS",
+          "slug": "user/99fd1616"
+        }
+      ]
+    },
+    {
+      "name": "Skitter",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    },
+    {
+      "name": "716 | Plum",
+      "players": [
+        {
+          "id": 2308594,
+          "tag": "Plum",
+          "slug": "user/6512a980"
+        }
+      ]
+    }
+  ],
+  "standings": [],
+  "sets": [],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/monday-night-smashball"
+}

@@ -1,0 +1,288 @@
+{
+  "tournament": {
+    "id": 661512,
+    "name": "Smash Royale #12 - UB Smash Club",
+    "slug": "tournament/smash-royale-12-ub-smash-club",
+    "startAt": 1713999600,
+    "city": "Amherst",
+    "venueName": null,
+    "isOnline": false
+  },
+  "event": {
+    "id": 1123688,
+    "name": "Redemption Bracket",
+    "slug": "tournament/smash-royale-12-ub-smash-club/event/redemption-bracket",
+    "numEntrants": 18,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "QBrawl",
+      "players": [
+        {
+          "id": 2899697,
+          "tag": "QBrawl",
+          "slug": "user/333ccb37"
+        }
+      ]
+    },
+    {
+      "name": "Runsted",
+      "players": [
+        {
+          "id": 4029538,
+          "tag": "Runsted"
+        }
+      ]
+    },
+    {
+      "name": "Gubby",
+      "players": [
+        {
+          "id": 4029556,
+          "tag": "Gubby"
+        }
+      ]
+    },
+    {
+      "name": "Coolbeans21",
+      "players": [
+        {
+          "id": 4029558,
+          "tag": "Coolbeans21"
+        }
+      ]
+    },
+    {
+      "name": "GrayGhost110",
+      "players": [
+        {
+          "id": 2427518,
+          "tag": "GrayGhost110",
+          "slug": "user/06142a01"
+        }
+      ]
+    },
+    {
+      "name": "C",
+      "players": [
+        {
+          "id": 2649169,
+          "tag": "C",
+          "slug": "user/6170c063"
+        }
+      ]
+    },
+    {
+      "name": "Smelvin",
+      "players": [
+        {
+          "id": 2994432,
+          "tag": "Smelvin",
+          "slug": "user/808d0794"
+        }
+      ]
+    },
+    {
+      "name": "Dylan",
+      "players": [
+        {
+          "id": 4029532,
+          "tag": "Dylan"
+        }
+      ]
+    },
+    {
+      "name": "MysticArts",
+      "players": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts",
+          "slug": "user/b77c4dd1"
+        }
+      ]
+    },
+    {
+      "name": "Orla",
+      "players": [
+        {
+          "id": 4029557,
+          "tag": "Orla"
+        }
+      ]
+    },
+    {
+      "name": "Crisis87",
+      "players": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87",
+          "slug": "user/f51ce922"
+        }
+      ]
+    },
+    {
+      "name": "RenzZlax",
+      "players": [
+        {
+          "id": 2431415,
+          "tag": "RenzZlax",
+          "slug": "user/70296dab"
+        }
+      ]
+    },
+    {
+      "name": "BlxckGnarly",
+      "players": [
+        {
+          "id": 1803603,
+          "tag": "BlxckGnarly",
+          "slug": "user/7d6ea875"
+        }
+      ]
+    },
+    {
+      "name": "Sol | Vital",
+      "players": [
+        {
+          "id": 3480773,
+          "tag": "vital",
+          "slug": "user/c33e0a31"
+        }
+      ]
+    },
+    {
+      "name": "Amb",
+      "players": [
+        {
+          "id": 4027871,
+          "tag": "Amb",
+          "slug": "user/3f6d47fa"
+        }
+      ]
+    },
+    {
+      "name": "Divine",
+      "players": [
+        {
+          "id": 4029543,
+          "tag": "Divine"
+        }
+      ]
+    },
+    {
+      "name": "Theno",
+      "players": [
+        {
+          "id": 4029555,
+          "tag": "Theno"
+        }
+      ]
+    },
+    {
+      "name": "Guy",
+      "players": [
+        {
+          "id": 4029528,
+          "tag": "Guy"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "BlxckGnarly",
+      "players": [
+        {
+          "id": 1803603,
+          "tag": "BlxckGnarly",
+          "slug": "user/7d6ea875"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Crisis87",
+      "players": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87",
+          "slug": "user/f51ce922"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "C",
+      "players": [
+        {
+          "id": 2649169,
+          "tag": "C",
+          "slug": "user/6170c063"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "RenzZlax",
+      "players": [
+        {
+          "id": 2431415,
+          "tag": "RenzZlax",
+          "slug": "user/70296dab"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Smelvin",
+      "players": [
+        {
+          "id": 2994432,
+          "tag": "Smelvin",
+          "slug": "user/808d0794"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "GrayGhost110",
+      "players": [
+        {
+          "id": 2427518,
+          "tag": "GrayGhost110",
+          "slug": "user/06142a01"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Runsted",
+      "players": [
+        {
+          "id": 4029538,
+          "tag": "Runsted"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "QBrawl",
+      "players": [
+        {
+          "id": 2899697,
+          "tag": "QBrawl",
+          "slug": "user/333ccb37"
+        }
+      ]
+    }
+  ],
+  "sets": [],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

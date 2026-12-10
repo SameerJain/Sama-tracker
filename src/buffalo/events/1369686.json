@@ -1,0 +1,496 @@
+{
+  "tournament": {
+    "id": 785058,
+    "name": "Monday Night SmashBall 113 + Melee Monthly @ Heart Of The Game",
+    "slug": "tournament/monday-night-smashball-113-melee-monthly-heart-of-the-game",
+    "startAt": 1746484200,
+    "city": "Buffalo",
+    "venueName": null,
+    "isOnline": false
+  },
+  "event": {
+    "id": 1369686,
+    "name": "Melee Singles",
+    "slug": "tournament/monday-night-smashball-113-melee-monthly-heart-of-the-game/event/melee-singles",
+    "numEntrants": 9,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "fLc | Jank",
+      "players": [
+        {
+          "id": 14579,
+          "tag": "Jank",
+          "slug": "user/85f4b8dd"
+        }
+      ]
+    },
+    {
+      "name": "RVL | BING",
+      "players": [
+        {
+          "id": 47727,
+          "tag": "BING",
+          "slug": "user/c875a8c3"
+        }
+      ]
+    },
+    {
+      "name": "Next | Woozie",
+      "players": [
+        {
+          "id": 172316,
+          "tag": "Woozie",
+          "slug": "user/5ba7bd42"
+        }
+      ]
+    },
+    {
+      "name": "CORNCOBTV | Legion",
+      "players": [
+        {
+          "id": 180890,
+          "tag": "Legion",
+          "slug": "user/c31f47c4"
+        }
+      ]
+    },
+    {
+      "name": "20XX | Soulja",
+      "players": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS",
+          "slug": "user/99fd1616"
+        }
+      ]
+    },
+    {
+      "name": "585Z | Clibs",
+      "players": [
+        {
+          "id": 1055253,
+          "tag": "Clibs",
+          "slug": "user/10e4bb31"
+        }
+      ]
+    },
+    {
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "name": "DOUBLES PLAYER | Avie",
+      "players": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie",
+          "slug": "user/e3e3095f"
+        }
+      ]
+    },
+    {
+      "name": "Skitter",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "RVL | BING",
+      "players": [
+        {
+          "id": 47727,
+          "tag": "BING",
+          "slug": "user/c875a8c3"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "CORNCOBTV | Legion",
+      "players": [
+        {
+          "id": 180890,
+          "tag": "Legion",
+          "slug": "user/c31f47c4"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "fLc | Jank",
+      "players": [
+        {
+          "id": 14579,
+          "tag": "Jank",
+          "slug": "user/85f4b8dd"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Skitter",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "DOUBLES PLAYER | Avie",
+      "players": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie",
+          "slug": "user/e3e3095f"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "20XX | Soulja",
+      "players": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS",
+          "slug": "user/99fd1616"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Next | Woozie",
+      "players": [
+        {
+          "id": 172316,
+          "tag": "Woozie",
+          "slug": "user/5ba7bd42"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "88692253",
+      "wPlayers": [
+        {
+          "id": 47727,
+          "tag": "BING"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "88692284",
+      "wPlayers": [
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "88692283",
+      "wPlayers": [
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "88692281",
+      "wPlayers": [
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "88692252",
+      "wPlayers": [
+        {
+          "id": 47727,
+          "tag": "BING"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "88692282",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "88692279",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "88692275",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1055253,
+          "tag": "Clibs"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "88692250",
+      "wPlayers": [
+        {
+          "id": 47727,
+          "tag": "BING"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "88692280",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 172316,
+          "tag": "Woozie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "88692246",
+      "wPlayers": [
+        {
+          "id": 47727,
+          "tag": "BING"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 172316,
+          "tag": "Woozie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "88692239",
+      "wPlayers": [
+        {
+          "id": 172316,
+          "tag": "Woozie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1055253,
+          "tag": "Clibs"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "88692251",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "88692247",
+      "wPlayers": [
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "88692249",
+      "wPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "88692248",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/monday-night-smashball"
+}

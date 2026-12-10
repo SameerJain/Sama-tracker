@@ -1,0 +1,479 @@
+{
+  "tournament": {
+    "id": 931330,
+    "name": "BFGC Weekly 7/11/26",
+    "slug": "tournament/bfgc-weekly-7-11-26",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 8,
+    "startAt": 1783792800,
+    "endAt": 1783828740,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1664645,
+    "name": "Blazblue Centralfiction",
+    "slug": "tournament/bfgc-weekly-7-11-26/event/blazblue-centralfiction",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 37,
+      "displayName": "BlazBlue: Central Fiction"
+    }
+  },
+  "entrants": [
+    {
+      "name": "thewildvegetable",
+      "players": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable",
+          "slug": "user/bbb722c6"
+        }
+      ]
+    },
+    {
+      "name": "McCent",
+      "players": [
+        {
+          "id": 157391,
+          "tag": "McCent",
+          "slug": "user/b401e2d5"
+        }
+      ]
+    },
+    {
+      "name": "BFGC l ZomB",
+      "players": [
+        {
+          "id": 945709,
+          "tag": "BFGC l ZomB",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Scromblo",
+      "players": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo",
+          "slug": "user/7a8528e7"
+        }
+      ]
+    },
+    {
+      "name": "Thlorp Co. | Wis'adel's ATM (James)",
+      "players": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue",
+          "slug": "user/aa0a2b57"
+        }
+      ]
+    },
+    {
+      "name": "Conrab",
+      "players": [
+        {
+          "id": 2395527,
+          "tag": "Conrab",
+          "slug": "user/7c174e94"
+        }
+      ]
+    },
+    {
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "name": "Nepped Hazama",
+      "players": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama",
+          "slug": "user/405082de"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Nepped Hazama",
+      "players": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama",
+          "slug": "user/405082de"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "BFGC | Scromblo",
+      "players": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo",
+          "slug": "user/7a8528e7"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "BFGC l ZomB",
+      "players": [
+        {
+          "id": 945709,
+          "tag": "BFGC l ZomB",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "McCent",
+      "players": [
+        {
+          "id": 157391,
+          "tag": "McCent",
+          "slug": "user/b401e2d5"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Conrab",
+      "players": [
+        {
+          "id": 2395527,
+          "tag": "Conrab",
+          "slug": "user/7c174e94"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "thewildvegetable",
+      "players": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable",
+          "slug": "user/bbb722c6"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Thlorp Co. | Wis'adel's ATM (James)",
+      "players": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue",
+          "slug": "user/aa0a2b57"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "105208502",
+      "wPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "105208501",
+      "wPlayers": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "105208516",
+      "wPlayers": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 945709,
+          "tag": "BFGC l ZomB"
+        }
+      ],
+      "wScore": null,
+      "lScore": null,
+      "dq": false
+    },
+    {
+      "id": "105208515",
+      "wPlayers": [
+        {
+          "id": 945709,
+          "tag": "BFGC l ZomB"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "105208500",
+      "wPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "105208514",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2395527,
+          "tag": "Conrab"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "105208498",
+      "wPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "105208513",
+      "wPlayers": [
+        {
+          "id": 945709,
+          "tag": "BFGC l ZomB"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "105208512",
+      "wPlayers": [
+        {
+          "id": 2395527,
+          "tag": "Conrab"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "105208499",
+      "wPlayers": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 945709,
+          "tag": "BFGC l ZomB"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "105208496",
+      "wPlayers": [
+        {
+          "id": 945709,
+          "tag": "BFGC l ZomB"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2395527,
+          "tag": "Conrab"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "105208511",
+      "wPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "105208497",
+      "wPlayers": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "105208495",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "105208494",
+      "wPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1796901649646,
+  "source": "start.gg"
+}

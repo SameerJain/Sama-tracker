@@ -1,0 +1,220 @@
+{
+  "tournament": {
+    "id": 278083,
+    "name": "UB Smash Winter 2021 ONLINE #11",
+    "slug": "tournament/ub-smash-winter-2021-online-11",
+    "startAt": 1616025480,
+    "isOnline": false
+  },
+  "event": {
+    "id": 561638,
+    "name": "Ultimate Singles",
+    "slug": "tournament/ub-smash-winter-2021-online-11/event/ultimate-singles",
+    "numEntrants": 4,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "funny",
+      "players": [
+        {
+          "id": 232362,
+          "tag": "funny",
+          "slug": "user/e9f9031b"
+        }
+      ]
+    },
+    {
+      "name": "Flyfly",
+      "players": [
+        {
+          "id": 1927561,
+          "tag": "Flyfly",
+          "slug": "user/8be8d704"
+        }
+      ]
+    },
+    {
+      "name": "dugamaga",
+      "players": [
+        {
+          "id": 2160837,
+          "tag": "dugamaga",
+          "slug": "user/b9c49d0c"
+        }
+      ]
+    },
+    {
+      "name": "Ziggens",
+      "players": [
+        {
+          "id": 1101500,
+          "tag": "Ziggens",
+          "slug": "user/e0007f0a"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "funny",
+      "players": [
+        {
+          "id": 232362,
+          "tag": "funny",
+          "slug": "user/e9f9031b"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Ziggens",
+      "players": [
+        {
+          "id": 1101500,
+          "tag": "Ziggens",
+          "slug": "user/e0007f0a"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Flyfly",
+      "players": [
+        {
+          "id": 1927561,
+          "tag": "Flyfly",
+          "slug": "user/8be8d704"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "dugamaga",
+      "players": [
+        {
+          "id": 2160837,
+          "tag": "dugamaga",
+          "slug": "user/b9c49d0c"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "36042244",
+      "wPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1101500,
+          "tag": "Ziggens"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "36042251",
+      "wPlayers": [
+        {
+          "id": 1101500,
+          "tag": "Ziggens"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1927561,
+          "tag": "Flyfly"
+        }
+      ],
+      "wScore": -1,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "36042243",
+      "wPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1101500,
+          "tag": "Ziggens"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "36042250",
+      "wPlayers": [
+        {
+          "id": 1927561,
+          "tag": "Flyfly"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2160837,
+          "tag": "dugamaga"
+        }
+      ],
+      "wScore": -1,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "36042242",
+      "wPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2160837,
+          "tag": "dugamaga"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "36042241",
+      "wPlayers": [
+        {
+          "id": 1101500,
+          "tag": "Ziggens"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1927561,
+          "tag": "Flyfly"
+        }
+      ],
+      "wScore": -1,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

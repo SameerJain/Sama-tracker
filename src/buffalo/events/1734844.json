@@ -1,0 +1,484 @@
+{
+  "tournament": {
+    "id": 964666,
+    "name": "Pool Party! #3 (ft. Smash 64)",
+    "slug": "tournament/pool-party-3-ft-smash-64",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "2444 Clinton St, Buffalo, NY 14224, USA",
+    "numAttendees": 15,
+    "startAt": 1794672000,
+    "endAt": 1794704400,
+    "isOnline": false,
+    "lat": 42.8720007,
+    "lng": -78.7852515,
+    "owner": {
+      "id": 1615416
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1734844,
+    "name": "Melee Doubles",
+    "slug": "tournament/pool-party-3-ft-smash-64/event/melee-doubles",
+    "numEntrants": 4,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Team Caprese",
+      "players": [
+        {
+          "id": 276378,
+          "tag": "Silktail",
+          "slug": "user/a01aface"
+        },
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh",
+          "slug": "user/0c8b2000"
+        }
+      ]
+    },
+    {
+      "name": "Flying Dutchmen",
+      "players": [
+        {
+          "id": 5598873,
+          "tag": "Plankton",
+          "slug": "user/efc5649c"
+        },
+        {
+          "id": 5676162,
+          "tag": "GoGooGhost",
+          "slug": "user/e698331b"
+        }
+      ]
+    },
+    {
+      "name": "Ricksy Business",
+      "players": [
+        {
+          "id": 1997639,
+          "tag": "yungrick",
+          "slug": "user/2daa5e90"
+        },
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "name": "Javie",
+      "players": [
+        {
+          "id": 14579,
+          "tag": "Jank",
+          "slug": "user/85f4b8dd"
+        },
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie",
+          "slug": "user/e3e3095f"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Ricksy Business",
+      "players": [
+        {
+          "id": 1997639,
+          "tag": "yungrick",
+          "slug": "user/2daa5e90"
+        },
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Javie",
+      "players": [
+        {
+          "id": 14579,
+          "tag": "Jank",
+          "slug": "user/85f4b8dd"
+        },
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie",
+          "slug": "user/e3e3095f"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Team Caprese",
+      "players": [
+        {
+          "id": 276378,
+          "tag": "Silktail",
+          "slug": "user/a01aface"
+        },
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh",
+          "slug": "user/0c8b2000"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Flying Dutchmen",
+      "players": [
+        {
+          "id": 5598873,
+          "tag": "Plankton",
+          "slug": "user/efc5649c"
+        },
+        {
+          "id": 5676162,
+          "tag": "GoGooGhost",
+          "slug": "user/e698331b"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "110148450",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        },
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 276378,
+          "tag": "Silktail"
+        },
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "110148448",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        },
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5598873,
+          "tag": "Plankton"
+        },
+        {
+          "id": 5676162,
+          "tag": "GoGooGhost"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110148451",
+      "wPlayers": [
+        {
+          "id": 1997639,
+          "tag": "yungrick"
+        },
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5598873,
+          "tag": "Plankton"
+        },
+        {
+          "id": 5676162,
+          "tag": "GoGooGhost"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110148452",
+      "wPlayers": [
+        {
+          "id": 1997639,
+          "tag": "yungrick"
+        },
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        },
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "110148449",
+      "wPlayers": [
+        {
+          "id": 1997639,
+          "tag": "yungrick"
+        },
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 276378,
+          "tag": "Silktail"
+        },
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110148453",
+      "wPlayers": [
+        {
+          "id": 276378,
+          "tag": "Silktail"
+        },
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5598873,
+          "tag": "Plankton"
+        },
+        {
+          "id": 5676162,
+          "tag": "GoGooGhost"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Samus",
+      "lChar": "Donkey Kong",
+      "wEntrant": "25293610",
+      "lEntrant": "25297547",
+      "wPlayers": [
+        {
+          "id": 1997639,
+          "tag": "yungrick"
+        },
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 276378,
+          "tag": "Silktail"
+        },
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "setId": "110148449"
+    },
+    {
+      "wChar": "Samus",
+      "lChar": "Donkey Kong",
+      "wEntrant": "25293610",
+      "lEntrant": "25297547",
+      "wPlayers": [
+        {
+          "id": 1997639,
+          "tag": "yungrick"
+        },
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 276378,
+          "tag": "Silktail"
+        },
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "setId": "110148449"
+    },
+    {
+      "wChar": "Samus",
+      "lChar": "Donkey Kong",
+      "wEntrant": "25293610",
+      "lEntrant": "25297547",
+      "wPlayers": [
+        {
+          "id": 1997639,
+          "tag": "yungrick"
+        },
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 276378,
+          "tag": "Silktail"
+        },
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "setId": "110148449"
+    },
+    {
+      "wChar": "Fox",
+      "lChar": "Captain Falcon",
+      "wEntrant": "25297547",
+      "lEntrant": "25297400",
+      "wPlayers": [
+        {
+          "id": 276378,
+          "tag": "Silktail"
+        },
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5598873,
+          "tag": "Plankton"
+        },
+        {
+          "id": 5676162,
+          "tag": "GoGooGhost"
+        }
+      ],
+      "setId": "110148453"
+    },
+    {
+      "wChar": "Fox",
+      "lChar": "Captain Falcon",
+      "wEntrant": "25297547",
+      "lEntrant": "25297400",
+      "wPlayers": [
+        {
+          "id": 276378,
+          "tag": "Silktail"
+        },
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5598873,
+          "tag": "Plankton"
+        },
+        {
+          "id": 5676162,
+          "tag": "GoGooGhost"
+        }
+      ],
+      "setId": "110148453"
+    },
+    {
+      "wChar": "Yoshi",
+      "lChar": "Captain Falcon",
+      "wEntrant": "25297547",
+      "lEntrant": "25297400",
+      "wPlayers": [
+        {
+          "id": 276378,
+          "tag": "Silktail"
+        },
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5598873,
+          "tag": "Plankton"
+        },
+        {
+          "id": 5676162,
+          "tag": "GoGooGhost"
+        }
+      ],
+      "setId": "110148453"
+    }
+  ],
+  "complete": true,
+  "fetchedAt": 1796899474490,
+  "source": "start.gg"
+}

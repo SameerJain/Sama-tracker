@@ -1,0 +1,313 @@
+{
+  "tournament": {
+    "id": 633784,
+    "name": "Monday Night Smashball @ Heart of The Game 47",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-47",
+    "startAt": 1707174000,
+    "city": "Buffalo",
+    "venueName": null,
+    "isOnline": false
+  },
+  "event": {
+    "id": 1069121,
+    "name": "Melee Singles",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-47/event/melee-singles",
+    "numEntrants": 5,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "HydrogenBaby",
+      "players": [
+        {
+          "id": 3871978,
+          "tag": "HydrogenBaby"
+        }
+      ]
+    },
+    {
+      "name": "GarboZarbo",
+      "players": [
+        {
+          "id": 3861523,
+          "tag": "GarboZarbo",
+          "slug": "user/66bad21b"
+        }
+      ]
+    },
+    {
+      "name": "Rek",
+      "players": [
+        {
+          "id": 1446066,
+          "tag": "Rek",
+          "slug": "user/e03e0a83"
+        }
+      ]
+    },
+    {
+      "name": "Broot",
+      "players": [
+        {
+          "id": 2621867,
+          "tag": "Broot",
+          "slug": "user/9d13a542"
+        }
+      ]
+    },
+    {
+      "name": "Skitter",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Skitter",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "HydrogenBaby",
+      "players": [
+        {
+          "id": 3871978,
+          "tag": "HydrogenBaby"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Rek",
+      "players": [
+        {
+          "id": 1446066,
+          "tag": "Rek",
+          "slug": "user/e03e0a83"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Broot",
+      "players": [
+        {
+          "id": 2621867,
+          "tag": "Broot",
+          "slug": "user/9d13a542"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "GarboZarbo",
+      "players": [
+        {
+          "id": 3861523,
+          "tag": "GarboZarbo",
+          "slug": "user/66bad21b"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "70442273",
+      "wPlayers": [
+        {
+          "id": 3871978,
+          "tag": "HydrogenBaby"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2621867,
+          "tag": "Broot"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "70442278",
+      "wPlayers": [
+        {
+          "id": 3871978,
+          "tag": "HydrogenBaby"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "70442276",
+      "wPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2621867,
+          "tag": "Broot"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "70442282",
+      "wPlayers": [
+        {
+          "id": 3871978,
+          "tag": "HydrogenBaby"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3861523,
+          "tag": "GarboZarbo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "70442274",
+      "wPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3861523,
+          "tag": "GarboZarbo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "70442280",
+      "wPlayers": [
+        {
+          "id": 2621867,
+          "tag": "Broot"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3861523,
+          "tag": "GarboZarbo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "70442275",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3871978,
+          "tag": "HydrogenBaby"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "70442277",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3861523,
+          "tag": "GarboZarbo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "70442279",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "70442281",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2621867,
+          "tag": "Broot"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/monday-night-smashball"
+}

@@ -113,6 +113,17 @@ async function afterBoot(client) {
     const stopAt = Date.now() + GIVE_UP_MS;
     while (spec.untilLogged && !logged.some((line) => line.includes(spec.untilLogged)) && Date.now() < stopAt) await new Promise((resolve) => setTimeout(resolve, 5));
   }
+  for (const spec of scenario.messages ?? []) {
+    const message = {
+      guildId: process.env.GUILD_ID, content: spec.content, author: { id: 'mentioner' },
+      mentions: { users: { has: () => true } }, channel: { sendTyping: async () => {} },
+      reply: async (payload) => {
+        if (spec.fails) throw Error('missing reply permission');
+        say('mention', payload);
+      },
+    };
+    await Promise.all(client.listeners(Events.MessageCreate).map((handler) => handler(message)));
+  }
   for (const guild of scenario.joins ?? []) client.emit(Events.GuildCreate, fakeGuild(guild));
   for (const guild of scenario.leaves ?? []) client.emit(Events.GuildDelete, fakeGuild(guild));
   await new Promise((resolve) => setTimeout(resolve, scenario.settle ?? 30));

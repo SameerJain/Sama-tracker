@@ -1,0 +1,1233 @@
+{
+  "tournament": {
+    "id": 272618,
+    "name": "UB Smash Winter 2021 ONLINE #7",
+    "slug": "tournament/ub-smash-winter-2021-online-7",
+    "startAt": 1613610000,
+    "isOnline": false
+  },
+  "event": {
+    "id": 554435,
+    "name": "Ultimate Singles",
+    "slug": "tournament/ub-smash-winter-2021-online-7/event/ultimate-singles",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "MRW",
+      "players": [
+        {
+          "id": 297614,
+          "tag": "MRW",
+          "slug": "user/81aaff42"
+        }
+      ]
+    },
+    {
+      "name": "3H | AKFirez",
+      "players": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez",
+          "slug": "user/bdd6b8eb"
+        }
+      ]
+    },
+    {
+      "name": "SassyFlygon",
+      "players": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon",
+          "slug": "user/50cc0b3b"
+        }
+      ]
+    },
+    {
+      "name": "TP",
+      "players": [
+        {
+          "id": 1512891,
+          "tag": "TP",
+          "slug": "user/2b7ea748"
+        }
+      ]
+    },
+    {
+      "name": "LTW LzR | Game for Thought",
+      "players": [
+        {
+          "id": 1424299,
+          "tag": "Galeboss",
+          "slug": "user/80c22abc"
+        }
+      ]
+    },
+    {
+      "name": "Gravity",
+      "players": [
+        {
+          "id": 1523908,
+          "tag": "Gravity",
+          "slug": "user/2b48b5e3"
+        }
+      ]
+    },
+    {
+      "name": "DV | Moone",
+      "players": [
+        {
+          "id": 1893155,
+          "tag": "ellie",
+          "slug": "user/99dc55dd"
+        }
+      ]
+    },
+    {
+      "name": "smol",
+      "players": [
+        {
+          "id": 1422089,
+          "tag": "smolishly",
+          "slug": "user/0e88e257"
+        }
+      ]
+    },
+    {
+      "name": "None | Sword935",
+      "players": [
+        {
+          "id": 2194339,
+          "tag": "Sword935",
+          "slug": "user/b6a38fb4"
+        }
+      ]
+    },
+    {
+      "name": "Maximus",
+      "players": [
+        {
+          "id": 2192906,
+          "tag": "Maximus",
+          "slug": "user/8ac319ff"
+        }
+      ]
+    },
+    {
+      "name": "III Slush",
+      "players": [
+        {
+          "id": 2179783,
+          "tag": "Slush",
+          "slug": "user/e175d4af"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "3H | AKFirez",
+      "players": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez",
+          "slug": "user/bdd6b8eb"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "SassyFlygon",
+      "players": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon",
+          "slug": "user/50cc0b3b"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "TP",
+      "players": [
+        {
+          "id": 1512891,
+          "tag": "TP",
+          "slug": "user/2b7ea748"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Gravity",
+      "players": [
+        {
+          "id": 1523908,
+          "tag": "Gravity",
+          "slug": "user/2b48b5e3"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Maximus",
+      "players": [
+        {
+          "id": 2192906,
+          "tag": "Maximus",
+          "slug": "user/8ac319ff"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "MRW",
+      "players": [
+        {
+          "id": 297614,
+          "tag": "MRW",
+          "slug": "user/81aaff42"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "DV | Moone",
+      "players": [
+        {
+          "id": 1893155,
+          "tag": "ellie",
+          "slug": "user/99dc55dd"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "III Slush",
+      "players": [
+        {
+          "id": 2179783,
+          "tag": "Slush",
+          "slug": "user/e175d4af"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "35386709",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "35386740",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "35386739",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "35386708",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "35386738",
+      "wPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2192906,
+          "tag": "Maximus"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "35386707",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "35386737",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "35386706",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "35386736",
+      "wPlayers": [
+        {
+          "id": 2192906,
+          "tag": "Maximus"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2179783,
+          "tag": "Slush"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "35386735",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1893155,
+          "tag": "ellie"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "35386734",
+      "wPlayers": [
+        {
+          "id": 2179783,
+          "tag": "Slush"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1422089,
+          "tag": "smolishly"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "35386731",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2194339,
+          "tag": "Sword935"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "35386705",
+      "wPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "35386704",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1893155,
+          "tag": "ellie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "35386702",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1422089,
+          "tag": "smolishly"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "35386733",
+      "wPlayers": [
+        {
+          "id": 2192906,
+          "tag": "Maximus"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1424299,
+          "tag": "Galeboss"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "35386701",
+      "wPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2179783,
+          "tag": "Slush"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "35386699",
+      "wPlayers": [
+        {
+          "id": 1893155,
+          "tag": "ellie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2192906,
+          "tag": "Maximus"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "35386703",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1424299,
+          "tag": "Galeboss"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "35386695",
+      "wPlayers": [
+        {
+          "id": 1422089,
+          "tag": "smolishly"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2194339,
+          "tag": "Sword935"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Steve",
+      "lChar": "Luigi",
+      "wEntrant": "6865987",
+      "lEntrant": "6865935",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "setId": "35386709"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Luigi",
+      "wEntrant": "6865987",
+      "lEntrant": "6865935",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "setId": "35386709"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Luigi",
+      "wEntrant": "6865987",
+      "lEntrant": "6865935",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "setId": "35386709"
+    },
+    {
+      "wChar": "Random Character",
+      "lChar": "Random Character",
+      "wEntrant": "6865935",
+      "lEntrant": "6857913",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "35386740"
+    },
+    {
+      "wChar": "Random Character",
+      "lChar": "Random Character",
+      "wEntrant": "6857913",
+      "lEntrant": "6865935",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "setId": "35386740"
+    },
+    {
+      "wChar": "Random Character",
+      "lChar": "Random Character",
+      "wEntrant": "6865935",
+      "lEntrant": "6857913",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "35386740"
+    },
+    {
+      "wChar": "Random Character",
+      "lChar": "Random Character",
+      "wEntrant": "6865935",
+      "lEntrant": "6857913",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "35386740"
+    },
+    {
+      "wChar": "Ken",
+      "lChar": "Pikachu",
+      "wEntrant": "6866085",
+      "lEntrant": "6865935",
+      "wPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "setId": "35386739"
+    },
+    {
+      "wChar": "Incineroar",
+      "lChar": "Ken",
+      "wEntrant": "6865935",
+      "lEntrant": "6866085",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "setId": "35386739"
+    },
+    {
+      "wChar": "Luigi",
+      "lChar": "Ken",
+      "wEntrant": "6865935",
+      "lEntrant": "6866085",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "setId": "35386739"
+    },
+    {
+      "wChar": "Luigi",
+      "lChar": "Ryu",
+      "wEntrant": "6865935",
+      "lEntrant": "6866085",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "setId": "35386739"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Wario",
+      "wEntrant": "6865987",
+      "lEntrant": "6857913",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "35386708"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Richter",
+      "wEntrant": "6865987",
+      "lEntrant": "6857913",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "35386708"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Pokemon Trainer",
+      "wEntrant": "6865987",
+      "lEntrant": "6857913",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "35386708"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Ryu",
+      "wEntrant": "6865987",
+      "lEntrant": "6866085",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "setId": "35386707"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Snake",
+      "wEntrant": "6865987",
+      "lEntrant": "6866085",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "setId": "35386707"
+    },
+    {
+      "wChar": "Cloud",
+      "lChar": "Sephiroth",
+      "wEntrant": "6865935",
+      "lEntrant": "6866002",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "setId": "35386737"
+    },
+    {
+      "wChar": "Cloud",
+      "lChar": "Sephiroth",
+      "wEntrant": "6865935",
+      "lEntrant": "6866002",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "setId": "35386737"
+    },
+    {
+      "wChar": "Mario",
+      "lChar": "Wario",
+      "wEntrant": "6865935",
+      "lEntrant": "6857913",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "35386706"
+    },
+    {
+      "wChar": "Wario",
+      "lChar": "Mario",
+      "wEntrant": "6857913",
+      "lEntrant": "6865935",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "setId": "35386706"
+    },
+    {
+      "wChar": "Wario",
+      "lChar": "Ike",
+      "wEntrant": "6857913",
+      "lEntrant": "6865935",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "setId": "35386706"
+    },
+    {
+      "wChar": "Joker",
+      "lChar": "Mario",
+      "wEntrant": "6863724",
+      "lEntrant": "6862220",
+      "wPlayers": [
+        {
+          "id": 2192906,
+          "tag": "Maximus"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2179783,
+          "tag": "Slush"
+        }
+      ],
+      "setId": "35386736"
+    },
+    {
+      "wChar": "Joker",
+      "lChar": "Pokemon Trainer",
+      "wEntrant": "6863724",
+      "lEntrant": "6862220",
+      "wPlayers": [
+        {
+          "id": 2192906,
+          "tag": "Maximus"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2179783,
+          "tag": "Slush"
+        }
+      ],
+      "setId": "35386736"
+    },
+    {
+      "wChar": "Mario",
+      "lChar": "Byleth",
+      "wEntrant": "6862220",
+      "lEntrant": "6865868",
+      "wPlayers": [
+        {
+          "id": 2179783,
+          "tag": "Slush"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1422089,
+          "tag": "smolishly"
+        }
+      ],
+      "setId": "35386734"
+    },
+    {
+      "wChar": "Mario",
+      "lChar": "Byleth",
+      "wEntrant": "6862220",
+      "lEntrant": "6865868",
+      "wPlayers": [
+        {
+          "id": 2179783,
+          "tag": "Slush"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1422089,
+          "tag": "smolishly"
+        }
+      ],
+      "setId": "35386734"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Joker",
+      "wEntrant": "6865987",
+      "lEntrant": "6865975",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1893155,
+          "tag": "ellie"
+        }
+      ],
+      "setId": "35386704"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Joker",
+      "wEntrant": "6865987",
+      "lEntrant": "6865975",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1893155,
+          "tag": "ellie"
+        }
+      ],
+      "setId": "35386704"
+    },
+    {
+      "wChar": "Luigi",
+      "lChar": "Byleth",
+      "wEntrant": "6865935",
+      "lEntrant": "6865868",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1422089,
+          "tag": "smolishly"
+        }
+      ],
+      "setId": "35386702"
+    },
+    {
+      "wChar": "Byleth",
+      "lChar": "Mario",
+      "wEntrant": "6865868",
+      "lEntrant": "6865935",
+      "wPlayers": [
+        {
+          "id": 1422089,
+          "tag": "smolishly"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "setId": "35386702"
+    },
+    {
+      "wChar": "Mario",
+      "lChar": "Byleth",
+      "wEntrant": "6865935",
+      "lEntrant": "6865868",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1422089,
+          "tag": "smolishly"
+        }
+      ],
+      "setId": "35386702"
+    },
+    {
+      "wChar": "Ken",
+      "lChar": "Mario",
+      "wEntrant": "6866085",
+      "lEntrant": "6862220",
+      "wPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2179783,
+          "tag": "Slush"
+        }
+      ],
+      "setId": "35386701"
+    },
+    {
+      "wChar": "Ken",
+      "lChar": "Ness",
+      "wEntrant": "6866085",
+      "lEntrant": "6862220",
+      "wPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2179783,
+          "tag": "Slush"
+        }
+      ],
+      "setId": "35386701"
+    },
+    {
+      "wChar": "Joker",
+      "lChar": "Joker",
+      "wEntrant": "6865975",
+      "lEntrant": "6863724",
+      "wPlayers": [
+        {
+          "id": 1893155,
+          "tag": "ellie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2192906,
+          "tag": "Maximus"
+        }
+      ],
+      "setId": "35386699"
+    },
+    {
+      "wChar": "Joker",
+      "lChar": "Sephiroth",
+      "wEntrant": "6865975",
+      "lEntrant": "6863724",
+      "wPlayers": [
+        {
+          "id": 1893155,
+          "tag": "ellie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2192906,
+          "tag": "Maximus"
+        }
+      ],
+      "setId": "35386699"
+    }
+  ],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

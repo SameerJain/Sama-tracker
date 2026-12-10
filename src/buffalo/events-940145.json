@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1682422,
+    "name": "Ultimate Singles ($100 pot bonus)",
+    "slug": "tournament/smashcade-2-4/event/ultimate-singles-100-pot-bonus",
+    "numEntrants": 57,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1682423,
+    "name": "Melee singles",
+    "slug": "tournament/smashcade-2-4/event/melee-singles",
+    "numEntrants": 15,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  {
+    "id": 1682425,
+    "name": "Ultimate tag teams (doubles $100 pot bonus)",
+    "slug": "tournament/smashcade-2-4/event/ultimate-tag-teams-doubles-100-pot-bonus",
+    "numEntrants": 13,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1682424,
+    "name": "Rivals 2",
+    "slug": "tournament/smashcade-2-4/event/rivals-2",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 53945,
+      "displayName": "Rivals of Aether II"
+    }
+  },
+  {
+    "id": 1682427,
+    "name": "Rivals 1",
+    "slug": "tournament/smashcade-2-4/event/rivals-1",
+    "numEntrants": 6,
+    "videogame": {
+      "id": 24,
+      "displayName": "Rivals of Aether"
+    }
+  },
+  {
+    "id": 1682426,
+    "name": "Melee Tag Teams (doubles)",
+    "slug": "tournament/smashcade-2-4/event/melee-tag-teams-doubles",
+    "numEntrants": 4,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  }
+]

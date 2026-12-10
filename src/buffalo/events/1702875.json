@@ -1,0 +1,233 @@
+{
+  "tournament": {
+    "id": 949941,
+    "name": "Buffalo Weekly 09/05/2026",
+    "slug": "tournament/buffalo-weekly-09-05-2026",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 12,
+    "startAt": 1788642000,
+    "endAt": 1788656400,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 1560254
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1702875,
+    "name": "Blazblue Centralfiction",
+    "slug": "tournament/buffalo-weekly-09-05-2026/event/blazblue-centralfiction",
+    "numEntrants": 4,
+    "videogame": {
+      "id": 37,
+      "displayName": "BlazBlue: Central Fiction"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Chungus Gaming | Virginity Theft",
+      "players": [
+        {
+          "id": 853202,
+          "tag": "Virginity Theft",
+          "slug": "user/b2372ba8"
+        }
+      ]
+    },
+    {
+      "name": "Odax",
+      "players": [
+        {
+          "id": 4260445,
+          "tag": "Odax",
+          "slug": "user/f2ba5d99"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | ZomB",
+      "players": [
+        {
+          "id": 182366,
+          "tag": "ZomB",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Nepped Hazama",
+      "players": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama",
+          "slug": "user/405082de"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "BFGC | ZomB",
+      "players": [
+        {
+          "id": 182366,
+          "tag": "ZomB",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Nepped Hazama",
+      "players": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama",
+          "slug": "user/405082de"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Odax",
+      "players": [
+        {
+          "id": 4260445,
+          "tag": "Odax",
+          "slug": "user/f2ba5d99"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Chungus Gaming | Virginity Theft",
+      "players": [
+        {
+          "id": 853202,
+          "tag": "Virginity Theft",
+          "slug": "user/b2372ba8"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "107408422",
+      "wPlayers": [
+        {
+          "id": 4260445,
+          "tag": "Odax"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 853202,
+          "tag": "Virginity Theft"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107408421",
+      "wPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 182366,
+          "tag": "ZomB"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107408417",
+      "wPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 853202,
+          "tag": "Virginity Theft"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107408418",
+      "wPlayers": [
+        {
+          "id": 182366,
+          "tag": "ZomB"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4260445,
+          "tag": "Odax"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107408420",
+      "wPlayers": [
+        {
+          "id": 182366,
+          "tag": "ZomB"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 853202,
+          "tag": "Virginity Theft"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107408419",
+      "wPlayers": [
+        {
+          "id": 4260445,
+          "tag": "Odax"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1796901649646,
+  "source": "start.gg"
+}

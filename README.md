@@ -15,12 +15,13 @@ Made by Samatron. See it running in [this Discord server](https://discord.gg/VuM
 ## Get started
 
 1. **Pick the bot channel.** A TO runs `/t-o auto-posts channel:#channel` in each server. Bot replies and automatic posts use that channel and its threads. Settings work privately anywhere, and matchmaking can use its own channels. Single-server builds start with `CHANNEL_ID` until a TO changes it.
-2. **Link yourself.** Connect Discord on your start.gg profile, then run `/link`. Commands then know who you are, and nothing gets posted about you. Tracked players with Discord connected can skip this.
-3. **Set up the TO role.** `/t-o role set role:@TO(Buffalo)` uses a role already in the server, or `/t-o role add user:@someone` gives the default **TO** role to someone. TOs use `/t-o tournament`, change `/t-o auto-posts` and can change tracking for anyone. See [TOs](#tos).
+2. **Link yourself.** Connect Discord on your start.gg profile, then run `/link` with your start.gg profile link. Commands then know who you are, and nothing gets posted about you. Tracked players with Discord connected can skip this.
+3. **Set up the TO role.** `/t-o role set role:@TO(Buffalo)` uses a role already in the server, or `/t-o role add user:@someone` gives the default **TO** role to someone. The same goes for pings: `/t-o role set-matchmaking game:Ultimate role:@wifi` points Ultimate matchmaking pings at your existing wifi role (and `game:Melee` for Melee), and `/t-o role set-reminders role:@wifi` does it for reg reminder pings. TOs use `/t-o tournament`, change `/t-o auto-posts` and can change tracking for anyone. See [TOs](#tos).
 4. **Track your tournaments.** A TO's `/t-o tournament add tournament:<link>` posts every set, stream alert, match call, next opponent, placements and top 8 from a tournament, plus registration reminders, whichever of those `/t-o auto-posts` has on. Or let the bot track them: `/t-o auto-posts auto_track:MNSB` tracks any tournament with that in its name, and `auto_track_players:3` any tournament 3 tracked players register for, or any number up to 20. `/t-o tournament event tournament:<link>` makes a Discord event from a link that keeps up with start.gg, and `/t-o tournament list` shows everything tracked and what isn't.
-5. **Track yourself.** `/track add` posts your placements, set results and stream alerts wherever you play, found by the Discord on your start.gg. TOs can add anyone.
-6. **Pick your pings.** `/get-roles` pings you when your match is called, when your next opponent is set, when your set is on stream, or for registration reminders, plus 1-hour DMs before registration closes and before the start. `/matchmaking role` gets you pinged when someone wants Ultimate or Melee games, and `/matchmaking search` asks. `/t-o auto-posts` controls posts for the whole server.
+5. **Track yourself.** `/track add` with your start.gg profile link posts your placements, set results and stream alerts wherever you play, found by the Discord on your start.gg. Tracking needs that profile link. TOs can add anyone.
+6. **Pick your pings.** `/get-roles` pings you when your match is called, when your next opponent is set, when your set is on stream, or for registration reminders, plus 1-hour DMs before registration closes and before the start. Registration pings go to whoever's role a TO picked with `/t-o role set-reminders`, or the **Reg Reminders** role it makes. `/matchmaking role` gets you pinged when someone wants Ultimate or Melee games, and `/matchmaking search` asks. `/t-o auto-posts` controls posts for the whole server.
 7. **Follow Slippi ranked.** `/slippi add` puts your connect code on the watchlist. Tracked players get added on their own once their code shows up on start.gg.
+8. **Ask the helper.** `/ask-me` or a direct mention, like `@Sama-tracker how do I beat Snake as Mario in Ultimate`, answers in plain text. Ask about matchups, Buffalo results, upcoming tournaments, registration, memes or bot commands. Direct mentions need no privileged Message Content intent. The **Smash helper** switch in `/master` or `/t-o feature-select group:ask on:True` controls both.
 
 `/help` in Discord lists the commands in short form, on one card. `/help verbose:True` is the full list with the details.
 
@@ -33,6 +34,7 @@ Pick a server in `/master` and open **Features**. Changes apply live. Switching 
 | Switches | What they control |
 | --- | --- |
 | Fun commands, sam.ai, Data pages, Socials | Game-specific posts and profile picture, questions for sam.ai, Buffalo Smash data pages, and saved links |
+| Smash helper | `/ask-me` and direct mentions, with read-only results lookups and web research |
 | Matchmaking | Game roles, the channel for each game's search pings, and optional threads |
 | Slippi commands, Stat lookups, Tournament lookups | Slippi watchlist and ranks, player reports, and upcoming tournaments, brackets, streams and registration |
 | Set results, Stream alerts, Match calls, Next opponents | Live tournament posts and their pings |
@@ -66,11 +68,11 @@ Player pickers start with the last 5 people you picked. Once you type, names tha
 
 | Command | What it does |
 | --- | --- |
-| `/track add` | Post your placements, wherever you play. Leave out `profile` to find yours by its Discord like `/link`, or give your own link. TOs can add anyone with `profile:<link or ID>`, or pick a server member from the list with `user:@someone`, found by the Discord on their start.gg the way `/profile` finds people. Set results and stream alerts start off. |
+| `/track add` | Post your placements, wherever you play. Needs your start.gg profile link: leave out `profile` to find yours by its Discord like `/link`, or give your own link. TOs can add anyone with `profile:<link or ID>`, or pick a server member from the list with `user:@someone`, found by the Discord on their start.gg the way `/profile` finds people. Set results and stream alerts start off. |
 | `/track remove` | Stop tracking yourself, or anyone with `player:` if you're a TO. Asks first, then an **Undo** button puts them back with all their settings for a minute. |
 | `/track list` | Tracked players, who has set results or stream alerts on, and the tracked tournaments. |
 | `/t-o cleanup` | Untrack everyone whose start.gg Discord isn't in this server. Names them and asks first, then **Undo** puts them back for a minute. Players with no Discord on start.gg stay unless you add `no_discord:True`. TOs only. |
-| `/link profile:<link or ID>` | Link your own start.gg account. Leave out `profile` to find it by the Discord connected on start.gg, among the accounts `/profile` searches. With `MULTI_GUILD=true` a link counts in every server the bot is in, until a server has its own. |
+| `/link profile:<link or ID>` | Link your own start.gg account with its profile link. Leave out `profile` to find it by the Discord connected on start.gg, among the accounts `/profile` searches. With `MULTI_GUILD=true` a link counts in every server the bot is in, until a server has its own. |
 | `/unlink` | Remove your link, with an **Undo** button for a minute. Tracking stays as it was. |
 | `/upcoming [user:<member>]` | Tracked tournaments, and any other live or upcoming tournament with 3 or more of the crew registered. `player:` checks one person instead, live from start.gg when they're linked but not tracked. |
 | `/recent [user:<member>]` | Your last 5 sets. With `player:all`, up to 20 sets, at most 3 per player, from up to 40 players: those with set results on first, then whoever played most recently. |
@@ -99,12 +101,16 @@ Narrowed to the list, stream alerts only cover sets with someone from it, even a
 | --- | --- |
 | `/t-o role add user:<@someone>` | Give someone the **TO** role. TOs only. |
 | `/t-o role set role:<@role>` | Use any existing server role for TO privileges. Needs **Manage Server**. |
+| `/t-o role set-matchmaking game:<Ultimate or Melee> role:<@role>` | Point Ultimate or Melee matchmaking pings at a role that already exists, like a wifi role. Needs **Manage Server**. |
+| `/t-o role set-reminders role:<@role>` | Point reg reminder pings at a role that already exists. Needs **Manage Server**. |
 | `/t-o role remove user:<@someone>` | Take the TO role off someone. Refuses to remove the last known TO. TOs only. |
 | `/t-o role list` | The TOs. Anyone can look. |
 
 TOs can change `/t-o auto-posts`, manage tracking and pings for anyone, remove anyone from the Slippi watchlist, and use `/t-o tournament` and `/t-o cleanup`. Only TOs add or remove TOs. The role grants no Discord permissions.
 
-The bot makes the TO role when first needed. A role named `TO` also counts, and `/t-o role set` can select any role. Renaming the selected role does not break it. Until the role exists, **Manage Server** counts as TO access. Afterward, **Manage Server** can change the selected role but grants no other TO tools. `/t-o role list` shows TOs after they use a command.
+The bot makes the TO role when first needed. A role named `TO` also counts, and `/t-o role set` can select any role. Renaming the selected role does not break it. Matchmaking and reg reminder roles work the same way: the bot makes each one when first needed, a TO can point it at an existing role instead, and renaming that role keeps working. Until the role exists, **Manage Server** counts as TO access. Afterward, **Manage Server** can change the selected role but grants no other TO tools. `/t-o role list` shows TOs after they use a command.
+
+Existing ping roles must already be mentionable, below the bot's role, and free of staff permissions. They cannot be managed integration roles, the TO role or @everyone: members can give themselves these roles. Remapping a matchmaking role clears its saved expiry timers so an old timer cannot remove the new role.
 
 `/t-o` is hidden from everyone without **Manage Server**, so members only see the commands they can use. To let TOs without Manage Server see it, go to Server Settings > Integrations > Sama-tracker and allow the TO role on `/t-o`. Discord decides who sees them, and the bot still checks for the TO role.
 
@@ -118,7 +124,7 @@ On the bot's first start, Samatron gets the role through the Discord connected t
 | `/get-roles calls:<on or off>` | Get pinged when your set is called, at any tournament with match calls on. Needs your start.gg linked, or you tracked with Discord connected on start.gg. One message per called set, with everyone in it who has this on, all four players for doubles. |
 | `/get-roles next:<on or off>` | Get pinged when your next opponent is set, at any tournament with next opponents on, round 1 included. Needs your start.gg linked, or you tracked with Discord connected on start.gg. One card per set, with everyone in it who has this on. |
 | `/get-roles streams:<on or off>` | Get pinged when your set is on stream, at any tournament with stream alerts on. Needs your start.gg linked, or you tracked with Discord connected on start.gg. |
-| `/get-roles registration:<on or off>` | Get the **Reg Reminders** role and its pings for tracked tournaments. Everyone with the role gets pinged, even when already registered. |
+| `/get-roles registration:<on or off>` | Get pings for tracked tournaments, through whoever's role a TO picked with `/t-o role set-reminders`, or the **Reg Reminders** role it makes. Everyone with the role gets pinged, even when already registered. |
 | `/get-roles dm_registration:<on or off>` | Get a DM 1 hour before registration closes, with the tournament link, location and image. Skipped once you're registered, if start.gg has your Discord. Only while you're in this server. |
 | `/get-roles dm_start:<on or off>` | Get a DM 1 hour before the tournament starts, with the tournament link, location and image. Only while you're in this server. |
 | `/get-roles user:<@someone>` | Someone else's pings instead of yours, by server member. TOs only. Pick either `user` or `player`, not both. |
@@ -136,7 +142,7 @@ On the bot's first start, Samatron gets the role through the Discord connected t
 | `/matchmaking search game:<Ultimate or Melee> message:<text>` | Ping that role with a card naming you and your message, like a netplay connect code or where you're playing. Posts where the command runs, or in that game's channel from `/matchmaking channel`. `message` is optional. `thread:True` starts a thread on your search to arrange games, named like `Melee:Sam (10/21)`. Only people with the role can use it, once every 10 minutes per game, so nobody can ping the role over and over. A search that couldn't post doesn't count. |
 | `/matchmaking channel game:<Ultimate, Melee or All games> channel:<#channel>` | Set which channel that game's searches post in. `game:All games` sets every game to the same channel at once, and a game can still get its own channel after. Leave out `channel` to see where they go. `clear:True` goes back to posting where the command runs. Anyone can look, only TOs can change it. |
 
-The bot makes each role the first time someone asks for it, with no permissions and set so anyone can @mention it, so typing `@Melee Matchmaking` works without the commands. A role renamed in server settings keeps working. Timed roles are saved, so a restart doesn't cancel them. A saved search channel that gets deleted posts where the command runs instead, until a TO sets a new one. If an admin turns off mentions for a role, `/matchmaking search` says so instead of sending a ping nobody gets. Threads need **Create Public Threads** and **Send Messages in Threads** in the channel, and the search still posts when they are missing.
+The bot makes each matchmaking role the first time someone asks for it, with no permissions and set so anyone can @mention it, so typing `@Melee Matchmaking` works without the commands. A TO can instead point each game's pings at a role that already exists, like a wifi role, with `/t-o role set-matchmaking game:Melee role:@wifi`. A role renamed in server settings keeps working either way. Timed roles are saved, so a restart doesn't cancel them. A saved search channel that gets deleted posts where the command runs instead, until a TO sets a new one. If an admin turns off mentions for a role, `/matchmaking search` says so instead of sending a ping nobody gets. Threads need **Create Public Threads** and **Send Messages in Threads** in the channel, and the search still posts when they are missing.
 
 ### Stats and matchups
 
@@ -236,6 +242,7 @@ Connect Discord on start.gg so the bot recognizes your registration and skips yo
 | Command | What it does |
 | --- | --- |
 | `/help` | Short command list. `verbose:True` lists every command with the details. |
+| `/ask-me prompt:<question>` | Plain-text Smash help, sourced matchup research, saved Buffalo results, live start.gg profiles and tournament registration checks. Direct mentions use the same helper. Toggle both with the **Smash helper** feature. |
 | `/t-o feature-select` | Which groups of commands are on in this server: Fun commands (`/64`, `/melee`, `/brawl`, `/sm4sh`, `/ult`, `/pplus`, `/view_pfp`), Bills, sam.ai, Data pages (`/data`), Socials (`/socials`), Matchmaking, Slippi commands, Stat lookups and Tournament lookups (`/upcoming`, `/bracket`, `/stream_link`, `/who-registered`, `/registration-warn`). `group:` and `on:` turn one on or off. `stat_replies:` sets whether stat lookup answers are **Both** (public unless `private:True`, the default), **Private** (only whoever ran it), or **Public** (everyone sees them, ignoring `private:True`). `/scout`, `/run` and **Scout them** always answer privately. Anyone can look, only TOs can change them. Off groups are removed from the server's picker and help. Stale commands and buttons answer privately that the group is off. Setup, tracking, `/t-o` and `/get-roles` always stay on. |
 | `/t-o auto-posts` | Everything the bot posts on its own, in one command: each kind of automatic post on or off, with a line on what it posts, plus auto-track, threads, set colors, Discord event length, language and the main bot channel for replies and automatic posts. Settings replies are private and work anywhere. Anyone can view them; only TOs can change them. It was called `/t-o settings`. |
 | `/t-o schedule` | Day, time and timezone for the weekly recap (`day`, `time`) and Upcoming this week (`upcoming_day`, `upcoming_time`, `timezone`). Replies are private and work anywhere; only TOs can change them. |
@@ -253,7 +260,17 @@ The data pages merge accounts the same way, so someone with two start.gg account
 
 `/t-o socials` is TOs only, like the rest of `/t-o`.
 
-### Fun
+### Smash helper
+
+The helper uses `ANTHROPIC_API_KEY` and the same Sonnet model as fun posts, with its own instructions and no sam.ai connection. It searches the web for game-specific guides, YouTube videos, official tournament pages and public Supermajor pages, and includes source links. This is web research, not a Supermajor API or a watched-video transcript. It explains registration but never registers anyone, changes settings or assigns roles.
+
+Saved public brackets live in `src/buffalo/events/`. The archive includes partial UB/MNSB snapshots and completed pulls from Erie, Niagara, Chautauqua and Cattaraugus counties, plus online events owned by organizers with at least three recorded local tournaments. Discovery uses county boundaries and reads every game's brackets, including doubles and side events. It is a growing archive, not every tournament ever held. A saved entrant is not proof of physical attendance; guests and separate accounts remain separate. Set records exclude DQs, and games count only reported nonnegative scores. Ask for a game, dates and a precise player tag or profile to narrow the sample.
+
+Live player lookups can read all finished singles placements returned by start.gg, grouped by game, and pages of up to 40 singles sets. One page is not an all-time set record. The helper has four AI turns per question, at most three concurrent questions, and a 30-second per-person cooldown shared by slash commands and mentions. Web searches incur Anthropic's search charges. Without a key, or if AI fails, it answers with saved Buffalo records and a pointer to `/stats`.
+
+`node series/build-buffalo-stats.mjs` seeds missing archive files from saved series results without network access. `node --env-file=.env series/build-716.mjs` resumes the full collection; `--max-events=80` bounds a batch and `--aggregate-only` rebuilds the summary offline. Each bracket saves atomically and failed lookups preserve older results. The **Buffalo archive** GitHub Actions workflow runs daily with the repository's encrypted `STARTGG_TOKEN`, collects up to 80 brackets, runs coverage, then commits only `src/buffalo/`. That push reaches Railway like other master updates. It keeps backfilling older brackets over successive runs.
+
+### Fun commands
 
 `/64`, `/melee`, `/brawl`, `/sm4sh`, `/ult` and `/pplus` are each a different character with their own Smash take. With `ANTHROPIC_API_KEY` set, Claude Sonnet writes each post in that character from the game's talking points. About 1 post in 7 also draws on the game's scene history, year by year, with its top players. Every post comes with a SmashWiki screenshot. Each command keeps 5 posts made ahead so it replies right away, and ones already queued survive a restart. Without `ANTHROPIC_API_KEY`, each command replies with its catchphrase, which is also the fallback if a fetch fails with the key set.
 
@@ -377,7 +394,7 @@ You need Node.js 22.9 or newer, a Discord bot and a start.gg API token.
 | `GUILD_ID` | Single-server, or switching to multi-server | The server. Single-server commands register here. With `MULTI_GUILD=true` it's only used to move this server's track list and settings into its own entry, so keep it set when switching a single-server bot over, and leave it out of a new multi-server copy. |
 | `CHANNEL_ID` | Single-server, or switching to multi-server | The initial bot channel for replies and automatic posts. A TO can replace it with `/t-o auto-posts channel:` in either mode. |
 | `MULTI_GUILD` | No | Set to `true` to serve every server the bot is invited to, each with its own track list, settings and `/t-o auto-posts channel` posts channel. Its commands only work in servers, not in a DM with the bot. Off by default. Switching either way clears the other mode's commands at startup, so none show twice. |
-| `ANTHROPIC_API_KEY` | No | Claude Sonnet writes the fun command posts, and rewrites `/samai` answers in Spanish on Spanish servers. |
+| `ANTHROPIC_API_KEY` | No | Claude Sonnet writes fun posts, answers `/ask-me` and direct mentions with web research, and rewrites `/samai` answers in Spanish on Spanish servers. |
 | `YOUTUBE_API_KEY` | No | YouTube videos for fun posts. Enable YouTube Data API v3 in a Google Cloud project and create an API key. OAuth isn't needed. |
 | `STATE_DIR` | No | Where `state.json` lives. See [Hosting](#hosting). |
 

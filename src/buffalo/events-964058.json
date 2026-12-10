@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1733024,
+    "name": "Ultimate Marvel vs. Capcom 3",
+    "slug": "tournament/buffalo-weekly-10-17-2026/event/ultimate-marvel-vs-capcom-3",
+    "numEntrants": 4,
+    "videogame": {
+      "id": 18,
+      "displayName": "Ultimate Marvel vs Capcom 3"
+    }
+  },
+  {
+    "id": 1733010,
+    "name": "Street Fighter 6",
+    "slug": "tournament/buffalo-weekly-10-17-2026/event/street-fighter-6",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  },
+  {
+    "id": 1733007,
+    "name": "Ultra Street Fighter 4",
+    "slug": "tournament/buffalo-weekly-10-17-2026/event/ultra-street-fighter-4",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 16,
+      "displayName": "Ultra Street Fighter IV"
+    }
+  }
+]

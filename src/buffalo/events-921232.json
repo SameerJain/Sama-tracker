@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1644166,
+    "name": "Melee Singles",
+    "slug": "tournament/orbular-s-roundular-bracket-1-o-r-b-1-fair-trade-games-2-0/event/melee-singles",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  {
+    "id": 1644137,
+    "name": "P+ Singles",
+    "slug": "tournament/orbular-s-roundular-bracket-1-o-r-b-1-fair-trade-games-2-0/event/p-singles",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 33602,
+      "displayName": "Project+"
+    }
+  }
+]

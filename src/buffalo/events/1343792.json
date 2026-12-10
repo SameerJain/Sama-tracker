@@ -1,0 +1,744 @@
+{
+  "tournament": {
+    "id": 772391,
+    "name": "Monday Night SmashBall 108 + Melee Monthly @ Heart Of The Game",
+    "slug": "tournament/monday-night-smashball-108-melee-monthly-heart-of-the-game",
+    "startAt": 1743460200,
+    "city": "Buffalo",
+    "venueName": null,
+    "isOnline": false
+  },
+  "event": {
+    "id": 1343792,
+    "name": "Melee Singles",
+    "slug": "tournament/monday-night-smashball-108-melee-monthly-heart-of-the-game/event/melee-singles",
+    "numEntrants": 14,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "無心 | KYOU",
+      "players": [
+        {
+          "id": 519883,
+          "tag": "KYOU",
+          "slug": "user/20a46288"
+        }
+      ]
+    },
+    {
+      "name": "truecustoms.gg | True",
+      "players": [
+        {
+          "id": 479991,
+          "tag": "True",
+          "slug": "user/ee4e567e"
+        }
+      ]
+    },
+    {
+      "name": "MOOSE",
+      "players": [
+        {
+          "id": 63992,
+          "tag": "MOOSE",
+          "slug": "user/fda325a3"
+        }
+      ]
+    },
+    {
+      "name": "fLc | Jank",
+      "players": [
+        {
+          "id": 14579,
+          "tag": "Jank",
+          "slug": "user/85f4b8dd"
+        }
+      ]
+    },
+    {
+      "name": "BK_Rib",
+      "players": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib",
+          "slug": "user/85d1e6f9"
+        }
+      ]
+    },
+    {
+      "name": "585Z | Clibs",
+      "players": [
+        {
+          "id": 1055253,
+          "tag": "Clibs",
+          "slug": "user/10e4bb31"
+        }
+      ]
+    },
+    {
+      "name": "Mook",
+      "players": [
+        {
+          "id": 4382665,
+          "tag": "Mook",
+          "slug": "user/12cf2186"
+        }
+      ]
+    },
+    {
+      "name": "Tonedawg",
+      "players": [
+        {
+          "id": 1750182,
+          "tag": "Tonedawg",
+          "slug": "user/c99fa65d"
+        }
+      ]
+    },
+    {
+      "name": "CORNCOBTV | Legion",
+      "players": [
+        {
+          "id": 180890,
+          "tag": "Legion",
+          "slug": "user/c31f47c4"
+        }
+      ]
+    },
+    {
+      "name": "Avie",
+      "players": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie",
+          "slug": "user/e3e3095f"
+        }
+      ]
+    },
+    {
+      "name": "Zachhhh",
+      "players": [
+        {
+          "id": 4374455,
+          "tag": "Rakewell",
+          "slug": "user/0475f2ed"
+        }
+      ]
+    },
+    {
+      "name": "Skitter",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    },
+    {
+      "name": "20XX | Soulja",
+      "players": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS",
+          "slug": "user/99fd1616"
+        }
+      ]
+    },
+    {
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "MOOSE",
+      "players": [
+        {
+          "id": 63992,
+          "tag": "MOOSE",
+          "slug": "user/fda325a3"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "fLc | Jank",
+      "players": [
+        {
+          "id": 14579,
+          "tag": "Jank",
+          "slug": "user/85f4b8dd"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Avie",
+      "players": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie",
+          "slug": "user/e3e3095f"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Skitter",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "CORNCOBTV | Legion",
+      "players": [
+        {
+          "id": 180890,
+          "tag": "Legion",
+          "slug": "user/c31f47c4"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "truecustoms.gg | True",
+      "players": [
+        {
+          "id": 479991,
+          "tag": "True",
+          "slug": "user/ee4e567e"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Zachhhh",
+      "players": [
+        {
+          "id": 4374455,
+          "tag": "Rakewell",
+          "slug": "user/0475f2ed"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "87312945",
+      "wPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "87312944",
+      "wPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "87312975",
+      "wPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "87312974",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "87312972",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "87312970",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 479991,
+          "tag": "True"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "87312973",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "87312971",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4374455,
+          "tag": "Rakewell"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "87312943",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "87312966",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "87312942",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "87312969",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "87312968",
+      "wPlayers": [
+        {
+          "id": 4374455,
+          "tag": "Rakewell"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519883,
+          "tag": "KYOU"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "87312967",
+      "wPlayers": [
+        {
+          "id": 479991,
+          "tag": "True"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4382665,
+          "tag": "Mook"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "87312940",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "87312941",
+      "wPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "87312965",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1055253,
+          "tag": "Clibs"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "87312963",
+      "wPlayers": [
+        {
+          "id": 4382665,
+          "tag": "Mook"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1750182,
+          "tag": "Tonedawg"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "87312938",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4374455,
+          "tag": "Rakewell"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "87312939",
+      "wPlayers": [
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 479991,
+          "tag": "True"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "87312936",
+      "wPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "87312937",
+      "wPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "87312934",
+      "wPlayers": [
+        {
+          "id": 479991,
+          "tag": "True"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519883,
+          "tag": "KYOU"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "87312932",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4382665,
+          "tag": "Mook"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "87312931",
+      "wPlayers": [
+        {
+          "id": 4374455,
+          "tag": "Rakewell"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1750182,
+          "tag": "Tonedawg"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "87312930",
+      "wPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "87312935",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1055253,
+          "tag": "Clibs"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/monday-night-smashball"
+}

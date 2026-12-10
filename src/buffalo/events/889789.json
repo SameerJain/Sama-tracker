@@ -1,0 +1,1732 @@
+{
+  "tournament": {
+    "id": 537711,
+    "name": "UB Smash Club #19",
+    "slug": "tournament/ub-smash-club-19",
+    "startAt": 1680735600,
+    "isOnline": false
+  },
+  "event": {
+    "id": 889789,
+    "name": "Ultimate Singles",
+    "slug": "tournament/ub-smash-club-19/event/ultimate-singles",
+    "numEntrants": 36,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "DorianAlaska",
+      "players": [
+        {
+          "id": 3361551,
+          "tag": "DorianAlaska"
+        }
+      ]
+    },
+    {
+      "name": "Blink-183",
+      "players": [
+        {
+          "id": 3353422,
+          "tag": "Tomodachi Wife",
+          "slug": "user/35bd4a6e"
+        }
+      ]
+    },
+    {
+      "name": "Mr.Mudkip",
+      "players": [
+        {
+          "id": 793599,
+          "tag": "Mr.Mudkip",
+          "slug": "user/f174280d"
+        }
+      ]
+    },
+    {
+      "name": "Free Agent | MRW",
+      "players": [
+        {
+          "id": 3361937,
+          "tag": "MRW"
+        }
+      ]
+    },
+    {
+      "name": "GrayGhost110",
+      "players": [
+        {
+          "id": 2427518,
+          "tag": "GrayGhost110",
+          "slug": "user/06142a01"
+        }
+      ]
+    },
+    {
+      "name": "UNICYCLE.COM | Unicyclist Ryan",
+      "players": [
+        {
+          "id": 1504451,
+          "tag": "Unicyclist Ryan",
+          "slug": "user/8b6bda6a"
+        }
+      ]
+    },
+    {
+      "name": "bufu",
+      "players": [
+        {
+          "id": 1278911,
+          "tag": "bufu",
+          "slug": "user/c5eb14bf"
+        }
+      ]
+    },
+    {
+      "name": "leahfan33",
+      "players": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER",
+          "slug": "user/034f0f69"
+        }
+      ]
+    },
+    {
+      "name": "Smelvin",
+      "players": [
+        {
+          "id": 2994432,
+          "tag": "Smelvin",
+          "slug": "user/808d0794"
+        }
+      ]
+    },
+    {
+      "name": "ㄷ ㅇ ㄷ k | FLEX WORLD",
+      "players": [
+        {
+          "id": 3281372,
+          "tag": "FLEX WORLD",
+          "slug": "user/773510f1"
+        }
+      ]
+    },
+    {
+      "name": "CHICO",
+      "players": [
+        {
+          "id": 65937,
+          "tag": "CHICO",
+          "slug": "user/1d4dde8e"
+        }
+      ]
+    },
+    {
+      "name": "crosstheblock",
+      "players": [
+        {
+          "id": 3019507,
+          "tag": "crosstheblock",
+          "slug": "user/6fd0b779"
+        }
+      ]
+    },
+    {
+      "name": "716 | Interstellar",
+      "players": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW",
+          "slug": "user/4c99d3df"
+        }
+      ]
+    },
+    {
+      "name": "TTD | WoJo",
+      "players": [
+        {
+          "id": 2976929,
+          "tag": "WoJo",
+          "slug": "user/6c707720"
+        }
+      ]
+    },
+    {
+      "name": "TTD | SWISH",
+      "players": [
+        {
+          "id": 148134,
+          "tag": "SWISH",
+          "slug": "user/b325655c"
+        }
+      ]
+    },
+    {
+      "name": "Rinn",
+      "players": [
+        {
+          "id": 1640882,
+          "tag": "Rinn",
+          "slug": "user/194ea684"
+        }
+      ]
+    },
+    {
+      "name": "A Fly",
+      "players": [
+        {
+          "id": 1831044,
+          "tag": "A Fly",
+          "slug": "user/8ef079de"
+        }
+      ]
+    },
+    {
+      "name": "Playmaker",
+      "players": [
+        {
+          "id": 2025333,
+          "tag": "Playmaker",
+          "slug": "user/ed019b4e"
+        }
+      ]
+    },
+    {
+      "name": "MysticArts",
+      "players": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts",
+          "slug": "user/b77c4dd1"
+        }
+      ]
+    },
+    {
+      "name": "E-Dog",
+      "players": [
+        {
+          "id": 1976357,
+          "tag": "E-Dog",
+          "slug": "user/c96be1ae"
+        }
+      ]
+    },
+    {
+      "name": "DNY | Dumbboard",
+      "players": [
+        {
+          "id": 1306717,
+          "tag": "Dumbboard",
+          "slug": "user/55749b8e"
+        }
+      ]
+    },
+    {
+      "name": "Shady",
+      "players": [
+        {
+          "id": 1625942,
+          "tag": "Shady",
+          "slug": "user/e4c2dbaa"
+        }
+      ]
+    },
+    {
+      "name": "C",
+      "players": [
+        {
+          "id": 2649169,
+          "tag": "C",
+          "slug": "user/6170c063"
+        }
+      ]
+    },
+    {
+      "name": "Drip",
+      "players": [
+        {
+          "id": 1210907,
+          "tag": "Drip",
+          "slug": "user/10e50fec"
+        }
+      ]
+    },
+    {
+      "name": "Spellbound",
+      "players": [
+        {
+          "id": 371042,
+          "tag": "Spellbound",
+          "slug": "user/7850cc4a"
+        }
+      ]
+    },
+    {
+      "name": "Tone",
+      "players": [
+        {
+          "id": 1285997,
+          "tag": "Tone",
+          "slug": "user/4f0fe1f4"
+        }
+      ]
+    },
+    {
+      "name": "Sauce",
+      "players": [
+        {
+          "id": 2276114,
+          "tag": "Sauce",
+          "slug": "user/813de782"
+        }
+      ]
+    },
+    {
+      "name": "NE | Bruno",
+      "players": [
+        {
+          "id": 3321069,
+          "tag": "Bruno",
+          "slug": "user/5f9f5b95"
+        }
+      ]
+    },
+    {
+      "name": "Mevushal",
+      "players": [
+        {
+          "id": 3360608,
+          "tag": "Mevushal"
+        }
+      ]
+    },
+    {
+      "name": "Housewife",
+      "players": [
+        {
+          "id": 3359728,
+          "tag": "CometVelocity",
+          "slug": "user/ceb37858"
+        }
+      ]
+    },
+    {
+      "name": "QBrawl",
+      "players": [
+        {
+          "id": 2899697,
+          "tag": "QBrawl",
+          "slug": "user/333ccb37"
+        }
+      ]
+    },
+    {
+      "name": "Jummy",
+      "players": [
+        {
+          "id": 2463256,
+          "tag": "StummyTroubles",
+          "slug": "user/a2b9be93"
+        }
+      ]
+    },
+    {
+      "name": "MBS | MEGA CHAD",
+      "players": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD",
+          "slug": "user/1744b404"
+        }
+      ]
+    },
+    {
+      "name": "TTD | PolarChan",
+      "players": [
+        {
+          "id": 155979,
+          "tag": "PolarChan",
+          "slug": "user/8b77ad32"
+        }
+      ]
+    },
+    {
+      "name": "Budokai",
+      "players": [
+        {
+          "id": 2343948,
+          "tag": "GokusBigLeftToe",
+          "slug": "user/afeb907e"
+        }
+      ]
+    },
+    {
+      "name": "TTD | SN",
+      "players": [
+        {
+          "id": 45894,
+          "tag": "$N",
+          "slug": "user/d2259398"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "MBS | MEGA CHAD",
+      "players": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD",
+          "slug": "user/1744b404"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Shady",
+      "players": [
+        {
+          "id": 1625942,
+          "tag": "Shady",
+          "slug": "user/e4c2dbaa"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Free Agent | MRW",
+      "players": [
+        {
+          "id": 3361937,
+          "tag": "MRW"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "716 | Interstellar",
+      "players": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW",
+          "slug": "user/4c99d3df"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "leahfan33",
+      "players": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER",
+          "slug": "user/034f0f69"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "TTD | SN",
+      "players": [
+        {
+          "id": 45894,
+          "tag": "$N",
+          "slug": "user/d2259398"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "DNY | Dumbboard",
+      "players": [
+        {
+          "id": 1306717,
+          "tag": "Dumbboard",
+          "slug": "user/55749b8e"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Drip",
+      "players": [
+        {
+          "id": 1210907,
+          "tag": "Drip",
+          "slug": "user/10e50fec"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "58988804",
+      "wPlayers": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1625942,
+          "tag": "Shady"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58988819",
+      "wPlayers": [
+        {
+          "id": 1625942,
+          "tag": "Shady"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3361937,
+          "tag": "MRW"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "58988818",
+      "wPlayers": [
+        {
+          "id": 1625942,
+          "tag": "Shady"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58988803",
+      "wPlayers": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3361937,
+          "tag": "MRW"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58988816",
+      "wPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 45894,
+          "tag": "$N"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "58988817",
+      "wPlayers": [
+        {
+          "id": 1625942,
+          "tag": "Shady"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58988802",
+      "wPlayers": [
+        {
+          "id": 3361937,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58988801",
+      "wPlayers": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1625942,
+          "tag": "Shady"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "58988814",
+      "wPlayers": [
+        {
+          "id": 45894,
+          "tag": "$N"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1306717,
+          "tag": "Dumbboard"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58988815",
+      "wPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1210907,
+          "tag": "Drip"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "58980217",
+      "wPlayers": [
+        {
+          "id": 1306717,
+          "tag": "Dumbboard"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2276114,
+          "tag": "Sauce"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "58980213",
+      "wPlayers": [
+        {
+          "id": 2276114,
+          "tag": "Sauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3353422,
+          "tag": "Tomodachi Wife"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "58980216",
+      "wPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 148134,
+          "tag": "SWISH"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980218",
+      "wPlayers": [
+        {
+          "id": 45894,
+          "tag": "$N"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 155979,
+          "tag": "PolarChan"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980215",
+      "wPlayers": [
+        {
+          "id": 1210907,
+          "tag": "Drip"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2025333,
+          "tag": "Playmaker"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980093",
+      "wPlayers": [
+        {
+          "id": 3361937,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "58980212",
+      "wPlayers": [
+        {
+          "id": 148134,
+          "tag": "SWISH"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1831044,
+          "tag": "A Fly"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "58980214",
+      "wPlayers": [
+        {
+          "id": 45894,
+          "tag": "$N"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1285997,
+          "tag": "Tone"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980208",
+      "wPlayers": [
+        {
+          "id": 3353422,
+          "tag": "Tomodachi Wife"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 793599,
+          "tag": "Mr.Mudkip"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "58980211",
+      "wPlayers": [
+        {
+          "id": 2025333,
+          "tag": "Playmaker"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2463256,
+          "tag": "StummyTroubles"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980209",
+      "wPlayers": [
+        {
+          "id": 45894,
+          "tag": "$N"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "58980210",
+      "wPlayers": [
+        {
+          "id": 1285997,
+          "tag": "Tone"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1640882,
+          "tag": "Rinn"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980205",
+      "wPlayers": [
+        {
+          "id": 148134,
+          "tag": "SWISH"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2976929,
+          "tag": "WoJo"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980092",
+      "wPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1210907,
+          "tag": "Drip"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980207",
+      "wPlayers": [
+        {
+          "id": 2276114,
+          "tag": "Sauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3019507,
+          "tag": "crosstheblock"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980204",
+      "wPlayers": [
+        {
+          "id": 2463256,
+          "tag": "StummyTroubles"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 371042,
+          "tag": "Spellbound"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "58980091",
+      "wPlayers": [
+        {
+          "id": 1625942,
+          "tag": "Shady"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 155979,
+          "tag": "PolarChan"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "58980197",
+      "wPlayers": [
+        {
+          "id": 2976929,
+          "tag": "WoJo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1504451,
+          "tag": "Unicyclist Ryan"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "58980203",
+      "wPlayers": [
+        {
+          "id": 2025333,
+          "tag": "Playmaker"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2899697,
+          "tag": "QBrawl"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980090",
+      "wPlayers": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1306717,
+          "tag": "Dumbboard"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980088",
+      "wPlayers": [
+        {
+          "id": 3361937,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 793599,
+          "tag": "Mr.Mudkip"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "58980206",
+      "wPlayers": [
+        {
+          "id": 1831044,
+          "tag": "A Fly"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2649169,
+          "tag": "C"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "58980089",
+      "wPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2276114,
+          "tag": "Sauce"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980195",
+      "wPlayers": [
+        {
+          "id": 2899697,
+          "tag": "QBrawl"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3360608,
+          "tag": "Mevushal"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "58980196",
+      "wPlayers": [
+        {
+          "id": 371042,
+          "tag": "Spellbound"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2427518,
+          "tag": "GrayGhost110"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980199",
+      "wPlayers": [
+        {
+          "id": 3019507,
+          "tag": "crosstheblock"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3321069,
+          "tag": "Bruno"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980087",
+      "wPlayers": [
+        {
+          "id": 1210907,
+          "tag": "Drip"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 45894,
+          "tag": "$N"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980086",
+      "wPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1285997,
+          "tag": "Tone"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980201",
+      "wPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 65937,
+          "tag": "CHICO"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980198",
+      "wPlayers": [
+        {
+          "id": 2649169,
+          "tag": "C"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2343948,
+          "tag": "GokusBigLeftToe"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980085",
+      "wPlayers": [
+        {
+          "id": 1625942,
+          "tag": "Shady"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2025333,
+          "tag": "Playmaker"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980202",
+      "wPlayers": [
+        {
+          "id": 1640882,
+          "tag": "Rinn"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2994432,
+          "tag": "Smelvin"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "58980183",
+      "wPlayers": [
+        {
+          "id": 1504451,
+          "tag": "Unicyclist Ryan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3359728,
+          "tag": "CometVelocity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980179",
+      "wPlayers": [
+        {
+          "id": 2899697,
+          "tag": "QBrawl"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3281372,
+          "tag": "FLEX WORLD"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980187",
+      "wPlayers": [
+        {
+          "id": 3019507,
+          "tag": "crosstheblock"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278911,
+          "tag": "bufu"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980079",
+      "wPlayers": [
+        {
+          "id": 793599,
+          "tag": "Mr.Mudkip"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2427518,
+          "tag": "GrayGhost110"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980080",
+      "wPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3360608,
+          "tag": "Mevushal"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980074",
+      "wPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2343948,
+          "tag": "GokusBigLeftToe"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980083",
+      "wPlayers": [
+        {
+          "id": 1306717,
+          "tag": "Dumbboard"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 148134,
+          "tag": "SWISH"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "58980082",
+      "wPlayers": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1831044,
+          "tag": "A Fly"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980200",
+      "wPlayers": [
+        {
+          "id": 3353422,
+          "tag": "Tomodachi Wife"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1976357,
+          "tag": "E-Dog"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980078",
+      "wPlayers": [
+        {
+          "id": 3361937,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 371042,
+          "tag": "Spellbound"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980084",
+      "wPlayers": [
+        {
+          "id": 155979,
+          "tag": "PolarChan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2463256,
+          "tag": "StummyTroubles"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980191",
+      "wPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3361551,
+          "tag": "DorianAlaska"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980051",
+      "wPlayers": [
+        {
+          "id": 2343948,
+          "tag": "GokusBigLeftToe"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278911,
+          "tag": "bufu"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "58980081",
+      "wPlayers": [
+        {
+          "id": 2276114,
+          "tag": "Sauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2899697,
+          "tag": "QBrawl"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "58980075",
+      "wPlayers": [
+        {
+          "id": 1285997,
+          "tag": "Tone"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2649169,
+          "tag": "C"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "58980077",
+      "wPlayers": [
+        {
+          "id": 45894,
+          "tag": "$N"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1504451,
+          "tag": "Unicyclist Ryan"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980066",
+      "wPlayers": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2994432,
+          "tag": "Smelvin"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980073",
+      "wPlayers": [
+        {
+          "id": 2025333,
+          "tag": "Playmaker"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3019507,
+          "tag": "crosstheblock"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980070",
+      "wPlayers": [
+        {
+          "id": 155979,
+          "tag": "PolarChan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3353422,
+          "tag": "Tomodachi Wife"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980059",
+      "wPlayers": [
+        {
+          "id": 371042,
+          "tag": "Spellbound"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3361551,
+          "tag": "DorianAlaska"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980071",
+      "wPlayers": [
+        {
+          "id": 2463256,
+          "tag": "StummyTroubles"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1976357,
+          "tag": "E-Dog"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "58980076",
+      "wPlayers": [
+        {
+          "id": 1210907,
+          "tag": "Drip"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2976929,
+          "tag": "WoJo"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "58980072",
+      "wPlayers": [
+        {
+          "id": 1625942,
+          "tag": "Shady"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3321069,
+          "tag": "Bruno"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980068",
+      "wPlayers": [
+        {
+          "id": 1306717,
+          "tag": "Dumbboard"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 65937,
+          "tag": "CHICO"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980043",
+      "wPlayers": [
+        {
+          "id": 3353422,
+          "tag": "Tomodachi Wife"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3359728,
+          "tag": "CometVelocity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980067",
+      "wPlayers": [
+        {
+          "id": 1831044,
+          "tag": "A Fly"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1640882,
+          "tag": "Rinn"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980035",
+      "wPlayers": [
+        {
+          "id": 2994432,
+          "tag": "Smelvin"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3281372,
+          "tag": "FLEX WORLD"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58980069",
+      "wPlayers": [
+        {
+          "id": 148134,
+          "tag": "SWISH"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

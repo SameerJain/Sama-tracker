@@ -1,0 +1,122 @@
+{
+  "tournament": {
+    "id": 571740,
+    "name": "Monday Night Smashball @ Heart of the Game 24",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-24",
+    "startAt": 1690236000,
+    "city": "Buffalo",
+    "venueName": null,
+    "isOnline": false
+  },
+  "event": {
+    "id": 950962,
+    "name": "Melee Doubles",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-24/event/melee-doubles",
+    "numEntrants": 3,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Soldier / BigRigBlues",
+      "players": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS",
+          "slug": "user/99fd1616"
+        },
+        {
+          "id": 2161187,
+          "tag": "BigRigBlues",
+          "slug": "user/bb8abd8b"
+        }
+      ]
+    },
+    {
+      "name": "Plum / bbeanLI",
+      "players": [
+        {
+          "id": 316097,
+          "tag": "bbeanLI",
+          "slug": "user/db6d388a"
+        },
+        {
+          "id": 2308594,
+          "tag": "Plum",
+          "slug": "user/6512a980"
+        }
+      ]
+    },
+    {
+      "name": "Liakk / Double_AA",
+      "players": [
+        {
+          "id": 3216222,
+          "tag": "Orbular",
+          "slug": "user/7371261a"
+        },
+        {
+          "id": 3331431,
+          "tag": "lucipawz",
+          "slug": "user/46892a0d"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 3,
+      "name": "Liakk / Double_AA",
+      "players": [
+        {
+          "id": 3216222,
+          "tag": "Orbular",
+          "slug": "user/7371261a"
+        },
+        {
+          "id": 3331431,
+          "tag": "lucipawz",
+          "slug": "user/46892a0d"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Plum / bbeanLI",
+      "players": [
+        {
+          "id": 316097,
+          "tag": "bbeanLI",
+          "slug": "user/db6d388a"
+        },
+        {
+          "id": 2308594,
+          "tag": "Plum",
+          "slug": "user/6512a980"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Soldier / BigRigBlues",
+      "players": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS",
+          "slug": "user/99fd1616"
+        },
+        {
+          "id": 2161187,
+          "tag": "BigRigBlues",
+          "slug": "user/bb8abd8b"
+        }
+      ]
+    }
+  ],
+  "sets": [],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/monday-night-smashball"
+}

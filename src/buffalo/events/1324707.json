@@ -1,0 +1,38 @@
+{
+  "tournament": {
+    "id": 763174,
+    "name": "Monday Night SmashBall 104 @ Heart Of The Game",
+    "slug": "tournament/monday-night-smashball-104-heart-of-the-game",
+    "startAt": 1741044600,
+    "city": "Buffalo",
+    "venueName": null,
+    "isOnline": false
+  },
+  "event": {
+    "id": 1324707,
+    "name": "Melee Singles",
+    "slug": "tournament/monday-night-smashball-104-heart-of-the-game/event/melee-singles",
+    "numEntrants": 1,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "ORBUTRON | Orbular",
+      "players": [
+        {
+          "id": 3216222,
+          "tag": "Orbular",
+          "slug": "user/7371261a"
+        }
+      ]
+    }
+  ],
+  "standings": [],
+  "sets": [],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/monday-night-smashball"
+}

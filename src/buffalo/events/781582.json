@@ -1,0 +1,158 @@
+{
+  "tournament": {
+    "id": 478717,
+    "isOnline": false
+  },
+  "event": {
+    "id": 781582,
+    "name": "Amateur Bracket",
+    "videogame": {
+      "id": null
+    }
+  },
+  "entrants": [
+    {
+      "name": "RenzZlax",
+      "players": [
+        {
+          "id": 2431415,
+          "tag": "RenzZlax",
+          "slug": "user/70296dab"
+        }
+      ]
+    },
+    {
+      "name": "Hobart",
+      "players": [
+        {
+          "id": 1914833,
+          "tag": "Hobart",
+          "slug": "user/096aab73"
+        }
+      ]
+    },
+    {
+      "name": "DJOheb",
+      "players": [
+        {
+          "id": 2266420,
+          "tag": "DJOheb",
+          "slug": "user/065fc9da"
+        }
+      ]
+    },
+    {
+      "name": "UNICYCLE.COM | Unicyclist Ryan",
+      "players": [
+        {
+          "id": 1504451,
+          "tag": "Unicyclist Ryan",
+          "slug": "user/8b6bda6a"
+        }
+      ]
+    },
+    {
+      "name": "Dorian <3",
+      "players": [
+        {
+          "id": 2194031,
+          "tag": "Dorian <3",
+          "slug": "user/c68ad0d6"
+        }
+      ]
+    },
+    {
+      "name": "Virm",
+      "players": [
+        {
+          "id": 3006961,
+          "tag": "Virm",
+          "slug": "user/89743b97"
+        }
+      ]
+    },
+    {
+      "name": "Top_Tier_Bunzo",
+      "players": [
+        {
+          "id": 2343948,
+          "tag": "GokusBigLeftToe",
+          "slug": "user/afeb907e"
+        }
+      ]
+    },
+    {
+      "name": "Smelvin",
+      "players": [
+        {
+          "id": 2994432,
+          "tag": "Smelvin",
+          "slug": "user/808d0794"
+        }
+      ]
+    },
+    {
+      "name": "DeeTwoo",
+      "players": [
+        {
+          "id": 3005319,
+          "tag": "DeeTwoo",
+          "slug": "user/5f88a0f1"
+        }
+      ]
+    },
+    {
+      "name": "REKT",
+      "players": [
+        {
+          "id": 3017411,
+          "tag": "REKT"
+        }
+      ]
+    },
+    {
+      "name": "16bit",
+      "players": [
+        {
+          "id": 391675,
+          "tag": "16bit",
+          "slug": "user/4f4bea49"
+        }
+      ]
+    },
+    {
+      "name": "enderdragonslayer4",
+      "players": [
+        {
+          "id": 3017417,
+          "tag": "enderdragonslayer4"
+        }
+      ]
+    },
+    {
+      "name": "GrayGhost110",
+      "players": [
+        {
+          "id": 2427518,
+          "tag": "GrayGhost110",
+          "slug": "user/06142a01"
+        }
+      ]
+    },
+    {
+      "name": "MysticArts",
+      "players": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts",
+          "slug": "user/b77c4dd1"
+        }
+      ]
+    }
+  ],
+  "standings": [],
+  "sets": [],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

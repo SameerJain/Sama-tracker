@@ -15,7 +15,7 @@ import {
 import { bracket, streamLink, registered, regWarn, tournamentChoices } from './registration.js';
 import { tournamentAdd, tournamentRemove, tournamentEvent, tournamentList } from './tournaments.js';
 // opt-out off: tournamentPosts, for /t-o tournament posts
-import { toAdd, toSet, toRemove, toList } from './to.js';
+import { toAdd, toSet, toRemove, toList, toSetMatchmaking, toSetReminders } from './to.js';
 import { configureSettings, configureSchedule, configureChannels, commandGroups, timezoneChoices, socialsAdd, socialsRemove, notify } from './settings.js';
 // opt-out off: trackPosts, for /track posts
 import { slippiAdd, slippiRemove, slippiRank, slippiLeaderboard, slippiChoices } from './slippi.js';
@@ -25,6 +25,8 @@ import {
   looksLikeProfile, t,
 } from './shared.js';
 import { handleChoice, isChoice } from './confirm.js';
+import { askSmash } from '../ask.js';
+import { split } from '../embeds/shared.js';
 
 import { ANYWHERE, COMMAND_GROUPS, MEMBER_H2H, MEMBER_SCOUT, commands, groupOf } from './definitions.js';
 import { commandsOn, messageEnabled, messageSettings } from '../message-settings.js';
@@ -96,6 +98,8 @@ const handlers = new Map([
   ['t-o cleanup', trackCleanup],
   ['t-o role add', toAdd],
   ['t-o role set', toSet],
+  ['t-o role set-matchmaking', toSetMatchmaking],
+  ['t-o role set-reminders', toSetReminders],
   ['t-o role remove', toRemove],
   ['t-o role list', toList],
   ['get-roles', notify],
@@ -120,6 +124,7 @@ const handlers = new Map([
   ['slippi rank', slippiRank],
   ['slippi leaderboard', slippiLeaderboard],
   ['sama-status', status],
+  ['ask-me', askMe],
   ['t-o tournament add', tournamentAdd],
   ['t-o tournament remove', tournamentRemove],
   // opt-out off: ['t-o tournament posts', tournamentPosts],
@@ -510,6 +515,17 @@ async function samAi(interaction) {
   if (!prompt && !image) return replyEphemeral(interaction, t('Ask something, or add a picture.'));
   await interaction.deferReply();
   await sendEmbeds(interaction, embeds.samAi(prompt, await askSamAi(prompt, interaction.id, undefined, image?.url), image?.url));
+}
+
+// /ask-me: the Smash helper as plain text, from Buffalo stats, start.gg links and supermajor.gg
+async function askMe(interaction) {
+  const prompt = (interaction.options.getString('prompt', true) ?? '').trim().slice(0, 2000);
+  if (!prompt) return replyEphemeral(interaction, t('Ask something, like "how often did Tea attend" or "how do I beat Snake".'));
+  await interaction.deferReply();
+  const answer = await askSmash(prompt, { scope: `${interaction.guildId}:${interaction.user.id}` });
+  const [first, ...rest] = split(answer.split('\n'), 2000).map((lines) => lines.join('\n'));
+  await interaction.editReply({ content: first, allowedMentions: { parse: [] } });
+  for (const content of rest) await interaction.followUp({ content, allowedMentions: { parse: [] } });
 }
 
 // just the picture, as big as discord has it

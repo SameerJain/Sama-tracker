@@ -1,0 +1,1300 @@
+{
+  "tournament": {
+    "id": 276246,
+    "name": "UB Smash Winter 2021 ONLINE #10",
+    "slug": "tournament/ub-smash-winter-2021-online-10",
+    "startAt": 1615424340,
+    "isOnline": false
+  },
+  "event": {
+    "id": 559230,
+    "name": "Ultimate Singles",
+    "slug": "tournament/ub-smash-winter-2021-online-10/event/ultimate-singles",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "funny",
+      "players": [
+        {
+          "id": 232362,
+          "tag": "funny",
+          "slug": "user/e9f9031b"
+        }
+      ]
+    },
+    {
+      "name": "TP",
+      "players": [
+        {
+          "id": 1512891,
+          "tag": "TP",
+          "slug": "user/2b7ea748"
+        }
+      ]
+    },
+    {
+      "name": "3H | AKFirez",
+      "players": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez",
+          "slug": "user/bdd6b8eb"
+        }
+      ]
+    },
+    {
+      "name": "rats | Dionysian",
+      "players": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian",
+          "slug": "user/bd0b5e7b"
+        }
+      ]
+    },
+    {
+      "name": "dro1d",
+      "players": [
+        {
+          "id": 1278721,
+          "tag": "dro1d",
+          "slug": "user/991bafc8"
+        }
+      ]
+    },
+    {
+      "name": "Ziggens",
+      "players": [
+        {
+          "id": 1101500,
+          "tag": "Ziggens",
+          "slug": "user/e0007f0a"
+        }
+      ]
+    },
+    {
+      "name": "King David",
+      "players": [
+        {
+          "id": 1075630,
+          "tag": "King David",
+          "slug": "user/f5213d7a"
+        }
+      ]
+    },
+    {
+      "name": "Chronicle",
+      "players": [
+        {
+          "id": 2208624,
+          "tag": "Chronicle",
+          "slug": "user/6a2a75bd"
+        }
+      ]
+    },
+    {
+      "name": "RIT | Sephiroth0219",
+      "players": [
+        {
+          "id": 2215000,
+          "tag": "Sephiroth0219",
+          "slug": "user/7a9b99b4"
+        }
+      ]
+    },
+    {
+      "name": "RIT | MediocreMop",
+      "players": [
+        {
+          "id": 2210169,
+          "tag": "MediocreMop",
+          "slug": "user/c4df7cce"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "3H | AKFirez",
+      "players": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez",
+          "slug": "user/bdd6b8eb"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "TP",
+      "players": [
+        {
+          "id": 1512891,
+          "tag": "TP",
+          "slug": "user/2b7ea748"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "dro1d",
+      "players": [
+        {
+          "id": 1278721,
+          "tag": "dro1d",
+          "slug": "user/991bafc8"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "King David",
+      "players": [
+        {
+          "id": 1075630,
+          "tag": "King David",
+          "slug": "user/f5213d7a"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Ziggens",
+      "players": [
+        {
+          "id": 1101500,
+          "tag": "Ziggens",
+          "slug": "user/e0007f0a"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "RIT | Sephiroth0219",
+      "players": [
+        {
+          "id": 2215000,
+          "tag": "Sephiroth0219",
+          "slug": "user/7a9b99b4"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "rats | Dionysian",
+      "players": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian",
+          "slug": "user/bd0b5e7b"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Chronicle",
+      "players": [
+        {
+          "id": 2208624,
+          "tag": "Chronicle",
+          "slug": "user/6a2a75bd"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "35871127",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "35871126",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "35871157",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278721,
+          "tag": "dro1d"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "35871156",
+      "wPlayers": [
+        {
+          "id": 1278721,
+          "tag": "dro1d"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1075630,
+          "tag": "King David"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "35871154",
+      "wPlayers": [
+        {
+          "id": 1075630,
+          "tag": "King David"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1101500,
+          "tag": "Ziggens"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "35871155",
+      "wPlayers": [
+        {
+          "id": 1278721,
+          "tag": "dro1d"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2215000,
+          "tag": "Sephiroth0219"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "35871125",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "35871153",
+      "wPlayers": [
+        {
+          "id": 2215000,
+          "tag": "Sephiroth0219"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2208624,
+          "tag": "Chronicle"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "35871152",
+      "wPlayers": [
+        {
+          "id": 1101500,
+          "tag": "Ziggens"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "35871148",
+      "wPlayers": [
+        {
+          "id": 1101500,
+          "tag": "Ziggens"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "35871150",
+      "wPlayers": [
+        {
+          "id": 2215000,
+          "tag": "Sephiroth0219"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2210169,
+          "tag": "MediocreMop"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "35871123",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1075630,
+          "tag": "King David"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "35871124",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278721,
+          "tag": "dro1d"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "35871120",
+      "wPlayers": [
+        {
+          "id": 1075630,
+          "tag": "King David"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2210169,
+          "tag": "MediocreMop"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "35871119",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2208624,
+          "tag": "Chronicle"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "35871122",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "35871121",
+      "wPlayers": [
+        {
+          "id": 1278721,
+          "tag": "dro1d"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "35871116",
+      "wPlayers": [
+        {
+          "id": 1278721,
+          "tag": "dro1d"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2215000,
+          "tag": "Sephiroth0219"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "35871112",
+      "wPlayers": [
+        {
+          "id": 2208624,
+          "tag": "Chronicle"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1101500,
+          "tag": "Ziggens"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Random Character",
+      "lChar": "Random Character",
+      "wEntrant": "6988207",
+      "lEntrant": "6988236",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "35871127"
+    },
+    {
+      "wChar": "Random Character",
+      "lChar": "Random Character",
+      "wEntrant": "6988207",
+      "lEntrant": "6988236",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "35871127"
+    },
+    {
+      "wChar": "Random Character",
+      "lChar": "Random Character",
+      "wEntrant": "6988236",
+      "lEntrant": "6988207",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "setId": "35871127"
+    },
+    {
+      "wChar": "Random Character",
+      "lChar": "Random Character",
+      "wEntrant": "6988236",
+      "lEntrant": "6988207",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "setId": "35871127"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Random Character",
+      "wEntrant": "6988207",
+      "lEntrant": "6988236",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "35871127"
+    },
+    {
+      "wChar": "Random Character",
+      "lChar": "Hero",
+      "wEntrant": "6988236",
+      "lEntrant": "6988207",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "setId": "35871126"
+    },
+    {
+      "wChar": "Random Character",
+      "lChar": "Random Character",
+      "wEntrant": "6988236",
+      "lEntrant": "6988207",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "setId": "35871126"
+    },
+    {
+      "wChar": "Luigi",
+      "lChar": "Pikachu",
+      "wEntrant": "6988236",
+      "lEntrant": "6986894",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278721,
+          "tag": "dro1d"
+        }
+      ],
+      "setId": "35871157"
+    },
+    {
+      "wChar": "Captain Falcon",
+      "lChar": "Pikachu",
+      "wEntrant": "6988236",
+      "lEntrant": "6986894",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278721,
+          "tag": "dro1d"
+        }
+      ],
+      "setId": "35871157"
+    },
+    {
+      "wChar": "Pikachu",
+      "lChar": "Wario",
+      "wEntrant": "6986894",
+      "lEntrant": "6988236",
+      "wPlayers": [
+        {
+          "id": 1278721,
+          "tag": "dro1d"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "35871157"
+    },
+    {
+      "wChar": "Mario",
+      "lChar": "Pikachu",
+      "wEntrant": "6988236",
+      "lEntrant": "6986894",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278721,
+          "tag": "dro1d"
+        }
+      ],
+      "setId": "35871157"
+    },
+    {
+      "wChar": "Pikachu",
+      "lChar": "Fox",
+      "wEntrant": "6986894",
+      "lEntrant": "6976389",
+      "wPlayers": [
+        {
+          "id": 1278721,
+          "tag": "dro1d"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1075630,
+          "tag": "King David"
+        }
+      ],
+      "setId": "35871156"
+    },
+    {
+      "wChar": "Pikachu",
+      "lChar": "Fox",
+      "wEntrant": "6986894",
+      "lEntrant": "6976389",
+      "wPlayers": [
+        {
+          "id": 1278721,
+          "tag": "dro1d"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1075630,
+          "tag": "King David"
+        }
+      ],
+      "setId": "35871156"
+    },
+    {
+      "wChar": "Pikachu",
+      "lChar": "Fox",
+      "wEntrant": "6986894",
+      "lEntrant": "6976389",
+      "wPlayers": [
+        {
+          "id": 1278721,
+          "tag": "dro1d"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1075630,
+          "tag": "King David"
+        }
+      ],
+      "setId": "35871156"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Mario",
+      "wEntrant": "6988207",
+      "lEntrant": "6988236",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "35871125"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Zero Suit Samus",
+      "wEntrant": "6988207",
+      "lEntrant": "6988236",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "35871125"
+    },
+    {
+      "wChar": "Shulk",
+      "lChar": "Pac-Man",
+      "wEntrant": "6988207",
+      "lEntrant": "6988236",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "35871125"
+    },
+    {
+      "wChar": "Sephiroth",
+      "lChar": "Richter",
+      "wEntrant": "6969321",
+      "lEntrant": "6972003",
+      "wPlayers": [
+        {
+          "id": 2215000,
+          "tag": "Sephiroth0219"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2208624,
+          "tag": "Chronicle"
+        }
+      ],
+      "setId": "35871153"
+    },
+    {
+      "wChar": "Captain Falcon",
+      "lChar": "Ike",
+      "wEntrant": "6969321",
+      "lEntrant": "6972003",
+      "wPlayers": [
+        {
+          "id": 2215000,
+          "tag": "Sephiroth0219"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2208624,
+          "tag": "Chronicle"
+        }
+      ],
+      "setId": "35871153"
+    },
+    {
+      "wChar": "Samus",
+      "lChar": "Pyra & Mythra",
+      "wEntrant": "6984893",
+      "lEntrant": "6988285",
+      "wPlayers": [
+        {
+          "id": 1101500,
+          "tag": "Ziggens"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "setId": "35871148"
+    },
+    {
+      "wChar": "Samus",
+      "lChar": "Pyra & Mythra",
+      "wEntrant": "6984893",
+      "lEntrant": "6988285",
+      "wPlayers": [
+        {
+          "id": 1101500,
+          "tag": "Ziggens"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "setId": "35871148"
+    },
+    {
+      "wChar": "Sephiroth",
+      "lChar": "Jigglypuff",
+      "wEntrant": "6969321",
+      "lEntrant": "6969308",
+      "wPlayers": [
+        {
+          "id": 2215000,
+          "tag": "Sephiroth0219"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2210169,
+          "tag": "MediocreMop"
+        }
+      ],
+      "setId": "35871150"
+    },
+    {
+      "wChar": "Sephiroth",
+      "lChar": "Jigglypuff",
+      "wEntrant": "6969321",
+      "lEntrant": "6969308",
+      "wPlayers": [
+        {
+          "id": 2215000,
+          "tag": "Sephiroth0219"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2210169,
+          "tag": "MediocreMop"
+        }
+      ],
+      "setId": "35871150"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Fox",
+      "wEntrant": "6988207",
+      "lEntrant": "6976389",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1075630,
+          "tag": "King David"
+        }
+      ],
+      "setId": "35871123"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Fox",
+      "wEntrant": "6988207",
+      "lEntrant": "6976389",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1075630,
+          "tag": "King David"
+        }
+      ],
+      "setId": "35871123"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Fox",
+      "wEntrant": "6988207",
+      "lEntrant": "6976389",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1075630,
+          "tag": "King David"
+        }
+      ],
+      "setId": "35871123"
+    },
+    {
+      "wChar": "Pikachu",
+      "lChar": "Mario",
+      "wEntrant": "6988236",
+      "lEntrant": "6986894",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278721,
+          "tag": "dro1d"
+        }
+      ],
+      "setId": "35871124"
+    },
+    {
+      "wChar": "Pikachu",
+      "lChar": "Mario",
+      "wEntrant": "6988236",
+      "lEntrant": "6986894",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278721,
+          "tag": "dro1d"
+        }
+      ],
+      "setId": "35871124"
+    },
+    {
+      "wChar": "Pikachu",
+      "lChar": "Mario",
+      "wEntrant": "6988236",
+      "lEntrant": "6986894",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278721,
+          "tag": "dro1d"
+        }
+      ],
+      "setId": "35871124"
+    },
+    {
+      "wChar": "Jigglypuff",
+      "lChar": "Fox",
+      "wEntrant": "6969308",
+      "lEntrant": "6976389",
+      "wPlayers": [
+        {
+          "id": 2210169,
+          "tag": "MediocreMop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1075630,
+          "tag": "King David"
+        }
+      ],
+      "setId": "35871120"
+    },
+    {
+      "wChar": "Fox",
+      "lChar": "Jigglypuff",
+      "wEntrant": "6976389",
+      "lEntrant": "6969308",
+      "wPlayers": [
+        {
+          "id": 1075630,
+          "tag": "King David"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2210169,
+          "tag": "MediocreMop"
+        }
+      ],
+      "setId": "35871120"
+    },
+    {
+      "wChar": "Fox",
+      "lChar": "Jigglypuff",
+      "wEntrant": "6976389",
+      "lEntrant": "6969308",
+      "wPlayers": [
+        {
+          "id": 1075630,
+          "tag": "King David"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2210169,
+          "tag": "MediocreMop"
+        }
+      ],
+      "setId": "35871120"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Richter",
+      "wEntrant": "6988207",
+      "lEntrant": "6972003",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2208624,
+          "tag": "Chronicle"
+        }
+      ],
+      "setId": "35871119"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Richter",
+      "wEntrant": "6988207",
+      "lEntrant": "6972003",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2208624,
+          "tag": "Chronicle"
+        }
+      ],
+      "setId": "35871119"
+    },
+    {
+      "wChar": "Captain Falcon",
+      "lChar": "Pyra & Mythra",
+      "wEntrant": "6988236",
+      "lEntrant": "6988285",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "setId": "35871122"
+    },
+    {
+      "wChar": "Pyra & Mythra",
+      "lChar": "Wolf",
+      "wEntrant": "6988285",
+      "lEntrant": "6988236",
+      "wPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "35871122"
+    },
+    {
+      "wChar": "Mario",
+      "lChar": "Pyra & Mythra",
+      "wEntrant": "6988236",
+      "lEntrant": "6988285",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "setId": "35871122"
+    },
+    {
+      "wChar": "Pikachu",
+      "lChar": "Sephiroth",
+      "wEntrant": "6986894",
+      "lEntrant": "6969321",
+      "wPlayers": [
+        {
+          "id": 1278721,
+          "tag": "dro1d"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2215000,
+          "tag": "Sephiroth0219"
+        }
+      ],
+      "setId": "35871116"
+    },
+    {
+      "wChar": "Pikachu",
+      "lChar": "Sephiroth",
+      "wEntrant": "6986894",
+      "lEntrant": "6969321",
+      "wPlayers": [
+        {
+          "id": 1278721,
+          "tag": "dro1d"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2215000,
+          "tag": "Sephiroth0219"
+        }
+      ],
+      "setId": "35871116"
+    }
+  ],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

@@ -1,0 +1,1526 @@
+{
+  "tournament": {
+    "id": 921232,
+    "name": "Orbular's Roundular Bracket #1 (O.R.B. #1) @ Fair Trade Games 2.0",
+    "slug": "tournament/orbular-s-roundular-bracket-1-o-r-b-1-fair-trade-games-2-0",
+    "city": "Kenmore",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "2833 Delaware Ave, Kenmore, NY 14217, USA",
+    "numAttendees": 10,
+    "startAt": 1782590400,
+    "endAt": 1782612000,
+    "isOnline": false,
+    "lat": 42.9613276,
+    "lng": -78.8694883,
+    "owner": {
+      "id": 2070166
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1644137,
+    "name": "P+ Singles",
+    "slug": "tournament/orbular-s-roundular-bracket-1-o-r-b-1-fair-trade-games-2-0/event/p-singles",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 33602,
+      "displayName": "Project+"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Headhunter1990",
+      "players": [
+        {
+          "id": 5456811,
+          "tag": "Headhunter1990",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "PandaForce",
+      "players": [
+        {
+          "id": 3674958,
+          "tag": "PandaForce",
+          "slug": "user/34fd601a"
+        }
+      ]
+    },
+    {
+      "name": "catguy | catguy323",
+      "players": [
+        {
+          "id": 5451953,
+          "tag": "catguy323",
+          "slug": "user/34ffac0b"
+        }
+      ]
+    },
+    {
+      "name": "Maugham",
+      "players": [
+        {
+          "id": 5451945,
+          "tag": "Maugham",
+          "slug": "user/cb76267e"
+        }
+      ]
+    },
+    {
+      "name": "Kaleb",
+      "players": [
+        {
+          "id": 5447981,
+          "tag": "Kaleb",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "fLc | Jank",
+      "players": [
+        {
+          "id": 14579,
+          "tag": "Jank",
+          "slug": "user/85f4b8dd"
+        }
+      ]
+    },
+    {
+      "name": "BK_Rib",
+      "players": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib",
+          "slug": "user/85d1e6f9"
+        }
+      ]
+    },
+    {
+      "name": "MOOSE",
+      "players": [
+        {
+          "id": 63992,
+          "tag": "MOOSE",
+          "slug": "user/fda325a3"
+        }
+      ]
+    },
+    {
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "name": "FOURTRESS | Fourbular",
+      "players": [
+        {
+          "id": 3216222,
+          "tag": "Orbular",
+          "slug": "user/7371261a"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "BK_Rib",
+      "players": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib",
+          "slug": "user/85d1e6f9"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "MOOSE",
+      "players": [
+        {
+          "id": 63992,
+          "tag": "MOOSE",
+          "slug": "user/fda325a3"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Headhunter1990",
+      "players": [
+        {
+          "id": 5456811,
+          "tag": "Headhunter1990",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "PandaForce",
+      "players": [
+        {
+          "id": 3674958,
+          "tag": "PandaForce",
+          "slug": "user/34fd601a"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "FOURTRESS | Fourbular",
+      "players": [
+        {
+          "id": 3216222,
+          "tag": "Orbular",
+          "slug": "user/7371261a"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "fLc | Jank",
+      "players": [
+        {
+          "id": 14579,
+          "tag": "Jank",
+          "slug": "user/85f4b8dd"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "catguy | catguy323",
+      "players": [
+        {
+          "id": 5451953,
+          "tag": "catguy323",
+          "slug": "user/34ffac0b"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Maugham",
+      "players": [
+        {
+          "id": 5451945,
+          "tag": "Maugham",
+          "slug": "user/cb76267e"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Kaleb",
+      "players": [
+        {
+          "id": 5447981,
+          "tag": "Kaleb",
+          "slug": null
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "104720086",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "104720117",
+      "wPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "104720116",
+      "wPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5456811,
+          "tag": "Headhunter1990"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "104720115",
+      "wPlayers": [
+        {
+          "id": 5456811,
+          "tag": "Headhunter1990"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3674958,
+          "tag": "PandaForce"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "104720085",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "104720113",
+      "wPlayers": [
+        {
+          "id": 3674958,
+          "tag": "PandaForce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5451953,
+          "tag": "catguy323"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "104720114",
+      "wPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "104720083",
+      "wPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "104720084",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5456811,
+          "tag": "Headhunter1990"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "104720110",
+      "wPlayers": [
+        {
+          "id": 3674958,
+          "tag": "PandaForce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5447981,
+          "tag": "Kaleb"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "104720112",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "104720108",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5451945,
+          "tag": "Maugham"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "104720082",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "104720079",
+      "wPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5451953,
+          "tag": "catguy323"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "104720080",
+      "wPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3674958,
+          "tag": "PandaForce"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "104720081",
+      "wPlayers": [
+        {
+          "id": 5456811,
+          "tag": "Headhunter1990"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "104720076",
+      "wPlayers": [
+        {
+          "id": 5456811,
+          "tag": "Headhunter1990"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5447981,
+          "tag": "Kaleb"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "104720072",
+      "wPlayers": [
+        {
+          "id": 5451953,
+          "tag": "catguy323"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5451945,
+          "tag": "Maugham"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Samus",
+      "lChar": "Ganondorf",
+      "wEntrant": "23810300",
+      "lEntrant": "23900086",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "setId": "104720086"
+    },
+    {
+      "wChar": "Samus",
+      "lChar": "Sheik/Zelda",
+      "wEntrant": "23810300",
+      "lEntrant": "23900086",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "setId": "104720086"
+    },
+    {
+      "wChar": "Ganondorf",
+      "lChar": "Samus",
+      "wEntrant": "23900086",
+      "lEntrant": "23810300",
+      "wPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "setId": "104720086"
+    },
+    {
+      "wChar": "Ganondorf",
+      "lChar": "Samus",
+      "wEntrant": "23900086",
+      "lEntrant": "23810300",
+      "wPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "setId": "104720086"
+    },
+    {
+      "wChar": "Samus",
+      "lChar": "Ganondorf",
+      "wEntrant": "23810300",
+      "lEntrant": "23900086",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "setId": "104720086"
+    },
+    {
+      "wChar": "Lucas",
+      "lChar": "Marth",
+      "wEntrant": "23840790",
+      "lEntrant": "23900086",
+      "wPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "setId": "104720117"
+    },
+    {
+      "wChar": "Sheik/Zelda",
+      "lChar": "Lucas",
+      "wEntrant": "23900086",
+      "lEntrant": "23840790",
+      "wPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "setId": "104720117"
+    },
+    {
+      "wChar": "Wolf",
+      "lChar": "Sheik/Zelda",
+      "wEntrant": "23840790",
+      "lEntrant": "23900086",
+      "wPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "setId": "104720117"
+    },
+    {
+      "wChar": "Ganondorf",
+      "lChar": "Wolf",
+      "wEntrant": "23900086",
+      "lEntrant": "23840790",
+      "wPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "setId": "104720117"
+    },
+    {
+      "wChar": "Marth",
+      "lChar": "Meta Knight",
+      "wEntrant": "23900086",
+      "lEntrant": "23840790",
+      "wPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "setId": "104720117"
+    },
+    {
+      "wChar": "Marth",
+      "lChar": "Mario",
+      "wEntrant": "23900086",
+      "lEntrant": "23963231",
+      "wPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5456811,
+          "tag": "Headhunter1990"
+        }
+      ],
+      "setId": "104720116"
+    },
+    {
+      "wChar": "Captain Falcon",
+      "lChar": "Falco",
+      "wEntrant": "23900086",
+      "lEntrant": "23963231",
+      "wPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5456811,
+          "tag": "Headhunter1990"
+        }
+      ],
+      "setId": "104720116"
+    },
+    {
+      "wChar": "Charizard",
+      "lChar": "Mario",
+      "wEntrant": "23900086",
+      "lEntrant": "23963231",
+      "wPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5456811,
+          "tag": "Headhunter1990"
+        }
+      ],
+      "setId": "104720116"
+    },
+    {
+      "wChar": "Samus",
+      "lChar": "Mario",
+      "wEntrant": "23963024",
+      "lEntrant": "23963231",
+      "wPlayers": [
+        {
+          "id": 3674958,
+          "tag": "PandaForce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5456811,
+          "tag": "Headhunter1990"
+        }
+      ],
+      "setId": "104720115"
+    },
+    {
+      "wChar": "Mario",
+      "lChar": "Samus",
+      "wEntrant": "23963231",
+      "lEntrant": "23963024",
+      "wPlayers": [
+        {
+          "id": 5456811,
+          "tag": "Headhunter1990"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3674958,
+          "tag": "PandaForce"
+        }
+      ],
+      "setId": "104720115"
+    },
+    {
+      "wChar": "Mario",
+      "lChar": "Samus",
+      "wEntrant": "23963231",
+      "lEntrant": "23963024",
+      "wPlayers": [
+        {
+          "id": 5456811,
+          "tag": "Headhunter1990"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3674958,
+          "tag": "PandaForce"
+        }
+      ],
+      "setId": "104720115"
+    },
+    {
+      "wChar": "Captain Falcon",
+      "lChar": "Samus",
+      "wEntrant": "23963231",
+      "lEntrant": "23963024",
+      "wPlayers": [
+        {
+          "id": 5456811,
+          "tag": "Headhunter1990"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3674958,
+          "tag": "PandaForce"
+        }
+      ],
+      "setId": "104720115"
+    },
+    {
+      "wChar": "Lucas",
+      "lChar": "Samus",
+      "wEntrant": "23840790",
+      "lEntrant": "23810300",
+      "wPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "setId": "104720085"
+    },
+    {
+      "wChar": "Samus",
+      "lChar": "Lucas",
+      "wEntrant": "23810300",
+      "lEntrant": "23840790",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "setId": "104720085"
+    },
+    {
+      "wChar": "Samus",
+      "lChar": "Roy",
+      "wEntrant": "23810300",
+      "lEntrant": "23840790",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "setId": "104720085"
+    },
+    {
+      "wChar": "Samus",
+      "lChar": "King Dedede",
+      "wEntrant": "23810300",
+      "lEntrant": "23840790",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "setId": "104720085"
+    },
+    {
+      "wChar": "Ganondorf",
+      "lChar": "ROB",
+      "wEntrant": "23900086",
+      "lEntrant": "23798855",
+      "wPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "setId": "104720114"
+    },
+    {
+      "wChar": "Ganondorf",
+      "lChar": "Ike",
+      "wEntrant": "23900086",
+      "lEntrant": "23798855",
+      "wPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "setId": "104720114"
+    },
+    {
+      "wChar": "Sheik/Zelda",
+      "lChar": "ROB",
+      "wEntrant": "23900086",
+      "lEntrant": "23798855",
+      "wPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "setId": "104720114"
+    },
+    {
+      "wChar": "Ganondorf",
+      "lChar": "Lucas",
+      "wEntrant": "23900086",
+      "lEntrant": "23840790",
+      "wPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "setId": "104720083"
+    },
+    {
+      "wChar": "Lucas",
+      "lChar": "Ganondorf",
+      "wEntrant": "23840790",
+      "lEntrant": "23900086",
+      "wPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "setId": "104720083"
+    },
+    {
+      "wChar": "Marth",
+      "lChar": "Lucas",
+      "wEntrant": "23900086",
+      "lEntrant": "23840790",
+      "wPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "setId": "104720083"
+    },
+    {
+      "wChar": "Captain Falcon",
+      "lChar": "Sheik/Zelda",
+      "wEntrant": "23840790",
+      "lEntrant": "23900086",
+      "wPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "setId": "104720083"
+    },
+    {
+      "wChar": "Mario",
+      "lChar": "Charizard",
+      "wEntrant": "23840790",
+      "lEntrant": "23900086",
+      "wPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "setId": "104720083"
+    },
+    {
+      "wChar": "Samus",
+      "lChar": "Falco",
+      "wEntrant": "23810300",
+      "lEntrant": "23963231",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5456811,
+          "tag": "Headhunter1990"
+        }
+      ],
+      "setId": "104720084"
+    },
+    {
+      "wChar": "Samus",
+      "lChar": "Kirby",
+      "wEntrant": "23810300",
+      "lEntrant": "23963231",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5456811,
+          "tag": "Headhunter1990"
+        }
+      ],
+      "setId": "104720084"
+    },
+    {
+      "wChar": "Samus",
+      "lChar": "Captain Falcon",
+      "wEntrant": "23810300",
+      "lEntrant": "23963231",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5456811,
+          "tag": "Headhunter1990"
+        }
+      ],
+      "setId": "104720084"
+    },
+    {
+      "wChar": "Samus",
+      "lChar": "Knuckles",
+      "wEntrant": "23963024",
+      "lEntrant": "23917168",
+      "wPlayers": [
+        {
+          "id": 3674958,
+          "tag": "PandaForce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5447981,
+          "tag": "Kaleb"
+        }
+      ],
+      "setId": "104720110"
+    },
+    {
+      "wChar": "Samus",
+      "lChar": "Knuckles",
+      "wEntrant": "23963024",
+      "lEntrant": "23917168",
+      "wPlayers": [
+        {
+          "id": 3674958,
+          "tag": "PandaForce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5447981,
+          "tag": "Kaleb"
+        }
+      ],
+      "setId": "104720110"
+    },
+    {
+      "wChar": "Samus",
+      "lChar": "Knuckles",
+      "wEntrant": "23963024",
+      "lEntrant": "23917168",
+      "wPlayers": [
+        {
+          "id": 3674958,
+          "tag": "PandaForce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5447981,
+          "tag": "Kaleb"
+        }
+      ],
+      "setId": "104720110"
+    },
+    {
+      "wChar": "ROB",
+      "lChar": "Kirby",
+      "wEntrant": "23798855",
+      "lEntrant": "23941150",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5451945,
+          "tag": "Maugham"
+        }
+      ],
+      "setId": "104720108"
+    },
+    {
+      "wChar": "ROB",
+      "lChar": "Kirby",
+      "wEntrant": "23798855",
+      "lEntrant": "23941150",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5451945,
+          "tag": "Maugham"
+        }
+      ],
+      "setId": "104720108"
+    },
+    {
+      "wChar": "Ganondorf",
+      "lChar": "Kirby",
+      "wEntrant": "23798855",
+      "lEntrant": "23941150",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5451945,
+          "tag": "Maugham"
+        }
+      ],
+      "setId": "104720108"
+    },
+    {
+      "wChar": "Samus",
+      "lChar": "ROB",
+      "wEntrant": "23810300",
+      "lEntrant": "23798855",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "setId": "104720082"
+    },
+    {
+      "wChar": "Samus",
+      "lChar": "ROB",
+      "wEntrant": "23810300",
+      "lEntrant": "23798855",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "setId": "104720082"
+    },
+    {
+      "wChar": "Samus",
+      "lChar": "Ike",
+      "wEntrant": "23810300",
+      "lEntrant": "23798855",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "setId": "104720082"
+    },
+    {
+      "wChar": "Zero Suit Samus",
+      "lChar": "Kirby",
+      "wEntrant": "23840790",
+      "lEntrant": "23941206",
+      "wPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5451953,
+          "tag": "catguy323"
+        }
+      ],
+      "setId": "104720079"
+    },
+    {
+      "wChar": "King Dedede",
+      "lChar": "Bowser",
+      "wEntrant": "23840790",
+      "lEntrant": "23941206",
+      "wPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5451953,
+          "tag": "catguy323"
+        }
+      ],
+      "setId": "104720079"
+    },
+    {
+      "wChar": "Sonic",
+      "lChar": "Kirby",
+      "wEntrant": "23840790",
+      "lEntrant": "23941206",
+      "wPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5451953,
+          "tag": "catguy323"
+        }
+      ],
+      "setId": "104720079"
+    },
+    {
+      "wChar": "Mario",
+      "lChar": "Knuckles",
+      "wEntrant": "23963231",
+      "lEntrant": "23917168",
+      "wPlayers": [
+        {
+          "id": 5456811,
+          "tag": "Headhunter1990"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5447981,
+          "tag": "Kaleb"
+        }
+      ],
+      "setId": "104720076"
+    },
+    {
+      "wChar": "Samus",
+      "lChar": "Knuckles",
+      "wEntrant": "23963231",
+      "lEntrant": "23917168",
+      "wPlayers": [
+        {
+          "id": 5456811,
+          "tag": "Headhunter1990"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5447981,
+          "tag": "Kaleb"
+        }
+      ],
+      "setId": "104720076"
+    },
+    {
+      "wChar": "Lucas",
+      "lChar": "Knuckles",
+      "wEntrant": "23963231",
+      "lEntrant": "23917168",
+      "wPlayers": [
+        {
+          "id": 5456811,
+          "tag": "Headhunter1990"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5447981,
+          "tag": "Kaleb"
+        }
+      ],
+      "setId": "104720076"
+    },
+    {
+      "wChar": "Kirby",
+      "lChar": "Olimar",
+      "wEntrant": "23941206",
+      "lEntrant": "23941150",
+      "wPlayers": [
+        {
+          "id": 5451953,
+          "tag": "catguy323"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5451945,
+          "tag": "Maugham"
+        }
+      ],
+      "setId": "104720072"
+    },
+    {
+      "wChar": "Kirby",
+      "lChar": "Donkey Kong",
+      "wEntrant": "23941206",
+      "lEntrant": "23941150",
+      "wPlayers": [
+        {
+          "id": 5451953,
+          "tag": "catguy323"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5451945,
+          "tag": "Maugham"
+        }
+      ],
+      "setId": "104720072"
+    },
+    {
+      "wChar": "Kirby",
+      "lChar": "Donkey Kong",
+      "wEntrant": "23941206",
+      "lEntrant": "23941150",
+      "wPlayers": [
+        {
+          "id": 5451953,
+          "tag": "catguy323"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5451945,
+          "tag": "Maugham"
+        }
+      ],
+      "setId": "104720072"
+    }
+  ],
+  "complete": true,
+  "fetchedAt": 1796900650787,
+  "source": "start.gg"
+}

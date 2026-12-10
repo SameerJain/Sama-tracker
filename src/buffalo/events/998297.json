@@ -1,0 +1,653 @@
+{
+  "tournament": {
+    "id": 597064,
+    "name": "UB Playing Melee #8",
+    "slug": "tournament/ub-playing-melee-8",
+    "startAt": 1696456800,
+    "isOnline": false
+  },
+  "event": {
+    "id": 998297,
+    "name": "Melee Singles",
+    "slug": "tournament/ub-playing-melee-8/event/melee-singles",
+    "numEntrants": 6,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "IBMA | ayeMerks",
+      "players": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks",
+          "slug": "user/8d6a2ea4"
+        }
+      ]
+    },
+    {
+      "name": "Frogman",
+      "players": [
+        {
+          "id": 20375,
+          "tag": "be love now",
+          "slug": "user/2109826d"
+        }
+      ]
+    },
+    {
+      "name": "Samatron",
+      "players": [
+        {
+          "id": 1176894,
+          "tag": "Samatron",
+          "slug": "user/f64a83c8"
+        }
+      ]
+    },
+    {
+      "name": "DASH | ayeGiohh",
+      "players": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh",
+          "slug": "user/a93187a0"
+        }
+      ]
+    },
+    {
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "name": "WNY! | Zanya",
+      "players": [
+        {
+          "id": 266892,
+          "tag": "Zanya",
+          "slug": "user/99a355dd"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "WNY! | Zanya",
+      "players": [
+        {
+          "id": 266892,
+          "tag": "Zanya",
+          "slug": "user/99a355dd"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "DASH | ayeGiohh",
+      "players": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh",
+          "slug": "user/a93187a0"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Frogman",
+      "players": [
+        {
+          "id": 20375,
+          "tag": "be love now",
+          "slug": "user/2109826d"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Samatron",
+      "players": [
+        {
+          "id": 1176894,
+          "tag": "Samatron",
+          "slug": "user/f64a83c8"
+        }
+      ]
+    },
+    {
+      "placement": 6,
+      "name": "IBMA | ayeMerks",
+      "players": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks",
+          "slug": "user/8d6a2ea4"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "65978993",
+      "wPlayers": [
+        {
+          "id": 20375,
+          "tag": "be love now"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "65978991",
+      "wPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "65978994",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "65978987",
+      "wPlayers": [
+        {
+          "id": 20375,
+          "tag": "be love now"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "65978981",
+      "wPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "65978983",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "65978990",
+      "wPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "65978985",
+      "wPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 20375,
+          "tag": "be love now"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "65978988",
+      "wPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "65978989",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 20375,
+          "tag": "be love now"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "65978986",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "65978980",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "65978984",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "65978982",
+      "wPlayers": [
+        {
+          "id": 20375,
+          "tag": "be love now"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "65978992",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Mewtwo",
+      "lChar": "Captain Falcon",
+      "wEntrant": "14472955",
+      "lEntrant": "14480521",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 20375,
+          "tag": "be love now"
+        }
+      ],
+      "setId": "65978989"
+    },
+    {
+      "wChar": "Mewtwo",
+      "lChar": "Captain Falcon",
+      "wEntrant": "14472955",
+      "lEntrant": "14480521",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 20375,
+          "tag": "be love now"
+        }
+      ],
+      "setId": "65978989"
+    },
+    {
+      "wChar": "Mewtwo",
+      "lChar": "Captain Falcon",
+      "wEntrant": "14472955",
+      "lEntrant": "14480521",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 20375,
+          "tag": "be love now"
+        }
+      ],
+      "setId": "65978989"
+    },
+    {
+      "wChar": "Mewtwo",
+      "lChar": "Samus",
+      "wEntrant": "14472955",
+      "lEntrant": "14476061",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "setId": "65978986"
+    },
+    {
+      "wChar": "Mewtwo",
+      "lChar": "Samus",
+      "wEntrant": "14472955",
+      "lEntrant": "14476061",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "setId": "65978986"
+    },
+    {
+      "wChar": "Mewtwo",
+      "lChar": "Samus",
+      "wEntrant": "14472955",
+      "lEntrant": "14476061",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "setId": "65978986"
+    },
+    {
+      "wChar": "Mewtwo",
+      "lChar": "Falco",
+      "wEntrant": "14472955",
+      "lEntrant": "14480530",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks"
+        }
+      ],
+      "setId": "65978980"
+    },
+    {
+      "wChar": "Mewtwo",
+      "lChar": "Falco",
+      "wEntrant": "14472955",
+      "lEntrant": "14480530",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks"
+        }
+      ],
+      "setId": "65978980"
+    },
+    {
+      "wChar": "Mewtwo",
+      "lChar": "Falco",
+      "wEntrant": "14472955",
+      "lEntrant": "14480530",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks"
+        }
+      ],
+      "setId": "65978980"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Falco",
+      "wEntrant": "14472955",
+      "lEntrant": "14479059",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "setId": "65978992"
+    },
+    {
+      "wChar": "Mewtwo",
+      "lChar": "Fox",
+      "wEntrant": "14472955",
+      "lEntrant": "14479059",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "setId": "65978992"
+    },
+    {
+      "wChar": "Mewtwo",
+      "lChar": "Fox",
+      "wEntrant": "14472955",
+      "lEntrant": "14479059",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "setId": "65978992"
+    }
+  ],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

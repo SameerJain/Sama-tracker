@@ -1,0 +1,25 @@
+{
+  "tournament": {
+    "id": 845443,
+    "name": "UB Smash Club - Spooky Singles",
+    "slug": "tournament/ub-smash-club-spooky-singles",
+    "startAt": 1761780600,
+    "isOnline": false
+  },
+  "event": {
+    "id": 1491653,
+    "name": "Off Week Singles",
+    "slug": "tournament/ub-smash-club-spooky-singles/event/off-week-singles",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [],
+  "standings": [],
+  "sets": [],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

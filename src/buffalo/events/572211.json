@@ -1,0 +1,571 @@
+{
+  "tournament": {
+    "id": 286047,
+    "name": "UB Smash Spring Online #14",
+    "slug": "tournament/ub-smash-spring-online-14",
+    "startAt": 1619654340,
+    "isOnline": false
+  },
+  "event": {
+    "id": 572211,
+    "name": "Ultimate Singles",
+    "slug": "tournament/ub-smash-spring-online-14/event/ultimate-singles",
+    "numEntrants": 9,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "HuB_ | Visage Pâle",
+      "players": [
+        {
+          "id": 1455967,
+          "tag": "Solyvaren",
+          "slug": "user/c6dd3c6e"
+        }
+      ]
+    },
+    {
+      "name": "funny",
+      "players": [
+        {
+          "id": 232362,
+          "tag": "funny",
+          "slug": "user/e9f9031b"
+        }
+      ]
+    },
+    {
+      "name": "NS",
+      "players": [
+        {
+          "id": 2268169,
+          "tag": "NS",
+          "slug": "user/5f1a6d79"
+        }
+      ]
+    },
+    {
+      "name": "lona-dimi",
+      "players": [
+        {
+          "id": 1846927,
+          "tag": "DimiV2",
+          "slug": "user/a7238f78"
+        }
+      ]
+    },
+    {
+      "name": "3H | AKFirez",
+      "players": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez",
+          "slug": "user/bdd6b8eb"
+        }
+      ]
+    },
+    {
+      "name": "0ak~",
+      "players": [
+        {
+          "id": 1715345,
+          "tag": "0ak~",
+          "slug": "user/b5dca2a7"
+        }
+      ]
+    },
+    {
+      "name": "Kasp3r",
+      "players": [
+        {
+          "id": 2133022,
+          "tag": "kas",
+          "slug": "user/615eb4e2"
+        }
+      ]
+    },
+    {
+      "name": "Demo",
+      "players": [
+        {
+          "id": 2236901,
+          "tag": "Demo",
+          "slug": "user/0bf93dc8"
+        }
+      ]
+    },
+    {
+      "name": "Jboss",
+      "players": [
+        {
+          "id": 490956,
+          "tag": "Jboss",
+          "slug": "user/605ea1fe"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "3H | AKFirez",
+      "players": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez",
+          "slug": "user/bdd6b8eb"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Kasp3r",
+      "players": [
+        {
+          "id": 2133022,
+          "tag": "kas",
+          "slug": "user/615eb4e2"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "funny",
+      "players": [
+        {
+          "id": 232362,
+          "tag": "funny",
+          "slug": "user/e9f9031b"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Demo",
+      "players": [
+        {
+          "id": 2236901,
+          "tag": "Demo",
+          "slug": "user/0bf93dc8"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "lona-dimi",
+      "players": [
+        {
+          "id": 1846927,
+          "tag": "DimiV2",
+          "slug": "user/a7238f78"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "0ak~",
+      "players": [
+        {
+          "id": 1715345,
+          "tag": "0ak~",
+          "slug": "user/b5dca2a7"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Jboss",
+      "players": [
+        {
+          "id": 490956,
+          "tag": "Jboss",
+          "slug": "user/605ea1fe"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "HuB_ | Visage Pâle",
+      "players": [
+        {
+          "id": 1455967,
+          "tag": "Solyvaren",
+          "slug": "user/c6dd3c6e"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "37037780",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2133022,
+          "tag": "kas"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "37037811",
+      "wPlayers": [
+        {
+          "id": 2133022,
+          "tag": "kas"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "37037810",
+      "wPlayers": [
+        {
+          "id": 2133022,
+          "tag": "kas"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2236901,
+          "tag": "Demo"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "37037809",
+      "wPlayers": [
+        {
+          "id": 2236901,
+          "tag": "Demo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1846927,
+          "tag": "DimiV2"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "37037779",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "37037808",
+      "wPlayers": [
+        {
+          "id": 2133022,
+          "tag": "kas"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1715345,
+          "tag": "0ak~"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "37037777",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2133022,
+          "tag": "kas"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "37037807",
+      "wPlayers": [
+        {
+          "id": 2236901,
+          "tag": "Demo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1455967,
+          "tag": "Solyvaren"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "37037773",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1455967,
+          "tag": "Solyvaren"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "37037778",
+      "wPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1846927,
+          "tag": "DimiV2"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "37037774",
+      "wPlayers": [
+        {
+          "id": 2133022,
+          "tag": "kas"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2236901,
+          "tag": "Demo"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "37037806",
+      "wPlayers": [
+        {
+          "id": 1715345,
+          "tag": "0ak~"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 490956,
+          "tag": "Jboss"
+        }
+      ],
+      "wScore": -1,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "37037802",
+      "wPlayers": [
+        {
+          "id": 1715345,
+          "tag": "0ak~"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2268169,
+          "tag": "NS"
+        }
+      ],
+      "wScore": -1,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "37037776",
+      "wPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1715345,
+          "tag": "0ak~"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "37037775",
+      "wPlayers": [
+        {
+          "id": 1846927,
+          "tag": "DimiV2"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 490956,
+          "tag": "Jboss"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "37037766",
+      "wPlayers": [
+        {
+          "id": 1455967,
+          "tag": "Solyvaren"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2268169,
+          "tag": "NS"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Steve",
+      "lChar": "Yoshi",
+      "wEntrant": "7273189",
+      "lEntrant": "7273475",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1455967,
+          "tag": "Solyvaren"
+        }
+      ],
+      "setId": "37037773"
+    },
+    {
+      "wChar": "Pyra & Mythra",
+      "lChar": "Ness",
+      "wEntrant": "7273405",
+      "lEntrant": "7273193",
+      "wPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1846927,
+          "tag": "DimiV2"
+        }
+      ],
+      "setId": "37037778"
+    },
+    {
+      "wChar": "Pyra & Mythra",
+      "lChar": "Mii Brawler",
+      "wEntrant": "7273405",
+      "lEntrant": "7273193",
+      "wPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1846927,
+          "tag": "DimiV2"
+        }
+      ],
+      "setId": "37037778"
+    },
+    {
+      "wChar": "Pyra & Mythra",
+      "lChar": "Mario",
+      "wEntrant": "7273405",
+      "lEntrant": "7273193",
+      "wPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1846927,
+          "tag": "DimiV2"
+        }
+      ],
+      "setId": "37037778"
+    }
+  ],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

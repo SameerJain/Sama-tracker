@@ -1,0 +1,114 @@
+{
+  "tournament": {
+    "id": 764670,
+    "name": "SQUADS - UB Smash Club",
+    "slug": "tournament/squads-ub-smash-club",
+    "startAt": 1741219200,
+    "isOnline": false
+  },
+  "event": {
+    "id": 1327837,
+    "name": "SQUAD STRIKE",
+    "slug": "tournament/squads-ub-smash-club/event/squad-strike",
+    "numEntrants": 16,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "MBS | MEGA CHAD",
+      "players": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD",
+          "slug": "user/1744b404"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Balls | CAT",
+      "players": [
+        {
+          "id": 1423851,
+          "tag": "CAT",
+          "slug": "user/24520163"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Sauce",
+      "players": [
+        {
+          "id": 2276114,
+          "tag": "Sauce",
+          "slug": "user/813de782"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Bishop",
+      "players": [
+        {
+          "id": 2530077,
+          "tag": "Bishop",
+          "slug": "user/d633150e"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "716 | Corey",
+      "players": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW",
+          "slug": "user/4c99d3df"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "BigMOAB14",
+      "players": [
+        {
+          "id": 2272989,
+          "tag": "BigMOAB14",
+          "slug": "user/37c83e08"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "felix",
+      "players": [
+        {
+          "id": 1256236,
+          "tag": "felix",
+          "slug": "user/17eb61f6"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Swoosh",
+      "players": [
+        {
+          "id": 4600773,
+          "tag": "Swoosh",
+          "slug": "user/a2a02846"
+        }
+      ]
+    }
+  ],
+  "sets": [],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

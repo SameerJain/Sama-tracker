@@ -1,0 +1,189 @@
+{
+  "tournament": {
+    "id": 485310,
+    "isOnline": false
+  },
+  "event": {
+    "id": 794161,
+    "name": "Side Bracket",
+    "videogame": {
+      "id": null
+    }
+  },
+  "entrants": [
+    {
+      "name": "UpTilted",
+      "players": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted",
+          "slug": "user/e4fd7bcb"
+        }
+      ]
+    },
+    {
+      "name": "DNY | prashantinator",
+      "players": [
+        {
+          "id": 1689702,
+          "tag": "prashantinator",
+          "slug": "user/fd12fa2a"
+        }
+      ]
+    },
+    {
+      "name": "Zeronuff",
+      "players": [
+        {
+          "id": 2788820,
+          "tag": "Zeronuff",
+          "slug": "user/cb96ad07"
+        }
+      ]
+    },
+    {
+      "name": "Uddin",
+      "players": [
+        {
+          "id": 2806536,
+          "tag": "Uddin",
+          "slug": "user/76d64726"
+        }
+      ]
+    },
+    {
+      "name": "716 | Zambo",
+      "players": [
+        {
+          "id": 181296,
+          "tag": "Zambo",
+          "slug": "user/8c2715a7"
+        }
+      ]
+    },
+    {
+      "name": "DNY | Scrimblo",
+      "players": [
+        {
+          "id": 2348185,
+          "tag": "Drew",
+          "slug": "user/8fe5cb57"
+        }
+      ]
+    },
+    {
+      "name": "SWISH",
+      "players": [
+        {
+          "id": 148134,
+          "tag": "SWISH",
+          "slug": "user/b325655c"
+        }
+      ]
+    },
+    {
+      "name": "Strbr",
+      "players": [
+        {
+          "id": 1633853,
+          "tag": "Strbr",
+          "slug": "user/75a40bbf"
+        }
+      ]
+    },
+    {
+      "name": "CommenderWolf",
+      "players": [
+        {
+          "id": 2027625,
+          "tag": "CommenderWolf",
+          "slug": "user/84125be9"
+        }
+      ]
+    },
+    {
+      "name": "WJ | WoJo",
+      "players": [
+        {
+          "id": 2976929,
+          "tag": "WoJo",
+          "slug": "user/6c707720"
+        }
+      ]
+    },
+    {
+      "name": "MysticArts",
+      "players": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts",
+          "slug": "user/b77c4dd1"
+        }
+      ]
+    },
+    {
+      "name": "CGK",
+      "players": [
+        {
+          "id": 3054716,
+          "tag": "CGK"
+        }
+      ]
+    },
+    {
+      "name": "Kurisu",
+      "players": [
+        {
+          "id": 2438960,
+          "tag": "Kurisu",
+          "slug": "user/66032b4b"
+        }
+      ]
+    },
+    {
+      "name": "Rinn",
+      "players": [
+        {
+          "id": 1428061,
+          "tag": "Rinn",
+          "slug": "user/2de29d47"
+        }
+      ]
+    },
+    {
+      "name": "DNY | ManA$S",
+      "players": [
+        {
+          "id": 1082864,
+          "tag": "Mr. BIG BU$INES$",
+          "slug": "user/91d19ff4"
+        }
+      ]
+    },
+    {
+      "name": "DJOheb",
+      "players": [
+        {
+          "id": 2266420,
+          "tag": "DJOheb",
+          "slug": "user/065fc9da"
+        }
+      ]
+    },
+    {
+      "name": "GrayGhost110",
+      "players": [
+        {
+          "id": 2427518,
+          "tag": "GrayGhost110",
+          "slug": "user/06142a01"
+        }
+      ]
+    }
+  ],
+  "standings": [],
+  "sets": [],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

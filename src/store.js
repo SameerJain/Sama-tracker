@@ -101,6 +101,7 @@ const emptyGuild = {
   posted: [], streamed: [], called: [], dqs: [],
   regPings: [], streamPings: [], callPings: [], regDmPings: [], startDmPings: [],
   toRole: { id: null, members: [], seeded: false },
+  regRole: null,
   tournaments: {},
   socials: [], messages: {}, weeklyRecap: null, weeklyUpcoming: null,
   slippi: {}, slippiSkipped: [], slippiWrapped: [],
@@ -126,7 +127,7 @@ function isPlainObject(value) {
 }
 
 function sameShape(value, fallback, key) {
-  if (key === 'channelId') return value === null || typeof value === 'string';
+  if (key === 'channelId' || key === 'regRole') return value === null || typeof value === 'string';
   if (Array.isArray(fallback)) return Array.isArray(value);
   if (isPlainObject(fallback)) return isPlainObject(value);
   // what's left are null defaults like weeklyRecap and deploy, which are null or an object

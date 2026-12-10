@@ -3,6 +3,8 @@ import * as startgg from '../startgg.js';
 import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
 import { serverMembers } from '../accounts.js';
+import { REG_ROLE } from '../message-settings.js';
+import { MATCHMAKING } from './definitions.js';
 import { replyEphemeral, sendEmbeds, t } from './shared.js';
 
 // the role's name when the bot makes it. one made by hand with this name counts too
@@ -191,4 +193,60 @@ async function seedFirstTO(guild) {
   }
 }
 
-export { isTO, notTO, toAdd, toSet, toRemove, toList, seedFirstTO, TO_ROLE, FIRST_TO, TO_POWERS };
+// /t-o role set-matchmaking game: role:: point Ultimate or Melee pings at a role that already exists,
+// like a wifi role. needs Manage Server, since it changes who gets pinged
+async function toSetMatchmaking(interaction) {
+  if (!interaction.memberPermissions?.has(PermissionFlagsBits.ManageGuild)) {
+    return replyEphemeral(interaction, t('You need Manage Server permission to set the matchmaking roles.'));
+  }
+  const game = interaction.options.getString('game', true);
+  if (!MATCHMAKING[game]) return replyEphemeral(interaction, t('Pick Ultimate or Melee for game:.'));
+  const role = interaction.options.getRole('role', true);
+  const invalid = pingRoleProblem(interaction, role);
+  if (invalid) return replyEphemeral(interaction, invalid);
+  state.matchmaking[game] = role.id;
+  // old timers must not remove a different role chosen after they were started.
+  for (const key of Object.keys(state.matchmakingExpiry)) if (key.endsWith(`:${game}`)) delete state.matchmakingExpiry[key];
+  save();
+  return interaction.reply({ content: t`Using ${escapeMarkdown(role.name)} for ${MATCHMAKING[game].label} matchmaking pings now.`, allowedMentions: { parse: [] } });
+}
+
+// /t-o role set-reminders role:: point reg reminder pings at a role that already exists. needs Manage Server
+async function toSetReminders(interaction) {
+  if (!interaction.memberPermissions?.has(PermissionFlagsBits.ManageGuild)) {
+    return replyEphemeral(interaction, t('You need Manage Server permission to set the reg reminders role.'));
+  }
+  const role = interaction.options.getRole('role', true);
+  const invalid = pingRoleProblem(interaction, role);
+  if (invalid) return replyEphemeral(interaction, invalid);
+  state.regRole = role.id;
+  save();
+  return interaction.reply({ content: t`Using ${escapeMarkdown(role.name)} for reg reminder pings now.`, allowedMentions: { parse: [] } });
+}
+
+// these roles are self-assignable, so selecting a staff role would grant its powers to everyone.
+function pingRoleProblem(interaction, role) {
+  if (role.managed || role.id === interaction.guild?.id || role.editable === false
+    || role.id === state.toRole.id || role.name === TO_ROLE
+    || role.permissions?.has([PermissionFlagsBits.Administrator], false)
+    || [PermissionFlagsBits.ManageGuild, PermissionFlagsBits.ManageRoles, PermissionFlagsBits.ManageChannels,
+      PermissionFlagsBits.KickMembers, PermissionFlagsBits.BanMembers, PermissionFlagsBits.ManageWebhooks,
+      PermissionFlagsBits.ModerateMembers, PermissionFlagsBits.ManageMessages, PermissionFlagsBits.ManageEvents,
+      PermissionFlagsBits.ManageThreads, PermissionFlagsBits.ManageNicknames, PermissionFlagsBits.MuteMembers,
+      PermissionFlagsBits.DeafenMembers, PermissionFlagsBits.MoveMembers, PermissionFlagsBits.ViewAuditLog,
+      PermissionFlagsBits.MentionEveryone, PermissionFlagsBits.PinMessages].some((bit) => role.permissions?.has(bit))) {
+    return t('Pick a non-staff role below my role, not a managed role or @everyone. People can give themselves this role.');
+  }
+  if (!role.mentionable) return t('Make this role mentionable in Discord first, then select it again.');
+  return null;
+}
+
+function findRegRole(guild) {
+  const roles = guild?.roles?.cache;
+  if (!roles) return null;
+  const named = (each) => each.name === REG_ROLE;
+  const role = (state.regRole && roles.get?.(state.regRole)) ?? roles.find?.(named) ?? [...(roles.values?.() ?? [])].find(named);
+  return role ?? null;
+}
+
+export { isTO, notTO, toAdd, toSet, toRemove, toList, toSetMatchmaking, toSetReminders, findRegRole, seedFirstTO, TO_ROLE, FIRST_TO, TO_POWERS };

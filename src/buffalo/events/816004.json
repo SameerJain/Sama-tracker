@@ -1,0 +1,420 @@
+{
+  "tournament": {
+    "id": 497205,
+    "name": "UBCon Kiva Tournament Fall 2022 (Offline)",
+    "slug": "tournament/ubcon-kiva-tournament-fall-2022-offline",
+    "startAt": 1668286800,
+    "isOnline": false
+  },
+  "event": {
+    "id": 816004,
+    "name": "Ultimate Singles",
+    "slug": "tournament/ubcon-kiva-tournament-fall-2022-offline/event/ultimate-singles",
+    "numEntrants": 6,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "SAI",
+      "players": [
+        {
+          "id": 3123208,
+          "tag": "SAI"
+        }
+      ]
+    },
+    {
+      "name": "Ben",
+      "players": [
+        {
+          "id": 3123110,
+          "tag": "Ben"
+        }
+      ]
+    },
+    {
+      "name": "Pseidopathos",
+      "players": [
+        {
+          "id": 3007020,
+          "tag": "Pseidopathos",
+          "slug": "user/03aa86ae"
+        }
+      ]
+    },
+    {
+      "name": "MBS | MEGA CHAD",
+      "players": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD",
+          "slug": "user/1744b404"
+        }
+      ]
+    },
+    {
+      "name": "C",
+      "players": [
+        {
+          "id": 2649169,
+          "tag": "C",
+          "slug": "user/6170c063"
+        }
+      ]
+    },
+    {
+      "name": "Top_Tier_Bunzo",
+      "players": [
+        {
+          "id": 2343948,
+          "tag": "GokusBigLeftToe",
+          "slug": "user/afeb907e"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "MBS | MEGA CHAD",
+      "players": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD",
+          "slug": "user/1744b404"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "C",
+      "players": [
+        {
+          "id": 2649169,
+          "tag": "C",
+          "slug": "user/6170c063"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Top_Tier_Bunzo",
+      "players": [
+        {
+          "id": 2343948,
+          "tag": "GokusBigLeftToe",
+          "slug": "user/afeb907e"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "SAI",
+      "players": [
+        {
+          "id": 3123208,
+          "tag": "SAI"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Pseidopathos",
+      "players": [
+        {
+          "id": 3007020,
+          "tag": "Pseidopathos",
+          "slug": "user/03aa86ae"
+        }
+      ]
+    },
+    {
+      "placement": 6,
+      "name": "Ben",
+      "players": [
+        {
+          "id": 3123110,
+          "tag": "Ben"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "54116371",
+      "wPlayers": [
+        {
+          "id": 2649169,
+          "tag": "C"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2343948,
+          "tag": "GokusBigLeftToe"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "54116364",
+      "wPlayers": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2343948,
+          "tag": "GokusBigLeftToe"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "54116366",
+      "wPlayers": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3123208,
+          "tag": "SAI"
+        }
+      ],
+      "wScore": null,
+      "lScore": null,
+      "dq": false
+    },
+    {
+      "id": "54116374",
+      "wPlayers": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2649169,
+          "tag": "C"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "54116363",
+      "wPlayers": [
+        {
+          "id": 2649169,
+          "tag": "C"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3123208,
+          "tag": "SAI"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "54116369",
+      "wPlayers": [
+        {
+          "id": 3123208,
+          "tag": "SAI"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3007020,
+          "tag": "Pseidopathos"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "54116373",
+      "wPlayers": [
+        {
+          "id": 2343948,
+          "tag": "GokusBigLeftToe"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3007020,
+          "tag": "Pseidopathos"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "54116368",
+      "wPlayers": [
+        {
+          "id": 2343948,
+          "tag": "GokusBigLeftToe"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3123110,
+          "tag": "Ben"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "54116372",
+      "wPlayers": [
+        {
+          "id": 3123208,
+          "tag": "SAI"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3123110,
+          "tag": "Ben"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "54116370",
+      "wPlayers": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3123110,
+          "tag": "Ben"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "54116367",
+      "wPlayers": [
+        {
+          "id": 2649169,
+          "tag": "C"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3007020,
+          "tag": "Pseidopathos"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "54116365",
+      "wPlayers": [
+        {
+          "id": 3007020,
+          "tag": "Pseidopathos"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3123110,
+          "tag": "Ben"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "54116362",
+      "wPlayers": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3007020,
+          "tag": "Pseidopathos"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "54116360",
+      "wPlayers": [
+        {
+          "id": 2343948,
+          "tag": "GokusBigLeftToe"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3123208,
+          "tag": "SAI"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "54116361",
+      "wPlayers": [
+        {
+          "id": 2649169,
+          "tag": "C"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3123110,
+          "tag": "Ben"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

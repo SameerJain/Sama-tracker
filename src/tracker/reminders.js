@@ -2,17 +2,18 @@ import * as startgg from '../startgg.js';
 import * as embeds from '../embeds/index.js';
 import { t } from '../i18n.js';
 import { state, save } from '../store.js';
-import { REG_ROLE, postsOn } from '../message-settings.js';
+import { postsOn } from '../message-settings.js';
+import { findRegRole } from '../commands/to.js';
 import { rememberAccounts, serverMembers } from '../accounts.js';
 import {
   currentChannel, secondsNow, sendPinging, posting, named, regDeadline, reminderSchedule, nextRegReminder, mentionable, HOUR, DM_HOURS_BEFORE,
   DM_LOOKAHEAD_HOURS,
 } from './shared.js';
 
-// the Reg Reminders role in this server, by name since /get-roles looks it up that way. null when
-// the channel has no guild, like in tests
+// the reg reminders role in this server: the one a TO picked with /t-o role set-reminders,
+// or the Reg Reminders role by name. null when the channel has no guild, like in tests
 function regRole(postChannel) {
-  return postChannel?.guild?.roles.cache.find((role) => role.name === REG_ROLE) ?? null;
+  return (postChannel?.guild && findRegRole(postChannel.guild)) ?? null;
 }
 
 // reminders for tracked tournaments with reminders on, pinging the Reg Reminders role. everyone
@@ -49,7 +50,7 @@ export async function postRegReminders(postChannel = currentChannel()) {
         const text = lastCall ? t('last call') : t('registration reminder');
         const card = embeds.regReminder(latest, deadline, lastCall);
         const role = regRole(postChannel);
-        if (role && state.regPings.length) {
+        if (role && (state.regPings.length || state.regRole === role.id)) {
           await postChannel.send({ content: `<@&${role.id}> ${text}`, embeds: embeds.withImage([card]), allowedMentions: { roles: [role.id] } });
         } else if (!role) {
           const registered = new Set(participants.map((participant) => participant.discordId));

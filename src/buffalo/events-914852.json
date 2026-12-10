@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1631215,
+    "name": "Ultimate singles",
+    "slug": "tournament/monday-night-smashball-165-heart-of-the-game/event/ultimate-singles",
+    "numEntrants": 18,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1631254,
+    "name": "Randoms!",
+    "slug": "tournament/monday-night-smashball-165-heart-of-the-game/event/randoms",
+    "numEntrants": 16,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

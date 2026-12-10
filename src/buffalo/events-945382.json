@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1693285,
+    "name": "Melee Doubles",
+    "slug": "tournament/o-r-b-s-5-fair-trade-games-2-0/event/melee-doubles",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  {
+    "id": 1693286,
+    "name": "MarioKart Wii - Free For All (Single Elimination)",
+    "slug": "tournament/o-r-b-s-5-fair-trade-games-2-0/event/mariokart-wii-free-for-all-single-elimination",
+    "numEntrants": 1,
+    "videogame": {
+      "id": 5757,
+      "displayName": "Mario Kart Wii"
+    }
+  },
+  {
+    "id": 1693284,
+    "name": "Melee Singles",
+    "slug": "tournament/o-r-b-s-5-fair-trade-games-2-0/event/melee-singles",
+    "numEntrants": 1,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  }
+]

@@ -1,0 +1,205 @@
+{
+  "tournament": {
+    "id": 551789,
+    "name": "Monday Night Smashball @ Heart of the Game #17: Me When It's Corey's Birthday",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-17-me-when",
+    "startAt": 1684792800,
+    "city": "Buffalo",
+    "venueName": null,
+    "isOnline": false
+  },
+  "event": {
+    "id": 917503,
+    "name": "Amature Bracket",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-17-me-when/event/amature-bracket",
+    "numEntrants": 9,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Doug Dimadome",
+      "players": [
+        {
+          "id": 2460007,
+          "tag": "Doug Dimadome",
+          "slug": "user/8037bbef"
+        }
+      ]
+    },
+    {
+      "name": "Rek",
+      "players": [
+        {
+          "id": 1446066,
+          "tag": "Rek",
+          "slug": "user/e03e0a83"
+        }
+      ]
+    },
+    {
+      "name": "HotSauce",
+      "players": [
+        {
+          "id": 11847,
+          "tag": "HotSauce",
+          "slug": "user/0c3dcb0f"
+        }
+      ]
+    },
+    {
+      "name": "Log",
+      "players": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm",
+          "slug": "user/ce80402a"
+        }
+      ]
+    },
+    {
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "name": "Deleted user",
+      "players": [
+        {
+          "id": 18633,
+          "tag": "Deleted user"
+        }
+      ]
+    },
+    {
+      "name": "716 | Plum",
+      "players": [
+        {
+          "id": 2308594,
+          "tag": "Plum",
+          "slug": "user/6512a980"
+        }
+      ]
+    },
+    {
+      "name": "TDC | etab",
+      "players": [
+        {
+          "id": 2458600,
+          "tag": "grain",
+          "slug": "user/61af0c3c"
+        }
+      ]
+    },
+    {
+      "name": "FC | 716 | SU | Swoggles",
+      "players": [
+        {
+          "id": 704402,
+          "tag": "Swoggles",
+          "slug": "user/22590b9b"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 5,
+      "name": "Rek",
+      "players": [
+        {
+          "id": 1446066,
+          "tag": "Rek",
+          "slug": "user/e03e0a83"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "HotSauce",
+      "players": [
+        {
+          "id": 11847,
+          "tag": "HotSauce",
+          "slug": "user/0c3dcb0f"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Doug Dimadome",
+      "players": [
+        {
+          "id": 2460007,
+          "tag": "Doug Dimadome",
+          "slug": "user/8037bbef"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "FC | 716 | SU | Swoggles",
+      "players": [
+        {
+          "id": 704402,
+          "tag": "Swoggles",
+          "slug": "user/22590b9b"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Deleted user",
+      "players": [
+        {
+          "id": 18633,
+          "tag": "Deleted user"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Log",
+      "players": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm",
+          "slug": "user/ce80402a"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "716 | Plum",
+      "players": [
+        {
+          "id": 2308594,
+          "tag": "Plum",
+          "slug": "user/6512a980"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "TDC | etab",
+      "players": [
+        {
+          "id": 2458600,
+          "tag": "grain",
+          "slug": "user/61af0c3c"
+        }
+      ]
+    }
+  ],
+  "sets": [],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/monday-night-smashball"
+}

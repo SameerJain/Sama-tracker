@@ -1,0 +1,728 @@
+{
+  "tournament": {
+    "id": 964666,
+    "name": "Pool Party! #3 (ft. Smash 64)",
+    "slug": "tournament/pool-party-3-ft-smash-64",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "2444 Clinton St, Buffalo, NY 14224, USA",
+    "numAttendees": 15,
+    "startAt": 1794672000,
+    "endAt": 1794704400,
+    "isOnline": false,
+    "lat": 42.8720007,
+    "lng": -78.7852515,
+    "owner": {
+      "id": 1615416
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1734848,
+    "name": "64 Singles",
+    "slug": "tournament/pool-party-3-ft-smash-64/event/64-singles",
+    "numEntrants": 7,
+    "videogame": {
+      "id": 4,
+      "displayName": "Super Smash Bros."
+    }
+  },
+  "entrants": [
+    {
+      "name": "Potfillers | エイヴィ Avie",
+      "players": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie",
+          "slug": "user/e3e3095f"
+        }
+      ]
+    },
+    {
+      "name": "Drü",
+      "players": [
+        {
+          "id": 5598918,
+          "tag": "Drü",
+          "slug": "user/4a074ede"
+        }
+      ]
+    },
+    {
+      "name": "fLc | Jank",
+      "players": [
+        {
+          "id": 14579,
+          "tag": "Jank",
+          "slug": "user/85f4b8dd"
+        }
+      ]
+    },
+    {
+      "name": "yungrick",
+      "players": [
+        {
+          "id": 1997639,
+          "tag": "yungrick",
+          "slug": "user/2daa5e90"
+        }
+      ]
+    },
+    {
+      "name": "MF | | Silktail",
+      "players": [
+        {
+          "id": 276378,
+          "tag": "Silktail",
+          "slug": "user/a01aface"
+        }
+      ]
+    },
+    {
+      "name": "Bobakanoosh",
+      "players": [
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh",
+          "slug": "user/0c8b2000"
+        }
+      ]
+    },
+    {
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Bobakanoosh",
+      "players": [
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh",
+          "slug": "user/0c8b2000"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "fLc | Jank",
+      "players": [
+        {
+          "id": 14579,
+          "tag": "Jank",
+          "slug": "user/85f4b8dd"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Potfillers | エイヴィ Avie",
+      "players": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie",
+          "slug": "user/e3e3095f"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "yungrick",
+      "players": [
+        {
+          "id": 1997639,
+          "tag": "yungrick",
+          "slug": "user/2daa5e90"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "MF | | Silktail",
+      "players": [
+        {
+          "id": 276378,
+          "tag": "Silktail",
+          "slug": "user/a01aface"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Drü",
+      "players": [
+        {
+          "id": 5598918,
+          "tag": "Drü",
+          "slug": "user/4a074ede"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "110163877",
+      "wPlayers": [
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110163892",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "110163891",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "110163889",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 276378,
+          "tag": "Silktail"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "110163890",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1997639,
+          "tag": "yungrick"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "110163876",
+      "wPlayers": [
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110163875",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "110163874",
+      "wPlayers": [
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1997639,
+          "tag": "yungrick"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "110163888",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5598918,
+          "tag": "Drü"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110163873",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5598918,
+          "tag": "Drü"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110163871",
+      "wPlayers": [
+        {
+          "id": 1997639,
+          "tag": "yungrick"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 276378,
+          "tag": "Silktail"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110163872",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Kirby",
+      "lChar": "Pikachu",
+      "wEntrant": "25295177",
+      "lEntrant": "25298551",
+      "wPlayers": [
+        {
+          "id": 1997639,
+          "tag": "yungrick"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        }
+      ],
+      "setId": "110163890"
+    },
+    {
+      "wChar": "Kirby",
+      "lChar": "Pikachu",
+      "wEntrant": "25295177",
+      "lEntrant": "25298551",
+      "wPlayers": [
+        {
+          "id": 1997639,
+          "tag": "yungrick"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        }
+      ],
+      "setId": "110163890"
+    },
+    {
+      "wChar": "Pikachu",
+      "lChar": "Kirby",
+      "wEntrant": "25298551",
+      "lEntrant": "25295177",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1997639,
+          "tag": "yungrick"
+        }
+      ],
+      "setId": "110163890"
+    },
+    {
+      "wChar": "Pikachu",
+      "lChar": "Kirby",
+      "wEntrant": "25298551",
+      "lEntrant": "25295177",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1997639,
+          "tag": "yungrick"
+        }
+      ],
+      "setId": "110163890"
+    },
+    {
+      "wChar": "Pikachu",
+      "lChar": "Kirby",
+      "wEntrant": "25298551",
+      "lEntrant": "25295177",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1997639,
+          "tag": "yungrick"
+        }
+      ],
+      "setId": "110163890"
+    },
+    {
+      "wChar": "Fox",
+      "lChar": "Kirby",
+      "wEntrant": "25004597",
+      "lEntrant": "25295190",
+      "wPlayers": [
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "setId": "110163876"
+    },
+    {
+      "wChar": "Fox",
+      "lChar": "Kirby",
+      "wEntrant": "25004597",
+      "lEntrant": "25295190",
+      "wPlayers": [
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "setId": "110163876"
+    },
+    {
+      "wChar": "Fox",
+      "lChar": "Kirby",
+      "wEntrant": "25004597",
+      "lEntrant": "25295190",
+      "wPlayers": [
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "setId": "110163876"
+    },
+    {
+      "wChar": "Kirby",
+      "lChar": "Fox",
+      "wEntrant": "25295190",
+      "lEntrant": "25002784",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "setId": "110163875"
+    },
+    {
+      "wChar": "Fox",
+      "lChar": "Kirby",
+      "wEntrant": "25002784",
+      "lEntrant": "25295190",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "setId": "110163875"
+    },
+    {
+      "wChar": "Kirby",
+      "lChar": "Fox",
+      "wEntrant": "25295190",
+      "lEntrant": "25002784",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "setId": "110163875"
+    },
+    {
+      "wChar": "Fox",
+      "lChar": "Kirby",
+      "wEntrant": "25002784",
+      "lEntrant": "25295190",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "setId": "110163875"
+    },
+    {
+      "wChar": "Kirby",
+      "lChar": "Fox",
+      "wEntrant": "25295190",
+      "lEntrant": "25002784",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "setId": "110163875"
+    },
+    {
+      "wChar": "Fox",
+      "lChar": "Kirby",
+      "wEntrant": "25004597",
+      "lEntrant": "25295177",
+      "wPlayers": [
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1997639,
+          "tag": "yungrick"
+        }
+      ],
+      "setId": "110163874"
+    },
+    {
+      "wChar": "Link",
+      "lChar": "Kirby",
+      "wEntrant": "25004597",
+      "lEntrant": "25295177",
+      "wPlayers": [
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1997639,
+          "tag": "yungrick"
+        }
+      ],
+      "setId": "110163874"
+    },
+    {
+      "wChar": "Kirby",
+      "lChar": "Ness",
+      "wEntrant": "25295177",
+      "lEntrant": "25004597",
+      "wPlayers": [
+        {
+          "id": 1997639,
+          "tag": "yungrick"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "setId": "110163874"
+    },
+    {
+      "wChar": "Luigi",
+      "lChar": "Kirby",
+      "wEntrant": "25004597",
+      "lEntrant": "25295177",
+      "wPlayers": [
+        {
+          "id": 657175,
+          "tag": "Bobakanoosh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1997639,
+          "tag": "yungrick"
+        }
+      ],
+      "setId": "110163874"
+    }
+  ],
+  "complete": true,
+  "fetchedAt": 1796899474490,
+  "source": "start.gg"
+}

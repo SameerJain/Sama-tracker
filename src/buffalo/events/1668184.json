@@ -1,0 +1,1679 @@
+{
+  "tournament": {
+    "id": 933205,
+    "name": "F.O.U.R.B.S. #1 - Custom Moves Legal",
+    "slug": "tournament/f-o-u-r-b-s-1-custom-moves-legal",
+    "city": "Kenmore",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "",
+    "numAttendees": 19,
+    "startAt": 1789164000,
+    "endAt": 1789271700,
+    "isOnline": true,
+    "lat": 42.9613276,
+    "lng": -78.8694883,
+    "owner": {
+      "id": 2070166
+    },
+    "foundBy": "local organizer online",
+    "county": null
+  },
+  "event": {
+    "id": 1668184,
+    "name": "Wii U Singles Custom Moves",
+    "slug": "tournament/f-o-u-r-b-s-1-custom-moves-legal/event/wii-u-singles-custom-moves",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 3,
+      "displayName": "Super Smash Bros. for Wii U"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Sharpedo43",
+      "players": [
+        {
+          "id": 24025,
+          "tag": "Sharpedo43",
+          "slug": "user/a8719af6"
+        }
+      ]
+    },
+    {
+      "name": "Shing",
+      "players": [
+        {
+          "id": 158111,
+          "tag": "Shing",
+          "slug": "user/dcdb0ca9"
+        }
+      ]
+    },
+    {
+      "name": "Darker",
+      "players": [
+        {
+          "id": 5561339,
+          "tag": "Darker",
+          "slug": "user/92f24488"
+        }
+      ]
+    },
+    {
+      "name": "TS4 | austen",
+      "players": [
+        {
+          "id": 3774499,
+          "tag": "austen",
+          "slug": "user/01ca9985"
+        }
+      ]
+    },
+    {
+      "name": "Raulsky837",
+      "players": [
+        {
+          "id": 5557387,
+          "tag": "Raulsky837",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "PRT]MGS]PB | Monkey X",
+      "players": [
+        {
+          "id": 4546768,
+          "tag": "Monkey X",
+          "slug": "user/6a731f93"
+        }
+      ]
+    },
+    {
+      "name": "Multi",
+      "players": [
+        {
+          "id": 5188043,
+          "tag": "Multi",
+          "slug": "user/4ba29a6f"
+        }
+      ]
+    },
+    {
+      "name": "ICWaM | zgamer2000",
+      "players": [
+        {
+          "id": 4235718,
+          "tag": "zgamer2000",
+          "slug": "user/c39ceda3"
+        }
+      ]
+    },
+    {
+      "name": "TS4 | Actorio",
+      "players": [
+        {
+          "id": 4215987,
+          "tag": "Actorio",
+          "slug": "user/59b714a0"
+        }
+      ]
+    },
+    {
+      "name": "Stock Junction | YinYang",
+      "players": [
+        {
+          "id": 5197579,
+          "tag": "YinYang",
+          "slug": "user/70d20efd"
+        }
+      ]
+    },
+    {
+      "name": "TS4 | Orbular",
+      "players": [
+        {
+          "id": 3216222,
+          "tag": "Orbular",
+          "slug": "user/7371261a"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "TS4 | Actorio",
+      "players": [
+        {
+          "id": 4215987,
+          "tag": "Actorio",
+          "slug": "user/59b714a0"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "TS4 | austen",
+      "players": [
+        {
+          "id": 3774499,
+          "tag": "austen",
+          "slug": "user/01ca9985"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Shing",
+      "players": [
+        {
+          "id": 158111,
+          "tag": "Shing",
+          "slug": "user/dcdb0ca9"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Multi",
+      "players": [
+        {
+          "id": 5188043,
+          "tag": "Multi",
+          "slug": "user/4ba29a6f"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Sharpedo43",
+      "players": [
+        {
+          "id": 24025,
+          "tag": "Sharpedo43",
+          "slug": "user/a8719af6"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "TS4 | Orbular",
+      "players": [
+        {
+          "id": 3216222,
+          "tag": "Orbular",
+          "slug": "user/7371261a"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Stock Junction | YinYang",
+      "players": [
+        {
+          "id": 5197579,
+          "tag": "YinYang",
+          "slug": "user/70d20efd"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Darker",
+      "players": [
+        {
+          "id": 5561339,
+          "tag": "Darker",
+          "slug": "user/92f24488"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "ICWaM | zgamer2000",
+      "players": [
+        {
+          "id": 4235718,
+          "tag": "zgamer2000",
+          "slug": "user/c39ceda3"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "PRT]MGS]PB | Monkey X",
+      "players": [
+        {
+          "id": 4546768,
+          "tag": "Monkey X",
+          "slug": "user/6a731f93"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Raulsky837",
+      "players": [
+        {
+          "id": 5557387,
+          "tag": "Raulsky837",
+          "slug": null
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "107590387",
+      "wPlayers": [
+        {
+          "id": 4215987,
+          "tag": "Actorio"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3774499,
+          "tag": "austen"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "107590418",
+      "wPlayers": [
+        {
+          "id": 3774499,
+          "tag": "austen"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "107590417",
+      "wPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5188043,
+          "tag": "Multi"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107590415",
+      "wPlayers": [
+        {
+          "id": 5188043,
+          "tag": "Multi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 24025,
+          "tag": "Sharpedo43"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "107590416",
+      "wPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "107590413",
+      "wPlayers": [
+        {
+          "id": 24025,
+          "tag": "Sharpedo43"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5561339,
+          "tag": "Darker"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "107590386",
+      "wPlayers": [
+        {
+          "id": 4215987,
+          "tag": "Actorio"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3774499,
+          "tag": "austen"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107590385",
+      "wPlayers": [
+        {
+          "id": 3774499,
+          "tag": "austen"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "107590414",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5197579,
+          "tag": "YinYang"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "107590409",
+      "wPlayers": [
+        {
+          "id": 5561339,
+          "tag": "Darker"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4546768,
+          "tag": "Monkey X"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "107590383",
+      "wPlayers": [
+        {
+          "id": 3774499,
+          "tag": "austen"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5561339,
+          "tag": "Darker"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "107590412",
+      "wPlayers": [
+        {
+          "id": 5197579,
+          "tag": "YinYang"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4235718,
+          "tag": "zgamer2000"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "107590382",
+      "wPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 24025,
+          "tag": "Sharpedo43"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "107590384",
+      "wPlayers": [
+        {
+          "id": 4215987,
+          "tag": "Actorio"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5188043,
+          "tag": "Multi"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107590379",
+      "wPlayers": [
+        {
+          "id": 5561339,
+          "tag": "Darker"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5197579,
+          "tag": "YinYang"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107590411",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5557387,
+          "tag": "Raulsky837"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "107590381",
+      "wPlayers": [
+        {
+          "id": 5188043,
+          "tag": "Multi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107590380",
+      "wPlayers": [
+        {
+          "id": 4215987,
+          "tag": "Actorio"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4235718,
+          "tag": "zgamer2000"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "107590377",
+      "wPlayers": [
+        {
+          "id": 24025,
+          "tag": "Sharpedo43"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5557387,
+          "tag": "Raulsky837"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "107590373",
+      "wPlayers": [
+        {
+          "id": 4235718,
+          "tag": "zgamer2000"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4546768,
+          "tag": "Monkey X"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Kirby",
+      "lChar": "Ganondorf",
+      "wEntrant": "24645624",
+      "lEntrant": "24465421",
+      "wPlayers": [
+        {
+          "id": 3774499,
+          "tag": "austen"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4215987,
+          "tag": "Actorio"
+        }
+      ],
+      "setId": "107590387"
+    },
+    {
+      "wChar": "Ganondorf",
+      "lChar": "Kirby",
+      "wEntrant": "24465421",
+      "lEntrant": "24645624",
+      "wPlayers": [
+        {
+          "id": 4215987,
+          "tag": "Actorio"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3774499,
+          "tag": "austen"
+        }
+      ],
+      "setId": "107590387"
+    },
+    {
+      "wChar": "Ganondorf",
+      "lChar": "Kirby",
+      "wEntrant": "24465421",
+      "lEntrant": "24645624",
+      "wPlayers": [
+        {
+          "id": 4215987,
+          "tag": "Actorio"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3774499,
+          "tag": "austen"
+        }
+      ],
+      "setId": "107590387"
+    },
+    {
+      "wChar": "Ganondorf",
+      "lChar": "Kirby",
+      "wEntrant": "24465421",
+      "lEntrant": "24645624",
+      "wPlayers": [
+        {
+          "id": 4215987,
+          "tag": "Actorio"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3774499,
+          "tag": "austen"
+        }
+      ],
+      "setId": "107590387"
+    },
+    {
+      "wChar": "Shulk",
+      "lChar": "Kirby",
+      "wEntrant": "24660991",
+      "lEntrant": "24645624",
+      "wPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3774499,
+          "tag": "austen"
+        }
+      ],
+      "setId": "107590418"
+    },
+    {
+      "wChar": "Kirby",
+      "lChar": "Toon Link",
+      "wEntrant": "24645624",
+      "lEntrant": "24660991",
+      "wPlayers": [
+        {
+          "id": 3774499,
+          "tag": "austen"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "setId": "107590418"
+    },
+    {
+      "wChar": "Lucario",
+      "lChar": "Kirby",
+      "wEntrant": "24660991",
+      "lEntrant": "24645624",
+      "wPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3774499,
+          "tag": "austen"
+        }
+      ],
+      "setId": "107590418"
+    },
+    {
+      "wChar": "Kirby",
+      "lChar": "Kirby",
+      "wEntrant": "24645624",
+      "lEntrant": "24660991",
+      "wPlayers": [
+        {
+          "id": 3774499,
+          "tag": "austen"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "setId": "107590418"
+    },
+    {
+      "wChar": "Kirby",
+      "lChar": "Sonic",
+      "wEntrant": "24645624",
+      "lEntrant": "24660991",
+      "wPlayers": [
+        {
+          "id": 3774499,
+          "tag": "austen"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "setId": "107590418"
+    },
+    {
+      "wChar": "Luigi",
+      "lChar": "Charizard",
+      "wEntrant": "24660991",
+      "lEntrant": "24480709",
+      "wPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5188043,
+          "tag": "Multi"
+        }
+      ],
+      "setId": "107590417"
+    },
+    {
+      "wChar": "Bowser",
+      "lChar": "Charizard",
+      "wEntrant": "24660991",
+      "lEntrant": "24480709",
+      "wPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5188043,
+          "tag": "Multi"
+        }
+      ],
+      "setId": "107590417"
+    },
+    {
+      "wChar": "Charizard",
+      "lChar": "Charizard",
+      "wEntrant": "24660991",
+      "lEntrant": "24480709",
+      "wPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5188043,
+          "tag": "Multi"
+        }
+      ],
+      "setId": "107590417"
+    },
+    {
+      "wChar": "Charizard",
+      "lChar": "Palutena",
+      "wEntrant": "24480709",
+      "lEntrant": "24666261",
+      "wPlayers": [
+        {
+          "id": 5188043,
+          "tag": "Multi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 24025,
+          "tag": "Sharpedo43"
+        }
+      ],
+      "setId": "107590415"
+    },
+    {
+      "wChar": "Palutena",
+      "lChar": "Charizard",
+      "wEntrant": "24666261",
+      "lEntrant": "24480709",
+      "wPlayers": [
+        {
+          "id": 24025,
+          "tag": "Sharpedo43"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5188043,
+          "tag": "Multi"
+        }
+      ],
+      "setId": "107590415"
+    },
+    {
+      "wChar": "Palutena",
+      "lChar": "Charizard",
+      "wEntrant": "24666261",
+      "lEntrant": "24480709",
+      "wPlayers": [
+        {
+          "id": 24025,
+          "tag": "Sharpedo43"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5188043,
+          "tag": "Multi"
+        }
+      ],
+      "setId": "107590415"
+    },
+    {
+      "wChar": "Charizard",
+      "lChar": "Palutena",
+      "wEntrant": "24480709",
+      "lEntrant": "24666261",
+      "wPlayers": [
+        {
+          "id": 5188043,
+          "tag": "Multi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 24025,
+          "tag": "Sharpedo43"
+        }
+      ],
+      "setId": "107590415"
+    },
+    {
+      "wChar": "Charizard",
+      "lChar": "Palutena",
+      "wEntrant": "24480709",
+      "lEntrant": "24666261",
+      "wPlayers": [
+        {
+          "id": 5188043,
+          "tag": "Multi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 24025,
+          "tag": "Sharpedo43"
+        }
+      ],
+      "setId": "107590415"
+    },
+    {
+      "wChar": "Marth",
+      "lChar": "Bowser Jr.",
+      "wEntrant": "24660991",
+      "lEntrant": "24108512",
+      "wPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "setId": "107590416"
+    },
+    {
+      "wChar": "Bowser Jr.",
+      "lChar": "Little Mac",
+      "wEntrant": "24108512",
+      "lEntrant": "24660991",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "setId": "107590416"
+    },
+    {
+      "wChar": "Bowser Jr.",
+      "lChar": "Fox",
+      "wEntrant": "24108512",
+      "lEntrant": "24660991",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "setId": "107590416"
+    },
+    {
+      "wChar": "Lucina",
+      "lChar": "Bowser Jr.",
+      "wEntrant": "24660991",
+      "lEntrant": "24108512",
+      "wPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "setId": "107590416"
+    },
+    {
+      "wChar": "Fox",
+      "lChar": "Bowser Jr.",
+      "wEntrant": "24660991",
+      "lEntrant": "24108512",
+      "wPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "setId": "107590416"
+    },
+    {
+      "wChar": "Lucina",
+      "lChar": "Palutena",
+      "wEntrant": "24648080",
+      "lEntrant": "24666261",
+      "wPlayers": [
+        {
+          "id": 5561339,
+          "tag": "Darker"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 24025,
+          "tag": "Sharpedo43"
+        }
+      ],
+      "setId": "107590413"
+    },
+    {
+      "wChar": "Palutena",
+      "lChar": "Lucina",
+      "wEntrant": "24666261",
+      "lEntrant": "24648080",
+      "wPlayers": [
+        {
+          "id": 24025,
+          "tag": "Sharpedo43"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5561339,
+          "tag": "Darker"
+        }
+      ],
+      "setId": "107590413"
+    },
+    {
+      "wChar": "Palutena",
+      "lChar": "Lucina",
+      "wEntrant": "24666261",
+      "lEntrant": "24648080",
+      "wPlayers": [
+        {
+          "id": 24025,
+          "tag": "Sharpedo43"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5561339,
+          "tag": "Darker"
+        }
+      ],
+      "setId": "107590413"
+    },
+    {
+      "wChar": "Palutena",
+      "lChar": "Lucina",
+      "wEntrant": "24666261",
+      "lEntrant": "24648080",
+      "wPlayers": [
+        {
+          "id": 24025,
+          "tag": "Sharpedo43"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5561339,
+          "tag": "Darker"
+        }
+      ],
+      "setId": "107590413"
+    },
+    {
+      "wChar": "Ganondorf",
+      "lChar": "Kirby",
+      "wEntrant": "24465421",
+      "lEntrant": "24645624",
+      "wPlayers": [
+        {
+          "id": 4215987,
+          "tag": "Actorio"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3774499,
+          "tag": "austen"
+        }
+      ],
+      "setId": "107590386"
+    },
+    {
+      "wChar": "Ganondorf",
+      "lChar": "Kirby",
+      "wEntrant": "24465421",
+      "lEntrant": "24645624",
+      "wPlayers": [
+        {
+          "id": 4215987,
+          "tag": "Actorio"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3774499,
+          "tag": "austen"
+        }
+      ],
+      "setId": "107590386"
+    },
+    {
+      "wChar": "Ganondorf",
+      "lChar": "Kirby",
+      "wEntrant": "24465421",
+      "lEntrant": "24645624",
+      "wPlayers": [
+        {
+          "id": 4215987,
+          "tag": "Actorio"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3774499,
+          "tag": "austen"
+        }
+      ],
+      "setId": "107590386"
+    },
+    {
+      "wChar": "Kirby",
+      "lChar": "Luigi",
+      "wEntrant": "24645624",
+      "lEntrant": "24660991",
+      "wPlayers": [
+        {
+          "id": 3774499,
+          "tag": "austen"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "setId": "107590385"
+    },
+    {
+      "wChar": "Kirby",
+      "lChar": "Dr. Mario",
+      "wEntrant": "24645624",
+      "lEntrant": "24660991",
+      "wPlayers": [
+        {
+          "id": 3774499,
+          "tag": "austen"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "setId": "107590385"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Kirby",
+      "wEntrant": "24660991",
+      "lEntrant": "24645624",
+      "wPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3774499,
+          "tag": "austen"
+        }
+      ],
+      "setId": "107590385"
+    },
+    {
+      "wChar": "Kirby",
+      "lChar": "Lucario",
+      "wEntrant": "24645624",
+      "lEntrant": "24660991",
+      "wPlayers": [
+        {
+          "id": 3774499,
+          "tag": "austen"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "setId": "107590385"
+    },
+    {
+      "wChar": "Ganondorf",
+      "lChar": "Bowser Jr.",
+      "wEntrant": "24344306",
+      "lEntrant": "24108512",
+      "wPlayers": [
+        {
+          "id": 5197579,
+          "tag": "YinYang"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "setId": "107590414"
+    },
+    {
+      "wChar": "Bowser Jr.",
+      "lChar": "Ganondorf",
+      "wEntrant": "24108512",
+      "lEntrant": "24344306",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5197579,
+          "tag": "YinYang"
+        }
+      ],
+      "setId": "107590414"
+    },
+    {
+      "wChar": "Ganondorf",
+      "lChar": "Bowser Jr.",
+      "wEntrant": "24344306",
+      "lEntrant": "24108512",
+      "wPlayers": [
+        {
+          "id": 5197579,
+          "tag": "YinYang"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "setId": "107590414"
+    },
+    {
+      "wChar": "Bowser Jr.",
+      "lChar": "Ganondorf",
+      "wEntrant": "24108512",
+      "lEntrant": "24344306",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5197579,
+          "tag": "YinYang"
+        }
+      ],
+      "setId": "107590414"
+    },
+    {
+      "wChar": "Bowser Jr.",
+      "lChar": "Ganondorf",
+      "wEntrant": "24108512",
+      "lEntrant": "24344306",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5197579,
+          "tag": "YinYang"
+        }
+      ],
+      "setId": "107590414"
+    },
+    {
+      "wChar": "Lucina",
+      "lChar": "Palutena",
+      "wEntrant": "24648080",
+      "lEntrant": "24645624",
+      "wPlayers": [
+        {
+          "id": 5561339,
+          "tag": "Darker"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3774499,
+          "tag": "austen"
+        }
+      ],
+      "setId": "107590383"
+    },
+    {
+      "wChar": "Kirby",
+      "lChar": "Lucina",
+      "wEntrant": "24645624",
+      "lEntrant": "24648080",
+      "wPlayers": [
+        {
+          "id": 3774499,
+          "tag": "austen"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5561339,
+          "tag": "Darker"
+        }
+      ],
+      "setId": "107590383"
+    },
+    {
+      "wChar": "Kirby",
+      "lChar": "Lucina",
+      "wEntrant": "24645624",
+      "lEntrant": "24648080",
+      "wPlayers": [
+        {
+          "id": 3774499,
+          "tag": "austen"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5561339,
+          "tag": "Darker"
+        }
+      ],
+      "setId": "107590383"
+    },
+    {
+      "wChar": "Kirby",
+      "lChar": "Lucina",
+      "wEntrant": "24645624",
+      "lEntrant": "24648080",
+      "wPlayers": [
+        {
+          "id": 3774499,
+          "tag": "austen"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5561339,
+          "tag": "Darker"
+        }
+      ],
+      "setId": "107590383"
+    },
+    {
+      "wChar": "Link",
+      "lChar": "Palutena",
+      "wEntrant": "24660991",
+      "lEntrant": "24666261",
+      "wPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 24025,
+          "tag": "Sharpedo43"
+        }
+      ],
+      "setId": "107590382"
+    },
+    {
+      "wChar": "Palutena",
+      "lChar": "Luigi",
+      "wEntrant": "24666261",
+      "lEntrant": "24660991",
+      "wPlayers": [
+        {
+          "id": 24025,
+          "tag": "Sharpedo43"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "setId": "107590382"
+    },
+    {
+      "wChar": "Captain Falcon",
+      "lChar": "Palutena",
+      "wEntrant": "24660991",
+      "lEntrant": "24666261",
+      "wPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 24025,
+          "tag": "Sharpedo43"
+        }
+      ],
+      "setId": "107590382"
+    },
+    {
+      "wChar": "Ganondorf",
+      "lChar": "Palutena",
+      "wEntrant": "24660991",
+      "lEntrant": "24666261",
+      "wPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 24025,
+          "tag": "Sharpedo43"
+        }
+      ],
+      "setId": "107590382"
+    },
+    {
+      "wChar": "Villager",
+      "lChar": "Charizard",
+      "wEntrant": "24465421",
+      "lEntrant": "24480709",
+      "wPlayers": [
+        {
+          "id": 4215987,
+          "tag": "Actorio"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5188043,
+          "tag": "Multi"
+        }
+      ],
+      "setId": "107590384"
+    },
+    {
+      "wChar": "Villager",
+      "lChar": "Charizard",
+      "wEntrant": "24465421",
+      "lEntrant": "24480709",
+      "wPlayers": [
+        {
+          "id": 4215987,
+          "tag": "Actorio"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5188043,
+          "tag": "Multi"
+        }
+      ],
+      "setId": "107590384"
+    },
+    {
+      "wChar": "Villager",
+      "lChar": "Charizard",
+      "wEntrant": "24465421",
+      "lEntrant": "24480709",
+      "wPlayers": [
+        {
+          "id": 4215987,
+          "tag": "Actorio"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5188043,
+          "tag": "Multi"
+        }
+      ],
+      "setId": "107590384"
+    },
+    {
+      "wChar": "Lucina",
+      "lChar": "Ganondorf",
+      "wEntrant": "24648080",
+      "lEntrant": "24344306",
+      "wPlayers": [
+        {
+          "id": 5561339,
+          "tag": "Darker"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5197579,
+          "tag": "YinYang"
+        }
+      ],
+      "setId": "107590379"
+    },
+    {
+      "wChar": "Lucina",
+      "lChar": "Ganondorf",
+      "wEntrant": "24648080",
+      "lEntrant": "24344306",
+      "wPlayers": [
+        {
+          "id": 5561339,
+          "tag": "Darker"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5197579,
+          "tag": "YinYang"
+        }
+      ],
+      "setId": "107590379"
+    },
+    {
+      "wChar": "Lucina",
+      "lChar": "Ganondorf",
+      "wEntrant": "24648080",
+      "lEntrant": "24344306",
+      "wPlayers": [
+        {
+          "id": 5561339,
+          "tag": "Darker"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5197579,
+          "tag": "YinYang"
+        }
+      ],
+      "setId": "107590379"
+    },
+    {
+      "wChar": "Charizard",
+      "lChar": "Bowser Jr.",
+      "wEntrant": "24480709",
+      "lEntrant": "24108512",
+      "wPlayers": [
+        {
+          "id": 5188043,
+          "tag": "Multi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "setId": "107590381"
+    },
+    {
+      "wChar": "Charizard",
+      "lChar": "Bowser Jr.",
+      "wEntrant": "24480709",
+      "lEntrant": "24108512",
+      "wPlayers": [
+        {
+          "id": 5188043,
+          "tag": "Multi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "setId": "107590381"
+    },
+    {
+      "wChar": "Charizard",
+      "lChar": "Bowser Jr.",
+      "wEntrant": "24480709",
+      "lEntrant": "24108512",
+      "wPlayers": [
+        {
+          "id": 5188043,
+          "tag": "Multi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "setId": "107590381"
+    }
+  ],
+  "complete": true,
+  "fetchedAt": 1796900650787,
+  "source": "start.gg"
+}

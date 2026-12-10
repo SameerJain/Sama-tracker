@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1700792,
+    "name": "Wii U Singles",
+    "slug": "tournament/it-s-fourbin-time-1-3ds-wii-u-singles/event/wii-u-singles",
+    "numEntrants": 19,
+    "videogame": {
+      "id": 3,
+      "displayName": "Super Smash Bros. for Wii U"
+    }
+  },
+  {
+    "id": 1700791,
+    "name": "3DS Singles",
+    "slug": "tournament/it-s-fourbin-time-1-3ds-wii-u-singles/event/3ds-singles",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 29,
+      "displayName": "Super Smash Bros. for 3DS"
+    }
+  }
+]

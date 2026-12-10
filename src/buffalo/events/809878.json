@@ -1,0 +1,60 @@
+{
+  "tournament": {
+    "id": 493807,
+    "isOnline": false
+  },
+  "event": {
+    "id": 809878,
+    "name": "Side Event",
+    "videogame": {
+      "id": null
+    }
+  },
+  "entrants": [
+    {
+      "name": "Smelvin",
+      "players": [
+        {
+          "id": 2994432,
+          "tag": "Smelvin",
+          "slug": "user/808d0794"
+        }
+      ]
+    },
+    {
+      "name": "MysticArts",
+      "players": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts",
+          "slug": "user/b77c4dd1"
+        }
+      ]
+    },
+    {
+      "name": "A-Unit",
+      "players": [
+        {
+          "id": 3079669,
+          "tag": "A-Unit",
+          "slug": "user/530122ce"
+        }
+      ]
+    },
+    {
+      "name": "DJOheb",
+      "players": [
+        {
+          "id": 2266420,
+          "tag": "DJOheb",
+          "slug": "user/065fc9da"
+        }
+      ]
+    }
+  ],
+  "standings": [],
+  "sets": [],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

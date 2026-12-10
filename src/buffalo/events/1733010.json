@@ -1,0 +1,632 @@
+{
+  "tournament": {
+    "id": 964058,
+    "name": "Buffalo Weekly 10/17/2026",
+    "slug": "tournament/buffalo-weekly-10-17-2026",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 16,
+    "startAt": 1792270800,
+    "endAt": 1792290600,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1733010,
+    "name": "Street Fighter 6",
+    "slug": "tournament/buffalo-weekly-10-17-2026/event/street-fighter-6",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  },
+  "entrants": [
+    {
+      "name": "FrogLodge",
+      "players": [
+        {
+          "id": 5485236,
+          "tag": "FrogLodge",
+          "slug": "user/e30e29d4"
+        }
+      ]
+    },
+    {
+      "name": "Station",
+      "players": [
+        {
+          "id": 154526,
+          "tag": "Station",
+          "slug": "user/58482d8f"
+        }
+      ]
+    },
+    {
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "name": "kualtek",
+      "players": [
+        {
+          "id": 421074,
+          "tag": "kualtek",
+          "slug": "user/ccf7a9a8"
+        }
+      ]
+    },
+    {
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    },
+    {
+      "name": "Saul Bueno",
+      "players": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno",
+          "slug": "user/9b4c8f5c"
+        }
+      ]
+    },
+    {
+      "name": "Akuma",
+      "players": [
+        {
+          "id": 5632040,
+          "tag": "Akuma",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Twentysix",
+      "players": [
+        {
+          "id": 2310894,
+          "tag": "Twentysix",
+          "slug": "user/ed62964f"
+        }
+      ]
+    },
+    {
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "name": "Kellen",
+      "players": [
+        {
+          "id": 4408,
+          "tag": "Kellen",
+          "slug": "user/b3bf2140"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | ATKofOpportunity",
+      "players": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity",
+          "slug": "user/17d4400c"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Station",
+      "players": [
+        {
+          "id": 154526,
+          "tag": "Station",
+          "slug": "user/58482d8f"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Saul Bueno",
+      "players": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno",
+          "slug": "user/9b4c8f5c"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Kellen",
+      "players": [
+        {
+          "id": 4408,
+          "tag": "Kellen",
+          "slug": "user/b3bf2140"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Twentysix",
+      "players": [
+        {
+          "id": 2310894,
+          "tag": "Twentysix",
+          "slug": "user/ed62964f"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "FrogLodge",
+      "players": [
+        {
+          "id": 5485236,
+          "tag": "FrogLodge",
+          "slug": "user/e30e29d4"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Akuma",
+      "players": [
+        {
+          "id": 5632040,
+          "tag": "Akuma",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "kualtek",
+      "players": [
+        {
+          "id": 421074,
+          "tag": "kualtek",
+          "slug": "user/ccf7a9a8"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | ATKofOpportunity",
+      "players": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity",
+          "slug": "user/17d4400c"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "109070095",
+      "wPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "109070110",
+      "wPlayers": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4408,
+          "tag": "Kellen"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109070109",
+      "wPlayers": [
+        {
+          "id": 4408,
+          "tag": "Kellen"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2310894,
+          "tag": "Twentysix"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109070094",
+      "wPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "109070107",
+      "wPlayers": [
+        {
+          "id": 2310894,
+          "tag": "Twentysix"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "109070108",
+      "wPlayers": [
+        {
+          "id": 4408,
+          "tag": "Kellen"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "109070105",
+      "wPlayers": [
+        {
+          "id": 2310894,
+          "tag": "Twentysix"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5485236,
+          "tag": "FrogLodge"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109070092",
+      "wPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109070093",
+      "wPlayers": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "109064849",
+      "wPlayers": [
+        {
+          "id": 5485236,
+          "tag": "FrogLodge"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109070106",
+      "wPlayers": [
+        {
+          "id": 4408,
+          "tag": "Kellen"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109064817",
+      "wPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5485236,
+          "tag": "FrogLodge"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109064848",
+      "wPlayers": [
+        {
+          "id": 2310894,
+          "tag": "Twentysix"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 421074,
+          "tag": "kualtek"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109064819",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4408,
+          "tag": "Kellen"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "109064846",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5632040,
+          "tag": "Akuma"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109064818",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2310894,
+          "tag": "Twentysix"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "109064820",
+      "wPlayers": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109064810",
+      "wPlayers": [
+        {
+          "id": 5485236,
+          "tag": "FrogLodge"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5632040,
+          "tag": "Akuma"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109064816",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109064814",
+      "wPlayers": [
+        {
+          "id": 4408,
+          "tag": "Kellen"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 421074,
+          "tag": "kualtek"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1796901649646,
+  "source": "start.gg"
+}

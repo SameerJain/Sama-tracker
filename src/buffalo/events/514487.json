@@ -1,0 +1,1800 @@
+{
+  "tournament": {
+    "id": 241611,
+    "name": "UB Esports Online Smash Week 1 Fall 2020",
+    "slug": "tournament/ub-esports-online-smash-week-1-fall-2020",
+    "startAt": 1599089400,
+    "isOnline": false
+  },
+  "event": {
+    "id": 514487,
+    "name": "Ultimate Singles",
+    "slug": "tournament/ub-esports-online-smash-week-1-fall-2020/event/ultimate-singles",
+    "numEntrants": 13,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "LoopZoop",
+      "players": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop",
+          "slug": "user/a15db8b5"
+        }
+      ]
+    },
+    {
+      "name": "LTW | Game for Thought",
+      "players": [
+        {
+          "id": 1424299,
+          "tag": "Galeboss",
+          "slug": "user/80c22abc"
+        }
+      ]
+    },
+    {
+      "name": "TP",
+      "players": [
+        {
+          "id": 1512891,
+          "tag": "TP",
+          "slug": "user/2b7ea748"
+        }
+      ]
+    },
+    {
+      "name": "rats | Dionysian",
+      "players": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian",
+          "slug": "user/bd0b5e7b"
+        }
+      ]
+    },
+    {
+      "name": "Dragon",
+      "players": [
+        {
+          "id": 1428030,
+          "tag": "Dragon",
+          "slug": "user/42ccb972"
+        }
+      ]
+    },
+    {
+      "name": "HaleHollow",
+      "players": [
+        {
+          "id": 1851885,
+          "tag": "HaleHollow",
+          "slug": "user/a9740493"
+        }
+      ]
+    },
+    {
+      "name": "Connor",
+      "players": [
+        {
+          "id": 2003294,
+          "tag": "Connor",
+          "slug": "user/650ec77a"
+        }
+      ]
+    },
+    {
+      "name": "16bit",
+      "players": [
+        {
+          "id": 391675,
+          "tag": "16bit",
+          "slug": "user/4f4bea49"
+        }
+      ]
+    },
+    {
+      "name": "Mortal",
+      "players": [
+        {
+          "id": 1421261,
+          "tag": "Mortal",
+          "slug": "user/09d326bb"
+        }
+      ]
+    },
+    {
+      "name": "BONK | Spoopetor",
+      "players": [
+        {
+          "id": 1760419,
+          "tag": "Spoopetor",
+          "slug": "user/fe4b9612"
+        }
+      ]
+    },
+    {
+      "name": "Quagmillz",
+      "players": [
+        {
+          "id": 1801496,
+          "tag": "Quagmillz",
+          "slug": "user/589b972a"
+        }
+      ]
+    },
+    {
+      "name": "Zeyb",
+      "players": [
+        {
+          "id": 2003191,
+          "tag": "Zeyb",
+          "slug": "user/295ec939"
+        }
+      ]
+    },
+    {
+      "name": "KingKirb64",
+      "players": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64",
+          "slug": "user/023cc333"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "LTW | Game for Thought",
+      "players": [
+        {
+          "id": 1424299,
+          "tag": "Galeboss",
+          "slug": "user/80c22abc"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "TP",
+      "players": [
+        {
+          "id": 1512891,
+          "tag": "TP",
+          "slug": "user/2b7ea748"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "LoopZoop",
+      "players": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop",
+          "slug": "user/a15db8b5"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "HaleHollow",
+      "players": [
+        {
+          "id": 1851885,
+          "tag": "HaleHollow",
+          "slug": "user/a9740493"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "BONK | Spoopetor",
+      "players": [
+        {
+          "id": 1760419,
+          "tag": "Spoopetor",
+          "slug": "user/fe4b9612"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "rats | Dionysian",
+      "players": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian",
+          "slug": "user/bd0b5e7b"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Dragon",
+      "players": [
+        {
+          "id": 1428030,
+          "tag": "Dragon",
+          "slug": "user/42ccb972"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Connor",
+      "players": [
+        {
+          "id": 2003294,
+          "tag": "Connor",
+          "slug": "user/650ec77a"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "31895002",
+      "wPlayers": [
+        {
+          "id": 1424299,
+          "tag": "Galeboss"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "31895033",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "31895032",
+      "wPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1851885,
+          "tag": "HaleHollow"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "31895031",
+      "wPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "31895001",
+      "wPlayers": [
+        {
+          "id": 1424299,
+          "tag": "Galeboss"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "31895029",
+      "wPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2003294,
+          "tag": "Connor"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "31895030",
+      "wPlayers": [
+        {
+          "id": 1851885,
+          "tag": "HaleHollow"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1760419,
+          "tag": "Spoopetor"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "31895028",
+      "wPlayers": [
+        {
+          "id": 1760419,
+          "tag": "Spoopetor"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1428030,
+          "tag": "Dragon"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "31894999",
+      "wPlayers": [
+        {
+          "id": 1424299,
+          "tag": "Galeboss"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1851885,
+          "tag": "HaleHollow"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "31895026",
+      "wPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1421261,
+          "tag": "Mortal"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "31895000",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "31895025",
+      "wPlayers": [
+        {
+          "id": 1760419,
+          "tag": "Spoopetor"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1801496,
+          "tag": "Quagmillz"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "31895024",
+      "wPlayers": [
+        {
+          "id": 1428030,
+          "tag": "Dragon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 391675,
+          "tag": "16bit"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "31894996",
+      "wPlayers": [
+        {
+          "id": 1424299,
+          "tag": "Galeboss"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "31895021",
+      "wPlayers": [
+        {
+          "id": 1801496,
+          "tag": "Quagmillz"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2003191,
+          "tag": "Zeyb"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "31894998",
+      "wPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1428030,
+          "tag": "Dragon"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "31894997",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1760419,
+          "tag": "Spoopetor"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "31895027",
+      "wPlayers": [
+        {
+          "id": 2003294,
+          "tag": "Connor"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "31894995",
+      "wPlayers": [
+        {
+          "id": 1851885,
+          "tag": "HaleHollow"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "31894990",
+      "wPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2003191,
+          "tag": "Zeyb"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "31894994",
+      "wPlayers": [
+        {
+          "id": 1428030,
+          "tag": "Dragon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2003294,
+          "tag": "Connor"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "31894988",
+      "wPlayers": [
+        {
+          "id": 1851885,
+          "tag": "HaleHollow"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 391675,
+          "tag": "16bit"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "31894989",
+      "wPlayers": [
+        {
+          "id": 1424299,
+          "tag": "Galeboss"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1801496,
+          "tag": "Quagmillz"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "31894992",
+      "wPlayers": [
+        {
+          "id": 1760419,
+          "tag": "Spoopetor"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1421261,
+          "tag": "Mortal"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Snake",
+      "lChar": "Wario",
+      "wEntrant": "5974567",
+      "lEntrant": "5966870",
+      "wPlayers": [
+        {
+          "id": 1424299,
+          "tag": "Galeboss"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "31895002"
+    },
+    {
+      "wChar": "Snake",
+      "lChar": "Mario",
+      "wEntrant": "5974567",
+      "lEntrant": "5966870",
+      "wPlayers": [
+        {
+          "id": 1424299,
+          "tag": "Galeboss"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "31895002"
+    },
+    {
+      "wChar": "Snake",
+      "lChar": "Captain Falcon",
+      "wEntrant": "5974567",
+      "lEntrant": "5966870",
+      "wPlayers": [
+        {
+          "id": 1424299,
+          "tag": "Galeboss"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "31895002"
+    },
+    {
+      "wChar": "Mario",
+      "lChar": "Falco",
+      "wEntrant": "5966870",
+      "lEntrant": "5974895",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "setId": "31895033"
+    },
+    {
+      "wChar": "Falco",
+      "lChar": "Mario",
+      "wEntrant": "5974895",
+      "lEntrant": "5966870",
+      "wPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "31895033"
+    },
+    {
+      "wChar": "Falco",
+      "lChar": "Captain Falcon",
+      "wEntrant": "5974895",
+      "lEntrant": "5966870",
+      "wPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "31895033"
+    },
+    {
+      "wChar": "Wario",
+      "lChar": "Falco",
+      "wEntrant": "5966870",
+      "lEntrant": "5974895",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "setId": "31895033"
+    },
+    {
+      "wChar": "Wario",
+      "lChar": "Falco",
+      "wEntrant": "5966870",
+      "lEntrant": "5974895",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "setId": "31895033"
+    },
+    {
+      "wChar": "Falco",
+      "lChar": "Mr. Game & Watch",
+      "wEntrant": "5974895",
+      "lEntrant": "5972776",
+      "wPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1851885,
+          "tag": "HaleHollow"
+        }
+      ],
+      "setId": "31895032"
+    },
+    {
+      "wChar": "Mr. Game & Watch",
+      "lChar": "R.O.B.",
+      "wEntrant": "5972776",
+      "lEntrant": "5974895",
+      "wPlayers": [
+        {
+          "id": 1851885,
+          "tag": "HaleHollow"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "setId": "31895032"
+    },
+    {
+      "wChar": "Zero Suit Samus",
+      "lChar": "Mr. Game & Watch",
+      "wEntrant": "5974895",
+      "lEntrant": "5972776",
+      "wPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1851885,
+          "tag": "HaleHollow"
+        }
+      ],
+      "setId": "31895032"
+    },
+    {
+      "wChar": "Zero Suit Samus",
+      "lChar": "Wolf",
+      "wEntrant": "5974895",
+      "lEntrant": "5972776",
+      "wPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1851885,
+          "tag": "HaleHollow"
+        }
+      ],
+      "setId": "31895032"
+    },
+    {
+      "wChar": "Falco",
+      "lChar": "Ice Climbers",
+      "wEntrant": "5974895",
+      "lEntrant": "5974108",
+      "wPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "setId": "31895031"
+    },
+    {
+      "wChar": "Pikachu",
+      "lChar": "Zero Suit Samus",
+      "wEntrant": "5974108",
+      "lEntrant": "5974895",
+      "wPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "setId": "31895031"
+    },
+    {
+      "wChar": "Falco",
+      "lChar": "Pikachu",
+      "wEntrant": "5974895",
+      "lEntrant": "5974108",
+      "wPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "setId": "31895031"
+    },
+    {
+      "wChar": "Snake",
+      "lChar": "Wario",
+      "wEntrant": "5974567",
+      "lEntrant": "5966870",
+      "wPlayers": [
+        {
+          "id": 1424299,
+          "tag": "Galeboss"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "31895001"
+    },
+    {
+      "wChar": "Mario",
+      "lChar": "Snake",
+      "wEntrant": "5966870",
+      "lEntrant": "5974567",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1424299,
+          "tag": "Galeboss"
+        }
+      ],
+      "setId": "31895001"
+    },
+    {
+      "wChar": "Mario",
+      "lChar": "Snake",
+      "wEntrant": "5966870",
+      "lEntrant": "5974567",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1424299,
+          "tag": "Galeboss"
+        }
+      ],
+      "setId": "31895001"
+    },
+    {
+      "wChar": "Snake",
+      "lChar": "Mario",
+      "wEntrant": "5974567",
+      "lEntrant": "5966870",
+      "wPlayers": [
+        {
+          "id": 1424299,
+          "tag": "Galeboss"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "31895001"
+    },
+    {
+      "wChar": "Snake",
+      "lChar": "Mario",
+      "wEntrant": "5974567",
+      "lEntrant": "5966870",
+      "wPlayers": [
+        {
+          "id": 1424299,
+          "tag": "Galeboss"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "31895001"
+    },
+    {
+      "wChar": "Diddy Kong",
+      "lChar": "Ness",
+      "wEntrant": "5974108",
+      "lEntrant": "5972065",
+      "wPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2003294,
+          "tag": "Connor"
+        }
+      ],
+      "setId": "31895029"
+    },
+    {
+      "wChar": "Ice Climbers",
+      "lChar": "Ness",
+      "wEntrant": "5974108",
+      "lEntrant": "5972065",
+      "wPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2003294,
+          "tag": "Connor"
+        }
+      ],
+      "setId": "31895029"
+    },
+    {
+      "wChar": "Mr. Game & Watch",
+      "lChar": "Byleth",
+      "wEntrant": "5972776",
+      "lEntrant": "5947432",
+      "wPlayers": [
+        {
+          "id": 1851885,
+          "tag": "HaleHollow"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1760419,
+          "tag": "Spoopetor"
+        }
+      ],
+      "setId": "31895030"
+    },
+    {
+      "wChar": "Mr. Game & Watch",
+      "lChar": "Ness",
+      "wEntrant": "5972776",
+      "lEntrant": "5947432",
+      "wPlayers": [
+        {
+          "id": 1851885,
+          "tag": "HaleHollow"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1760419,
+          "tag": "Spoopetor"
+        }
+      ],
+      "setId": "31895030"
+    },
+    {
+      "wChar": "Pokemon Trainer",
+      "lChar": "Byleth",
+      "wEntrant": "5974028",
+      "lEntrant": "5947432",
+      "wPlayers": [
+        {
+          "id": 1428030,
+          "tag": "Dragon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1760419,
+          "tag": "Spoopetor"
+        }
+      ],
+      "setId": "31895028"
+    },
+    {
+      "wChar": "Ness",
+      "lChar": "Pokemon Trainer",
+      "wEntrant": "5947432",
+      "lEntrant": "5974028",
+      "wPlayers": [
+        {
+          "id": 1760419,
+          "tag": "Spoopetor"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1428030,
+          "tag": "Dragon"
+        }
+      ],
+      "setId": "31895028"
+    },
+    {
+      "wChar": "Ness",
+      "lChar": "Pokemon Trainer",
+      "wEntrant": "5947432",
+      "lEntrant": "5974028",
+      "wPlayers": [
+        {
+          "id": 1760419,
+          "tag": "Spoopetor"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1428030,
+          "tag": "Dragon"
+        }
+      ],
+      "setId": "31895028"
+    },
+    {
+      "wChar": "Zero Suit Samus",
+      "lChar": "Mr. Game & Watch",
+      "wEntrant": "5974567",
+      "lEntrant": "5972776",
+      "wPlayers": [
+        {
+          "id": 1424299,
+          "tag": "Galeboss"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1851885,
+          "tag": "HaleHollow"
+        }
+      ],
+      "setId": "31894999"
+    },
+    {
+      "wChar": "Zero Suit Samus",
+      "lChar": "Mr. Game & Watch",
+      "wEntrant": "5974567",
+      "lEntrant": "5972776",
+      "wPlayers": [
+        {
+          "id": 1424299,
+          "tag": "Galeboss"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1851885,
+          "tag": "HaleHollow"
+        }
+      ],
+      "setId": "31894999"
+    },
+    {
+      "wChar": "Snake",
+      "lChar": "Mr. Game & Watch",
+      "wEntrant": "5974567",
+      "lEntrant": "5972776",
+      "wPlayers": [
+        {
+          "id": 1424299,
+          "tag": "Galeboss"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1851885,
+          "tag": "HaleHollow"
+        }
+      ],
+      "setId": "31894999"
+    },
+    {
+      "wChar": "Ice Climbers",
+      "lChar": "Cloud",
+      "wEntrant": "5974108",
+      "lEntrant": "5961110",
+      "wPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1421261,
+          "tag": "Mortal"
+        }
+      ],
+      "setId": "31895026"
+    },
+    {
+      "wChar": "Ice Climbers",
+      "lChar": "Cloud",
+      "wEntrant": "5974108",
+      "lEntrant": "5961110",
+      "wPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1421261,
+          "tag": "Mortal"
+        }
+      ],
+      "setId": "31895026"
+    },
+    {
+      "wChar": "Wario",
+      "lChar": "Falco",
+      "wEntrant": "5966870",
+      "lEntrant": "5974895",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "setId": "31895000"
+    },
+    {
+      "wChar": "Wario",
+      "lChar": "Marth",
+      "wEntrant": "5966870",
+      "lEntrant": "5974895",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "setId": "31895000"
+    },
+    {
+      "wChar": "Incineroar",
+      "lChar": "Zero Suit Samus",
+      "wEntrant": "5966870",
+      "lEntrant": "5974895",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "setId": "31895000"
+    },
+    {
+      "wChar": "Ness",
+      "lChar": "Link",
+      "wEntrant": "5947432",
+      "lEntrant": "5975121",
+      "wPlayers": [
+        {
+          "id": 1760419,
+          "tag": "Spoopetor"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1801496,
+          "tag": "Quagmillz"
+        }
+      ],
+      "setId": "31895025"
+    },
+    {
+      "wChar": "Byleth",
+      "lChar": "Young Link",
+      "wEntrant": "5947432",
+      "lEntrant": "5975121",
+      "wPlayers": [
+        {
+          "id": 1760419,
+          "tag": "Spoopetor"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1801496,
+          "tag": "Quagmillz"
+        }
+      ],
+      "setId": "31895025"
+    },
+    {
+      "wChar": "Pokemon Trainer",
+      "lChar": "Joker",
+      "wEntrant": "5974028",
+      "lEntrant": "5961892",
+      "wPlayers": [
+        {
+          "id": 1428030,
+          "tag": "Dragon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 391675,
+          "tag": "16bit"
+        }
+      ],
+      "setId": "31895024"
+    },
+    {
+      "wChar": "Pokemon Trainer",
+      "lChar": "Joker",
+      "wEntrant": "5974028",
+      "lEntrant": "5961892",
+      "wPlayers": [
+        {
+          "id": 1428030,
+          "tag": "Dragon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 391675,
+          "tag": "16bit"
+        }
+      ],
+      "setId": "31895024"
+    },
+    {
+      "wChar": "Shulk",
+      "lChar": "Ice Climbers",
+      "wEntrant": "5974567",
+      "lEntrant": "5974108",
+      "wPlayers": [
+        {
+          "id": 1424299,
+          "tag": "Galeboss"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "setId": "31894996"
+    },
+    {
+      "wChar": "Diddy Kong",
+      "lChar": "Shulk",
+      "wEntrant": "5974108",
+      "lEntrant": "5974567",
+      "wPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1424299,
+          "tag": "Galeboss"
+        }
+      ],
+      "setId": "31894996"
+    },
+    {
+      "wChar": "Snake",
+      "lChar": "Diddy Kong",
+      "wEntrant": "5974567",
+      "lEntrant": "5974108",
+      "wPlayers": [
+        {
+          "id": 1424299,
+          "tag": "Galeboss"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "setId": "31894996"
+    },
+    {
+      "wChar": "Ganondorf",
+      "lChar": "Link",
+      "wEntrant": "5974820",
+      "lEntrant": "5975121",
+      "wPlayers": [
+        {
+          "id": 2003191,
+          "tag": "Zeyb"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1801496,
+          "tag": "Quagmillz"
+        }
+      ],
+      "setId": "31895021"
+    },
+    {
+      "wChar": "Link",
+      "lChar": "Ganondorf",
+      "wEntrant": "5975121",
+      "lEntrant": "5974820",
+      "wPlayers": [
+        {
+          "id": 1801496,
+          "tag": "Quagmillz"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2003191,
+          "tag": "Zeyb"
+        }
+      ],
+      "setId": "31895021"
+    },
+    {
+      "wChar": "Link",
+      "lChar": "Dark Samus",
+      "wEntrant": "5975121",
+      "lEntrant": "5974820",
+      "wPlayers": [
+        {
+          "id": 1801496,
+          "tag": "Quagmillz"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2003191,
+          "tag": "Zeyb"
+        }
+      ],
+      "setId": "31895021"
+    },
+    {
+      "wChar": "Falco",
+      "lChar": "Pokemon Trainer",
+      "wEntrant": "5974895",
+      "lEntrant": "5974028",
+      "wPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1428030,
+          "tag": "Dragon"
+        }
+      ],
+      "setId": "31894998"
+    },
+    {
+      "wChar": "Lucario",
+      "lChar": "Pokemon Trainer",
+      "wEntrant": "5974895",
+      "lEntrant": "5974028",
+      "wPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1428030,
+          "tag": "Dragon"
+        }
+      ],
+      "setId": "31894998"
+    },
+    {
+      "wChar": "Wario",
+      "lChar": "Ness",
+      "wEntrant": "5966870",
+      "lEntrant": "5947432",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1760419,
+          "tag": "Spoopetor"
+        }
+      ],
+      "setId": "31894997"
+    },
+    {
+      "wChar": "Wario",
+      "lChar": "Ness",
+      "wEntrant": "5966870",
+      "lEntrant": "5947432",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1760419,
+          "tag": "Spoopetor"
+        }
+      ],
+      "setId": "31894997"
+    },
+    {
+      "wChar": "Ice Climbers",
+      "lChar": "Ganondorf",
+      "wEntrant": "5974108",
+      "lEntrant": "5974820",
+      "wPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2003191,
+          "tag": "Zeyb"
+        }
+      ],
+      "setId": "31894990"
+    },
+    {
+      "wChar": "Ice Climbers",
+      "lChar": "Ganondorf",
+      "wEntrant": "5974108",
+      "lEntrant": "5974820",
+      "wPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2003191,
+          "tag": "Zeyb"
+        }
+      ],
+      "setId": "31894990"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Ness",
+      "wEntrant": "5974028",
+      "lEntrant": "5972065",
+      "wPlayers": [
+        {
+          "id": 1428030,
+          "tag": "Dragon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2003294,
+          "tag": "Connor"
+        }
+      ],
+      "setId": "31894994"
+    },
+    {
+      "wChar": "Ike",
+      "lChar": "Ness",
+      "wEntrant": "5974028",
+      "lEntrant": "5972065",
+      "wPlayers": [
+        {
+          "id": 1428030,
+          "tag": "Dragon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2003294,
+          "tag": "Connor"
+        }
+      ],
+      "setId": "31894994"
+    },
+    {
+      "wChar": "Mr. Game & Watch",
+      "lChar": "Wolf",
+      "wEntrant": "5972776",
+      "lEntrant": "5961892",
+      "wPlayers": [
+        {
+          "id": 1851885,
+          "tag": "HaleHollow"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 391675,
+          "tag": "16bit"
+        }
+      ],
+      "setId": "31894988"
+    },
+    {
+      "wChar": "Mr. Game & Watch",
+      "lChar": "Wolf",
+      "wEntrant": "5972776",
+      "lEntrant": "5961892",
+      "wPlayers": [
+        {
+          "id": 1851885,
+          "tag": "HaleHollow"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 391675,
+          "tag": "16bit"
+        }
+      ],
+      "setId": "31894988"
+    },
+    {
+      "wChar": "Shulk",
+      "lChar": "Link",
+      "wEntrant": "5974567",
+      "lEntrant": "5975121",
+      "wPlayers": [
+        {
+          "id": 1424299,
+          "tag": "Galeboss"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1801496,
+          "tag": "Quagmillz"
+        }
+      ],
+      "setId": "31894989"
+    },
+    {
+      "wChar": "Shulk",
+      "lChar": "Link",
+      "wEntrant": "5974567",
+      "lEntrant": "5975121",
+      "wPlayers": [
+        {
+          "id": 1424299,
+          "tag": "Galeboss"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1801496,
+          "tag": "Quagmillz"
+        }
+      ],
+      "setId": "31894989"
+    },
+    {
+      "wChar": "Ness",
+      "lChar": "Cloud",
+      "wEntrant": "5947432",
+      "lEntrant": "5961110",
+      "wPlayers": [
+        {
+          "id": 1760419,
+          "tag": "Spoopetor"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1421261,
+          "tag": "Mortal"
+        }
+      ],
+      "setId": "31894992"
+    },
+    {
+      "wChar": "Byleth",
+      "lChar": "Captain Falcon",
+      "wEntrant": "5947432",
+      "lEntrant": "5961110",
+      "wPlayers": [
+        {
+          "id": 1760419,
+          "tag": "Spoopetor"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1421261,
+          "tag": "Mortal"
+        }
+      ],
+      "setId": "31894992"
+    }
+  ],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

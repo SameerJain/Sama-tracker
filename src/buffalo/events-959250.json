@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1722541,
+    "name": "UMvC3",
+    "slug": "tournament/daybreak-z-2/event/umvc3",
+    "numEntrants": 4,
+    "videogame": {
+      "id": 18,
+      "displayName": "Ultimate Marvel vs Capcom 3"
+    }
+  },
+  {
+    "id": 1722539,
+    "name": "Ultimate Singles",
+    "slug": "tournament/daybreak-z-2/event/ultimate-singles",
+    "numEntrants": 16,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

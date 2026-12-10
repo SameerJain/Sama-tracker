@@ -1,0 +1,166 @@
+{
+  "tournament": {
+    "id": 927794,
+    "name": "Orbular's Roundular Bracket Series #2 (O.R.B.S. #2) @ Fair Trade Games 2.0",
+    "slug": "tournament/orbular-s-roundular-bracket-series-2-o-r-b-s-2-fair-trade-games-2",
+    "city": "Kenmore",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "2833 Delaware Ave, Kenmore, NY 14217, USA",
+    "numAttendees": 10,
+    "startAt": 1783879200,
+    "endAt": 1783893600,
+    "isOnline": false,
+    "lat": 42.9613276,
+    "lng": -78.8694883,
+    "owner": {
+      "id": 2070166
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1658385,
+    "name": "MarioKart Wii - Free For All (Single Elimination)",
+    "slug": "tournament/orbular-s-roundular-bracket-series-2-o-r-b-s-2-fair-trade-games-2/event/mariokart-wii-free-for-all-single-elimination",
+    "numEntrants": 6,
+    "videogame": {
+      "id": 5757,
+      "displayName": "Mario Kart Wii"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Slade",
+      "players": [
+        {
+          "id": 4932747,
+          "tag": "Slade",
+          "slug": "user/f81fad5d"
+        }
+      ]
+    },
+    {
+      "name": "bappu",
+      "players": [
+        {
+          "id": 3422831,
+          "tag": "bappu",
+          "slug": "user/0b4edecd"
+        }
+      ]
+    },
+    {
+      "name": "PandaForce",
+      "players": [
+        {
+          "id": 3674958,
+          "tag": "PandaForce",
+          "slug": "user/34fd601a"
+        }
+      ]
+    },
+    {
+      "name": "MF | | Silktail",
+      "players": [
+        {
+          "id": 276378,
+          "tag": "Silktail",
+          "slug": "user/a01aface"
+        }
+      ]
+    },
+    {
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "name": "FOURTRESS | Fourbular",
+      "players": [
+        {
+          "id": 3216222,
+          "tag": "Orbular",
+          "slug": "user/7371261a"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 5,
+      "name": "FOURTRESS | Fourbular",
+      "players": [
+        {
+          "id": 3216222,
+          "tag": "Orbular",
+          "slug": "user/7371261a"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "PandaForce",
+      "players": [
+        {
+          "id": 3674958,
+          "tag": "PandaForce",
+          "slug": "user/34fd601a"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "bappu",
+      "players": [
+        {
+          "id": 3422831,
+          "tag": "bappu",
+          "slug": "user/0b4edecd"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "MF | | Silktail",
+      "players": [
+        {
+          "id": 276378,
+          "tag": "Silktail",
+          "slug": "user/a01aface"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Slade",
+      "players": [
+        {
+          "id": 4932747,
+          "tag": "Slade",
+          "slug": "user/f81fad5d"
+        }
+      ]
+    }
+  ],
+  "sets": [],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1796901649646,
+  "source": "start.gg"
+}

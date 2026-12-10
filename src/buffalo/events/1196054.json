@@ -1,0 +1,38 @@
+{
+  "tournament": {
+    "id": 699282,
+    "name": "Monday Night SmashBall @ Heart of The Game 76 ft. Ult Melee and SF6",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-76-ft-ult-1",
+    "startAt": 1724104800,
+    "city": "Buffalo",
+    "venueName": null,
+    "isOnline": false
+  },
+  "event": {
+    "id": 1196054,
+    "name": "Melee Singles",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-76-ft-ult-1/event/melee-singles",
+    "numEntrants": 1,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "TTD | WoJo",
+      "players": [
+        {
+          "id": 2976929,
+          "tag": "WoJo",
+          "slug": "user/6c707720"
+        }
+      ]
+    }
+  ],
+  "standings": [],
+  "sets": [],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/monday-night-smashball"
+}

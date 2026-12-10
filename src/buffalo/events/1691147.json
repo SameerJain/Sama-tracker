@@ -1,0 +1,653 @@
+{
+  "tournament": {
+    "id": 944349,
+    "name": "Pool Party! #2 (Squeegional Regional)",
+    "slug": "tournament/pool-party-2-squeegional-regional",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "2444 Clinton St, Buffalo, NY 14224, USA",
+    "numAttendees": 26,
+    "startAt": 1790438400,
+    "endAt": 1790467200,
+    "isOnline": false,
+    "lat": 42.8720007,
+    "lng": -78.7852515,
+    "owner": {
+      "id": 1615416
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1691147,
+    "name": "Melee Doubles",
+    "slug": "tournament/pool-party-2-squeegional-regional/event/melee-doubles",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Bubonic Plague",
+      "players": [
+        {
+          "id": 11407,
+          "tag": "Silo",
+          "slug": "user/6518ad62"
+        },
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    },
+    {
+      "name": "Rush Hour 3",
+      "players": [
+        {
+          "id": 936252,
+          "tag": "Blooky",
+          "slug": "user/cc325bca"
+        },
+        {
+          "id": 2397336,
+          "tag": "JacTotum",
+          "slug": "user/651bab45"
+        }
+      ]
+    },
+    {
+      "name": "Whatever But Better",
+      "players": [
+        {
+          "id": 2975740,
+          "tag": "Leviticus Sackington",
+          "slug": "user/7d217654"
+        },
+        {
+          "id": 3821777,
+          "tag": "Emerald_87",
+          "slug": "user/83e6fb3e"
+        }
+      ]
+    },
+    {
+      "name": "Whatever",
+      "players": [
+        {
+          "id": 276378,
+          "tag": "Silktail",
+          "slug": "user/a01aface"
+        },
+        {
+          "id": 5598873,
+          "tag": "Plankton",
+          "slug": "user/efc5649c"
+        }
+      ]
+    },
+    {
+      "name": "Sandbaggers",
+      "players": [
+        {
+          "id": 47727,
+          "tag": "BING",
+          "slug": "user/c875a8c3"
+        },
+        {
+          "id": 180890,
+          "tag": "Legion",
+          "slug": "user/c31f47c4"
+        }
+      ]
+    },
+    {
+      "name": "Cerveza Cristal",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        },
+        {
+          "id": 5598918,
+          "tag": "Drü",
+          "slug": "user/4a074ede"
+        }
+      ]
+    },
+    {
+      "name": "ayeGiohh's team",
+      "players": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh",
+          "slug": "user/a93187a0"
+        },
+        {
+          "id": 3114476,
+          "tag": "SwebBy",
+          "slug": "user/302eca00"
+        }
+      ]
+    },
+    {
+      "name": "Moob",
+      "players": [
+        {
+          "id": 63992,
+          "tag": "MOOSE",
+          "slug": "user/fda325a3"
+        },
+        {
+          "id": 1442352,
+          "tag": "BK_Rib",
+          "slug": "user/85d1e6f9"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Sandbaggers",
+      "players": [
+        {
+          "id": 47727,
+          "tag": "BING",
+          "slug": "user/c875a8c3"
+        },
+        {
+          "id": 180890,
+          "tag": "Legion",
+          "slug": "user/c31f47c4"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "ayeGiohh's team",
+      "players": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh",
+          "slug": "user/a93187a0"
+        },
+        {
+          "id": 3114476,
+          "tag": "SwebBy",
+          "slug": "user/302eca00"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Moob",
+      "players": [
+        {
+          "id": 63992,
+          "tag": "MOOSE",
+          "slug": "user/fda325a3"
+        },
+        {
+          "id": 1442352,
+          "tag": "BK_Rib",
+          "slug": "user/85d1e6f9"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Rush Hour 3",
+      "players": [
+        {
+          "id": 936252,
+          "tag": "Blooky",
+          "slug": "user/cc325bca"
+        },
+        {
+          "id": 2397336,
+          "tag": "JacTotum",
+          "slug": "user/651bab45"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Bubonic Plague",
+      "players": [
+        {
+          "id": 11407,
+          "tag": "Silo",
+          "slug": "user/6518ad62"
+        },
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Whatever But Better",
+      "players": [
+        {
+          "id": 2975740,
+          "tag": "Leviticus Sackington",
+          "slug": "user/7d217654"
+        },
+        {
+          "id": 3821777,
+          "tag": "Emerald_87",
+          "slug": "user/83e6fb3e"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Whatever",
+      "players": [
+        {
+          "id": 276378,
+          "tag": "Silktail",
+          "slug": "user/a01aface"
+        },
+        {
+          "id": 5598873,
+          "tag": "Plankton",
+          "slug": "user/efc5649c"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Cerveza Cristal",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        },
+        {
+          "id": 5598918,
+          "tag": "Drü",
+          "slug": "user/4a074ede"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "108215958",
+      "wPlayers": [
+        {
+          "id": 47727,
+          "tag": "BING"
+        },
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        },
+        {
+          "id": 3114476,
+          "tag": "SwebBy"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108215973",
+      "wPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        },
+        {
+          "id": 3114476,
+          "tag": "SwebBy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        },
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108215957",
+      "wPlayers": [
+        {
+          "id": 47727,
+          "tag": "BING"
+        },
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        },
+        {
+          "id": 3114476,
+          "tag": "SwebBy"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "108215972",
+      "wPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        },
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 936252,
+          "tag": "Blooky"
+        },
+        {
+          "id": 2397336,
+          "tag": "JacTotum"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108215971",
+      "wPlayers": [
+        {
+          "id": 936252,
+          "tag": "Blooky"
+        },
+        {
+          "id": 2397336,
+          "tag": "JacTotum"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2975740,
+          "tag": "Leviticus Sackington"
+        },
+        {
+          "id": 3821777,
+          "tag": "Emerald_87"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108215970",
+      "wPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        },
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 11407,
+          "tag": "Silo"
+        },
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108215956",
+      "wPlayers": [
+        {
+          "id": 47727,
+          "tag": "BING"
+        },
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        },
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108215969",
+      "wPlayers": [
+        {
+          "id": 2975740,
+          "tag": "Leviticus Sackington"
+        },
+        {
+          "id": 3821777,
+          "tag": "Emerald_87"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        },
+        {
+          "id": 5598918,
+          "tag": "Drü"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108215968",
+      "wPlayers": [
+        {
+          "id": 11407,
+          "tag": "Silo"
+        },
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 276378,
+          "tag": "Silktail"
+        },
+        {
+          "id": 5598873,
+          "tag": "Plankton"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108215955",
+      "wPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        },
+        {
+          "id": 3114476,
+          "tag": "SwebBy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 936252,
+          "tag": "Blooky"
+        },
+        {
+          "id": 2397336,
+          "tag": "JacTotum"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108215953",
+      "wPlayers": [
+        {
+          "id": 47727,
+          "tag": "BING"
+        },
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2975740,
+          "tag": "Leviticus Sackington"
+        },
+        {
+          "id": 3821777,
+          "tag": "Emerald_87"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108215952",
+      "wPlayers": [
+        {
+          "id": 936252,
+          "tag": "Blooky"
+        },
+        {
+          "id": 2397336,
+          "tag": "JacTotum"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 11407,
+          "tag": "Silo"
+        },
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108215951",
+      "wPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        },
+        {
+          "id": 3114476,
+          "tag": "SwebBy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 276378,
+          "tag": "Silktail"
+        },
+        {
+          "id": 5598873,
+          "tag": "Plankton"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108215954",
+      "wPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        },
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        },
+        {
+          "id": 5598918,
+          "tag": "Drü"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1796900650787,
+  "source": "start.gg"
+}

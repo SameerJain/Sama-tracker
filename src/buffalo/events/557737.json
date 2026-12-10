@@ -1,0 +1,943 @@
+{
+  "tournament": {
+    "id": 275161,
+    "name": "UB Smash Winter 2021 ONLINE #9",
+    "slug": "tournament/ub-smash-winter-2021-online-9",
+    "startAt": 1614819600,
+    "isOnline": false
+  },
+  "event": {
+    "id": 557737,
+    "name": "Ultimate Singles",
+    "slug": "tournament/ub-smash-winter-2021-online-9/event/ultimate-singles",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "3H | AKFirez",
+      "players": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez",
+          "slug": "user/bdd6b8eb"
+        }
+      ]
+    },
+    {
+      "name": "TP",
+      "players": [
+        {
+          "id": 1512891,
+          "tag": "TP",
+          "slug": "user/2b7ea748"
+        }
+      ]
+    },
+    {
+      "name": "[TD] | W4LD0X",
+      "players": [
+        {
+          "id": 1968310,
+          "tag": "W4LD0X",
+          "slug": "user/b5b4f33d"
+        }
+      ]
+    },
+    {
+      "name": "gLaM",
+      "players": [
+        {
+          "id": 156457,
+          "tag": "Glam",
+          "slug": "user/c9d722d2"
+        }
+      ]
+    },
+    {
+      "name": "RIT | MediocreMop",
+      "players": [
+        {
+          "id": 2210169,
+          "tag": "MediocreMop",
+          "slug": "user/c4df7cce"
+        }
+      ]
+    },
+    {
+      "name": "smol",
+      "players": [
+        {
+          "id": 1422089,
+          "tag": "smolishly",
+          "slug": "user/0e88e257"
+        }
+      ]
+    },
+    {
+      "name": "Zoron",
+      "players": [
+        {
+          "id": 2209104,
+          "tag": "Zoron",
+          "slug": "user/f91882ba"
+        }
+      ]
+    },
+    {
+      "name": "ToasterBath420",
+      "players": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87",
+          "slug": "user/f51ce922"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "3H | AKFirez",
+      "players": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez",
+          "slug": "user/bdd6b8eb"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "gLaM",
+      "players": [
+        {
+          "id": 156457,
+          "tag": "Glam",
+          "slug": "user/c9d722d2"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "RIT | MediocreMop",
+      "players": [
+        {
+          "id": 2210169,
+          "tag": "MediocreMop",
+          "slug": "user/c4df7cce"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "[TD] | W4LD0X",
+      "players": [
+        {
+          "id": 1968310,
+          "tag": "W4LD0X",
+          "slug": "user/b5b4f33d"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "TP",
+      "players": [
+        {
+          "id": 1512891,
+          "tag": "TP",
+          "slug": "user/2b7ea748"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "smol",
+      "players": [
+        {
+          "id": 1422089,
+          "tag": "smolishly",
+          "slug": "user/0e88e257"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "ToasterBath420",
+      "players": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87",
+          "slug": "user/f51ce922"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Zoron",
+      "players": [
+        {
+          "id": 2209104,
+          "tag": "Zoron",
+          "slug": "user/f91882ba"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "35716949",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 156457,
+          "tag": "Glam"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "35716964",
+      "wPlayers": [
+        {
+          "id": 156457,
+          "tag": "Glam"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2210169,
+          "tag": "MediocreMop"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "35716963",
+      "wPlayers": [
+        {
+          "id": 2210169,
+          "tag": "MediocreMop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1968310,
+          "tag": "W4LD0X"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "35716962",
+      "wPlayers": [
+        {
+          "id": 2210169,
+          "tag": "MediocreMop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1422089,
+          "tag": "smolishly"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "35716961",
+      "wPlayers": [
+        {
+          "id": 1968310,
+          "tag": "W4LD0X"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "35716948",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 156457,
+          "tag": "Glam"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "35716946",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2210169,
+          "tag": "MediocreMop"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "35716959",
+      "wPlayers": [
+        {
+          "id": 1968310,
+          "tag": "W4LD0X"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "35716943",
+      "wPlayers": [
+        {
+          "id": 2210169,
+          "tag": "MediocreMop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1968310,
+          "tag": "W4LD0X"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "35716960",
+      "wPlayers": [
+        {
+          "id": 1422089,
+          "tag": "smolishly"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2209104,
+          "tag": "Zoron"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "35716947",
+      "wPlayers": [
+        {
+          "id": 156457,
+          "tag": "Glam"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "35716942",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "35716945",
+      "wPlayers": [
+        {
+          "id": 156457,
+          "tag": "Glam"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1422089,
+          "tag": "smolishly"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "35716944",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2209104,
+          "tag": "Zoron"
+        }
+      ],
+      "wScore": -1,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Steve",
+      "lChar": "Samus",
+      "wEntrant": "6949906",
+      "lEntrant": "6949473",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 156457,
+          "tag": "Glam"
+        }
+      ],
+      "setId": "35716949"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Samus",
+      "wEntrant": "6949906",
+      "lEntrant": "6949473",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 156457,
+          "tag": "Glam"
+        }
+      ],
+      "setId": "35716949"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Samus",
+      "wEntrant": "6949906",
+      "lEntrant": "6949473",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 156457,
+          "tag": "Glam"
+        }
+      ],
+      "setId": "35716949"
+    },
+    {
+      "wChar": "Jigglypuff",
+      "lChar": "Samus",
+      "wEntrant": "6947172",
+      "lEntrant": "6949473",
+      "wPlayers": [
+        {
+          "id": 2210169,
+          "tag": "MediocreMop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 156457,
+          "tag": "Glam"
+        }
+      ],
+      "setId": "35716964"
+    },
+    {
+      "wChar": "Jigglypuff",
+      "lChar": "Samus",
+      "wEntrant": "6947172",
+      "lEntrant": "6949473",
+      "wPlayers": [
+        {
+          "id": 2210169,
+          "tag": "MediocreMop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 156457,
+          "tag": "Glam"
+        }
+      ],
+      "setId": "35716964"
+    },
+    {
+      "wChar": "Samus",
+      "lChar": "Jigglypuff",
+      "wEntrant": "6949473",
+      "lEntrant": "6947172",
+      "wPlayers": [
+        {
+          "id": 156457,
+          "tag": "Glam"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2210169,
+          "tag": "MediocreMop"
+        }
+      ],
+      "setId": "35716964"
+    },
+    {
+      "wChar": "Samus",
+      "lChar": "Jigglypuff",
+      "wEntrant": "6949473",
+      "lEntrant": "6947172",
+      "wPlayers": [
+        {
+          "id": 156457,
+          "tag": "Glam"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2210169,
+          "tag": "MediocreMop"
+        }
+      ],
+      "setId": "35716964"
+    },
+    {
+      "wChar": "Samus",
+      "lChar": "Jigglypuff",
+      "wEntrant": "6949473",
+      "lEntrant": "6947172",
+      "wPlayers": [
+        {
+          "id": 156457,
+          "tag": "Glam"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2210169,
+          "tag": "MediocreMop"
+        }
+      ],
+      "setId": "35716964"
+    },
+    {
+      "wChar": "Ike",
+      "lChar": "Jigglypuff",
+      "wEntrant": "6949938",
+      "lEntrant": "6947172",
+      "wPlayers": [
+        {
+          "id": 1968310,
+          "tag": "W4LD0X"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2210169,
+          "tag": "MediocreMop"
+        }
+      ],
+      "setId": "35716963"
+    },
+    {
+      "wChar": "Ike",
+      "lChar": "Hero",
+      "wEntrant": "6949938",
+      "lEntrant": "6947172",
+      "wPlayers": [
+        {
+          "id": 1968310,
+          "tag": "W4LD0X"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2210169,
+          "tag": "MediocreMop"
+        }
+      ],
+      "setId": "35716963"
+    },
+    {
+      "wChar": "Jigglypuff",
+      "lChar": "Ike",
+      "wEntrant": "6947172",
+      "lEntrant": "6949938",
+      "wPlayers": [
+        {
+          "id": 2210169,
+          "tag": "MediocreMop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1968310,
+          "tag": "W4LD0X"
+        }
+      ],
+      "setId": "35716963"
+    },
+    {
+      "wChar": "Jigglypuff",
+      "lChar": "Joker",
+      "wEntrant": "6947172",
+      "lEntrant": "6949938",
+      "wPlayers": [
+        {
+          "id": 2210169,
+          "tag": "MediocreMop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1968310,
+          "tag": "W4LD0X"
+        }
+      ],
+      "setId": "35716963"
+    },
+    {
+      "wChar": "Jigglypuff",
+      "lChar": "Min Min",
+      "wEntrant": "6947172",
+      "lEntrant": "6949938",
+      "wPlayers": [
+        {
+          "id": 2210169,
+          "tag": "MediocreMop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1968310,
+          "tag": "W4LD0X"
+        }
+      ],
+      "setId": "35716963"
+    },
+    {
+      "wChar": "Jigglypuff",
+      "lChar": "Random Character",
+      "wEntrant": "6947172",
+      "lEntrant": "6947095",
+      "wPlayers": [
+        {
+          "id": 2210169,
+          "tag": "MediocreMop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1422089,
+          "tag": "smolishly"
+        }
+      ],
+      "setId": "35716962"
+    },
+    {
+      "wChar": "Jigglypuff",
+      "lChar": "Random Character",
+      "wEntrant": "6947172",
+      "lEntrant": "6947095",
+      "wPlayers": [
+        {
+          "id": 2210169,
+          "tag": "MediocreMop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1422089,
+          "tag": "smolishly"
+        }
+      ],
+      "setId": "35716962"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Jigglypuff",
+      "wEntrant": "6949906",
+      "lEntrant": "6947172",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2210169,
+          "tag": "MediocreMop"
+        }
+      ],
+      "setId": "35716946"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Jigglypuff",
+      "wEntrant": "6949906",
+      "lEntrant": "6947172",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2210169,
+          "tag": "MediocreMop"
+        }
+      ],
+      "setId": "35716946"
+    },
+    {
+      "wChar": "Joker",
+      "lChar": "Zero Suit Samus",
+      "wEntrant": "6949938",
+      "lEntrant": "6934053",
+      "wPlayers": [
+        {
+          "id": 1968310,
+          "tag": "W4LD0X"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87"
+        }
+      ],
+      "setId": "35716959"
+    },
+    {
+      "wChar": "Min Min",
+      "lChar": "Zero Suit Samus",
+      "wEntrant": "6949938",
+      "lEntrant": "6934053",
+      "wPlayers": [
+        {
+          "id": 1968310,
+          "tag": "W4LD0X"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87"
+        }
+      ],
+      "setId": "35716959"
+    },
+    {
+      "wChar": "Jigglypuff",
+      "lChar": "Link",
+      "wEntrant": "6947172",
+      "lEntrant": "6949938",
+      "wPlayers": [
+        {
+          "id": 2210169,
+          "tag": "MediocreMop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1968310,
+          "tag": "W4LD0X"
+        }
+      ],
+      "setId": "35716943"
+    },
+    {
+      "wChar": "Ike",
+      "lChar": "Jigglypuff",
+      "wEntrant": "6949938",
+      "lEntrant": "6947172",
+      "wPlayers": [
+        {
+          "id": 1968310,
+          "tag": "W4LD0X"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2210169,
+          "tag": "MediocreMop"
+        }
+      ],
+      "setId": "35716943"
+    },
+    {
+      "wChar": "Jigglypuff",
+      "lChar": "Ike",
+      "wEntrant": "6947172",
+      "lEntrant": "6949938",
+      "wPlayers": [
+        {
+          "id": 2210169,
+          "tag": "MediocreMop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1968310,
+          "tag": "W4LD0X"
+        }
+      ],
+      "setId": "35716943"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Zelda",
+      "wEntrant": "6949906",
+      "lEntrant": "6934053",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87"
+        }
+      ],
+      "setId": "35716942"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Zelda",
+      "wEntrant": "6949906",
+      "lEntrant": "6934053",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87"
+        }
+      ],
+      "setId": "35716942"
+    },
+    {
+      "wChar": "Samus",
+      "lChar": "Random Character",
+      "wEntrant": "6949473",
+      "lEntrant": "6947095",
+      "wPlayers": [
+        {
+          "id": 156457,
+          "tag": "Glam"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1422089,
+          "tag": "smolishly"
+        }
+      ],
+      "setId": "35716945"
+    },
+    {
+      "wChar": "Samus",
+      "lChar": "Random Character",
+      "wEntrant": "6949473",
+      "lEntrant": "6947095",
+      "wPlayers": [
+        {
+          "id": 156457,
+          "tag": "Glam"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1422089,
+          "tag": "smolishly"
+        }
+      ],
+      "setId": "35716945"
+    }
+  ],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

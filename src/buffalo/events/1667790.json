@@ -1,0 +1,59 @@
+{
+  "tournament": {
+    "id": 933000,
+    "name": "Orbular's Roundular Bracket Series #3 (O.R.B.S. #3) @ Fair Trade Games 2.0",
+    "slug": "tournament/orbular-s-roundular-bracket-series-3-o-r-b-s-3-fair-trade-games-2",
+    "city": "Kenmore",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "2833 Delaware Ave, Kenmore, NY 14217, USA",
+    "numAttendees": 5,
+    "startAt": 1785085200,
+    "endAt": 1785103260,
+    "isOnline": false,
+    "lat": 42.9613276,
+    "lng": -78.8694883,
+    "owner": {
+      "id": 2070166
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1667790,
+    "name": "Melee Singles",
+    "slug": "tournament/orbular-s-roundular-bracket-series-3-o-r-b-s-3-fair-trade-games-2/event/melee-singles",
+    "numEntrants": 2,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "MF | | Silktail",
+      "players": [
+        {
+          "id": 276378,
+          "tag": "Silktail",
+          "slug": "user/a01aface"
+        }
+      ]
+    },
+    {
+      "name": "PandaForce",
+      "players": [
+        {
+          "id": 3674958,
+          "tag": "PandaForce",
+          "slug": "user/34fd601a"
+        }
+      ]
+    }
+  ],
+  "standings": [],
+  "sets": [],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1796900650787,
+  "source": "start.gg"
+}

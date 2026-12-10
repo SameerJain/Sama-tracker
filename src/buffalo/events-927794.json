@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1658385,
+    "name": "MarioKart Wii - Free For All (Single Elimination)",
+    "slug": "tournament/orbular-s-roundular-bracket-series-2-o-r-b-s-2-fair-trade-games-2/event/mariokart-wii-free-for-all-single-elimination",
+    "numEntrants": 6,
+    "videogame": {
+      "id": 5757,
+      "displayName": "Mario Kart Wii"
+    }
+  },
+  {
+    "id": 1658311,
+    "name": "Mortal Kombat XL Singles",
+    "slug": "tournament/orbular-s-roundular-bracket-series-2-o-r-b-s-2-fair-trade-games-2/event/mortal-kombat-xl-singles",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 23,
+      "displayName": "Mortal Kombat XL"
+    }
+  },
+  {
+    "id": 1658312,
+    "name": "Tekken 7 Singles",
+    "slug": "tournament/orbular-s-roundular-bracket-series-2-o-r-b-s-2-fair-trade-games-2/event/tekken-7-singles",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 17,
+      "displayName": "TEKKEN 7"
+    }
+  },
+  {
+    "id": 1657438,
+    "name": "Melee Singles",
+    "slug": "tournament/orbular-s-roundular-bracket-series-2-o-r-b-s-2-fair-trade-games-2/event/melee-singles",
+    "numEntrants": 9,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  {
+    "id": 1657437,
+    "name": "P+ Singles",
+    "slug": "tournament/orbular-s-roundular-bracket-series-2-o-r-b-s-2-fair-trade-games-2/event/p-singles",
+    "numEntrants": 9,
+    "videogame": {
+      "id": 33602,
+      "displayName": "Project+"
+    }
+  }
+]

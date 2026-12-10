@@ -1,0 +1,1068 @@
+{
+  "tournament": {
+    "id": 940145,
+    "name": "SmashCade 2",
+    "slug": "tournament/smashcade-2-4",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 73,
+    "startAt": 1792335600,
+    "endAt": 1792382340,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 629994
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1682425,
+    "name": "Ultimate tag teams (doubles $100 pot bonus)",
+    "slug": "tournament/smashcade-2-4/event/ultimate-tag-teams-doubles-100-pot-bonus",
+    "numEntrants": 13,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Dewtwo / adrian",
+      "players": [
+        {
+          "id": 2393166,
+          "tag": "adrian",
+          "slug": "user/c376369b"
+        },
+        {
+          "id": 2923324,
+          "tag": "Dewtwo",
+          "slug": "user/7b613036"
+        }
+      ]
+    },
+    {
+      "name": "sLuGG / Syrup",
+      "players": [
+        {
+          "id": 1216463,
+          "tag": "Syrup",
+          "slug": "user/0f333fd3"
+        },
+        {
+          "id": 3566032,
+          "tag": "sLuGG",
+          "slug": "user/e8d24a44"
+        }
+      ]
+    },
+    {
+      "name": "Dook / felix",
+      "players": [
+        {
+          "id": 861679,
+          "tag": "Dook",
+          "slug": "user/c698b57f"
+        },
+        {
+          "id": 1256236,
+          "tag": "felix",
+          "slug": "user/17eb61f6"
+        }
+      ]
+    },
+    {
+      "name": "MysticArts / QBrawl",
+      "players": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts",
+          "slug": "user/b77c4dd1"
+        },
+        {
+          "id": 2899697,
+          "tag": "QBrawl",
+          "slug": "user/333ccb37"
+        }
+      ]
+    },
+    {
+      "name": "JaxxL / Linkerdinker",
+      "players": [
+        {
+          "id": 5576779,
+          "tag": "Linkerdinker",
+          "slug": "user/087d1436"
+        },
+        {
+          "id": 5617025,
+          "tag": "JaxxL",
+          "slug": "user/f5f4ee0d"
+        }
+      ]
+    },
+    {
+      "name": "CAT / yeehaw",
+      "players": [
+        {
+          "id": 1423851,
+          "tag": "CAT",
+          "slug": "user/24520163"
+        },
+        {
+          "id": 2194631,
+          "tag": "yeehaw",
+          "slug": "user/7f7f1a0e"
+        }
+      ]
+    },
+    {
+      "name": "BORP! / Rockstar",
+      "players": [
+        {
+          "id": 2042112,
+          "tag": "Rockstar",
+          "slug": "user/a4ca8bb2"
+        },
+        {
+          "id": 3379702,
+          "tag": "BORP!",
+          "slug": "user/668e9bb3"
+        }
+      ]
+    },
+    {
+      "name": "Bing Bong / SassyFlygon",
+      "players": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon",
+          "slug": "user/50cc0b3b"
+        },
+        {
+          "id": 2867178,
+          "tag": "Bing Bong",
+          "slug": "user/a2c86f04"
+        }
+      ]
+    },
+    {
+      "name": "Playmaker / Tone",
+      "players": [
+        {
+          "id": 1285997,
+          "tag": "Tone",
+          "slug": "user/4f0fe1f4"
+        },
+        {
+          "id": 2025333,
+          "tag": "Playmaker",
+          "slug": "user/ed019b4e"
+        }
+      ]
+    },
+    {
+      "name": "Bishop / luci",
+      "players": [
+        {
+          "id": 2530077,
+          "tag": "Bishop",
+          "slug": "user/d633150e"
+        },
+        {
+          "id": 3331431,
+          "tag": "super sonic4420",
+          "slug": "user/46892a0d"
+        }
+      ]
+    },
+    {
+      "name": "PolarChan / SWISH",
+      "players": [
+        {
+          "id": 148134,
+          "tag": "SWISH",
+          "slug": "user/b325655c"
+        },
+        {
+          "id": 155979,
+          "tag": "PolarChan",
+          "slug": "user/8b77ad32"
+        }
+      ]
+    },
+    {
+      "name": "Hyacinthia / Phaethon",
+      "players": [
+        {
+          "id": 404287,
+          "tag": "Phaethon",
+          "slug": "user/1cfec5ee"
+        },
+        {
+          "id": 1684008,
+          "tag": "Hyacinthia",
+          "slug": "user/aa63548e"
+        }
+      ]
+    },
+    {
+      "name": "Liam1283 / Equal",
+      "players": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283",
+          "slug": "user/ab92e39c"
+        },
+        {
+          "id": 3654410,
+          "tag": "Equal",
+          "slug": "user/a008bf79"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "sLuGG / Syrup",
+      "players": [
+        {
+          "id": 1216463,
+          "tag": "Syrup",
+          "slug": "user/0f333fd3"
+        },
+        {
+          "id": 3566032,
+          "tag": "sLuGG",
+          "slug": "user/e8d24a44"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Bing Bong / SassyFlygon",
+      "players": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon",
+          "slug": "user/50cc0b3b"
+        },
+        {
+          "id": 2867178,
+          "tag": "Bing Bong",
+          "slug": "user/a2c86f04"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Hyacinthia / Phaethon",
+      "players": [
+        {
+          "id": 404287,
+          "tag": "Phaethon",
+          "slug": "user/1cfec5ee"
+        },
+        {
+          "id": 1684008,
+          "tag": "Hyacinthia",
+          "slug": "user/aa63548e"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "CAT / yeehaw",
+      "players": [
+        {
+          "id": 1423851,
+          "tag": "CAT",
+          "slug": "user/24520163"
+        },
+        {
+          "id": 2194631,
+          "tag": "yeehaw",
+          "slug": "user/7f7f1a0e"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Dook / felix",
+      "players": [
+        {
+          "id": 861679,
+          "tag": "Dook",
+          "slug": "user/c698b57f"
+        },
+        {
+          "id": 1256236,
+          "tag": "felix",
+          "slug": "user/17eb61f6"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "PolarChan / SWISH",
+      "players": [
+        {
+          "id": 148134,
+          "tag": "SWISH",
+          "slug": "user/b325655c"
+        },
+        {
+          "id": 155979,
+          "tag": "PolarChan",
+          "slug": "user/8b77ad32"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Playmaker / Tone",
+      "players": [
+        {
+          "id": 1285997,
+          "tag": "Tone",
+          "slug": "user/4f0fe1f4"
+        },
+        {
+          "id": 2025333,
+          "tag": "Playmaker",
+          "slug": "user/ed019b4e"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Bishop / luci",
+      "players": [
+        {
+          "id": 2530077,
+          "tag": "Bishop",
+          "slug": "user/d633150e"
+        },
+        {
+          "id": 3331431,
+          "tag": "super sonic4420",
+          "slug": "user/46892a0d"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Dewtwo / adrian",
+      "players": [
+        {
+          "id": 2393166,
+          "tag": "adrian",
+          "slug": "user/c376369b"
+        },
+        {
+          "id": 2923324,
+          "tag": "Dewtwo",
+          "slug": "user/7b613036"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BORP! / Rockstar",
+      "players": [
+        {
+          "id": 2042112,
+          "tag": "Rockstar",
+          "slug": "user/a4ca8bb2"
+        },
+        {
+          "id": 3379702,
+          "tag": "BORP!",
+          "slug": "user/668e9bb3"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "JaxxL / Linkerdinker",
+      "players": [
+        {
+          "id": 5576779,
+          "tag": "Linkerdinker",
+          "slug": "user/087d1436"
+        },
+        {
+          "id": 5617025,
+          "tag": "JaxxL",
+          "slug": "user/f5f4ee0d"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Liam1283 / Equal",
+      "players": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283",
+          "slug": "user/ab92e39c"
+        },
+        {
+          "id": 3654410,
+          "tag": "Equal",
+          "slug": "user/a008bf79"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "MysticArts / QBrawl",
+      "players": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts",
+          "slug": "user/b77c4dd1"
+        },
+        {
+          "id": 2899697,
+          "tag": "QBrawl",
+          "slug": "user/333ccb37"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "109114224",
+      "wPlayers": [
+        {
+          "id": 1216463,
+          "tag": "Syrup"
+        },
+        {
+          "id": 3566032,
+          "tag": "sLuGG"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        },
+        {
+          "id": 2867178,
+          "tag": "Bing Bong"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109114255",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        },
+        {
+          "id": 2867178,
+          "tag": "Bing Bong"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 404287,
+          "tag": "Phaethon"
+        },
+        {
+          "id": 1684008,
+          "tag": "Hyacinthia"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109114254",
+      "wPlayers": [
+        {
+          "id": 404287,
+          "tag": "Phaethon"
+        },
+        {
+          "id": 1684008,
+          "tag": "Hyacinthia"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        },
+        {
+          "id": 2194631,
+          "tag": "yeehaw"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "109114253",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        },
+        {
+          "id": 2194631,
+          "tag": "yeehaw"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 148134,
+          "tag": "SWISH"
+        },
+        {
+          "id": 155979,
+          "tag": "PolarChan"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "109114223",
+      "wPlayers": [
+        {
+          "id": 1216463,
+          "tag": "Syrup"
+        },
+        {
+          "id": 3566032,
+          "tag": "sLuGG"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        },
+        {
+          "id": 2867178,
+          "tag": "Bing Bong"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109114251",
+      "wPlayers": [
+        {
+          "id": 148134,
+          "tag": "SWISH"
+        },
+        {
+          "id": 155979,
+          "tag": "PolarChan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1285997,
+          "tag": "Tone"
+        },
+        {
+          "id": 2025333,
+          "tag": "Playmaker"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109114252",
+      "wPlayers": [
+        {
+          "id": 404287,
+          "tag": "Phaethon"
+        },
+        {
+          "id": 1684008,
+          "tag": "Hyacinthia"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        },
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109114248",
+      "wPlayers": [
+        {
+          "id": 148134,
+          "tag": "SWISH"
+        },
+        {
+          "id": 155979,
+          "tag": "PolarChan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2042112,
+          "tag": "Rockstar"
+        },
+        {
+          "id": 3379702,
+          "tag": "BORP!"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109114250",
+      "wPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        },
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2530077,
+          "tag": "Bishop"
+        },
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109114221",
+      "wPlayers": [
+        {
+          "id": 1216463,
+          "tag": "Syrup"
+        },
+        {
+          "id": 3566032,
+          "tag": "sLuGG"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 404287,
+          "tag": "Phaethon"
+        },
+        {
+          "id": 1684008,
+          "tag": "Hyacinthia"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109114222",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        },
+        {
+          "id": 2867178,
+          "tag": "Bing Bong"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        },
+        {
+          "id": 2194631,
+          "tag": "yeehaw"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "109114249",
+      "wPlayers": [
+        {
+          "id": 1285997,
+          "tag": "Tone"
+        },
+        {
+          "id": 2025333,
+          "tag": "Playmaker"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5576779,
+          "tag": "Linkerdinker"
+        },
+        {
+          "id": 5617025,
+          "tag": "JaxxL"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109114247",
+      "wPlayers": [
+        {
+          "id": 2530077,
+          "tag": "Bishop"
+        },
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        },
+        {
+          "id": 3654410,
+          "tag": "Equal"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109114246",
+      "wPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        },
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2393166,
+          "tag": "adrian"
+        },
+        {
+          "id": 2923324,
+          "tag": "Dewtwo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109114217",
+      "wPlayers": [
+        {
+          "id": 1216463,
+          "tag": "Syrup"
+        },
+        {
+          "id": 3566032,
+          "tag": "sLuGG"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1285997,
+          "tag": "Tone"
+        },
+        {
+          "id": 2025333,
+          "tag": "Playmaker"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109114218",
+      "wPlayers": [
+        {
+          "id": 404287,
+          "tag": "Phaethon"
+        },
+        {
+          "id": 1684008,
+          "tag": "Hyacinthia"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 148134,
+          "tag": "SWISH"
+        },
+        {
+          "id": 155979,
+          "tag": "PolarChan"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109114219",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        },
+        {
+          "id": 2194631,
+          "tag": "yeehaw"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2530077,
+          "tag": "Bishop"
+        },
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "109114243",
+      "wPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        },
+        {
+          "id": 3654410,
+          "tag": "Equal"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        },
+        {
+          "id": 2899697,
+          "tag": "QBrawl"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "109114210",
+      "wPlayers": [
+        {
+          "id": 1285997,
+          "tag": "Tone"
+        },
+        {
+          "id": 2025333,
+          "tag": "Playmaker"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2393166,
+          "tag": "adrian"
+        },
+        {
+          "id": 2923324,
+          "tag": "Dewtwo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "109114220",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        },
+        {
+          "id": 2867178,
+          "tag": "Bing Bong"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        },
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109114211",
+      "wPlayers": [
+        {
+          "id": 404287,
+          "tag": "Phaethon"
+        },
+        {
+          "id": 1684008,
+          "tag": "Hyacinthia"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        },
+        {
+          "id": 3654410,
+          "tag": "Equal"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109114214",
+      "wPlayers": [
+        {
+          "id": 2530077,
+          "tag": "Bishop"
+        },
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2042112,
+          "tag": "Rockstar"
+        },
+        {
+          "id": 3379702,
+          "tag": "BORP!"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109114216",
+      "wPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        },
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5576779,
+          "tag": "Linkerdinker"
+        },
+        {
+          "id": 5617025,
+          "tag": "JaxxL"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109114212",
+      "wPlayers": [
+        {
+          "id": 148134,
+          "tag": "SWISH"
+        },
+        {
+          "id": 155979,
+          "tag": "PolarChan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        },
+        {
+          "id": 2899697,
+          "tag": "QBrawl"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1796900650787,
+  "source": "start.gg"
+}

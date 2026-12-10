@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1759968,
+    "name": "BlazBlue: Central Fiction",
+    "slug": "tournament/buffalo-weekly-11-21-2026/event/blazblue-central-fiction",
+    "numEntrants": 6,
+    "videogame": {
+      "id": 37,
+      "displayName": "BlazBlue: Central Fiction"
+    }
+  },
+  {
+    "id": 1759970,
+    "name": "Marval Tokon: Fighting Souls",
+    "slug": "tournament/buffalo-weekly-11-21-2026/event/marval-tokon-fighting-souls",
+    "numEntrants": 3,
+    "videogame": {
+      "id": 107706,
+      "displayName": "Marvel Tokon: Fighting Souls"
+    }
+  },
+  {
+    "id": 1759972,
+    "name": "Virtua Fighter 5",
+    "slug": "tournament/buffalo-weekly-11-21-2026/event/virtua-fighter-5",
+    "numEntrants": 6,
+    "videogame": {
+      "id": 5388,
+      "displayName": "Virtua Fighter 5"
+    }
+  },
+  {
+    "id": 1759978,
+    "name": "Under Night In-Birth II",
+    "slug": "tournament/buffalo-weekly-11-21-2026/event/under-night-in-birth-ii",
+    "numEntrants": 3,
+    "videogame": {
+      "id": 50203,
+      "displayName": "Under Night In-Birth II Sys:Celes"
+    }
+  }
+]

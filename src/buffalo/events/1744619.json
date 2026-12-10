@@ -1,0 +1,233 @@
+{
+  "tournament": {
+    "id": 969737,
+    "name": "Buffalo Weekly 10/31/2026",
+    "slug": "tournament/buffalo-weekly-10-31-2026",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 9,
+    "startAt": 1793480400,
+    "endAt": 1793500200,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1744619,
+    "name": "Guilty Gear: Strive",
+    "slug": "tournament/buffalo-weekly-10-31-2026/event/guilty-gear-strive",
+    "numEntrants": 4,
+    "videogame": {
+      "id": 33945,
+      "displayName": "Guilty Gear: Strive"
+    }
+  },
+  "entrants": [
+    {
+      "name": "bakayaro",
+      "players": [
+        {
+          "id": 5654718,
+          "tag": "bakayaro",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Xylophone",
+      "players": [
+        {
+          "id": 4952728,
+          "tag": "Xylophone",
+          "slug": "user/5f6e530d"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Nepped Hazama",
+      "players": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama",
+          "slug": "user/405082de"
+        }
+      ]
+    },
+    {
+      "name": "EFT_Ayjae",
+      "players": [
+        {
+          "id": 5459751,
+          "tag": "Ayjae",
+          "slug": "user/71386987"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Xylophone",
+      "players": [
+        {
+          "id": 4952728,
+          "tag": "Xylophone",
+          "slug": "user/5f6e530d"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "EFT_Ayjae",
+      "players": [
+        {
+          "id": 5459751,
+          "tag": "Ayjae",
+          "slug": "user/71386987"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "BFGC | Nepped Hazama",
+      "players": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama",
+          "slug": "user/405082de"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "bakayaro",
+      "players": [
+        {
+          "id": 5654718,
+          "tag": "bakayaro",
+          "slug": null
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "109604925",
+      "wPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5654718,
+          "tag": "bakayaro"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109604924",
+      "wPlayers": [
+        {
+          "id": 4952728,
+          "tag": "Xylophone"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5459751,
+          "tag": "Ayjae"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109604923",
+      "wPlayers": [
+        {
+          "id": 4952728,
+          "tag": "Xylophone"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5654718,
+          "tag": "bakayaro"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109604922",
+      "wPlayers": [
+        {
+          "id": 5459751,
+          "tag": "Ayjae"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "109604921",
+      "wPlayers": [
+        {
+          "id": 4952728,
+          "tag": "Xylophone"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109604920",
+      "wPlayers": [
+        {
+          "id": 5459751,
+          "tag": "Ayjae"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5654718,
+          "tag": "bakayaro"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1796901649646,
+  "source": "start.gg"
+}

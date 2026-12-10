@@ -58,7 +58,7 @@ export default {
     'Jugadores cuyas posiciones, sets y streams se publican aquí',
   'Post your start.gg placements, sets and streams here. TOs can add anyone':
     'Publica aquí tus posiciones, sets y streams de start.gg. Los TOs pueden agregar a cualquiera',
-  'start.gg profile link or ID, like /link. Leave out to find yours. Someone else needs a TO': 'Enlace o ID de start.gg, como /link. Vacío el tuyo. Para otro hace falta un TO',
+  'start.gg profile link or ID, required to track. Leave out to find yours. Someone else needs a TO': 'Enlace o ID de start.gg, necesario para seguirte. Vacío el tuyo. Para otro hace falta un TO',
   'Server member, found by the Discord on their start.gg. Someone else needs a TO': 'Miembro del servidor, encontrado por el Discord de su start.gg. Para otra persona hace falta un TO',
   'Server member instead of opponent. Use /track add or /link first': 'Miembro del servidor en vez de opponent. Usa primero /track add o /link',
   'Stop tracking yourself, or anyone if you\'re a TO. Asks first, then Undo puts them back': 'Deja de seguirte, o a cualquiera si eres TO. Pregunta primero y Deshacer lo devuelve',
@@ -203,6 +203,7 @@ export default {
   'Fun commands': 'Comandos de diversión',
   'Bills': 'Bills',
   'sam.ai': 'sam.ai',
+  'Smash helper': 'Ayudante de Smash',
   'Matchmaking': 'Matchmaking',
   'Slippi commands': 'Comandos de Slippi',
   'Stat lookups': 'Estadísticas',
@@ -232,4 +233,11 @@ export default {
   'Set result colors: green and red only go by people on the list': 'Colores de resultados: el verde y el rojo solo cuentan a la gente de la lista',
   'Saved list only': 'Solo la lista guardada',
   'Everyone tracked': 'Todos los seguidos',
+  'Use an existing role for Ultimate or Melee matchmaking pings. Needs Manage Server': 'Usa un rol existente para pings de matchmaking Ultimate o Melee. Necesita Gestionar servidor',
+  'Which game matchmaking pings to set': 'De qué juego son los pings de matchmaking',
+  'Existing role to ping for those games': 'Rol existente para esos pings',
+  'Use an existing role for Reg Reminders pings. Needs Manage Server': 'Usa un rol que ya existe para los pings de recordatorios. Necesita Gestionar servidor',
+  'Existing role to ping for reg reminders': 'Rol existente para los recordatorios',
+  'Ask the Smash helper: Buffalo stats, matchups, or how to use the bot': 'Pregunta al ayudante de Smash: estadísticas de Buffalo, matchups o cómo usar el bot',
+  'What to ask, like how often did Tea attend or how do I beat Snake': 'Qué preguntar, como cuántas veces fue Tea o cómo le gano a Snake',
 };

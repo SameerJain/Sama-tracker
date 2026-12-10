@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1757338,
+    "name": "Redemption Bracket",
+    "slug": "tournament/smash-royale-52/event/redemption-bracket",
+    "numEntrants": 21,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1757337,
+    "name": "Ultimate Singles",
+    "slug": "tournament/smash-royale-52/event/ultimate-singles",
+    "numEntrants": 34,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1757339,
+    "name": "Melee Singles",
+    "slug": "tournament/smash-royale-52/event/melee-singles",
+    "numEntrants": 13,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  }
+]

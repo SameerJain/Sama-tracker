@@ -152,6 +152,20 @@ export default {
   'I couldn\'t take the TO role off {0}. That needs Manage Roles, with my role above TO.':
     'No pude quitarle el rol TO a {0}. Eso necesita Gestionar roles, con mi rol por encima de TO.',
   '{0} isn\'t a TO anymore.': '{0} ya no es TO.',
+  'You need Manage Server permission to set the matchmaking roles.': 'Necesitas el permiso Gestionar servidor para elegir los roles de matchmaking.',
+  'Pick Ultimate or Melee for game:.': 'Elige Ultimate o Melee en game:.',
+  'Using {0} for {1} matchmaking pings now.': 'Usando {0} para los pings de matchmaking de {1}.',
+  'You need Manage Server permission to set the reg reminders role.': 'Necesitas el permiso Gestionar servidor para elegir el rol de recordatorios.',
+  'Using {0} for reg reminder pings now.': 'Usando {0} para los pings de recordatorios.',
+  'The Buffalo file covers {0} players across {1} tournaments. Ask with a player tag, like "how often did KingCoreyFTW attend", or run `/stats` for live start.gg numbers.': 'El archivo de Buffalo cubre {0} jugadores en {1} torneos. Pregunta con un tag, como "cuántas veces fue KingCoreyFTW", o usa `/stats` para números en vivo de start.gg.',
+  'Ask something, like "how often did Tea attend" or "how do I beat Snake".': 'Pregunta algo, como "cuántas veces fue Tea" o "cómo le gano a Snake".',
+  'I don\'t answer that. `/help` lists what I can do, or try `/ask-me` with a Smash question.': 'Eso no lo respondo. `/help` lista lo que hago, o prueba `/ask-me` con una pregunta de Smash.',
+  'The Smash helper is off in this server. A TO can turn it back on with `/t-o feature-select`.': 'El ayudante de Smash está apagado en este servidor. Un TO puede volver a encenderlo con `/t-o feature-select`',
+  'Ask me with your question after the ping, like "@Sama-tracker how often did Tea attend"': 'Mencióname con tu pregunta después del ping, como "@Sama-tracker cuántas veces fue Tea"',
+  'The helper is busy. Wait 30 seconds and try again.': 'El ayudante está ocupado. Espera 30 segundos y vuelve a intentarlo.',
+  '{0}{1}: {2} recorded tournaments, {3} bracket wins, best placement {4}; sets {5}-{6}; scored games {7}-{8}.': '{0}{1}: {2} torneos registrados, {3} brackets ganados, mejor puesto {4}; sets {5}-{6}; juegos con marcador {7}-{8}.',
+  'Pick a non-staff role below my role, not a managed role or @everyone. People can give themselves this role.': 'Elige un rol sin permisos de moderación y debajo del mío, no uno administrado ni @everyone. Cualquiera puede darse este rol.',
+  'Make this role mentionable in Discord first, then select it again.': 'Primero permite que se mencione este rol en Discord y luego selecciónalo otra vez.',
   // tournaments.js
   'Couldn\'t read `{0}` as a reminder time. Use hours or days, like 7d,3d,1d,6h.':
     'No pude leer `{0}` como hora de recordatorio. Usa horas o días, como 7d,3d,1d,6h.',

@@ -1,0 +1,46 @@
+{
+  "tournament": {
+    "id": 887426,
+    "name": "Midweek Melee at UB #8",
+    "slug": "tournament/midweek-melee-at-ub-8",
+    "startAt": 1776900600,
+    "isOnline": false
+  },
+  "event": {
+    "id": 1573883,
+    "name": "Melee Singles",
+    "slug": "tournament/midweek-melee-at-ub-8/event/melee-singles",
+    "numEntrants": 2,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "name": "Skitter",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    }
+  ],
+  "standings": [],
+  "sets": [],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

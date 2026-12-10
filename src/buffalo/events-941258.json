@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1684711,
+    "name": "Ultimate Singles",
+    "slug": "tournament/daybreak-z-1/event/ultimate-singles",
+    "numEntrants": 14,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1684716,
+    "name": "SUUUPAAAA SMASHHHH BROOOOOOOSSSSS (64 singles)",
+    "slug": "tournament/daybreak-z-1/event/suuupaaaa-smashhhh-brooooooosssss-64-singles",
+    "numEntrants": 14,
+    "videogame": {
+      "id": 4,
+      "displayName": "Super Smash Bros."
+    }
+  }
+]

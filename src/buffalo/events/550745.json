@@ -1,0 +1,74 @@
+{
+  "tournament": {
+    "id": 269737,
+    "name": "UB Smash Winter 2021 ONLINE #5 (DOUBLES EDITION)",
+    "slug": "tournament/ub-smash-winter-2021-online-5-doubles-edition",
+    "startAt": 1612400400,
+    "isOnline": false
+  },
+  "event": {
+    "id": 550745,
+    "name": "Ultimate DOUBLES",
+    "slug": "tournament/ub-smash-winter-2021-online-5-doubles-edition/event/ultimate-doubles",
+    "numEntrants": 3,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Me1251 / TP",
+      "players": [
+        {
+          "id": 1023661,
+          "tag": "Me",
+          "slug": "user/e563db83"
+        },
+        {
+          "id": 1512891,
+          "tag": "TP",
+          "slug": "user/2b7ea748"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "funny / Moshe",
+      "players": [
+        {
+          "id": 232362,
+          "tag": "funny",
+          "slug": "user/e9f9031b"
+        },
+        {
+          "id": 1513553,
+          "tag": "Moshe",
+          "slug": "user/99d6fe88"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Dionysian / LoopZoop",
+      "players": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian",
+          "slug": "user/bd0b5e7b"
+        },
+        {
+          "id": 1262207,
+          "tag": "LoopZoop",
+          "slug": "user/a15db8b5"
+        }
+      ]
+    }
+  ],
+  "sets": [],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

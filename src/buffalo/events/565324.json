@@ -1,0 +1,114 @@
+{
+  "tournament": {
+    "id": 280942,
+    "name": "UB Smash Winter 2021 ONLINE #12",
+    "slug": "tournament/ub-smash-winter-2021-online-12",
+    "startAt": 1617235140,
+    "isOnline": false
+  },
+  "event": {
+    "id": 565324,
+    "name": "Alpharad's Casual Invitational",
+    "slug": "tournament/ub-smash-winter-2021-online-12/event/alpharad-s-casual-invitational",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "MOB | Chrininja",
+      "players": [
+        {
+          "id": 155986,
+          "tag": "Chrin",
+          "slug": "user/de389db7"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Gravity",
+      "players": [
+        {
+          "id": 1523908,
+          "tag": "Gravity",
+          "slug": "user/2b48b5e3"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "smol",
+      "players": [
+        {
+          "id": 1422089,
+          "tag": "smolishly",
+          "slug": "user/0e88e257"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Vibin | Jboss",
+      "players": [
+        {
+          "id": 490956,
+          "tag": "Jboss",
+          "slug": "user/605ea1fe"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Demo",
+      "players": [
+        {
+          "id": 2236901,
+          "tag": "Demo",
+          "slug": "user/0bf93dc8"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "jake",
+      "players": [
+        {
+          "id": 1891889,
+          "tag": "jake",
+          "slug": "user/a1fffe96"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Nova",
+      "players": [
+        {
+          "id": 2235982,
+          "tag": "Nova",
+          "slug": "user/28b471eb"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Dogebreath",
+      "players": [
+        {
+          "id": 2232371,
+          "tag": "Dogebreath",
+          "slug": "user/43b2686c"
+        }
+      ]
+    }
+  ],
+  "sets": [],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

@@ -13,7 +13,7 @@ import { count } from '../embeds/shared.js';
 import { LANGUAGES, language, listOf, permissionList, t } from '../i18n.js';
 import { isSelf, linkedPlayer, readTracked, replyEphemeral, replyInParts, replyNotTracked } from './shared.js';
 import { askFirst, confirmable, undoRow } from './confirm.js';
-import { isTO, notTO } from './to.js';
+import { findRegRole, isTO, notTO } from './to.js';
 
 // remove autocompletes with the link as the value, which discord caps at 100
 const SOCIAL_URL_LENGTH = 100;
@@ -565,9 +565,9 @@ const PINGS = {
   registration: {
     list: 'regPings',
     changed: (on) => (on ? t('reg reminders on') : t('reg reminders off')),
-    on: (self) => (self
-      ? t('You\'ll get the Reg Reminders role and its pings for tracked tournaments.')
-      : t('They\'ll get the Reg Reminders role and its pings for tracked tournaments.')),
+    on: (self, roleName = REG_ROLE) => (self
+      ? t`You'll get the ${roleName} role and its pings for tracked tournaments.`
+      : t`They'll get the ${roleName} role and its pings for tracked tournaments.`),
     off: () => t('No more reg reminder pings.'),
   },
   dm_registration: {
@@ -624,7 +624,7 @@ function notifyText(discordId, me, name = null) {
 
 // saves one person's changes and says what changed. linked is their start.gg, which match calls, next opponents and
 // stream alerts need
-function changePings(discordId, changes, linked, self) {
+function changePings(discordId, changes, linked, self, roleName = REG_ROLE) {
   const lines = [];
   const saved = {};
   for (const [ping, on] of Object.entries(changes)) {
@@ -636,38 +636,42 @@ function changePings(discordId, changes, linked, self) {
     state[list] = state[list].filter((each) => each !== discordId);
     if (on) state[list].push(discordId);
     saved[ping] = on;
-    lines.push(on ? PINGS[ping].on(self) : PINGS[ping].off());
+    lines.push(on ? PINGS[ping].on(self, roleName) : PINGS[ping].off());
   }
   save();
   return [...lines, ...pingsOff(saved)];
 }
 
-// the Reg Reminders role shows who has registration on. it's made the first time, and has to be mentionable
-// or the reg reminder that pings it notifies nobody
+// the reg reminders role: the one a TO picked with /t-o role set-reminders, or the Reg Reminders role,
+// made the first time. it has to be mentionable or the reg reminder that pings it notifies nobody
 async function setRegRole(guild, member, on) {
-  let role = guild.roles.cache.find((each) => each.name === REG_ROLE);
+  let role = findRegRole(guild);
   if (!on) {
     if (role) await member.roles.remove(role);
-    return;
+    return role?.name ?? REG_ROLE;
   }
   if (!role) {
     role = await guild.roles.create({ name: REG_ROLE, permissions: [], mentionable: true, reason: 'shows who has /get-roles registration on' });
-  } else if (!role.mentionable) {
-    await role.edit({ mentionable: true }, 'reg reminders ping this role').catch(() => {});
+  } else {
+    if (!role.mentionable && typeof role.edit === 'function') {
+      await role.edit({ mentionable: true }, 'reg reminders ping this role').catch(() => {});
+    }
   }
   await member.roles.add(role);
+  return role.name;
 }
 
 // after the defer, since handing out a role can take discord past the 3 seconds a command gets
 async function replyWithRegRole(interaction, member, on, self, lines) {
+  let roleName = findRegRole(interaction.guild)?.name ?? REG_ROLE;
   try {
-    if (member) await setRegRole(interaction.guild, member, on);
+    if (member) roleName = await setRegRole(interaction.guild, member, on);
   } catch (err) {
     // missing permissions. the pings still work without the role
     if (err.code !== 50013) throw err;
     lines.push(self
-      ? t`-# I couldn't change your ${REG_ROLE} role though, that needs Manage Roles and my role above it.`
-      : t`-# I couldn't change their ${REG_ROLE} role though, that needs Manage Roles and my role above it.`);
+      ? t`-# I couldn't change your ${roleName} role though, that needs Manage Roles and my role above it.`
+      : t`-# I couldn't change their ${roleName} role though, that needs Manage Roles and my role above it.`);
   }
   return interaction.editReply(lines.join('\n'));
 }
@@ -764,7 +768,7 @@ async function notifyPlayer(interaction, changes) {
   if (!Object.keys(changes).length) return replyEphemeral(interaction, notifyText(id ?? '', id && (linkedPlayer(id) ?? player), tag));
   if (!id) return replyEphemeral(interaction, t`${tag} has no Discord connected on start.gg, so there is nobody to ping.`);
 
-  const lines = changePings(id, changes, linkedPlayer(id), false);
+  const lines = changePings(id, changes, linkedPlayer(id), false, findRegRole(interaction.guild)?.name ?? REG_ROLE);
   if (!Object.hasOwn(changes, 'registration')) return replyEphemeral(interaction, lines.join('\n'));
   await interaction.deferReply({ flags: MessageFlags.Ephemeral });
   const member = await interaction.guild.members.fetch(id).catch(() => null);
@@ -785,7 +789,7 @@ async function notifyMember(interaction, picked, changes) {
     const name = self ? null : escapeMarkdown(member.displayName ?? target.displayName ?? target.username);
     return replyEphemeral(interaction, notifyText(target.id, me, name));
   }
-  const lines = changePings(target.id, changes, me, self);
+  const lines = changePings(target.id, changes, me, self, findRegRole(interaction.guild)?.name ?? REG_ROLE);
   if (!Object.hasOwn(changes, 'registration')) return replyEphemeral(interaction, lines.join('\n'));
   await interaction.deferReply({ flags: MessageFlags.Ephemeral });
   return replyWithRegRole(interaction, member, changes.registration, self, lines);

@@ -1,0 +1,101 @@
+{
+  "tournament": {
+    "id": 947428,
+    "name": "Buffalo Monthly 09/12/26",
+    "slug": "tournament/buffalo-monthly-09-12-26",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 14,
+    "startAt": 1789246800,
+    "endAt": 1789264800,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1697568,
+    "name": "Avatar Legends: The Fighting Game Double Elimination",
+    "slug": "tournament/buffalo-monthly-09-12-26/event/avatar-legends-the-fighting-game-double-elimination",
+    "numEntrants": 2,
+    "videogame": {
+      "id": 114292,
+      "displayName": "Avatar Legends: The Fighting Game"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Conrab",
+      "players": [
+        {
+          "id": 2395527,
+          "tag": "Conrab",
+          "slug": "user/7c174e94"
+        }
+      ]
+    },
+    {
+      "name": "Wis'adel's ATM | James Granblue",
+      "players": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue",
+          "slug": "user/aa0a2b57"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Conrab",
+      "players": [
+        {
+          "id": 2395527,
+          "tag": "Conrab",
+          "slug": "user/7c174e94"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Wis'adel's ATM | James Granblue",
+      "players": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue",
+          "slug": "user/aa0a2b57"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "107674565",
+      "wPlayers": [
+        {
+          "id": 2395527,
+          "tag": "Conrab"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue"
+        }
+      ],
+      "wScore": 4,
+      "lScore": 1,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1796901649646,
+  "source": "start.gg"
+}

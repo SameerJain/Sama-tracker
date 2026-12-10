@@ -94,9 +94,9 @@ export function trackedList(players, linked = 0, tournaments = {}) {
   //   return notes.length ? `${playerLink(player)} · ${notes.join(' · ')}` : playerLink(player);
   // });
   const lines = all.map((player) => playerLink(player));
-  if (!all.length) lines.push(t('Nobody yet. `/track add` tracks you.'));
+  if (!all.length) lines.push(t('Nobody yet. `/track add` with your start.gg profile link tracks you.'));
   // opt-out off: lines.push('', t('-# Their placements get posted here, plus their sets and streams once `/track posts` turns them on. Anyone can track or untrack themselves, and TOs can do it for anyone. Players with no reported sets in 6 months come off the list on their own, and `/t-o cleanup` untracks anyone whose start.gg Discord isn\'t in this server. `/link` your own start.gg instead to use the lookups without being posted'));
-  lines.push('', t('-# Their placements, sets and streams get posted here, at any tournament. Anyone can track or untrack themselves, and TOs can do it for anyone. Players with no reported sets in 6 months come off the list on their own, and `/t-o cleanup` untracks anyone whose start.gg Discord isn\'t in this server. `/link` your own start.gg instead to use the lookups without being posted'));
+  lines.push('', t('-# Their placements, sets and streams get posted here, at any tournament. Tracking needs a start.gg profile link: `/track add` with yours, or `/link` it so commands know who you are. Anyone can track or untrack themselves, and TOs can do it for anyone. Players with no reported sets in 6 months come off the list on their own, and `/t-o cleanup` untracks anyone whose start.gg Discord isn\'t in this server. `/link` your own start.gg instead to use the lookups without being posted'));
   if (linked) lines.push(t`-# ${count(linked, 'more person', 'more people')} linked, for lookups only`);
 
   const tracked = stillTracked(tournaments);
@@ -269,9 +269,9 @@ const joined = (...pieces) => (pieces.flat().length ? [pieces.flat().join(' · '
 function shortHelp() {
   const lines = [
     t('**Start here**'),
-    t('`/link` tie your Discord to your start.gg, nothing gets posted. Leaving `player` out looks you up'),
+    t('`/link` tie your Discord to your start.gg profile, nothing gets posted. Leaving `player` out looks you up'),
     // opt-out off: t('`/track add` post your placements here · `/track posts` your set results and stream alerts too'),
-    t('`/track add` post your placements, set results and stream alerts here · `/track remove` stop'),
+    t('`/track add` with your start.gg profile link posts your placements, sets and streams here · `/track remove` stop'),
     t('`/get-roles` pings for match calls, next opponents, streams, reg reminders and 1-hour DMs'),
     t('`/help verbose:True` the full list with the details'),
     ...showGroup('stats',
@@ -302,7 +302,9 @@ function shortHelp() {
     ...joined(
       showGroup('slippi', t('`/slippi leaderboard` netplay ranks')),
       showGroup('matchmaking', t('`/matchmaking role game:` get game pings'), t('`/matchmaking search game:` find games')),
+      showGroup('ask', t('`/ask-me` the Smash helper: Buffalo stats, matchups, or how to use the bot')),
     ),
+    ...joined(showGroup('ask', t('Ping me with a question and I answer the same way, as plain text'))),
     ...joined(showGroup('data', t('`/data` the MNSB and UB Smash data pages')), t('`/t-o auto-posts` what posts here'), t('`/sama-status` uptime and last checks')),
     ...joined(
       showGroup('socials', t('`/socials` saved links')),
@@ -342,7 +344,7 @@ export function help(verbose = false) {
     ],
     [
       t('**Tracking players**'),
-      t('`/track add` track yourself, found by the Discord on your start.gg like `/link`. TOs can add anyone by picking them with `user:` or by start.gg link or ID. Their placements, set results and stream alerts post here, at any tournament'),
+      t('`/track add` track yourself with your start.gg profile link, found by the Discord on your start.gg like `/link`. TOs can add anyone by picking them with `user:` or by start.gg link or ID. Their placements, set results and stream alerts post here, at any tournament'),
       t('`/track remove` stop tracking yourself, or anyone if you\'re a TO. Asks first, then Undo puts them back with their settings for a minute'),
       t('`/track list` everyone tracked, and the tracked tournaments'),
       // opt-out off: t('`/track posts` your set results and stream alerts on or off. TOs can change anyone\'s, or everyone\'s with `player:all`, which asks first. Anyone can look'),
@@ -359,6 +361,8 @@ export function help(verbose = false) {
       t('**TOs**'),
       t('`/t-o role add` give someone the TO role. TOs only'),
       t('`/t-o role set` use an existing server role for TO privileges. Needs Manage Server'),
+      t('`/t-o role set-matchmaking game: role:` use an existing role, like a wifi role, for Ultimate or Melee matchmaking pings. Needs Manage Server'),
+      t('`/t-o role set-reminders role:` use an existing role for reg reminder pings. Needs Manage Server'),
       t('`/t-o role remove` take the TO role off someone. Refuses to remove the last known TO. TOs only'),
       t('`/t-o role list` who the TOs are'),
       t('-# TOs can control automatic messages, track, untrack, change posts and set pings for anyone, take anyone off the Slippi watchlist, and use `/t-o tournament` and `/t-o cleanup`. Everyone else only changes their own. Until the server has a TO role, Manage Server counts as one'),
@@ -366,21 +370,27 @@ export function help(verbose = false) {
     [
       t('**Your pings**'),
       t('`/get-roles` your pings, or anyone\'s for a TO with `user:` or `player:`. `calls` covers match calls, `next` covers next opponents, `streams` covers stream sets, `registration` covers reg reminders, and `dm_registration` and `dm_start` cover 1-hour DMs. `all` changes all six. `player:all` changes everyone tracked and asks first. Leave them out to see yours'),
-      t('-# Only TOs can see or change someone else\'s with `user:` or `player:`, and only `user:` or `player:`, not both. `calls`, `next` and `streams` need whoever it\'s for linked, or tracked with Discord on start.gg, and only ping where that post is on for the tournament. `registration` pings the Reg Reminders role. Registration DMs skip registered players when start.gg has their Discord. DMs only go to current server members, checked right before each goes out'),
+      t('-# Only TOs can see or change someone else\'s with `user:` or `player:`, and only `user:` or `player:`, not both. `calls`, `next` and `streams` need whoever it\'s for linked, or tracked with Discord on start.gg, and only ping where that post is on for the tournament. `registration` pings whoever\'s role a TO picked with `/t-o role set-reminders`, or the Reg Reminders role. Registration DMs skip registered players when start.gg has their Discord. DMs only go to current server members, checked right before each goes out'),
     ],
     showGroup('matchmaking',
       t('**Matchmaking**'),
       t('`/matchmaking role` get the Ultimate or Melee Matchmaking role with `game:`, or take it off if you have it. `duration:` keeps it for that many hours, like 2 or 0.5 for 30 minutes, then it comes off on its own'),
       t('`/matchmaking search` ping that role to find games. `message:` says what you want, like your connect code. `thread:True` starts a thread to arrange them, named like `Melee:Sam (10/21)`. Only people with the role can, once every 10 minutes per game'),
       t('`/matchmaking channel` where a game\'s searches post with `game:` and `channel:`, or every game\'s with `game:All games`. TOs only to change it, anyone can look. Left out means wherever the command runs. `clear:True` goes back to that'),
-      t('-# Anyone can @ the roles without the commands too. The bot makes each one the first time someone asks for it'),
+      t('`/t-o role set-matchmaking game: role:` point Ultimate or Melee pings at a role that already exists, like a wifi role. Needs Manage Server'),
+      t('-# Anyone can @ the roles without the commands too. The bot makes each matchmaking role the first time someone asks for it, unless a TO already pointed it at an existing role'),
     ),
     [
       t('**Linking yourself**'),
-      t('`/link` tie your Discord to your start.gg. Leave out the link and it finds yours'),
+      t('`/link` tie your Discord to your start.gg profile link. Leave out the link and it finds yours by the Discord connected on start.gg'),
       t('`/unlink` undo that, with an Undo button for a minute'),
-      t('-# Tracking posts someone\'s results here. Linking posts nothing, it just tells commands who you are: a blank player means you, and others can pick you. Tracked players with Discord on start.gg don\'t need it'),
+      t('-# Tracking needs your start.gg profile: `/track add` with its link, or `/link` so commands know who you are. Tracking posts someone\'s results here. Linking posts nothing, it just tells commands who you are: a blank player means you, and others can pick you. Tracked players with Discord on start.gg don\'t need it'),
     ],
+    showGroup('ask',
+      t('**Smash helper**'),
+      t('`/ask-me` ask about Buffalo stats, matchups, or how to use the bot. Plain text answer, like "how often did Tea attend" or "how do I beat Snake"'),
+      t('-# Mention me directly for the same helper in plain text. It can research guides, memes, upcoming events and registration links, and use saved Buffalo brackets or live start.gg lookups. Sources and sample limits matter. `/t-o feature-select group:ask` turns both forms on or off'),
+    ),
     showGroup('stats',
       t('**Player stats**'),
       t('`/stats` set record, placements and best upset'),

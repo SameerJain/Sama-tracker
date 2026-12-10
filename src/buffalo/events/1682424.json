@@ -1,0 +1,1583 @@
+{
+  "tournament": {
+    "id": 940145,
+    "name": "SmashCade 2",
+    "slug": "tournament/smashcade-2-4",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 73,
+    "startAt": 1792335600,
+    "endAt": 1792382340,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 629994
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1682424,
+    "name": "Rivals 2",
+    "slug": "tournament/smashcade-2-4/event/rivals-2",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 53945,
+      "displayName": "Rivals of Aether II"
+    }
+  },
+  "entrants": [
+    {
+      "name": "SU | Scooby",
+      "players": [
+        {
+          "id": 1187176,
+          "tag": "Scooby",
+          "slug": "user/9de46e3b"
+        }
+      ]
+    },
+    {
+      "name": "DNMC | DynamicMeme",
+      "players": [
+        {
+          "id": 409328,
+          "tag": "DynamicMeme",
+          "slug": "user/8d5d873e"
+        }
+      ]
+    },
+    {
+      "name": "CORNCOBTV | Legion",
+      "players": [
+        {
+          "id": 180890,
+          "tag": "Legion",
+          "slug": "user/c31f47c4"
+        }
+      ]
+    },
+    {
+      "name": "SoCal's Son | Emerald_87",
+      "players": [
+        {
+          "id": 3821777,
+          "tag": "Emerald_87",
+          "slug": "user/83e6fb3e"
+        }
+      ]
+    },
+    {
+      "name": "Samatron",
+      "players": [
+        {
+          "id": 1176894,
+          "tag": "Samatron",
+          "slug": "user/f64a83c8"
+        }
+      ]
+    },
+    {
+      "name": "tabby :3",
+      "players": [
+        {
+          "id": 3071050,
+          "tag": "tabby :3",
+          "slug": "user/014674ba"
+        }
+      ]
+    },
+    {
+      "name": "Akbros | SassyFlygon",
+      "players": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon",
+          "slug": "user/50cc0b3b"
+        }
+      ]
+    },
+    {
+      "name": "NAZ | RedPhantom",
+      "players": [
+        {
+          "id": 2423882,
+          "tag": "RedPhantom",
+          "slug": "user/cce677a0"
+        }
+      ]
+    },
+    {
+      "name": "Kyubi~",
+      "players": [
+        {
+          "id": 4947159,
+          "tag": "Kyubi~",
+          "slug": "user/b6eefb21"
+        }
+      ]
+    },
+    {
+      "name": "Mirror Magic",
+      "players": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic",
+          "slug": "user/996e9412"
+        }
+      ]
+    },
+    {
+      "name": "DrkF. | lucipawz",
+      "players": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420",
+          "slug": "user/46892a0d"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Akbros | SassyFlygon",
+      "players": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon",
+          "slug": "user/50cc0b3b"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "SoCal's Son | Emerald_87",
+      "players": [
+        {
+          "id": 3821777,
+          "tag": "Emerald_87",
+          "slug": "user/83e6fb3e"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "DrkF. | lucipawz",
+      "players": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420",
+          "slug": "user/46892a0d"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "SU | Scooby",
+      "players": [
+        {
+          "id": 1187176,
+          "tag": "Scooby",
+          "slug": "user/9de46e3b"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Kyubi~",
+      "players": [
+        {
+          "id": 4947159,
+          "tag": "Kyubi~",
+          "slug": "user/b6eefb21"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Mirror Magic",
+      "players": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic",
+          "slug": "user/996e9412"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "NAZ | RedPhantom",
+      "players": [
+        {
+          "id": 2423882,
+          "tag": "RedPhantom",
+          "slug": "user/cce677a0"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "tabby :3",
+      "players": [
+        {
+          "id": 3071050,
+          "tag": "tabby :3",
+          "slug": "user/014674ba"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Samatron",
+      "players": [
+        {
+          "id": 1176894,
+          "tag": "Samatron",
+          "slug": "user/f64a83c8"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "DNMC | DynamicMeme",
+      "players": [
+        {
+          "id": 409328,
+          "tag": "DynamicMeme",
+          "slug": "user/8d5d873e"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "CORNCOBTV | Legion",
+      "players": [
+        {
+          "id": 180890,
+          "tag": "Legion",
+          "slug": "user/c31f47c4"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "109121809",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3821777,
+          "tag": "Emerald_87"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "109121840",
+      "wPlayers": [
+        {
+          "id": 3821777,
+          "tag": "Emerald_87"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109121808",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3821777,
+          "tag": "Emerald_87"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109121839",
+      "wPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1187176,
+          "tag": "Scooby"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "109121838",
+      "wPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4947159,
+          "tag": "Kyubi~"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109121837",
+      "wPlayers": [
+        {
+          "id": 1187176,
+          "tag": "Scooby"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "109121807",
+      "wPlayers": [
+        {
+          "id": 3821777,
+          "tag": "Emerald_87"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109121835",
+      "wPlayers": [
+        {
+          "id": 1187176,
+          "tag": "Scooby"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3071050,
+          "tag": "tabby :3"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "109121836",
+      "wPlayers": [
+        {
+          "id": 4947159,
+          "tag": "Kyubi~"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2423882,
+          "tag": "RedPhantom"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109121804",
+      "wPlayers": [
+        {
+          "id": 3821777,
+          "tag": "Emerald_87"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1187176,
+          "tag": "Scooby"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109121833",
+      "wPlayers": [
+        {
+          "id": 4947159,
+          "tag": "Kyubi~"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109121806",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109121831",
+      "wPlayers": [
+        {
+          "id": 3071050,
+          "tag": "tabby :3"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "109121805",
+      "wPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3071050,
+          "tag": "tabby :3"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "109121834",
+      "wPlayers": [
+        {
+          "id": 2423882,
+          "tag": "RedPhantom"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 409328,
+          "tag": "DynamicMeme"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "109121802",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2423882,
+          "tag": "RedPhantom"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109121799",
+      "wPlayers": [
+        {
+          "id": 1187176,
+          "tag": "Scooby"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4947159,
+          "tag": "Kyubi~"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109121803",
+      "wPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109121801",
+      "wPlayers": [
+        {
+          "id": 3071050,
+          "tag": "tabby :3"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 409328,
+          "tag": "DynamicMeme"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109121795",
+      "wPlayers": [
+        {
+          "id": 2423882,
+          "tag": "RedPhantom"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Gouie",
+      "lChar": "Zetterburn",
+      "wEntrant": "24944771",
+      "lEntrant": "25007754",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3821777,
+          "tag": "Emerald_87"
+        }
+      ],
+      "setId": "109121809"
+    },
+    {
+      "wChar": "Zetterburn",
+      "lChar": "Gouie",
+      "wEntrant": "25007754",
+      "lEntrant": "24944771",
+      "wPlayers": [
+        {
+          "id": 3821777,
+          "tag": "Emerald_87"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        }
+      ],
+      "setId": "109121809"
+    },
+    {
+      "wChar": "Gouie",
+      "lChar": "Zetterburn",
+      "wEntrant": "24944771",
+      "lEntrant": "25007754",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3821777,
+          "tag": "Emerald_87"
+        }
+      ],
+      "setId": "109121809"
+    },
+    {
+      "wChar": "Gouie",
+      "lChar": "Zetterburn",
+      "wEntrant": "24944771",
+      "lEntrant": "25007754",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3821777,
+          "tag": "Emerald_87"
+        }
+      ],
+      "setId": "109121809"
+    },
+    {
+      "wChar": "Zetterburn",
+      "lChar": "Fleet",
+      "wEntrant": "25007754",
+      "lEntrant": "24370263",
+      "wPlayers": [
+        {
+          "id": 3821777,
+          "tag": "Emerald_87"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "setId": "109121840"
+    },
+    {
+      "wChar": "Zetterburn",
+      "lChar": "Fleet",
+      "wEntrant": "25007754",
+      "lEntrant": "24370263",
+      "wPlayers": [
+        {
+          "id": 3821777,
+          "tag": "Emerald_87"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "setId": "109121840"
+    },
+    {
+      "wChar": "Zetterburn",
+      "lChar": "Fleet",
+      "wEntrant": "25007754",
+      "lEntrant": "24370263",
+      "wPlayers": [
+        {
+          "id": 3821777,
+          "tag": "Emerald_87"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "setId": "109121840"
+    },
+    {
+      "wChar": "Gouie",
+      "lChar": "Zetterburn",
+      "wEntrant": "24944771",
+      "lEntrant": "25007754",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3821777,
+          "tag": "Emerald_87"
+        }
+      ],
+      "setId": "109121808"
+    },
+    {
+      "wChar": "Gouie",
+      "lChar": "Zetterburn",
+      "wEntrant": "24944771",
+      "lEntrant": "25007754",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3821777,
+          "tag": "Emerald_87"
+        }
+      ],
+      "setId": "109121808"
+    },
+    {
+      "wChar": "Gouie",
+      "lChar": "Zetterburn",
+      "wEntrant": "24944771",
+      "lEntrant": "25007754",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3821777,
+          "tag": "Emerald_87"
+        }
+      ],
+      "setId": "109121808"
+    },
+    {
+      "wChar": "Forsburn",
+      "lChar": "Fleet",
+      "wEntrant": "25017130",
+      "lEntrant": "24370263",
+      "wPlayers": [
+        {
+          "id": 1187176,
+          "tag": "Scooby"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "setId": "109121839"
+    },
+    {
+      "wChar": "Forsburn",
+      "lChar": "Fleet",
+      "wEntrant": "25017130",
+      "lEntrant": "24370263",
+      "wPlayers": [
+        {
+          "id": 1187176,
+          "tag": "Scooby"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "setId": "109121839"
+    },
+    {
+      "wChar": "Fleet",
+      "lChar": "Forsburn",
+      "wEntrant": "24370263",
+      "lEntrant": "25017130",
+      "wPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1187176,
+          "tag": "Scooby"
+        }
+      ],
+      "setId": "109121839"
+    },
+    {
+      "wChar": "Fleet",
+      "lChar": "Forsburn",
+      "wEntrant": "24370263",
+      "lEntrant": "25017130",
+      "wPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1187176,
+          "tag": "Scooby"
+        }
+      ],
+      "setId": "109121839"
+    },
+    {
+      "wChar": "Fleet",
+      "lChar": "Forsburn",
+      "wEntrant": "24370263",
+      "lEntrant": "25017130",
+      "wPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1187176,
+          "tag": "Scooby"
+        }
+      ],
+      "setId": "109121839"
+    },
+    {
+      "wChar": "Fleet",
+      "lChar": "Kragg",
+      "wEntrant": "24370263",
+      "lEntrant": "24871607",
+      "wPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4947159,
+          "tag": "Kyubi~"
+        }
+      ],
+      "setId": "109121838"
+    },
+    {
+      "wChar": "Fleet",
+      "lChar": "Ranno",
+      "wEntrant": "24370263",
+      "lEntrant": "24871607",
+      "wPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4947159,
+          "tag": "Kyubi~"
+        }
+      ],
+      "setId": "109121838"
+    },
+    {
+      "wChar": "Fleet",
+      "lChar": "Ranno",
+      "wEntrant": "24370263",
+      "lEntrant": "24871607",
+      "wPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4947159,
+          "tag": "Kyubi~"
+        }
+      ],
+      "setId": "109121838"
+    },
+    {
+      "wChar": "Forsburn",
+      "lChar": "Maypul",
+      "wEntrant": "25017130",
+      "lEntrant": "24662595",
+      "wPlayers": [
+        {
+          "id": 1187176,
+          "tag": "Scooby"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "setId": "109121837"
+    },
+    {
+      "wChar": "Maypul",
+      "lChar": "Forsburn",
+      "wEntrant": "24662595",
+      "lEntrant": "25017130",
+      "wPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1187176,
+          "tag": "Scooby"
+        }
+      ],
+      "setId": "109121837"
+    },
+    {
+      "wChar": "Forsburn",
+      "lChar": "Maypul",
+      "wEntrant": "25017130",
+      "lEntrant": "24662595",
+      "wPlayers": [
+        {
+          "id": 1187176,
+          "tag": "Scooby"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "setId": "109121837"
+    },
+    {
+      "wChar": "Forsburn",
+      "lChar": "Maypul",
+      "wEntrant": "25017130",
+      "lEntrant": "24662595",
+      "wPlayers": [
+        {
+          "id": 1187176,
+          "tag": "Scooby"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "setId": "109121837"
+    },
+    {
+      "wChar": "Zetterburn",
+      "lChar": "Fleet",
+      "wEntrant": "25007754",
+      "lEntrant": "24370263",
+      "wPlayers": [
+        {
+          "id": 3821777,
+          "tag": "Emerald_87"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "setId": "109121807"
+    },
+    {
+      "wChar": "Zetterburn",
+      "lChar": "Fleet",
+      "wEntrant": "25007754",
+      "lEntrant": "24370263",
+      "wPlayers": [
+        {
+          "id": 3821777,
+          "tag": "Emerald_87"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "setId": "109121807"
+    },
+    {
+      "wChar": "Zetterburn",
+      "lChar": "Fleet",
+      "wEntrant": "25007754",
+      "lEntrant": "24370263",
+      "wPlayers": [
+        {
+          "id": 3821777,
+          "tag": "Emerald_87"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "setId": "109121807"
+    },
+    {
+      "wChar": "Forsburn",
+      "lChar": "Clairen",
+      "wEntrant": "25017130",
+      "lEntrant": "24982550",
+      "wPlayers": [
+        {
+          "id": 1187176,
+          "tag": "Scooby"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3071050,
+          "tag": "tabby :3"
+        }
+      ],
+      "setId": "109121835"
+    },
+    {
+      "wChar": "Clairen",
+      "lChar": "Forsburn",
+      "wEntrant": "24982550",
+      "lEntrant": "25017130",
+      "wPlayers": [
+        {
+          "id": 3071050,
+          "tag": "tabby :3"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1187176,
+          "tag": "Scooby"
+        }
+      ],
+      "setId": "109121835"
+    },
+    {
+      "wChar": "Forsburn",
+      "lChar": "Clairen",
+      "wEntrant": "25017130",
+      "lEntrant": "24982550",
+      "wPlayers": [
+        {
+          "id": 1187176,
+          "tag": "Scooby"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3071050,
+          "tag": "tabby :3"
+        }
+      ],
+      "setId": "109121835"
+    },
+    {
+      "wChar": "Forsburn",
+      "lChar": "Clairen",
+      "wEntrant": "25017130",
+      "lEntrant": "24982550",
+      "wPlayers": [
+        {
+          "id": 1187176,
+          "tag": "Scooby"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3071050,
+          "tag": "tabby :3"
+        }
+      ],
+      "setId": "109121835"
+    },
+    {
+      "wChar": "Kragg",
+      "lChar": "Clairen",
+      "wEntrant": "24871607",
+      "lEntrant": "24885515",
+      "wPlayers": [
+        {
+          "id": 4947159,
+          "tag": "Kyubi~"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2423882,
+          "tag": "RedPhantom"
+        }
+      ],
+      "setId": "109121836"
+    },
+    {
+      "wChar": "Kragg",
+      "lChar": "Clairen",
+      "wEntrant": "24871607",
+      "lEntrant": "24885515",
+      "wPlayers": [
+        {
+          "id": 4947159,
+          "tag": "Kyubi~"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2423882,
+          "tag": "RedPhantom"
+        }
+      ],
+      "setId": "109121836"
+    },
+    {
+      "wChar": "Wrastor",
+      "lChar": "Clairen",
+      "wEntrant": "24871607",
+      "lEntrant": "24885515",
+      "wPlayers": [
+        {
+          "id": 4947159,
+          "tag": "Kyubi~"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2423882,
+          "tag": "RedPhantom"
+        }
+      ],
+      "setId": "109121836"
+    },
+    {
+      "wChar": "Zetterburn",
+      "lChar": "Forsburn",
+      "wEntrant": "25007754",
+      "lEntrant": "25017130",
+      "wPlayers": [
+        {
+          "id": 3821777,
+          "tag": "Emerald_87"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1187176,
+          "tag": "Scooby"
+        }
+      ],
+      "setId": "109121804"
+    },
+    {
+      "wChar": "Zetterburn",
+      "lChar": "Forsburn",
+      "wEntrant": "25007754",
+      "lEntrant": "25017130",
+      "wPlayers": [
+        {
+          "id": 3821777,
+          "tag": "Emerald_87"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1187176,
+          "tag": "Scooby"
+        }
+      ],
+      "setId": "109121804"
+    },
+    {
+      "wChar": "Kragg",
+      "lChar": "La Reina",
+      "wEntrant": "24871607",
+      "lEntrant": "25012058",
+      "wPlayers": [
+        {
+          "id": 4947159,
+          "tag": "Kyubi~"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "setId": "109121833"
+    },
+    {
+      "wChar": "Kragg",
+      "lChar": "La Reina",
+      "wEntrant": "24871607",
+      "lEntrant": "25012058",
+      "wPlayers": [
+        {
+          "id": 4947159,
+          "tag": "Kyubi~"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "setId": "109121833"
+    },
+    {
+      "wChar": "Gouie",
+      "lChar": "Maypul",
+      "wEntrant": "24944771",
+      "lEntrant": "24662595",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "setId": "109121806"
+    },
+    {
+      "wChar": "Gouie",
+      "lChar": "Maypul",
+      "wEntrant": "24944771",
+      "lEntrant": "24662595",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "setId": "109121806"
+    },
+    {
+      "wChar": "Gouie",
+      "lChar": "Maypul",
+      "wEntrant": "24944771",
+      "lEntrant": "24662595",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "setId": "109121806"
+    },
+    {
+      "wChar": "Clairen",
+      "lChar": "Fleet",
+      "wEntrant": "24982550",
+      "lEntrant": "24370263",
+      "wPlayers": [
+        {
+          "id": 3071050,
+          "tag": "tabby :3"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "setId": "109121805"
+    },
+    {
+      "wChar": "Fleet",
+      "lChar": "Clairen",
+      "wEntrant": "24370263",
+      "lEntrant": "24982550",
+      "wPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3071050,
+          "tag": "tabby :3"
+        }
+      ],
+      "setId": "109121805"
+    },
+    {
+      "wChar": "Fleet",
+      "lChar": "Clairen",
+      "wEntrant": "24370263",
+      "lEntrant": "24982550",
+      "wPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3071050,
+          "tag": "tabby :3"
+        }
+      ],
+      "setId": "109121805"
+    },
+    {
+      "wChar": "Gouie",
+      "lChar": "Clairen",
+      "wEntrant": "24944771",
+      "lEntrant": "24885515",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2423882,
+          "tag": "RedPhantom"
+        }
+      ],
+      "setId": "109121802"
+    },
+    {
+      "wChar": "Gouie",
+      "lChar": "Clairen",
+      "wEntrant": "24944771",
+      "lEntrant": "24885515",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2423882,
+          "tag": "RedPhantom"
+        }
+      ],
+      "setId": "109121802"
+    },
+    {
+      "wChar": "Forsburn",
+      "lChar": "Kragg",
+      "wEntrant": "25017130",
+      "lEntrant": "24871607",
+      "wPlayers": [
+        {
+          "id": 1187176,
+          "tag": "Scooby"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4947159,
+          "tag": "Kyubi~"
+        }
+      ],
+      "setId": "109121799"
+    },
+    {
+      "wChar": "Forsburn",
+      "lChar": "Zetterburn",
+      "wEntrant": "25017130",
+      "lEntrant": "24871607",
+      "wPlayers": [
+        {
+          "id": 1187176,
+          "tag": "Scooby"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4947159,
+          "tag": "Kyubi~"
+        }
+      ],
+      "setId": "109121799"
+    },
+    {
+      "wChar": "Maypul",
+      "lChar": "La Reina",
+      "wEntrant": "24662595",
+      "lEntrant": "25012058",
+      "wPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "setId": "109121803"
+    },
+    {
+      "wChar": "Maypul",
+      "lChar": "La Reina",
+      "wEntrant": "24662595",
+      "lEntrant": "25012058",
+      "wPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "setId": "109121803"
+    },
+    {
+      "wChar": "Clairen",
+      "lChar": "Gouie",
+      "wEntrant": "24982550",
+      "lEntrant": "25012817",
+      "wPlayers": [
+        {
+          "id": 3071050,
+          "tag": "tabby :3"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 409328,
+          "tag": "DynamicMeme"
+        }
+      ],
+      "setId": "109121801"
+    },
+    {
+      "wChar": "Clairen",
+      "lChar": "Absa",
+      "wEntrant": "24982550",
+      "lEntrant": "25012817",
+      "wPlayers": [
+        {
+          "id": 3071050,
+          "tag": "tabby :3"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 409328,
+          "tag": "DynamicMeme"
+        }
+      ],
+      "setId": "109121801"
+    }
+  ],
+  "complete": true,
+  "fetchedAt": 1796900650787,
+  "source": "start.gg"
+}

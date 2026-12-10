@@ -64,6 +64,7 @@ const POSTS = new Set(['matchmaking search', 'registration-warn', ...FUN]);
 const FEATURES = [
   { label: 'Meme posts', group: 'fun' },
   { label: 'sam.ai', group: 'samai' },
+  { label: 'Smash helper', group: 'ask' },
   { label: 'Data pages', group: 'data' },
   { label: 'Socials', group: 'socials' },
   { label: 'Matchmaking', group: 'matchmaking' },
@@ -92,6 +93,7 @@ const AREAS = [
   ['Stats', ['profile', 'stats', 'recent', 'run', 'progress', 'h2h', 'predict', 'scout', 'doubles', 'characters']],
   ['Slippi', ['slippi']],
   ['Matchmaking', ['matchmaking']],
+  ['Smash helper', ['ask-me']],
   ['Fun', ['samai', 'view_pfp', ...FUN]],
 ];
 const areaOf = (name) => AREAS.find(([, starts]) => starts.some((start) => name === start || name.startsWith(`${start} `)))?.[0] ?? 'Other';

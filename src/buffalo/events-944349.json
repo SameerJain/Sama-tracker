@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1691147,
+    "name": "Melee Doubles",
+    "slug": "tournament/pool-party-2-squeegional-regional/event/melee-doubles",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  {
+    "id": 1691146,
+    "name": "Melee Singles",
+    "slug": "tournament/pool-party-2-squeegional-regional/event/melee-singles",
+    "numEntrants": 25,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  {
+    "id": 1715392,
+    "name": "Redemption Bracket",
+    "slug": "tournament/pool-party-2-squeegional-regional/event/redemption-bracket",
+    "numEntrants": 9,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  }
+]

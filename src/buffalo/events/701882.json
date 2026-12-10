@@ -1,0 +1,139 @@
+{
+  "tournament": {
+    "id": 430036,
+    "isOnline": false
+  },
+  "event": {
+    "id": 701882,
+    "name": "Ultimate Doubles",
+    "videogame": {
+      "id": 1386
+    }
+  },
+  "entrants": [
+    {
+      "name": "Kilekion / jobiawn",
+      "players": [
+        {
+          "id": 1988516,
+          "tag": "Quetzka",
+          "slug": "user/2598a4c2"
+        },
+        {
+          "id": 2670732,
+          "tag": "jobiawn",
+          "slug": "user/e20de734"
+        }
+      ]
+    },
+    {
+      "name": "Plated / Me",
+      "players": [
+        {
+          "id": 1009048,
+          "tag": "Plated",
+          "slug": "user/bd1156ba"
+        },
+        {
+          "id": 1023661,
+          "tag": "Me",
+          "slug": "user/e563db83"
+        }
+      ]
+    },
+    {
+      "name": "Skyy / Corey",
+      "players": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW",
+          "slug": "user/4c99d3df"
+        },
+        {
+          "id": 2653189,
+          "tag": "SkyyGuy85",
+          "slug": "user/42bbeb26"
+        }
+      ]
+    },
+    {
+      "name": "Rinn / Flexworld",
+      "players": [
+        {
+          "id": 1428061,
+          "tag": "Rinn",
+          "slug": "user/2de29d47"
+        },
+        {
+          "id": 2715166,
+          "tag": "Flexworld"
+        }
+      ]
+    },
+    {
+      "name": "Deez / Drip",
+      "players": [
+        {
+          "id": 1210907,
+          "tag": "Drip",
+          "slug": "user/10e50fec"
+        },
+        {
+          "id": 1643987,
+          "tag": "Francesco",
+          "slug": "user/c0b5b5ed"
+        }
+      ]
+    },
+    {
+      "name": "TP / Kabayeezy",
+      "players": [
+        {
+          "id": 1512891,
+          "tag": "TP",
+          "slug": "user/2b7ea748"
+        },
+        {
+          "id": 1256099,
+          "tag": "Kabayeezy",
+          "slug": "user/4dbdee61"
+        }
+      ]
+    },
+    {
+      "name": "adarsh100 / Nate",
+      "players": [
+        {
+          "id": 978515,
+          "tag": "Pinhead Larry",
+          "slug": "user/d731ac10"
+        },
+        {
+          "id": 2714292,
+          "tag": "adarsh100",
+          "slug": "user/9058c80e"
+        }
+      ]
+    },
+    {
+      "name": "Mr.Mudkip / Sauce",
+      "players": [
+        {
+          "id": 793599,
+          "tag": "Mr.Mudkip",
+          "slug": "user/f174280d"
+        },
+        {
+          "id": 2276114,
+          "tag": "Sauce",
+          "slug": "user/813de782"
+        }
+      ]
+    }
+  ],
+  "standings": [],
+  "sets": [],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

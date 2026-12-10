@@ -3,8 +3,8 @@ export default {
   'Sama-tracker': 'Sama-tracker',
   // the short card
   '**Start here**': '**Empieza aquí**',
-  '`/link` tie your Discord to your start.gg, nothing gets posted. Leaving `player` out looks you up':
-    '`/link` vincula tu Discord con tu start.gg, sin publicar nada. Dejar `player` vacío te busca a ti',
+  '`/link` tie your Discord to your start.gg profile, nothing gets posted. Leaving `player` out looks you up':
+    '`/link` vincula tu Discord con tu perfil de start.gg, sin publicar nada. Dejar `player` vacío te busca a ti',
   '`/track add` post your placements here · `/track posts` your set results and stream alerts too':
     '`/track add` publica aquí tus posiciones · `/track posts` también tus resultados de sets y avisos de stream',
   '`/get-roles` pings for match calls, next opponents, streams, reg reminders and 1-hour DMs':
@@ -58,8 +58,8 @@ export default {
   '-# Leave every option blank to see the current settings. Only TOs can change them':
     '-# Deja todas las opciones vacías para ver los ajustes actuales. Solo los TOs pueden cambiarlos',
   '**Tracking players**': '**Seguir jugadores**',
-  '`/track add` track yourself, found by the Discord on your start.gg like `/link`. TOs can add anyone by picking them with `user:` or by start.gg link or ID. Their placements, set results and stream alerts post here, at any tournament':
-    '`/track add` síguete a ti mismo, te encuentra por el Discord de tu start.gg como `/link`. Los TOs pueden agregar a cualquiera eligiéndolo con `user:` o con el enlace o ID de start.gg. Sus posiciones, resultados de sets y avisos de stream se publican aquí, en cualquier torneo',
+  '`/track add` track yourself with your start.gg profile link, found by the Discord on your start.gg like `/link`. TOs can add anyone by picking them with `user:` or by start.gg link or ID. Their placements, set results and stream alerts post here, at any tournament':
+    '`/track add` síguete con tu enlace de perfil de start.gg, te encuentra por el Discord de tu start.gg como `/link`. Los TOs pueden agregar a cualquiera eligiéndolo con `user:` o con el enlace o ID de start.gg. Sus posiciones, resultados de sets y avisos de stream se publican aquí, en cualquier torneo',
   '`/track remove` stop tracking yourself, or anyone if you\'re a TO. Asks first, then Undo puts them back with their settings for a minute':
     '`/track remove` deja de seguirte, o a cualquiera si eres TO. Pregunta primero, y luego Deshacer lo devuelve con sus ajustes durante un minuto',
   '`/track list` everyone tracked, and the tracked tournaments': '`/track list` todos los jugadores seguidos y los torneos seguidos',
@@ -86,8 +86,8 @@ export default {
     '-# Los TOs manejan las publicaciones automáticas, siguen y dejan de seguir, cambian publicaciones y pings de cualquiera, quitan a cualquiera de la lista de Slippi y usan `/t-o tournament` y `/t-o cleanup`. Los demás solo cambian lo suyo. Mientras el servidor no tenga rol TO, Gestionar servidor cuenta como uno',
   '`/get-roles` your pings, or anyone\'s for a TO with `user:` or `player:`. `calls` covers match calls, `next` covers next opponents, `streams` covers stream sets, `registration` covers reg reminders, and `dm_registration` and `dm_start` cover 1-hour DMs. `all` changes all six. `player:all` changes everyone tracked and asks first. Leave them out to see yours':
     '`/get-roles` tus pings, o los de cualquiera para un TO con `user:` o `player:`. `calls` son los llamados de partida, `next` los próximos rivales, `streams` los sets en stream, `registration` los recordatorios de inscripción, y `dm_registration` y `dm_start` los DMs 1 hora antes. `all` cambia los seis. `player:all` cambia a todos los seguidos y pregunta primero. Déjalos vacíos para ver los tuyos',
-  '-# Only TOs can see or change someone else\'s with `user:` or `player:`, and only `user:` or `player:`, not both. `calls`, `next` and `streams` need whoever it\'s for linked, or tracked with Discord on start.gg, and only ping where that post is on for the tournament. `registration` pings the Reg Reminders role. Registration DMs skip registered players when start.gg has their Discord. DMs only go to current server members, checked right before each goes out':
-    '-# Solo los TOs pueden ver o cambiar los de otra persona con `user:` o `player:`, y solo uno de los dos, no ambos. `calls`, `next` y `streams` necesitan que esa persona esté vinculada, o seguida con Discord en start.gg, y solo dan ping donde esa publicación está encendida para el torneo. `registration` da ping al rol Reg Reminders. Los DMs de inscripción se saltan a quien ya está inscrito cuando start.gg tiene su Discord. Los DMs solo llegan a quien sigue en el servidor, revisado justo antes de mandar cada uno',
+  '-# Only TOs can see or change someone else\'s with `user:` or `player:`, and only `user:` or `player:`, not both. `calls`, `next` and `streams` need whoever it\'s for linked, or tracked with Discord on start.gg, and only ping where that post is on for the tournament. `registration` pings whoever\'s role a TO picked with `/t-o role set-reminders`, or the Reg Reminders role. Registration DMs skip registered players when start.gg has their Discord. DMs only go to current server members, checked right before each goes out':
+    '-# Solo los TOs pueden ver o cambiar los de otra persona con `user:` o `player:`, y solo uno de los dos, no ambos. `calls`, `next` y `streams` necesitan que esa persona esté vinculada, o seguida con Discord en start.gg, y solo dan ping donde esa publicación está encendida para el torneo. `registration` da ping al rol que un TO eligió con `/t-o role set-reminders`, o al rol Reg Reminders. Los DMs de inscripción se saltan a quien ya está inscrito cuando start.gg tiene su Discord. Los DMs solo llegan a quien sigue en el servidor, revisado justo antes de mandar cada uno',
   '**Matchmaking**': '**Matchmaking**',
   '`/matchmaking role` get the Ultimate or Melee Matchmaking role with `game:`, or take it off if you have it. `duration:` keeps it for that many hours, like 2 or 0.5 for 30 minutes, then it comes off on its own':
     '`/matchmaking role` toma el rol Ultimate o Melee Matchmaking con `game:`, o quítatelo si ya lo tienes. `duration:` te lo deja esas horas, como 2, o 0.5 para 30 minutos, y luego se quita solo',
@@ -95,14 +95,18 @@ export default {
     '`/matchmaking search` dale ping a ese rol para buscar partidas. `message:` dice lo que buscas, como tu código de conexión. `thread:True` abre un hilo para organizarlas, con un nombre como `Melee:Sam (10/21)`. Solo quienes tienen el rol pueden usarlo, una vez cada 10 minutos por juego',
   '`/matchmaking channel` where a game\'s searches post with `game:` and `channel:`, or every game\'s with `game:All games`. TOs only to change it, anyone can look. Left out means wherever the command runs. `clear:True` goes back to that':
     '`/matchmaking channel` dónde se publican las búsquedas de un juego, con `game:` y `channel:`, o las de todos con `game:Todos los juegos`. Solo los TOs lo cambian, cualquiera puede verlo. Vacío significa donde se use el comando. `clear:True` vuelve a eso',
-  '-# Anyone can @ the roles without the commands too. The bot makes each one the first time someone asks for it':
-    '-# Cualquiera puede mencionar los roles con @ sin usar los comandos. El bot crea cada uno la primera vez que alguien lo pide',
+  '`/t-o role set-matchmaking game: role:` point Ultimate or Melee pings at a role that already exists, like a wifi role. Needs Manage Server': '`/t-o role set-matchmaking game: role:` dirige los pings de Ultimate o Melee a un rol que ya existe, como un rol wifi. Necesita Gestionar servidor',
+  '-# Anyone can @ the roles without the commands too. The bot makes each matchmaking role the first time someone asks for it, unless a TO already pointed it at an existing role':
+    '-# Cualquiera puede mencionar los roles con @ sin usar los comandos. El bot crea cada rol de matchmaking la primera vez que alguien lo pide, salvo que un TO ya lo haya dirigido a un rol existente',
   '**Linking yourself**': '**Vincularte**',
-  '`/link` tie your Discord to your start.gg. Leave out the link and it finds yours':
-    '`/link` vincula tu Discord con tu start.gg. Si dejas el enlace vacío, encuentra el tuyo',
+  '`/link` tie your Discord to your start.gg profile link. Leave out the link and it finds yours by the Discord connected on start.gg':
+    '`/link` vincula tu Discord con tu enlace de perfil de start.gg. Si dejas el enlace vacío, lo busca por el Discord conectado en start.gg',
   '`/unlink` undo that, with an Undo button for a minute': '`/unlink` deshace eso, con un botón Deshacer durante un minuto',
-  '-# Tracking posts someone\'s results here. Linking posts nothing, it just tells commands who you are: a blank player means you, and others can pick you. Tracked players with Discord on start.gg don\'t need it':
-    '-# Seguir a alguien publica sus resultados aquí. Vincular no publica nada, solo le dice a los comandos quién eres: un jugador vacío eres tú y otros pueden elegirte. Los jugadores seguidos con Discord en start.gg no lo necesitan',
+  '-# Tracking needs your start.gg profile: `/track add` with its link, or `/link` so commands know who you are. Tracking posts someone\'s results here. Linking posts nothing, it just tells commands who you are: a blank player means you, and others can pick you. Tracked players with Discord on start.gg don\'t need it':
+    '-# Para seguirte hace falta tu perfil de start.gg: `/track add` con su enlace, o `/link` para que los comandos sepan quién eres. Seguir a alguien publica sus resultados aquí. Vincular no publica nada, solo le dice a los comandos quién eres: un jugador vacío eres tú y otros pueden elegirte. Los jugadores seguidos con Discord en start.gg no lo necesitan',
+  '**Smash helper**': '**Ayudante de Smash**',
+  '`/ask-me` ask about Buffalo stats, matchups, or how to use the bot. Plain text answer, like "how often did Tea attend" or "how do I beat Snake"': '`/ask-me` pregunta sobre estadísticas de Buffalo, matchups o cómo usar el bot. Respuesta en texto, como "cuántas veces fue Tea" o "cómo le gano a Snake"',
+  '-# Mention me directly for the same helper in plain text. It can research guides, memes, upcoming events and registration links, and use saved Buffalo brackets or live start.gg lookups. Sources and sample limits matter. `/t-o feature-select group:ask` turns both forms on or off': '-# Mencióname directamente para usar el mismo ayudante en texto. Puede investigar guías, memes, próximos eventos y enlaces de inscripción, y consultar brackets guardados de Buffalo o start.gg en vivo. Importan las fuentes y los límites de la muestra. `/t-o feature-select group:ask` activa o desactiva ambas formas',
   '**Player stats**': '**Estadísticas de jugadores**',
   '`/stats` set record, placements and best upset': '`/stats` récord de sets, posiciones y mejor upset',
   '`/doubles` one player\'s 2v2 record, partners and placements': '`/doubles` récord en 2v2 de un jugador, sus compañeros y posiciones',
@@ -223,7 +227,7 @@ export default {
     '**Actualizaciones del bot.** Una vez por versión nueva en el canal del bot de cada servidor, con cuándo se publicó y el mensaje del commit. Si una no sale, se reintenta cada minuto, incluso después de configurar el canal o reiniciar. `/t-o auto-posts updates:False` las apaga',
   '`/t-o feature-select` turn groups of commands on or off, like the fun commands or stat lookups': '`/t-o feature-select` activa o apaga grupos de comandos, como los de diversión o las estadísticas',
   '`/t-o feature-select` which groups of commands are on here and whether stat answers are public, `private:True` or always private (`stat_replies:`). Anyone can look, TOs change them': '`/t-o feature-select` qué grupos de comandos están activos aquí y si las estadísticas son públicas, con `private:True` o siempre privadas (`stat_replies:`). Cualquiera ve, los TOs cambian',
-  '`/track add` post your placements, set results and stream alerts here · `/track remove` stop': '`/track add` publica aquí tus posiciones, resultados de sets y avisos de stream · `/track remove` para dejarlo',
+  '`/track add` with your start.gg profile link posts your placements, sets and streams here · `/track remove` stop': '`/track add` con tu enlace de perfil de start.gg publica aquí tus posiciones, sets y streams · `/track remove` para dejarlo',
   '-# `player:all` works with upcoming and recent. Leaving `player` out means you': '-# `player:all` funciona con upcoming y recent. Dejar `player` vacío significa tú',
   '`/t-o tournament add tournament:` post every set, stream, call and top 8 from it · `/t-o auto-posts auto_track:` track them on their own': '`/t-o tournament add tournament:` publica cada set, stream, llamado y top 8 de un torneo · `/t-o auto-posts auto_track:` los sigue solo',
   '`/t-o tournament add` track a tournament, so every set in it posts, whoever plays. What else it posts follows `/t-o auto-posts`. `add_event:on` also makes a Discord event': '`/t-o tournament add` sigue un torneo, así que cada set se publica, juegue quien juegue. Lo demás que publica sigue a `/t-o auto-posts`. `add_event:on` también crea un evento de Discord',
@@ -232,4 +236,8 @@ export default {
   '`/t-o list` the saved list, tracked players a TO picks for a big server. `/t-o list settings` narrows stream alerts, set results, placements, the weekly recap or set result colors to just them. Anyone can look, TOs change it':
     '`/t-o list` la lista guardada, jugadores seguidos que elige un TO para un servidor grande. `/t-o list settings` limita a ellos los avisos de stream, los resultados de sets, las posiciones, el resumen semanal o los colores de resultados. Cualquiera puede verla, los TOs la cambian',
   '`/t-o list add player:` the saved list · `/t-o list settings` narrow posts to the people on it': '`/t-o list add player:` la lista guardada · `/t-o list settings` limita publicaciones a la gente de la lista',
+  '`/ask-me` the Smash helper: Buffalo stats, matchups, or how to use the bot': '`/ask-me` el ayudante de Smash: estadísticas de Buffalo, matchups o cómo usar el bot',
+  'Ping me with a question and I answer the same way, as plain text': 'Mencióname con una pregunta y respondo igual, en texto',
+  '`/t-o role set-matchmaking game: role:` use an existing role, like a wifi role, for Ultimate or Melee matchmaking pings. Needs Manage Server': '`/t-o role set-matchmaking game: role:` usa un rol que ya existe, como un rol wifi, para los pings de matchmaking de Ultimate o Melee. Necesita Gestionar servidor',
+  '`/t-o role set-reminders role:` use an existing role for reg reminder pings. Needs Manage Server': '`/t-o role set-reminders role:` usa un rol que ya existe para los pings de recordatorios. Necesita Gestionar servidor',
 };

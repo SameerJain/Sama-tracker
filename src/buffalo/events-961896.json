@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1728250,
+    "name": "Ultimate Singles",
+    "slug": "tournament/smash-royale-48/event/ultimate-singles",
+    "numEntrants": 25,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1728251,
+    "name": "Redemption Bracket",
+    "slug": "tournament/smash-royale-48/event/redemption-bracket",
+    "numEntrants": 14,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1728272,
+    "name": "Melee Singles",
+    "slug": "tournament/smash-royale-48/event/melee-singles",
+    "numEntrants": 13,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  }
+]

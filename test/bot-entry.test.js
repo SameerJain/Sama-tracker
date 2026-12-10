@@ -125,6 +125,15 @@ test('a command gets its answer, autocomplete gets choices, and a button runs it
   assert.match(out, /FAKE respond/);
 });
 
+test('the real mention listener answers and logs a refused reply without crashing', (t) => {
+  const good = runBot(t, SINGLE, { messages: [{ content: 'who made you' }] });
+  assert.equal(good.status, 0);
+  assert.match(good.out, /FAKE mention .*don't answer that/);
+  const denied = runBot(t, SINGLE, { messages: [{ content: 'who made you', fails: true }] });
+  assert.equal(denied.status, 0);
+  assert.match(denied.err, /mention failed: missing reply permission/);
+});
+
 test('a command that fails hears why however far it got, and a button goes back the way it was', (t) => {
   // discord refusing the answer is what makes each of these fail, so the error reply has somewhere else to go
   const { status, out, err } = runBot(t, SINGLE, {

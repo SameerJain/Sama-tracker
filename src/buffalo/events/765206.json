@@ -1,0 +1,19 @@
+{
+  "tournament": {
+    "id": 469564,
+    "isOnline": false
+  },
+  "event": {
+    "id": 765206,
+    "name": "Amateur Bracket",
+    "videogame": {
+      "id": null
+    }
+  },
+  "entrants": [],
+  "standings": [],
+  "sets": [],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

@@ -1,0 +1,992 @@
+{
+  "tournament": {
+    "id": 926809,
+    "name": "Shut Up And Play! 4",
+    "slug": "tournament/shut-up-and-play-4",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 101,
+    "startAt": 1791039600,
+    "endAt": 1791081000,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1655578,
+    "name": "Guilty Gear Strive",
+    "slug": "tournament/shut-up-and-play-4/event/guilty-gear-strive",
+    "numEntrants": 17,
+    "videogame": {
+      "id": 33945,
+      "displayName": "Guilty Gear: Strive"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Crisis87",
+      "players": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87",
+          "slug": "user/f51ce922"
+        }
+      ]
+    },
+    {
+      "name": "El Niño",
+      "players": [
+        {
+          "id": 4827866,
+          "tag": "El Niño",
+          "slug": "user/9d39fce9"
+        }
+      ]
+    },
+    {
+      "name": "585Z | JoeIdaho",
+      "players": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho",
+          "slug": "user/92cb25b1"
+        }
+      ]
+    },
+    {
+      "name": "Softgreengo",
+      "players": [
+        {
+          "id": 5495574,
+          "tag": "Softgreengo",
+          "slug": "user/ad8767bc"
+        }
+      ]
+    },
+    {
+      "name": "Mr.Mudkip",
+      "players": [
+        {
+          "id": 793599,
+          "tag": "Mr.Mudkip",
+          "slug": "user/f174280d"
+        }
+      ]
+    },
+    {
+      "name": "neighthan",
+      "players": [
+        {
+          "id": 4802430,
+          "tag": "neighthan",
+          "slug": "user/618b2e5e"
+        }
+      ]
+    },
+    {
+      "name": "Spectral_Yuki",
+      "players": [
+        {
+          "id": 2356651,
+          "tag": "Spectral_Yuki",
+          "slug": "user/a87c9a55"
+        }
+      ]
+    },
+    {
+      "name": "Xylophone",
+      "players": [
+        {
+          "id": 4952728,
+          "tag": "Xylophone",
+          "slug": "user/5f6e530d"
+        }
+      ]
+    },
+    {
+      "name": "WMV | 585Z | Little Horns",
+      "players": [
+        {
+          "id": 5370118,
+          "tag": "Little Horns",
+          "slug": "user/5d2a02f4"
+        }
+      ]
+    },
+    {
+      "name": "TritionOfAtlas",
+      "players": [
+        {
+          "id": 4202151,
+          "tag": "TritionOfAtlas",
+          "slug": "user/c3fd9f36"
+        }
+      ]
+    },
+    {
+      "name": "GNC | kosmzone",
+      "players": [
+        {
+          "id": 3190816,
+          "tag": "kosmzone",
+          "slug": "user/f56e5aa9"
+        }
+      ]
+    },
+    {
+      "name": "SMN/BB | samba_migo",
+      "players": [
+        {
+          "id": 2909572,
+          "tag": "samba_migo",
+          "slug": "user/b7509f58"
+        }
+      ]
+    },
+    {
+      "name": "EFT_Ayjae",
+      "players": [
+        {
+          "id": 5459751,
+          "tag": "Ayjae",
+          "slug": "user/71386987"
+        }
+      ]
+    },
+    {
+      "name": "InsomniacMorv",
+      "players": [
+        {
+          "id": 3494478,
+          "tag": "InsomniacMorv",
+          "slug": "user/b2c2ce35"
+        }
+      ]
+    },
+    {
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "name": "RxiD",
+      "players": [
+        {
+          "id": 5502767,
+          "tag": "RxiD",
+          "slug": "user/b2aa0546"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Nepped Hazama",
+      "players": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama",
+          "slug": "user/405082de"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Mr.Mudkip",
+      "players": [
+        {
+          "id": 793599,
+          "tag": "Mr.Mudkip",
+          "slug": "user/f174280d"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Xylophone",
+      "players": [
+        {
+          "id": 4952728,
+          "tag": "Xylophone",
+          "slug": "user/5f6e530d"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "EFT_Ayjae",
+      "players": [
+        {
+          "id": 5459751,
+          "tag": "Ayjae",
+          "slug": "user/71386987"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "SMN/BB | samba_migo",
+      "players": [
+        {
+          "id": 2909572,
+          "tag": "samba_migo",
+          "slug": "user/b7509f58"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Softgreengo",
+      "players": [
+        {
+          "id": 5495574,
+          "tag": "Softgreengo",
+          "slug": "user/ad8767bc"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "InsomniacMorv",
+      "players": [
+        {
+          "id": 3494478,
+          "tag": "InsomniacMorv",
+          "slug": "user/b2c2ce35"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "BFGC | Nepped Hazama",
+      "players": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama",
+          "slug": "user/405082de"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "585Z | JoeIdaho",
+      "players": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho",
+          "slug": "user/92cb25b1"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "GNC | kosmzone",
+      "players": [
+        {
+          "id": 3190816,
+          "tag": "kosmzone",
+          "slug": "user/f56e5aa9"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "WMV | 585Z | Little Horns",
+      "players": [
+        {
+          "id": 5370118,
+          "tag": "Little Horns",
+          "slug": "user/5d2a02f4"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "neighthan",
+      "players": [
+        {
+          "id": 4802430,
+          "tag": "neighthan",
+          "slug": "user/618b2e5e"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "RxiD",
+      "players": [
+        {
+          "id": 5502767,
+          "tag": "RxiD",
+          "slug": "user/b2aa0546"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "TritionOfAtlas",
+      "players": [
+        {
+          "id": 4202151,
+          "tag": "TritionOfAtlas",
+          "slug": "user/c3fd9f36"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Crisis87",
+      "players": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87",
+          "slug": "user/f51ce922"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "El Niño",
+      "players": [
+        {
+          "id": 4827866,
+          "tag": "El Niño",
+          "slug": "user/9d39fce9"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Spectral_Yuki",
+      "players": [
+        {
+          "id": 2356651,
+          "tag": "Spectral_Yuki",
+          "slug": "user/a87c9a55"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "108509624",
+      "wPlayers": [
+        {
+          "id": 793599,
+          "tag": "Mr.Mudkip"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4952728,
+          "tag": "Xylophone"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108509623",
+      "wPlayers": [
+        {
+          "id": 4952728,
+          "tag": "Xylophone"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 793599,
+          "tag": "Mr.Mudkip"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108509630",
+      "wPlayers": [
+        {
+          "id": 4952728,
+          "tag": "Xylophone"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5459751,
+          "tag": "Ayjae"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108509629",
+      "wPlayers": [
+        {
+          "id": 5459751,
+          "tag": "Ayjae"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2909572,
+          "tag": "samba_migo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "108509622",
+      "wPlayers": [
+        {
+          "id": 793599,
+          "tag": "Mr.Mudkip"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4952728,
+          "tag": "Xylophone"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "108494458",
+      "wPlayers": [
+        {
+          "id": 2909572,
+          "tag": "samba_migo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5495574,
+          "tag": "Softgreengo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "108494456",
+      "wPlayers": [
+        {
+          "id": 5495574,
+          "tag": "Softgreengo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "108494457",
+      "wPlayers": [
+        {
+          "id": 5459751,
+          "tag": "Ayjae"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108494453",
+      "wPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3190816,
+          "tag": "kosmzone"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108494455",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3494478,
+          "tag": "InsomniacMorv"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108494394",
+      "wPlayers": [
+        {
+          "id": 793599,
+          "tag": "Mr.Mudkip"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2909572,
+          "tag": "samba_migo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108494451",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4802430,
+          "tag": "neighthan"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108494395",
+      "wPlayers": [
+        {
+          "id": 4952728,
+          "tag": "Xylophone"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5459751,
+          "tag": "Ayjae"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108494452",
+      "wPlayers": [
+        {
+          "id": 3494478,
+          "tag": "InsomniacMorv"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108494449",
+      "wPlayers": [
+        {
+          "id": 3190816,
+          "tag": "kosmzone"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4202151,
+          "tag": "TritionOfAtlas"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108494454",
+      "wPlayers": [
+        {
+          "id": 5495574,
+          "tag": "Softgreengo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5370118,
+          "tag": "Little Horns"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108494391",
+      "wPlayers": [
+        {
+          "id": 2909572,
+          "tag": "samba_migo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108494447",
+      "wPlayers": [
+        {
+          "id": 4802430,
+          "tag": "neighthan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4827866,
+          "tag": "El Niño"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "108494448",
+      "wPlayers": [
+        {
+          "id": 3494478,
+          "tag": "InsomniacMorv"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108494393",
+      "wPlayers": [
+        {
+          "id": 5459751,
+          "tag": "Ayjae"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108494390",
+      "wPlayers": [
+        {
+          "id": 793599,
+          "tag": "Mr.Mudkip"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108494450",
+      "wPlayers": [
+        {
+          "id": 5495574,
+          "tag": "Softgreengo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5502767,
+          "tag": "RxiD"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "108494439",
+      "wPlayers": [
+        {
+          "id": 4827866,
+          "tag": "El Niño"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2356651,
+          "tag": "Spectral_Yuki"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "108494392",
+      "wPlayers": [
+        {
+          "id": 4952728,
+          "tag": "Xylophone"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5370118,
+          "tag": "Little Horns"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108494382",
+      "wPlayers": [
+        {
+          "id": 793599,
+          "tag": "Mr.Mudkip"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5495574,
+          "tag": "Softgreengo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108494389",
+      "wPlayers": [
+        {
+          "id": 5459751,
+          "tag": "Ayjae"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4827866,
+          "tag": "El Niño"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108494388",
+      "wPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4802430,
+          "tag": "neighthan"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108494383",
+      "wPlayers": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5502767,
+          "tag": "RxiD"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "108494387",
+      "wPlayers": [
+        {
+          "id": 5370118,
+          "tag": "Little Horns"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3494478,
+          "tag": "InsomniacMorv"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108494367",
+      "wPlayers": [
+        {
+          "id": 5495574,
+          "tag": "Softgreengo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2356651,
+          "tag": "Spectral_Yuki"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "108494385",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3190816,
+          "tag": "kosmzone"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108494384",
+      "wPlayers": [
+        {
+          "id": 2909572,
+          "tag": "samba_migo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4202151,
+          "tag": "TritionOfAtlas"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108494386",
+      "wPlayers": [
+        {
+          "id": 4952728,
+          "tag": "Xylophone"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1796901649646,
+  "source": "start.gg"
+}

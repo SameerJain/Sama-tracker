@@ -1,0 +1,25 @@
+{
+  "tournament": {
+    "id": 703221,
+    "name": "UB Smash Club Fall Opener",
+    "slug": "tournament/ub-smash-club-fall-opener",
+    "startAt": 1725490800,
+    "isOnline": false
+  },
+  "event": {
+    "id": 1203839,
+    "name": "Ultimate Singles",
+    "slug": "tournament/ub-smash-club-fall-opener/event/ultimate-singles",
+    "numEntrants": 33,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [],
+  "standings": [],
+  "sets": [],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

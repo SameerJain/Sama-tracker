@@ -1,0 +1,575 @@
+{
+  "tournament": {
+    "id": 926809,
+    "name": "Shut Up And Play! 4",
+    "slug": "tournament/shut-up-and-play-4",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 101,
+    "startAt": 1791039600,
+    "endAt": 1791081000,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1680582,
+    "name": "Blazblue Centralfiction",
+    "slug": "tournament/shut-up-and-play-4/event/blazblue-centralfiction",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 37,
+      "displayName": "BlazBlue: Central Fiction"
+    }
+  },
+  "entrants": [
+    {
+      "name": "RITFGC | no1baikenfan",
+      "players": [
+        {
+          "id": 5328655,
+          "tag": "no1baikenfan",
+          "slug": "user/62241d9c"
+        }
+      ]
+    },
+    {
+      "name": "Bevii",
+      "players": [
+        {
+          "id": 4144602,
+          "tag": "Bevii",
+          "slug": "user/6f724f27"
+        }
+      ]
+    },
+    {
+      "name": "SnakMan",
+      "players": [
+        {
+          "id": 5189418,
+          "tag": "SnakMan",
+          "slug": "user/44b22c33"
+        }
+      ]
+    },
+    {
+      "name": "Wis'adel's ATM | James Granblue",
+      "players": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue",
+          "slug": "user/aa0a2b57"
+        }
+      ]
+    },
+    {
+      "name": "Conrab",
+      "players": [
+        {
+          "id": 2395527,
+          "tag": "Conrab",
+          "slug": "user/7c174e94"
+        }
+      ]
+    },
+    {
+      "name": "Spectral_Yuki",
+      "players": [
+        {
+          "id": 2356651,
+          "tag": "Spectral_Yuki",
+          "slug": "user/a87c9a55"
+        }
+      ]
+    },
+    {
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    },
+    {
+      "name": "Odax",
+      "players": [
+        {
+          "id": 4260445,
+          "tag": "Odax",
+          "slug": "user/f2ba5d99"
+        }
+      ]
+    },
+    {
+      "name": "InsomniacMorv",
+      "players": [
+        {
+          "id": 3494478,
+          "tag": "InsomniacMorv",
+          "slug": "user/b2c2ce35"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Nepped Hazama",
+      "players": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama",
+          "slug": "user/405082de"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Bevii",
+      "players": [
+        {
+          "id": 4144602,
+          "tag": "Bevii",
+          "slug": "user/6f724f27"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "RITFGC | no1baikenfan",
+      "players": [
+        {
+          "id": 5328655,
+          "tag": "no1baikenfan",
+          "slug": "user/62241d9c"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "BFGC | Nepped Hazama",
+      "players": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama",
+          "slug": "user/405082de"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "SnakMan",
+      "players": [
+        {
+          "id": 5189418,
+          "tag": "SnakMan",
+          "slug": "user/44b22c33"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Conrab",
+      "players": [
+        {
+          "id": 2395527,
+          "tag": "Conrab",
+          "slug": "user/7c174e94"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "InsomniacMorv",
+      "players": [
+        {
+          "id": 3494478,
+          "tag": "InsomniacMorv",
+          "slug": "user/b2c2ce35"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Spectral_Yuki",
+      "players": [
+        {
+          "id": 2356651,
+          "tag": "Spectral_Yuki",
+          "slug": "user/a87c9a55"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Wis'adel's ATM | James Granblue",
+      "players": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue",
+          "slug": "user/aa0a2b57"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Odax",
+      "players": [
+        {
+          "id": 4260445,
+          "tag": "Odax",
+          "slug": "user/f2ba5d99"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "108516134",
+      "wPlayers": [
+        {
+          "id": 4144602,
+          "tag": "Bevii"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5328655,
+          "tag": "no1baikenfan"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108516141",
+      "wPlayers": [
+        {
+          "id": 5328655,
+          "tag": "no1baikenfan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108516133",
+      "wPlayers": [
+        {
+          "id": 4144602,
+          "tag": "Bevii"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5328655,
+          "tag": "no1baikenfan"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108516140",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108510155",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2395527,
+          "tag": "Conrab"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108510154",
+      "wPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5189418,
+          "tag": "SnakMan"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108510124",
+      "wPlayers": [
+        {
+          "id": 5328655,
+          "tag": "no1baikenfan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108510153",
+      "wPlayers": [
+        {
+          "id": 2395527,
+          "tag": "Conrab"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3494478,
+          "tag": "InsomniacMorv"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108510123",
+      "wPlayers": [
+        {
+          "id": 4144602,
+          "tag": "Bevii"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108510150",
+      "wPlayers": [
+        {
+          "id": 2395527,
+          "tag": "Conrab"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108510152",
+      "wPlayers": [
+        {
+          "id": 5189418,
+          "tag": "SnakMan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2356651,
+          "tag": "Spectral_Yuki"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108510121",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5189418,
+          "tag": "SnakMan"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108510119",
+      "wPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3494478,
+          "tag": "InsomniacMorv"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108510120",
+      "wPlayers": [
+        {
+          "id": 4144602,
+          "tag": "Bevii"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2395527,
+          "tag": "Conrab"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108510116",
+      "wPlayers": [
+        {
+          "id": 5189418,
+          "tag": "SnakMan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108510148",
+      "wPlayers": [
+        {
+          "id": 2356651,
+          "tag": "Spectral_Yuki"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4260445,
+          "tag": "Odax"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "108510112",
+      "wPlayers": [
+        {
+          "id": 3494478,
+          "tag": "InsomniacMorv"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2356651,
+          "tag": "Spectral_Yuki"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108510122",
+      "wPlayers": [
+        {
+          "id": 5328655,
+          "tag": "no1baikenfan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4260445,
+          "tag": "Odax"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1796901649646,
+  "source": "start.gg"
+}

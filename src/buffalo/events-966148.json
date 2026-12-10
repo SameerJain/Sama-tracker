@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1737196,
+    "name": "Avatar Legends",
+    "slug": "tournament/buffalo-weekly-10-24-2026/event/avatar-legends",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 114292,
+      "displayName": "Avatar Legends: The Fighting Game"
+    }
+  },
+  {
+    "id": 1737194,
+    "name": "Tekken 6",
+    "slug": "tournament/buffalo-weekly-10-24-2026/event/tekken-6",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 4916,
+      "displayName": "Tekken 6"
+    }
+  }
+]

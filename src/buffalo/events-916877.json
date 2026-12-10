@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1635359,
+    "name": "Tekken 8",
+    "slug": "tournament/bfgc-heart-of-the-game-10th-anniversary-celebration-tournament-6-6-26/event/tekken-8",
+    "numEntrants": 12,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  {
+    "id": 1635361,
+    "name": "2xko",
+    "slug": "tournament/bfgc-heart-of-the-game-10th-anniversary-celebration-tournament-6-6-26/event/2xko",
+    "numEntrants": 4,
+    "videogame": {
+      "id": 64423,
+      "displayName": "2XKO"
+    }
+  }
+]

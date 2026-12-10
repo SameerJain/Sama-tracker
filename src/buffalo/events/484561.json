@@ -1,0 +1,2216 @@
+{
+  "tournament": {
+    "id": 219626,
+    "name": "UB Smash Ultimate Singles ONLINE #9",
+    "slug": "tournament/ub-smash-ultimate-singles-online-9",
+    "startAt": 1590017400,
+    "isOnline": false
+  },
+  "event": {
+    "id": 484561,
+    "name": "Ultimate Singles",
+    "slug": "tournament/ub-smash-ultimate-singles-online-9/event/ultimate-singles",
+    "numEntrants": 20,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "when you | walkin.",
+      "players": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER",
+          "slug": "user/034f0f69"
+        }
+      ]
+    },
+    {
+      "name": "TR | MRW",
+      "players": [
+        {
+          "id": 297614,
+          "tag": "MRW",
+          "slug": "user/81aaff42"
+        }
+      ]
+    },
+    {
+      "name": "Me1251",
+      "players": [
+        {
+          "id": 1023661,
+          "tag": "Me",
+          "slug": "user/e563db83"
+        }
+      ]
+    },
+    {
+      "name": "Crimson Jim",
+      "players": [
+        {
+          "id": 1102920,
+          "tag": "Crimson Jim",
+          "slug": "user/d96ddca5"
+        }
+      ]
+    },
+    {
+      "name": "LB | Riiiiii",
+      "players": [
+        {
+          "id": 990260,
+          "tag": "Riiiiii",
+          "slug": "user/3da363cf"
+        }
+      ]
+    },
+    {
+      "name": "zinc",
+      "players": [
+        {
+          "id": 1067719,
+          "tag": "zinc",
+          "slug": "user/b28b110f"
+        }
+      ]
+    },
+    {
+      "name": "KingKirb64",
+      "players": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64",
+          "slug": "user/023cc333"
+        }
+      ]
+    },
+    {
+      "name": "Gravity",
+      "players": [
+        {
+          "id": 1523908,
+          "tag": "Gravity",
+          "slug": "user/2b48b5e3"
+        }
+      ]
+    },
+    {
+      "name": "TP",
+      "players": [
+        {
+          "id": 1512891,
+          "tag": "TP",
+          "slug": "user/2b7ea748"
+        }
+      ]
+    },
+    {
+      "name": "Society",
+      "players": [
+        {
+          "id": 1852644,
+          "tag": "Society",
+          "slug": "user/635d2977"
+        }
+      ]
+    },
+    {
+      "name": "Glasspaint",
+      "players": [
+        {
+          "id": 1837827,
+          "tag": "Grandmaman",
+          "slug": "user/0c942b1f"
+        }
+      ]
+    },
+    {
+      "name": "Deleted",
+      "players": [
+        {
+          "id": 1645000,
+          "tag": "Deleted",
+          "slug": "user/8ff9156b"
+        }
+      ]
+    },
+    {
+      "name": "NessDaGawd",
+      "players": [
+        {
+          "id": 1722817,
+          "tag": "NessDaGawd",
+          "slug": "user/4f2fc1bc"
+        }
+      ]
+    },
+    {
+      "name": "Berry Farm",
+      "players": [
+        {
+          "id": 1027357,
+          "tag": "Berry Farm",
+          "slug": "user/60b08f4c"
+        }
+      ]
+    },
+    {
+      "name": "LB | | Rox",
+      "players": [
+        {
+          "id": 1223538,
+          "tag": "Rox",
+          "slug": "user/70f66594"
+        }
+      ]
+    },
+    {
+      "name": "LoopZoop",
+      "players": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop",
+          "slug": "user/a15db8b5"
+        }
+      ]
+    },
+    {
+      "name": "Price",
+      "players": [
+        {
+          "id": 1723483,
+          "tag": "Price",
+          "slug": "user/80facbc3"
+        }
+      ]
+    },
+    {
+      "name": "GaRbAgE | Aqua",
+      "players": [
+        {
+          "id": 1720252,
+          "tag": "Aqua",
+          "slug": "user/bc48a152"
+        }
+      ]
+    },
+    {
+      "name": "mikRo",
+      "players": [
+        {
+          "id": 1306741,
+          "tag": "mikRo",
+          "slug": "user/2644c17e"
+        }
+      ]
+    },
+    {
+      "name": "Snoot",
+      "players": [
+        {
+          "id": 1720255,
+          "tag": "Snoot",
+          "slug": "user/19339d7a"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "TR | MRW",
+      "players": [
+        {
+          "id": 297614,
+          "tag": "MRW",
+          "slug": "user/81aaff42"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "when you | walkin.",
+      "players": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER",
+          "slug": "user/034f0f69"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "LB | Riiiiii",
+      "players": [
+        {
+          "id": 990260,
+          "tag": "Riiiiii",
+          "slug": "user/3da363cf"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "LoopZoop",
+      "players": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop",
+          "slug": "user/a15db8b5"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Society",
+      "players": [
+        {
+          "id": 1852644,
+          "tag": "Society",
+          "slug": "user/635d2977"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "TP",
+      "players": [
+        {
+          "id": 1512891,
+          "tag": "TP",
+          "slug": "user/2b7ea748"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "NessDaGawd",
+      "players": [
+        {
+          "id": 1722817,
+          "tag": "NessDaGawd",
+          "slug": "user/4f2fc1bc"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "zinc",
+      "players": [
+        {
+          "id": 1067719,
+          "tag": "zinc",
+          "slug": "user/b28b110f"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "29125084",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "29125083",
+      "wPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "29125146",
+      "wPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 990260,
+          "tag": "Riiiiii"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "29125145",
+      "wPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "29125144",
+      "wPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1852644,
+          "tag": "Society"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "29125082",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 990260,
+          "tag": "Riiiiii"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "29125143",
+      "wPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "29125142",
+      "wPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1067719,
+          "tag": "zinc"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "29125081",
+      "wPlayers": [
+        {
+          "id": 990260,
+          "tag": "Riiiiii"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "29125141",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1722817,
+          "tag": "NessDaGawd"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "29125140",
+      "wPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1723483,
+          "tag": "Price"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "29125138",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "29125080",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1852644,
+          "tag": "Society"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "29125139",
+      "wPlayers": [
+        {
+          "id": 1067719,
+          "tag": "zinc"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1023661,
+          "tag": "Me"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "29125137",
+      "wPlayers": [
+        {
+          "id": 1722817,
+          "tag": "NessDaGawd"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1645000,
+          "tag": "Deleted"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "29125136",
+      "wPlayers": [
+        {
+          "id": 1723483,
+          "tag": "Price"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "29125134",
+      "wPlayers": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1720252,
+          "tag": "Aqua"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "29125133",
+      "wPlayers": [
+        {
+          "id": 1645000,
+          "tag": "Deleted"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1837827,
+          "tag": "Grandmaman"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "29125135",
+      "wPlayers": [
+        {
+          "id": 1023661,
+          "tag": "Me"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1102920,
+          "tag": "Crimson Jim"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "29125078",
+      "wPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "29125076",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "29125131",
+      "wPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1306741,
+          "tag": "mikRo"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "29125125",
+      "wPlayers": [
+        {
+          "id": 1645000,
+          "tag": "Deleted"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1223538,
+          "tag": "Rox"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "29125079",
+      "wPlayers": [
+        {
+          "id": 990260,
+          "tag": "Riiiiii"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1067719,
+          "tag": "zinc"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "29125127",
+      "wPlayers": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1720255,
+          "tag": "Snoot"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "29125077",
+      "wPlayers": [
+        {
+          "id": 1852644,
+          "tag": "Society"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1722817,
+          "tag": "NessDaGawd"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "29125069",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "29125068",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1723483,
+          "tag": "Price"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "29125129",
+      "wPlayers": [
+        {
+          "id": 1102920,
+          "tag": "Crimson Jim"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1027357,
+          "tag": "Berry Farm"
+        }
+      ],
+      "wScore": -1,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "29125074",
+      "wPlayers": [
+        {
+          "id": 990260,
+          "tag": "Riiiiii"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1837827,
+          "tag": "Grandmaman"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "29125073",
+      "wPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "29125075",
+      "wPlayers": [
+        {
+          "id": 1067719,
+          "tag": "zinc"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1223538,
+          "tag": "Rox"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "29125072",
+      "wPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1720252,
+          "tag": "Aqua"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "29125053",
+      "wPlayers": [
+        {
+          "id": 1723483,
+          "tag": "Price"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1645000,
+          "tag": "Deleted"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "29125070",
+      "wPlayers": [
+        {
+          "id": 1852644,
+          "tag": "Society"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1023661,
+          "tag": "Me"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "29125071",
+      "wPlayers": [
+        {
+          "id": 1722817,
+          "tag": "NessDaGawd"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1102920,
+          "tag": "Crimson Jim"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "29125065",
+      "wPlayers": [
+        {
+          "id": 1837827,
+          "tag": "Grandmaman"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1306741,
+          "tag": "mikRo"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "29125061",
+      "wPlayers": [
+        {
+          "id": 1720252,
+          "tag": "Aqua"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1027357,
+          "tag": "Berry Farm"
+        }
+      ],
+      "wScore": -1,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "29125057",
+      "wPlayers": [
+        {
+          "id": 1852644,
+          "tag": "Society"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1720255,
+          "tag": "Snoot"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Incineroar",
+      "lChar": "Ike",
+      "wEntrant": "5307754",
+      "lEntrant": "5308960",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "setId": "29125084"
+    },
+    {
+      "wChar": "Incineroar",
+      "lChar": "Ike",
+      "wEntrant": "5307754",
+      "lEntrant": "5308960",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "setId": "29125084"
+    },
+    {
+      "wChar": "Incineroar",
+      "lChar": "Ike",
+      "wEntrant": "5307754",
+      "lEntrant": "5308960",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "setId": "29125084"
+    },
+    {
+      "wChar": "Incineroar",
+      "lChar": "Bowser",
+      "wEntrant": "5307754",
+      "lEntrant": "5308960",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "setId": "29125083"
+    },
+    {
+      "wChar": "Bowser",
+      "lChar": "Incineroar",
+      "wEntrant": "5308960",
+      "lEntrant": "5307754",
+      "wPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "setId": "29125083"
+    },
+    {
+      "wChar": "Ike",
+      "lChar": "Incineroar",
+      "wEntrant": "5308960",
+      "lEntrant": "5307754",
+      "wPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "setId": "29125083"
+    },
+    {
+      "wChar": "Ike",
+      "lChar": "Incineroar",
+      "wEntrant": "5308960",
+      "lEntrant": "5307754",
+      "wPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "setId": "29125083"
+    },
+    {
+      "wChar": "Bowser",
+      "lChar": "Mii Swordfighter",
+      "wEntrant": "5308960",
+      "lEntrant": "5305218",
+      "wPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 990260,
+          "tag": "Riiiiii"
+        }
+      ],
+      "setId": "29125146"
+    },
+    {
+      "wChar": "Bowser",
+      "lChar": "Mii Brawler",
+      "wEntrant": "5308960",
+      "lEntrant": "5305218",
+      "wPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 990260,
+          "tag": "Riiiiii"
+        }
+      ],
+      "setId": "29125146"
+    },
+    {
+      "wChar": "Bowser",
+      "lChar": "Mii Brawler",
+      "wEntrant": "5308960",
+      "lEntrant": "5305218",
+      "wPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 990260,
+          "tag": "Riiiiii"
+        }
+      ],
+      "setId": "29125146"
+    },
+    {
+      "wChar": "Ike",
+      "lChar": "R.O.B.",
+      "wEntrant": "5308960",
+      "lEntrant": "5306488",
+      "wPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "setId": "29125145"
+    },
+    {
+      "wChar": "Zero Suit Samus",
+      "lChar": "Ike",
+      "wEntrant": "5306488",
+      "lEntrant": "5308960",
+      "wPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "setId": "29125145"
+    },
+    {
+      "wChar": "Ike",
+      "lChar": "Zero Suit Samus",
+      "wEntrant": "5308960",
+      "lEntrant": "5306488",
+      "wPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "setId": "29125145"
+    },
+    {
+      "wChar": "Bowser",
+      "lChar": "Falco",
+      "wEntrant": "5308960",
+      "lEntrant": "5306488",
+      "wPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "setId": "29125145"
+    },
+    {
+      "wChar": "Incineroar",
+      "lChar": "Mii Swordfighter",
+      "wEntrant": "5307754",
+      "lEntrant": "5305218",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 990260,
+          "tag": "Riiiiii"
+        }
+      ],
+      "setId": "29125082"
+    },
+    {
+      "wChar": "Mii Swordfighter",
+      "lChar": "Incineroar",
+      "wEntrant": "5305218",
+      "lEntrant": "5307754",
+      "wPlayers": [
+        {
+          "id": 990260,
+          "tag": "Riiiiii"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "setId": "29125082"
+    },
+    {
+      "wChar": "Incineroar",
+      "lChar": "Mii Swordfighter",
+      "wEntrant": "5307754",
+      "lEntrant": "5305218",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 990260,
+          "tag": "Riiiiii"
+        }
+      ],
+      "setId": "29125082"
+    },
+    {
+      "wChar": "Incineroar",
+      "lChar": "Mii Swordfighter",
+      "wEntrant": "5307754",
+      "lEntrant": "5305218",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 990260,
+          "tag": "Riiiiii"
+        }
+      ],
+      "setId": "29125082"
+    },
+    {
+      "wChar": "Ike",
+      "lChar": "Captain Falcon",
+      "wEntrant": "5308960",
+      "lEntrant": "5303958",
+      "wPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "29125143"
+    },
+    {
+      "wChar": "Ike",
+      "lChar": "Wario",
+      "wEntrant": "5308960",
+      "lEntrant": "5303958",
+      "wPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "29125143"
+    },
+    {
+      "wChar": "Inkling",
+      "lChar": "R.O.B.",
+      "wEntrant": "5308177",
+      "lEntrant": "5306488",
+      "wPlayers": [
+        {
+          "id": 1067719,
+          "tag": "zinc"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "setId": "29125142"
+    },
+    {
+      "wChar": "Falco",
+      "lChar": "Inkling",
+      "wEntrant": "5306488",
+      "lEntrant": "5308177",
+      "wPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1067719,
+          "tag": "zinc"
+        }
+      ],
+      "setId": "29125142"
+    },
+    {
+      "wChar": "Falco",
+      "lChar": "Inkling",
+      "wEntrant": "5306488",
+      "lEntrant": "5308177",
+      "wPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1067719,
+          "tag": "zinc"
+        }
+      ],
+      "setId": "29125142"
+    },
+    {
+      "wChar": "Mii Swordfighter",
+      "lChar": "Hero",
+      "wEntrant": "5305218",
+      "lEntrant": "5308960",
+      "wPlayers": [
+        {
+          "id": 990260,
+          "tag": "Riiiiii"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "setId": "29125081"
+    },
+    {
+      "wChar": "Mii Swordfighter",
+      "lChar": "Hero",
+      "wEntrant": "5305218",
+      "lEntrant": "5308960",
+      "wPlayers": [
+        {
+          "id": 990260,
+          "tag": "Riiiiii"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "setId": "29125081"
+    },
+    {
+      "wChar": "Mii Swordfighter",
+      "lChar": "Ike",
+      "wEntrant": "5305218",
+      "lEntrant": "5308960",
+      "wPlayers": [
+        {
+          "id": 990260,
+          "tag": "Riiiiii"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "setId": "29125081"
+    },
+    {
+      "wChar": "Falco",
+      "lChar": "King K. Rool",
+      "wEntrant": "5306488",
+      "lEntrant": "5303676",
+      "wPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1723483,
+          "tag": "Price"
+        }
+      ],
+      "setId": "29125140"
+    },
+    {
+      "wChar": "Falco",
+      "lChar": "King K. Rool",
+      "wEntrant": "5306488",
+      "lEntrant": "5303676",
+      "wPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1723483,
+          "tag": "Price"
+        }
+      ],
+      "setId": "29125140"
+    },
+    {
+      "wChar": "Captain Falcon",
+      "lChar": "Captain Falcon",
+      "wEntrant": "5303958",
+      "lEntrant": "5307410",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64"
+        }
+      ],
+      "setId": "29125138"
+    },
+    {
+      "wChar": "Jigglypuff",
+      "lChar": "Captain Falcon",
+      "wEntrant": "5307410",
+      "lEntrant": "5303958",
+      "wPlayers": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "29125138"
+    },
+    {
+      "wChar": "Captain Falcon",
+      "lChar": "Inkling",
+      "wEntrant": "5303958",
+      "lEntrant": "5307410",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64"
+        }
+      ],
+      "setId": "29125138"
+    },
+    {
+      "wChar": "Incineroar",
+      "lChar": "Joker",
+      "wEntrant": "5307754",
+      "lEntrant": "5308926",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1852644,
+          "tag": "Society"
+        }
+      ],
+      "setId": "29125080"
+    },
+    {
+      "wChar": "Joker",
+      "lChar": "Incineroar",
+      "wEntrant": "5308926",
+      "lEntrant": "5307754",
+      "wPlayers": [
+        {
+          "id": 1852644,
+          "tag": "Society"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "setId": "29125080"
+    },
+    {
+      "wChar": "Incineroar",
+      "lChar": "Joker",
+      "wEntrant": "5307754",
+      "lEntrant": "5308926",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1852644,
+          "tag": "Society"
+        }
+      ],
+      "setId": "29125080"
+    },
+    {
+      "wChar": "Incineroar",
+      "lChar": "Joker",
+      "wEntrant": "5307754",
+      "lEntrant": "5308926",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1852644,
+          "tag": "Society"
+        }
+      ],
+      "setId": "29125080"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Inkling",
+      "wEntrant": "5308442",
+      "lEntrant": "5308177",
+      "wPlayers": [
+        {
+          "id": 1023661,
+          "tag": "Me"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1067719,
+          "tag": "zinc"
+        }
+      ],
+      "setId": "29125139"
+    },
+    {
+      "wChar": "Inkling",
+      "lChar": "Sheik",
+      "wEntrant": "5308177",
+      "lEntrant": "5308442",
+      "wPlayers": [
+        {
+          "id": 1067719,
+          "tag": "zinc"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1023661,
+          "tag": "Me"
+        }
+      ],
+      "setId": "29125139"
+    },
+    {
+      "wChar": "Inkling",
+      "lChar": "Sheik",
+      "wEntrant": "5308177",
+      "lEntrant": "5308442",
+      "wPlayers": [
+        {
+          "id": 1067719,
+          "tag": "zinc"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1023661,
+          "tag": "Me"
+        }
+      ],
+      "setId": "29125139"
+    },
+    {
+      "wChar": "Ness",
+      "lChar": "Roy",
+      "wEntrant": "5308305",
+      "lEntrant": "5308755",
+      "wPlayers": [
+        {
+          "id": 1722817,
+          "tag": "NessDaGawd"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1645000,
+          "tag": "Deleted"
+        }
+      ],
+      "setId": "29125137"
+    },
+    {
+      "wChar": "Ness",
+      "lChar": "Roy",
+      "wEntrant": "5308305",
+      "lEntrant": "5308755",
+      "wPlayers": [
+        {
+          "id": 1722817,
+          "tag": "NessDaGawd"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1645000,
+          "tag": "Deleted"
+        }
+      ],
+      "setId": "29125137"
+    },
+    {
+      "wChar": "King K. Rool",
+      "lChar": "Ryu",
+      "wEntrant": "5303676",
+      "lEntrant": "5306683",
+      "wPlayers": [
+        {
+          "id": 1723483,
+          "tag": "Price"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "setId": "29125136"
+    },
+    {
+      "wChar": "Snake",
+      "lChar": "King K. Rool",
+      "wEntrant": "5306683",
+      "lEntrant": "5303676",
+      "wPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1723483,
+          "tag": "Price"
+        }
+      ],
+      "setId": "29125136"
+    },
+    {
+      "wChar": "King K. Rool",
+      "lChar": "Snake",
+      "wEntrant": "5303676",
+      "lEntrant": "5306683",
+      "wPlayers": [
+        {
+          "id": 1723483,
+          "tag": "Price"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "setId": "29125136"
+    },
+    {
+      "wChar": "Hero",
+      "lChar": "Zero Suit Samus",
+      "wEntrant": "5308960",
+      "lEntrant": "5306488",
+      "wPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "setId": "29125078"
+    },
+    {
+      "wChar": "Hero",
+      "lChar": "Falco",
+      "wEntrant": "5308960",
+      "lEntrant": "5306488",
+      "wPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "setId": "29125078"
+    },
+    {
+      "wChar": "Incineroar",
+      "lChar": "Wario",
+      "wEntrant": "5307754",
+      "lEntrant": "5303958",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "29125076"
+    },
+    {
+      "wChar": "Incineroar",
+      "lChar": "Wario",
+      "wEntrant": "5307754",
+      "lEntrant": "5303958",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "29125076"
+    },
+    {
+      "wChar": "Roy",
+      "lChar": "Ganondorf",
+      "wEntrant": "5308755",
+      "lEntrant": "5307200",
+      "wPlayers": [
+        {
+          "id": 1645000,
+          "tag": "Deleted"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1223538,
+          "tag": "Rox"
+        }
+      ],
+      "setId": "29125125"
+    },
+    {
+      "wChar": "Roy",
+      "lChar": "Ganondorf",
+      "wEntrant": "5308755",
+      "lEntrant": "5307200",
+      "wPlayers": [
+        {
+          "id": 1645000,
+          "tag": "Deleted"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1223538,
+          "tag": "Rox"
+        }
+      ],
+      "setId": "29125125"
+    },
+    {
+      "wChar": "Mii Swordfighter",
+      "lChar": "Inkling",
+      "wEntrant": "5305218",
+      "lEntrant": "5308177",
+      "wPlayers": [
+        {
+          "id": 990260,
+          "tag": "Riiiiii"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1067719,
+          "tag": "zinc"
+        }
+      ],
+      "setId": "29125079"
+    },
+    {
+      "wChar": "Mii Swordfighter",
+      "lChar": "Inkling",
+      "wEntrant": "5305218",
+      "lEntrant": "5308177",
+      "wPlayers": [
+        {
+          "id": 990260,
+          "tag": "Riiiiii"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1067719,
+          "tag": "zinc"
+        }
+      ],
+      "setId": "29125079"
+    },
+    {
+      "wChar": "Ness",
+      "lChar": "Joker",
+      "wEntrant": "5308305",
+      "lEntrant": "5308926",
+      "wPlayers": [
+        {
+          "id": 1722817,
+          "tag": "NessDaGawd"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1852644,
+          "tag": "Society"
+        }
+      ],
+      "setId": "29125077"
+    },
+    {
+      "wChar": "Ryu",
+      "lChar": "Ness",
+      "wEntrant": "5308926",
+      "lEntrant": "5308305",
+      "wPlayers": [
+        {
+          "id": 1852644,
+          "tag": "Society"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1722817,
+          "tag": "NessDaGawd"
+        }
+      ],
+      "setId": "29125077"
+    },
+    {
+      "wChar": "Ryu",
+      "lChar": "Ness",
+      "wEntrant": "5308926",
+      "lEntrant": "5308305",
+      "wPlayers": [
+        {
+          "id": 1852644,
+          "tag": "Society"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1722817,
+          "tag": "NessDaGawd"
+        }
+      ],
+      "setId": "29125077"
+    },
+    {
+      "wChar": "Ryu",
+      "lChar": "Wario",
+      "wEntrant": "5306683",
+      "lEntrant": "5303958",
+      "wPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "29125069"
+    },
+    {
+      "wChar": "Wario",
+      "lChar": "Ryu",
+      "wEntrant": "5303958",
+      "lEntrant": "5306683",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "setId": "29125069"
+    },
+    {
+      "wChar": "Wario",
+      "lChar": "Ryu",
+      "wEntrant": "5303958",
+      "lEntrant": "5306683",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "setId": "29125069"
+    },
+    {
+      "wChar": "Incineroar",
+      "lChar": "King K. Rool",
+      "wEntrant": "5307754",
+      "lEntrant": "5303676",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1723483,
+          "tag": "Price"
+        }
+      ],
+      "setId": "29125068"
+    },
+    {
+      "wChar": "Incineroar",
+      "lChar": "King K. Rool",
+      "wEntrant": "5307754",
+      "lEntrant": "5303676",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1723483,
+          "tag": "Price"
+        }
+      ],
+      "setId": "29125068"
+    },
+    {
+      "wChar": "Inkling",
+      "lChar": "Ness",
+      "wEntrant": "5308177",
+      "lEntrant": "5307200",
+      "wPlayers": [
+        {
+          "id": 1067719,
+          "tag": "zinc"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1223538,
+          "tag": "Rox"
+        }
+      ],
+      "setId": "29125075"
+    },
+    {
+      "wChar": "Inkling",
+      "lChar": "Ness",
+      "wEntrant": "5308177",
+      "lEntrant": "5307200",
+      "wPlayers": [
+        {
+          "id": 1067719,
+          "tag": "zinc"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1223538,
+          "tag": "Rox"
+        }
+      ],
+      "setId": "29125075"
+    },
+    {
+      "wChar": "King K. Rool",
+      "lChar": "Roy",
+      "wEntrant": "5303676",
+      "lEntrant": "5308755",
+      "wPlayers": [
+        {
+          "id": 1723483,
+          "tag": "Price"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1645000,
+          "tag": "Deleted"
+        }
+      ],
+      "setId": "29125053"
+    },
+    {
+      "wChar": "King K. Rool",
+      "lChar": "Roy",
+      "wEntrant": "5303676",
+      "lEntrant": "5308755",
+      "wPlayers": [
+        {
+          "id": 1723483,
+          "tag": "Price"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1645000,
+          "tag": "Deleted"
+        }
+      ],
+      "setId": "29125053"
+    }
+  ],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}
