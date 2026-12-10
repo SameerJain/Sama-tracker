@@ -389,7 +389,7 @@ export function help(verbose = false) {
     showGroup('ask',
       t('**Smash helper**'),
       t('`/ask-me` ask about Buffalo stats, matchups, or how to use the bot. Plain text answer, like "how often did Tea attend" or "how do I beat Snake"'),
-      t('-# Mention me for the same plain-text helper. It reads available YouTube captions, researches guides and registration, and checks saved or live results. Three questions run at once; others show a queued position. `/t-o feature-select group:ask` controls both'),
+      t('-# Mention me for the same plain-text helper. It finds players from a partial tag, lists upcoming events, reads YouTube captions, and checks saved or live results. Three questions run at once; others show a queued position. `/t-o feature-select group:ask` controls both'),
     ),
     showGroup('stats',
       t('**Player stats**'),

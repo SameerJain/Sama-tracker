@@ -615,7 +615,7 @@ const commands = [
   },
   {
     name: 'ask-me',
-    description: 'Ask the Smash helper: Buffalo stats, matchups, or how to use the bot',
+    description: 'Ask the Smash helper: players, upcoming events, matchups, Buffalo stats or how to use the bot',
     options: [
       { type: Option.String, name: 'prompt', description: 'What to ask, like how often did Tea attend or how do I beat Snake', required: true, max_length: 2000 },
     ],

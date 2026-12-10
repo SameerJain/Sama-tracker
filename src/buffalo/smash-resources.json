@@ -16,5 +16,9 @@
     { "game": "Project+", "queries": ["Project Plus character matchup guide"] },
     { "game": "Rivals of Aether", "queries": ["Rivals of Aether character specialist guide"] },
     { "game": "Rivals of Aether II", "queries": ["Rivals 2 character matchup guide"] }
+  ],
+  "localSeries": [
+    { "name": "Monday Night SmashBall", "startggName": "Monday Night SmashBall N @ Heart Of The Game", "url": "https://monday-night-smashball.vercel.app", "about": "Buffalo city weekly on Monday nights: attendance, results, records and head-to-heads from start.gg" },
+    { "name": "University at Buffalo Smash", "startggName": "SMASH ROYALE #N", "url": "https://ub-smash.vercel.app", "about": "UB Smash Royale and other UB club nights: attendance, results, records and head-to-heads from start.gg" }
   ]
 }

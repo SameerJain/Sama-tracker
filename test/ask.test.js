@@ -30,7 +30,7 @@ test('a buffalo tag gets its attendance line, anything else gets the file plus l
   assert.match(help, /\/help/);
 });
 
-test('AI follows read-only tool requests and preserves source citations', async () => {
+test('AI follows read-only tool requests without tacking a sources list onto every answer', async () => {
   const requests = [];
   const client = { messages: { create: async (request) => {
     requests.push(structuredClone(request));
@@ -46,10 +46,13 @@ test('AI follows read-only tool requests and preserves source citations', async 
   let lookedUp;
   const answer = await askSmash('Look up KingCoreyFTW', { client, lookup: async (profile) => { lookedUp = profile; return { tag: 'KingCoreyFTW' }; } });
   assert.equal(lookedUp, 'user/deadbeef');
-  assert.match(answer, /https:\/\/www.supermajor.gg\/ultimate\/player\/test/);
-  assert.match(answer, /^Here are the recorded results\./, 'citation blocks do not split a sentence over new lines');
+  assert.equal(answer, 'Here are the recorded results.', 'citation blocks join into one sentence, with no Sources list added');
   assert.match(requests[1].messages.at(-1).content[0].content, /setWins/);
-  assert.equal(requests[0].tools[0].max_uses, 3);
+  assert.equal(requests[0].tools[0].max_uses, 5);
+  assert.equal(requests[0].tools[0].allowed_domains, undefined, 'web search can reach any public page');
+  assert.match(requests[0].system, /most likely person instead of asking/);
+  assert.match(requests[0].system, /SMASH ROYALE/);
+  assert.equal(requests[0].max_tokens, 16000, 'thinking shares the budget, so it needs room to answer');
   assert.match(requests[0].system, /not a watched video/);
   assert.match(requests[0].system, /Current UTC time: \d{4}-\d\d-\d\dT/);
   assert.equal(requests[1].system, requests[0].system, 'thinking signatures require an unchanged system prompt across tool turns');
@@ -149,6 +152,7 @@ test('context stays within one persons channel, is bounded, and keeps only plain
 test('live tools validate input, call queued start.gg lookups, and omit Discord connections', async () => {
   const real = globalThis.fetch;
   let requests = 0;
+  const filters = [];
   globalThis.fetch = async (_url, options) => {
     requests++;
     const { query, variables } = JSON.parse(options.body);
@@ -161,7 +165,14 @@ test('live tools validate input, call queued start.gg lookups, and omit Discord 
       ] } } };
     } else if (query.includes('sets(')) data = { player: { sets: { pageInfo: { totalPages: 2 }, nodes: [] } } };
     else if (query.includes('player(id:')) data = { player: { id: 10, gamerTag: 'Player', user } };
-    else if (query.includes('tournament(slug:')) data = { tournament: variables.slug.endsWith('missing') ? null : { name: 'Local', startAt: 2000, isRegistrationOpen: true, events: [{ name: 'Melee' }] } };
+    else if (query.includes('tournaments(query:')) {
+      filters.push(variables.filter);
+      data = { tournaments: { pageInfo: { totalPages: 1 }, nodes: [
+        { name: 'Monday Night SmashBall 191', slug: 'tournament/mnsb-191', startAt: 3000, city: 'Buffalo', addrState: 'NY', isRegistrationOpen: true,
+          owner: { player: { gamerTag: 'TO' } }, events: [{ name: 'Ultimate Singles', numEntrants: 20, videogame: { id: 1386, displayName: 'Ultimate' } }] },
+        { name: 'No events yet', slug: 'tournament/empty', startAt: 4000, isOnline: true },
+      ] } };
+    } else if (query.includes('tournament(slug:')) data = { tournament: variables.slug.endsWith('missing') ? null : { name: 'Local', startAt: 2000, isRegistrationOpen: true, events: [{ name: 'Melee' }] } };
     else data = { user: variables.slug.endsWith('missing') ? null : user };
     return { ok: true, status: 200, json: async () => ({ data }) };
   };
@@ -195,7 +206,27 @@ test('live tools validate input, call queued start.gg lookups, and omit Discord 
     assert.deepEqual(await tool('startgg_tournament', { slug: 'tournament/missing' }), { found: false });
     const t = await tool('startgg_tournament', { slug: 'tournament/local' });
     assert.equal(t.isRegistrationOpen, true);
+    assert.match(t.starts, /^Wednesday, December 31, 1969/, 'times come as Buffalo dates, not unix seconds');
     assert.equal(t.register, 'https://www.start.gg/tournament/local/register');
+    assert.match((await tool('upcoming_tournaments', { name: '  ' })).error, /tournament name/);
+    assert.match((await tool('upcoming_tournaments', { gameId: '1386' })).error, /game id/);
+    assert.equal(filters.length, 0, 'bad input never reaches start.gg');
+    const nearby = await tool('upcoming_tournaments', {});
+    assert.match(nearby.scope, /60 miles of Buffalo/);
+    assert.deepEqual(filters[0].location, { distanceFrom: '42.8864,-78.8784', distance: '60mi' });
+    assert.ok(filters[0].upcoming && filters[0].videogameIds.includes(1386) && filters[0].videogameIds.includes(1), 'Smash games only by default');
+    const { starts, ...first } = nearby.tournaments[0];
+    assert.match(starts, /^Wednesday, December 31, 1969/);
+    assert.deepEqual(first, {
+      name: 'Monday Night SmashBall 191', slug: 'tournament/mnsb-191', city: 'Buffalo', state: 'NY', organizer: 'TO', registrationOpen: true,
+      events: [{ name: 'Ultimate Singles', game: 'Ultimate', entrants: 20 }], link: 'https://www.start.gg/tournament/mnsb-191',
+    });
+    assert.deepEqual(nearby.tournaments[1].events, []);
+    const named = await tool('upcoming_tournaments', { name: ' smashball ', gameId: 1386 });
+    assert.match(named.scope, /name matches/);
+    assert.equal(filters[1].name, 'smashball');
+    assert.equal(filters[1].location, undefined, 'a name search is not limited to Buffalo');
+    assert.deepEqual(filters[1].videogameIds, [1386]);
     assert.ok(requests > 0);
   } finally {
     globalThis.fetch = real;
