@@ -522,7 +522,11 @@ async function askMe(interaction) {
   const prompt = (interaction.options.getString('prompt', true) ?? '').trim().slice(0, 2000);
   if (!prompt) return replyEphemeral(interaction, t('Ask something, like "how often did Tea attend" or "how do I beat Snake".'));
   await interaction.deferReply();
-  const answer = await askSmash(prompt, { scope: `${interaction.guildId}:${interaction.user.id}` });
+  const answer = await askSmash(prompt, {
+    scope: `${interaction.guildId}:${interaction.user.id}`,
+    contextKey: `${interaction.guildId}:${interaction.user.id}:${interaction.channelId ?? ''}`,
+    onStatus: (content) => interaction.editReply({ content, allowedMentions: { parse: [] } }),
+  });
   const [first, ...rest] = split(answer.split('\n'), 2000).map((lines) => lines.join('\n'));
   await interaction.editReply({ content: first, allowedMentions: { parse: [] } });
   for (const content of rest) await interaction.followUp({ content, allowedMentions: { parse: [] } });

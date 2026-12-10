@@ -23,7 +23,7 @@ function people() {
 
 export function matchBuffaloPlayers(question, limit = 3) {
   const q = ` ${key(question)} `;
-  const stats = /buffalo|716|record|attend|tournament|stats?|placement|nights?|titles?|look ?up|how (?:often|many)|won/i.test(question);
+  const stats = /buffalo|716|record|attend|tournament|stats?|placement|nights?|titles?|look ?up|how (?:often|many)|won|who is|tell me about/i.test(question);
   return people().filter((p) => key(p.tag).length >= 3 && q.includes(` ${key(p.tag)} `))
     .filter((p) => stats || key(question) === key(p.tag))
     .filter((p) => key(p.tag).length >= 5 || /attend|often|won|win|record|stat|night|placement|rank|play|title/i.test(question))

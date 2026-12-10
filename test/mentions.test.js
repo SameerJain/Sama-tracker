@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import test, { after, beforeEach } from 'node:test';
+import test, { after } from 'node:test';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -7,10 +7,9 @@ import { join } from 'node:path';
 const directory = mkdtempSync(join(tmpdir(), 'sama-mentions-'));
 process.env.STATE_DIR = directory;
 delete process.env.ANTHROPIC_API_KEY;
-const { handleMention, __resetMentions } = await import('../src/mentions.js');
+const { handleMention } = await import('../src/mentions.js');
 const { forGuild } = await import('../src/store.js');
 after(() => rmSync(directory, { recursive: true, force: true }));
-beforeEach(() => __resetMentions());
 
 const client = { user: { id: 'bot-id', username: 'Sama-tracker' } };
 function message({ content, author = 'someone', mentioned = true, guildId = 'guild-1' }) {
@@ -41,14 +40,15 @@ test('an empty ping points at help, a made question gets refused', async () => {
   assert.match(made.sent.join('\n'), /don't answer that/);
 });
 
-test('a buffalo question gets answered, then cooled down', async () => {
+test('several questions from one person are answered instead of being rejected by a cooldown', async () => {
   const first = message({ content: '<@999> how often did KingCoreyFTW attend' });
   assert.equal(await handleMention(first, client), true);
   assert.match(first.sent.join('\n'), /KingCoreyFTW/);
 
   const second = message({ content: '<@999> and Tea?' });
   assert.equal(await handleMention(second, client), true);
-  assert.match(second.sent.join('\n'), /Wait 30 seconds/);
+  assert.match(second.sent.join('\n'), /couldn't finish that answer/);
+  assert.doesNotMatch(second.sent.join('\n'), /Wait 30 seconds/);
 });
 
 test('DMs and webhook messages never reach the helper', async () => {
