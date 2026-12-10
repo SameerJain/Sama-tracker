@@ -1,0 +1,114 @@
+{
+  "tournament": {
+    "id": 737276,
+    "name": "Randittos II - UB Smash Club",
+    "slug": "tournament/randittos-ii-ub-smash-club",
+    "startAt": 1733356800,
+    "isOnline": false
+  },
+  "event": {
+    "id": 1271842,
+    "name": "Randittos",
+    "slug": "tournament/randittos-ii-ub-smash-club/event/randittos",
+    "numEntrants": 15,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "DBQ | ~NEOS~",
+      "players": [
+        {
+          "id": 1788561,
+          "tag": "~NEOS~",
+          "slug": "user/4bd65fd9"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "MBS | Tony Soprano",
+      "players": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD",
+          "slug": "user/1744b404"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "716 | Corey",
+      "players": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW",
+          "slug": "user/4c99d3df"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "felix",
+      "players": [
+        {
+          "id": 1256236,
+          "tag": "felix",
+          "slug": "user/17eb61f6"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Samatron",
+      "players": [
+        {
+          "id": 1176894,
+          "tag": "Samatron",
+          "slug": "user/f64a83c8"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "yeehaw",
+      "players": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw",
+          "slug": "user/7f7f1a0e"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "SCCS | Liam1283",
+      "players": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283",
+          "slug": "user/ab92e39c"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "PatoGrease",
+      "players": [
+        {
+          "id": 4291794,
+          "tag": "PatoGrease",
+          "slug": "user/b85d9a9c"
+        }
+      ]
+    }
+  ],
+  "sets": [],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

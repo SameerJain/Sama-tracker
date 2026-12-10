@@ -1,0 +1,677 @@
+{
+  "tournament": {
+    "id": 601400,
+    "name": "UB Playing Melee #10",
+    "slug": "tournament/ub-playing-melee-10",
+    "startAt": 1697666400,
+    "isOnline": false
+  },
+  "event": {
+    "id": 1006265,
+    "name": "Melee Singles",
+    "slug": "tournament/ub-playing-melee-10/event/melee-singles",
+    "numEntrants": 7,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "HotSauce",
+      "players": [
+        {
+          "id": 11847,
+          "tag": "HotSauce",
+          "slug": "user/0c3dcb0f"
+        }
+      ]
+    },
+    {
+      "name": "DASH | ayeGiohh",
+      "players": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh",
+          "slug": "user/a93187a0"
+        }
+      ]
+    },
+    {
+      "name": "bufu",
+      "players": [
+        {
+          "id": 1278911,
+          "tag": "bufu",
+          "slug": "user/c5eb14bf"
+        }
+      ]
+    },
+    {
+      "name": "Samatron",
+      "players": [
+        {
+          "id": 1176894,
+          "tag": "Samatron",
+          "slug": "user/f64a83c8"
+        }
+      ]
+    },
+    {
+      "name": "Broot",
+      "players": [
+        {
+          "id": 2621867,
+          "tag": "Broot",
+          "slug": "user/9d13a542"
+        }
+      ]
+    },
+    {
+      "name": "BK_Rib",
+      "players": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib",
+          "slug": "user/85d1e6f9"
+        }
+      ]
+    },
+    {
+      "name": "WNY! | Zanya",
+      "players": [
+        {
+          "id": 266892,
+          "tag": "Zanya",
+          "slug": "user/99a355dd"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "WNY! | Zanya",
+      "players": [
+        {
+          "id": 266892,
+          "tag": "Zanya",
+          "slug": "user/99a355dd"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "DASH | ayeGiohh",
+      "players": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh",
+          "slug": "user/a93187a0"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "HotSauce",
+      "players": [
+        {
+          "id": 11847,
+          "tag": "HotSauce",
+          "slug": "user/0c3dcb0f"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "BK_Rib",
+      "players": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib",
+          "slug": "user/85d1e6f9"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Broot",
+      "players": [
+        {
+          "id": 2621867,
+          "tag": "Broot",
+          "slug": "user/9d13a542"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Samatron",
+      "players": [
+        {
+          "id": 1176894,
+          "tag": "Samatron",
+          "slug": "user/f64a83c8"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "bufu",
+      "players": [
+        {
+          "id": 1278911,
+          "tag": "bufu",
+          "slug": "user/c5eb14bf"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "66551150",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "66551165",
+      "wPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "66551149",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "66551164",
+      "wPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "66551162",
+      "wPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2621867,
+          "tag": "Broot"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "66551163",
+      "wPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "wScore": 3,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "66551161",
+      "wPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278911,
+          "tag": "bufu"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "66551148",
+      "wPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "66551144",
+      "wPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2621867,
+          "tag": "Broot"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "66551147",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "66551145",
+      "wPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278911,
+          "tag": "bufu"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "66551146",
+      "wPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Sheik",
+      "lChar": "Falco",
+      "wEntrant": "14599533",
+      "lEntrant": "14621416",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "setId": "66551150"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Falco",
+      "wEntrant": "14599533",
+      "lEntrant": "14621416",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "setId": "66551150"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Falco",
+      "wEntrant": "14599533",
+      "lEntrant": "14621416",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "setId": "66551150"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Falco",
+      "wEntrant": "14599533",
+      "lEntrant": "14621416",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "setId": "66551149"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Falco",
+      "wEntrant": "14599533",
+      "lEntrant": "14621416",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "setId": "66551149"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Falco",
+      "wEntrant": "14599533",
+      "lEntrant": "14621416",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "setId": "66551149"
+    },
+    {
+      "wChar": "Falco",
+      "lChar": "Mario",
+      "wEntrant": "14621421",
+      "lEntrant": "14617280",
+      "wPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "setId": "66551164"
+    },
+    {
+      "wChar": "Falco",
+      "lChar": "Pichu",
+      "wEntrant": "14621421",
+      "lEntrant": "14617280",
+      "wPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "setId": "66551164"
+    },
+    {
+      "wChar": "Ness",
+      "lChar": "Ness",
+      "wEntrant": "14621421",
+      "lEntrant": "14617280",
+      "wPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "setId": "66551164"
+    },
+    {
+      "wChar": "Captain Falcon",
+      "lChar": "Falco",
+      "wEntrant": "14617280",
+      "lEntrant": "14618614",
+      "wPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2621867,
+          "tag": "Broot"
+        }
+      ],
+      "setId": "66551144"
+    },
+    {
+      "wChar": "Captain Falcon",
+      "lChar": "Falco",
+      "wEntrant": "14617280",
+      "lEntrant": "14618614",
+      "wPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2621867,
+          "tag": "Broot"
+        }
+      ],
+      "setId": "66551144"
+    },
+    {
+      "wChar": "Captain Falcon",
+      "lChar": "Falco",
+      "wEntrant": "14617280",
+      "lEntrant": "14618614",
+      "wPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2621867,
+          "tag": "Broot"
+        }
+      ],
+      "setId": "66551144"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Sheik",
+      "wEntrant": "14599533",
+      "lEntrant": "14617280",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "setId": "66551147"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Sheik",
+      "wEntrant": "14599533",
+      "lEntrant": "14617280",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "setId": "66551147"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Jigglypuff",
+      "wEntrant": "14599533",
+      "lEntrant": "14617280",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "setId": "66551147"
+    }
+  ],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

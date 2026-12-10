@@ -1,0 +1,461 @@
+{
+  "tournament": {
+    "id": 926809,
+    "name": "Shut Up And Play! 4",
+    "slug": "tournament/shut-up-and-play-4",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 101,
+    "startAt": 1791039600,
+    "endAt": 1791081000,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1655579,
+    "name": "Under Night In-Birth II",
+    "slug": "tournament/shut-up-and-play-4/event/under-night-in-birth-ii",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 50203,
+      "displayName": "Under Night In-Birth II Sys:Celes"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Wis'adel's ATM | James Granblue",
+      "players": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue",
+          "slug": "user/aa0a2b57"
+        }
+      ]
+    },
+    {
+      "name": "ECHT | Kharsonist",
+      "players": [
+        {
+          "id": 2010930,
+          "tag": "Kharsonist",
+          "slug": "user/dd8aaab4"
+        }
+      ]
+    },
+    {
+      "name": "585Z | JoeIdaho",
+      "players": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho",
+          "slug": "user/92cb25b1"
+        }
+      ]
+    },
+    {
+      "name": "585Z | Sorana",
+      "players": [
+        {
+          "id": 3830441,
+          "tag": "Sorana",
+          "slug": "user/185022ba"
+        }
+      ]
+    },
+    {
+      "name": "RIT FGC | Wish",
+      "players": [
+        {
+          "id": 1315528,
+          "tag": "Wish",
+          "slug": "user/18224464"
+        }
+      ]
+    },
+    {
+      "name": "neighthan",
+      "players": [
+        {
+          "id": 4802430,
+          "tag": "neighthan",
+          "slug": "user/618b2e5e"
+        }
+      ]
+    },
+    {
+      "name": "AFAS | Mordred",
+      "players": [
+        {
+          "id": 634892,
+          "tag": "Mordred",
+          "slug": "user/57f3bcef"
+        }
+      ]
+    },
+    {
+      "name": "InsomniacMorv",
+      "players": [
+        {
+          "id": 3494478,
+          "tag": "InsomniacMorv",
+          "slug": "user/b2c2ce35"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "585Z | Sorana",
+      "players": [
+        {
+          "id": 3830441,
+          "tag": "Sorana",
+          "slug": "user/185022ba"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "RIT FGC | Wish",
+      "players": [
+        {
+          "id": 1315528,
+          "tag": "Wish",
+          "slug": "user/18224464"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "AFAS | Mordred",
+      "players": [
+        {
+          "id": 634892,
+          "tag": "Mordred",
+          "slug": "user/57f3bcef"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "585Z | JoeIdaho",
+      "players": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho",
+          "slug": "user/92cb25b1"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "InsomniacMorv",
+      "players": [
+        {
+          "id": 3494478,
+          "tag": "InsomniacMorv",
+          "slug": "user/b2c2ce35"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Wis'adel's ATM | James Granblue",
+      "players": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue",
+          "slug": "user/aa0a2b57"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "ECHT | Kharsonist",
+      "players": [
+        {
+          "id": 2010930,
+          "tag": "Kharsonist",
+          "slug": "user/dd8aaab4"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "neighthan",
+      "players": [
+        {
+          "id": 4802430,
+          "tag": "neighthan",
+          "slug": "user/618b2e5e"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "108490125",
+      "wPlayers": [
+        {
+          "id": 3830441,
+          "tag": "Sorana"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1315528,
+          "tag": "Wish"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108490132",
+      "wPlayers": [
+        {
+          "id": 1315528,
+          "tag": "Wish"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 634892,
+          "tag": "Mordred"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108490131",
+      "wPlayers": [
+        {
+          "id": 634892,
+          "tag": "Mordred"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108490124",
+      "wPlayers": [
+        {
+          "id": 3830441,
+          "tag": "Sorana"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1315528,
+          "tag": "Wish"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108486370",
+      "wPlayers": [
+        {
+          "id": 634892,
+          "tag": "Mordred"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3494478,
+          "tag": "InsomniacMorv"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108486371",
+      "wPlayers": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108486356",
+      "wPlayers": [
+        {
+          "id": 3830441,
+          "tag": "Sorana"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 634892,
+          "tag": "Mordred"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108486369",
+      "wPlayers": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4802430,
+          "tag": "neighthan"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108486355",
+      "wPlayers": [
+        {
+          "id": 1315528,
+          "tag": "Wish"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108486353",
+      "wPlayers": [
+        {
+          "id": 3830441,
+          "tag": "Sorana"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4802430,
+          "tag": "neighthan"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108486354",
+      "wPlayers": [
+        {
+          "id": 634892,
+          "tag": "Mordred"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108486368",
+      "wPlayers": [
+        {
+          "id": 3494478,
+          "tag": "InsomniacMorv"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2010930,
+          "tag": "Kharsonist"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "108486352",
+      "wPlayers": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3494478,
+          "tag": "InsomniacMorv"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108486351",
+      "wPlayers": [
+        {
+          "id": 1315528,
+          "tag": "Wish"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2010930,
+          "tag": "Kharsonist"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1796901649646,
+  "source": "start.gg"
+}

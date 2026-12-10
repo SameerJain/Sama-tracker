@@ -1,0 +1,982 @@
+{
+  "tournament": {
+    "id": 660638,
+    "name": "UB Playing Melee #22",
+    "slug": "tournament/ub-playing-melee-22",
+    "startAt": 1713999600,
+    "isOnline": false
+  },
+  "event": {
+    "id": 1122124,
+    "name": "Melee Singles",
+    "slug": "tournament/ub-playing-melee-22/event/melee-singles",
+    "numEntrants": 13,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Gutman",
+      "players": [
+        {
+          "id": 2696527,
+          "tag": "Gutman",
+          "slug": "user/dae09d76"
+        }
+      ]
+    },
+    {
+      "name": "BING",
+      "players": [
+        {
+          "id": 47727,
+          "tag": "BING",
+          "slug": "user/c875a8c3"
+        }
+      ]
+    },
+    {
+      "name": "fLc | Jank",
+      "players": [
+        {
+          "id": 4029828,
+          "tag": "Jank"
+        }
+      ]
+    },
+    {
+      "name": "IBMA | ayeMerks",
+      "players": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks",
+          "slug": "user/8d6a2ea4"
+        }
+      ]
+    },
+    {
+      "name": "DASH | ayeGiohh",
+      "players": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh",
+          "slug": "user/a93187a0"
+        }
+      ]
+    },
+    {
+      "name": "MOOSE",
+      "players": [
+        {
+          "id": 63992,
+          "tag": "MOOSE",
+          "slug": "user/fda325a3"
+        }
+      ]
+    },
+    {
+      "name": "Skitter",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    },
+    {
+      "name": "BBW | Broot",
+      "players": [
+        {
+          "id": 2621867,
+          "tag": "Broot",
+          "slug": "user/9d13a542"
+        }
+      ]
+    },
+    {
+      "name": "BFLO | Soulja",
+      "players": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS",
+          "slug": "user/99fd1616"
+        }
+      ]
+    },
+    {
+      "name": "Samatron",
+      "players": [
+        {
+          "id": 1176894,
+          "tag": "Samatron",
+          "slug": "user/f64a83c8"
+        }
+      ]
+    },
+    {
+      "name": "TC | Zanya",
+      "players": [
+        {
+          "id": 266892,
+          "tag": "Zanya",
+          "slug": "user/99a355dd"
+        }
+      ]
+    },
+    {
+      "name": "bufu",
+      "players": [
+        {
+          "id": 1278911,
+          "tag": "bufu",
+          "slug": "user/c5eb14bf"
+        }
+      ]
+    },
+    {
+      "name": "Rek",
+      "players": [
+        {
+          "id": 1446066,
+          "tag": "Rek",
+          "slug": "user/e03e0a83"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "TC | Zanya",
+      "players": [
+        {
+          "id": 266892,
+          "tag": "Zanya",
+          "slug": "user/99a355dd"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "BING",
+      "players": [
+        {
+          "id": 47727,
+          "tag": "BING",
+          "slug": "user/c875a8c3"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "MOOSE",
+      "players": [
+        {
+          "id": 63992,
+          "tag": "MOOSE",
+          "slug": "user/fda325a3"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "DASH | ayeGiohh",
+      "players": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh",
+          "slug": "user/a93187a0"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Rek",
+      "players": [
+        {
+          "id": 1446066,
+          "tag": "Rek",
+          "slug": "user/e03e0a83"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "BFLO | Soulja",
+      "players": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS",
+          "slug": "user/99fd1616"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Skitter",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "BBW | Broot",
+      "players": [
+        {
+          "id": 2621867,
+          "tag": "Broot",
+          "slug": "user/9d13a542"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "73795206",
+      "wPlayers": [
+        {
+          "id": 47727,
+          "tag": "BING"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "73795204",
+      "wPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2621867,
+          "tag": "Broot"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73795202",
+      "wPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73795170",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73795163",
+      "wPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73795177",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 47727,
+          "tag": "BING"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "73795208",
+      "wPlayers": [
+        {
+          "id": 47727,
+          "tag": "BING"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "73795176",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "73795207",
+      "wPlayers": [
+        {
+          "id": 47727,
+          "tag": "BING"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "73795205",
+      "wPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "73795175",
+      "wPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 47727,
+          "tag": "BING"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "73795203",
+      "wPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73795174",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "73795200",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278911,
+          "tag": "bufu"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73795201",
+      "wPlayers": [
+        {
+          "id": 2621867,
+          "tag": "Broot"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4029828,
+          "tag": "Jank"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "73795199",
+      "wPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73795196",
+      "wPlayers": [
+        {
+          "id": 1278911,
+          "tag": "bufu"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2696527,
+          "tag": "Gutman"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73795171",
+      "wPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4029828,
+          "tag": "Jank"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "73795165",
+      "wPlayers": [
+        {
+          "id": 4029828,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278911,
+          "tag": "bufu"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73795173",
+      "wPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73795172",
+      "wPlayers": [
+        {
+          "id": 47727,
+          "tag": "BING"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73795169",
+      "wPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "73795167",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2621867,
+          "tag": "Broot"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73795164",
+      "wPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2696527,
+          "tag": "Gutman"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Captain Falcon",
+      "lChar": "Marth",
+      "wEntrant": "16419071",
+      "lEntrant": "16345495",
+      "wPlayers": [
+        {
+          "id": 47727,
+          "tag": "BING"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "setId": "73795206"
+    },
+    {
+      "wChar": "Captain Falcon",
+      "lChar": "Marth",
+      "wEntrant": "16419071",
+      "lEntrant": "16345495",
+      "wPlayers": [
+        {
+          "id": 47727,
+          "tag": "BING"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "setId": "73795206"
+    },
+    {
+      "wChar": "Marth",
+      "lChar": "Captain Falcon",
+      "wEntrant": "16345495",
+      "lEntrant": "16419071",
+      "wPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 47727,
+          "tag": "BING"
+        }
+      ],
+      "setId": "73795206"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Marth",
+      "wEntrant": "16419071",
+      "lEntrant": "16345495",
+      "wPlayers": [
+        {
+          "id": 47727,
+          "tag": "BING"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "setId": "73795206"
+    },
+    {
+      "wChar": "Marth",
+      "lChar": "Falco",
+      "wEntrant": "16345495",
+      "lEntrant": "16386088",
+      "wPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2621867,
+          "tag": "Broot"
+        }
+      ],
+      "setId": "73795204"
+    },
+    {
+      "wChar": "Marth",
+      "lChar": "Falco",
+      "wEntrant": "16345495",
+      "lEntrant": "16386088",
+      "wPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2621867,
+          "tag": "Broot"
+        }
+      ],
+      "setId": "73795204"
+    },
+    {
+      "wChar": "Marth",
+      "lChar": "Falco",
+      "wEntrant": "16345495",
+      "lEntrant": "16386088",
+      "wPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2621867,
+          "tag": "Broot"
+        }
+      ],
+      "setId": "73795204"
+    },
+    {
+      "wChar": "Marth",
+      "lChar": "Falco",
+      "wEntrant": "16345495",
+      "lEntrant": "16414759",
+      "wPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks"
+        }
+      ],
+      "setId": "73795202"
+    },
+    {
+      "wChar": "Marth",
+      "lChar": "Falco",
+      "wEntrant": "16345495",
+      "lEntrant": "16414759",
+      "wPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks"
+        }
+      ],
+      "setId": "73795202"
+    },
+    {
+      "wChar": "Marth",
+      "lChar": "Falco",
+      "wEntrant": "16345495",
+      "lEntrant": "16414759",
+      "wPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks"
+        }
+      ],
+      "setId": "73795202"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Marth",
+      "wEntrant": "16365842",
+      "lEntrant": "16345495",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "setId": "73795170"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Marth",
+      "wEntrant": "16365842",
+      "lEntrant": "16345495",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "setId": "73795170"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Marth",
+      "wEntrant": "16365842",
+      "lEntrant": "16345495",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "setId": "73795170"
+    },
+    {
+      "wChar": "Marth",
+      "lChar": "Marth",
+      "wEntrant": "16345495",
+      "lEntrant": "16376179",
+      "wPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "setId": "73795163"
+    },
+    {
+      "wChar": "Marth",
+      "lChar": "Marth",
+      "wEntrant": "16345495",
+      "lEntrant": "16376179",
+      "wPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "setId": "73795163"
+    },
+    {
+      "wChar": "Marth",
+      "lChar": "Marth",
+      "wEntrant": "16345495",
+      "lEntrant": "16376179",
+      "wPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "setId": "73795163"
+    }
+  ],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

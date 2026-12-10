@@ -1,0 +1,1463 @@
+{
+  "tournament": {
+    "id": 608579,
+    "name": "Smash Royale #5",
+    "slug": "tournament/smash-royale-5",
+    "startAt": 1699488000,
+    "city": "Buffalo",
+    "venueName": null,
+    "isOnline": false
+  },
+  "event": {
+    "id": 1020046,
+    "name": "Ultimate Singles",
+    "slug": "tournament/smash-royale-5/event/ultimate-singles",
+    "numEntrants": 23,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Budokai",
+      "players": [
+        {
+          "id": 2343948,
+          "tag": "Budokai",
+          "slug": "user/afeb907e"
+        }
+      ]
+    },
+    {
+      "name": "Firework",
+      "players": [
+        {
+          "id": 3480773,
+          "tag": "vital",
+          "slug": "user/c33e0a31"
+        }
+      ]
+    },
+    {
+      "name": "GrayGhost110",
+      "players": [
+        {
+          "id": 2427518,
+          "tag": "GrayGhost110",
+          "slug": "user/06142a01"
+        }
+      ]
+    },
+    {
+      "name": "Smelvin",
+      "players": [
+        {
+          "id": 2994432,
+          "tag": "Smelvin",
+          "slug": "user/808d0794"
+        }
+      ]
+    },
+    {
+      "name": "Dagel",
+      "players": [
+        {
+          "id": 179750,
+          "tag": "Dagel",
+          "slug": "user/a8a237c3"
+        }
+      ]
+    },
+    {
+      "name": "Captinricard",
+      "players": [
+        {
+          "id": 2191110,
+          "tag": "captinricard",
+          "slug": "user/aed08833"
+        }
+      ]
+    },
+    {
+      "name": "WJ | WoJo",
+      "players": [
+        {
+          "id": 2976929,
+          "tag": "WoJo",
+          "slug": "user/6c707720"
+        }
+      ]
+    },
+    {
+      "name": "TTD | PolarChan",
+      "players": [
+        {
+          "id": 155979,
+          "tag": "PolarChan",
+          "slug": "user/8b77ad32"
+        }
+      ]
+    },
+    {
+      "name": "felix",
+      "players": [
+        {
+          "id": 1256236,
+          "tag": "felix",
+          "slug": "user/17eb61f6"
+        }
+      ]
+    },
+    {
+      "name": "TC | Redsaw",
+      "players": [
+        {
+          "id": 2842804,
+          "tag": "Redsaw",
+          "slug": "user/542550f2"
+        }
+      ]
+    },
+    {
+      "name": "MysticArts",
+      "players": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts",
+          "slug": "user/b77c4dd1"
+        }
+      ]
+    },
+    {
+      "name": "DNY | Scrimblo",
+      "players": [
+        {
+          "id": 2348185,
+          "tag": "Drew",
+          "slug": "user/8fe5cb57"
+        }
+      ]
+    },
+    {
+      "name": "716 | AnneHathawayFan",
+      "players": [
+        {
+          "id": 2982999,
+          "tag": "GetPlucked",
+          "slug": "user/4367a01b"
+        }
+      ]
+    },
+    {
+      "name": "crosstheblock",
+      "players": [
+        {
+          "id": 3019507,
+          "tag": "crosstheblock",
+          "slug": "user/6fd0b779"
+        }
+      ]
+    },
+    {
+      "name": "TF | 3H | Explodypan",
+      "players": [
+        {
+          "id": 1545250,
+          "tag": "Explodypan",
+          "slug": "user/cb702c74"
+        }
+      ]
+    },
+    {
+      "name": "winters",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "winters",
+          "slug": "user/7564dbcc"
+        }
+      ]
+    },
+    {
+      "name": "Playmaker",
+      "players": [
+        {
+          "id": 2025333,
+          "tag": "Playmaker",
+          "slug": "user/ed019b4e"
+        }
+      ]
+    },
+    {
+      "name": "Lunrein ROA",
+      "players": [
+        {
+          "id": 1673881,
+          "tag": "Lunrein",
+          "slug": "user/a063ba96"
+        }
+      ]
+    },
+    {
+      "name": "Samatron",
+      "players": [
+        {
+          "id": 1176894,
+          "tag": "Samatron",
+          "slug": "user/f64a83c8"
+        }
+      ]
+    },
+    {
+      "name": "QBrawl",
+      "players": [
+        {
+          "id": 2899697,
+          "tag": "QBrawl",
+          "slug": "user/333ccb37"
+        }
+      ]
+    },
+    {
+      "name": "Crisis",
+      "players": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87",
+          "slug": "user/f51ce922"
+        }
+      ]
+    },
+    {
+      "name": "King David",
+      "players": [
+        {
+          "id": 1075630,
+          "tag": "King David",
+          "slug": "user/f5213d7a"
+        }
+      ]
+    },
+    {
+      "name": "TTD | UpTilted",
+      "players": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted",
+          "slug": "user/e4fd7bcb"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "716 | AnneHathawayFan",
+      "players": [
+        {
+          "id": 2982999,
+          "tag": "GetPlucked",
+          "slug": "user/4367a01b"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "TF | 3H | Explodypan",
+      "players": [
+        {
+          "id": 1545250,
+          "tag": "Explodypan",
+          "slug": "user/cb702c74"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "TTD | PolarChan",
+      "players": [
+        {
+          "id": 155979,
+          "tag": "PolarChan",
+          "slug": "user/8b77ad32"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Captinricard",
+      "players": [
+        {
+          "id": 2191110,
+          "tag": "captinricard",
+          "slug": "user/aed08833"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "TC | Redsaw",
+      "players": [
+        {
+          "id": 2842804,
+          "tag": "Redsaw",
+          "slug": "user/542550f2"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "TTD | UpTilted",
+      "players": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted",
+          "slug": "user/e4fd7bcb"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Crisis",
+      "players": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87",
+          "slug": "user/f51ce922"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "winters",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "winters",
+          "slug": "user/7564dbcc"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "67413585",
+      "wPlayers": [
+        {
+          "id": 2982999,
+          "tag": "GetPlucked"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 155979,
+          "tag": "PolarChan"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "67413569",
+      "wPlayers": [
+        {
+          "id": 1545250,
+          "tag": "Explodypan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2982999,
+          "tag": "GetPlucked"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67413570",
+      "wPlayers": [
+        {
+          "id": 2982999,
+          "tag": "GetPlucked"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1545250,
+          "tag": "Explodypan"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67413571",
+      "wPlayers": [
+        {
+          "id": 2982999,
+          "tag": "GetPlucked"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1545250,
+          "tag": "Explodypan"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67413584",
+      "wPlayers": [
+        {
+          "id": 155979,
+          "tag": "PolarChan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2191110,
+          "tag": "captinricard"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67413582",
+      "wPlayers": [
+        {
+          "id": 2191110,
+          "tag": "captinricard"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2842804,
+          "tag": "Redsaw"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "67413583",
+      "wPlayers": [
+        {
+          "id": 155979,
+          "tag": "PolarChan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67413581",
+      "wPlayers": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 997342,
+          "tag": "winters"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "67413567",
+      "wPlayers": [
+        {
+          "id": 2982999,
+          "tag": "GetPlucked"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 155979,
+          "tag": "PolarChan"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67413580",
+      "wPlayers": [
+        {
+          "id": 2191110,
+          "tag": "captinricard"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67413568",
+      "wPlayers": [
+        {
+          "id": 1545250,
+          "tag": "Explodypan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2842804,
+          "tag": "Redsaw"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67407623",
+      "wPlayers": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67407620",
+      "wPlayers": [
+        {
+          "id": 2191110,
+          "tag": "captinricard"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1075630,
+          "tag": "King David"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67407621",
+      "wPlayers": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 179750,
+          "tag": "Dagel"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67407622",
+      "wPlayers": [
+        {
+          "id": 997342,
+          "tag": "winters"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2025333,
+          "tag": "Playmaker"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67407619",
+      "wPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67407559",
+      "wPlayers": [
+        {
+          "id": 2982999,
+          "tag": "GetPlucked"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67407616",
+      "wPlayers": [
+        {
+          "id": 1075630,
+          "tag": "King David"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2976929,
+          "tag": "WoJo"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67407618",
+      "wPlayers": [
+        {
+          "id": 2025333,
+          "tag": "Playmaker"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2427518,
+          "tag": "GrayGhost110"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67407561",
+      "wPlayers": [
+        {
+          "id": 1545250,
+          "tag": "Explodypan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67407560",
+      "wPlayers": [
+        {
+          "id": 155979,
+          "tag": "PolarChan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2191110,
+          "tag": "captinricard"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67407617",
+      "wPlayers": [
+        {
+          "id": 179750,
+          "tag": "Dagel"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2994432,
+          "tag": "Smelvin"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67407615",
+      "wPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2348185,
+          "tag": "Drew"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67407614",
+      "wPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67407608",
+      "wPlayers": [
+        {
+          "id": 1075630,
+          "tag": "King David"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2899697,
+          "tag": "QBrawl"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67407562",
+      "wPlayers": [
+        {
+          "id": 2842804,
+          "tag": "Redsaw"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 997342,
+          "tag": "winters"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67407612",
+      "wPlayers": [
+        {
+          "id": 2427518,
+          "tag": "GrayGhost110"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3480773,
+          "tag": "vital"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67407610",
+      "wPlayers": [
+        {
+          "id": 179750,
+          "tag": "Dagel"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2343948,
+          "tag": "Budokai"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67407557",
+      "wPlayers": [
+        {
+          "id": 2842804,
+          "tag": "Redsaw"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2976929,
+          "tag": "WoJo"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67407611",
+      "wPlayers": [
+        {
+          "id": 2994432,
+          "tag": "Smelvin"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3019507,
+          "tag": "crosstheblock"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "67407555",
+      "wPlayers": [
+        {
+          "id": 1545250,
+          "tag": "Explodypan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2994432,
+          "tag": "Smelvin"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67407551",
+      "wPlayers": [
+        {
+          "id": 2982999,
+          "tag": "GetPlucked"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67407613",
+      "wPlayers": [
+        {
+          "id": 2025333,
+          "tag": "Playmaker"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1673881,
+          "tag": "Lunrein"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67407558",
+      "wPlayers": [
+        {
+          "id": 997342,
+          "tag": "winters"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1075630,
+          "tag": "King David"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67407556",
+      "wPlayers": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 179750,
+          "tag": "Dagel"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67407554",
+      "wPlayers": [
+        {
+          "id": 2191110,
+          "tag": "captinricard"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3480773,
+          "tag": "vital"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67407553",
+      "wPlayers": [
+        {
+          "id": 155979,
+          "tag": "PolarChan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2025333,
+          "tag": "Playmaker"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67407546",
+      "wPlayers": [
+        {
+          "id": 179750,
+          "tag": "Dagel"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1673881,
+          "tag": "Lunrein"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67407544",
+      "wPlayers": [
+        {
+          "id": 2994432,
+          "tag": "Smelvin"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2427518,
+          "tag": "GrayGhost110"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67407552",
+      "wPlayers": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67407550",
+      "wPlayers": [
+        {
+          "id": 1075630,
+          "tag": "King David"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2348185,
+          "tag": "Drew"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67407548",
+      "wPlayers": [
+        {
+          "id": 2976929,
+          "tag": "WoJo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67407542",
+      "wPlayers": [
+        {
+          "id": 3480773,
+          "tag": "vital"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3019507,
+          "tag": "crosstheblock"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "67407540",
+      "wPlayers": [
+        {
+          "id": 2025333,
+          "tag": "Playmaker"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2343948,
+          "tag": "Budokai"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67407536",
+      "wPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2899697,
+          "tag": "QBrawl"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Sora",
+      "lChar": "King K. Rool",
+      "wEntrant": "14824404",
+      "lEntrant": "14825856",
+      "wPlayers": [
+        {
+          "id": 2982999,
+          "tag": "GetPlucked"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 155979,
+          "tag": "PolarChan"
+        }
+      ],
+      "setId": "67413585"
+    },
+    {
+      "wChar": "King K. Rool",
+      "lChar": "Sora",
+      "wEntrant": "14825856",
+      "lEntrant": "14824404",
+      "wPlayers": [
+        {
+          "id": 155979,
+          "tag": "PolarChan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2982999,
+          "tag": "GetPlucked"
+        }
+      ],
+      "setId": "67413585"
+    },
+    {
+      "wChar": "Sora",
+      "lChar": "King K. Rool",
+      "wEntrant": "14824404",
+      "lEntrant": "14825856",
+      "wPlayers": [
+        {
+          "id": 2982999,
+          "tag": "GetPlucked"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 155979,
+          "tag": "PolarChan"
+        }
+      ],
+      "setId": "67413585"
+    },
+    {
+      "wChar": "King K. Rool",
+      "lChar": "Sora",
+      "wEntrant": "14825856",
+      "lEntrant": "14824404",
+      "wPlayers": [
+        {
+          "id": 155979,
+          "tag": "PolarChan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2982999,
+          "tag": "GetPlucked"
+        }
+      ],
+      "setId": "67413585"
+    },
+    {
+      "wChar": "Sora",
+      "lChar": "King K. Rool",
+      "wEntrant": "14824404",
+      "lEntrant": "14825856",
+      "wPlayers": [
+        {
+          "id": 2982999,
+          "tag": "GetPlucked"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 155979,
+          "tag": "PolarChan"
+        }
+      ],
+      "setId": "67413585"
+    },
+    {
+      "wChar": "Palutena",
+      "lChar": "Sora",
+      "wEntrant": "14822452",
+      "lEntrant": "14824404",
+      "wPlayers": [
+        {
+          "id": 1545250,
+          "tag": "Explodypan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2982999,
+          "tag": "GetPlucked"
+        }
+      ],
+      "setId": "67413569"
+    },
+    {
+      "wChar": "Palutena",
+      "lChar": "Sora",
+      "wEntrant": "14822452",
+      "lEntrant": "14824404",
+      "wPlayers": [
+        {
+          "id": 1545250,
+          "tag": "Explodypan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2982999,
+          "tag": "GetPlucked"
+        }
+      ],
+      "setId": "67413569"
+    },
+    {
+      "wChar": "Olimar",
+      "lChar": "Palutena",
+      "wEntrant": "14824404",
+      "lEntrant": "14822452",
+      "wPlayers": [
+        {
+          "id": 2982999,
+          "tag": "GetPlucked"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1545250,
+          "tag": "Explodypan"
+        }
+      ],
+      "setId": "67413569"
+    },
+    {
+      "wChar": "Palutena",
+      "lChar": "Olimar",
+      "wEntrant": "14822452",
+      "lEntrant": "14824404",
+      "wPlayers": [
+        {
+          "id": 1545250,
+          "tag": "Explodypan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2982999,
+          "tag": "GetPlucked"
+        }
+      ],
+      "setId": "67413569"
+    },
+    {
+      "wChar": "Olimar",
+      "lChar": "Palutena",
+      "wEntrant": "14824404",
+      "lEntrant": "14822452",
+      "wPlayers": [
+        {
+          "id": 2982999,
+          "tag": "GetPlucked"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1545250,
+          "tag": "Explodypan"
+        }
+      ],
+      "setId": "67413570"
+    },
+    {
+      "wChar": "Olimar",
+      "lChar": "Palutena",
+      "wEntrant": "14824404",
+      "lEntrant": "14822452",
+      "wPlayers": [
+        {
+          "id": 2982999,
+          "tag": "GetPlucked"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1545250,
+          "tag": "Explodypan"
+        }
+      ],
+      "setId": "67413570"
+    },
+    {
+      "wChar": "Olimar",
+      "lChar": "Palutena",
+      "wEntrant": "14824404",
+      "lEntrant": "14822452",
+      "wPlayers": [
+        {
+          "id": 2982999,
+          "tag": "GetPlucked"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1545250,
+          "tag": "Explodypan"
+        }
+      ],
+      "setId": "67413570"
+    },
+    {
+      "wChar": "Palutena",
+      "lChar": "Olimar",
+      "wEntrant": "14822452",
+      "lEntrant": "14824404",
+      "wPlayers": [
+        {
+          "id": 1545250,
+          "tag": "Explodypan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2982999,
+          "tag": "GetPlucked"
+        }
+      ],
+      "setId": "67413571"
+    },
+    {
+      "wChar": "Olimar",
+      "lChar": "Palutena",
+      "wEntrant": "14824404",
+      "lEntrant": "14822452",
+      "wPlayers": [
+        {
+          "id": 2982999,
+          "tag": "GetPlucked"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1545250,
+          "tag": "Explodypan"
+        }
+      ],
+      "setId": "67413571"
+    },
+    {
+      "wChar": "Olimar",
+      "lChar": "Palutena",
+      "wEntrant": "14824404",
+      "lEntrant": "14822452",
+      "wPlayers": [
+        {
+          "id": 2982999,
+          "tag": "GetPlucked"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1545250,
+          "tag": "Explodypan"
+        }
+      ],
+      "setId": "67413571"
+    },
+    {
+      "wChar": "Olimar",
+      "lChar": "Palutena",
+      "wEntrant": "14824404",
+      "lEntrant": "14822452",
+      "wPlayers": [
+        {
+          "id": 2982999,
+          "tag": "GetPlucked"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1545250,
+          "tag": "Explodypan"
+        }
+      ],
+      "setId": "67413571"
+    }
+  ],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

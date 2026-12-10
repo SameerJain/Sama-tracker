@@ -1,0 +1,151 @@
+{
+  "tournament": {
+    "id": 181357,
+    "name": "UB Smash Ultimate Doubles Fall 2019 #3",
+    "slug": "tournament/ub-smash-ultimate-doubles-fall-2019-3",
+    "startAt": 1573086600,
+    "isOnline": false
+  },
+  "event": {
+    "id": 414016,
+    "name": "Ultimate Doubles",
+    "slug": "tournament/ub-smash-ultimate-doubles-fall-2019-3/event/ultimate-doubles",
+    "numEntrants": 19,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Trey / PKDragoon",
+      "players": [
+        {
+          "id": 130059,
+          "tag": "PKDragoon",
+          "slug": "user/7bf259f5"
+        },
+        {
+          "id": 609079,
+          "tag": "punkstar",
+          "slug": "user/da9a4a21"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Kabayeezy / flipflop",
+      "players": [
+        {
+          "id": 1393083,
+          "tag": "flipflop",
+          "slug": "user/280609a5"
+        },
+        {
+          "id": 2236927,
+          "tag": "Kabayeezy"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "SwimmingBird / Metro Shroomin'",
+      "players": [
+        {
+          "id": 211883,
+          "tag": "SwimmingBird",
+          "slug": "user/172dfd1f"
+        },
+        {
+          "id": 614023,
+          "tag": "Metro Shroomin'",
+          "slug": "user/19e81041"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "TP / Repose",
+      "players": [
+        {
+          "id": 489782,
+          "tag": "repose",
+          "slug": "user/6e27583a"
+        },
+        {
+          "id": 1512891,
+          "tag": "TP",
+          "slug": "user/2b7ea748"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "bonejingles / Couch",
+      "players": [
+        {
+          "id": 1355220,
+          "tag": "bonejingles",
+          "slug": "user/1905a94e"
+        },
+        {
+          "id": 1388058,
+          "tag": "Couch",
+          "slug": "user/972e38b5"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "YoSoy / ññ",
+      "players": [
+        {
+          "id": 230152,
+          "tag": "Yann",
+          "slug": "user/ab7db7b8"
+        },
+        {
+          "id": 29280,
+          "tag": "BOG",
+          "slug": "user/87ba1d75"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "BushWacker / bot",
+      "players": [
+        {
+          "id": 1524025,
+          "tag": "bot"
+        },
+        {
+          "id": 1513708,
+          "tag": "BushWacker"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Moshe / funny5454",
+      "players": [
+        {
+          "id": 232362,
+          "tag": "funny",
+          "slug": "user/e9f9031b"
+        },
+        {
+          "id": 1513553,
+          "tag": "Moshe",
+          "slug": "user/99d6fe88"
+        }
+      ]
+    }
+  ],
+  "sets": [],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

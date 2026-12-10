@@ -1,0 +1,437 @@
+{
+  "tournament": {
+    "id": 976779,
+    "name": "Buffalo Weekly 11/21/2026",
+    "slug": "tournament/buffalo-weekly-11-21-2026",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 12,
+    "startAt": 1795298400,
+    "endAt": 1795318200,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1759968,
+    "name": "BlazBlue: Central Fiction",
+    "slug": "tournament/buffalo-weekly-11-21-2026/event/blazblue-central-fiction",
+    "numEntrants": 6,
+    "videogame": {
+      "id": 37,
+      "displayName": "BlazBlue: Central Fiction"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Wis'adel's ATM | James Granblue",
+      "players": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue",
+          "slug": "user/aa0a2b57"
+        }
+      ]
+    },
+    {
+      "name": "Adam",
+      "players": [
+        {
+          "id": 5690677,
+          "tag": "Adam",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    },
+    {
+      "name": "Saul Bueno",
+      "players": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno",
+          "slug": "user/9b4c8f5c"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Nepped Hazama",
+      "players": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama",
+          "slug": "user/405082de"
+        }
+      ]
+    },
+    {
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "BFGC | Nepped Hazama",
+      "players": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama",
+          "slug": "user/405082de"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Wis'adel's ATM | James Granblue",
+      "players": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue",
+          "slug": "user/aa0a2b57"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Adam",
+      "players": [
+        {
+          "id": 5690677,
+          "tag": "Adam",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 6,
+      "name": "Saul Bueno",
+      "players": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno",
+          "slug": "user/9b4c8f5c"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "110455438",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "110455439",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "110455437",
+      "wPlayers": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5690677,
+          "tag": "Adam"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110455436",
+      "wPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110455435",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110455440",
+      "wPlayers": [
+        {
+          "id": 5690677,
+          "tag": "Adam"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110455434",
+      "wPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110455433",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5690677,
+          "tag": "Adam"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110455432",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110455430",
+      "wPlayers": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110455431",
+      "wPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110455426",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110455429",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5690677,
+          "tag": "Adam"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110455428",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "110455427",
+      "wPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5690677,
+          "tag": "Adam"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1796901649646,
+  "source": "start.gg"
+}

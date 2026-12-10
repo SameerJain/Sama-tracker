@@ -1,0 +1,116 @@
+{
+  "tournament": {
+    "id": 878485,
+    "name": "Monday Night SmashBall 151 @ Heart Of The Game",
+    "slug": "tournament/monday-night-smashball-151-heart-of-the-game",
+    "startAt": 1770679800,
+    "city": "Buffalo",
+    "venueName": null,
+    "isOnline": false
+  },
+  "event": {
+    "id": 1555494,
+    "name": "Smash 4",
+    "slug": "tournament/monday-night-smashball-151-heart-of-the-game/event/smash-4",
+    "numEntrants": 15,
+    "videogame": {
+      "id": null,
+      "displayName": "Super Smash Bros. for Wii U"
+    }
+  },
+  "entrants": [],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Monster | Khairy",
+      "players": [
+        {
+          "id": 2924494,
+          "tag": "Khairy",
+          "slug": "user/d35af7c6"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Dook",
+      "players": [
+        {
+          "id": 861679,
+          "tag": "Dook",
+          "slug": "user/c698b57f"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "yeehaw",
+      "players": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw",
+          "slug": "user/7f7f1a0e"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "IkeMaster68",
+      "players": [
+        {
+          "id": 1721827,
+          "tag": "IkeMaster68",
+          "slug": "user/3b3e6101"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "TTD | SWISH",
+      "players": [
+        {
+          "id": 148134,
+          "tag": "SWISH",
+          "slug": "user/b325655c"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "716 | Kabayeezy",
+      "players": [
+        {
+          "id": 1256099,
+          "tag": "Kabayeezy",
+          "slug": "user/4dbdee61"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "TTD | PolarChan",
+      "players": [
+        {
+          "id": 155979,
+          "tag": "PolarChan",
+          "slug": "user/8b77ad32"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Bishop",
+      "players": [
+        {
+          "id": 2530077,
+          "tag": "Bishop",
+          "slug": "user/d633150e"
+        }
+      ]
+    }
+  ],
+  "sets": [],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/monday-night-smashball"
+}

@@ -1,0 +1,1126 @@
+{
+  "tournament": {
+    "id": 950121,
+    "name": "SmashBall Circuit Finals",
+    "slug": "tournament/smashball-circuit-finals",
+    "city": "West Seneca",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "West Seneca, NY, USA",
+    "numAttendees": 16,
+    "startAt": 1789923600,
+    "endAt": 1789963140,
+    "isOnline": false,
+    "lat": 42.8358977,
+    "lng": -78.7538895,
+    "owner": {
+      "id": 629994
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1703215,
+    "name": "Ultimate Singles",
+    "slug": "tournament/smashball-circuit-finals/event/ultimate-singles",
+    "numEntrants": 16,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "716 | Plum",
+      "players": [
+        {
+          "id": 2308594,
+          "tag": "Plum",
+          "slug": "user/6512a980"
+        }
+      ]
+    },
+    {
+      "name": "TTD | UpTilted",
+      "players": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted",
+          "slug": "user/e4fd7bcb"
+        }
+      ]
+    },
+    {
+      "name": "Dook",
+      "players": [
+        {
+          "id": 861679,
+          "tag": "Dook",
+          "slug": "user/c698b57f"
+        }
+      ]
+    },
+    {
+      "name": "felix",
+      "players": [
+        {
+          "id": 1256236,
+          "tag": "felix",
+          "slug": "user/17eb61f6"
+        }
+      ]
+    },
+    {
+      "name": "Humza",
+      "players": [
+        {
+          "id": 1493023,
+          "tag": "Humza",
+          "slug": "user/54015e1e"
+        }
+      ]
+    },
+    {
+      "name": "NS | Bloom | Phaethon",
+      "players": [
+        {
+          "id": 404287,
+          "tag": "Phaethon",
+          "slug": "user/1cfec5ee"
+        }
+      ]
+    },
+    {
+      "name": "Playmaker",
+      "players": [
+        {
+          "id": 2025333,
+          "tag": "Playmaker",
+          "slug": "user/ed019b4e"
+        }
+      ]
+    },
+    {
+      "name": "yeehaw",
+      "players": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw",
+          "slug": "user/7f7f1a0e"
+        }
+      ]
+    },
+    {
+      "name": "MBS | MEGA CHAD",
+      "players": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD",
+          "slug": "user/1744b404"
+        }
+      ]
+    },
+    {
+      "name": "716 | mfy.gg | Fresh",
+      "players": [
+        {
+          "id": 271875,
+          "tag": "Fresh",
+          "slug": "user/149f52aa"
+        }
+      ]
+    },
+    {
+      "name": "Bloom | ZG",
+      "players": [
+        {
+          "id": 358345,
+          "tag": "ZG",
+          "slug": "user/15ab4bbf"
+        }
+      ]
+    },
+    {
+      "name": "Fal | ShockFire101",
+      "players": [
+        {
+          "id": 1997837,
+          "tag": "ShockFire101",
+          "slug": "user/c2a604e5"
+        }
+      ]
+    },
+    {
+      "name": "MRW",
+      "players": [
+        {
+          "id": 297614,
+          "tag": "MRW",
+          "slug": "user/81aaff42"
+        }
+      ]
+    },
+    {
+      "name": "DG",
+      "players": [
+        {
+          "id": 2450682,
+          "tag": "DG",
+          "slug": "user/8f20fe51"
+        }
+      ]
+    },
+    {
+      "name": "Balls | CAT",
+      "players": [
+        {
+          "id": 1423851,
+          "tag": "CAT",
+          "slug": "user/24520163"
+        }
+      ]
+    },
+    {
+      "name": "716 | winters",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "Pirate token",
+          "slug": "user/7564dbcc"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "NS | Bloom | Phaethon",
+      "players": [
+        {
+          "id": 404287,
+          "tag": "Phaethon",
+          "slug": "user/1cfec5ee"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Balls | CAT",
+      "players": [
+        {
+          "id": 1423851,
+          "tag": "CAT",
+          "slug": "user/24520163"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "MRW",
+      "players": [
+        {
+          "id": 297614,
+          "tag": "MRW",
+          "slug": "user/81aaff42"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "716 | mfy.gg | Fresh",
+      "players": [
+        {
+          "id": 271875,
+          "tag": "Fresh",
+          "slug": "user/149f52aa"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Bloom | ZG",
+      "players": [
+        {
+          "id": 358345,
+          "tag": "ZG",
+          "slug": "user/15ab4bbf"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "DG",
+      "players": [
+        {
+          "id": 2450682,
+          "tag": "DG",
+          "slug": "user/8f20fe51"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "yeehaw",
+      "players": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw",
+          "slug": "user/7f7f1a0e"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Dook",
+      "players": [
+        {
+          "id": 861679,
+          "tag": "Dook",
+          "slug": "user/c698b57f"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Playmaker",
+      "players": [
+        {
+          "id": 2025333,
+          "tag": "Playmaker",
+          "slug": "user/ed019b4e"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "MBS | MEGA CHAD",
+      "players": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD",
+          "slug": "user/1744b404"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "TTD | UpTilted",
+      "players": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted",
+          "slug": "user/e4fd7bcb"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "716 | winters",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "Pirate token",
+          "slug": "user/7564dbcc"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Humza",
+      "players": [
+        {
+          "id": 1493023,
+          "tag": "Humza",
+          "slug": "user/54015e1e"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "felix",
+      "players": [
+        {
+          "id": 1256236,
+          "tag": "felix",
+          "slug": "user/17eb61f6"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Fal | ShockFire101",
+      "players": [
+        {
+          "id": 1997837,
+          "tag": "ShockFire101",
+          "slug": "user/c2a604e5"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "716 | Plum",
+      "players": [
+        {
+          "id": 2308594,
+          "tag": "Plum",
+          "slug": "user/6512a980"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "107995913",
+      "wPlayers": [
+        {
+          "id": 404287,
+          "tag": "Phaethon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "107995912",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 404287,
+          "tag": "Phaethon"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "107995943",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107995942",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 271875,
+          "tag": "Fresh"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "107995911",
+      "wPlayers": [
+        {
+          "id": 404287,
+          "tag": "Phaethon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "107995941",
+      "wPlayers": [
+        {
+          "id": 271875,
+          "tag": "Fresh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 358345,
+          "tag": "ZG"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "107995939",
+      "wPlayers": [
+        {
+          "id": 358345,
+          "tag": "ZG"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "107995940",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2450682,
+          "tag": "DG"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "107995938",
+      "wPlayers": [
+        {
+          "id": 2450682,
+          "tag": "DG"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "107995910",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 271875,
+          "tag": "Fresh"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "107995937",
+      "wPlayers": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 997342,
+          "tag": "Pirate token"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107995936",
+      "wPlayers": [
+        {
+          "id": 358345,
+          "tag": "ZG"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "107995934",
+      "wPlayers": [
+        {
+          "id": 2450682,
+          "tag": "DG"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2025333,
+          "tag": "Playmaker"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107995935",
+      "wPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "107995933",
+      "wPlayers": [
+        {
+          "id": 997342,
+          "tag": "Pirate token"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2308594,
+          "tag": "Plum"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107995909",
+      "wPlayers": [
+        {
+          "id": 404287,
+          "tag": "Phaethon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "107995908",
+      "wPlayers": [
+        {
+          "id": 271875,
+          "tag": "Fresh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2450682,
+          "tag": "DG"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107995931",
+      "wPlayers": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107995932",
+      "wPlayers": [
+        {
+          "id": 358345,
+          "tag": "ZG"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1997837,
+          "tag": "ShockFire101"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107995907",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107995930",
+      "wPlayers": [
+        {
+          "id": 2025333,
+          "tag": "Playmaker"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1493023,
+          "tag": "Humza"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107995906",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107995903",
+      "wPlayers": [
+        {
+          "id": 271875,
+          "tag": "Fresh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 997342,
+          "tag": "Pirate token"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107995905",
+      "wPlayers": [
+        {
+          "id": 404287,
+          "tag": "Phaethon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107995902",
+      "wPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 358345,
+          "tag": "ZG"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "107995904",
+      "wPlayers": [
+        {
+          "id": 2450682,
+          "tag": "DG"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2308594,
+          "tag": "Plum"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107995899",
+      "wPlayers": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107995898",
+      "wPlayers": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2025333,
+          "tag": "Playmaker"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107995901",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1997837,
+          "tag": "ShockFire101"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107995900",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107995897",
+      "wPlayers": [
+        {
+          "id": 404287,
+          "tag": "Phaethon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1493023,
+          "tag": "Humza"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Incineroar",
+      "lChar": "Pac-Man",
+      "wEntrant": "24596113",
+      "lEntrant": "24596243",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 271875,
+          "tag": "Fresh"
+        }
+      ],
+      "setId": "107995942"
+    },
+    {
+      "wChar": "Incineroar",
+      "lChar": "Pac-Man",
+      "wEntrant": "24596113",
+      "lEntrant": "24596243",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 271875,
+          "tag": "Fresh"
+        }
+      ],
+      "setId": "107995942"
+    },
+    {
+      "wChar": "Pac-Man",
+      "lChar": "Incineroar",
+      "wEntrant": "24596243",
+      "lEntrant": "24596113",
+      "wPlayers": [
+        {
+          "id": 271875,
+          "tag": "Fresh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "setId": "107995942"
+    },
+    {
+      "wChar": "Pac-Man",
+      "lChar": "Incineroar",
+      "wEntrant": "24596243",
+      "lEntrant": "24596113",
+      "wPlayers": [
+        {
+          "id": 271875,
+          "tag": "Fresh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "setId": "107995942"
+    },
+    {
+      "wChar": "Incineroar",
+      "lChar": "Pac-Man",
+      "wEntrant": "24596113",
+      "lEntrant": "24596243",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 271875,
+          "tag": "Fresh"
+        }
+      ],
+      "setId": "107995942"
+    },
+    {
+      "wChar": "Sonic",
+      "lChar": "Isabelle",
+      "wEntrant": "24596111",
+      "lEntrant": "24701967",
+      "wPlayers": [
+        {
+          "id": 2450682,
+          "tag": "DG"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "setId": "107995938"
+    },
+    {
+      "wChar": "Isabelle",
+      "lChar": "Sonic",
+      "wEntrant": "24701967",
+      "lEntrant": "24596111",
+      "wPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2450682,
+          "tag": "DG"
+        }
+      ],
+      "setId": "107995938"
+    },
+    {
+      "wChar": "Isabelle",
+      "lChar": "Sonic",
+      "wEntrant": "24701967",
+      "lEntrant": "24596111",
+      "wPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2450682,
+          "tag": "DG"
+        }
+      ],
+      "setId": "107995938"
+    },
+    {
+      "wChar": "Sonic",
+      "lChar": "Isabelle",
+      "wEntrant": "24596111",
+      "lEntrant": "24701967",
+      "wPlayers": [
+        {
+          "id": 2450682,
+          "tag": "DG"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "setId": "107995938"
+    },
+    {
+      "wChar": "Sonic",
+      "lChar": "Isabelle",
+      "wEntrant": "24596111",
+      "lEntrant": "24701967",
+      "wPlayers": [
+        {
+          "id": 2450682,
+          "tag": "DG"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "setId": "107995938"
+    }
+  ],
+  "complete": true,
+  "fetchedAt": 1796900650787,
+  "source": "start.gg"
+}

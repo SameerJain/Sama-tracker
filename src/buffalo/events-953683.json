@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1710720,
+    "name": "Street Fighter 6 Double Elimination Bracket",
+    "slug": "tournament/buffalo-weekly-09-19-2026/event/street-fighter-6-double-elimination-bracket",
+    "numEntrants": 3,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  },
+  {
+    "id": 1710716,
+    "name": "Tekken 8 Double Elimination Bracket",
+    "slug": "tournament/buffalo-weekly-09-19-2026/event/tekken-8-double-elimination-bracket",
+    "numEntrants": 6,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  }
+]

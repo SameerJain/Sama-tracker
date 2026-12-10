@@ -1,0 +1,863 @@
+{
+  "tournament": {
+    "id": 975640,
+    "name": "SMASH ROYALE #52",
+    "slug": "tournament/smash-royale-52",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Clemens Hall, Buffalo, NY 14228, USA",
+    "numAttendees": 41,
+    "startAt": 1795221000,
+    "endAt": 1795237140,
+    "isOnline": false,
+    "lat": 43.0004198,
+    "lng": -78.785005,
+    "owner": {
+      "id": 792375
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1757338,
+    "name": "Redemption Bracket",
+    "slug": "tournament/smash-royale-52/event/redemption-bracket",
+    "numEntrants": 21,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "dr perky",
+      "players": [
+        {
+          "id": 3645381,
+          "tag": "dr perky",
+          "slug": "user/17591c1b"
+        }
+      ]
+    },
+    {
+      "name": "EMW ESPORTS | EMW",
+      "players": [
+        {
+          "id": 1466524,
+          "tag": "EMW",
+          "slug": "user/d38bc869"
+        }
+      ]
+    },
+    {
+      "name": "YorzTruly | Links",
+      "players": [
+        {
+          "id": 1584208,
+          "tag": "Links",
+          "slug": "user/64a38efa"
+        }
+      ]
+    },
+    {
+      "name": "DrkF | Sauce",
+      "players": [
+        {
+          "id": 2276114,
+          "tag": "Sauce",
+          "slug": "user/813de782"
+        }
+      ]
+    },
+    {
+      "name": "reverse",
+      "players": [
+        {
+          "id": 3563797,
+          "tag": "reverse",
+          "slug": "user/a4af1a55"
+        }
+      ]
+    },
+    {
+      "name": "MikolRising",
+      "players": [
+        {
+          "id": 2173518,
+          "tag": "MikolRising",
+          "slug": "user/754aba7a"
+        }
+      ]
+    },
+    {
+      "name": "ICYoyo",
+      "players": [
+        {
+          "id": 177352,
+          "tag": "ICYoyo",
+          "slug": "user/b67aa2d5"
+        }
+      ]
+    },
+    {
+      "name": "lmao | BORP!",
+      "players": [
+        {
+          "id": 3379702,
+          "tag": "BORP!",
+          "slug": "user/668e9bb3"
+        }
+      ]
+    },
+    {
+      "name": "apinhead",
+      "players": [
+        {
+          "id": 4708995,
+          "tag": "apinhead",
+          "slug": "user/5b96fc39"
+        }
+      ]
+    },
+    {
+      "name": "Rockstar",
+      "players": [
+        {
+          "id": 2042112,
+          "tag": "Rockstar",
+          "slug": "user/a4ca8bb2"
+        }
+      ]
+    },
+    {
+      "name": "Mistyc",
+      "players": [
+        {
+          "id": 5553682,
+          "tag": "Mistyc",
+          "slug": "user/6706ece3"
+        }
+      ]
+    },
+    {
+      "name": "DrkF | MysticArts",
+      "players": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts",
+          "slug": "user/b77c4dd1"
+        }
+      ]
+    },
+    {
+      "name": "Antslayer01",
+      "players": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01",
+          "slug": "user/0135683f"
+        }
+      ]
+    },
+    {
+      "name": "SC | King David",
+      "players": [
+        {
+          "id": 1075630,
+          "tag": "King David",
+          "slug": "user/f5213d7a"
+        }
+      ]
+    },
+    {
+      "name": "Kat Daddy",
+      "players": [
+        {
+          "id": 5582479,
+          "tag": "Seamonter",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "ChinoMoreno_67",
+      "players": [
+        {
+          "id": 5688835,
+          "tag": "ChinoMoreno_67",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Zynncab",
+      "players": [
+        {
+          "id": 5687501,
+          "tag": "Zynncab",
+          "slug": "user/84b5df14"
+        }
+      ]
+    },
+    {
+      "name": "ACS | 4sk1n",
+      "players": [
+        {
+          "id": 5672205,
+          "tag": "4sk1n",
+          "slug": "user/5a75bd3a"
+        }
+      ]
+    },
+    {
+      "name": "QiiBrawler",
+      "players": [
+        {
+          "id": 2899697,
+          "tag": "QBrawl",
+          "slug": "user/333ccb37"
+        }
+      ]
+    },
+    {
+      "name": "the mole",
+      "players": [
+        {
+          "id": 5511839,
+          "tag": "the mole",
+          "slug": "user/f815ac27"
+        }
+      ]
+    },
+    {
+      "name": "Plankton",
+      "players": [
+        {
+          "id": 5598873,
+          "tag": "Plankton",
+          "slug": "user/efc5649c"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 2,
+      "name": "Mistyc",
+      "players": [
+        {
+          "id": 5553682,
+          "tag": "Mistyc",
+          "slug": "user/6706ece3"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "YorzTruly | Links",
+      "players": [
+        {
+          "id": 1584208,
+          "tag": "Links",
+          "slug": "user/64a38efa"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "DrkF | MysticArts",
+      "players": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts",
+          "slug": "user/b77c4dd1"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "ICYoyo",
+      "players": [
+        {
+          "id": 177352,
+          "tag": "ICYoyo",
+          "slug": "user/b67aa2d5"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "DrkF | Sauce",
+      "players": [
+        {
+          "id": 2276114,
+          "tag": "Sauce",
+          "slug": "user/813de782"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "dr perky",
+      "players": [
+        {
+          "id": 3645381,
+          "tag": "dr perky",
+          "slug": "user/17591c1b"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "SC | King David",
+      "players": [
+        {
+          "id": 1075630,
+          "tag": "King David",
+          "slug": "user/f5213d7a"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "EMW ESPORTS | EMW",
+      "players": [
+        {
+          "id": 1466524,
+          "tag": "EMW",
+          "slug": "user/d38bc869"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Zynncab",
+      "players": [
+        {
+          "id": 5687501,
+          "tag": "Zynncab",
+          "slug": "user/84b5df14"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "ChinoMoreno_67",
+      "players": [
+        {
+          "id": 5688835,
+          "tag": "ChinoMoreno_67",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Rockstar",
+      "players": [
+        {
+          "id": 2042112,
+          "tag": "Rockstar",
+          "slug": "user/a4ca8bb2"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "ACS | 4sk1n",
+      "players": [
+        {
+          "id": 5672205,
+          "tag": "4sk1n",
+          "slug": "user/5a75bd3a"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "MikolRising",
+      "players": [
+        {
+          "id": 2173518,
+          "tag": "MikolRising",
+          "slug": "user/754aba7a"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Antslayer01",
+      "players": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01",
+          "slug": "user/0135683f"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "lmao | BORP!",
+      "players": [
+        {
+          "id": 3379702,
+          "tag": "BORP!",
+          "slug": "user/668e9bb3"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "reverse",
+      "players": [
+        {
+          "id": 3563797,
+          "tag": "reverse",
+          "slug": "user/a4af1a55"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Kat Daddy",
+      "players": [
+        {
+          "id": 5582479,
+          "tag": "Seamonter",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "the mole",
+      "players": [
+        {
+          "id": 5511839,
+          "tag": "the mole",
+          "slug": "user/f815ac27"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "QiiBrawler",
+      "players": [
+        {
+          "id": 2899697,
+          "tag": "QBrawl",
+          "slug": "user/333ccb37"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "apinhead",
+      "players": [
+        {
+          "id": 4708995,
+          "tag": "apinhead",
+          "slug": "user/5b96fc39"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Plankton",
+      "players": [
+        {
+          "id": 5598873,
+          "tag": "Plankton",
+          "slug": "user/efc5649c"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "110398259",
+      "wPlayers": [
+        {
+          "id": 5553682,
+          "tag": "Mistyc"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "110398256",
+      "wPlayers": [
+        {
+          "id": 5553682,
+          "tag": "Mistyc"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3645381,
+          "tag": "dr perky"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "110398260",
+      "wPlayers": [
+        {
+          "id": 1584208,
+          "tag": "Links"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 177352,
+          "tag": "ICYoyo"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110398250",
+      "wPlayers": [
+        {
+          "id": 3645381,
+          "tag": "dr perky"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3379702,
+          "tag": "BORP!"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110398258",
+      "wPlayers": [
+        {
+          "id": 177352,
+          "tag": "ICYoyo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1466524,
+          "tag": "EMW"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110398253",
+      "wPlayers": [
+        {
+          "id": 1466524,
+          "tag": "EMW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2042112,
+          "tag": "Rockstar"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110398249",
+      "wPlayers": [
+        {
+          "id": 5553682,
+          "tag": "Mistyc"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110398257",
+      "wPlayers": [
+        {
+          "id": 1584208,
+          "tag": "Links"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1075630,
+          "tag": "King David"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110398255",
+      "wPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2276114,
+          "tag": "Sauce"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "110398252",
+      "wPlayers": [
+        {
+          "id": 1075630,
+          "tag": "King David"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5688835,
+          "tag": "ChinoMoreno_67"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110398244",
+      "wPlayers": [
+        {
+          "id": 1466524,
+          "tag": "EMW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5598873,
+          "tag": "Plankton"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110398236",
+      "wPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5511839,
+          "tag": "the mole"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110398247",
+      "wPlayers": [
+        {
+          "id": 2276114,
+          "tag": "Sauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2173518,
+          "tag": "MikolRising"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110398251",
+      "wPlayers": [
+        {
+          "id": 1584208,
+          "tag": "Links"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3563797,
+          "tag": "reverse"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110398240",
+      "wPlayers": [
+        {
+          "id": 3563797,
+          "tag": "reverse"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4708995,
+          "tag": "apinhead"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "110398238",
+      "wPlayers": [
+        {
+          "id": 3379702,
+          "tag": "BORP!"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2899697,
+          "tag": "QBrawl"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110398254",
+      "wPlayers": [
+        {
+          "id": 177352,
+          "tag": "ICYoyo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5672205,
+          "tag": "4sk1n"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110398248",
+      "wPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5687501,
+          "tag": "Zynncab"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110398232",
+      "wPlayers": [
+        {
+          "id": 2173518,
+          "tag": "MikolRising"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5582479,
+          "tag": "Seamonter"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Marth",
+      "lChar": "Mii Brawler",
+      "wEntrant": "25358291",
+      "lEntrant": "25358233",
+      "wPlayers": [
+        {
+          "id": 3379702,
+          "tag": "BORP!"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2899697,
+          "tag": "QBrawl"
+        }
+      ],
+      "setId": "110398238"
+    },
+    {
+      "wChar": "Marth",
+      "lChar": "Mii Brawler",
+      "wEntrant": "25358291",
+      "lEntrant": "25358233",
+      "wPlayers": [
+        {
+          "id": 3379702,
+          "tag": "BORP!"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2899697,
+          "tag": "QBrawl"
+        }
+      ],
+      "setId": "110398238"
+    }
+  ],
+  "complete": true,
+  "fetchedAt": 1796899474490,
+  "source": "start.gg"
+}

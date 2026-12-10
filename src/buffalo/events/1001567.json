@@ -1,0 +1,563 @@
+{
+  "tournament": {
+    "id": 598855,
+    "name": "UB Playing Melee #9",
+    "slug": "tournament/ub-playing-melee-9",
+    "startAt": 1697061600,
+    "isOnline": false
+  },
+  "event": {
+    "id": 1001567,
+    "name": "Melee Singles",
+    "slug": "tournament/ub-playing-melee-9/event/melee-singles",
+    "numEntrants": 7,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "bufu",
+      "players": [
+        {
+          "id": 1278911,
+          "tag": "bufu",
+          "slug": "user/c5eb14bf"
+        }
+      ]
+    },
+    {
+      "name": "HotSauce",
+      "players": [
+        {
+          "id": 11847,
+          "tag": "HotSauce",
+          "slug": "user/0c3dcb0f"
+        }
+      ]
+    },
+    {
+      "name": "Samatron",
+      "players": [
+        {
+          "id": 1176894,
+          "tag": "Samatron",
+          "slug": "user/f64a83c8"
+        }
+      ]
+    },
+    {
+      "name": "Broot",
+      "players": [
+        {
+          "id": 2621867,
+          "tag": "Broot",
+          "slug": "user/9d13a542"
+        }
+      ]
+    },
+    {
+      "name": "MBS | Drip",
+      "players": [
+        {
+          "id": 1210907,
+          "tag": "Drip",
+          "slug": "user/10e50fec"
+        }
+      ]
+    },
+    {
+      "name": "BFLO | Soulja",
+      "players": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS",
+          "slug": "user/99fd1616"
+        }
+      ]
+    },
+    {
+      "name": "WNY! | Zanya",
+      "players": [
+        {
+          "id": 266892,
+          "tag": "Zanya",
+          "slug": "user/99a355dd"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "WNY! | Zanya",
+      "players": [
+        {
+          "id": 266892,
+          "tag": "Zanya",
+          "slug": "user/99a355dd"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "BFLO | Soulja",
+      "players": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS",
+          "slug": "user/99fd1616"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "HotSauce",
+      "players": [
+        {
+          "id": 11847,
+          "tag": "HotSauce",
+          "slug": "user/0c3dcb0f"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Samatron",
+      "players": [
+        {
+          "id": 1176894,
+          "tag": "Samatron",
+          "slug": "user/f64a83c8"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Broot",
+      "players": [
+        {
+          "id": 2621867,
+          "tag": "Broot",
+          "slug": "user/9d13a542"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "MBS | Drip",
+      "players": [
+        {
+          "id": 1210907,
+          "tag": "Drip",
+          "slug": "user/10e50fec"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "bufu",
+      "players": [
+        {
+          "id": 1278911,
+          "tag": "bufu",
+          "slug": "user/c5eb14bf"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "66248278",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "66248293",
+      "wPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "66248292",
+      "wPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "66248291",
+      "wPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1210907,
+          "tag": "Drip"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "66248277",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "66248289",
+      "wPlayers": [
+        {
+          "id": 1210907,
+          "tag": "Drip"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278911,
+          "tag": "bufu"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "66248290",
+      "wPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2621867,
+          "tag": "Broot"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "66248275",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "66248276",
+      "wPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "66248272",
+      "wPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2621867,
+          "tag": "Broot"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "66248273",
+      "wPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1210907,
+          "tag": "Drip"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "66248274",
+      "wPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278911,
+          "tag": "bufu"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Sheik",
+      "lChar": "Falco",
+      "wEntrant": "14524865",
+      "lEntrant": "14541592",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "setId": "66248278"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Falco",
+      "wEntrant": "14524865",
+      "lEntrant": "14541592",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "setId": "66248278"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Falco",
+      "wEntrant": "14524865",
+      "lEntrant": "14541592",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "setId": "66248278"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Falco",
+      "wEntrant": "14524865",
+      "lEntrant": "14552773",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "setId": "66248277"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Falco",
+      "wEntrant": "14524865",
+      "lEntrant": "14552773",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "setId": "66248277"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Falco",
+      "wEntrant": "14524865",
+      "lEntrant": "14552773",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "setId": "66248277"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Marth",
+      "wEntrant": "14524865",
+      "lEntrant": "14552098",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "setId": "66248275"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Marth",
+      "wEntrant": "14524865",
+      "lEntrant": "14552098",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "setId": "66248275"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Marth",
+      "wEntrant": "14524865",
+      "lEntrant": "14552098",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "setId": "66248275"
+    }
+  ],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

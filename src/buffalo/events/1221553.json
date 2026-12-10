@@ -1,0 +1,257 @@
+{
+  "tournament": {
+    "id": 712269,
+    "name": "Smash Royale #14 - UB Smash Club",
+    "slug": "tournament/smash-royale-14-ub-smash-club",
+    "startAt": 1727236800,
+    "city": "Amherst",
+    "venueName": null,
+    "isOnline": false
+  },
+  "event": {
+    "id": 1221553,
+    "name": "Redemption Bracket",
+    "slug": "tournament/smash-royale-14-ub-smash-club/event/redemption-bracket",
+    "numEntrants": 14,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "DNY | Mr. BIG BU$INES$",
+      "players": [
+        {
+          "id": 1082864,
+          "tag": "Mr. BIG BU$INES$",
+          "slug": "user/91d19ff4"
+        }
+      ]
+    },
+    {
+      "name": "coolBeans21",
+      "players": [
+        {
+          "id": 4337878,
+          "tag": "coolBeans21",
+          "slug": "user/51f7030d"
+        }
+      ]
+    },
+    {
+      "name": "Smelvin",
+      "players": [
+        {
+          "id": 2994432,
+          "tag": "Smelvin",
+          "slug": "user/808d0794"
+        }
+      ]
+    },
+    {
+      "name": "GrayGhost110",
+      "players": [
+        {
+          "id": 2427518,
+          "tag": "GrayGhost110",
+          "slug": "user/06142a01"
+        }
+      ]
+    },
+    {
+      "name": "DG",
+      "players": [
+        {
+          "id": 2450682,
+          "tag": "DG",
+          "slug": "user/8f20fe51"
+        }
+      ]
+    },
+    {
+      "name": "Vidiot",
+      "players": [
+        {
+          "id": 2724299,
+          "tag": "Vidiot",
+          "slug": "user/d63e694d"
+        }
+      ]
+    },
+    {
+      "name": "Teku",
+      "players": [
+        {
+          "id": 2979661,
+          "tag": "TingTong",
+          "slug": "user/25fa3c8a"
+        }
+      ]
+    },
+    {
+      "name": "Xaneak",
+      "players": [
+        {
+          "id": 1924966,
+          "tag": "Xaneak",
+          "slug": "user/5215c62c"
+        }
+      ]
+    },
+    {
+      "name": "PPB | Tone",
+      "players": [
+        {
+          "id": 1285997,
+          "tag": "Tone",
+          "slug": "user/4f0fe1f4"
+        }
+      ]
+    },
+    {
+      "name": "Dook",
+      "players": [
+        {
+          "id": 861679,
+          "tag": "Dook",
+          "slug": "user/c698b57f"
+        }
+      ]
+    },
+    {
+      "name": "SCCS | Liam1283",
+      "players": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283",
+          "slug": "user/ab92e39c"
+        }
+      ]
+    },
+    {
+      "name": "winters",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "winters",
+          "slug": "user/7564dbcc"
+        }
+      ]
+    },
+    {
+      "name": "onlinepetclub | Vital",
+      "players": [
+        {
+          "id": 3480773,
+          "tag": "vital",
+          "slug": "user/c33e0a31"
+        }
+      ]
+    },
+    {
+      "name": "TTD | UpTilted",
+      "players": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted",
+          "slug": "user/e4fd7bcb"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "PPB | Tone",
+      "players": [
+        {
+          "id": 1285997,
+          "tag": "Tone",
+          "slug": "user/4f0fe1f4"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "TTD | UpTilted",
+      "players": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted",
+          "slug": "user/e4fd7bcb"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "SCCS | Liam1283",
+      "players": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283",
+          "slug": "user/ab92e39c"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "DG",
+      "players": [
+        {
+          "id": 2450682,
+          "tag": "DG",
+          "slug": "user/8f20fe51"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Teku",
+      "players": [
+        {
+          "id": 2979661,
+          "tag": "TingTong",
+          "slug": "user/25fa3c8a"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "onlinepetclub | Vital",
+      "players": [
+        {
+          "id": 3480773,
+          "tag": "vital",
+          "slug": "user/c33e0a31"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "DNY | Mr. BIG BU$INES$",
+      "players": [
+        {
+          "id": 1082864,
+          "tag": "Mr. BIG BU$INES$",
+          "slug": "user/91d19ff4"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "winters",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "winters",
+          "slug": "user/7564dbcc"
+        }
+      ]
+    }
+  ],
+  "sets": [],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

@@ -1,0 +1,917 @@
+{
+  "tournament": {
+    "id": 926809,
+    "name": "Shut Up And Play! 4",
+    "slug": "tournament/shut-up-and-play-4",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 101,
+    "startAt": 1791039600,
+    "endAt": 1791081000,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1655585,
+    "name": "Marvel Tokon",
+    "slug": "tournament/shut-up-and-play-4/event/marvel-tokon",
+    "numEntrants": 16,
+    "videogame": {
+      "id": 107706,
+      "displayName": "Marvel Tokon: Fighting Souls"
+    }
+  },
+  "entrants": [
+    {
+      "name": "585Z | JoeIdaho",
+      "players": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho",
+          "slug": "user/92cb25b1"
+        }
+      ]
+    },
+    {
+      "name": "585Z | MadWRLD_FGC",
+      "players": [
+        {
+          "id": 2296018,
+          "tag": "MadWRLD_FGC",
+          "slug": "user/b404f5ca"
+        }
+      ]
+    },
+    {
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    },
+    {
+      "name": "Army of Faye | Kengar Dongatron",
+      "players": [
+        {
+          "id": 1535877,
+          "tag": "Kengar Dongatron",
+          "slug": "user/1fb34e55"
+        }
+      ]
+    },
+    {
+      "name": "McCent",
+      "players": [
+        {
+          "id": 157391,
+          "tag": "McCent",
+          "slug": "user/b401e2d5"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Rease",
+      "players": [
+        {
+          "id": 5565088,
+          "tag": "Rease",
+          "slug": "user/3a3844b1"
+        }
+      ]
+    },
+    {
+      "name": "AFAS | Mordred",
+      "players": [
+        {
+          "id": 634892,
+          "tag": "Mordred",
+          "slug": "user/57f3bcef"
+        }
+      ]
+    },
+    {
+      "name": "SMN/BB | samba_migo",
+      "players": [
+        {
+          "id": 2909572,
+          "tag": "samba_migo",
+          "slug": "user/b7509f58"
+        }
+      ]
+    },
+    {
+      "name": "McMoney",
+      "players": [
+        {
+          "id": 155175,
+          "tag": "McMoney",
+          "slug": "user/ecccc1e7"
+        }
+      ]
+    },
+    {
+      "name": "585Z | D Antonio",
+      "players": [
+        {
+          "id": 1770199,
+          "tag": "D Antonio",
+          "slug": "user/984687e5"
+        }
+      ]
+    },
+    {
+      "name": "Brando",
+      "players": [
+        {
+          "id": 1336928,
+          "tag": "Brando",
+          "slug": "user/dacd10c0"
+        }
+      ]
+    },
+    {
+      "name": "thewildvegetable",
+      "players": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable",
+          "slug": "user/bbb722c6"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | ATKofOpportunity",
+      "players": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity",
+          "slug": "user/17d4400c"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Nepped Hazama",
+      "players": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama",
+          "slug": "user/405082de"
+        }
+      ]
+    },
+    {
+      "name": "Cheesenut",
+      "players": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut",
+          "slug": "user/ce6501b3"
+        }
+      ]
+    },
+    {
+      "name": "AFAS | KangasKhanh",
+      "players": [
+        {
+          "id": 1354381,
+          "tag": "KangasKhanh",
+          "slug": "user/e6085f9b"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "SMN/BB | samba_migo",
+      "players": [
+        {
+          "id": 2909572,
+          "tag": "samba_migo",
+          "slug": "user/b7509f58"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "BFGC | Rease",
+      "players": [
+        {
+          "id": 5565088,
+          "tag": "Rease",
+          "slug": "user/3a3844b1"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Army of Faye | Kengar Dongatron",
+      "players": [
+        {
+          "id": 1535877,
+          "tag": "Kengar Dongatron",
+          "slug": "user/1fb34e55"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Brando",
+      "players": [
+        {
+          "id": 1336928,
+          "tag": "Brando",
+          "slug": "user/dacd10c0"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "AFAS | Mordred",
+      "players": [
+        {
+          "id": 634892,
+          "tag": "Mordred",
+          "slug": "user/57f3bcef"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "McMoney",
+      "players": [
+        {
+          "id": 155175,
+          "tag": "McMoney",
+          "slug": "user/ecccc1e7"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "AFAS | KangasKhanh",
+      "players": [
+        {
+          "id": 1354381,
+          "tag": "KangasKhanh",
+          "slug": "user/e6085f9b"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "585Z | JoeIdaho",
+      "players": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho",
+          "slug": "user/92cb25b1"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | Nepped Hazama",
+      "players": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama",
+          "slug": "user/405082de"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "585Z | MadWRLD_FGC",
+      "players": [
+        {
+          "id": 2296018,
+          "tag": "MadWRLD_FGC",
+          "slug": "user/b404f5ca"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "McCent",
+      "players": [
+        {
+          "id": 157391,
+          "tag": "McCent",
+          "slug": "user/b401e2d5"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Cheesenut",
+      "players": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut",
+          "slug": "user/ce6501b3"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "585Z | D Antonio",
+      "players": [
+        {
+          "id": 1770199,
+          "tag": "D Antonio",
+          "slug": "user/984687e5"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "thewildvegetable",
+      "players": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable",
+          "slug": "user/bbb722c6"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "BFGC | ATKofOpportunity",
+      "players": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity",
+          "slug": "user/17d4400c"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "108497651",
+      "wPlayers": [
+        {
+          "id": 2909572,
+          "tag": "samba_migo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108497658",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5565088,
+          "tag": "Rease"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108497657",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1535877,
+          "tag": "Kengar Dongatron"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "108497650",
+      "wPlayers": [
+        {
+          "id": 2909572,
+          "tag": "samba_migo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5565088,
+          "tag": "Rease"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108486321",
+      "wPlayers": [
+        {
+          "id": 1535877,
+          "tag": "Kengar Dongatron"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 634892,
+          "tag": "Mordred"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108486319",
+      "wPlayers": [
+        {
+          "id": 634892,
+          "tag": "Mordred"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1354381,
+          "tag": "KangasKhanh"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108486320",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1336928,
+          "tag": "Brando"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108486318",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108486290",
+      "wPlayers": [
+        {
+          "id": 5565088,
+          "tag": "Rease"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1535877,
+          "tag": "Kengar Dongatron"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108486289",
+      "wPlayers": [
+        {
+          "id": 2909572,
+          "tag": "samba_migo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1336928,
+          "tag": "Brando"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108486317",
+      "wPlayers": [
+        {
+          "id": 1354381,
+          "tag": "KangasKhanh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108486316",
+      "wPlayers": [
+        {
+          "id": 634892,
+          "tag": "Mordred"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2296018,
+          "tag": "MadWRLD_FGC"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108486315",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108486286",
+      "wPlayers": [
+        {
+          "id": 2909572,
+          "tag": "samba_migo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 634892,
+          "tag": "Mordred"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108486314",
+      "wPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108486287",
+      "wPlayers": [
+        {
+          "id": 5565088,
+          "tag": "Rease"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108486288",
+      "wPlayers": [
+        {
+          "id": 1535877,
+          "tag": "Kengar Dongatron"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108486285",
+      "wPlayers": [
+        {
+          "id": 1336928,
+          "tag": "Brando"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108486313",
+      "wPlayers": [
+        {
+          "id": 1354381,
+          "tag": "KangasKhanh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108486311",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1770199,
+          "tag": "D Antonio"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108486312",
+      "wPlayers": [
+        {
+          "id": 2296018,
+          "tag": "MadWRLD_FGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108486310",
+      "wPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108486282",
+      "wPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2296018,
+          "tag": "MadWRLD_FGC"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108486284",
+      "wPlayers": [
+        {
+          "id": 1535877,
+          "tag": "Kengar Dongatron"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1354381,
+          "tag": "KangasKhanh"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108486283",
+      "wPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108486281",
+      "wPlayers": [
+        {
+          "id": 5565088,
+          "tag": "Rease"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108486279",
+      "wPlayers": [
+        {
+          "id": 634892,
+          "tag": "Mordred"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108486277",
+      "wPlayers": [
+        {
+          "id": 1336928,
+          "tag": "Brando"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108486280",
+      "wPlayers": [
+        {
+          "id": 2909572,
+          "tag": "samba_migo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1770199,
+          "tag": "D Antonio"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108486278",
+      "wPlayers": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1796901649646,
+  "source": "start.gg"
+}

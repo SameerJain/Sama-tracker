@@ -1,0 +1,233 @@
+{
+  "tournament": {
+    "id": 916877,
+    "name": "BFGC Heart of the Game 10th Anniversary Celebration Tournament | 6/6/26",
+    "slug": "tournament/bfgc-heart-of-the-game-10th-anniversary-celebration-tournament-6-6-26",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 13,
+    "startAt": 1780765200,
+    "endAt": 1780804740,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1635361,
+    "name": "2xko",
+    "slug": "tournament/bfgc-heart-of-the-game-10th-anniversary-celebration-tournament-6-6-26/event/2xko",
+    "numEntrants": 4,
+    "videogame": {
+      "id": 64423,
+      "displayName": "2XKO"
+    }
+  },
+  "entrants": [
+    {
+      "name": "BFGC | Menis Puncher",
+      "players": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher",
+          "slug": "user/0d9483c3"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | ChaCha",
+      "players": [
+        {
+          "id": 152664,
+          "tag": "ChaCha",
+          "slug": "user/ae7dbbec"
+        }
+      ]
+    },
+    {
+      "name": "Ferny",
+      "players": [
+        {
+          "id": 577833,
+          "tag": "Ferny",
+          "slug": "user/23e69db7"
+        }
+      ]
+    },
+    {
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "BFGC | Menis Puncher",
+      "players": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher",
+          "slug": "user/0d9483c3"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "BFGC | ChaCha",
+      "players": [
+        {
+          "id": 152664,
+          "tag": "ChaCha",
+          "slug": "user/ae7dbbec"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Ferny",
+      "players": [
+        {
+          "id": 577833,
+          "tag": "Ferny",
+          "slug": "user/23e69db7"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "103794465",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "103794472",
+      "wPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "103794471",
+      "wPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 577833,
+          "tag": "Ferny"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "103794464",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "103794462",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "103794463",
+      "wPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 577833,
+          "tag": "Ferny"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1796901649646,
+  "source": "start.gg"
+}

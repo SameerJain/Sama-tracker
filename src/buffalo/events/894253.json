@@ -1,0 +1,334 @@
+{
+  "tournament": {
+    "id": 540165,
+    "name": "UB Playing Melee #2",
+    "slug": "tournament/ub-playing-melee-2",
+    "startAt": 1681338600,
+    "isOnline": false
+  },
+  "event": {
+    "id": 894253,
+    "name": "Melee Singles",
+    "slug": "tournament/ub-playing-melee-2/event/melee-singles",
+    "numEntrants": 6,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Dorian <3",
+      "players": [
+        {
+          "id": 2194031,
+          "tag": "Dorian <3",
+          "slug": "user/c68ad0d6"
+        }
+      ]
+    },
+    {
+      "name": "DASH | ayeGiohh",
+      "players": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh",
+          "slug": "user/a93187a0"
+        }
+      ]
+    },
+    {
+      "name": "bufu",
+      "players": [
+        {
+          "id": 1278911,
+          "tag": "bufu",
+          "slug": "user/c5eb14bf"
+        }
+      ]
+    },
+    {
+      "name": "LayAnEgg",
+      "players": [
+        {
+          "id": 3371063,
+          "tag": "LayAnEgg",
+          "slug": "user/8c118dfe"
+        }
+      ]
+    },
+    {
+      "name": "Rek",
+      "players": [
+        {
+          "id": 1446066,
+          "tag": "Rek",
+          "slug": "user/e03e0a83"
+        }
+      ]
+    },
+    {
+      "name": "Zanya",
+      "players": [
+        {
+          "id": 266892,
+          "tag": "Zanya",
+          "slug": "user/99a355dd"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Zanya",
+      "players": [
+        {
+          "id": 266892,
+          "tag": "Zanya",
+          "slug": "user/99a355dd"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "DASH | ayeGiohh",
+      "players": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh",
+          "slug": "user/a93187a0"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Rek",
+      "players": [
+        {
+          "id": 1446066,
+          "tag": "Rek",
+          "slug": "user/e03e0a83"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Dorian <3",
+      "players": [
+        {
+          "id": 2194031,
+          "tag": "Dorian <3",
+          "slug": "user/c68ad0d6"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "bufu",
+      "players": [
+        {
+          "id": 1278911,
+          "tag": "bufu",
+          "slug": "user/c5eb14bf"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "LayAnEgg",
+      "players": [
+        {
+          "id": 3371063,
+          "tag": "LayAnEgg",
+          "slug": "user/8c118dfe"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "59232335",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "59232350",
+      "wPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "59232349",
+      "wPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2194031,
+          "tag": "Dorian <3"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "59232334",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "59232348",
+      "wPlayers": [
+        {
+          "id": 2194031,
+          "tag": "Dorian <3"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3371063,
+          "tag": "LayAnEgg"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "59232332",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2194031,
+          "tag": "Dorian <3"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "59232347",
+      "wPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278911,
+          "tag": "bufu"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "59232333",
+      "wPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "59232329",
+      "wPlayers": [
+        {
+          "id": 2194031,
+          "tag": "Dorian <3"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278911,
+          "tag": "bufu"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "59232331",
+      "wPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3371063,
+          "tag": "LayAnEgg"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

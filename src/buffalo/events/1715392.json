@@ -1,0 +1,518 @@
+{
+  "tournament": {
+    "id": 944349,
+    "name": "Pool Party! #2 (Squeegional Regional)",
+    "slug": "tournament/pool-party-2-squeegional-regional",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "2444 Clinton St, Buffalo, NY 14224, USA",
+    "numAttendees": 26,
+    "startAt": 1790438400,
+    "endAt": 1790467200,
+    "isOnline": false,
+    "lat": 42.8720007,
+    "lng": -78.7852515,
+    "owner": {
+      "id": 1615416
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1715392,
+    "name": "Redemption Bracket",
+    "slug": "tournament/pool-party-2-squeegional-regional/event/redemption-bracket",
+    "numEntrants": 9,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "DNMC | DynamicMeme",
+      "players": [
+        {
+          "id": 409328,
+          "tag": "DynamicMeme",
+          "slug": "user/8d5d873e"
+        }
+      ]
+    },
+    {
+      "name": "SoCal's Son | Emerald_87",
+      "players": [
+        {
+          "id": 3821777,
+          "tag": "Emerald_87",
+          "slug": "user/83e6fb3e"
+        }
+      ]
+    },
+    {
+      "name": "TommyDee",
+      "players": [
+        {
+          "id": 4955361,
+          "tag": "TommyDee",
+          "slug": "user/18e1f512"
+        }
+      ]
+    },
+    {
+      "name": "PandaForce",
+      "players": [
+        {
+          "id": 3674958,
+          "tag": "PandaForce",
+          "slug": "user/34fd601a"
+        }
+      ]
+    },
+    {
+      "name": "Composure",
+      "players": [
+        {
+          "id": 2238020,
+          "tag": "Composure",
+          "slug": "user/ae1b615c"
+        }
+      ]
+    },
+    {
+      "name": "MF | | Silktail",
+      "players": [
+        {
+          "id": 276378,
+          "tag": "Silktail",
+          "slug": "user/a01aface"
+        }
+      ]
+    },
+    {
+      "name": "NMDusk",
+      "players": [
+        {
+          "id": 1468611,
+          "tag": "NMDusk",
+          "slug": "user/92b27005"
+        }
+      ]
+    },
+    {
+      "name": "Plankton",
+      "players": [
+        {
+          "id": 5598873,
+          "tag": "Plankton",
+          "slug": "user/efc5649c"
+        }
+      ]
+    },
+    {
+      "name": "NickelFox",
+      "players": [
+        {
+          "id": 4440783,
+          "tag": "NickelFox",
+          "slug": "user/34c44212"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "TommyDee",
+      "players": [
+        {
+          "id": 4955361,
+          "tag": "TommyDee",
+          "slug": "user/18e1f512"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Composure",
+      "players": [
+        {
+          "id": 2238020,
+          "tag": "Composure",
+          "slug": "user/ae1b615c"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "NMDusk",
+      "players": [
+        {
+          "id": 1468611,
+          "tag": "NMDusk",
+          "slug": "user/92b27005"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "DNMC | DynamicMeme",
+      "players": [
+        {
+          "id": 409328,
+          "tag": "DynamicMeme",
+          "slug": "user/8d5d873e"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "MF | | Silktail",
+      "players": [
+        {
+          "id": 276378,
+          "tag": "Silktail",
+          "slug": "user/a01aface"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "PandaForce",
+      "players": [
+        {
+          "id": 3674958,
+          "tag": "PandaForce",
+          "slug": "user/34fd601a"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "NickelFox",
+      "players": [
+        {
+          "id": 4440783,
+          "tag": "NickelFox",
+          "slug": "user/34c44212"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "SoCal's Son | Emerald_87",
+      "players": [
+        {
+          "id": 3821777,
+          "tag": "Emerald_87",
+          "slug": "user/83e6fb3e"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Plankton",
+      "players": [
+        {
+          "id": 5598873,
+          "tag": "Plankton",
+          "slug": "user/efc5649c"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "108233919",
+      "wPlayers": [
+        {
+          "id": 4955361,
+          "tag": "TommyDee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2238020,
+          "tag": "Composure"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108233950",
+      "wPlayers": [
+        {
+          "id": 2238020,
+          "tag": "Composure"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1468611,
+          "tag": "NMDusk"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108233949",
+      "wPlayers": [
+        {
+          "id": 2238020,
+          "tag": "Composure"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 409328,
+          "tag": "DynamicMeme"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "108233918",
+      "wPlayers": [
+        {
+          "id": 4955361,
+          "tag": "TommyDee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1468611,
+          "tag": "NMDusk"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "108233948",
+      "wPlayers": [
+        {
+          "id": 409328,
+          "tag": "DynamicMeme"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3674958,
+          "tag": "PandaForce"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108233947",
+      "wPlayers": [
+        {
+          "id": 2238020,
+          "tag": "Composure"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 276378,
+          "tag": "Silktail"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108233916",
+      "wPlayers": [
+        {
+          "id": 1468611,
+          "tag": "NMDusk"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 276378,
+          "tag": "Silktail"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "108233945",
+      "wPlayers": [
+        {
+          "id": 2238020,
+          "tag": "Composure"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3821777,
+          "tag": "Emerald_87"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108233917",
+      "wPlayers": [
+        {
+          "id": 4955361,
+          "tag": "TommyDee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 409328,
+          "tag": "DynamicMeme"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108233946",
+      "wPlayers": [
+        {
+          "id": 3674958,
+          "tag": "PandaForce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4440783,
+          "tag": "NickelFox"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108233941",
+      "wPlayers": [
+        {
+          "id": 3821777,
+          "tag": "Emerald_87"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5598873,
+          "tag": "Plankton"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108233914",
+      "wPlayers": [
+        {
+          "id": 409328,
+          "tag": "DynamicMeme"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2238020,
+          "tag": "Composure"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "108233913",
+      "wPlayers": [
+        {
+          "id": 1468611,
+          "tag": "NMDusk"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3674958,
+          "tag": "PandaForce"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108233915",
+      "wPlayers": [
+        {
+          "id": 4955361,
+          "tag": "TommyDee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3821777,
+          "tag": "Emerald_87"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108233912",
+      "wPlayers": [
+        {
+          "id": 276378,
+          "tag": "Silktail"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4440783,
+          "tag": "NickelFox"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108233905",
+      "wPlayers": [
+        {
+          "id": 4440783,
+          "tag": "NickelFox"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5598873,
+          "tag": "Plankton"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1796900650787,
+  "source": "start.gg"
+}

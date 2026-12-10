@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1656968,
+    "name": "Melee Doubles",
+    "slug": "tournament/pool-party-2/event/melee-doubles",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  {
+    "id": 1656964,
+    "name": "Melee Singles",
+    "slug": "tournament/pool-party-2/event/melee-singles",
+    "numEntrants": 38,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  }
+]

@@ -1,0 +1,59 @@
+{
+  "tournament": {
+    "id": 283284,
+    "name": "UB Smash Winter 2021 ONLINE #13",
+    "slug": "tournament/ub-smash-winter-2021-online-13",
+    "startAt": 1618444740,
+    "isOnline": false
+  },
+  "event": {
+    "id": 568541,
+    "name": "Amiibo Singles",
+    "slug": "tournament/ub-smash-winter-2021-online-13/event/amiibo-singles",
+    "numEntrants": 3,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Prismech",
+      "players": [
+        {
+          "id": 2249337,
+          "tag": "Prismech",
+          "slug": "user/4a305b78"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Jboss",
+      "players": [
+        {
+          "id": 490956,
+          "tag": "Jboss",
+          "slug": "user/605ea1fe"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Thepolishshibe",
+      "players": [
+        {
+          "id": 1934240,
+          "tag": "Thepolishshibe",
+          "slug": "user/cb59a8ec"
+        }
+      ]
+    }
+  ],
+  "sets": [],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

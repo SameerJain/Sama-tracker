@@ -1,0 +1,68 @@
+{
+  "tournament": {
+    "id": 672954,
+    "name": "Monday Night Smashball 64 ft. Ultimate, Melee, Akuma",
+    "slug": "tournament/monday-night-smashball-64-ft-ultimate-melee-akuma",
+    "startAt": 1716847200,
+    "city": "Buffalo",
+    "venueName": null,
+    "isOnline": false
+  },
+  "event": {
+    "id": 1145463,
+    "name": "Melee Singles",
+    "slug": "tournament/monday-night-smashball-64-ft-ultimate-melee-akuma/event/melee-singles",
+    "numEntrants": 4,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "name": "716 | magnumgunn3r",
+      "players": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r",
+          "slug": "user/09da061a"
+        }
+      ]
+    },
+    {
+      "name": "deathnotefan12 | liakk",
+      "players": [
+        {
+          "id": 3331431,
+          "tag": "lucipawz",
+          "slug": "user/46892a0d"
+        }
+      ]
+    },
+    {
+      "name": "Skitter",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    }
+  ],
+  "standings": [],
+  "sets": [],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/monday-night-smashball"
+}

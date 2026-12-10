@@ -1,0 +1,59 @@
+{
+  "tournament": {
+    "id": 933000,
+    "name": "Orbular's Roundular Bracket Series #3 (O.R.B.S. #3) @ Fair Trade Games 2.0",
+    "slug": "tournament/orbular-s-roundular-bracket-series-3-o-r-b-s-3-fair-trade-games-2",
+    "city": "Kenmore",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "2833 Delaware Ave, Kenmore, NY 14217, USA",
+    "numAttendees": 5,
+    "startAt": 1785085200,
+    "endAt": 1785103260,
+    "isOnline": false,
+    "lat": 42.9613276,
+    "lng": -78.8694883,
+    "owner": {
+      "id": 2070166
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1667807,
+    "name": "Smash Run (Free For All)",
+    "slug": "tournament/orbular-s-roundular-bracket-series-3-o-r-b-s-3-fair-trade-games-2/event/smash-run-free-for-all",
+    "numEntrants": 2,
+    "videogame": {
+      "id": 29,
+      "displayName": "Super Smash Bros. for 3DS"
+    }
+  },
+  "entrants": [
+    {
+      "name": "bappu",
+      "players": [
+        {
+          "id": 3422831,
+          "tag": "bappu",
+          "slug": "user/0b4edecd"
+        }
+      ]
+    },
+    {
+      "name": "FOURTRESS | Fourbular",
+      "players": [
+        {
+          "id": 3216222,
+          "tag": "Orbular",
+          "slug": "user/7371261a"
+        }
+      ]
+    }
+  ],
+  "standings": [],
+  "sets": [],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1796900650787,
+  "source": "start.gg"
+}

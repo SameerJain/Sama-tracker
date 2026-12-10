@@ -1,0 +1,632 @@
+{
+  "tournament": {
+    "id": 973159,
+    "name": "SMASH ROYALE #51",
+    "slug": "tournament/smash-royale-51",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Clemens Hall, Buffalo, NY 14228, USA",
+    "numAttendees": 41,
+    "startAt": 1794616200,
+    "endAt": 1794628800,
+    "isOnline": false,
+    "lat": 43.0004198,
+    "lng": -78.785005,
+    "owner": {
+      "id": 792375
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1751945,
+    "name": "Melee Singles",
+    "slug": "tournament/smash-royale-51/event/melee-singles-1",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Drü",
+      "players": [
+        {
+          "id": 5598918,
+          "tag": "Drü",
+          "slug": "user/4a074ede"
+        }
+      ]
+    },
+    {
+      "name": "Plankton",
+      "players": [
+        {
+          "id": 5598873,
+          "tag": "Plankton",
+          "slug": "user/efc5649c"
+        }
+      ]
+    },
+    {
+      "name": "FlaagrasMiddleNut2",
+      "players": [
+        {
+          "id": 5597541,
+          "tag": "FlaagrasMiddleNut2",
+          "slug": "user/244548f0"
+        }
+      ]
+    },
+    {
+      "name": "Samatron",
+      "players": [
+        {
+          "id": 1176894,
+          "tag": "Samatron",
+          "slug": "user/f64a83c8"
+        }
+      ]
+    },
+    {
+      "name": "fLc | Jank",
+      "players": [
+        {
+          "id": 14579,
+          "tag": "Jank",
+          "slug": "user/85f4b8dd"
+        }
+      ]
+    },
+    {
+      "name": "TommyDee",
+      "players": [
+        {
+          "id": 4955361,
+          "tag": "TommyDee",
+          "slug": "user/18e1f512"
+        }
+      ]
+    },
+    {
+      "name": "Dook",
+      "players": [
+        {
+          "id": 861679,
+          "tag": "Dook",
+          "slug": "user/c698b57f"
+        }
+      ]
+    },
+    {
+      "name": "DrkF. | lucipawbz",
+      "players": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420",
+          "slug": "user/46892a0d"
+        }
+      ]
+    },
+    {
+      "name": "RedPikmin64",
+      "players": [
+        {
+          "id": 5655866,
+          "tag": "RedPikmin64",
+          "slug": "user/36962fd6"
+        }
+      ]
+    },
+    {
+      "name": "yungrick",
+      "players": [
+        {
+          "id": 1997639,
+          "tag": "yungrick",
+          "slug": "user/2daa5e90"
+        }
+      ]
+    },
+    {
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "fLc | Jank",
+      "players": [
+        {
+          "id": 14579,
+          "tag": "Jank",
+          "slug": "user/85f4b8dd"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "yungrick",
+      "players": [
+        {
+          "id": 1997639,
+          "tag": "yungrick",
+          "slug": "user/2daa5e90"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "RedPikmin64",
+      "players": [
+        {
+          "id": 5655866,
+          "tag": "RedPikmin64",
+          "slug": "user/36962fd6"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Dook",
+      "players": [
+        {
+          "id": 861679,
+          "tag": "Dook",
+          "slug": "user/c698b57f"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "TommyDee",
+      "players": [
+        {
+          "id": 4955361,
+          "tag": "TommyDee",
+          "slug": "user/18e1f512"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Samatron",
+      "players": [
+        {
+          "id": 1176894,
+          "tag": "Samatron",
+          "slug": "user/f64a83c8"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Plankton",
+      "players": [
+        {
+          "id": 5598873,
+          "tag": "Plankton",
+          "slug": "user/efc5649c"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "DrkF. | lucipawbz",
+      "players": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420",
+          "slug": "user/46892a0d"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Drü",
+      "players": [
+        {
+          "id": 5598918,
+          "tag": "Drü",
+          "slug": "user/4a074ede"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "FlaagrasMiddleNut2",
+      "players": [
+        {
+          "id": 5597541,
+          "tag": "FlaagrasMiddleNut2",
+          "slug": "user/244548f0"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "110093304",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1997639,
+          "tag": "yungrick"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110093335",
+      "wPlayers": [
+        {
+          "id": 1997639,
+          "tag": "yungrick"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "110093334",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5655866,
+          "tag": "RedPikmin64"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110093333",
+      "wPlayers": [
+        {
+          "id": 5655866,
+          "tag": "RedPikmin64"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "110093331",
+      "wPlayers": [
+        {
+          "id": 5655866,
+          "tag": "RedPikmin64"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5598873,
+          "tag": "Plankton"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110093303",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1997639,
+          "tag": "yungrick"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "110093332",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4955361,
+          "tag": "TommyDee"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "110093302",
+      "wPlayers": [
+        {
+          "id": 1997639,
+          "tag": "yungrick"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110093329",
+      "wPlayers": [
+        {
+          "id": 5598873,
+          "tag": "Plankton"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "110093330",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110093301",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4955361,
+          "tag": "TommyDee"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "110093326",
+      "wPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5598918,
+          "tag": "Drü"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110093297",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110093300",
+      "wPlayers": [
+        {
+          "id": 1997639,
+          "tag": "yungrick"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "110093299",
+      "wPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "110093328",
+      "wPlayers": [
+        {
+          "id": 5655866,
+          "tag": "RedPikmin64"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5597541,
+          "tag": "FlaagrasMiddleNut2"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "110093298",
+      "wPlayers": [
+        {
+          "id": 4955361,
+          "tag": "TommyDee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5597541,
+          "tag": "FlaagrasMiddleNut2"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "110093290",
+      "wPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5598918,
+          "tag": "Drü"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "110093296",
+      "wPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5598873,
+          "tag": "Plankton"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110093294",
+      "wPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5655866,
+          "tag": "RedPikmin64"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1796899474490,
+  "source": "start.gg"
+}

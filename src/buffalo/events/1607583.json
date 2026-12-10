@@ -1,0 +1,1586 @@
+{
+  "tournament": {
+    "id": 903292,
+    "name": "Monday Night SmashBall 161 @ Heart Of The Game",
+    "slug": "tournament/monday-night-smashball-161-heart-of-the-game",
+    "startAt": 1776724200,
+    "city": "Buffalo",
+    "venueName": null,
+    "isOnline": false
+  },
+  "event": {
+    "id": 1607583,
+    "name": "Ultimate singles",
+    "slug": "tournament/monday-night-smashball-161-heart-of-the-game/event/ultimate-singles",
+    "numEntrants": 17,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Samatron",
+      "players": [
+        {
+          "id": 1176894,
+          "tag": "Samatron",
+          "slug": "user/f64a83c8"
+        }
+      ]
+    },
+    {
+      "name": "steven",
+      "players": [
+        {
+          "id": 5328706,
+          "tag": "steven"
+        }
+      ]
+    },
+    {
+      "name": "716 | Kabayeezy",
+      "players": [
+        {
+          "id": 1256099,
+          "tag": "Kabayeezy",
+          "slug": "user/4dbdee61"
+        }
+      ]
+    },
+    {
+      "name": "felix",
+      "players": [
+        {
+          "id": 1256236,
+          "tag": "felix",
+          "slug": "user/17eb61f6"
+        }
+      ]
+    },
+    {
+      "name": "TTD | PolarChan",
+      "players": [
+        {
+          "id": 155979,
+          "tag": "PolarChan",
+          "slug": "user/8b77ad32"
+        }
+      ]
+    },
+    {
+      "name": "SCCS | Liam1283",
+      "players": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283",
+          "slug": "user/ab92e39c"
+        }
+      ]
+    },
+    {
+      "name": "Antslayer01",
+      "players": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01",
+          "slug": "user/0135683f"
+        }
+      ]
+    },
+    {
+      "name": "Balls | CAT",
+      "players": [
+        {
+          "id": 1423851,
+          "tag": "CAT",
+          "slug": "user/24520163"
+        }
+      ]
+    },
+    {
+      "name": "DREAM BIG | luci",
+      "players": [
+        {
+          "id": 3331431,
+          "tag": "lucipawz",
+          "slug": "user/46892a0d"
+        }
+      ]
+    },
+    {
+      "name": "Playmaker",
+      "players": [
+        {
+          "id": 2025333,
+          "tag": "Playmaker",
+          "slug": "user/ed019b4e"
+        }
+      ]
+    },
+    {
+      "name": "DG",
+      "players": [
+        {
+          "id": 2450682,
+          "tag": "DG",
+          "slug": "user/8f20fe51"
+        }
+      ]
+    },
+    {
+      "name": "716 | winters",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "winters",
+          "slug": "user/7564dbcc"
+        }
+      ]
+    },
+    {
+      "name": "Jacy",
+      "players": [
+        {
+          "id": 4359792,
+          "tag": "Jacy",
+          "slug": "user/6da4d6f6"
+        }
+      ]
+    },
+    {
+      "name": "Bishop",
+      "players": [
+        {
+          "id": 2530077,
+          "tag": "Bishop",
+          "slug": "user/d633150e"
+        }
+      ]
+    },
+    {
+      "name": "716 | Fresh",
+      "players": [
+        {
+          "id": 271875,
+          "tag": "Fresh",
+          "slug": "user/149f52aa"
+        }
+      ]
+    },
+    {
+      "name": "MRW",
+      "players": [
+        {
+          "id": 297614,
+          "tag": "MRW",
+          "slug": "user/81aaff42"
+        }
+      ]
+    },
+    {
+      "name": "CnF | Cube",
+      "players": [
+        {
+          "id": 1073728,
+          "tag": "Cube",
+          "slug": "user/9feca30f"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "716 | Kabayeezy",
+      "players": [
+        {
+          "id": 1256099,
+          "tag": "Kabayeezy",
+          "slug": "user/4dbdee61"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Balls | CAT",
+      "players": [
+        {
+          "id": 1423851,
+          "tag": "CAT",
+          "slug": "user/24520163"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "716 | Fresh",
+      "players": [
+        {
+          "id": 271875,
+          "tag": "Fresh",
+          "slug": "user/149f52aa"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "CnF | Cube",
+      "players": [
+        {
+          "id": 1073728,
+          "tag": "Cube",
+          "slug": "user/9feca30f"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Bishop",
+      "players": [
+        {
+          "id": 2530077,
+          "tag": "Bishop",
+          "slug": "user/d633150e"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "MRW",
+      "players": [
+        {
+          "id": 297614,
+          "tag": "MRW",
+          "slug": "user/81aaff42"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "felix",
+      "players": [
+        {
+          "id": 1256236,
+          "tag": "felix",
+          "slug": "user/17eb61f6"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "DG",
+      "players": [
+        {
+          "id": 2450682,
+          "tag": "DG",
+          "slug": "user/8f20fe51"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "101890792",
+      "wPlayers": [
+        {
+          "id": 1256099,
+          "tag": "Kabayeezy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "101890855",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 271875,
+          "tag": "Fresh"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "101890854",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1073728,
+          "tag": "Cube"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "101890791",
+      "wPlayers": [
+        {
+          "id": 1256099,
+          "tag": "Kabayeezy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 271875,
+          "tag": "Fresh"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "101890852",
+      "wPlayers": [
+        {
+          "id": 1073728,
+          "tag": "Cube"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "101890853",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2530077,
+          "tag": "Bishop"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "101890790",
+      "wPlayers": [
+        {
+          "id": 271875,
+          "tag": "Fresh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1073728,
+          "tag": "Cube"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "101890850",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "101890851",
+      "wPlayers": [
+        {
+          "id": 2530077,
+          "tag": "Bishop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2450682,
+          "tag": "DG"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "101890789",
+      "wPlayers": [
+        {
+          "id": 1256099,
+          "tag": "Kabayeezy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "101890848",
+      "wPlayers": [
+        {
+          "id": 2450682,
+          "tag": "DG"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2025333,
+          "tag": "Playmaker"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "101890846",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "101890847",
+      "wPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 997342,
+          "tag": "winters"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "101890849",
+      "wPlayers": [
+        {
+          "id": 2530077,
+          "tag": "Bishop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 155979,
+          "tag": "PolarChan"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "101890788",
+      "wPlayers": [
+        {
+          "id": 271875,
+          "tag": "Fresh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2450682,
+          "tag": "DG"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "101890842",
+      "wPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "101890843",
+      "wPlayers": [
+        {
+          "id": 997342,
+          "tag": "winters"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "101890786",
+      "wPlayers": [
+        {
+          "id": 1256099,
+          "tag": "Kabayeezy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "101890844",
+      "wPlayers": [
+        {
+          "id": 2025333,
+          "tag": "Playmaker"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3331431,
+          "tag": "lucipawz"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "101890834",
+      "wPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4359792,
+          "tag": "Jacy"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "101890787",
+      "wPlayers": [
+        {
+          "id": 1073728,
+          "tag": "Cube"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 155979,
+          "tag": "PolarChan"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "101890785",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "101890845",
+      "wPlayers": [
+        {
+          "id": 2530077,
+          "tag": "Bishop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5328706,
+          "tag": "steven"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "101890782",
+      "wPlayers": [
+        {
+          "id": 155979,
+          "tag": "PolarChan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 997342,
+          "tag": "winters"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "101890781",
+      "wPlayers": [
+        {
+          "id": 1073728,
+          "tag": "Cube"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "101890780",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3331431,
+          "tag": "lucipawz"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "101890777",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5328706,
+          "tag": "steven"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "101890783",
+      "wPlayers": [
+        {
+          "id": 271875,
+          "tag": "Fresh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "101890762",
+      "wPlayers": [
+        {
+          "id": 5328706,
+          "tag": "steven"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4359792,
+          "tag": "Jacy"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "101890784",
+      "wPlayers": [
+        {
+          "id": 2450682,
+          "tag": "DG"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "101890779",
+      "wPlayers": [
+        {
+          "id": 1256099,
+          "tag": "Kabayeezy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2025333,
+          "tag": "Playmaker"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "101890778",
+      "wPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2530077,
+          "tag": "Bishop"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Robin",
+      "lChar": "Mario",
+      "wEntrant": "23281835",
+      "lEntrant": "23284424",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1256099,
+          "tag": "Kabayeezy"
+        }
+      ],
+      "setId": "101890792"
+    },
+    {
+      "wChar": "Mario",
+      "lChar": "Robin",
+      "wEntrant": "23284424",
+      "lEntrant": "23281835",
+      "wPlayers": [
+        {
+          "id": 1256099,
+          "tag": "Kabayeezy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "setId": "101890792"
+    },
+    {
+      "wChar": "Mario",
+      "lChar": "Robin",
+      "wEntrant": "23284424",
+      "lEntrant": "23281835",
+      "wPlayers": [
+        {
+          "id": 1256099,
+          "tag": "Kabayeezy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "setId": "101890792"
+    },
+    {
+      "wChar": "Robin",
+      "lChar": "Mario",
+      "wEntrant": "23281835",
+      "lEntrant": "23284424",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1256099,
+          "tag": "Kabayeezy"
+        }
+      ],
+      "setId": "101890792"
+    },
+    {
+      "wChar": "Mario",
+      "lChar": "Robin",
+      "wEntrant": "23284424",
+      "lEntrant": "23281835",
+      "wPlayers": [
+        {
+          "id": 1256099,
+          "tag": "Kabayeezy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "setId": "101890792"
+    },
+    {
+      "wChar": "Robin",
+      "lChar": "Pac-Man",
+      "wEntrant": "23281835",
+      "lEntrant": "23272404",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 271875,
+          "tag": "Fresh"
+        }
+      ],
+      "setId": "101890855"
+    },
+    {
+      "wChar": "Robin",
+      "lChar": "Pac-Man",
+      "wEntrant": "23281835",
+      "lEntrant": "23272404",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 271875,
+          "tag": "Fresh"
+        }
+      ],
+      "setId": "101890855"
+    },
+    {
+      "wChar": "Robin",
+      "lChar": "Pac-Man",
+      "wEntrant": "23281835",
+      "lEntrant": "23272404",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 271875,
+          "tag": "Fresh"
+        }
+      ],
+      "setId": "101890855"
+    },
+    {
+      "wChar": "Robin",
+      "lChar": "Mr. Game & Watch",
+      "wEntrant": "23281835",
+      "lEntrant": "23245023",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1073728,
+          "tag": "Cube"
+        }
+      ],
+      "setId": "101890854"
+    },
+    {
+      "wChar": "Robin",
+      "lChar": "Mr. Game & Watch",
+      "wEntrant": "23281835",
+      "lEntrant": "23245023",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1073728,
+          "tag": "Cube"
+        }
+      ],
+      "setId": "101890854"
+    },
+    {
+      "wChar": "Robin",
+      "lChar": "Mr. Game & Watch",
+      "wEntrant": "23281835",
+      "lEntrant": "23245023",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1073728,
+          "tag": "Cube"
+        }
+      ],
+      "setId": "101890854"
+    },
+    {
+      "wChar": "Mario",
+      "lChar": "Pac-Man",
+      "wEntrant": "23284424",
+      "lEntrant": "23272404",
+      "wPlayers": [
+        {
+          "id": 1256099,
+          "tag": "Kabayeezy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 271875,
+          "tag": "Fresh"
+        }
+      ],
+      "setId": "101890791"
+    },
+    {
+      "wChar": "Mario",
+      "lChar": "Pac-Man",
+      "wEntrant": "23284424",
+      "lEntrant": "23272404",
+      "wPlayers": [
+        {
+          "id": 1256099,
+          "tag": "Kabayeezy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 271875,
+          "tag": "Fresh"
+        }
+      ],
+      "setId": "101890791"
+    },
+    {
+      "wChar": "Pac-Man",
+      "lChar": "Mario",
+      "wEntrant": "23272404",
+      "lEntrant": "23284424",
+      "wPlayers": [
+        {
+          "id": 271875,
+          "tag": "Fresh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1256099,
+          "tag": "Kabayeezy"
+        }
+      ],
+      "setId": "101890791"
+    },
+    {
+      "wChar": "Mario",
+      "lChar": "Pac-Man",
+      "wEntrant": "23284424",
+      "lEntrant": "23272404",
+      "wPlayers": [
+        {
+          "id": 1256099,
+          "tag": "Kabayeezy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 271875,
+          "tag": "Fresh"
+        }
+      ],
+      "setId": "101890791"
+    },
+    {
+      "wChar": "Mr. Game & Watch",
+      "lChar": "Incineroar",
+      "wEntrant": "23245023",
+      "lEntrant": "23247002",
+      "wPlayers": [
+        {
+          "id": 1073728,
+          "tag": "Cube"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "setId": "101890852"
+    },
+    {
+      "wChar": "Mr. Game & Watch",
+      "lChar": "Incineroar",
+      "wEntrant": "23245023",
+      "lEntrant": "23247002",
+      "wPlayers": [
+        {
+          "id": 1073728,
+          "tag": "Cube"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "setId": "101890852"
+    },
+    {
+      "wChar": "Incineroar",
+      "lChar": "Mr. Game & Watch",
+      "wEntrant": "23247002",
+      "lEntrant": "23245023",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1073728,
+          "tag": "Cube"
+        }
+      ],
+      "setId": "101890852"
+    },
+    {
+      "wChar": "Mr. Game & Watch",
+      "lChar": "Incineroar",
+      "wEntrant": "23245023",
+      "lEntrant": "23247002",
+      "wPlayers": [
+        {
+          "id": 1073728,
+          "tag": "Cube"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "setId": "101890852"
+    },
+    {
+      "wChar": "Pac-Man",
+      "lChar": "Mr. Game & Watch",
+      "wEntrant": "23272404",
+      "lEntrant": "23245023",
+      "wPlayers": [
+        {
+          "id": 271875,
+          "tag": "Fresh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1073728,
+          "tag": "Cube"
+        }
+      ],
+      "setId": "101890790"
+    },
+    {
+      "wChar": "Pac-Man",
+      "lChar": "Mr. Game & Watch",
+      "wEntrant": "23272404",
+      "lEntrant": "23245023",
+      "wPlayers": [
+        {
+          "id": 271875,
+          "tag": "Fresh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1073728,
+          "tag": "Cube"
+        }
+      ],
+      "setId": "101890790"
+    },
+    {
+      "wChar": "Pac-Man",
+      "lChar": "Mr. Game & Watch",
+      "wEntrant": "23272404",
+      "lEntrant": "23245023",
+      "wPlayers": [
+        {
+          "id": 271875,
+          "tag": "Fresh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1073728,
+          "tag": "Cube"
+        }
+      ],
+      "setId": "101890790"
+    },
+    {
+      "wChar": "Lucas",
+      "lChar": "Incineroar",
+      "wEntrant": "23284099",
+      "lEntrant": "23247002",
+      "wPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "setId": "101890850"
+    },
+    {
+      "wChar": "Incineroar",
+      "lChar": "Lucas",
+      "wEntrant": "23247002",
+      "lEntrant": "23284099",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "setId": "101890850"
+    },
+    {
+      "wChar": "Incineroar",
+      "lChar": "Lucas",
+      "wEntrant": "23247002",
+      "lEntrant": "23284099",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "setId": "101890850"
+    },
+    {
+      "wChar": "Incineroar",
+      "lChar": "Lucas",
+      "wEntrant": "23247002",
+      "lEntrant": "23284099",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "setId": "101890850"
+    },
+    {
+      "wChar": "Mario",
+      "lChar": "Robin",
+      "wEntrant": "23284424",
+      "lEntrant": "23281835",
+      "wPlayers": [
+        {
+          "id": 1256099,
+          "tag": "Kabayeezy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "setId": "101890789"
+    },
+    {
+      "wChar": "Mario",
+      "lChar": "Robin",
+      "wEntrant": "23284424",
+      "lEntrant": "23281835",
+      "wPlayers": [
+        {
+          "id": 1256099,
+          "tag": "Kabayeezy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "setId": "101890789"
+    },
+    {
+      "wChar": "Robin",
+      "lChar": "Mario",
+      "wEntrant": "23281835",
+      "lEntrant": "23284424",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1256099,
+          "tag": "Kabayeezy"
+        }
+      ],
+      "setId": "101890789"
+    },
+    {
+      "wChar": "Mario",
+      "lChar": "Robin",
+      "wEntrant": "23284424",
+      "lEntrant": "23281835",
+      "wPlayers": [
+        {
+          "id": 1256099,
+          "tag": "Kabayeezy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "setId": "101890789"
+    },
+    {
+      "wChar": "Pac-Man",
+      "lChar": "Sonic",
+      "wEntrant": "23272404",
+      "lEntrant": "23279201",
+      "wPlayers": [
+        {
+          "id": 271875,
+          "tag": "Fresh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2450682,
+          "tag": "DG"
+        }
+      ],
+      "setId": "101890788"
+    },
+    {
+      "wChar": "Pac-Man",
+      "lChar": "Sonic",
+      "wEntrant": "23272404",
+      "lEntrant": "23279201",
+      "wPlayers": [
+        {
+          "id": 271875,
+          "tag": "Fresh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2450682,
+          "tag": "DG"
+        }
+      ],
+      "setId": "101890788"
+    },
+    {
+      "wChar": "Mario",
+      "lChar": "Incineroar",
+      "wEntrant": "23284424",
+      "lEntrant": "23247002",
+      "wPlayers": [
+        {
+          "id": 1256099,
+          "tag": "Kabayeezy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "setId": "101890786"
+    },
+    {
+      "wChar": "Mario",
+      "lChar": "Incineroar",
+      "wEntrant": "23284424",
+      "lEntrant": "23247002",
+      "wPlayers": [
+        {
+          "id": 1256099,
+          "tag": "Kabayeezy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "setId": "101890786"
+    },
+    {
+      "wChar": "Mr. Game & Watch",
+      "lChar": "King K. Rool",
+      "wEntrant": "23245023",
+      "lEntrant": "23283446",
+      "wPlayers": [
+        {
+          "id": 1073728,
+          "tag": "Cube"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 155979,
+          "tag": "PolarChan"
+        }
+      ],
+      "setId": "101890787"
+    },
+    {
+      "wChar": "Mr. Game & Watch",
+      "lChar": "Mario",
+      "wEntrant": "23245023",
+      "lEntrant": "23283446",
+      "wPlayers": [
+        {
+          "id": 1073728,
+          "tag": "Cube"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 155979,
+          "tag": "PolarChan"
+        }
+      ],
+      "setId": "101890787"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Bowser Jr.",
+      "wEntrant": "23272404",
+      "lEntrant": "23282743",
+      "wPlayers": [
+        {
+          "id": 271875,
+          "tag": "Fresh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "setId": "101890783"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Bowser Jr.",
+      "wEntrant": "23272404",
+      "lEntrant": "23282743",
+      "wPlayers": [
+        {
+          "id": 271875,
+          "tag": "Fresh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "setId": "101890783"
+    }
+  ],
+  "complete": false,
+  "source": "research_notes/monday-night-smashball"
+}

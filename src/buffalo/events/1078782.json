@@ -1,0 +1,315 @@
+{
+  "tournament": {
+    "id": 638617,
+    "name": "Monday Night Smashball @ Heart of The Game 49",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-49",
+    "startAt": 1708383600,
+    "city": "Buffalo",
+    "venueName": null,
+    "isOnline": false
+  },
+  "event": {
+    "id": 1078782,
+    "name": "Melee Singles",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-49/event/melee-singles",
+    "numEntrants": 5,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "truecustoms.gg | True",
+      "players": [
+        {
+          "id": 479991,
+          "tag": "True",
+          "slug": "user/ee4e567e"
+        }
+      ]
+    },
+    {
+      "name": "716 | magnumgunn3r",
+      "players": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r",
+          "slug": "user/09da061a"
+        }
+      ]
+    },
+    {
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "name": "Tonedawg",
+      "players": [
+        {
+          "id": 1750182,
+          "tag": "Tonedawg",
+          "slug": "user/c99fa65d"
+        }
+      ]
+    },
+    {
+      "name": "716 | Plum",
+      "players": [
+        {
+          "id": 2308594,
+          "tag": "Plum",
+          "slug": "user/6512a980"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "716 | magnumgunn3r",
+      "players": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r",
+          "slug": "user/09da061a"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "truecustoms.gg | True",
+      "players": [
+        {
+          "id": 479991,
+          "tag": "True",
+          "slug": "user/ee4e567e"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "716 | Plum",
+      "players": [
+        {
+          "id": 2308594,
+          "tag": "Plum",
+          "slug": "user/6512a980"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Tonedawg",
+      "players": [
+        {
+          "id": 1750182,
+          "tag": "Tonedawg",
+          "slug": "user/c99fa65d"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "71031941",
+      "wPlayers": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 479991,
+          "tag": "True"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "71031935",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1750182,
+          "tag": "Tonedawg"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71031932",
+      "wPlayers": [
+        {
+          "id": 479991,
+          "tag": "True"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1750182,
+          "tag": "Tonedawg"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71031936",
+      "wPlayers": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2308594,
+          "tag": "Plum"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71031934",
+      "wPlayers": [
+        {
+          "id": 479991,
+          "tag": "True"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2308594,
+          "tag": "Plum"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71031933",
+      "wPlayers": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71031940",
+      "wPlayers": [
+        {
+          "id": 2308594,
+          "tag": "Plum"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1750182,
+          "tag": "Tonedawg"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71031937",
+      "wPlayers": [
+        {
+          "id": 479991,
+          "tag": "True"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71031939",
+      "wPlayers": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1750182,
+          "tag": "Tonedawg"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "71031938",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2308594,
+          "tag": "Plum"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/monday-night-smashball"
+}

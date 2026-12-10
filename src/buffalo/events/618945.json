@@ -1,0 +1,366 @@
+{
+  "tournament": {
+    "id": 315230,
+    "name": "UB Smash Club #2 (Offline)",
+    "slug": "tournament/ub-smash-club-2-offline",
+    "startAt": 1631740500,
+    "isOnline": false
+  },
+  "event": {
+    "id": 618945,
+    "name": "Ultimate Singles",
+    "slug": "tournament/ub-smash-club-2-offline/event/ultimate-singles",
+    "numEntrants": 34,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Final",
+      "players": [
+        {
+          "id": 2373699,
+          "tag": "Final",
+          "slug": "user/72d6bf00"
+        }
+      ]
+    },
+    {
+      "name": "Holks34",
+      "players": [
+        {
+          "id": 2445109,
+          "tag": "Holks34",
+          "slug": "user/505edad5"
+        }
+      ]
+    },
+    {
+      "name": "B",
+      "players": [
+        {
+          "id": 2434799,
+          "tag": "B",
+          "slug": "user/ce498082"
+        }
+      ]
+    },
+    {
+      "name": "LoopZoop",
+      "players": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop",
+          "slug": "user/a15db8b5"
+        }
+      ]
+    },
+    {
+      "name": "Asher",
+      "players": [
+        {
+          "id": 213567,
+          "tag": "Asher",
+          "slug": "user/e0e71f1d"
+        }
+      ]
+    },
+    {
+      "name": "jalooper",
+      "players": [
+        {
+          "id": 2445041,
+          "tag": "jalooper",
+          "slug": "user/3bc6e57b"
+        }
+      ]
+    },
+    {
+      "name": "jut | fwank",
+      "players": [
+        {
+          "id": 2445038,
+          "tag": "fwank",
+          "slug": "user/6dbf8739"
+        }
+      ]
+    },
+    {
+      "name": "Schleppy",
+      "players": [
+        {
+          "id": 1670848,
+          "tag": "Schleppy",
+          "slug": "user/82e43900"
+        }
+      ]
+    },
+    {
+      "name": "Me1251",
+      "players": [
+        {
+          "id": 1023661,
+          "tag": "Me",
+          "slug": "user/e563db83"
+        }
+      ]
+    },
+    {
+      "name": "Combat",
+      "players": [
+        {
+          "id": 1643987,
+          "tag": "Francesco",
+          "slug": "user/c0b5b5ed"
+        }
+      ]
+    },
+    {
+      "name": "LB | Riiiiii",
+      "players": [
+        {
+          "id": 990260,
+          "tag": "Riiiiii",
+          "slug": "user/3da363cf"
+        }
+      ]
+    },
+    {
+      "name": "Crimson Jim",
+      "players": [
+        {
+          "id": 1102920,
+          "tag": "Crimson Jim",
+          "slug": "user/d96ddca5"
+        }
+      ]
+    },
+    {
+      "name": "KillShit | Afoknas",
+      "players": [
+        {
+          "id": 2197822,
+          "tag": "Afoknas",
+          "slug": "user/ff7f9018"
+        }
+      ]
+    },
+    {
+      "name": "flipflop",
+      "players": [
+        {
+          "id": 1393083,
+          "tag": "flipflop",
+          "slug": "user/280609a5"
+        }
+      ]
+    },
+    {
+      "name": "LB | winters",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "winters",
+          "slug": "user/7564dbcc"
+        }
+      ]
+    },
+    {
+      "name": "Gravity",
+      "players": [
+        {
+          "id": 1523908,
+          "tag": "Gravity",
+          "slug": "user/2b48b5e3"
+        }
+      ]
+    },
+    {
+      "name": "716 | Corey",
+      "players": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW",
+          "slug": "user/4c99d3df"
+        }
+      ]
+    },
+    {
+      "name": "716 | Zambo",
+      "players": [
+        {
+          "id": 181296,
+          "tag": "Zambo",
+          "slug": "user/8c2715a7"
+        }
+      ]
+    },
+    {
+      "name": "Lou Cyphre",
+      "players": [
+        {
+          "id": 2431911,
+          "tag": "Lou Cyphre",
+          "slug": "user/60bdbfbf"
+        }
+      ]
+    },
+    {
+      "name": "16bit",
+      "players": [
+        {
+          "id": 391675,
+          "tag": "16bit",
+          "slug": "user/4f4bea49"
+        }
+      ]
+    },
+    {
+      "name": "Schmooven",
+      "players": [
+        {
+          "id": 2434881,
+          "tag": "Schmooven",
+          "slug": "user/4fdbd5e6"
+        }
+      ]
+    },
+    {
+      "name": "SirConPat",
+      "players": [
+        {
+          "id": 2444579,
+          "tag": "SirConPat",
+          "slug": "user/4e07e388"
+        }
+      ]
+    },
+    {
+      "name": "Lugey",
+      "players": [
+        {
+          "id": 1624427,
+          "tag": "Lugey",
+          "slug": "user/41ef4ed9"
+        }
+      ]
+    },
+    {
+      "name": "Frank",
+      "players": [
+        {
+          "id": 2238020,
+          "tag": "Composure",
+          "slug": "user/ae1b615c"
+        }
+      ]
+    },
+    {
+      "name": "Tibarn",
+      "players": [
+        {
+          "id": 989935,
+          "tag": "Tibarn",
+          "slug": "user/c3d55edb"
+        }
+      ]
+    },
+    {
+      "name": "GrayGhost110",
+      "players": [
+        {
+          "id": 2427518,
+          "tag": "GrayGhost110",
+          "slug": "user/06142a01"
+        }
+      ]
+    },
+    {
+      "name": "MoonCake",
+      "players": [
+        {
+          "id": 1062062,
+          "tag": "MoonCake",
+          "slug": "user/0a309bd8"
+        }
+      ]
+    },
+    {
+      "name": "MODERNA | Unicyclist Ryan",
+      "players": [
+        {
+          "id": 1504451,
+          "tag": "Unicyclist Ryan",
+          "slug": "user/8b6bda6a"
+        }
+      ]
+    },
+    {
+      "name": "TP",
+      "players": [
+        {
+          "id": 1512891,
+          "tag": "TP",
+          "slug": "user/2b7ea748"
+        }
+      ]
+    },
+    {
+      "name": "Mr.Mudkip",
+      "players": [
+        {
+          "id": 793599,
+          "tag": "Mr.Mudkip",
+          "slug": "user/f174280d"
+        }
+      ]
+    },
+    {
+      "name": "Rinn",
+      "players": [
+        {
+          "id": 1640882,
+          "tag": "Rinn",
+          "slug": "user/194ea684"
+        }
+      ]
+    },
+    {
+      "name": "RenzZlax",
+      "players": [
+        {
+          "id": 2431415,
+          "tag": "RenzZlax",
+          "slug": "user/70296dab"
+        }
+      ]
+    },
+    {
+      "name": "LB | DerkDurski",
+      "players": [
+        {
+          "id": 1010035,
+          "tag": "DerkDurski",
+          "slug": "user/a342158b"
+        }
+      ]
+    },
+    {
+      "name": "Drip",
+      "players": [
+        {
+          "id": 1210907,
+          "tag": "Drip",
+          "slug": "user/10e50fec"
+        }
+      ]
+    }
+  ],
+  "standings": [],
+  "sets": [],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

@@ -1,0 +1,588 @@
+{
+  "tournament": {
+    "id": 560617,
+    "name": "Monday Night Smashball @ Heart of The Game #20",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-20",
+    "startAt": 1687212000,
+    "city": "Buffalo",
+    "venueName": null,
+    "isOnline": false
+  },
+  "event": {
+    "id": 930678,
+    "name": "Melee Singles",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-20/event/melee-singles",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "HotSauce",
+      "players": [
+        {
+          "id": 11847,
+          "tag": "HotSauce",
+          "slug": "user/0c3dcb0f"
+        }
+      ]
+    },
+    {
+      "name": "Frogman",
+      "players": [
+        {
+          "id": 20375,
+          "tag": "be love now",
+          "slug": "user/2109826d"
+        }
+      ]
+    },
+    {
+      "name": "Asylum",
+      "players": [
+        {
+          "id": 297788,
+          "tag": "Asylum",
+          "slug": "user/737ddaf0"
+        }
+      ]
+    },
+    {
+      "name": "716 | Plum",
+      "players": [
+        {
+          "id": 2308594,
+          "tag": "Plum",
+          "slug": "user/6512a980"
+        }
+      ]
+    },
+    {
+      "name": "CORNCOBTV | Legion",
+      "players": [
+        {
+          "id": 180890,
+          "tag": "Legion",
+          "slug": "user/c31f47c4"
+        }
+      ]
+    },
+    {
+      "name": "Log",
+      "players": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm",
+          "slug": "user/ce80402a"
+        }
+      ]
+    },
+    {
+      "name": "BK_Rib",
+      "players": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib",
+          "slug": "user/85d1e6f9"
+        }
+      ]
+    },
+    {
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "name": "Clay",
+      "players": [
+        {
+          "id": 26934,
+          "tag": "Clay",
+          "slug": "user/300dd499"
+        }
+      ]
+    },
+    {
+      "name": "Fez$ | Skitter",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    },
+    {
+      "name": "LB | DerkDurski",
+      "players": [
+        {
+          "id": 1010035,
+          "tag": "DerkDurski",
+          "slug": "user/a342158b"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "CORNCOBTV | Legion",
+      "players": [
+        {
+          "id": 180890,
+          "tag": "Legion",
+          "slug": "user/c31f47c4"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Asylum",
+      "players": [
+        {
+          "id": 297788,
+          "tag": "Asylum",
+          "slug": "user/737ddaf0"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Clay",
+      "players": [
+        {
+          "id": 26934,
+          "tag": "Clay",
+          "slug": "user/300dd499"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Frogman",
+      "players": [
+        {
+          "id": 20375,
+          "tag": "be love now",
+          "slug": "user/2109826d"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Log",
+      "players": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm",
+          "slug": "user/ce80402a"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Fez$ | Skitter",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "BK_Rib",
+      "players": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib",
+          "slug": "user/85d1e6f9"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "61730569",
+      "wPlayers": [
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297788,
+          "tag": "Asylum"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61730600",
+      "wPlayers": [
+        {
+          "id": 297788,
+          "tag": "Asylum"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26934,
+          "tag": "Clay"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "61730599",
+      "wPlayers": [
+        {
+          "id": 297788,
+          "tag": "Asylum"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 20375,
+          "tag": "be love now"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "61730598",
+      "wPlayers": [
+        {
+          "id": 20375,
+          "tag": "be love now"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61730597",
+      "wPlayers": [
+        {
+          "id": 297788,
+          "tag": "Asylum"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61730596",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61730568",
+      "wPlayers": [
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26934,
+          "tag": "Clay"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61730566",
+      "wPlayers": [
+        {
+          "id": 26934,
+          "tag": "Clay"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297788,
+          "tag": "Asylum"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "61730594",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1010035,
+          "tag": "DerkDurski"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61730595",
+      "wPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61730591",
+      "wPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61730562",
+      "wPlayers": [
+        {
+          "id": 297788,
+          "tag": "Asylum"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61730593",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2308594,
+          "tag": "Plum"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61730567",
+      "wPlayers": [
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 20375,
+          "tag": "be love now"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61730555",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "61730565",
+      "wPlayers": [
+        {
+          "id": 20375,
+          "tag": "be love now"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61730563",
+      "wPlayers": [
+        {
+          "id": 26934,
+          "tag": "Clay"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61730564",
+      "wPlayers": [
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61730559",
+      "wPlayers": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2308594,
+          "tag": "Plum"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61730561",
+      "wPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1010035,
+          "tag": "DerkDurski"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/monday-night-smashball"
+}

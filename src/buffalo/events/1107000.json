@@ -1,0 +1,599 @@
+{
+  "tournament": {
+    "id": 652951,
+    "name": "UB Playing Melee #20",
+    "slug": "tournament/ub-playing-melee-20",
+    "startAt": 1711580400,
+    "isOnline": false
+  },
+  "event": {
+    "id": 1107000,
+    "name": "Melee Singles + Extra Stage",
+    "slug": "tournament/ub-playing-melee-20/event/melee-singles-extra-stage",
+    "numEntrants": 5,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Samatron",
+      "players": [
+        {
+          "id": 1176894,
+          "tag": "Samatron",
+          "slug": "user/f64a83c8"
+        }
+      ]
+    },
+    {
+      "name": "BBW | Broot",
+      "players": [
+        {
+          "id": 2621867,
+          "tag": "Broot",
+          "slug": "user/9d13a542"
+        }
+      ]
+    },
+    {
+      "name": "Rek",
+      "players": [
+        {
+          "id": 1446066,
+          "tag": "Rek",
+          "slug": "user/e03e0a83"
+        }
+      ]
+    },
+    {
+      "name": "bufu",
+      "players": [
+        {
+          "id": 1278911,
+          "tag": "bufu",
+          "slug": "user/c5eb14bf"
+        }
+      ]
+    },
+    {
+      "name": "Logarithm",
+      "players": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm",
+          "slug": "user/ce80402a"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Rek",
+      "players": [
+        {
+          "id": 1446066,
+          "tag": "Rek",
+          "slug": "user/e03e0a83"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Logarithm",
+      "players": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm",
+          "slug": "user/ce80402a"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "BBW | Broot",
+      "players": [
+        {
+          "id": 2621867,
+          "tag": "Broot",
+          "slug": "user/9d13a542"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Samatron",
+      "players": [
+        {
+          "id": 1176894,
+          "tag": "Samatron",
+          "slug": "user/f64a83c8"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "bufu",
+      "players": [
+        {
+          "id": 1278911,
+          "tag": "bufu",
+          "slug": "user/c5eb14bf"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "72611152",
+      "wPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "72611155",
+      "wPlayers": [
+        {
+          "id": 2621867,
+          "tag": "Broot"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "72611146",
+      "wPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278911,
+          "tag": "bufu"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "72611148",
+      "wPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "72611150",
+      "wPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2621867,
+          "tag": "Broot"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "72611147",
+      "wPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2621867,
+          "tag": "Broot"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "72611153",
+      "wPlayers": [
+        {
+          "id": 2621867,
+          "tag": "Broot"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278911,
+          "tag": "bufu"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "72611154",
+      "wPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278911,
+          "tag": "bufu"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "72611151",
+      "wPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "72611149",
+      "wPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278911,
+          "tag": "bufu"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Marth",
+      "wEntrant": "16115914",
+      "lEntrant": "16119139",
+      "wPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "setId": "72611152"
+    },
+    {
+      "wChar": "Marth",
+      "lChar": "Donkey Kong",
+      "wEntrant": "16119139",
+      "lEntrant": "16115914",
+      "wPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "setId": "72611152"
+    },
+    {
+      "wChar": "Marth",
+      "lChar": "Donkey Kong",
+      "wEntrant": "16119139",
+      "lEntrant": "16115914",
+      "wPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "setId": "72611152"
+    },
+    {
+      "wChar": "Marth",
+      "lChar": "Donkey Kong",
+      "wEntrant": "16119139",
+      "lEntrant": "16115914",
+      "wPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "setId": "72611152"
+    },
+    {
+      "wChar": "Marth",
+      "lChar": "Donkey Kong",
+      "wEntrant": "16119480",
+      "lEntrant": "16115914",
+      "wPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "setId": "72611148"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Marth",
+      "wEntrant": "16115914",
+      "lEntrant": "16119480",
+      "wPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "setId": "72611148"
+    },
+    {
+      "wChar": "Marth",
+      "lChar": "Donkey Kong",
+      "wEntrant": "16119480",
+      "lEntrant": "16115914",
+      "wPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "setId": "72611148"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Marth",
+      "wEntrant": "16115914",
+      "lEntrant": "16119480",
+      "wPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "setId": "72611148"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Marth",
+      "wEntrant": "16115914",
+      "lEntrant": "16119480",
+      "wPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "setId": "72611148"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Falco",
+      "wEntrant": "16115914",
+      "lEntrant": "16119326",
+      "wPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2621867,
+          "tag": "Broot"
+        }
+      ],
+      "setId": "72611150"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Falco",
+      "wEntrant": "16115914",
+      "lEntrant": "16119326",
+      "wPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2621867,
+          "tag": "Broot"
+        }
+      ],
+      "setId": "72611150"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Falco",
+      "wEntrant": "16115914",
+      "lEntrant": "16119326",
+      "wPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2621867,
+          "tag": "Broot"
+        }
+      ],
+      "setId": "72611150"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Fox",
+      "wEntrant": "16115914",
+      "lEntrant": "16116786",
+      "wPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278911,
+          "tag": "bufu"
+        }
+      ],
+      "setId": "72611154"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Fox",
+      "wEntrant": "16115914",
+      "lEntrant": "16116786",
+      "wPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278911,
+          "tag": "bufu"
+        }
+      ],
+      "setId": "72611154"
+    },
+    {
+      "wChar": "Roy",
+      "lChar": "Fox",
+      "wEntrant": "16115914",
+      "lEntrant": "16116786",
+      "wPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278911,
+          "tag": "bufu"
+        }
+      ],
+      "setId": "72611154"
+    }
+  ],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

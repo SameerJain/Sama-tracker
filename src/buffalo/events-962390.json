@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1729234,
+    "name": "Soulcalibur VI Double Elimination Bracket",
+    "slug": "tournament/buffalo-weekly-10-10-2026/event/soulcalibur-vi-double-elimination-bracket",
+    "numEntrants": 7,
+    "videogame": {
+      "id": 904,
+      "displayName": "SOULCALIBUR VI"
+    }
+  },
+  {
+    "id": 1729233,
+    "name": "Tekken 8 Double Elimination Bracket",
+    "slug": "tournament/buffalo-weekly-10-10-2026/event/tekken-8-double-elimination-bracket",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  }
+]

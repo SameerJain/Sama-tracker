@@ -1,0 +1,99 @@
+{
+  "tournament": {
+    "id": 487812,
+    "isOnline": false
+  },
+  "event": {
+    "id": 798949,
+    "name": "Side Event",
+    "videogame": {
+      "id": null
+    }
+  },
+  "entrants": [
+    {
+      "name": "Amibo | Alex",
+      "players": [
+        {
+          "id": 3080036,
+          "tag": "Alex"
+        }
+      ]
+    },
+    {
+      "name": "Rinn",
+      "players": [
+        {
+          "id": 1640882,
+          "tag": "Rinn",
+          "slug": "user/194ea684"
+        }
+      ]
+    },
+    {
+      "name": "crosstheblock",
+      "players": [
+        {
+          "id": 3019507,
+          "tag": "crosstheblock",
+          "slug": "user/6fd0b779"
+        }
+      ]
+    },
+    {
+      "name": "DJOheb",
+      "players": [
+        {
+          "id": 2266420,
+          "tag": "DJOheb",
+          "slug": "user/065fc9da"
+        }
+      ]
+    },
+    {
+      "name": "A-Unit",
+      "players": [
+        {
+          "id": 3079669,
+          "tag": "A-Unit",
+          "slug": "user/530122ce"
+        }
+      ]
+    },
+    {
+      "name": "MysticArts",
+      "players": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts",
+          "slug": "user/b77c4dd1"
+        }
+      ]
+    },
+    {
+      "name": "GrayGhost110",
+      "players": [
+        {
+          "id": 2427518,
+          "tag": "GrayGhost110",
+          "slug": "user/06142a01"
+        }
+      ]
+    },
+    {
+      "name": "Smelvin",
+      "players": [
+        {
+          "id": 2994432,
+          "tag": "Smelvin",
+          "slug": "user/808d0794"
+        }
+      ]
+    }
+  ],
+  "standings": [],
+  "sets": [],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

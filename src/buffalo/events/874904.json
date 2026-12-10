@@ -1,0 +1,525 @@
+{
+  "tournament": {
+    "id": 529614,
+    "name": "UB Playing Melee #1",
+    "slug": "tournament/ub-playing-melee-1",
+    "startAt": 1678915800,
+    "isOnline": false
+  },
+  "event": {
+    "id": 874904,
+    "name": "Melee Singles",
+    "slug": "tournament/ub-playing-melee-1/event/melee-singles",
+    "numEntrants": 4,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "bufu",
+      "players": [
+        {
+          "id": 1278911,
+          "tag": "bufu",
+          "slug": "user/c5eb14bf"
+        }
+      ]
+    },
+    {
+      "name": "Log",
+      "players": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm",
+          "slug": "user/ce80402a"
+        }
+      ]
+    },
+    {
+      "name": "Dorian <3",
+      "players": [
+        {
+          "id": 2194031,
+          "tag": "Dorian <3",
+          "slug": "user/c68ad0d6"
+        }
+      ]
+    },
+    {
+      "name": "Zanya",
+      "players": [
+        {
+          "id": 266892,
+          "tag": "Zanya",
+          "slug": "user/99a355dd"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Zanya",
+      "players": [
+        {
+          "id": 266892,
+          "tag": "Zanya",
+          "slug": "user/99a355dd"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Dorian <3",
+      "players": [
+        {
+          "id": 2194031,
+          "tag": "Dorian <3",
+          "slug": "user/c68ad0d6"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Log",
+      "players": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm",
+          "slug": "user/ce80402a"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "bufu",
+      "players": [
+        {
+          "id": 1278911,
+          "tag": "bufu",
+          "slug": "user/c5eb14bf"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "58123941",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2194031,
+          "tag": "Dorian <3"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58123942",
+      "wPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278911,
+          "tag": "bufu"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58123940",
+      "wPlayers": [
+        {
+          "id": 1278911,
+          "tag": "bufu"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2194031,
+          "tag": "Dorian <3"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "58123938",
+      "wPlayers": [
+        {
+          "id": 2194031,
+          "tag": "Dorian <3"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "58123939",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "58123937",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278911,
+          "tag": "bufu"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Mewtwo",
+      "lChar": "Jigglypuff",
+      "wEntrant": "12566589",
+      "lEntrant": "12568258",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2194031,
+          "tag": "Dorian <3"
+        }
+      ],
+      "setId": "58123941"
+    },
+    {
+      "wChar": "Mewtwo",
+      "lChar": "Ganondorf",
+      "wEntrant": "12566589",
+      "lEntrant": "12568258",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2194031,
+          "tag": "Dorian <3"
+        }
+      ],
+      "setId": "58123941"
+    },
+    {
+      "wChar": "Mewtwo",
+      "lChar": "Ganondorf",
+      "wEntrant": "12566589",
+      "lEntrant": "12568258",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2194031,
+          "tag": "Dorian <3"
+        }
+      ],
+      "setId": "58123941"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Fox",
+      "wEntrant": "12621861",
+      "lEntrant": "12622544",
+      "wPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278911,
+          "tag": "bufu"
+        }
+      ],
+      "setId": "58123942"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Fox",
+      "wEntrant": "12621861",
+      "lEntrant": "12622544",
+      "wPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278911,
+          "tag": "bufu"
+        }
+      ],
+      "setId": "58123942"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Fox",
+      "wEntrant": "12621861",
+      "lEntrant": "12622544",
+      "wPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278911,
+          "tag": "bufu"
+        }
+      ],
+      "setId": "58123942"
+    },
+    {
+      "wChar": "Jigglypuff",
+      "lChar": "Donkey Kong",
+      "wEntrant": "12568258",
+      "lEntrant": "12621861",
+      "wPlayers": [
+        {
+          "id": 2194031,
+          "tag": "Dorian <3"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "setId": "58123938"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Jigglypuff",
+      "wEntrant": "12621861",
+      "lEntrant": "12568258",
+      "wPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2194031,
+          "tag": "Dorian <3"
+        }
+      ],
+      "setId": "58123938"
+    },
+    {
+      "wChar": "Fox",
+      "lChar": "Donkey Kong",
+      "wEntrant": "12568258",
+      "lEntrant": "12621861",
+      "wPlayers": [
+        {
+          "id": 2194031,
+          "tag": "Dorian <3"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "setId": "58123938"
+    },
+    {
+      "wChar": "Jigglypuff",
+      "lChar": "Donkey Kong",
+      "wEntrant": "12568258",
+      "lEntrant": "12621861",
+      "wPlayers": [
+        {
+          "id": 2194031,
+          "tag": "Dorian <3"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "setId": "58123938"
+    },
+    {
+      "wChar": "Mewtwo",
+      "lChar": "Donkey Kong",
+      "wEntrant": "12566589",
+      "lEntrant": "12621861",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "setId": "58123939"
+    },
+    {
+      "wChar": "Mewtwo",
+      "lChar": "Donkey Kong",
+      "wEntrant": "12566589",
+      "lEntrant": "12621861",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "setId": "58123939"
+    },
+    {
+      "wChar": "Mewtwo",
+      "lChar": "Donkey Kong",
+      "wEntrant": "12566589",
+      "lEntrant": "12621861",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "setId": "58123939"
+    },
+    {
+      "wChar": "Mewtwo",
+      "lChar": "Fox",
+      "wEntrant": "12566589",
+      "lEntrant": "12622544",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278911,
+          "tag": "bufu"
+        }
+      ],
+      "setId": "58123937"
+    },
+    {
+      "wChar": "Mewtwo",
+      "lChar": "Fox",
+      "wEntrant": "12566589",
+      "lEntrant": "12622544",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278911,
+          "tag": "bufu"
+        }
+      ],
+      "setId": "58123937"
+    },
+    {
+      "wChar": "Mewtwo",
+      "lChar": "Fox",
+      "wEntrant": "12566589",
+      "lEntrant": "12622544",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278911,
+          "tag": "bufu"
+        }
+      ],
+      "setId": "58123937"
+    }
+  ],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

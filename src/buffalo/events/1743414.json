@@ -1,0 +1,233 @@
+{
+  "tournament": {
+    "id": 969198,
+    "name": "Bonas Bonfire #4",
+    "slug": "tournament/bonas-bonfire-4",
+    "city": "Saint Bonaventure",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "3261 W State St, St Bonaventure, NY 14778, USA",
+    "numAttendees": 4,
+    "startAt": 1793228400,
+    "endAt": 1793239200,
+    "isOnline": false,
+    "lat": 42.07857680000001,
+    "lng": -78.4829439,
+    "owner": {
+      "id": 675288
+    },
+    "county": "Cattaraugus"
+  },
+  "event": {
+    "id": 1743414,
+    "name": "Ultimate Singles",
+    "slug": "tournament/bonas-bonfire-4/event/ultimate-singles",
+    "numEntrants": 4,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "SuperYoshG7",
+      "players": [
+        {
+          "id": 5593419,
+          "tag": "SuperYoshG7",
+          "slug": "user/82a51c70"
+        }
+      ]
+    },
+    {
+      "name": "Lzgend11",
+      "players": [
+        {
+          "id": 5593394,
+          "tag": "Lzgend11",
+          "slug": "user/b90ae762"
+        }
+      ]
+    },
+    {
+      "name": "Lucky Jade",
+      "players": [
+        {
+          "id": 5593372,
+          "tag": "Lucky Jade",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "SPR | Destiny",
+      "players": [
+        {
+          "id": 1066318,
+          "tag": "Destiny",
+          "slug": "user/b9060c5d"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "SPR | Destiny",
+      "players": [
+        {
+          "id": 1066318,
+          "tag": "Destiny",
+          "slug": "user/b9060c5d"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Lzgend11",
+      "players": [
+        {
+          "id": 5593394,
+          "tag": "Lzgend11",
+          "slug": "user/b90ae762"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Lucky Jade",
+      "players": [
+        {
+          "id": 5593372,
+          "tag": "Lucky Jade",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "SuperYoshG7",
+      "players": [
+        {
+          "id": 5593419,
+          "tag": "SuperYoshG7",
+          "slug": "user/82a51c70"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "110286721",
+      "wPlayers": [
+        {
+          "id": 5593394,
+          "tag": "Lzgend11"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5593372,
+          "tag": "Lucky Jade"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "110286725",
+      "wPlayers": [
+        {
+          "id": 5593394,
+          "tag": "Lzgend11"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5593419,
+          "tag": "SuperYoshG7"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110286723",
+      "wPlayers": [
+        {
+          "id": 5593372,
+          "tag": "Lucky Jade"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5593419,
+          "tag": "SuperYoshG7"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "110286720",
+      "wPlayers": [
+        {
+          "id": 1066318,
+          "tag": "Destiny"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5593419,
+          "tag": "SuperYoshG7"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "110286722",
+      "wPlayers": [
+        {
+          "id": 1066318,
+          "tag": "Destiny"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5593394,
+          "tag": "Lzgend11"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "110286724",
+      "wPlayers": [
+        {
+          "id": 1066318,
+          "tag": "Destiny"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5593372,
+          "tag": "Lucky Jade"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1796900650787,
+  "source": "start.gg"
+}

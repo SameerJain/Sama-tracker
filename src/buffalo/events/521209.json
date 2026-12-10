@@ -1,0 +1,1403 @@
+{
+  "tournament": {
+    "id": 246739,
+    "name": "UB Smash Offline #1",
+    "slug": "tournament/ub-smash-offline-1",
+    "startAt": 1600896780,
+    "isOnline": false
+  },
+  "event": {
+    "id": 521209,
+    "name": "Ultimate Singles",
+    "slug": "tournament/ub-smash-offline-1/event/ultimate-singles",
+    "numEntrants": 16,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "716 | Corey",
+      "players": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW",
+          "slug": "user/4c99d3df"
+        }
+      ]
+    },
+    {
+      "name": "TR | MRW",
+      "players": [
+        {
+          "id": 297614,
+          "tag": "MRW",
+          "slug": "user/81aaff42"
+        }
+      ]
+    },
+    {
+      "name": "flipflop",
+      "players": [
+        {
+          "id": 1393083,
+          "tag": "flipflop",
+          "slug": "user/280609a5"
+        }
+      ]
+    },
+    {
+      "name": "KingKirb64",
+      "players": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64",
+          "slug": "user/023cc333"
+        }
+      ]
+    },
+    {
+      "name": "Gravity",
+      "players": [
+        {
+          "id": 1523908,
+          "tag": "Gravity",
+          "slug": "user/2b48b5e3"
+        }
+      ]
+    },
+    {
+      "name": "Pvtty",
+      "players": [
+        {
+          "id": 1328115,
+          "tag": "Pvtty"
+        }
+      ]
+    },
+    {
+      "name": "TP",
+      "players": [
+        {
+          "id": 1512891,
+          "tag": "TP",
+          "slug": "user/2b7ea748"
+        }
+      ]
+    },
+    {
+      "name": "MrSmarty",
+      "players": [
+        {
+          "id": 2016696,
+          "tag": "MrSmarty",
+          "slug": "user/205faa50"
+        }
+      ]
+    },
+    {
+      "name": "Josh",
+      "players": [
+        {
+          "id": 2036320,
+          "tag": "Josh"
+        }
+      ]
+    },
+    {
+      "name": "Afunnyname",
+      "players": [
+        {
+          "id": 2036319,
+          "tag": "Afunnyname"
+        }
+      ]
+    },
+    {
+      "name": "7^",
+      "players": [
+        {
+          "id": 2036318,
+          "tag": "7^"
+        }
+      ]
+    },
+    {
+      "name": "LoopZoop",
+      "players": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop",
+          "slug": "user/a15db8b5"
+        }
+      ]
+    },
+    {
+      "name": "Donut",
+      "players": [
+        {
+          "id": 2016698,
+          "tag": "Donut",
+          "slug": "user/c5faa487"
+        }
+      ]
+    },
+    {
+      "name": "Exo | funny",
+      "players": [
+        {
+          "id": 232362,
+          "tag": "funny",
+          "slug": "user/e9f9031b"
+        }
+      ]
+    },
+    {
+      "name": "FatPlatypus",
+      "players": [
+        {
+          "id": 2036344,
+          "tag": "FatPlatypus"
+        }
+      ]
+    },
+    {
+      "name": "john",
+      "players": [
+        {
+          "id": 2036342,
+          "tag": "john"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "TR | MRW",
+      "players": [
+        {
+          "id": 297614,
+          "tag": "MRW",
+          "slug": "user/81aaff42"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "flipflop",
+      "players": [
+        {
+          "id": 1393083,
+          "tag": "flipflop",
+          "slug": "user/280609a5"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "716 | Corey",
+      "players": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW",
+          "slug": "user/4c99d3df"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Pvtty",
+      "players": [
+        {
+          "id": 1328115,
+          "tag": "Pvtty"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Gravity",
+      "players": [
+        {
+          "id": 1523908,
+          "tag": "Gravity",
+          "slug": "user/2b48b5e3"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "TP",
+      "players": [
+        {
+          "id": 1512891,
+          "tag": "TP",
+          "slug": "user/2b7ea748"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Exo | funny",
+      "players": [
+        {
+          "id": 232362,
+          "tag": "funny",
+          "slug": "user/e9f9031b"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "KingKirb64",
+      "players": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64",
+          "slug": "user/023cc333"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "32349143",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32349142",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "32349149",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "32349141",
+      "wPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32349148",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1328115,
+          "tag": "Pvtty"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32349140",
+      "wPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1328115,
+          "tag": "Pvtty"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344248",
+      "wPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2036342,
+          "tag": "john"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "32349139",
+      "wPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "32344236",
+      "wPlayers": [
+        {
+          "id": 1328115,
+          "tag": "Pvtty"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2036342,
+          "tag": "john"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344233",
+      "wPlayers": [
+        {
+          "id": 1328115,
+          "tag": "Pvtty"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "32344235",
+      "wPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2016696,
+          "tag": "MrSmarty"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344253",
+      "wPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2036318,
+          "tag": "7^"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "32344207",
+      "wPlayers": [
+        {
+          "id": 2016698,
+          "tag": "Donut"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2036320,
+          "tag": "Josh"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "32344224",
+      "wPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2036320,
+          "tag": "Josh"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344242",
+      "wPlayers": [
+        {
+          "id": 1328115,
+          "tag": "Pvtty"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344252",
+      "wPlayers": [
+        {
+          "id": 1328115,
+          "tag": "Pvtty"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2016696,
+          "tag": "MrSmarty"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344239",
+      "wPlayers": [
+        {
+          "id": 1328115,
+          "tag": "Pvtty"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2036318,
+          "tag": "7^"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344211",
+      "wPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2036319,
+          "tag": "Afunnyname"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344220",
+      "wPlayers": [
+        {
+          "id": 2016698,
+          "tag": "Donut"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2036344,
+          "tag": "FatPlatypus"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "32344222",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "32344200",
+      "wPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2036319,
+          "tag": "Afunnyname"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344226",
+      "wPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2036342,
+          "tag": "john"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344249",
+      "wPlayers": [
+        {
+          "id": 2036318,
+          "tag": "7^"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2016696,
+          "tag": "MrSmarty"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344243",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344223",
+      "wPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2036344,
+          "tag": "FatPlatypus"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344214",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "32344215",
+      "wPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2016698,
+          "tag": "Donut"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344234",
+      "wPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2036318,
+          "tag": "7^"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344219",
+      "wPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "32344247",
+      "wPlayers": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1328115,
+          "tag": "Pvtty"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "32344210",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2016698,
+          "tag": "Donut"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344251",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2036342,
+          "tag": "john"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344232",
+      "wPlayers": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344208",
+      "wPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2036344,
+          "tag": "FatPlatypus"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344202",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2036320,
+          "tag": "Josh"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344231",
+      "wPlayers": [
+        {
+          "id": 2036318,
+          "tag": "7^"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2036342,
+          "tag": "john"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344213",
+      "wPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2036344,
+          "tag": "FatPlatypus"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344205",
+      "wPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344240",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2016696,
+          "tag": "MrSmarty"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344246",
+      "wPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "32344244",
+      "wPlayers": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2036318,
+          "tag": "7^"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344199",
+      "wPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2036320,
+          "tag": "Josh"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344201",
+      "wPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2016698,
+          "tag": "Donut"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344216",
+      "wPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2036319,
+          "tag": "Afunnyname"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344241",
+      "wPlayers": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2036342,
+          "tag": "john"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344209",
+      "wPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344238",
+      "wPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344206",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2036319,
+          "tag": "Afunnyname"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344227",
+      "wPlayers": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2016696,
+          "tag": "MrSmarty"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344203",
+      "wPlayers": [
+        {
+          "id": 2036319,
+          "tag": "Afunnyname"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2036344,
+          "tag": "FatPlatypus"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344198",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2036344,
+          "tag": "FatPlatypus"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344245",
+      "wPlayers": [
+        {
+          "id": 2016696,
+          "tag": "MrSmarty"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2036342,
+          "tag": "john"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "32344237",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344250",
+      "wPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "32344221",
+      "wPlayers": [
+        {
+          "id": 2036320,
+          "tag": "Josh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2036319,
+          "tag": "Afunnyname"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344218",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344230",
+      "wPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2016696,
+          "tag": "MrSmarty"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344229",
+      "wPlayers": [
+        {
+          "id": 1328115,
+          "tag": "Pvtty"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344204",
+      "wPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2016698,
+          "tag": "Donut"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344212",
+      "wPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2036320,
+          "tag": "Josh"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344228",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2036318,
+          "tag": "7^"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344217",
+      "wPlayers": [
+        {
+          "id": 2036320,
+          "tag": "Josh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2036344,
+          "tag": "FatPlatypus"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "32344225",
+      "wPlayers": [
+        {
+          "id": 2016698,
+          "tag": "Donut"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2036319,
+          "tag": "Afunnyname"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

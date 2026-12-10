@@ -1,0 +1,898 @@
+{
+  "tournament": {
+    "id": 549110,
+    "name": "UB Playing Melee #4",
+    "slug": "tournament/ub-playing-melee-4",
+    "startAt": 1683757800,
+    "isOnline": false
+  },
+  "event": {
+    "id": 910796,
+    "name": "Melee Singles",
+    "slug": "tournament/ub-playing-melee-4/event/melee-singles",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Zanya",
+      "players": [
+        {
+          "id": 266892,
+          "tag": "Zanya",
+          "slug": "user/99a355dd"
+        }
+      ]
+    },
+    {
+      "name": "Clay",
+      "players": [
+        {
+          "id": 26934,
+          "tag": "Clay",
+          "slug": "user/300dd499"
+        }
+      ]
+    },
+    {
+      "name": "Deleted user",
+      "players": [
+        {
+          "id": 18633,
+          "tag": "Deleted user"
+        }
+      ]
+    },
+    {
+      "name": "Fez$ | Skitter",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    },
+    {
+      "name": "HotSauce",
+      "players": [
+        {
+          "id": 11847,
+          "tag": "HotSauce",
+          "slug": "user/0c3dcb0f"
+        }
+      ]
+    },
+    {
+      "name": "Doug Dimadome",
+      "players": [
+        {
+          "id": 3728791,
+          "tag": "Doug Dimadome"
+        }
+      ]
+    },
+    {
+      "name": "716 | Plum",
+      "players": [
+        {
+          "id": 2308594,
+          "tag": "Plum",
+          "slug": "user/6512a980"
+        }
+      ]
+    },
+    {
+      "name": "bufu",
+      "players": [
+        {
+          "id": 1278911,
+          "tag": "bufu",
+          "slug": "user/c5eb14bf"
+        }
+      ]
+    },
+    {
+      "name": "Rek",
+      "players": [
+        {
+          "id": 1446066,
+          "tag": "Rek",
+          "slug": "user/e03e0a83"
+        }
+      ]
+    },
+    {
+      "name": "Frogman",
+      "players": [
+        {
+          "id": 20375,
+          "tag": "be love now",
+          "slug": "user/2109826d"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Zanya",
+      "players": [
+        {
+          "id": 266892,
+          "tag": "Zanya",
+          "slug": "user/99a355dd"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Frogman",
+      "players": [
+        {
+          "id": 20375,
+          "tag": "be love now",
+          "slug": "user/2109826d"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Clay",
+      "players": [
+        {
+          "id": 26934,
+          "tag": "Clay",
+          "slug": "user/300dd499"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Deleted user",
+      "players": [
+        {
+          "id": 18633,
+          "tag": "Deleted user"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Fez$ | Skitter",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Rek",
+      "players": [
+        {
+          "id": 1446066,
+          "tag": "Rek",
+          "slug": "user/e03e0a83"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "HotSauce",
+      "players": [
+        {
+          "id": 11847,
+          "tag": "HotSauce",
+          "slug": "user/0c3dcb0f"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Doug Dimadome",
+      "players": [
+        {
+          "id": 3728791,
+          "tag": "Doug Dimadome"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "60278382",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 20375,
+          "tag": "be love now"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "60278413",
+      "wPlayers": [
+        {
+          "id": 20375,
+          "tag": "be love now"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26934,
+          "tag": "Clay"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "60278412",
+      "wPlayers": [
+        {
+          "id": 20375,
+          "tag": "be love now"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 18633,
+          "tag": "Deleted user"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "60278381",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26934,
+          "tag": "Clay"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "60278410",
+      "wPlayers": [
+        {
+          "id": 18633,
+          "tag": "Deleted user"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "60278408",
+      "wPlayers": [
+        {
+          "id": 18633,
+          "tag": "Deleted user"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "60278411",
+      "wPlayers": [
+        {
+          "id": 20375,
+          "tag": "be love now"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "60278380",
+      "wPlayers": [
+        {
+          "id": 26934,
+          "tag": "Clay"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 20375,
+          "tag": "be love now"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "60278409",
+      "wPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3728791,
+          "tag": "Doug Dimadome"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "60278379",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "60278404",
+      "wPlayers": [
+        {
+          "id": 18633,
+          "tag": "Deleted user"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2308594,
+          "tag": "Plum"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "60278375",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3728791,
+          "tag": "Doug Dimadome"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "60278406",
+      "wPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278911,
+          "tag": "bufu"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "60278378",
+      "wPlayers": [
+        {
+          "id": 26934,
+          "tag": "Clay"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 18633,
+          "tag": "Deleted user"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "60278377",
+      "wPlayers": [
+        {
+          "id": 20375,
+          "tag": "be love now"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "60278376",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "60278368",
+      "wPlayers": [
+        {
+          "id": 3728791,
+          "tag": "Doug Dimadome"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2308594,
+          "tag": "Plum"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "60278372",
+      "wPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278911,
+          "tag": "bufu"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Fox",
+      "wEntrant": "13122769",
+      "lEntrant": "13134747",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 20375,
+          "tag": "be love now"
+        }
+      ],
+      "setId": "60278382"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Fox",
+      "wEntrant": "13122769",
+      "lEntrant": "13134747",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 20375,
+          "tag": "be love now"
+        }
+      ],
+      "setId": "60278382"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Fox",
+      "wEntrant": "13122769",
+      "lEntrant": "13134747",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 20375,
+          "tag": "be love now"
+        }
+      ],
+      "setId": "60278382"
+    },
+    {
+      "wChar": "Fox",
+      "lChar": "Fox",
+      "wEntrant": "13134747",
+      "lEntrant": "13133785",
+      "wPlayers": [
+        {
+          "id": 20375,
+          "tag": "be love now"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26934,
+          "tag": "Clay"
+        }
+      ],
+      "setId": "60278413"
+    },
+    {
+      "wChar": "Peach",
+      "lChar": "Fox",
+      "wEntrant": "13133785",
+      "lEntrant": "13134747",
+      "wPlayers": [
+        {
+          "id": 26934,
+          "tag": "Clay"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 20375,
+          "tag": "be love now"
+        }
+      ],
+      "setId": "60278413"
+    },
+    {
+      "wChar": "Fox",
+      "lChar": "Peach",
+      "wEntrant": "13134747",
+      "lEntrant": "13133785",
+      "wPlayers": [
+        {
+          "id": 20375,
+          "tag": "be love now"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26934,
+          "tag": "Clay"
+        }
+      ],
+      "setId": "60278413"
+    },
+    {
+      "wChar": "Peach",
+      "lChar": "Fox",
+      "wEntrant": "13133785",
+      "lEntrant": "13134747",
+      "wPlayers": [
+        {
+          "id": 26934,
+          "tag": "Clay"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 20375,
+          "tag": "be love now"
+        }
+      ],
+      "setId": "60278413"
+    },
+    {
+      "wChar": "Fox",
+      "lChar": "Fox",
+      "wEntrant": "13134747",
+      "lEntrant": "13133785",
+      "wPlayers": [
+        {
+          "id": 20375,
+          "tag": "be love now"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26934,
+          "tag": "Clay"
+        }
+      ],
+      "setId": "60278413"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Peach",
+      "wEntrant": "13122769",
+      "lEntrant": "13133785",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26934,
+          "tag": "Clay"
+        }
+      ],
+      "setId": "60278381"
+    },
+    {
+      "wChar": "Peach",
+      "lChar": "Donkey Kong",
+      "wEntrant": "13133785",
+      "lEntrant": "13122769",
+      "wPlayers": [
+        {
+          "id": 26934,
+          "tag": "Clay"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "setId": "60278381"
+    },
+    {
+      "wChar": "Peach",
+      "lChar": "Donkey Kong",
+      "wEntrant": "13133785",
+      "lEntrant": "13122769",
+      "wPlayers": [
+        {
+          "id": 26934,
+          "tag": "Clay"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "setId": "60278381"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Peach",
+      "wEntrant": "13122769",
+      "lEntrant": "13133785",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26934,
+          "tag": "Clay"
+        }
+      ],
+      "setId": "60278381"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Peach",
+      "wEntrant": "13122769",
+      "lEntrant": "13133785",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26934,
+          "tag": "Clay"
+        }
+      ],
+      "setId": "60278381"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Sheik",
+      "wEntrant": "13122769",
+      "lEntrant": "13132892",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "setId": "60278379"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Sheik",
+      "wEntrant": "13122769",
+      "lEntrant": "13132892",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "setId": "60278379"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Sheik",
+      "wEntrant": "13122769",
+      "lEntrant": "13132892",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "setId": "60278379"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Zelda",
+      "wEntrant": "13122769",
+      "lEntrant": "13134996",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3728791,
+          "tag": "Doug Dimadome"
+        }
+      ],
+      "setId": "60278375"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Zelda",
+      "wEntrant": "13122769",
+      "lEntrant": "13134996",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3728791,
+          "tag": "Doug Dimadome"
+        }
+      ],
+      "setId": "60278375"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Captain Falcon",
+      "wEntrant": "13122769",
+      "lEntrant": "13134996",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3728791,
+          "tag": "Doug Dimadome"
+        }
+      ],
+      "setId": "60278375"
+    }
+  ],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

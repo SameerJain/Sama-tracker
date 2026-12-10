@@ -1,0 +1,66 @@
+{
+  "tournament": {
+    "id": 846055,
+    "name": "Midweek Melee at UB #4 HALLOWEEN EDITION!!",
+    "slug": "tournament/midweek-melee-at-ub-4-halloween-edition",
+    "startAt": 1761737400,
+    "isOnline": false
+  },
+  "event": {
+    "id": 1492851,
+    "name": "Melee Singles",
+    "slug": "tournament/midweek-melee-at-ub-4-halloween-edition/event/melee-singles",
+    "numEntrants": 4,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "FlaagrasMiddleNut",
+      "players": [
+        {
+          "id": 4968016,
+          "tag": "FlaagrasMiddleNut",
+          "slug": "user/a9e3c381"
+        }
+      ]
+    },
+    {
+      "name": "Mook",
+      "players": [
+        {
+          "id": 4382665,
+          "tag": "Mook",
+          "slug": "user/12cf2186"
+        }
+      ]
+    },
+    {
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "name": "Skitter",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    }
+  ],
+  "standings": [],
+  "sets": [],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

@@ -1,0 +1,317 @@
+{
+  "tournament": {
+    "id": 611523,
+    "name": "UB Playing Melee #14",
+    "slug": "tournament/ub-playing-melee-14",
+    "startAt": 1700092800,
+    "isOnline": false
+  },
+  "event": {
+    "id": 1025579,
+    "name": "Melee Singles",
+    "slug": "tournament/ub-playing-melee-14/event/melee-singles",
+    "numEntrants": 3,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Logarithm",
+      "players": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm",
+          "slug": "user/ce80402a"
+        }
+      ]
+    },
+    {
+      "name": "Broot",
+      "players": [
+        {
+          "id": 2621867,
+          "tag": "Broot",
+          "slug": "user/9d13a542"
+        }
+      ]
+    },
+    {
+      "name": "bufu",
+      "players": [
+        {
+          "id": 1278911,
+          "tag": "bufu",
+          "slug": "user/c5eb14bf"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Logarithm",
+      "players": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm",
+          "slug": "user/ce80402a"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Broot",
+      "players": [
+        {
+          "id": 2621867,
+          "tag": "Broot",
+          "slug": "user/9d13a542"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "bufu",
+      "players": [
+        {
+          "id": 1278911,
+          "tag": "bufu",
+          "slug": "user/c5eb14bf"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "67697365",
+      "wPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2621867,
+          "tag": "Broot"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67697367",
+      "wPlayers": [
+        {
+          "id": 2621867,
+          "tag": "Broot"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278911,
+          "tag": "bufu"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67697366",
+      "wPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278911,
+          "tag": "bufu"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Falco",
+      "wEntrant": "14891395",
+      "lEntrant": "14891352",
+      "wPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2621867,
+          "tag": "Broot"
+        }
+      ],
+      "setId": "67697365"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Falco",
+      "wEntrant": "14891395",
+      "lEntrant": "14891352",
+      "wPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2621867,
+          "tag": "Broot"
+        }
+      ],
+      "setId": "67697365"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Falco",
+      "wEntrant": "14891395",
+      "lEntrant": "14891352",
+      "wPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2621867,
+          "tag": "Broot"
+        }
+      ],
+      "setId": "67697365"
+    },
+    {
+      "wChar": "Falco",
+      "lChar": "Fox",
+      "wEntrant": "14891352",
+      "lEntrant": "14891348",
+      "wPlayers": [
+        {
+          "id": 2621867,
+          "tag": "Broot"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278911,
+          "tag": "bufu"
+        }
+      ],
+      "setId": "67697367"
+    },
+    {
+      "wChar": "Falco",
+      "lChar": "Fox",
+      "wEntrant": "14891352",
+      "lEntrant": "14891348",
+      "wPlayers": [
+        {
+          "id": 2621867,
+          "tag": "Broot"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278911,
+          "tag": "bufu"
+        }
+      ],
+      "setId": "67697367"
+    },
+    {
+      "wChar": "Falco",
+      "lChar": "Fox",
+      "wEntrant": "14891352",
+      "lEntrant": "14891348",
+      "wPlayers": [
+        {
+          "id": 2621867,
+          "tag": "Broot"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278911,
+          "tag": "bufu"
+        }
+      ],
+      "setId": "67697367"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Fox",
+      "wEntrant": "14891395",
+      "lEntrant": "14891348",
+      "wPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278911,
+          "tag": "bufu"
+        }
+      ],
+      "setId": "67697366"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Fox",
+      "wEntrant": "14891395",
+      "lEntrant": "14891348",
+      "wPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278911,
+          "tag": "bufu"
+        }
+      ],
+      "setId": "67697366"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Fox",
+      "wEntrant": "14891395",
+      "lEntrant": "14891348",
+      "wPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1278911,
+          "tag": "bufu"
+        }
+      ],
+      "setId": "67697366"
+    }
+  ],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

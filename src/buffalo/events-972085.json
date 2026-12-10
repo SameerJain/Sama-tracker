@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1749691,
+    "name": "Tekken Tag Tournament 2",
+    "slug": "tournament/buffalo-weekly-11-07-2026/event/tekken-tag-tournament-2",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 4985,
+      "displayName": "Tekken Tag Tournament 2"
+    }
+  },
+  {
+    "id": 1749701,
+    "name": "Avatar Legends: The Fighting Game",
+    "slug": "tournament/buffalo-weekly-11-07-2026/event/avatar-legends-the-fighting-game",
+    "numEntrants": 2,
+    "videogame": {
+      "id": 114292,
+      "displayName": "Avatar Legends: The Fighting Game"
+    }
+  },
+  {
+    "id": 1749699,
+    "name": "Tekken 8",
+    "slug": "tournament/buffalo-weekly-11-07-2026/event/tekken-8",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  {
+    "id": 1749685,
+    "name": "Ultra Street Fighter 4",
+    "slug": "tournament/buffalo-weekly-11-07-2026/event/ultra-street-fighter-4",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 16,
+      "displayName": "Ultra Street Fighter IV"
+    }
+  }
+]

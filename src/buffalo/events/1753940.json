@@ -1,0 +1,233 @@
+{
+  "tournament": {
+    "id": 974058,
+    "name": "Buffalo Weekly 11/14/2026",
+    "slug": "tournament/buffalo-weekly-11-14-2026",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 23,
+    "startAt": 1794693600,
+    "endAt": 1794713400,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1753940,
+    "name": "Street Fighter 6",
+    "slug": "tournament/buffalo-weekly-11-14-2026/event/street-fighter-6",
+    "numEntrants": 4,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  },
+  "entrants": [
+    {
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    },
+    {
+      "name": "DrGogoplex",
+      "players": [
+        {
+          "id": 3793900,
+          "tag": "DrGogoplex",
+          "slug": "user/eb0d274a"
+        }
+      ]
+    },
+    {
+      "name": "oKz | Altair",
+      "players": [
+        {
+          "id": 1321247,
+          "tag": "Altair",
+          "slug": "user/917013a4"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "DrGogoplex",
+      "players": [
+        {
+          "id": 3793900,
+          "tag": "DrGogoplex",
+          "slug": "user/eb0d274a"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "oKz | Altair",
+      "players": [
+        {
+          "id": 1321247,
+          "tag": "Altair",
+          "slug": "user/917013a4"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "110183691",
+      "wPlayers": [
+        {
+          "id": 3793900,
+          "tag": "DrGogoplex"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1321247,
+          "tag": "Altair"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110183692",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "110183690",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3793900,
+          "tag": "DrGogoplex"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "110183689",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1321247,
+          "tag": "Altair"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110183687",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1321247,
+          "tag": "Altair"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110183688",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3793900,
+          "tag": "DrGogoplex"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1796901649646,
+  "source": "start.gg"
+}

@@ -1,0 +1,105 @@
+{
+  "tournament": {
+    "id": 833295,
+    "name": "Monday Night SmashBall 134 @ Heart Of The Game",
+    "slug": "tournament/monday-night-smashball-134-heart-of-the-game",
+    "startAt": 1759185000,
+    "city": "Buffalo",
+    "venueName": null,
+    "isOnline": false
+  },
+  "event": {
+    "id": 1467891,
+    "name": "Side event rivals 2",
+    "slug": "tournament/monday-night-smashball-134-heart-of-the-game/event/side-event-rivals-2",
+    "numEntrants": 7,
+    "videogame": {
+      "id": null,
+      "displayName": "Rivals of Aether II"
+    }
+  },
+  "entrants": [],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "ZG",
+      "players": [
+        {
+          "id": 358345,
+          "tag": "ZG",
+          "slug": "user/15ab4bbf"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "716 | winters",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "winters",
+          "slug": "user/7564dbcc"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Dagel",
+      "players": [
+        {
+          "id": 179750,
+          "tag": "Dagel",
+          "slug": "user/a8a237c3"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Slade",
+      "players": [
+        {
+          "id": 4932747,
+          "tag": "Slade",
+          "slug": "user/f81fad5d"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "YorzTruly | Links",
+      "players": [
+        {
+          "id": 1584208,
+          "tag": "Links",
+          "slug": "user/64a38efa"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Bishop",
+      "players": [
+        {
+          "id": 2530077,
+          "tag": "Bishop",
+          "slug": "user/d633150e"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Kame | GeminiWolf",
+      "players": [
+        {
+          "id": 280213,
+          "tag": "GeminiWolf",
+          "slug": "user/f15be139"
+        }
+      ]
+    }
+  ],
+  "sets": [],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/monday-night-smashball"
+}

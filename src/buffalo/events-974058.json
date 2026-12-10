@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1753926,
+    "name": "Ultra Street Fighter 4",
+    "slug": "tournament/buffalo-weekly-11-14-2026/event/ultra-street-fighter-4",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 16,
+      "displayName": "Ultra Street Fighter IV"
+    }
+  },
+  {
+    "id": 1753927,
+    "name": "Guilty Gear: Strive",
+    "slug": "tournament/buffalo-weekly-11-14-2026/event/guilty-gear-strive",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 33945,
+      "displayName": "Guilty Gear: Strive"
+    }
+  },
+  {
+    "id": 1753940,
+    "name": "Street Fighter 6",
+    "slug": "tournament/buffalo-weekly-11-14-2026/event/street-fighter-6",
+    "numEntrants": 4,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  },
+  {
+    "id": 1756288,
+    "name": "SoulCalibur VI",
+    "slug": "tournament/buffalo-weekly-11-14-2026/event/soulcalibur-vi",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 904,
+      "displayName": "SOULCALIBUR VI"
+    }
+  }
+]

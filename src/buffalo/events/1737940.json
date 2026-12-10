@@ -1,0 +1,290 @@
+{
+  "tournament": {
+    "id": 966502,
+    "name": "Bonas Bonfire #3",
+    "slug": "tournament/bonas-bonfire-3",
+    "city": "Saint Bonaventure",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "3261 W State St, St Bonaventure, NY 14778, USA",
+    "numAttendees": 5,
+    "startAt": 1792620000,
+    "endAt": 1792638000,
+    "isOnline": false,
+    "lat": 42.07857680000001,
+    "lng": -78.4829439,
+    "owner": {
+      "id": 675288
+    },
+    "county": "Cattaraugus"
+  },
+  "event": {
+    "id": 1737940,
+    "name": "Ultimate Singles",
+    "slug": "tournament/bonas-bonfire-3/event/ultimate-singles",
+    "numEntrants": 5,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Lzgend11",
+      "players": [
+        {
+          "id": 5593394,
+          "tag": "Lzgend11",
+          "slug": "user/b90ae762"
+        }
+      ]
+    },
+    {
+      "name": "SuperYoshG7",
+      "players": [
+        {
+          "id": 5593419,
+          "tag": "SuperYoshG7",
+          "slug": "user/82a51c70"
+        }
+      ]
+    },
+    {
+      "name": "Awfulweb",
+      "players": [
+        {
+          "id": 5638044,
+          "tag": "Awfulweb",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "LuckyJade",
+      "players": [
+        {
+          "id": 5593372,
+          "tag": "Lucky Jade",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "SPR | Destiny",
+      "players": [
+        {
+          "id": 1066318,
+          "tag": "Destiny",
+          "slug": "user/b9060c5d"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "SPR | Destiny",
+      "players": [
+        {
+          "id": 1066318,
+          "tag": "Destiny",
+          "slug": "user/b9060c5d"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Lzgend11",
+      "players": [
+        {
+          "id": 5593394,
+          "tag": "Lzgend11",
+          "slug": "user/b90ae762"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Awfulweb",
+      "players": [
+        {
+          "id": 5638044,
+          "tag": "Awfulweb",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "LuckyJade",
+      "players": [
+        {
+          "id": 5593372,
+          "tag": "Lucky Jade",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "SuperYoshG7",
+      "players": [
+        {
+          "id": 5593419,
+          "tag": "SuperYoshG7",
+          "slug": "user/82a51c70"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "109209461",
+      "wPlayers": [
+        {
+          "id": 1066318,
+          "tag": "Destiny"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5593394,
+          "tag": "Lzgend11"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "109209476",
+      "wPlayers": [
+        {
+          "id": 5593394,
+          "tag": "Lzgend11"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5638044,
+          "tag": "Awfulweb"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109209460",
+      "wPlayers": [
+        {
+          "id": 1066318,
+          "tag": "Destiny"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5593394,
+          "tag": "Lzgend11"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "109209475",
+      "wPlayers": [
+        {
+          "id": 5638044,
+          "tag": "Awfulweb"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5593372,
+          "tag": "Lucky Jade"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "109209473",
+      "wPlayers": [
+        {
+          "id": 5593372,
+          "tag": "Lucky Jade"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5593419,
+          "tag": "SuperYoshG7"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109209458",
+      "wPlayers": [
+        {
+          "id": 1066318,
+          "tag": "Destiny"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5638044,
+          "tag": "Awfulweb"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109209455",
+      "wPlayers": [
+        {
+          "id": 5638044,
+          "tag": "Awfulweb"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5593419,
+          "tag": "SuperYoshG7"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "109209459",
+      "wPlayers": [
+        {
+          "id": 5593394,
+          "tag": "Lzgend11"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5593372,
+          "tag": "Lucky Jade"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1796900650787,
+  "source": "start.gg"
+}

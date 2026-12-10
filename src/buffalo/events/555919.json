@@ -1,0 +1,601 @@
+{
+  "tournament": {
+    "id": 273739,
+    "name": "UB Smash Winter 2021 ONLINE #8",
+    "slug": "tournament/ub-smash-winter-2021-online-8",
+    "startAt": 1614214800,
+    "isOnline": false
+  },
+  "event": {
+    "id": 555919,
+    "name": "Ultimate Singles",
+    "slug": "tournament/ub-smash-winter-2021-online-8/event/ultimate-singles",
+    "numEntrants": 5,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "3H | AKFirez",
+      "players": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez",
+          "slug": "user/bdd6b8eb"
+        }
+      ]
+    },
+    {
+      "name": "flipflop",
+      "players": [
+        {
+          "id": 1393083,
+          "tag": "flipflop",
+          "slug": "user/280609a5"
+        }
+      ]
+    },
+    {
+      "name": "Sebydoodle",
+      "players": [
+        {
+          "id": 1453752,
+          "tag": "hidingfromirlslol",
+          "slug": "user/1db7430c"
+        }
+      ]
+    },
+    {
+      "name": "Afoknas",
+      "players": [
+        {
+          "id": 2197822,
+          "tag": "Afoknas",
+          "slug": "user/ff7f9018"
+        }
+      ]
+    },
+    {
+      "name": "TP",
+      "players": [
+        {
+          "id": 1512891,
+          "tag": "TP",
+          "slug": "user/2b7ea748"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "3H | AKFirez",
+      "players": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez",
+          "slug": "user/bdd6b8eb"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Sebydoodle",
+      "players": [
+        {
+          "id": 1453752,
+          "tag": "hidingfromirlslol",
+          "slug": "user/1db7430c"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "TP",
+      "players": [
+        {
+          "id": 1512891,
+          "tag": "TP",
+          "slug": "user/2b7ea748"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "flipflop",
+      "players": [
+        {
+          "id": 1393083,
+          "tag": "flipflop",
+          "slug": "user/280609a5"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Afoknas",
+      "players": [
+        {
+          "id": 2197822,
+          "tag": "Afoknas",
+          "slug": "user/ff7f9018"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "35542358",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1453752,
+          "tag": "hidingfromirlslol"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "35542373",
+      "wPlayers": [
+        {
+          "id": 1453752,
+          "tag": "hidingfromirlslol"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "35542372",
+      "wPlayers": [
+        {
+          "id": 1453752,
+          "tag": "hidingfromirlslol"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "35542357",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "35542370",
+      "wPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2197822,
+          "tag": "Afoknas"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "35542356",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "35542355",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1453752,
+          "tag": "hidingfromirlslol"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "35542352",
+      "wPlayers": [
+        {
+          "id": 1453752,
+          "tag": "hidingfromirlslol"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2197822,
+          "tag": "Afoknas"
+        }
+      ],
+      "wScore": -1,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Villager",
+      "lChar": "Random Character",
+      "wEntrant": "6907137",
+      "lEntrant": "6905134",
+      "wPlayers": [
+        {
+          "id": 1453752,
+          "tag": "hidingfromirlslol"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "35542373"
+    },
+    {
+      "wChar": "Villager",
+      "lChar": "Wario",
+      "wEntrant": "6907137",
+      "lEntrant": "6905134",
+      "wPlayers": [
+        {
+          "id": 1453752,
+          "tag": "hidingfromirlslol"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "35542373"
+    },
+    {
+      "wChar": "Villager",
+      "lChar": "Wario",
+      "wEntrant": "6907137",
+      "lEntrant": "6905134",
+      "wPlayers": [
+        {
+          "id": 1453752,
+          "tag": "hidingfromirlslol"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "35542373"
+    },
+    {
+      "wChar": "Villager",
+      "lChar": "Ganondorf",
+      "wEntrant": "6907137",
+      "lEntrant": "6906942",
+      "wPlayers": [
+        {
+          "id": 1453752,
+          "tag": "hidingfromirlslol"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "setId": "35542372"
+    },
+    {
+      "wChar": "Bowser",
+      "lChar": "Villager",
+      "wEntrant": "6906942",
+      "lEntrant": "6907137",
+      "wPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1453752,
+          "tag": "hidingfromirlslol"
+        }
+      ],
+      "setId": "35542372"
+    },
+    {
+      "wChar": "Villager",
+      "lChar": "Bowser",
+      "wEntrant": "6907137",
+      "lEntrant": "6906942",
+      "wPlayers": [
+        {
+          "id": 1453752,
+          "tag": "hidingfromirlslol"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "setId": "35542372"
+    },
+    {
+      "wChar": "Bowser",
+      "lChar": "Villager",
+      "wEntrant": "6906942",
+      "lEntrant": "6907137",
+      "wPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1453752,
+          "tag": "hidingfromirlslol"
+        }
+      ],
+      "setId": "35542372"
+    },
+    {
+      "wChar": "Villager",
+      "lChar": "Bowser",
+      "wEntrant": "6907137",
+      "lEntrant": "6906942",
+      "wPlayers": [
+        {
+          "id": 1453752,
+          "tag": "hidingfromirlslol"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "setId": "35542372"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Random Character",
+      "wEntrant": "6907161",
+      "lEntrant": "6905134",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "35542357"
+    },
+    {
+      "wChar": "Random Character",
+      "lChar": "Steve",
+      "wEntrant": "6905134",
+      "lEntrant": "6907161",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "setId": "35542357"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Random Character",
+      "wEntrant": "6907161",
+      "lEntrant": "6905134",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "35542357"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Random Character",
+      "wEntrant": "6907161",
+      "lEntrant": "6905134",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "35542357"
+    },
+    {
+      "wChar": "Bowser Jr.",
+      "lChar": "Banjo-Kazooie",
+      "wEntrant": "6905134",
+      "lEntrant": "6906942",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "setId": "35542356"
+    },
+    {
+      "wChar": "Zero Suit Samus",
+      "lChar": "Byleth",
+      "wEntrant": "6905134",
+      "lEntrant": "6906942",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "setId": "35542356"
+    },
+    {
+      "wChar": "Incineroar",
+      "lChar": "Random Character",
+      "wEntrant": "6906942",
+      "lEntrant": "6905134",
+      "wPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "35542356"
+    },
+    {
+      "wChar": "Random Character",
+      "lChar": "Random Character",
+      "wEntrant": "6906942",
+      "lEntrant": "6905134",
+      "wPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "35542356"
+    },
+    {
+      "wChar": "Random Character",
+      "lChar": "Random Character",
+      "wEntrant": "6905134",
+      "lEntrant": "6906942",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "setId": "35542356"
+    }
+  ],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

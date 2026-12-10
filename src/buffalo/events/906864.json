@@ -1,0 +1,924 @@
+{
+  "tournament": {
+    "id": 547053,
+    "name": "UB Playing Melee #3",
+    "slug": "tournament/ub-playing-melee-3",
+    "startAt": 1683153000,
+    "isOnline": false
+  },
+  "event": {
+    "id": 906864,
+    "name": "Melee Singles",
+    "slug": "tournament/ub-playing-melee-3/event/melee-singles",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Zanya",
+      "players": [
+        {
+          "id": 266892,
+          "tag": "Zanya",
+          "slug": "user/99a355dd"
+        }
+      ]
+    },
+    {
+      "name": "Clay",
+      "players": [
+        {
+          "id": 26934,
+          "tag": "Clay",
+          "slug": "user/300dd499"
+        }
+      ]
+    },
+    {
+      "name": "716 | magnumgunn3r",
+      "players": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r",
+          "slug": "user/09da061a"
+        }
+      ]
+    },
+    {
+      "name": "Dorian <3",
+      "players": [
+        {
+          "id": 2194031,
+          "tag": "Dorian <3",
+          "slug": "user/c68ad0d6"
+        }
+      ]
+    },
+    {
+      "name": "Log",
+      "players": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm",
+          "slug": "user/ce80402a"
+        }
+      ]
+    },
+    {
+      "name": "Rek",
+      "players": [
+        {
+          "id": 1446066,
+          "tag": "Rek",
+          "slug": "user/e03e0a83"
+        }
+      ]
+    },
+    {
+      "name": "SmellyToes",
+      "players": [
+        {
+          "id": 1631186,
+          "tag": "SmellyToes",
+          "slug": "user/a3fa833e"
+        }
+      ]
+    },
+    {
+      "name": "DASH | ayeGiohh",
+      "players": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh",
+          "slug": "user/a93187a0"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Zanya",
+      "players": [
+        {
+          "id": 266892,
+          "tag": "Zanya",
+          "slug": "user/99a355dd"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "DASH | ayeGiohh",
+      "players": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh",
+          "slug": "user/a93187a0"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "SmellyToes",
+      "players": [
+        {
+          "id": 1631186,
+          "tag": "SmellyToes",
+          "slug": "user/a3fa833e"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "716 | magnumgunn3r",
+      "players": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r",
+          "slug": "user/09da061a"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Clay",
+      "players": [
+        {
+          "id": 26934,
+          "tag": "Clay",
+          "slug": "user/300dd499"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Rek",
+      "players": [
+        {
+          "id": 1446066,
+          "tag": "Rek",
+          "slug": "user/e03e0a83"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Dorian <3",
+      "players": [
+        {
+          "id": 2194031,
+          "tag": "Dorian <3",
+          "slug": "user/c68ad0d6"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Log",
+      "players": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm",
+          "slug": "user/ce80402a"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "60024921",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "60024936",
+      "wPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1631186,
+          "tag": "SmellyToes"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "60024935",
+      "wPlayers": [
+        {
+          "id": 1631186,
+          "tag": "SmellyToes"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "60024933",
+      "wPlayers": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26934,
+          "tag": "Clay"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "60024920",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "60024934",
+      "wPlayers": [
+        {
+          "id": 1631186,
+          "tag": "SmellyToes"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "60024919",
+      "wPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26934,
+          "tag": "Clay"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "60024932",
+      "wPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "60024918",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1631186,
+          "tag": "SmellyToes"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "60024931",
+      "wPlayers": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2194031,
+          "tag": "Dorian <3"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "60024915",
+      "wPlayers": [
+        {
+          "id": 1631186,
+          "tag": "SmellyToes"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "60024916",
+      "wPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "60024917",
+      "wPlayers": [
+        {
+          "id": 26934,
+          "tag": "Clay"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "60024914",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2194031,
+          "tag": "Dorian <3"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Sheik",
+      "lChar": "Falco",
+      "wEntrant": "13065246",
+      "lEntrant": "13065384",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "setId": "60024921"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Falco",
+      "wEntrant": "13065246",
+      "lEntrant": "13065384",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "setId": "60024921"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Falco",
+      "wEntrant": "13065246",
+      "lEntrant": "13065384",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "setId": "60024921"
+    },
+    {
+      "wChar": "Falco",
+      "lChar": "Fox",
+      "wEntrant": "13065384",
+      "lEntrant": "13065263",
+      "wPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1631186,
+          "tag": "SmellyToes"
+        }
+      ],
+      "setId": "60024936"
+    },
+    {
+      "wChar": "Fox",
+      "lChar": "Falco",
+      "wEntrant": "13065263",
+      "lEntrant": "13065384",
+      "wPlayers": [
+        {
+          "id": 1631186,
+          "tag": "SmellyToes"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "setId": "60024936"
+    },
+    {
+      "wChar": "Falco",
+      "lChar": "Fox",
+      "wEntrant": "13065384",
+      "lEntrant": "13065263",
+      "wPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1631186,
+          "tag": "SmellyToes"
+        }
+      ],
+      "setId": "60024936"
+    },
+    {
+      "wChar": "Fox",
+      "lChar": "Falco",
+      "wEntrant": "13065263",
+      "lEntrant": "13065384",
+      "wPlayers": [
+        {
+          "id": 1631186,
+          "tag": "SmellyToes"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "setId": "60024936"
+    },
+    {
+      "wChar": "Falco",
+      "lChar": "Fox",
+      "wEntrant": "13065384",
+      "lEntrant": "13065263",
+      "wPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1631186,
+          "tag": "SmellyToes"
+        }
+      ],
+      "setId": "60024936"
+    },
+    {
+      "wChar": "Captain Falcon",
+      "lChar": "Fox",
+      "wEntrant": "13074318",
+      "lEntrant": "13065263",
+      "wPlayers": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1631186,
+          "tag": "SmellyToes"
+        }
+      ],
+      "setId": "60024935"
+    },
+    {
+      "wChar": "Fox",
+      "lChar": "Captain Falcon",
+      "wEntrant": "13065263",
+      "lEntrant": "13074318",
+      "wPlayers": [
+        {
+          "id": 1631186,
+          "tag": "SmellyToes"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "setId": "60024935"
+    },
+    {
+      "wChar": "Fox",
+      "lChar": "Captain Falcon",
+      "wEntrant": "13065263",
+      "lEntrant": "13074318",
+      "wPlayers": [
+        {
+          "id": 1631186,
+          "tag": "SmellyToes"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "setId": "60024935"
+    },
+    {
+      "wChar": "Captain Falcon",
+      "lChar": "Fox",
+      "wEntrant": "13074318",
+      "lEntrant": "13065263",
+      "wPlayers": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1631186,
+          "tag": "SmellyToes"
+        }
+      ],
+      "setId": "60024935"
+    },
+    {
+      "wChar": "Fox",
+      "lChar": "Captain Falcon",
+      "wEntrant": "13065263",
+      "lEntrant": "13074318",
+      "wPlayers": [
+        {
+          "id": 1631186,
+          "tag": "SmellyToes"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "setId": "60024935"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Falco",
+      "wEntrant": "13065246",
+      "lEntrant": "13065384",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "setId": "60024920"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Falco",
+      "wEntrant": "13065246",
+      "lEntrant": "13065384",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "setId": "60024920"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Falco",
+      "wEntrant": "13065246",
+      "lEntrant": "13065384",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "setId": "60024920"
+    },
+    {
+      "wChar": "Fox",
+      "lChar": "Marth",
+      "wEntrant": "13065263",
+      "lEntrant": "13065274",
+      "wPlayers": [
+        {
+          "id": 1631186,
+          "tag": "SmellyToes"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "setId": "60024934"
+    },
+    {
+      "wChar": "Fox",
+      "lChar": "Marth",
+      "wEntrant": "13065263",
+      "lEntrant": "13065274",
+      "wPlayers": [
+        {
+          "id": 1631186,
+          "tag": "SmellyToes"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "setId": "60024934"
+    },
+    {
+      "wChar": "Fox",
+      "lChar": "Marth",
+      "wEntrant": "13065263",
+      "lEntrant": "13065274",
+      "wPlayers": [
+        {
+          "id": 1631186,
+          "tag": "SmellyToes"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "setId": "60024934"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Fox",
+      "wEntrant": "13065246",
+      "lEntrant": "13065263",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1631186,
+          "tag": "SmellyToes"
+        }
+      ],
+      "setId": "60024918"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Fox",
+      "wEntrant": "13065246",
+      "lEntrant": "13065263",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1631186,
+          "tag": "SmellyToes"
+        }
+      ],
+      "setId": "60024918"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Fox",
+      "wEntrant": "13065246",
+      "lEntrant": "13065263",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1631186,
+          "tag": "SmellyToes"
+        }
+      ],
+      "setId": "60024918"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Jigglypuff",
+      "wEntrant": "13065246",
+      "lEntrant": "13073703",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2194031,
+          "tag": "Dorian <3"
+        }
+      ],
+      "setId": "60024914"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Jigglypuff",
+      "wEntrant": "13065246",
+      "lEntrant": "13073703",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2194031,
+          "tag": "Dorian <3"
+        }
+      ],
+      "setId": "60024914"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Jigglypuff",
+      "wEntrant": "13065246",
+      "lEntrant": "13073703",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2194031,
+          "tag": "Dorian <3"
+        }
+      ],
+      "setId": "60024914"
+    }
+  ],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

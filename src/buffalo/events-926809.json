@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1720652,
+    "name": "Fatal Fury: City of the Wolves",
+    "slug": "tournament/shut-up-and-play-4/event/fatal-fury-city-of-the-wolves",
+    "numEntrants": 9,
+    "videogame": {
+      "id": 73221,
+      "displayName": "Fatal Fury: City of the Wolves"
+    }
+  },
+  {
+    "id": 1720654,
+    "name": "Virtua Fighter 5 R.E.V.O World Stage",
+    "slug": "tournament/shut-up-and-play-4/event/virtua-fighter-5-r-e-v-o-world-stage",
+    "numEntrants": 5,
+    "videogame": {
+      "id": 114237,
+      "displayName": "Virtua Fighter 5 R.E.V.O. World Stage"
+    }
+  },
+  {
+    "id": 1655577,
+    "name": "Street Fighter 6",
+    "slug": "tournament/shut-up-and-play-4/event/street-fighter-6",
+    "numEntrants": 28,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  },
+  {
+    "id": 1655585,
+    "name": "Marvel Tokon",
+    "slug": "tournament/shut-up-and-play-4/event/marvel-tokon",
+    "numEntrants": 16,
+    "videogame": {
+      "id": 107706,
+      "displayName": "Marvel Tokon: Fighting Souls"
+    }
+  },
+  {
+    "id": 1655579,
+    "name": "Under Night In-Birth II",
+    "slug": "tournament/shut-up-and-play-4/event/under-night-in-birth-ii",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 50203,
+      "displayName": "Under Night In-Birth II Sys:Celes"
+    }
+  },
+  {
+    "id": 1655578,
+    "name": "Guilty Gear Strive",
+    "slug": "tournament/shut-up-and-play-4/event/guilty-gear-strive",
+    "numEntrants": 17,
+    "videogame": {
+      "id": 33945,
+      "displayName": "Guilty Gear: Strive"
+    }
+  },
+  {
+    "id": 1655576,
+    "name": "Tekken 8",
+    "slug": "tournament/shut-up-and-play-4/event/tekken-8",
+    "numEntrants": 42,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  {
+    "id": 1655583,
+    "name": "Avatar Legends",
+    "slug": "tournament/shut-up-and-play-4/event/avatar-legends",
+    "numEntrants": 18,
+    "videogame": {
+      "id": 114292,
+      "displayName": "Avatar Legends: The Fighting Game"
+    }
+  },
+  {
+    "id": 1680582,
+    "name": "Blazblue Centralfiction",
+    "slug": "tournament/shut-up-and-play-4/event/blazblue-centralfiction",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 37,
+      "displayName": "BlazBlue: Central Fiction"
+    }
+  }
+]

@@ -1,0 +1,437 @@
+{
+  "tournament": {
+    "id": 969737,
+    "name": "Buffalo Weekly 10/31/2026",
+    "slug": "tournament/buffalo-weekly-10-31-2026",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 9,
+    "startAt": 1793480400,
+    "endAt": 1793500200,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1744613,
+    "name": "Ultra Street Fighter 4",
+    "slug": "tournament/buffalo-weekly-10-31-2026/event/ultra-street-fighter-4",
+    "numEntrants": 6,
+    "videogame": {
+      "id": 16,
+      "displayName": "Ultra Street Fighter IV"
+    }
+  },
+  "entrants": [
+    {
+      "name": "McMoney",
+      "players": [
+        {
+          "id": 155175,
+          "tag": "McMoney",
+          "slug": "user/ecccc1e7"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | ChaCha",
+      "players": [
+        {
+          "id": 152664,
+          "tag": "ChaCha",
+          "slug": "user/ae7dbbec"
+        }
+      ]
+    },
+    {
+      "name": "Cheesenut",
+      "players": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut",
+          "slug": "user/ce6501b3"
+        }
+      ]
+    },
+    {
+      "name": "bakayaro",
+      "players": [
+        {
+          "id": 5654718,
+          "tag": "bakayaro",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Rease",
+      "players": [
+        {
+          "id": 5565088,
+          "tag": "Rease",
+          "slug": "user/3a3844b1"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | BlackandRed",
+      "players": [
+        {
+          "id": 5629008,
+          "tag": "BlackandRed",
+          "slug": "user/8bc7a89a"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "BFGC | BlackandRed",
+      "players": [
+        {
+          "id": 5629008,
+          "tag": "BlackandRed",
+          "slug": "user/8bc7a89a"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "BFGC | ChaCha",
+      "players": [
+        {
+          "id": 152664,
+          "tag": "ChaCha",
+          "slug": "user/ae7dbbec"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "BFGC | Rease",
+      "players": [
+        {
+          "id": 5565088,
+          "tag": "Rease",
+          "slug": "user/3a3844b1"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "McMoney",
+      "players": [
+        {
+          "id": 155175,
+          "tag": "McMoney",
+          "slug": "user/ecccc1e7"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "bakayaro",
+      "players": [
+        {
+          "id": 5654718,
+          "tag": "bakayaro",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 6,
+      "name": "Cheesenut",
+      "players": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut",
+          "slug": "user/ce6501b3"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "109608097",
+      "wPlayers": [
+        {
+          "id": 5629008,
+          "tag": "BlackandRed"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "109608098",
+      "wPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5654718,
+          "tag": "bakayaro"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109608099",
+      "wPlayers": [
+        {
+          "id": 5565088,
+          "tag": "Rease"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109608095",
+      "wPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5565088,
+          "tag": "Rease"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "109608096",
+      "wPlayers": [
+        {
+          "id": 5654718,
+          "tag": "bakayaro"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "109608094",
+      "wPlayers": [
+        {
+          "id": 5629008,
+          "tag": "BlackandRed"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109608093",
+      "wPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5654718,
+          "tag": "bakayaro"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109608092",
+      "wPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "109608091",
+      "wPlayers": [
+        {
+          "id": 5629008,
+          "tag": "BlackandRed"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5565088,
+          "tag": "Rease"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109608090",
+      "wPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109608089",
+      "wPlayers": [
+        {
+          "id": 5565088,
+          "tag": "Rease"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5654718,
+          "tag": "bakayaro"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109608088",
+      "wPlayers": [
+        {
+          "id": 5629008,
+          "tag": "BlackandRed"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109608087",
+      "wPlayers": [
+        {
+          "id": 5565088,
+          "tag": "Rease"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109608085",
+      "wPlayers": [
+        {
+          "id": 5629008,
+          "tag": "BlackandRed"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5654718,
+          "tag": "bakayaro"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109608086",
+      "wPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1796901649646,
+  "source": "start.gg"
+}

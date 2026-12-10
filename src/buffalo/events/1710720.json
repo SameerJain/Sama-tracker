@@ -1,0 +1,293 @@
+{
+  "tournament": {
+    "id": 953683,
+    "name": "Buffalo Weekly 09/19/2026",
+    "slug": "tournament/buffalo-weekly-09-19-2026",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 9,
+    "startAt": 1789851600,
+    "endAt": 1789869600,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1710720,
+    "name": "Street Fighter 6 Double Elimination Bracket",
+    "slug": "tournament/buffalo-weekly-09-19-2026/event/street-fighter-6-double-elimination-bracket",
+    "numEntrants": 3,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  },
+  "entrants": [
+    {
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    },
+    {
+      "name": "Station",
+      "players": [
+        {
+          "id": 154526,
+          "tag": "Station",
+          "slug": "user/58482d8f"
+        }
+      ]
+    },
+    {
+      "name": "Twentysix",
+      "players": [
+        {
+          "id": 2310894,
+          "tag": "Twentysix",
+          "slug": "user/ed62964f"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Station",
+      "players": [
+        {
+          "id": 154526,
+          "tag": "Station",
+          "slug": "user/58482d8f"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Twentysix",
+      "players": [
+        {
+          "id": 2310894,
+          "tag": "Twentysix",
+          "slug": "user/ed62964f"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "108281575",
+      "wPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "wScore": 5,
+      "lScore": 3,
+      "dq": false
+    },
+    {
+      "id": "108281574",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2310894,
+          "tag": "Twentysix"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [
+    {
+      "wChar": "M. Bison",
+      "lChar": "Yasmine",
+      "wEntrant": "24746832",
+      "lEntrant": "24746838",
+      "wPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "setId": "108281575"
+    },
+    {
+      "wChar": "M. Bison",
+      "lChar": "Yasmine",
+      "wEntrant": "24746832",
+      "lEntrant": "24746838",
+      "wPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "setId": "108281575"
+    },
+    {
+      "wChar": "Zangief",
+      "lChar": "M. Bison",
+      "wEntrant": "24746838",
+      "lEntrant": "24746832",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "setId": "108281575"
+    },
+    {
+      "wChar": "Zangief",
+      "lChar": "M. Bison",
+      "wEntrant": "24746838",
+      "lEntrant": "24746832",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "setId": "108281575"
+    },
+    {
+      "wChar": "M. Bison",
+      "lChar": "Zangief",
+      "wEntrant": "24746832",
+      "lEntrant": "24746838",
+      "wPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "setId": "108281575"
+    },
+    {
+      "wChar": "Zangief",
+      "lChar": "M. Bison",
+      "wEntrant": "24746838",
+      "lEntrant": "24746832",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "setId": "108281575"
+    },
+    {
+      "wChar": "E. Honda",
+      "lChar": "Zangief",
+      "wEntrant": "24746832",
+      "lEntrant": "24746838",
+      "wPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "setId": "108281575"
+    },
+    {
+      "wChar": "E. Honda",
+      "lChar": "Zangief",
+      "wEntrant": "24746832",
+      "lEntrant": "24746838",
+      "wPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "setId": "108281575"
+    }
+  ],
+  "complete": true,
+  "fetchedAt": 1796901649646,
+  "source": "start.gg"
+}

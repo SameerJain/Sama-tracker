@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1668184,
+    "name": "Wii U Singles Custom Moves",
+    "slug": "tournament/f-o-u-r-b-s-1-custom-moves-legal/event/wii-u-singles-custom-moves",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 3,
+      "displayName": "Super Smash Bros. for Wii U"
+    }
+  },
+  {
+    "id": 1668182,
+    "name": "3DS Singles Custom Moves",
+    "slug": "tournament/f-o-u-r-b-s-1-custom-moves-legal/event/3ds-singles-custom-moves",
+    "numEntrants": 9,
+    "videogame": {
+      "id": 29,
+      "displayName": "Super Smash Bros. for 3DS"
+    }
+  }
+]

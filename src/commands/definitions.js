@@ -64,6 +64,7 @@ const COMMAND_GROUPS = {
   fun: { label: 'Fun commands', commands: [...Object.values(funCommands).map((fun) => fun.name).filter((name) => name !== 'go-bills'), 'view_pfp'] },
   bills: { label: 'Bills', commands: ['go-bills'] },
   samai: { label: 'sam.ai', commands: ['samai'] },
+  ask: { label: 'Smash helper', commands: ['ask-me'] },
   data: { label: 'Data pages', commands: ['data'] },
   socials: { label: 'Socials', commands: ['socials'] },
   matchmaking: { label: 'Matchmaking', commands: ['matchmaking'] },
@@ -174,7 +175,7 @@ const commands = [
         name: 'add',
         description: 'Post your start.gg placements, sets and streams here. TOs can add anyone',
         options: [
-          { type: Option.String, name: 'profile', description: 'start.gg profile link or ID, like /link. Leave out to find yours. Someone else needs a TO' },
+          { type: Option.String, name: 'profile', description: 'start.gg profile link or ID, required to track. Leave out to find yours. Someone else needs a TO' },
           { type: Option.User, name: 'user', description: 'Server member, found by the Discord on their start.gg. Someone else needs a TO' },
         ],
       },
@@ -221,6 +222,21 @@ const commands = [
             name: 'set',
             description: 'Use an existing server role as the TO role. Needs Manage Server',
             options: [{ type: Option.Role, name: 'role', description: 'Existing role to use for TO privileges', required: true }],
+          },
+          {
+            type: Option.Subcommand,
+            name: 'set-matchmaking',
+            description: 'Use an existing role for Ultimate or Melee matchmaking pings. Needs Manage Server',
+            options: [
+              { type: Option.String, name: 'game', description: 'Which game matchmaking pings to set', required: true, choices: [{ name: 'Ultimate', value: 'ult' }, { name: 'Melee', value: 'melee' }] },
+              { type: Option.Role, name: 'role', description: 'Existing role to ping for those games', required: true },
+            ],
+          },
+          {
+            type: Option.Subcommand,
+            name: 'set-reminders',
+            description: 'Use an existing role for Reg Reminders pings. Needs Manage Server',
+            options: [{ type: Option.Role, name: 'role', description: 'Existing role to ping for reg reminders', required: true }],
           },
           {
             type: Option.Subcommand,
@@ -595,6 +611,13 @@ const commands = [
       { type: Option.String, name: 'prompt', description: 'What to ask sam.ai. Leave out with only a picture', max_length: 4000 },
       { type: Option.Attachment, name: 'image', description: 'A picture for sam.ai to comment on' },
       { type: Option.Boolean, name: 'link', description: 'Just get the sam.ai site link. Any prompt or image is ignored and not sent' },
+    ],
+  },
+  {
+    name: 'ask-me',
+    description: 'Ask the Smash helper: Buffalo stats, matchups, or how to use the bot',
+    options: [
+      { type: Option.String, name: 'prompt', description: 'What to ask, like how often did Tea attend or how do I beat Snake', required: true, max_length: 2000 },
     ],
   },
   { name: 'view_pfp', description: 'My profile picture, full size' },

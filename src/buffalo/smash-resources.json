@@ -1,0 +1,20 @@
+{
+  "note": "Research starting points, not a verified matchup chart. Search and cite the relevant page or video. Metadata does not prove what a video demonstrates.",
+  "sources": [
+    { "name": "SmashWiki", "url": "https://www.ssbwiki.com", "games": "Smash 64, Melee, Brawl, Smash 4, Ultimate, Project M and Project+" },
+    { "name": "Ultimate Frame Data", "url": "https://ultimateframedata.com", "games": "Ultimate" },
+    { "name": "Melee Frame Data", "url": "https://meleeframedata.com", "games": "Melee" },
+    { "name": "Supermajor", "url": "https://www.supermajor.gg", "games": "Player results, head-to-heads and VODs; distinguish public pages from restricted exports" },
+    { "name": "start.gg", "url": "https://www.start.gg", "games": "Original reported brackets, standings and sets" }
+  ],
+  "youtubeSearches": [
+    { "game": "Ultimate", "queries": ["IzAw Art of Smash fundamentals", "Beefy Smash Doods matchup guide", "character specialist VOD analysis"] },
+    { "game": "Melee", "queries": ["SSBM Tutorials neutral punish recovery", "Melee character specialist matchup analysis"] },
+    { "game": "Brawl", "queries": ["Brawl character matchup tournament analysis"] },
+    { "game": "Smash 4", "queries": ["Smash Wii U character matchup guide"] },
+    { "game": "Smash 64", "queries": ["Smash 64 character matchup combo DI guide"] },
+    { "game": "Project+", "queries": ["Project Plus character matchup guide"] },
+    { "game": "Rivals of Aether", "queries": ["Rivals of Aether character specialist guide"] },
+    { "game": "Rivals of Aether II", "queries": ["Rivals 2 character matchup guide"] }
+  ]
+}

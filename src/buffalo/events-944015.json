@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1690432,
+    "name": "Tekken 8  Double Elimination",
+    "slug": "tournament/buffalo-weekly-08-22-2026/event/tekken-8-double-elimination",
+    "numEntrants": 3,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  {
+    "id": 1690414,
+    "name": "Marvel Tokon Double Elimination",
+    "slug": "tournament/buffalo-weekly-08-22-2026/event/marvel-tokon-double-elimination",
+    "numEntrants": 9,
+    "videogame": {
+      "id": 107706,
+      "displayName": "Marvel Tokon: Fighting Souls"
+    }
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1711519,
+    "name": "Redemption Bracket",
+    "slug": "tournament/fall-semester-opener-smash-royale-46/event/redemption-bracket",
+    "numEntrants": 13,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1711518,
+    "name": "Ultimate Singles",
+    "slug": "tournament/fall-semester-opener-smash-royale-46/event/ultimate-singles",
+    "numEntrants": 45,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

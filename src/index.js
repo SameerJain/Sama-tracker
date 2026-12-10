@@ -6,6 +6,7 @@ import { failureMessage } from './commands/shared.js';
 import { seedFirstTO } from './commands/to.js';
 import { badToken, checkToken } from './startgg.js';
 import { missingThreadPermissions, startTracking, stopTracking, dropGuildChannel } from './tracker.js';
+import { handleMention } from './mentions.js';
 import { MESSAGE_TYPES, messageSettings } from './message-settings.js';
 import { setFallbackImage } from './embeds/index.js';
 import { warmFunPosts } from './fun/index.js';
@@ -68,8 +69,9 @@ const NOT_THERE = [RESTJSONErrorCodes.UnknownGuild, RESTJSONErrorCodes.UnknownCh
 // set here and not after login so it comes back after reconnects. nothing pings unless the message names who:
 // start.gg tags and tournament names are anyone's to pick, and one called @everyone would otherwise ping the
 // server from any reply that forgot its own allowedMentions. the posts that ping list their user or role ids
+// discord exposes content on direct bot mentions without the privileged message content intent.
 const client = new Client({
-  intents: [GatewayIntentBits.Guilds],
+  intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages],
   presence: { activities: [{ name: 'playing melee', type: ActivityType.Custom }] },
   allowedMentions: { parse: [] },
 });
@@ -223,6 +225,11 @@ if (isMultiGuild()) {
     console.log(`left ${guild.name ?? guild.id}, keeping its saved entry for a rejoin`);
   });
 }
+
+client.on(Events.MessageCreate, async (message) => {
+  // @ping the bot and the Smash helper answers as plain text, like /ask-me
+  await handleMention(message, client).catch((err) => console.error('mention failed:', err.message));
+});
 
 client.on(Events.InteractionCreate, async (interaction) => {
   // everything the bot does is about a server, and an answer outside one would be a DM to someone who may not

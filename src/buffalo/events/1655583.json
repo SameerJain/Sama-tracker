@@ -1,0 +1,1031 @@
+{
+  "tournament": {
+    "id": 926809,
+    "name": "Shut Up And Play! 4",
+    "slug": "tournament/shut-up-and-play-4",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 101,
+    "startAt": 1791039600,
+    "endAt": 1791081000,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1655583,
+    "name": "Avatar Legends",
+    "slug": "tournament/shut-up-and-play-4/event/avatar-legends",
+    "numEntrants": 18,
+    "videogame": {
+      "id": 114292,
+      "displayName": "Avatar Legends: The Fighting Game"
+    }
+  },
+  "entrants": [
+    {
+      "name": "BeamerBoy69",
+      "players": [
+        {
+          "id": 5282084,
+          "tag": "BeamerBoy69",
+          "slug": "user/605c457a"
+        }
+      ]
+    },
+    {
+      "name": "Ludi",
+      "players": [
+        {
+          "id": 405717,
+          "tag": "Ludi",
+          "slug": "user/3e284340"
+        }
+      ]
+    },
+    {
+      "name": "CLE | Kompetitor",
+      "players": [
+        {
+          "id": 228992,
+          "tag": "Kompetitor",
+          "slug": "user/62e667fe"
+        }
+      ]
+    },
+    {
+      "name": "Wis'adel's ATM | James Granblue",
+      "players": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue",
+          "slug": "user/aa0a2b57"
+        }
+      ]
+    },
+    {
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "name": "LetalisVenator",
+      "players": [
+        {
+          "id": 180191,
+          "tag": "LetalisVenator",
+          "slug": "user/f1ab4cdc"
+        }
+      ]
+    },
+    {
+      "name": "Conrab",
+      "players": [
+        {
+          "id": 2395527,
+          "tag": "Conrab",
+          "slug": "user/7c174e94"
+        }
+      ]
+    },
+    {
+      "name": "Commiku",
+      "players": [
+        {
+          "id": 1222598,
+          "tag": "Commiku",
+          "slug": "user/04198acf"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Rebrand",
+      "players": [
+        {
+          "id": 3850380,
+          "tag": "Rebrand",
+          "slug": "user/3f73b5f3"
+        }
+      ]
+    },
+    {
+      "name": "AFAS | Mordred",
+      "players": [
+        {
+          "id": 634892,
+          "tag": "Mordred",
+          "slug": "user/57f3bcef"
+        }
+      ]
+    },
+    {
+      "name": "Pineapples",
+      "players": [
+        {
+          "id": 965627,
+          "tag": "Pineapples",
+          "slug": "user/195815ce"
+        }
+      ]
+    },
+    {
+      "name": "GNC | kosmzone",
+      "players": [
+        {
+          "id": 3190816,
+          "tag": "kosmzone",
+          "slug": "user/f56e5aa9"
+        }
+      ]
+    },
+    {
+      "name": "UF | Greyheart",
+      "players": [
+        {
+          "id": 1283365,
+          "tag": "Greyheart",
+          "slug": "user/91041a2a"
+        }
+      ]
+    },
+    {
+      "name": "Brando",
+      "players": [
+        {
+          "id": 1336928,
+          "tag": "Brando",
+          "slug": "user/dacd10c0"
+        }
+      ]
+    },
+    {
+      "name": "AFAS | CodedPurple",
+      "players": [
+        {
+          "id": 3443483,
+          "tag": "CodedPurple",
+          "slug": "user/0c4d8ac2"
+        }
+      ]
+    },
+    {
+      "name": "InsomniacMorv",
+      "players": [
+        {
+          "id": 3494478,
+          "tag": "InsomniacMorv",
+          "slug": "user/b2c2ce35"
+        }
+      ]
+    },
+    {
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "name": "Knighter",
+      "players": [
+        {
+          "id": 4211294,
+          "tag": "Knighter",
+          "slug": "user/28aa0de7"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Pineapples",
+      "players": [
+        {
+          "id": 965627,
+          "tag": "Pineapples",
+          "slug": "user/195815ce"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Commiku",
+      "players": [
+        {
+          "id": 1222598,
+          "tag": "Commiku",
+          "slug": "user/04198acf"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "LetalisVenator",
+      "players": [
+        {
+          "id": 180191,
+          "tag": "LetalisVenator",
+          "slug": "user/f1ab4cdc"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "AFAS | Mordred",
+      "players": [
+        {
+          "id": 634892,
+          "tag": "Mordred",
+          "slug": "user/57f3bcef"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "UF | Greyheart",
+      "players": [
+        {
+          "id": 1283365,
+          "tag": "Greyheart",
+          "slug": "user/91041a2a"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Conrab",
+      "players": [
+        {
+          "id": 2395527,
+          "tag": "Conrab",
+          "slug": "user/7c174e94"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Knighter",
+      "players": [
+        {
+          "id": 4211294,
+          "tag": "Knighter",
+          "slug": "user/28aa0de7"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | Rebrand",
+      "players": [
+        {
+          "id": 3850380,
+          "tag": "Rebrand",
+          "slug": "user/3f73b5f3"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "CLE | Kompetitor",
+      "players": [
+        {
+          "id": 228992,
+          "tag": "Kompetitor",
+          "slug": "user/62e667fe"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "InsomniacMorv",
+      "players": [
+        {
+          "id": 3494478,
+          "tag": "InsomniacMorv",
+          "slug": "user/b2c2ce35"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Wis'adel's ATM | James Granblue",
+      "players": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue",
+          "slug": "user/aa0a2b57"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Ludi",
+      "players": [
+        {
+          "id": 405717,
+          "tag": "Ludi",
+          "slug": "user/3e284340"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "BeamerBoy69",
+      "players": [
+        {
+          "id": 5282084,
+          "tag": "BeamerBoy69",
+          "slug": "user/605c457a"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Brando",
+      "players": [
+        {
+          "id": 1336928,
+          "tag": "Brando",
+          "slug": "user/dacd10c0"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "GNC | kosmzone",
+      "players": [
+        {
+          "id": 3190816,
+          "tag": "kosmzone",
+          "slug": "user/f56e5aa9"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "AFAS | CodedPurple",
+      "players": [
+        {
+          "id": 3443483,
+          "tag": "CodedPurple",
+          "slug": "user/0c4d8ac2"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "108515637",
+      "wPlayers": [
+        {
+          "id": 965627,
+          "tag": "Pineapples"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1222598,
+          "tag": "Commiku"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108515644",
+      "wPlayers": [
+        {
+          "id": 1222598,
+          "tag": "Commiku"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 180191,
+          "tag": "LetalisVenator"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108515643",
+      "wPlayers": [
+        {
+          "id": 180191,
+          "tag": "LetalisVenator"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 634892,
+          "tag": "Mordred"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108515636",
+      "wPlayers": [
+        {
+          "id": 965627,
+          "tag": "Pineapples"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1222598,
+          "tag": "Commiku"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "108505505",
+      "wPlayers": [
+        {
+          "id": 180191,
+          "tag": "LetalisVenator"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2395527,
+          "tag": "Conrab"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108505503",
+      "wPlayers": [
+        {
+          "id": 2395527,
+          "tag": "Conrab"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4211294,
+          "tag": "Knighter"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108505506",
+      "wPlayers": [
+        {
+          "id": 634892,
+          "tag": "Mordred"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1283365,
+          "tag": "Greyheart"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108505504",
+      "wPlayers": [
+        {
+          "id": 634892,
+          "tag": "Mordred"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108505501",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3494478,
+          "tag": "InsomniacMorv"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108505500",
+      "wPlayers": [
+        {
+          "id": 2395527,
+          "tag": "Conrab"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3850380,
+          "tag": "Rebrand"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108505443",
+      "wPlayers": [
+        {
+          "id": 1222598,
+          "tag": "Commiku"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 180191,
+          "tag": "LetalisVenator"
+        }
+      ],
+      "wScore": 4,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108505442",
+      "wPlayers": [
+        {
+          "id": 965627,
+          "tag": "Pineapples"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1283365,
+          "tag": "Greyheart"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108505499",
+      "wPlayers": [
+        {
+          "id": 4211294,
+          "tag": "Knighter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 228992,
+          "tag": "Kompetitor"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "108505441",
+      "wPlayers": [
+        {
+          "id": 180191,
+          "tag": "LetalisVenator"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108505439",
+      "wPlayers": [
+        {
+          "id": 965627,
+          "tag": "Pineapples"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 228992,
+          "tag": "Kompetitor"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108505495",
+      "wPlayers": [
+        {
+          "id": 4211294,
+          "tag": "Knighter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1336928,
+          "tag": "Brando"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108505496",
+      "wPlayers": [
+        {
+          "id": 3850380,
+          "tag": "Rebrand"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108505438",
+      "wPlayers": [
+        {
+          "id": 1283365,
+          "tag": "Greyheart"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2395527,
+          "tag": "Conrab"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "108505502",
+      "wPlayers": [
+        {
+          "id": 634892,
+          "tag": "Mordred"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "108505440",
+      "wPlayers": [
+        {
+          "id": 1222598,
+          "tag": "Commiku"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 634892,
+          "tag": "Mordred"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108505487",
+      "wPlayers": [
+        {
+          "id": 4211294,
+          "tag": "Knighter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3190816,
+          "tag": "kosmzone"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108505497",
+      "wPlayers": [
+        {
+          "id": 3494478,
+          "tag": "InsomniacMorv"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5282084,
+          "tag": "BeamerBoy69"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108505435",
+      "wPlayers": [
+        {
+          "id": 634892,
+          "tag": "Mordred"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3850380,
+          "tag": "Rebrand"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108505491",
+      "wPlayers": [
+        {
+          "id": 3494478,
+          "tag": "InsomniacMorv"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3443483,
+          "tag": "CodedPurple"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "108505433",
+      "wPlayers": [
+        {
+          "id": 228992,
+          "tag": "Kompetitor"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3494478,
+          "tag": "InsomniacMorv"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108505436",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1336928,
+          "tag": "Brando"
+        }
+      ],
+      "wScore": 4,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108505437",
+      "wPlayers": [
+        {
+          "id": 180191,
+          "tag": "LetalisVenator"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4211294,
+          "tag": "Knighter"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108505498",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 405717,
+          "tag": "Ludi"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "108505430",
+      "wPlayers": [
+        {
+          "id": 2395527,
+          "tag": "Conrab"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 405717,
+          "tag": "Ludi"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "108505415",
+      "wPlayers": [
+        {
+          "id": 2395527,
+          "tag": "Conrab"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3190816,
+          "tag": "kosmzone"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108505434",
+      "wPlayers": [
+        {
+          "id": 1222598,
+          "tag": "Commiku"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108505432",
+      "wPlayers": [
+        {
+          "id": 965627,
+          "tag": "Pineapples"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5282084,
+          "tag": "BeamerBoy69"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108505431",
+      "wPlayers": [
+        {
+          "id": 1283365,
+          "tag": "Greyheart"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "108505423",
+      "wPlayers": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3443483,
+          "tag": "CodedPurple"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1796901649646,
+  "source": "start.gg"
+}

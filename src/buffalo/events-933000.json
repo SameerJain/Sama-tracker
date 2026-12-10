@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1667793,
+    "name": "MarioKart Wii - Free For All (Single Elimination)",
+    "slug": "tournament/orbular-s-roundular-bracket-series-3-o-r-b-s-3-fair-trade-games-2/event/mariokart-wii-free-for-all-single-elimination",
+    "numEntrants": 4,
+    "videogame": {
+      "id": 5757,
+      "displayName": "Mario Kart Wii"
+    }
+  },
+  {
+    "id": 1667803,
+    "name": "Sm4sh Singles",
+    "slug": "tournament/orbular-s-roundular-bracket-series-3-o-r-b-s-3-fair-trade-games-2/event/sm4sh-singles",
+    "numEntrants": 1,
+    "videogame": {
+      "id": 3,
+      "displayName": "Super Smash Bros. for Wii U"
+    }
+  },
+  {
+    "id": 1667790,
+    "name": "Melee Singles",
+    "slug": "tournament/orbular-s-roundular-bracket-series-3-o-r-b-s-3-fair-trade-games-2/event/melee-singles",
+    "numEntrants": 2,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  {
+    "id": 1667789,
+    "name": "P+ Singles",
+    "slug": "tournament/orbular-s-roundular-bracket-series-3-o-r-b-s-3-fair-trade-games-2/event/p-singles",
+    "numEntrants": 1,
+    "videogame": {
+      "id": 33602,
+      "displayName": "Project+"
+    }
+  },
+  {
+    "id": 1667807,
+    "name": "Smash Run (Free For All)",
+    "slug": "tournament/orbular-s-roundular-bracket-series-3-o-r-b-s-3-fair-trade-games-2/event/smash-run-free-for-all",
+    "numEntrants": 2,
+    "videogame": {
+      "id": 29,
+      "displayName": "Super Smash Bros. for 3DS"
+    }
+  }
+]

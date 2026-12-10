@@ -1,0 +1,27 @@
+{
+  "tournament": {
+    "id": 728980,
+    "name": "Monday Night Smashball 88 ft. Ult, Melee, SF6",
+    "slug": "tournament/monday-night-smashball-88-ft-ult-melee-sf6",
+    "startAt": 1731366000,
+    "city": "Buffalo",
+    "venueName": null,
+    "isOnline": false
+  },
+  "event": {
+    "id": 1255305,
+    "name": "Melee Singles",
+    "slug": "tournament/monday-night-smashball-88-ft-ult-melee-sf6/event/melee-singles",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [],
+  "standings": [],
+  "sets": [],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/monday-night-smashball"
+}

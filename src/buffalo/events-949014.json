@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1700808,
+    "name": "Garage gaming",
+    "slug": "tournament/games-in-the-garage-1/event/garage-gaming",
+    "numEntrants": 26,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

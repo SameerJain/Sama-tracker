@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1614301,
+    "name": "Redemption Bracket",
+    "slug": "tournament/farewell-mega-chad-smash-royale-45/event/redemption-bracket",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1614300,
+    "name": "Ultimate Singles",
+    "slug": "tournament/farewell-mega-chad-smash-royale-45/event/ultimate-singles",
+    "numEntrants": 30,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

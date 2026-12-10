@@ -1,0 +1,1328 @@
+{
+  "tournament": {
+    "id": 263294,
+    "name": "UB Smash Winter 2021 ONLINE #1",
+    "slug": "tournament/ub-smash-winter-2021-online-1",
+    "startAt": 1609977600,
+    "isOnline": false
+  },
+  "event": {
+    "id": 542281,
+    "name": "Ultimate Singles",
+    "slug": "tournament/ub-smash-winter-2021-online-1/event/ultimate-singles",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "SassyFlygon",
+      "players": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon",
+          "slug": "user/50cc0b3b"
+        }
+      ]
+    },
+    {
+      "name": "Crimson Jim",
+      "players": [
+        {
+          "id": 1102920,
+          "tag": "Crimson Jim",
+          "slug": "user/d96ddca5"
+        }
+      ]
+    },
+    {
+      "name": "Me1251",
+      "players": [
+        {
+          "id": 1023661,
+          "tag": "Me",
+          "slug": "user/e563db83"
+        }
+      ]
+    },
+    {
+      "name": "WaterproofTurtle",
+      "players": [
+        {
+          "id": 2152913,
+          "tag": "WaterproofTurtle",
+          "slug": "user/f5a0e06a"
+        }
+      ]
+    },
+    {
+      "name": "EnL | winters",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "winters",
+          "slug": "user/7564dbcc"
+        }
+      ]
+    },
+    {
+      "name": "Thr| | Twice",
+      "players": [
+        {
+          "id": 1805037,
+          "tag": "TWICE",
+          "slug": "user/72cdf9b0"
+        }
+      ]
+    },
+    {
+      "name": "Perella",
+      "players": [
+        {
+          "id": 2077947,
+          "tag": "Perella",
+          "slug": "user/7ccd6af9"
+        }
+      ]
+    },
+    {
+      "name": "CV | Milkman",
+      "players": [
+        {
+          "id": 1662675,
+          "tag": "Milkman44",
+          "slug": "user/41b38bc1"
+        }
+      ]
+    },
+    {
+      "name": "Teem Solo Cup | BonerMan69",
+      "players": [
+        {
+          "id": 1896587,
+          "tag": "Bm",
+          "slug": "user/86d096ad"
+        }
+      ]
+    },
+    {
+      "name": "Exo | funny",
+      "players": [
+        {
+          "id": 232362,
+          "tag": "funny",
+          "slug": "user/e9f9031b"
+        }
+      ]
+    },
+    {
+      "name": "Gravity",
+      "players": [
+        {
+          "id": 1523908,
+          "tag": "Gravity",
+          "slug": "user/2b48b5e3"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "SassyFlygon",
+      "players": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon",
+          "slug": "user/50cc0b3b"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Teem Solo Cup | BonerMan69",
+      "players": [
+        {
+          "id": 1896587,
+          "tag": "Bm",
+          "slug": "user/86d096ad"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Thr| | Twice",
+      "players": [
+        {
+          "id": 1805037,
+          "tag": "TWICE",
+          "slug": "user/72cdf9b0"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "EnL | winters",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "winters",
+          "slug": "user/7564dbcc"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Exo | funny",
+      "players": [
+        {
+          "id": 232362,
+          "tag": "funny",
+          "slug": "user/e9f9031b"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Me1251",
+      "players": [
+        {
+          "id": 1023661,
+          "tag": "Me",
+          "slug": "user/e563db83"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Crimson Jim",
+      "players": [
+        {
+          "id": 1102920,
+          "tag": "Crimson Jim",
+          "slug": "user/d96ddca5"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Perella",
+      "players": [
+        {
+          "id": 2077947,
+          "tag": "Perella",
+          "slug": "user/7ccd6af9"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "34435451",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1896587,
+          "tag": "Bm"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "34435482",
+      "wPlayers": [
+        {
+          "id": 1896587,
+          "tag": "Bm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1805037,
+          "tag": "TWICE"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "34435481",
+      "wPlayers": [
+        {
+          "id": 1805037,
+          "tag": "TWICE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 997342,
+          "tag": "winters"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "34435450",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1896587,
+          "tag": "Bm"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "34435480",
+      "wPlayers": [
+        {
+          "id": 1805037,
+          "tag": "TWICE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1023661,
+          "tag": "Me"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "34435479",
+      "wPlayers": [
+        {
+          "id": 997342,
+          "tag": "winters"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "34435449",
+      "wPlayers": [
+        {
+          "id": 1896587,
+          "tag": "Bm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1023661,
+          "tag": "Me"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "34435478",
+      "wPlayers": [
+        {
+          "id": 1805037,
+          "tag": "TWICE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2077947,
+          "tag": "Perella"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "34435448",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 997342,
+          "tag": "winters"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "34435477",
+      "wPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1102920,
+          "tag": "Crimson Jim"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "34435446",
+      "wPlayers": [
+        {
+          "id": 1896587,
+          "tag": "Bm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1102920,
+          "tag": "Crimson Jim"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "34435476",
+      "wPlayers": [
+        {
+          "id": 2077947,
+          "tag": "Perella"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2152913,
+          "tag": "WaterproofTurtle"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "34435475",
+      "wPlayers": [
+        {
+          "id": 1805037,
+          "tag": "TWICE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "34435473",
+      "wPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1662675,
+          "tag": "Milkman44"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "34435441",
+      "wPlayers": [
+        {
+          "id": 1896587,
+          "tag": "Bm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1805037,
+          "tag": "TWICE"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "34435444",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2077947,
+          "tag": "Perella"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "34435447",
+      "wPlayers": [
+        {
+          "id": 1023661,
+          "tag": "Me"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "34435445",
+      "wPlayers": [
+        {
+          "id": 997342,
+          "tag": "winters"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "34435437",
+      "wPlayers": [
+        {
+          "id": 2077947,
+          "tag": "Perella"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1662675,
+          "tag": "Milkman44"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "34435443",
+      "wPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2152913,
+          "tag": "WaterproofTurtle"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Ike",
+      "lChar": "Luigi",
+      "wEntrant": "6610761",
+      "lEntrant": "6588438",
+      "wPlayers": [
+        {
+          "id": 1896587,
+          "tag": "Bm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "setId": "34435451"
+    },
+    {
+      "wChar": "Luigi",
+      "lChar": "Ike",
+      "wEntrant": "6588438",
+      "lEntrant": "6610761",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1896587,
+          "tag": "Bm"
+        }
+      ],
+      "setId": "34435451"
+    },
+    {
+      "wChar": "Luigi",
+      "lChar": "Ike",
+      "wEntrant": "6588438",
+      "lEntrant": "6610761",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1896587,
+          "tag": "Bm"
+        }
+      ],
+      "setId": "34435451"
+    },
+    {
+      "wChar": "Ike",
+      "lChar": "Luigi",
+      "wEntrant": "6588438",
+      "lEntrant": "6610761",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1896587,
+          "tag": "Bm"
+        }
+      ],
+      "setId": "34435451"
+    },
+    {
+      "wChar": "Hero",
+      "lChar": "Samus",
+      "wEntrant": "6628702",
+      "lEntrant": "6610761",
+      "wPlayers": [
+        {
+          "id": 1805037,
+          "tag": "TWICE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1896587,
+          "tag": "Bm"
+        }
+      ],
+      "setId": "34435482"
+    },
+    {
+      "wChar": "Samus",
+      "lChar": "Hero",
+      "wEntrant": "6610761",
+      "lEntrant": "6628702",
+      "wPlayers": [
+        {
+          "id": 1896587,
+          "tag": "Bm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1805037,
+          "tag": "TWICE"
+        }
+      ],
+      "setId": "34435482"
+    },
+    {
+      "wChar": "Sonic",
+      "lChar": "Samus",
+      "wEntrant": "6628702",
+      "lEntrant": "6610761",
+      "wPlayers": [
+        {
+          "id": 1805037,
+          "tag": "TWICE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1896587,
+          "tag": "Bm"
+        }
+      ],
+      "setId": "34435482"
+    },
+    {
+      "wChar": "Ike",
+      "lChar": "Sonic",
+      "wEntrant": "6610761",
+      "lEntrant": "6628702",
+      "wPlayers": [
+        {
+          "id": 1896587,
+          "tag": "Bm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1805037,
+          "tag": "TWICE"
+        }
+      ],
+      "setId": "34435482"
+    },
+    {
+      "wChar": "Ike",
+      "lChar": "Sonic",
+      "wEntrant": "6610761",
+      "lEntrant": "6628702",
+      "wPlayers": [
+        {
+          "id": 1896587,
+          "tag": "Bm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1805037,
+          "tag": "TWICE"
+        }
+      ],
+      "setId": "34435482"
+    },
+    {
+      "wChar": "Sonic",
+      "lChar": "Banjo-Kazooie",
+      "wEntrant": "6628702",
+      "lEntrant": "6628808",
+      "wPlayers": [
+        {
+          "id": 1805037,
+          "tag": "TWICE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 997342,
+          "tag": "winters"
+        }
+      ],
+      "setId": "34435481"
+    },
+    {
+      "wChar": "Sonic",
+      "lChar": "Banjo-Kazooie",
+      "wEntrant": "6628702",
+      "lEntrant": "6628808",
+      "wPlayers": [
+        {
+          "id": 1805037,
+          "tag": "TWICE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 997342,
+          "tag": "winters"
+        }
+      ],
+      "setId": "34435481"
+    },
+    {
+      "wChar": "Ike",
+      "lChar": "Luigi",
+      "wEntrant": "6610761",
+      "lEntrant": "6588438",
+      "wPlayers": [
+        {
+          "id": 1896587,
+          "tag": "Bm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "setId": "34435450"
+    },
+    {
+      "wChar": "Luigi",
+      "lChar": "Ike",
+      "wEntrant": "6588438",
+      "lEntrant": "6610761",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1896587,
+          "tag": "Bm"
+        }
+      ],
+      "setId": "34435450"
+    },
+    {
+      "wChar": "Luigi",
+      "lChar": "Ike",
+      "wEntrant": "6588438",
+      "lEntrant": "6610761",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1896587,
+          "tag": "Bm"
+        }
+      ],
+      "setId": "34435450"
+    },
+    {
+      "wChar": "Luigi",
+      "lChar": "Ike",
+      "wEntrant": "6588438",
+      "lEntrant": "6610761",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1896587,
+          "tag": "Bm"
+        }
+      ],
+      "setId": "34435450"
+    },
+    {
+      "wChar": "Sonic",
+      "lChar": "Sheik",
+      "wEntrant": "6628702",
+      "lEntrant": "6590163",
+      "wPlayers": [
+        {
+          "id": 1805037,
+          "tag": "TWICE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1023661,
+          "tag": "Me"
+        }
+      ],
+      "setId": "34435480"
+    },
+    {
+      "wChar": "Sonic",
+      "lChar": "Sheik",
+      "wEntrant": "6628702",
+      "lEntrant": "6590163",
+      "wPlayers": [
+        {
+          "id": 1805037,
+          "tag": "TWICE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1023661,
+          "tag": "Me"
+        }
+      ],
+      "setId": "34435480"
+    },
+    {
+      "wChar": "Banjo-Kazooie",
+      "lChar": "Sephiroth",
+      "wEntrant": "6628808",
+      "lEntrant": "6589725",
+      "wPlayers": [
+        {
+          "id": 997342,
+          "tag": "winters"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "setId": "34435479"
+    },
+    {
+      "wChar": "Banjo-Kazooie",
+      "lChar": "Sephiroth",
+      "wEntrant": "6628808",
+      "lEntrant": "6589725",
+      "wPlayers": [
+        {
+          "id": 997342,
+          "tag": "winters"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "setId": "34435479"
+    },
+    {
+      "wChar": "King Dedede",
+      "lChar": "Sheik",
+      "wEntrant": "6610761",
+      "lEntrant": "6590163",
+      "wPlayers": [
+        {
+          "id": 1896587,
+          "tag": "Bm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1023661,
+          "tag": "Me"
+        }
+      ],
+      "setId": "34435449"
+    },
+    {
+      "wChar": "King Dedede",
+      "lChar": "Sheik",
+      "wEntrant": "6610761",
+      "lEntrant": "6590163",
+      "wPlayers": [
+        {
+          "id": 1896587,
+          "tag": "Bm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1023661,
+          "tag": "Me"
+        }
+      ],
+      "setId": "34435449"
+    },
+    {
+      "wChar": "Sonic",
+      "lChar": "Pikachu",
+      "wEntrant": "6628702",
+      "lEntrant": "6615700",
+      "wPlayers": [
+        {
+          "id": 1805037,
+          "tag": "TWICE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2077947,
+          "tag": "Perella"
+        }
+      ],
+      "setId": "34435478"
+    },
+    {
+      "wChar": "Sonic",
+      "lChar": "Pikachu",
+      "wEntrant": "6628702",
+      "lEntrant": "6615700",
+      "wPlayers": [
+        {
+          "id": 1805037,
+          "tag": "TWICE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2077947,
+          "tag": "Perella"
+        }
+      ],
+      "setId": "34435478"
+    },
+    {
+      "wChar": "Luigi",
+      "lChar": "Banjo-Kazooie",
+      "wEntrant": "6588438",
+      "lEntrant": "6628808",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 997342,
+          "tag": "winters"
+        }
+      ],
+      "setId": "34435448"
+    },
+    {
+      "wChar": "Luigi",
+      "lChar": "Snake",
+      "wEntrant": "6588438",
+      "lEntrant": "6628808",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 997342,
+          "tag": "winters"
+        }
+      ],
+      "setId": "34435448"
+    },
+    {
+      "wChar": "King Dedede",
+      "lChar": "Sephiroth",
+      "wEntrant": "6610761",
+      "lEntrant": "6586606",
+      "wPlayers": [
+        {
+          "id": 1896587,
+          "tag": "Bm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1102920,
+          "tag": "Crimson Jim"
+        }
+      ],
+      "setId": "34435446"
+    },
+    {
+      "wChar": "King Dedede",
+      "lChar": "Snake",
+      "wEntrant": "6610761",
+      "lEntrant": "6586606",
+      "wPlayers": [
+        {
+          "id": 1896587,
+          "tag": "Bm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1102920,
+          "tag": "Crimson Jim"
+        }
+      ],
+      "setId": "34435446"
+    },
+    {
+      "wChar": "Hero",
+      "lChar": "Ryu",
+      "wEntrant": "6628702",
+      "lEntrant": "6592029",
+      "wPlayers": [
+        {
+          "id": 1805037,
+          "tag": "TWICE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "setId": "34435475"
+    },
+    {
+      "wChar": "Hero",
+      "lChar": "Ken",
+      "wEntrant": "6628702",
+      "lEntrant": "6592029",
+      "wPlayers": [
+        {
+          "id": 1805037,
+          "tag": "TWICE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "setId": "34435475"
+    },
+    {
+      "wChar": "King Dedede",
+      "lChar": "Sonic",
+      "wEntrant": "6610761",
+      "lEntrant": "6628702",
+      "wPlayers": [
+        {
+          "id": 1896587,
+          "tag": "Bm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1805037,
+          "tag": "TWICE"
+        }
+      ],
+      "setId": "34435441"
+    },
+    {
+      "wChar": "Sonic",
+      "lChar": "King Dedede",
+      "wEntrant": "6628702",
+      "lEntrant": "6610761",
+      "wPlayers": [
+        {
+          "id": 1805037,
+          "tag": "TWICE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1896587,
+          "tag": "Bm"
+        }
+      ],
+      "setId": "34435441"
+    },
+    {
+      "wChar": "Ike",
+      "lChar": "Sonic",
+      "wEntrant": "6610761",
+      "lEntrant": "6628702",
+      "wPlayers": [
+        {
+          "id": 1896587,
+          "tag": "Bm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1805037,
+          "tag": "TWICE"
+        }
+      ],
+      "setId": "34435441"
+    },
+    {
+      "wChar": "Luigi",
+      "lChar": "Pikachu",
+      "wEntrant": "6588438",
+      "lEntrant": "6615700",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2077947,
+          "tag": "Perella"
+        }
+      ],
+      "setId": "34435444"
+    },
+    {
+      "wChar": "Luigi",
+      "lChar": "Pikachu",
+      "wEntrant": "6588438",
+      "lEntrant": "6615700",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "SassyFlygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2077947,
+          "tag": "Perella"
+        }
+      ],
+      "setId": "34435444"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Sephiroth",
+      "wEntrant": "6590163",
+      "lEntrant": "6589725",
+      "wPlayers": [
+        {
+          "id": 1023661,
+          "tag": "Me"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "setId": "34435447"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Incineroar",
+      "wEntrant": "6590163",
+      "lEntrant": "6589725",
+      "wPlayers": [
+        {
+          "id": 1023661,
+          "tag": "Me"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "setId": "34435447"
+    },
+    {
+      "wChar": "Snake",
+      "lChar": "Ryu",
+      "wEntrant": "6628808",
+      "lEntrant": "6592029",
+      "wPlayers": [
+        {
+          "id": 997342,
+          "tag": "winters"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "setId": "34435445"
+    },
+    {
+      "wChar": "Ryu",
+      "lChar": "Snake",
+      "wEntrant": "6592029",
+      "lEntrant": "6628808",
+      "wPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 997342,
+          "tag": "winters"
+        }
+      ],
+      "setId": "34435445"
+    },
+    {
+      "wChar": "Banjo-Kazooie",
+      "lChar": "Ryu",
+      "wEntrant": "6628808",
+      "lEntrant": "6592029",
+      "wPlayers": [
+        {
+          "id": 997342,
+          "tag": "winters"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "setId": "34435445"
+    }
+  ],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

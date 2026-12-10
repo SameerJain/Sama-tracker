@@ -1,0 +1,150 @@
+{
+  "tournament": {
+    "id": 198608,
+    "name": "UB Smash Ultimate Doubles Spring 2020 #1",
+    "slug": "tournament/ub-smash-ultimate-doubles-spring-2020-1",
+    "startAt": 1582158600,
+    "isOnline": false
+  },
+  "event": {
+    "id": 449772,
+    "name": "Ultimate Doubles",
+    "slug": "tournament/ub-smash-ultimate-doubles-spring-2020-1/event/ultimate-doubles",
+    "numEntrants": 23,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Soma / Kabayeezy",
+      "players": [
+        {
+          "id": 1256099,
+          "tag": "Kabayeezy",
+          "slug": "user/4dbdee61"
+        },
+        {
+          "id": 609079,
+          "tag": "punkstar",
+          "slug": "user/da9a4a21"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "SwimmingBird / Metro Shroomin'",
+      "players": [
+        {
+          "id": 211883,
+          "tag": "SwimmingBird",
+          "slug": "user/172dfd1f"
+        },
+        {
+          "id": 614023,
+          "tag": "Metro Shroomin'",
+          "slug": "user/19e81041"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Couch / bonejingles",
+      "players": [
+        {
+          "id": 1388058,
+          "tag": "Couch",
+          "slug": "user/972e38b5"
+        },
+        {
+          "id": 1355220,
+          "tag": "bonejingles",
+          "slug": "user/1905a94e"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Gravity / TP",
+      "players": [
+        {
+          "id": 1523908,
+          "tag": "Gravity",
+          "slug": "user/2b48b5e3"
+        },
+        {
+          "id": 1512891,
+          "tag": "TP",
+          "slug": "user/2b7ea748"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Phocus / Repose",
+      "players": [
+        {
+          "id": 1504003,
+          "tag": "Phocus",
+          "slug": "user/36dc8249"
+        },
+        {
+          "id": 489782,
+          "tag": "repose",
+          "slug": "user/6e27583a"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Plated / CPU",
+      "players": [
+        {
+          "id": 1671531,
+          "tag": "CPU"
+        },
+        {
+          "id": 1009048,
+          "tag": "Plated",
+          "slug": "user/bd1156ba"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Madditz / SaschaNova",
+      "players": [
+        {
+          "id": 1476467,
+          "tag": "Madditz"
+        },
+        {
+          "id": 1513480,
+          "tag": "SaschaNova",
+          "slug": "user/69ed40ac"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Thrash / Lucas",
+      "players": [
+        {
+          "id": 1671504,
+          "tag": "Lucas"
+        },
+        {
+          "id": 1671502,
+          "tag": "Thrash"
+        }
+      ]
+    }
+  ],
+  "sets": [],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

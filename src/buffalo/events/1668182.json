@@ -1,0 +1,1469 @@
+{
+  "tournament": {
+    "id": 933205,
+    "name": "F.O.U.R.B.S. #1 - Custom Moves Legal",
+    "slug": "tournament/f-o-u-r-b-s-1-custom-moves-legal",
+    "city": "Kenmore",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "",
+    "numAttendees": 19,
+    "startAt": 1789164000,
+    "endAt": 1789271700,
+    "isOnline": true,
+    "lat": 42.9613276,
+    "lng": -78.8694883,
+    "owner": {
+      "id": 2070166
+    },
+    "foundBy": "local organizer online",
+    "county": null
+  },
+  "event": {
+    "id": 1668182,
+    "name": "3DS Singles Custom Moves",
+    "slug": "tournament/f-o-u-r-b-s-1-custom-moves-legal/event/3ds-singles-custom-moves",
+    "numEntrants": 9,
+    "videogame": {
+      "id": 29,
+      "displayName": "Super Smash Bros. for 3DS"
+    }
+  },
+  "entrants": [
+    {
+      "name": "mba",
+      "players": [
+        {
+          "id": 4862634,
+          "tag": "mba",
+          "slug": "user/a8dbe4ab"
+        }
+      ]
+    },
+    {
+      "name": "pesos",
+      "players": [
+        {
+          "id": 5500943,
+          "tag": "pesos",
+          "slug": "user/1ea770ef"
+        }
+      ]
+    },
+    {
+      "name": "4VDR | Hamza",
+      "players": [
+        {
+          "id": 5198009,
+          "tag": "Hamza",
+          "slug": "user/f0f8031d"
+        }
+      ]
+    },
+    {
+      "name": "Botner | Bitner",
+      "players": [
+        {
+          "id": 4958510,
+          "tag": "Bitner",
+          "slug": "user/b121621c"
+        }
+      ]
+    },
+    {
+      "name": "Shing",
+      "players": [
+        {
+          "id": 158111,
+          "tag": "Shing",
+          "slug": "user/dcdb0ca9"
+        }
+      ]
+    },
+    {
+      "name": "Røbstar",
+      "players": [
+        {
+          "id": 5213270,
+          "tag": "Røbstar",
+          "slug": "user/1de99a66"
+        }
+      ]
+    },
+    {
+      "name": "Derwinning",
+      "players": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning",
+          "slug": "user/ba0e1e92"
+        }
+      ]
+    },
+    {
+      "name": "N3W | Soace700",
+      "players": [
+        {
+          "id": 2042843,
+          "tag": "Soace700",
+          "slug": "user/164814ed"
+        }
+      ]
+    },
+    {
+      "name": "TGC | TODDY",
+      "players": [
+        {
+          "id": 5096941,
+          "tag": "TODDYVN",
+          "slug": "user/6c1ac03a"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Shing",
+      "players": [
+        {
+          "id": 158111,
+          "tag": "Shing",
+          "slug": "user/dcdb0ca9"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "mba",
+      "players": [
+        {
+          "id": 4862634,
+          "tag": "mba",
+          "slug": "user/a8dbe4ab"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "N3W | Soace700",
+      "players": [
+        {
+          "id": 2042843,
+          "tag": "Soace700",
+          "slug": "user/164814ed"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "pesos",
+      "players": [
+        {
+          "id": 5500943,
+          "tag": "pesos",
+          "slug": "user/1ea770ef"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "4VDR | Hamza",
+      "players": [
+        {
+          "id": 5198009,
+          "tag": "Hamza",
+          "slug": "user/f0f8031d"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Derwinning",
+      "players": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning",
+          "slug": "user/ba0e1e92"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "TGC | TODDY",
+      "players": [
+        {
+          "id": 5096941,
+          "tag": "TODDYVN",
+          "slug": "user/6c1ac03a"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Røbstar",
+      "players": [
+        {
+          "id": 5213270,
+          "tag": "Røbstar",
+          "slug": "user/1de99a66"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Botner | Bitner",
+      "players": [
+        {
+          "id": 4958510,
+          "tag": "Bitner",
+          "slug": "user/b121621c"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "107680742",
+      "wPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "107680741",
+      "wPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "107680772",
+      "wPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2042843,
+          "tag": "Soace700"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "107680740",
+      "wPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "107680771",
+      "wPlayers": [
+        {
+          "id": 2042843,
+          "tag": "Soace700"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5500943,
+          "tag": "pesos"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "107680770",
+      "wPlayers": [
+        {
+          "id": 5500943,
+          "tag": "pesos"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107680769",
+      "wPlayers": [
+        {
+          "id": 2042843,
+          "tag": "Soace700"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5198009,
+          "tag": "Hamza"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "107680767",
+      "wPlayers": [
+        {
+          "id": 5198009,
+          "tag": "Hamza"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5213270,
+          "tag": "Røbstar"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "107680739",
+      "wPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "107680738",
+      "wPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2042843,
+          "tag": "Soace700"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107680768",
+      "wPlayers": [
+        {
+          "id": 5500943,
+          "tag": "pesos"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5096941,
+          "tag": "TODDYVN"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "107680763",
+      "wPlayers": [
+        {
+          "id": 5213270,
+          "tag": "Røbstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4958510,
+          "tag": "Bitner"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "107680737",
+      "wPlayers": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5213270,
+          "tag": "Røbstar"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "107680735",
+      "wPlayers": [
+        {
+          "id": 2042843,
+          "tag": "Soace700"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5096941,
+          "tag": "TODDYVN"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "107680734",
+      "wPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5500943,
+          "tag": "pesos"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107680736",
+      "wPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5198009,
+          "tag": "Hamza"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "107680727",
+      "wPlayers": [
+        {
+          "id": 5500943,
+          "tag": "pesos"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4958510,
+          "tag": "Bitner"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Diddy Kong",
+      "lChar": "Ganondorf",
+      "wEntrant": "24678044",
+      "lEntrant": "24660990",
+      "wPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "setId": "107680742"
+    },
+    {
+      "wChar": "Villager",
+      "lChar": "Ganondorf",
+      "wEntrant": "24660990",
+      "lEntrant": "24678044",
+      "wPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "setId": "107680742"
+    },
+    {
+      "wChar": "Diddy Kong",
+      "lChar": "Falco",
+      "wEntrant": "24678044",
+      "lEntrant": "24660990",
+      "wPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "setId": "107680742"
+    },
+    {
+      "wChar": "Falco",
+      "lChar": "Dr. Mario",
+      "wEntrant": "24660990",
+      "lEntrant": "24678044",
+      "wPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "setId": "107680742"
+    },
+    {
+      "wChar": "Sonic",
+      "lChar": "Diddy Kong",
+      "wEntrant": "24660990",
+      "lEntrant": "24678044",
+      "wPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "setId": "107680742"
+    },
+    {
+      "wChar": "Dr. Mario",
+      "lChar": "Link",
+      "wEntrant": "24678044",
+      "lEntrant": "24660990",
+      "wPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "setId": "107680741"
+    },
+    {
+      "wChar": "Dr. Mario",
+      "lChar": "Luigi",
+      "wEntrant": "24678044",
+      "lEntrant": "24660990",
+      "wPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "setId": "107680741"
+    },
+    {
+      "wChar": "Lucario",
+      "lChar": "Dr. Mario",
+      "wEntrant": "24660990",
+      "lEntrant": "24678044",
+      "wPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "setId": "107680741"
+    },
+    {
+      "wChar": "Luigi",
+      "lChar": "Dr. Mario",
+      "wEntrant": "24660990",
+      "lEntrant": "24678044",
+      "wPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "setId": "107680741"
+    },
+    {
+      "wChar": "R.O.B.",
+      "lChar": "Ganondorf",
+      "wEntrant": "24678044",
+      "lEntrant": "24660990",
+      "wPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "setId": "107680741"
+    },
+    {
+      "wChar": "Charizard",
+      "lChar": "Ganondorf",
+      "wEntrant": "24469028",
+      "lEntrant": "24678044",
+      "wPlayers": [
+        {
+          "id": 2042843,
+          "tag": "Soace700"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "setId": "107680772"
+    },
+    {
+      "wChar": "Ganondorf",
+      "lChar": "Ganondorf",
+      "wEntrant": "24678044",
+      "lEntrant": "24469028",
+      "wPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2042843,
+          "tag": "Soace700"
+        }
+      ],
+      "setId": "107680772"
+    },
+    {
+      "wChar": "Ganondorf",
+      "lChar": "Kirby",
+      "wEntrant": "24678044",
+      "lEntrant": "24469028",
+      "wPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2042843,
+          "tag": "Soace700"
+        }
+      ],
+      "setId": "107680772"
+    },
+    {
+      "wChar": "Palutena",
+      "lChar": "Ganondorf",
+      "wEntrant": "24469028",
+      "lEntrant": "24678044",
+      "wPlayers": [
+        {
+          "id": 2042843,
+          "tag": "Soace700"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "setId": "107680772"
+    },
+    {
+      "wChar": "Ganondorf",
+      "lChar": "Palutena",
+      "wEntrant": "24678044",
+      "lEntrant": "24469028",
+      "wPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2042843,
+          "tag": "Soace700"
+        }
+      ],
+      "setId": "107680772"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Dr. Mario",
+      "wEntrant": "24660990",
+      "lEntrant": "24678044",
+      "wPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "setId": "107680740"
+    },
+    {
+      "wChar": "Marth",
+      "lChar": "Dr. Mario",
+      "wEntrant": "24660990",
+      "lEntrant": "24678044",
+      "wPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "setId": "107680740"
+    },
+    {
+      "wChar": "Dr. Mario",
+      "lChar": "Lucina",
+      "wEntrant": "24678044",
+      "lEntrant": "24660990",
+      "wPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "setId": "107680740"
+    },
+    {
+      "wChar": "Lucina",
+      "lChar": "Dr. Mario",
+      "wEntrant": "24660990",
+      "lEntrant": "24678044",
+      "wPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "setId": "107680740"
+    },
+    {
+      "wChar": "Palutena",
+      "lChar": "Ganondorf",
+      "wEntrant": "24469028",
+      "lEntrant": "24675738",
+      "wPlayers": [
+        {
+          "id": 2042843,
+          "tag": "Soace700"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5500943,
+          "tag": "pesos"
+        }
+      ],
+      "setId": "107680771"
+    },
+    {
+      "wChar": "Palutena",
+      "lChar": "Ganondorf",
+      "wEntrant": "24469028",
+      "lEntrant": "24675738",
+      "wPlayers": [
+        {
+          "id": 2042843,
+          "tag": "Soace700"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5500943,
+          "tag": "pesos"
+        }
+      ],
+      "setId": "107680771"
+    },
+    {
+      "wChar": "Ganondorf",
+      "lChar": "Palutena",
+      "wEntrant": "24675738",
+      "lEntrant": "24469028",
+      "wPlayers": [
+        {
+          "id": 5500943,
+          "tag": "pesos"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2042843,
+          "tag": "Soace700"
+        }
+      ],
+      "setId": "107680771"
+    },
+    {
+      "wChar": "Palutena",
+      "lChar": "Ganondorf",
+      "wEntrant": "24469028",
+      "lEntrant": "24675738",
+      "wPlayers": [
+        {
+          "id": 2042843,
+          "tag": "Soace700"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5500943,
+          "tag": "pesos"
+        }
+      ],
+      "setId": "107680771"
+    },
+    {
+      "wChar": "Ganondorf",
+      "lChar": "King Dedede",
+      "wEntrant": "24675738",
+      "lEntrant": "24480858",
+      "wPlayers": [
+        {
+          "id": 5500943,
+          "tag": "pesos"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning"
+        }
+      ],
+      "setId": "107680770"
+    },
+    {
+      "wChar": "Ganondorf",
+      "lChar": "Ike",
+      "wEntrant": "24675738",
+      "lEntrant": "24480858",
+      "wPlayers": [
+        {
+          "id": 5500943,
+          "tag": "pesos"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning"
+        }
+      ],
+      "setId": "107680770"
+    },
+    {
+      "wChar": "Ganondorf",
+      "lChar": "Bowser Jr.",
+      "wEntrant": "24675738",
+      "lEntrant": "24480858",
+      "wPlayers": [
+        {
+          "id": 5500943,
+          "tag": "pesos"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning"
+        }
+      ],
+      "setId": "107680770"
+    },
+    {
+      "wChar": "Dr. Mario",
+      "lChar": "Mario",
+      "wEntrant": "24674644",
+      "lEntrant": "24623972",
+      "wPlayers": [
+        {
+          "id": 5198009,
+          "tag": "Hamza"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5213270,
+          "tag": "Røbstar"
+        }
+      ],
+      "setId": "107680767"
+    },
+    {
+      "wChar": "Dr. Mario",
+      "lChar": "Mario",
+      "wEntrant": "24674644",
+      "lEntrant": "24623972",
+      "wPlayers": [
+        {
+          "id": 5198009,
+          "tag": "Hamza"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5213270,
+          "tag": "Røbstar"
+        }
+      ],
+      "setId": "107680767"
+    },
+    {
+      "wChar": "Mario",
+      "lChar": "Dr. Mario",
+      "wEntrant": "24623972",
+      "lEntrant": "24674644",
+      "wPlayers": [
+        {
+          "id": 5213270,
+          "tag": "Røbstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5198009,
+          "tag": "Hamza"
+        }
+      ],
+      "setId": "107680767"
+    },
+    {
+      "wChar": "Mario",
+      "lChar": "Dr. Mario",
+      "wEntrant": "24623972",
+      "lEntrant": "24674644",
+      "wPlayers": [
+        {
+          "id": 5213270,
+          "tag": "Røbstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5198009,
+          "tag": "Hamza"
+        }
+      ],
+      "setId": "107680767"
+    },
+    {
+      "wChar": "Samus",
+      "lChar": "Mario",
+      "wEntrant": "24674644",
+      "lEntrant": "24623972",
+      "wPlayers": [
+        {
+          "id": 5198009,
+          "tag": "Hamza"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5213270,
+          "tag": "Røbstar"
+        }
+      ],
+      "setId": "107680767"
+    },
+    {
+      "wChar": "Ike",
+      "lChar": "Palutena",
+      "wEntrant": "24480858",
+      "lEntrant": "24660990",
+      "wPlayers": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "setId": "107680739"
+    },
+    {
+      "wChar": "Palutena",
+      "lChar": "Ike",
+      "wEntrant": "24660990",
+      "lEntrant": "24480858",
+      "wPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning"
+        }
+      ],
+      "setId": "107680739"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Dr. Mario",
+      "wEntrant": "24660990",
+      "lEntrant": "24480858",
+      "wPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning"
+        }
+      ],
+      "setId": "107680739"
+    },
+    {
+      "wChar": "Samus",
+      "lChar": "King Dedede",
+      "wEntrant": "24660990",
+      "lEntrant": "24480858",
+      "wPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning"
+        }
+      ],
+      "setId": "107680739"
+    },
+    {
+      "wChar": "Dr. Mario",
+      "lChar": "Palutena",
+      "wEntrant": "24678044",
+      "lEntrant": "24469028",
+      "wPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2042843,
+          "tag": "Soace700"
+        }
+      ],
+      "setId": "107680738"
+    },
+    {
+      "wChar": "Dr. Mario",
+      "lChar": "Palutena",
+      "wEntrant": "24678044",
+      "lEntrant": "24469028",
+      "wPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2042843,
+          "tag": "Soace700"
+        }
+      ],
+      "setId": "107680738"
+    },
+    {
+      "wChar": "Dr. Mario",
+      "lChar": "Palutena",
+      "wEntrant": "24678044",
+      "lEntrant": "24469028",
+      "wPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2042843,
+          "tag": "Soace700"
+        }
+      ],
+      "setId": "107680738"
+    },
+    {
+      "wChar": "King Dedede",
+      "lChar": "Mario",
+      "wEntrant": "24480858",
+      "lEntrant": "24623972",
+      "wPlayers": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5213270,
+          "tag": "Røbstar"
+        }
+      ],
+      "setId": "107680737"
+    },
+    {
+      "wChar": "King Dedede",
+      "lChar": "Mario",
+      "wEntrant": "24480858",
+      "lEntrant": "24623972",
+      "wPlayers": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5213270,
+          "tag": "Røbstar"
+        }
+      ],
+      "setId": "107680737"
+    },
+    {
+      "wChar": "Mario",
+      "lChar": "King Dedede",
+      "wEntrant": "24623972",
+      "lEntrant": "24480858",
+      "wPlayers": [
+        {
+          "id": 5213270,
+          "tag": "Røbstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning"
+        }
+      ],
+      "setId": "107680737"
+    },
+    {
+      "wChar": "Dr. Mario",
+      "lChar": "Mario",
+      "wEntrant": "24480858",
+      "lEntrant": "24623972",
+      "wPlayers": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5213270,
+          "tag": "Røbstar"
+        }
+      ],
+      "setId": "107680737"
+    },
+    {
+      "wChar": "Dr. Mario",
+      "lChar": "Captain Falcon",
+      "wEntrant": "24678044",
+      "lEntrant": "24675738",
+      "wPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5500943,
+          "tag": "pesos"
+        }
+      ],
+      "setId": "107680734"
+    },
+    {
+      "wChar": "Dr. Mario",
+      "lChar": "Captain Falcon",
+      "wEntrant": "24678044",
+      "lEntrant": "24675738",
+      "wPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5500943,
+          "tag": "pesos"
+        }
+      ],
+      "setId": "107680734"
+    },
+    {
+      "wChar": "Dr. Mario",
+      "lChar": "Captain Falcon",
+      "wEntrant": "24678044",
+      "lEntrant": "24675738",
+      "wPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5500943,
+          "tag": "pesos"
+        }
+      ],
+      "setId": "107680734"
+    },
+    {
+      "wChar": "Dr. Mario",
+      "lChar": "Pikachu",
+      "wEntrant": "24674644",
+      "lEntrant": "24660990",
+      "wPlayers": [
+        {
+          "id": 5198009,
+          "tag": "Hamza"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "setId": "107680736"
+    },
+    {
+      "wChar": "Dr. Mario",
+      "lChar": "Dr. Mario",
+      "wEntrant": "24660990",
+      "lEntrant": "24674644",
+      "wPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5198009,
+          "tag": "Hamza"
+        }
+      ],
+      "setId": "107680736"
+    },
+    {
+      "wChar": "Charizard",
+      "lChar": "Samus",
+      "wEntrant": "24660990",
+      "lEntrant": "24674644",
+      "wPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5198009,
+          "tag": "Hamza"
+        }
+      ],
+      "setId": "107680736"
+    },
+    {
+      "wChar": "Little Mac",
+      "lChar": "Samus",
+      "wEntrant": "24660990",
+      "lEntrant": "24674644",
+      "wPlayers": [
+        {
+          "id": 158111,
+          "tag": "Shing"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5198009,
+          "tag": "Hamza"
+        }
+      ],
+      "setId": "107680736"
+    }
+  ],
+  "complete": true,
+  "fetchedAt": 1796900650787,
+  "source": "start.gg"
+}

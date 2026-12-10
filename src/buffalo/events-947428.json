@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1697568,
+    "name": "Avatar Legends: The Fighting Game Double Elimination",
+    "slug": "tournament/buffalo-monthly-09-12-26/event/avatar-legends-the-fighting-game-double-elimination",
+    "numEntrants": 2,
+    "videogame": {
+      "id": 114292,
+      "displayName": "Avatar Legends: The Fighting Game"
+    }
+  },
+  {
+    "id": 1697567,
+    "name": "Marvel Tokon Double Elimination",
+    "slug": "tournament/buffalo-monthly-09-12-26/event/marvel-tokon-double-elimination",
+    "numEntrants": 7,
+    "videogame": {
+      "id": 107706,
+      "displayName": "Marvel Tokon: Fighting Souls"
+    }
+  },
+  {
+    "id": 1708995,
+    "name": "Tekken 8",
+    "slug": "tournament/buffalo-monthly-09-12-26/event/tekken-8",
+    "numEntrants": 6,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  {
+    "id": 1697602,
+    "name": "BlazBlue: Central Fiction Double Elimination",
+    "slug": "tournament/buffalo-monthly-09-12-26/event/blazblue-central-fiction-double-elimination",
+    "numEntrants": 4,
+    "videogame": {
+      "id": 37,
+      "displayName": "BlazBlue: Central Fiction"
+    }
+  }
+]

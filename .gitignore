@@ -17,3 +17,8 @@ series/refresh.lock
 
 # graphify's local graph of the code
 graphify-out/
+
+# earlier discovery scratch data; the checked public archive lives in src/buffalo/.
+research_notes/buffalo-716/
+series/buffalo-716-pull.log
+src/buffalo/collection.lock

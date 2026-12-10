@@ -1,0 +1,46 @@
+{
+  "tournament": {
+    "id": 647216,
+    "name": "UB Playing Melee #19",
+    "slug": "tournament/ub-playing-melee-19",
+    "startAt": 1710370800,
+    "isOnline": false
+  },
+  "event": {
+    "id": 1095674,
+    "name": "Melee Singles + Extra Stage",
+    "slug": "tournament/ub-playing-melee-19/event/melee-singles-extra-stage",
+    "numEntrants": 2,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "BBW | Broot",
+      "players": [
+        {
+          "id": 2621867,
+          "tag": "Broot",
+          "slug": "user/9d13a542"
+        }
+      ]
+    },
+    {
+      "name": "Logarithm",
+      "players": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm",
+          "slug": "user/ce80402a"
+        }
+      ]
+    }
+  ],
+  "standings": [],
+  "sets": [],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

@@ -1,0 +1,1488 @@
+{
+  "tournament": {
+    "id": 941258,
+    "name": "DayBreak Z #1",
+    "slug": "tournament/daybreak-z-1",
+    "city": "Fredonia",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "119 Cushing St, Fredonia, NY 14063, USA",
+    "numAttendees": 14,
+    "startAt": 1789920000,
+    "endAt": 1789945200,
+    "isOnline": false,
+    "lat": 42.4387872,
+    "lng": -79.3220746,
+    "owner": {
+      "id": 1493392
+    },
+    "county": "Chautauqua"
+  },
+  "event": {
+    "id": 1684711,
+    "name": "Ultimate Singles",
+    "slug": "tournament/daybreak-z-1/event/ultimate-singles",
+    "numEntrants": 14,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Plush-Shark1824",
+      "players": [
+        {
+          "id": 5588138,
+          "tag": "Plush-Shark1824",
+          "slug": "user/2a4e39ab"
+        }
+      ]
+    },
+    {
+      "name": "midnightsnk7036",
+      "players": [
+        {
+          "id": 5583001,
+          "tag": "midnightsnk7036",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Fal | Eliminate",
+      "players": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate",
+          "slug": "user/c6819c61"
+        }
+      ]
+    },
+    {
+      "name": "Lilstinker12",
+      "players": [
+        {
+          "id": 5582966,
+          "tag": "Lilstinker12",
+          "slug": "user/e92f4892"
+        }
+      ]
+    },
+    {
+      "name": "Mistyc",
+      "players": [
+        {
+          "id": 5553682,
+          "tag": "Mistyc",
+          "slug": "user/6706ece3"
+        }
+      ]
+    },
+    {
+      "name": "Antslayer01",
+      "players": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01",
+          "slug": "user/0135683f"
+        }
+      ]
+    },
+    {
+      "name": "Rockstar",
+      "players": [
+        {
+          "id": 2042112,
+          "tag": "Rockstar",
+          "slug": "user/a4ca8bb2"
+        }
+      ]
+    },
+    {
+      "name": "BORP!",
+      "players": [
+        {
+          "id": 3379702,
+          "tag": "BORP!",
+          "slug": "user/668e9bb3"
+        }
+      ]
+    },
+    {
+      "name": "XFACTOR | Acererak0912",
+      "players": [
+        {
+          "id": 4505064,
+          "tag": "Acererak0912",
+          "slug": "user/aa7af094"
+        }
+      ]
+    },
+    {
+      "name": "Uhh | Boo",
+      "players": [
+        {
+          "id": 3997759,
+          "tag": "Boo",
+          "slug": "user/62f49491"
+        }
+      ]
+    },
+    {
+      "name": "AcriaTheWitch",
+      "players": [
+        {
+          "id": 5576068,
+          "tag": "AcriaTheWitch",
+          "slug": "user/f9e89a77"
+        }
+      ]
+    },
+    {
+      "name": "SCCS | Equal",
+      "players": [
+        {
+          "id": 3654410,
+          "tag": "Equal",
+          "slug": "user/a008bf79"
+        }
+      ]
+    },
+    {
+      "name": ":3 | Shiftythecat",
+      "players": [
+        {
+          "id": 4136625,
+          "tag": "Shiftythecat",
+          "slug": "user/65faddb2"
+        }
+      ]
+    },
+    {
+      "name": "SCCS | Liam1283",
+      "players": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283",
+          "slug": "user/ab92e39c"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Rockstar",
+      "players": [
+        {
+          "id": 2042112,
+          "tag": "Rockstar",
+          "slug": "user/a4ca8bb2"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Fal | Eliminate",
+      "players": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate",
+          "slug": "user/c6819c61"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Mistyc",
+      "players": [
+        {
+          "id": 5553682,
+          "tag": "Mistyc",
+          "slug": "user/6706ece3"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Antslayer01",
+      "players": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01",
+          "slug": "user/0135683f"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "BORP!",
+      "players": [
+        {
+          "id": 3379702,
+          "tag": "BORP!",
+          "slug": "user/668e9bb3"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "SCCS | Equal",
+      "players": [
+        {
+          "id": 3654410,
+          "tag": "Equal",
+          "slug": "user/a008bf79"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "midnightsnk7036",
+      "players": [
+        {
+          "id": 5583001,
+          "tag": "midnightsnk7036",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "SCCS | Liam1283",
+      "players": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283",
+          "slug": "user/ab92e39c"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Plush-Shark1824",
+      "players": [
+        {
+          "id": 5588138,
+          "tag": "Plush-Shark1824",
+          "slug": "user/2a4e39ab"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": ":3 | Shiftythecat",
+      "players": [
+        {
+          "id": 4136625,
+          "tag": "Shiftythecat",
+          "slug": "user/65faddb2"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Lilstinker12",
+      "players": [
+        {
+          "id": 5582966,
+          "tag": "Lilstinker12",
+          "slug": "user/e92f4892"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "AcriaTheWitch",
+      "players": [
+        {
+          "id": 5576068,
+          "tag": "AcriaTheWitch",
+          "slug": "user/f9e89a77"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "XFACTOR | Acererak0912",
+      "players": [
+        {
+          "id": 4505064,
+          "tag": "Acererak0912",
+          "slug": "user/aa7af094"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Uhh | Boo",
+      "players": [
+        {
+          "id": 3997759,
+          "tag": "Boo",
+          "slug": "user/62f49491"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "107994466",
+      "wPlayers": [
+        {
+          "id": 2042112,
+          "tag": "Rockstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "107994497",
+      "wPlayers": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5553682,
+          "tag": "Mistyc"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "107994496",
+      "wPlayers": [
+        {
+          "id": 5553682,
+          "tag": "Mistyc"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "107994494",
+      "wPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3654410,
+          "tag": "Equal"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "107994495",
+      "wPlayers": [
+        {
+          "id": 5553682,
+          "tag": "Mistyc"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3379702,
+          "tag": "BORP!"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "107994492",
+      "wPlayers": [
+        {
+          "id": 3654410,
+          "tag": "Equal"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "107994493",
+      "wPlayers": [
+        {
+          "id": 5553682,
+          "tag": "Mistyc"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5583001,
+          "tag": "midnightsnk7036"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "107994489",
+      "wPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5582966,
+          "tag": "Lilstinker12"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107994465",
+      "wPlayers": [
+        {
+          "id": 2042112,
+          "tag": "Rockstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107994490",
+      "wPlayers": [
+        {
+          "id": 5553682,
+          "tag": "Mistyc"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4136625,
+          "tag": "Shiftythecat"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107994485",
+      "wPlayers": [
+        {
+          "id": 5582966,
+          "tag": "Lilstinker12"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4505064,
+          "tag": "Acererak0912"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "107994464",
+      "wPlayers": [
+        {
+          "id": 2042112,
+          "tag": "Rockstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3379702,
+          "tag": "BORP!"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "107994463",
+      "wPlayers": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107994491",
+      "wPlayers": [
+        {
+          "id": 5583001,
+          "tag": "midnightsnk7036"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5576068,
+          "tag": "AcriaTheWitch"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107994488",
+      "wPlayers": [
+        {
+          "id": 3654410,
+          "tag": "Equal"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5588138,
+          "tag": "Plush-Shark1824"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107994461",
+      "wPlayers": [
+        {
+          "id": 3379702,
+          "tag": "BORP!"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "107994460",
+      "wPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5553682,
+          "tag": "Mistyc"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "107994459",
+      "wPlayers": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5583001,
+          "tag": "midnightsnk7036"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107994462",
+      "wPlayers": [
+        {
+          "id": 2042112,
+          "tag": "Rockstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3654410,
+          "tag": "Equal"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107994487",
+      "wPlayers": [
+        {
+          "id": 5576068,
+          "tag": "AcriaTheWitch"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3997759,
+          "tag": "Boo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107994456",
+      "wPlayers": [
+        {
+          "id": 3379702,
+          "tag": "BORP!"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4136625,
+          "tag": "Shiftythecat"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107994453",
+      "wPlayers": [
+        {
+          "id": 5553682,
+          "tag": "Mistyc"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5582966,
+          "tag": "Lilstinker12"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107994452",
+      "wPlayers": [
+        {
+          "id": 5583001,
+          "tag": "midnightsnk7036"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5588138,
+          "tag": "Plush-Shark1824"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107994454",
+      "wPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4505064,
+          "tag": "Acererak0912"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107994457",
+      "wPlayers": [
+        {
+          "id": 2042112,
+          "tag": "Rockstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3997759,
+          "tag": "Boo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "107994458",
+      "wPlayers": [
+        {
+          "id": 3654410,
+          "tag": "Equal"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5576068,
+          "tag": "AcriaTheWitch"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Lucas",
+      "lChar": "Mega Man",
+      "wEntrant": "24726086",
+      "lEntrant": "24727796",
+      "wPlayers": [
+        {
+          "id": 5553682,
+          "tag": "Mistyc"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate"
+        }
+      ],
+      "setId": "107994497"
+    },
+    {
+      "wChar": "Lucas",
+      "lChar": "Mega Man",
+      "wEntrant": "24726086",
+      "lEntrant": "24727796",
+      "wPlayers": [
+        {
+          "id": 5553682,
+          "tag": "Mistyc"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate"
+        }
+      ],
+      "setId": "107994497"
+    },
+    {
+      "wChar": "Ice Climbers",
+      "lChar": "Lucas",
+      "wEntrant": "24727796",
+      "lEntrant": "24726086",
+      "wPlayers": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5553682,
+          "tag": "Mistyc"
+        }
+      ],
+      "setId": "107994497"
+    },
+    {
+      "wChar": "Ice Climbers",
+      "lChar": "Lucas",
+      "wEntrant": "24727796",
+      "lEntrant": "24726086",
+      "wPlayers": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5553682,
+          "tag": "Mistyc"
+        }
+      ],
+      "setId": "107994497"
+    },
+    {
+      "wChar": "Ice Climbers",
+      "lChar": "Lucas",
+      "wEntrant": "24727796",
+      "lEntrant": "24726086",
+      "wPlayers": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5553682,
+          "tag": "Mistyc"
+        }
+      ],
+      "setId": "107994497"
+    },
+    {
+      "wChar": "Simon Belmont",
+      "lChar": "King K. Rool",
+      "wEntrant": "24718618",
+      "lEntrant": "24615095",
+      "wPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3654410,
+          "tag": "Equal"
+        }
+      ],
+      "setId": "107994494"
+    },
+    {
+      "wChar": "Simon Belmont",
+      "lChar": "King K. Rool",
+      "wEntrant": "24718618",
+      "lEntrant": "24615095",
+      "wPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3654410,
+          "tag": "Equal"
+        }
+      ],
+      "setId": "107994494"
+    },
+    {
+      "wChar": "Sora",
+      "lChar": "Simon Belmont",
+      "wEntrant": "24615095",
+      "lEntrant": "24718618",
+      "wPlayers": [
+        {
+          "id": 3654410,
+          "tag": "Equal"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "setId": "107994494"
+    },
+    {
+      "wChar": "Simon Belmont",
+      "lChar": "Sora",
+      "wEntrant": "24718618",
+      "lEntrant": "24615095",
+      "wPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3654410,
+          "tag": "Equal"
+        }
+      ],
+      "setId": "107994494"
+    },
+    {
+      "wChar": "King K. Rool",
+      "lChar": "Bowser Jr.",
+      "wEntrant": "24615095",
+      "lEntrant": "24340979",
+      "wPlayers": [
+        {
+          "id": 3654410,
+          "tag": "Equal"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "setId": "107994492"
+    },
+    {
+      "wChar": "Bowser Jr.",
+      "lChar": "King K. Rool",
+      "wEntrant": "24340979",
+      "lEntrant": "24615095",
+      "wPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3654410,
+          "tag": "Equal"
+        }
+      ],
+      "setId": "107994492"
+    },
+    {
+      "wChar": "King K. Rool",
+      "lChar": "Bowser Jr.",
+      "wEntrant": "24615095",
+      "lEntrant": "24340979",
+      "wPlayers": [
+        {
+          "id": 3654410,
+          "tag": "Equal"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "setId": "107994492"
+    },
+    {
+      "wChar": "Bowser Jr.",
+      "lChar": "King K. Rool",
+      "wEntrant": "24340979",
+      "lEntrant": "24615095",
+      "wPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3654410,
+          "tag": "Equal"
+        }
+      ],
+      "setId": "107994492"
+    },
+    {
+      "wChar": "King K. Rool",
+      "lChar": "Bowser Jr.",
+      "wEntrant": "24615095",
+      "lEntrant": "24340979",
+      "wPlayers": [
+        {
+          "id": 3654410,
+          "tag": "Equal"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "setId": "107994492"
+    },
+    {
+      "wChar": "Fox",
+      "lChar": "Ice Climbers",
+      "wEntrant": "24697683",
+      "lEntrant": "24727796",
+      "wPlayers": [
+        {
+          "id": 2042112,
+          "tag": "Rockstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate"
+        }
+      ],
+      "setId": "107994465"
+    },
+    {
+      "wChar": "Fox",
+      "lChar": "Mega Man",
+      "wEntrant": "24697683",
+      "lEntrant": "24727796",
+      "wPlayers": [
+        {
+          "id": 2042112,
+          "tag": "Rockstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate"
+        }
+      ],
+      "setId": "107994465"
+    },
+    {
+      "wChar": "Fox",
+      "lChar": "Mega Man",
+      "wEntrant": "24697683",
+      "lEntrant": "24727796",
+      "wPlayers": [
+        {
+          "id": 2042112,
+          "tag": "Rockstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate"
+        }
+      ],
+      "setId": "107994465"
+    },
+    {
+      "wChar": "Mega Man",
+      "lChar": "Simon Belmont",
+      "wEntrant": "24727796",
+      "lEntrant": "24718618",
+      "wPlayers": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "setId": "107994463"
+    },
+    {
+      "wChar": "Mega Man",
+      "lChar": "Simon Belmont",
+      "wEntrant": "24727796",
+      "lEntrant": "24718618",
+      "wPlayers": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "setId": "107994463"
+    },
+    {
+      "wChar": "Mega Man",
+      "lChar": "Simon Belmont",
+      "wEntrant": "24727796",
+      "lEntrant": "24718618",
+      "wPlayers": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "setId": "107994463"
+    },
+    {
+      "wChar": "Simon Belmont",
+      "lChar": "Lucas",
+      "wEntrant": "24718618",
+      "lEntrant": "24726086",
+      "wPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5553682,
+          "tag": "Mistyc"
+        }
+      ],
+      "setId": "107994460"
+    },
+    {
+      "wChar": "Lucas",
+      "lChar": "Simon Belmont",
+      "wEntrant": "24726086",
+      "lEntrant": "24718618",
+      "wPlayers": [
+        {
+          "id": 5553682,
+          "tag": "Mistyc"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "setId": "107994460"
+    },
+    {
+      "wChar": "Simon Belmont",
+      "lChar": "Lucas",
+      "wEntrant": "24718618",
+      "lEntrant": "24726086",
+      "wPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5553682,
+          "tag": "Mistyc"
+        }
+      ],
+      "setId": "107994460"
+    },
+    {
+      "wChar": "Simon Belmont",
+      "lChar": "Lucas",
+      "wEntrant": "24718618",
+      "lEntrant": "24726086",
+      "wPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5553682,
+          "tag": "Mistyc"
+        }
+      ],
+      "setId": "107994460"
+    },
+    {
+      "wChar": "Mega Man",
+      "lChar": "Sephiroth",
+      "wEntrant": "24727796",
+      "lEntrant": "24727998",
+      "wPlayers": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5583001,
+          "tag": "midnightsnk7036"
+        }
+      ],
+      "setId": "107994459"
+    },
+    {
+      "wChar": "Mega Man",
+      "lChar": "Link",
+      "wEntrant": "24727796",
+      "lEntrant": "24727998",
+      "wPlayers": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5583001,
+          "tag": "midnightsnk7036"
+        }
+      ],
+      "setId": "107994459"
+    },
+    {
+      "wChar": "Ice Climbers",
+      "lChar": "Link",
+      "wEntrant": "24727796",
+      "lEntrant": "24727998",
+      "wPlayers": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5583001,
+          "tag": "midnightsnk7036"
+        }
+      ],
+      "setId": "107994459"
+    },
+    {
+      "wChar": "Fox",
+      "lChar": "Sora",
+      "wEntrant": "24697683",
+      "lEntrant": "24615095",
+      "wPlayers": [
+        {
+          "id": 2042112,
+          "tag": "Rockstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3654410,
+          "tag": "Equal"
+        }
+      ],
+      "setId": "107994462"
+    },
+    {
+      "wChar": "Falco",
+      "lChar": "Sora",
+      "wEntrant": "24697683",
+      "lEntrant": "24615095",
+      "wPlayers": [
+        {
+          "id": 2042112,
+          "tag": "Rockstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3654410,
+          "tag": "Equal"
+        }
+      ],
+      "setId": "107994462"
+    },
+    {
+      "wChar": "Falco",
+      "lChar": "Bowser",
+      "wEntrant": "24697683",
+      "lEntrant": "24615095",
+      "wPlayers": [
+        {
+          "id": 2042112,
+          "tag": "Rockstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3654410,
+          "tag": "Equal"
+        }
+      ],
+      "setId": "107994462"
+    },
+    {
+      "wChar": "Pyra & Mythra",
+      "lChar": "Falco",
+      "wEntrant": "24682649",
+      "lEntrant": "24683025",
+      "wPlayers": [
+        {
+          "id": 5576068,
+          "tag": "AcriaTheWitch"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3997759,
+          "tag": "Boo"
+        }
+      ],
+      "setId": "107994487"
+    },
+    {
+      "wChar": "Corrin",
+      "lChar": "Falco",
+      "wEntrant": "24682649",
+      "lEntrant": "24683025",
+      "wPlayers": [
+        {
+          "id": 5576068,
+          "tag": "AcriaTheWitch"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3997759,
+          "tag": "Boo"
+        }
+      ],
+      "setId": "107994487"
+    },
+    {
+      "wChar": "Pyra & Mythra",
+      "lChar": "Falco",
+      "wEntrant": "24682649",
+      "lEntrant": "24683025",
+      "wPlayers": [
+        {
+          "id": 5576068,
+          "tag": "AcriaTheWitch"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3997759,
+          "tag": "Boo"
+        }
+      ],
+      "setId": "107994487"
+    },
+    {
+      "wChar": "Simon Belmont",
+      "lChar": "Mii Brawler",
+      "wEntrant": "24718618",
+      "lEntrant": "24691058",
+      "wPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4505064,
+          "tag": "Acererak0912"
+        }
+      ],
+      "setId": "107994454"
+    },
+    {
+      "wChar": "Simon Belmont",
+      "lChar": "Mii Brawler",
+      "wEntrant": "24718618",
+      "lEntrant": "24691058",
+      "wPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4505064,
+          "tag": "Acererak0912"
+        }
+      ],
+      "setId": "107994454"
+    },
+    {
+      "wChar": "Simon Belmont",
+      "lChar": "Mii Brawler",
+      "wEntrant": "24718618",
+      "lEntrant": "24691058",
+      "wPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4505064,
+          "tag": "Acererak0912"
+        }
+      ],
+      "setId": "107994454"
+    }
+  ],
+  "complete": true,
+  "fetchedAt": 1796900650787,
+  "source": "start.gg"
+}

@@ -1,0 +1,25 @@
+{
+  "tournament": {
+    "id": 617045,
+    "name": "UB Smash Club - Anything Goes",
+    "slug": "tournament/ub-smash-club-anything-goes",
+    "startAt": 1701907200,
+    "isOnline": false
+  },
+  "event": {
+    "id": 1035934,
+    "name": "Anything Goes",
+    "slug": "tournament/ub-smash-club-anything-goes/event/anything-goes",
+    "numEntrants": 16,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [],
+  "standings": [],
+  "sets": [],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

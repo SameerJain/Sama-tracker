@@ -1,0 +1,1762 @@
+{
+  "tournament": {
+    "id": 266959,
+    "name": "UB Smash Winter 2021 ONLINE #3",
+    "slug": "tournament/ub-smash-winter-2021-online-3",
+    "startAt": 1611190800,
+    "isOnline": false
+  },
+  "event": {
+    "id": 547106,
+    "name": "Ultimate Singles",
+    "slug": "tournament/ub-smash-winter-2021-online-3/event/ultimate-singles",
+    "numEntrants": 13,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Me1251",
+      "players": [
+        {
+          "id": 1023661,
+          "tag": "Me",
+          "slug": "user/e563db83"
+        }
+      ]
+    },
+    {
+      "name": "flipflop",
+      "players": [
+        {
+          "id": 1393083,
+          "tag": "flipflop",
+          "slug": "user/280609a5"
+        }
+      ]
+    },
+    {
+      "name": "3H | AKFirez",
+      "players": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez",
+          "slug": "user/bdd6b8eb"
+        }
+      ]
+    },
+    {
+      "name": "Gravity",
+      "players": [
+        {
+          "id": 1523908,
+          "tag": "Gravity",
+          "slug": "user/2b48b5e3"
+        }
+      ]
+    },
+    {
+      "name": "TP",
+      "players": [
+        {
+          "id": 1512891,
+          "tag": "TP",
+          "slug": "user/2b7ea748"
+        }
+      ]
+    },
+    {
+      "name": "mario26 | mario26",
+      "players": [
+        {
+          "id": 2145245,
+          "tag": "SH-Derp",
+          "slug": "user/b77d152b"
+        }
+      ]
+    },
+    {
+      "name": "chubbyonfire",
+      "players": [
+        {
+          "id": 2024653,
+          "tag": "chubbyonfire",
+          "slug": "user/e47f7b7e"
+        }
+      ]
+    },
+    {
+      "name": "MarioGang | Mario78",
+      "players": [
+        {
+          "id": 1713557,
+          "tag": "BigglesLover4",
+          "slug": "user/4c00a905"
+        }
+      ]
+    },
+    {
+      "name": "MarioGang | mario35",
+      "players": [
+        {
+          "id": 1771928,
+          "tag": "DE7",
+          "slug": "user/407e779a"
+        }
+      ]
+    },
+    {
+      "name": "EnL | winters",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "winters",
+          "slug": "user/7564dbcc"
+        }
+      ]
+    },
+    {
+      "name": "Exo | funny",
+      "players": [
+        {
+          "id": 232362,
+          "tag": "funny",
+          "slug": "user/e9f9031b"
+        }
+      ]
+    },
+    {
+      "name": "Kasp3r",
+      "players": [
+        {
+          "id": 2133022,
+          "tag": "kas",
+          "slug": "user/615eb4e2"
+        }
+      ]
+    },
+    {
+      "name": "Jboss",
+      "players": [
+        {
+          "id": 490956,
+          "tag": "Jboss",
+          "slug": "user/605ea1fe"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "3H | AKFirez",
+      "players": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez",
+          "slug": "user/bdd6b8eb"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "flipflop",
+      "players": [
+        {
+          "id": 1393083,
+          "tag": "flipflop",
+          "slug": "user/280609a5"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Me1251",
+      "players": [
+        {
+          "id": 1023661,
+          "tag": "Me",
+          "slug": "user/e563db83"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "MarioGang | mario35",
+      "players": [
+        {
+          "id": 1771928,
+          "tag": "DE7",
+          "slug": "user/407e779a"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "TP",
+      "players": [
+        {
+          "id": 1512891,
+          "tag": "TP",
+          "slug": "user/2b7ea748"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Gravity",
+      "players": [
+        {
+          "id": 1523908,
+          "tag": "Gravity",
+          "slug": "user/2b48b5e3"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "EnL | winters",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "winters",
+          "slug": "user/7564dbcc"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "MarioGang | Mario78",
+      "players": [
+        {
+          "id": 1713557,
+          "tag": "BigglesLover4",
+          "slug": "user/4c00a905"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "34737176",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "34737207",
+      "wPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1023661,
+          "tag": "Me"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "34737206",
+      "wPlayers": [
+        {
+          "id": 1023661,
+          "tag": "Me"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1771928,
+          "tag": "DE7"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "34737204",
+      "wPlayers": [
+        {
+          "id": 1771928,
+          "tag": "DE7"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "34737175",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "34737202",
+      "wPlayers": [
+        {
+          "id": 1771928,
+          "tag": "DE7"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 997342,
+          "tag": "winters"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "34737173",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "34737205",
+      "wPlayers": [
+        {
+          "id": 1023661,
+          "tag": "Me"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "34737199",
+      "wPlayers": [
+        {
+          "id": 1771928,
+          "tag": "DE7"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2145245,
+          "tag": "SH-Derp"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "34737203",
+      "wPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1713557,
+          "tag": "BigglesLover4"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "34737174",
+      "wPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1023661,
+          "tag": "Me"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "34737200",
+      "wPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 490956,
+          "tag": "Jboss"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "34737201",
+      "wPlayers": [
+        {
+          "id": 1713557,
+          "tag": "BigglesLover4"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2133022,
+          "tag": "kas"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "34737170",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "34737171",
+      "wPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1771928,
+          "tag": "DE7"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "34737195",
+      "wPlayers": [
+        {
+          "id": 2145245,
+          "tag": "SH-Derp"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2024653,
+          "tag": "chubbyonfire"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "34737198",
+      "wPlayers": [
+        {
+          "id": 997342,
+          "tag": "winters"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "34737169",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2133022,
+          "tag": "kas"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "34737163",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2145245,
+          "tag": "SH-Derp"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "34737172",
+      "wPlayers": [
+        {
+          "id": 1023661,
+          "tag": "Me"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 997342,
+          "tag": "winters"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "34737162",
+      "wPlayers": [
+        {
+          "id": 2133022,
+          "tag": "kas"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "34737166",
+      "wPlayers": [
+        {
+          "id": 1771928,
+          "tag": "DE7"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 490956,
+          "tag": "Jboss"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "34737168",
+      "wPlayers": [
+        {
+          "id": 997342,
+          "tag": "winters"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1713557,
+          "tag": "BigglesLover4"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "34737164",
+      "wPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2024653,
+          "tag": "chubbyonfire"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Steve",
+      "lChar": "Ike",
+      "wEntrant": "6699019",
+      "lEntrant": "6702852",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "setId": "34737176"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Ike",
+      "wEntrant": "6699019",
+      "lEntrant": "6702852",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "setId": "34737176"
+    },
+    {
+      "wChar": "Shulk",
+      "lChar": "Bowser",
+      "wEntrant": "6699019",
+      "lEntrant": "6702852",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "setId": "34737176"
+    },
+    {
+      "wChar": "Bowser",
+      "lChar": "Sheik",
+      "wEntrant": "6702852",
+      "lEntrant": "6703422",
+      "wPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1023661,
+          "tag": "Me"
+        }
+      ],
+      "setId": "34737207"
+    },
+    {
+      "wChar": "Bowser",
+      "lChar": "Sheik",
+      "wEntrant": "6702852",
+      "lEntrant": "6703422",
+      "wPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1023661,
+          "tag": "Me"
+        }
+      ],
+      "setId": "34737207"
+    },
+    {
+      "wChar": "Bowser",
+      "lChar": "Sheik",
+      "wEntrant": "6702852",
+      "lEntrant": "6703422",
+      "wPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1023661,
+          "tag": "Me"
+        }
+      ],
+      "setId": "34737207"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Luigi",
+      "wEntrant": "6703422",
+      "lEntrant": "6704198",
+      "wPlayers": [
+        {
+          "id": 1023661,
+          "tag": "Me"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1771928,
+          "tag": "DE7"
+        }
+      ],
+      "setId": "34737206"
+    },
+    {
+      "wChar": "Ike",
+      "lChar": "Sheik",
+      "wEntrant": "6704198",
+      "lEntrant": "6703422",
+      "wPlayers": [
+        {
+          "id": 1771928,
+          "tag": "DE7"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1023661,
+          "tag": "Me"
+        }
+      ],
+      "setId": "34737206"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Ike",
+      "wEntrant": "6703422",
+      "lEntrant": "6704198",
+      "wPlayers": [
+        {
+          "id": 1023661,
+          "tag": "Me"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1771928,
+          "tag": "DE7"
+        }
+      ],
+      "setId": "34737206"
+    },
+    {
+      "wChar": "Luigi",
+      "lChar": "Wario",
+      "wEntrant": "6704198",
+      "lEntrant": "6701414",
+      "wPlayers": [
+        {
+          "id": 1771928,
+          "tag": "DE7"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "34737204"
+    },
+    {
+      "wChar": "Luigi",
+      "lChar": "Wario",
+      "wEntrant": "6704198",
+      "lEntrant": "6701414",
+      "wPlayers": [
+        {
+          "id": 1771928,
+          "tag": "DE7"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "34737204"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Bowser",
+      "wEntrant": "6699019",
+      "lEntrant": "6702852",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "setId": "34737175"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Bowser",
+      "wEntrant": "6699019",
+      "lEntrant": "6702852",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "setId": "34737175"
+    },
+    {
+      "wChar": "Ike",
+      "lChar": "Steve",
+      "wEntrant": "6702852",
+      "lEntrant": "6699019",
+      "wPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "setId": "34737175"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Ike",
+      "wEntrant": "6699019",
+      "lEntrant": "6702852",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "setId": "34737175"
+    },
+    {
+      "wChar": "Luigi",
+      "lChar": "Banjo-Kazooie",
+      "wEntrant": "6704198",
+      "lEntrant": "6704161",
+      "wPlayers": [
+        {
+          "id": 1771928,
+          "tag": "DE7"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 997342,
+          "tag": "winters"
+        }
+      ],
+      "setId": "34737202"
+    },
+    {
+      "wChar": "Luigi",
+      "lChar": "Snake",
+      "wEntrant": "6704198",
+      "lEntrant": "6704161",
+      "wPlayers": [
+        {
+          "id": 1771928,
+          "tag": "DE7"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 997342,
+          "tag": "winters"
+        }
+      ],
+      "setId": "34737202"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Wario",
+      "wEntrant": "6699019",
+      "lEntrant": "6701414",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "34737173"
+    },
+    {
+      "wChar": "Wario",
+      "lChar": "Steve",
+      "wEntrant": "6701414",
+      "lEntrant": "6699019",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "setId": "34737173"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Wario",
+      "wEntrant": "6699019",
+      "lEntrant": "6701414",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "34737173"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Ryu",
+      "wEntrant": "6703422",
+      "lEntrant": "6703891",
+      "wPlayers": [
+        {
+          "id": 1023661,
+          "tag": "Me"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "setId": "34737205"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Ken",
+      "wEntrant": "6703422",
+      "lEntrant": "6703891",
+      "wPlayers": [
+        {
+          "id": 1023661,
+          "tag": "Me"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "setId": "34737205"
+    },
+    {
+      "wChar": "Olimar",
+      "lChar": "Mario",
+      "wEntrant": "6704273",
+      "lEntrant": "6704198",
+      "wPlayers": [
+        {
+          "id": 2145245,
+          "tag": "SH-Derp"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1771928,
+          "tag": "DE7"
+        }
+      ],
+      "setId": "34737199"
+    },
+    {
+      "wChar": "Mario",
+      "lChar": "Olimar",
+      "wEntrant": "6704198",
+      "lEntrant": "6704273",
+      "wPlayers": [
+        {
+          "id": 1771928,
+          "tag": "DE7"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2145245,
+          "tag": "SH-Derp"
+        }
+      ],
+      "setId": "34737199"
+    },
+    {
+      "wChar": "Mario",
+      "lChar": "Olimar",
+      "wEntrant": "6704198",
+      "lEntrant": "6704273",
+      "wPlayers": [
+        {
+          "id": 1771928,
+          "tag": "DE7"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2145245,
+          "tag": "SH-Derp"
+        }
+      ],
+      "setId": "34737199"
+    },
+    {
+      "wChar": "Ken",
+      "lChar": "Dark Samus",
+      "wEntrant": "6703891",
+      "lEntrant": "6704200",
+      "wPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1713557,
+          "tag": "BigglesLover4"
+        }
+      ],
+      "setId": "34737203"
+    },
+    {
+      "wChar": "Ken",
+      "lChar": "Min Min",
+      "wEntrant": "6703891",
+      "lEntrant": "6704200",
+      "wPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1713557,
+          "tag": "BigglesLover4"
+        }
+      ],
+      "setId": "34737203"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Ganondorf",
+      "wEntrant": "6703422",
+      "lEntrant": "6702852",
+      "wPlayers": [
+        {
+          "id": 1023661,
+          "tag": "Me"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "setId": "34737174"
+    },
+    {
+      "wChar": "Bowser",
+      "lChar": "Sheik",
+      "wEntrant": "6702852",
+      "lEntrant": "6703422",
+      "wPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1023661,
+          "tag": "Me"
+        }
+      ],
+      "setId": "34737174"
+    },
+    {
+      "wChar": "Bowser",
+      "lChar": "Sheik",
+      "wEntrant": "6702852",
+      "lEntrant": "6703422",
+      "wPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1023661,
+          "tag": "Me"
+        }
+      ],
+      "setId": "34737174"
+    },
+    {
+      "wChar": "Ryu",
+      "lChar": "Mario",
+      "wEntrant": "6703891",
+      "lEntrant": "6688535",
+      "wPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 490956,
+          "tag": "Jboss"
+        }
+      ],
+      "setId": "34737200"
+    },
+    {
+      "wChar": "Ryu",
+      "lChar": "Mario",
+      "wEntrant": "6703891",
+      "lEntrant": "6688535",
+      "wPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 490956,
+          "tag": "Jboss"
+        }
+      ],
+      "setId": "34737200"
+    },
+    {
+      "wChar": "Dark Pit",
+      "lChar": "Pikachu",
+      "wEntrant": "6699689",
+      "lEntrant": "6704200",
+      "wPlayers": [
+        {
+          "id": 2133022,
+          "tag": "kas"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1713557,
+          "tag": "BigglesLover4"
+        }
+      ],
+      "setId": "34737201"
+    },
+    {
+      "wChar": "R.O.B.",
+      "lChar": "Dark Pit",
+      "wEntrant": "6704200",
+      "lEntrant": "6699689",
+      "wPlayers": [
+        {
+          "id": 1713557,
+          "tag": "BigglesLover4"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2133022,
+          "tag": "kas"
+        }
+      ],
+      "setId": "34737201"
+    },
+    {
+      "wChar": "R.O.B.",
+      "lChar": "Dark Pit",
+      "wEntrant": "6704200",
+      "lEntrant": "6699689",
+      "wPlayers": [
+        {
+          "id": 1713557,
+          "tag": "BigglesLover4"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2133022,
+          "tag": "kas"
+        }
+      ],
+      "setId": "34737201"
+    },
+    {
+      "wChar": "Wario",
+      "lChar": "Ryu",
+      "wEntrant": "6701414",
+      "lEntrant": "6703891",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "setId": "34737170"
+    },
+    {
+      "wChar": "Ryu",
+      "lChar": "Mario",
+      "wEntrant": "6703891",
+      "lEntrant": "6701414",
+      "wPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "34737170"
+    },
+    {
+      "wChar": "Wario",
+      "lChar": "Ryu",
+      "wEntrant": "6701414",
+      "lEntrant": "6703891",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1523908,
+          "tag": "Gravity"
+        }
+      ],
+      "setId": "34737170"
+    },
+    {
+      "wChar": "Bowser",
+      "lChar": "Luigi",
+      "wEntrant": "6702852",
+      "lEntrant": "6704198",
+      "wPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1771928,
+          "tag": "DE7"
+        }
+      ],
+      "setId": "34737171"
+    },
+    {
+      "wChar": "Samus",
+      "lChar": "Bowser",
+      "wEntrant": "6704198",
+      "lEntrant": "6702852",
+      "wPlayers": [
+        {
+          "id": 1771928,
+          "tag": "DE7"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "setId": "34737171"
+    },
+    {
+      "wChar": "Bowser",
+      "lChar": "Samus",
+      "wEntrant": "6702852",
+      "lEntrant": "6704198",
+      "wPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1771928,
+          "tag": "DE7"
+        }
+      ],
+      "setId": "34737171"
+    },
+    {
+      "wChar": "Snake",
+      "lChar": "Sephiroth",
+      "wEntrant": "6704161",
+      "lEntrant": "6701510",
+      "wPlayers": [
+        {
+          "id": 997342,
+          "tag": "winters"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "setId": "34737198"
+    },
+    {
+      "wChar": "Snake",
+      "lChar": "Lucina",
+      "wEntrant": "6704161",
+      "lEntrant": "6701510",
+      "wPlayers": [
+        {
+          "id": 997342,
+          "tag": "winters"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "setId": "34737198"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Dark Pit",
+      "wEntrant": "6699019",
+      "lEntrant": "6699689",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2133022,
+          "tag": "kas"
+        }
+      ],
+      "setId": "34737169"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Dark Pit",
+      "wEntrant": "6699019",
+      "lEntrant": "6699689",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2133022,
+          "tag": "kas"
+        }
+      ],
+      "setId": "34737169"
+    },
+    {
+      "wChar": "Captain Falcon",
+      "lChar": "Olimar",
+      "wEntrant": "6701414",
+      "lEntrant": "6704273",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2145245,
+          "tag": "SH-Derp"
+        }
+      ],
+      "setId": "34737163"
+    },
+    {
+      "wChar": "Olimar",
+      "lChar": "Mario",
+      "wEntrant": "6704273",
+      "lEntrant": "6701414",
+      "wPlayers": [
+        {
+          "id": 2145245,
+          "tag": "SH-Derp"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "34737163"
+    },
+    {
+      "wChar": "Wario",
+      "lChar": "Olimar",
+      "wEntrant": "6701414",
+      "lEntrant": "6704273",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2145245,
+          "tag": "SH-Derp"
+        }
+      ],
+      "setId": "34737163"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Snake",
+      "wEntrant": "6703422",
+      "lEntrant": "6704161",
+      "wPlayers": [
+        {
+          "id": 1023661,
+          "tag": "Me"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 997342,
+          "tag": "winters"
+        }
+      ],
+      "setId": "34737172"
+    },
+    {
+      "wChar": "Sheik",
+      "lChar": "Banjo-Kazooie",
+      "wEntrant": "6703422",
+      "lEntrant": "6704161",
+      "wPlayers": [
+        {
+          "id": 1023661,
+          "tag": "Me"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 997342,
+          "tag": "winters"
+        }
+      ],
+      "setId": "34737172"
+    },
+    {
+      "wChar": "Dark Pit",
+      "lChar": "Sephiroth",
+      "wEntrant": "6699689",
+      "lEntrant": "6701510",
+      "wPlayers": [
+        {
+          "id": 2133022,
+          "tag": "kas"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "setId": "34737162"
+    },
+    {
+      "wChar": "Dark Pit",
+      "lChar": "Lucina",
+      "wEntrant": "6699689",
+      "lEntrant": "6701510",
+      "wPlayers": [
+        {
+          "id": 2133022,
+          "tag": "kas"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "setId": "34737162"
+    },
+    {
+      "wChar": "Luigi",
+      "lChar": "Mario",
+      "wEntrant": "6704198",
+      "lEntrant": "6688535",
+      "wPlayers": [
+        {
+          "id": 1771928,
+          "tag": "DE7"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 490956,
+          "tag": "Jboss"
+        }
+      ],
+      "setId": "34737166"
+    },
+    {
+      "wChar": "Mario",
+      "lChar": "Luigi",
+      "wEntrant": "6688535",
+      "lEntrant": "6704198",
+      "wPlayers": [
+        {
+          "id": 490956,
+          "tag": "Jboss"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1771928,
+          "tag": "DE7"
+        }
+      ],
+      "setId": "34737166"
+    },
+    {
+      "wChar": "Ike",
+      "lChar": "Mario",
+      "wEntrant": "6704198",
+      "lEntrant": "6688535",
+      "wPlayers": [
+        {
+          "id": 1771928,
+          "tag": "DE7"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 490956,
+          "tag": "Jboss"
+        }
+      ],
+      "setId": "34737166"
+    },
+    {
+      "wChar": "Snake",
+      "lChar": "Pikachu",
+      "wEntrant": "6704161",
+      "lEntrant": "6704200",
+      "wPlayers": [
+        {
+          "id": 997342,
+          "tag": "winters"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1713557,
+          "tag": "BigglesLover4"
+        }
+      ],
+      "setId": "34737168"
+    },
+    {
+      "wChar": "Snake",
+      "lChar": "Pikachu",
+      "wEntrant": "6704161",
+      "lEntrant": "6704200",
+      "wPlayers": [
+        {
+          "id": 997342,
+          "tag": "winters"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1713557,
+          "tag": "BigglesLover4"
+        }
+      ],
+      "setId": "34737168"
+    }
+  ],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

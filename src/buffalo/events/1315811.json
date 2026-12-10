@@ -1,0 +1,38 @@
+{
+  "tournament": {
+    "id": 758895,
+    "name": "Monday Night SmashBall 102 @ Heart Of The Game",
+    "slug": "tournament/monday-night-smashball-102-heart-of-the-game",
+    "startAt": 1739833200,
+    "city": "Buffalo",
+    "venueName": null,
+    "isOnline": false
+  },
+  "event": {
+    "id": 1315811,
+    "name": "Melee Singles",
+    "slug": "tournament/monday-night-smashball-102-heart-of-the-game/event/melee-singles",
+    "numEntrants": 1,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    }
+  ],
+  "standings": [],
+  "sets": [],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/monday-night-smashball"
+}

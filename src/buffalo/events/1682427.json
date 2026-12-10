@@ -1,0 +1,918 @@
+{
+  "tournament": {
+    "id": 940145,
+    "name": "SmashCade 2",
+    "slug": "tournament/smashcade-2-4",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 73,
+    "startAt": 1792335600,
+    "endAt": 1792382340,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 629994
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1682427,
+    "name": "Rivals 1",
+    "slug": "tournament/smashcade-2-4/event/rivals-1",
+    "numEntrants": 6,
+    "videogame": {
+      "id": 24,
+      "displayName": "Rivals of Aether"
+    }
+  },
+  "entrants": [
+    {
+      "name": "DNMC | DynamicMeme",
+      "players": [
+        {
+          "id": 409328,
+          "tag": "DynamicMeme",
+          "slug": "user/8d5d873e"
+        }
+      ]
+    },
+    {
+      "name": "tabby :3",
+      "players": [
+        {
+          "id": 3071050,
+          "tag": "tabby :3",
+          "slug": "user/014674ba"
+        }
+      ]
+    },
+    {
+      "name": "Akbros | SassyFlygon",
+      "players": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon",
+          "slug": "user/50cc0b3b"
+        }
+      ]
+    },
+    {
+      "name": "Dagel",
+      "players": [
+        {
+          "id": 179750,
+          "tag": "Dagel",
+          "slug": "user/a8a237c3"
+        }
+      ]
+    },
+    {
+      "name": "NAZ | RedPhantom",
+      "players": [
+        {
+          "id": 2423882,
+          "tag": "RedPhantom",
+          "slug": "user/cce677a0"
+        }
+      ]
+    },
+    {
+      "name": "Mirror Magic",
+      "players": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic",
+          "slug": "user/996e9412"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Akbros | SassyFlygon",
+      "players": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon",
+          "slug": "user/50cc0b3b"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Mirror Magic",
+      "players": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic",
+          "slug": "user/996e9412"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Dagel",
+      "players": [
+        {
+          "id": 179750,
+          "tag": "Dagel",
+          "slug": "user/a8a237c3"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "NAZ | RedPhantom",
+      "players": [
+        {
+          "id": 2423882,
+          "tag": "RedPhantom",
+          "slug": "user/cce677a0"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "tabby :3",
+      "players": [
+        {
+          "id": 3071050,
+          "tag": "tabby :3",
+          "slug": "user/014674ba"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "DNMC | DynamicMeme",
+      "players": [
+        {
+          "id": 409328,
+          "tag": "DynamicMeme",
+          "slug": "user/8d5d873e"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "109116090",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109116105",
+      "wPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 179750,
+          "tag": "Dagel"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109116104",
+      "wPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2423882,
+          "tag": "RedPhantom"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109116103",
+      "wPlayers": [
+        {
+          "id": 2423882,
+          "tag": "RedPhantom"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 409328,
+          "tag": "DynamicMeme"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109116089",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 179750,
+          "tag": "Dagel"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109116102",
+      "wPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3071050,
+          "tag": "tabby :3"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109116087",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 409328,
+          "tag": "DynamicMeme"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109116088",
+      "wPlayers": [
+        {
+          "id": 179750,
+          "tag": "Dagel"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "109116084",
+      "wPlayers": [
+        {
+          "id": 409328,
+          "tag": "DynamicMeme"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3071050,
+          "tag": "tabby :3"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "109116086",
+      "wPlayers": [
+        {
+          "id": 179750,
+          "tag": "Dagel"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2423882,
+          "tag": "RedPhantom"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Olympia",
+      "lChar": "Maypul",
+      "wEntrant": "24944773",
+      "lEntrant": "24662596",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "setId": "109116090"
+    },
+    {
+      "wChar": "Olympia",
+      "lChar": "Maypul",
+      "wEntrant": "24944773",
+      "lEntrant": "24662596",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "setId": "109116090"
+    },
+    {
+      "wChar": "Olympia",
+      "lChar": "Maypul",
+      "wEntrant": "24944773",
+      "lEntrant": "24662596",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "setId": "109116090"
+    },
+    {
+      "wChar": "Maypul",
+      "lChar": "Orcane",
+      "wEntrant": "24662596",
+      "lEntrant": "24934121",
+      "wPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 179750,
+          "tag": "Dagel"
+        }
+      ],
+      "setId": "109116105"
+    },
+    {
+      "wChar": "Maypul",
+      "lChar": "Orcane",
+      "wEntrant": "24662596",
+      "lEntrant": "24934121",
+      "wPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 179750,
+          "tag": "Dagel"
+        }
+      ],
+      "setId": "109116105"
+    },
+    {
+      "wChar": "Maypul",
+      "lChar": "Absa",
+      "wEntrant": "24662596",
+      "lEntrant": "24934121",
+      "wPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 179750,
+          "tag": "Dagel"
+        }
+      ],
+      "setId": "109116105"
+    },
+    {
+      "wChar": "Maypul",
+      "lChar": "Clairen",
+      "wEntrant": "24662596",
+      "lEntrant": "24885516",
+      "wPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2423882,
+          "tag": "RedPhantom"
+        }
+      ],
+      "setId": "109116104"
+    },
+    {
+      "wChar": "Maypul",
+      "lChar": "Clairen",
+      "wEntrant": "24662596",
+      "lEntrant": "24885516",
+      "wPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2423882,
+          "tag": "RedPhantom"
+        }
+      ],
+      "setId": "109116104"
+    },
+    {
+      "wChar": "Maypul",
+      "lChar": "Clairen",
+      "wEntrant": "24662596",
+      "lEntrant": "24885516",
+      "wPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2423882,
+          "tag": "RedPhantom"
+        }
+      ],
+      "setId": "109116104"
+    },
+    {
+      "wChar": "Clairen",
+      "lChar": "Absa",
+      "wEntrant": "24885516",
+      "lEntrant": "25012818",
+      "wPlayers": [
+        {
+          "id": 2423882,
+          "tag": "RedPhantom"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 409328,
+          "tag": "DynamicMeme"
+        }
+      ],
+      "setId": "109116103"
+    },
+    {
+      "wChar": "Clairen",
+      "lChar": "Absa",
+      "wEntrant": "24885516",
+      "lEntrant": "25012818",
+      "wPlayers": [
+        {
+          "id": 2423882,
+          "tag": "RedPhantom"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 409328,
+          "tag": "DynamicMeme"
+        }
+      ],
+      "setId": "109116103"
+    },
+    {
+      "wChar": "Clairen",
+      "lChar": "Absa",
+      "wEntrant": "24885516",
+      "lEntrant": "25012818",
+      "wPlayers": [
+        {
+          "id": 2423882,
+          "tag": "RedPhantom"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 409328,
+          "tag": "DynamicMeme"
+        }
+      ],
+      "setId": "109116103"
+    },
+    {
+      "wChar": "Olympia",
+      "lChar": "Orcane",
+      "wEntrant": "24944773",
+      "lEntrant": "24934121",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 179750,
+          "tag": "Dagel"
+        }
+      ],
+      "setId": "109116089"
+    },
+    {
+      "wChar": "Olympia",
+      "lChar": "Absa",
+      "wEntrant": "24944773",
+      "lEntrant": "24934121",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 179750,
+          "tag": "Dagel"
+        }
+      ],
+      "setId": "109116089"
+    },
+    {
+      "wChar": "Olympia",
+      "lChar": "Absa",
+      "wEntrant": "24944773",
+      "lEntrant": "24934121",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 179750,
+          "tag": "Dagel"
+        }
+      ],
+      "setId": "109116089"
+    },
+    {
+      "wChar": "Maypul",
+      "lChar": "Pomme",
+      "wEntrant": "24662596",
+      "lEntrant": "24982551",
+      "wPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3071050,
+          "tag": "tabby :3"
+        }
+      ],
+      "setId": "109116102"
+    },
+    {
+      "wChar": "Maypul",
+      "lChar": "Pomme",
+      "wEntrant": "24662596",
+      "lEntrant": "24982551",
+      "wPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3071050,
+          "tag": "tabby :3"
+        }
+      ],
+      "setId": "109116102"
+    },
+    {
+      "wChar": "Maypul",
+      "lChar": "Pomme",
+      "wEntrant": "24662596",
+      "lEntrant": "24982551",
+      "wPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3071050,
+          "tag": "tabby :3"
+        }
+      ],
+      "setId": "109116102"
+    },
+    {
+      "wChar": "Maypul",
+      "lChar": "Orcane",
+      "wEntrant": "24662596",
+      "lEntrant": "24934121",
+      "wPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 179750,
+          "tag": "Dagel"
+        }
+      ],
+      "setId": "109116088"
+    },
+    {
+      "wChar": "Orcane",
+      "lChar": "Maypul",
+      "wEntrant": "24934121",
+      "lEntrant": "24662596",
+      "wPlayers": [
+        {
+          "id": 179750,
+          "tag": "Dagel"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "setId": "109116088"
+    },
+    {
+      "wChar": "Orcane",
+      "lChar": "Maypul",
+      "wEntrant": "24934121",
+      "lEntrant": "24662596",
+      "wPlayers": [
+        {
+          "id": 179750,
+          "tag": "Dagel"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "setId": "109116088"
+    },
+    {
+      "wChar": "Orcane",
+      "lChar": "Maypul",
+      "wEntrant": "24934121",
+      "lEntrant": "24662596",
+      "wPlayers": [
+        {
+          "id": 179750,
+          "tag": "Dagel"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "setId": "109116088"
+    },
+    {
+      "wChar": "Absa",
+      "lChar": "Pomme",
+      "wEntrant": "25012818",
+      "lEntrant": "24982551",
+      "wPlayers": [
+        {
+          "id": 409328,
+          "tag": "DynamicMeme"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3071050,
+          "tag": "tabby :3"
+        }
+      ],
+      "setId": "109116084"
+    },
+    {
+      "wChar": "Absa",
+      "lChar": "Pomme",
+      "wEntrant": "25012818",
+      "lEntrant": "24982551",
+      "wPlayers": [
+        {
+          "id": 409328,
+          "tag": "DynamicMeme"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3071050,
+          "tag": "tabby :3"
+        }
+      ],
+      "setId": "109116084"
+    },
+    {
+      "wChar": "Pomme",
+      "lChar": "Absa",
+      "wEntrant": "24982551",
+      "lEntrant": "25012818",
+      "wPlayers": [
+        {
+          "id": 3071050,
+          "tag": "tabby :3"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 409328,
+          "tag": "DynamicMeme"
+        }
+      ],
+      "setId": "109116084"
+    },
+    {
+      "wChar": "Pomme",
+      "lChar": "Absa",
+      "wEntrant": "24982551",
+      "lEntrant": "25012818",
+      "wPlayers": [
+        {
+          "id": 3071050,
+          "tag": "tabby :3"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 409328,
+          "tag": "DynamicMeme"
+        }
+      ],
+      "setId": "109116084"
+    },
+    {
+      "wChar": "Ori",
+      "lChar": "Pomme",
+      "wEntrant": "25012818",
+      "lEntrant": "24982551",
+      "wPlayers": [
+        {
+          "id": 409328,
+          "tag": "DynamicMeme"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3071050,
+          "tag": "tabby :3"
+        }
+      ],
+      "setId": "109116084"
+    },
+    {
+      "wChar": "Orcane",
+      "lChar": "Clairen",
+      "wEntrant": "24934121",
+      "lEntrant": "24885516",
+      "wPlayers": [
+        {
+          "id": 179750,
+          "tag": "Dagel"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2423882,
+          "tag": "RedPhantom"
+        }
+      ],
+      "setId": "109116086"
+    },
+    {
+      "wChar": "Orcane",
+      "lChar": "Clairen",
+      "wEntrant": "24934121",
+      "lEntrant": "24885516",
+      "wPlayers": [
+        {
+          "id": 179750,
+          "tag": "Dagel"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2423882,
+          "tag": "RedPhantom"
+        }
+      ],
+      "setId": "109116086"
+    },
+    {
+      "wChar": "Orcane",
+      "lChar": "Clairen",
+      "wEntrant": "24934121",
+      "lEntrant": "24885516",
+      "wPlayers": [
+        {
+          "id": 179750,
+          "tag": "Dagel"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2423882,
+          "tag": "RedPhantom"
+        }
+      ],
+      "setId": "109116086"
+    }
+  ],
+  "complete": true,
+  "fetchedAt": 1796900650787,
+  "source": "start.gg"
+}

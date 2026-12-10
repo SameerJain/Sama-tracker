@@ -1,0 +1,1469 @@
+{
+  "tournament": {
+    "id": 949018,
+    "name": "It's Fourbin' Time! #1 - 3DS & Wii U Singles",
+    "slug": "tournament/it-s-fourbin-time-1-3ds-wii-u-singles",
+    "city": "Kenmore",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "",
+    "numAttendees": 28,
+    "startAt": 1790375400,
+    "endAt": 1790481300,
+    "isOnline": true,
+    "lat": 42.9613276,
+    "lng": -78.8694883,
+    "owner": {
+      "id": 2070166
+    },
+    "foundBy": "local organizer online",
+    "county": null
+  },
+  "event": {
+    "id": 1700791,
+    "name": "3DS Singles",
+    "slug": "tournament/it-s-fourbin-time-1-3ds-wii-u-singles/event/3ds-singles",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 29,
+      "displayName": "Super Smash Bros. for 3DS"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Nudge",
+      "players": [
+        {
+          "id": 5312518,
+          "tag": "Nudge",
+          "slug": "user/781278a1"
+        }
+      ]
+    },
+    {
+      "name": "Yado",
+      "players": [
+        {
+          "id": 1193849,
+          "tag": "Yado",
+          "slug": "user/e2c1551c"
+        }
+      ]
+    },
+    {
+      "name": "Nxyde",
+      "players": [
+        {
+          "id": 5599456,
+          "tag": "Nxyde",
+          "slug": "user/c1471c9d"
+        }
+      ]
+    },
+    {
+      "name": "mba",
+      "players": [
+        {
+          "id": 4862634,
+          "tag": "mba",
+          "slug": "user/a8dbe4ab"
+        }
+      ]
+    },
+    {
+      "name": "Seogio",
+      "players": [
+        {
+          "id": 5494509,
+          "tag": "Seogio/McDoshi",
+          "slug": "user/c186a394"
+        }
+      ]
+    },
+    {
+      "name": "La friponne",
+      "players": [
+        {
+          "id": 3450109,
+          "tag": "La friponne",
+          "slug": "user/1e7ce462"
+        }
+      ]
+    },
+    {
+      "name": "Derwinning",
+      "players": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning",
+          "slug": "user/ba0e1e92"
+        }
+      ]
+    },
+    {
+      "name": "TGC | TODDY",
+      "players": [
+        {
+          "id": 5096941,
+          "tag": "TODDYVN",
+          "slug": "user/6c1ac03a"
+        }
+      ]
+    },
+    {
+      "name": "N3W | Soace700",
+      "players": [
+        {
+          "id": 2042843,
+          "tag": "Soace700",
+          "slug": "user/164814ed"
+        }
+      ]
+    },
+    {
+      "name": "Røbstar",
+      "players": [
+        {
+          "id": 5213270,
+          "tag": "Røbstar",
+          "slug": "user/1de99a66"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "mba",
+      "players": [
+        {
+          "id": 4862634,
+          "tag": "mba",
+          "slug": "user/a8dbe4ab"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Nudge",
+      "players": [
+        {
+          "id": 5312518,
+          "tag": "Nudge",
+          "slug": "user/781278a1"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Derwinning",
+      "players": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning",
+          "slug": "user/ba0e1e92"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "N3W | Soace700",
+      "players": [
+        {
+          "id": 2042843,
+          "tag": "Soace700",
+          "slug": "user/164814ed"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Seogio",
+      "players": [
+        {
+          "id": 5494509,
+          "tag": "Seogio/McDoshi",
+          "slug": "user/c186a394"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Røbstar",
+      "players": [
+        {
+          "id": 5213270,
+          "tag": "Røbstar",
+          "slug": "user/1de99a66"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "La friponne",
+      "players": [
+        {
+          "id": 3450109,
+          "tag": "La friponne",
+          "slug": "user/1e7ce462"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Yado",
+      "players": [
+        {
+          "id": 1193849,
+          "tag": "Yado",
+          "slug": "user/e2c1551c"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Nxyde",
+      "players": [
+        {
+          "id": 5599456,
+          "tag": "Nxyde",
+          "slug": "user/c1471c9d"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "TGC | TODDY",
+      "players": [
+        {
+          "id": 5096941,
+          "tag": "TODDYVN",
+          "slug": "user/6c1ac03a"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "108244806",
+      "wPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5312518,
+          "tag": "Nudge"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108244805",
+      "wPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5312518,
+          "tag": "Nudge"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108244836",
+      "wPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108244835",
+      "wPlayers": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2042843,
+          "tag": "Soace700"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108244833",
+      "wPlayers": [
+        {
+          "id": 2042843,
+          "tag": "Soace700"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5213270,
+          "tag": "Røbstar"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108244804",
+      "wPlayers": [
+        {
+          "id": 5312518,
+          "tag": "Nudge"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108244834",
+      "wPlayers": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5494509,
+          "tag": "Seogio/McDoshi"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108244802",
+      "wPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5213270,
+          "tag": "Røbstar"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "108244832",
+      "wPlayers": [
+        {
+          "id": 5494509,
+          "tag": "Seogio/McDoshi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1193849,
+          "tag": "Yado"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "108244803",
+      "wPlayers": [
+        {
+          "id": 5312518,
+          "tag": "Nudge"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108244831",
+      "wPlayers": [
+        {
+          "id": 2042843,
+          "tag": "Soace700"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3450109,
+          "tag": "La friponne"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108244798",
+      "wPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5494509,
+          "tag": "Seogio/McDoshi"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108244827",
+      "wPlayers": [
+        {
+          "id": 2042843,
+          "tag": "Soace700"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5599456,
+          "tag": "Nxyde"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "108244791",
+      "wPlayers": [
+        {
+          "id": 5494509,
+          "tag": "Seogio/McDoshi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5599456,
+          "tag": "Nxyde"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "108244800",
+      "wPlayers": [
+        {
+          "id": 5312518,
+          "tag": "Nudge"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3450109,
+          "tag": "La friponne"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108244829",
+      "wPlayers": [
+        {
+          "id": 1193849,
+          "tag": "Yado"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5096941,
+          "tag": "TODDYVN"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "108244801",
+      "wPlayers": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2042843,
+          "tag": "Soace700"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "108244799",
+      "wPlayers": [
+        {
+          "id": 5213270,
+          "tag": "Røbstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5096941,
+          "tag": "TODDYVN"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "108244795",
+      "wPlayers": [
+        {
+          "id": 3450109,
+          "tag": "La friponne"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1193849,
+          "tag": "Yado"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    }
+  ],
+  "games": [
+    {
+      "wChar": "R.O.B.",
+      "lChar": "Zelda",
+      "wEntrant": "24819451",
+      "lEntrant": "24819615",
+      "wPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5312518,
+          "tag": "Nudge"
+        }
+      ],
+      "setId": "108244805"
+    },
+    {
+      "wChar": "R.O.B.",
+      "lChar": "Link",
+      "wEntrant": "24819451",
+      "lEntrant": "24819615",
+      "wPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5312518,
+          "tag": "Nudge"
+        }
+      ],
+      "setId": "108244805"
+    },
+    {
+      "wChar": "R.O.B.",
+      "lChar": "Link",
+      "wEntrant": "24819451",
+      "lEntrant": "24819615",
+      "wPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5312518,
+          "tag": "Nudge"
+        }
+      ],
+      "setId": "108244805"
+    },
+    {
+      "wChar": "Ganondorf",
+      "lChar": "King Dedede",
+      "wEntrant": "24819451",
+      "lEntrant": "24816053",
+      "wPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning"
+        }
+      ],
+      "setId": "108244836"
+    },
+    {
+      "wChar": "Ganondorf",
+      "lChar": "King Dedede",
+      "wEntrant": "24819451",
+      "lEntrant": "24816053",
+      "wPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning"
+        }
+      ],
+      "setId": "108244836"
+    },
+    {
+      "wChar": "Ganondorf",
+      "lChar": "Ganondorf",
+      "wEntrant": "24819451",
+      "lEntrant": "24816053",
+      "wPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning"
+        }
+      ],
+      "setId": "108244836"
+    },
+    {
+      "wChar": "King Dedede",
+      "lChar": "Captain Falcon",
+      "wEntrant": "24816053",
+      "lEntrant": "24649707",
+      "wPlayers": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2042843,
+          "tag": "Soace700"
+        }
+      ],
+      "setId": "108244835"
+    },
+    {
+      "wChar": "King Dedede",
+      "lChar": "Captain Falcon",
+      "wEntrant": "24816053",
+      "lEntrant": "24649707",
+      "wPlayers": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2042843,
+          "tag": "Soace700"
+        }
+      ],
+      "setId": "108244835"
+    },
+    {
+      "wChar": "King Dedede",
+      "lChar": "Captain Falcon",
+      "wEntrant": "24816053",
+      "lEntrant": "24649707",
+      "wPlayers": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2042843,
+          "tag": "Soace700"
+        }
+      ],
+      "setId": "108244835"
+    },
+    {
+      "wChar": "Captain Falcon",
+      "lChar": "Mario",
+      "wEntrant": "24649707",
+      "lEntrant": "24627288",
+      "wPlayers": [
+        {
+          "id": 2042843,
+          "tag": "Soace700"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5213270,
+          "tag": "Røbstar"
+        }
+      ],
+      "setId": "108244833"
+    },
+    {
+      "wChar": "Captain Falcon",
+      "lChar": "Mario",
+      "wEntrant": "24649707",
+      "lEntrant": "24627288",
+      "wPlayers": [
+        {
+          "id": 2042843,
+          "tag": "Soace700"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5213270,
+          "tag": "Røbstar"
+        }
+      ],
+      "setId": "108244833"
+    },
+    {
+      "wChar": "Captain Falcon",
+      "lChar": "Mario",
+      "wEntrant": "24649707",
+      "lEntrant": "24627288",
+      "wPlayers": [
+        {
+          "id": 2042843,
+          "tag": "Soace700"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5213270,
+          "tag": "Røbstar"
+        }
+      ],
+      "setId": "108244833"
+    },
+    {
+      "wChar": "Zelda",
+      "lChar": "Ganondorf",
+      "wEntrant": "24819615",
+      "lEntrant": "24819451",
+      "wPlayers": [
+        {
+          "id": 5312518,
+          "tag": "Nudge"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "setId": "108244804"
+    },
+    {
+      "wChar": "Zelda",
+      "lChar": "Ganondorf",
+      "wEntrant": "24819615",
+      "lEntrant": "24819451",
+      "wPlayers": [
+        {
+          "id": 5312518,
+          "tag": "Nudge"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "setId": "108244804"
+    },
+    {
+      "wChar": "Zelda",
+      "lChar": "Lucina",
+      "wEntrant": "24819615",
+      "lEntrant": "24819451",
+      "wPlayers": [
+        {
+          "id": 5312518,
+          "tag": "Nudge"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "setId": "108244804"
+    },
+    {
+      "wChar": "King Dedede",
+      "lChar": "Yoshi",
+      "wEntrant": "24816053",
+      "lEntrant": "24819281",
+      "wPlayers": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5494509,
+          "tag": "Seogio/McDoshi"
+        }
+      ],
+      "setId": "108244834"
+    },
+    {
+      "wChar": "King Dedede",
+      "lChar": "Yoshi",
+      "wEntrant": "24816053",
+      "lEntrant": "24819281",
+      "wPlayers": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5494509,
+          "tag": "Seogio/McDoshi"
+        }
+      ],
+      "setId": "108244834"
+    },
+    {
+      "wChar": "King Dedede",
+      "lChar": "Yoshi",
+      "wEntrant": "24816053",
+      "lEntrant": "24819281",
+      "wPlayers": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5494509,
+          "tag": "Seogio/McDoshi"
+        }
+      ],
+      "setId": "108244834"
+    },
+    {
+      "wChar": "Lucina",
+      "lChar": "Mario",
+      "wEntrant": "24819451",
+      "lEntrant": "24627288",
+      "wPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5213270,
+          "tag": "Røbstar"
+        }
+      ],
+      "setId": "108244802"
+    },
+    {
+      "wChar": "Mario",
+      "lChar": "Lucina",
+      "wEntrant": "24627288",
+      "lEntrant": "24819451",
+      "wPlayers": [
+        {
+          "id": 5213270,
+          "tag": "Røbstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "setId": "108244802"
+    },
+    {
+      "wChar": "Ganondorf",
+      "lChar": "Mario",
+      "wEntrant": "24819451",
+      "lEntrant": "24627288",
+      "wPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5213270,
+          "tag": "Røbstar"
+        }
+      ],
+      "setId": "108244802"
+    },
+    {
+      "wChar": "Ganondorf",
+      "lChar": "Mario",
+      "wEntrant": "24819451",
+      "lEntrant": "24627288",
+      "wPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5213270,
+          "tag": "Røbstar"
+        }
+      ],
+      "setId": "108244802"
+    },
+    {
+      "wChar": "Jigglypuff",
+      "lChar": "Rosalina & Luma",
+      "wEntrant": "24819281",
+      "lEntrant": "24819531",
+      "wPlayers": [
+        {
+          "id": 5494509,
+          "tag": "Seogio/McDoshi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1193849,
+          "tag": "Yado"
+        }
+      ],
+      "setId": "108244832"
+    },
+    {
+      "wChar": "Rosalina & Luma",
+      "lChar": "Jigglypuff",
+      "wEntrant": "24819531",
+      "lEntrant": "24819281",
+      "wPlayers": [
+        {
+          "id": 1193849,
+          "tag": "Yado"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5494509,
+          "tag": "Seogio/McDoshi"
+        }
+      ],
+      "setId": "108244832"
+    },
+    {
+      "wChar": "Yoshi",
+      "lChar": "Rosalina & Luma",
+      "wEntrant": "24819281",
+      "lEntrant": "24819531",
+      "wPlayers": [
+        {
+          "id": 5494509,
+          "tag": "Seogio/McDoshi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1193849,
+          "tag": "Yado"
+        }
+      ],
+      "setId": "108244832"
+    },
+    {
+      "wChar": "Rosalina & Luma",
+      "lChar": "Jigglypuff",
+      "wEntrant": "24819531",
+      "lEntrant": "24819281",
+      "wPlayers": [
+        {
+          "id": 1193849,
+          "tag": "Yado"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5494509,
+          "tag": "Seogio/McDoshi"
+        }
+      ],
+      "setId": "108244832"
+    },
+    {
+      "wChar": "Yoshi",
+      "lChar": "Rosalina & Luma",
+      "wEntrant": "24819281",
+      "lEntrant": "24819531",
+      "wPlayers": [
+        {
+          "id": 5494509,
+          "tag": "Seogio/McDoshi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1193849,
+          "tag": "Yado"
+        }
+      ],
+      "setId": "108244832"
+    },
+    {
+      "wChar": "Zelda",
+      "lChar": "King Dedede",
+      "wEntrant": "24819615",
+      "lEntrant": "24816053",
+      "wPlayers": [
+        {
+          "id": 5312518,
+          "tag": "Nudge"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning"
+        }
+      ],
+      "setId": "108244803"
+    },
+    {
+      "wChar": "Zelda",
+      "lChar": "King Dedede",
+      "wEntrant": "24819615",
+      "lEntrant": "24816053",
+      "wPlayers": [
+        {
+          "id": 5312518,
+          "tag": "Nudge"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning"
+        }
+      ],
+      "setId": "108244803"
+    },
+    {
+      "wChar": "Zelda",
+      "lChar": "King Dedede",
+      "wEntrant": "24819615",
+      "lEntrant": "24816053",
+      "wPlayers": [
+        {
+          "id": 5312518,
+          "tag": "Nudge"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning"
+        }
+      ],
+      "setId": "108244803"
+    },
+    {
+      "wChar": "Captain Falcon",
+      "lChar": "Little Mac",
+      "wEntrant": "24649707",
+      "lEntrant": "24818543",
+      "wPlayers": [
+        {
+          "id": 2042843,
+          "tag": "Soace700"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3450109,
+          "tag": "La friponne"
+        }
+      ],
+      "setId": "108244831"
+    },
+    {
+      "wChar": "Captain Falcon",
+      "lChar": "Little Mac",
+      "wEntrant": "24649707",
+      "lEntrant": "24818543",
+      "wPlayers": [
+        {
+          "id": 2042843,
+          "tag": "Soace700"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3450109,
+          "tag": "La friponne"
+        }
+      ],
+      "setId": "108244831"
+    },
+    {
+      "wChar": "Captain Falcon",
+      "lChar": "Little Mac",
+      "wEntrant": "24649707",
+      "lEntrant": "24818543",
+      "wPlayers": [
+        {
+          "id": 2042843,
+          "tag": "Soace700"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3450109,
+          "tag": "La friponne"
+        }
+      ],
+      "setId": "108244831"
+    },
+    {
+      "wChar": "Lucina",
+      "lChar": "Yoshi",
+      "wEntrant": "24819451",
+      "lEntrant": "24819281",
+      "wPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5494509,
+          "tag": "Seogio/McDoshi"
+        }
+      ],
+      "setId": "108244798"
+    },
+    {
+      "wChar": "Lucina",
+      "lChar": "Kirby",
+      "wEntrant": "24819451",
+      "lEntrant": "24819281",
+      "wPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5494509,
+          "tag": "Seogio/McDoshi"
+        }
+      ],
+      "setId": "108244798"
+    },
+    {
+      "wChar": "Lucina",
+      "lChar": "Yoshi",
+      "wEntrant": "24819451",
+      "lEntrant": "24819281",
+      "wPlayers": [
+        {
+          "id": 4862634,
+          "tag": "mba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5494509,
+          "tag": "Seogio/McDoshi"
+        }
+      ],
+      "setId": "108244798"
+    },
+    {
+      "wChar": "Zelda",
+      "lChar": "Little Mac",
+      "wEntrant": "24819615",
+      "lEntrant": "24818543",
+      "wPlayers": [
+        {
+          "id": 5312518,
+          "tag": "Nudge"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3450109,
+          "tag": "La friponne"
+        }
+      ],
+      "setId": "108244800"
+    },
+    {
+      "wChar": "Zelda",
+      "lChar": "Little Mac",
+      "wEntrant": "24819615",
+      "lEntrant": "24818543",
+      "wPlayers": [
+        {
+          "id": 5312518,
+          "tag": "Nudge"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3450109,
+          "tag": "La friponne"
+        }
+      ],
+      "setId": "108244800"
+    },
+    {
+      "wChar": "Zelda",
+      "lChar": "Little Mac",
+      "wEntrant": "24819615",
+      "lEntrant": "24818543",
+      "wPlayers": [
+        {
+          "id": 5312518,
+          "tag": "Nudge"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3450109,
+          "tag": "La friponne"
+        }
+      ],
+      "setId": "108244800"
+    },
+    {
+      "wChar": "King Dedede",
+      "lChar": "Palutena",
+      "wEntrant": "24816053",
+      "lEntrant": "24649707",
+      "wPlayers": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2042843,
+          "tag": "Soace700"
+        }
+      ],
+      "setId": "108244801"
+    },
+    {
+      "wChar": "King Dedede",
+      "lChar": "Captain Falcon",
+      "wEntrant": "24816053",
+      "lEntrant": "24649707",
+      "wPlayers": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2042843,
+          "tag": "Soace700"
+        }
+      ],
+      "setId": "108244801"
+    },
+    {
+      "wChar": "King Dedede",
+      "lChar": "Captain Falcon",
+      "wEntrant": "24816053",
+      "lEntrant": "24649707",
+      "wPlayers": [
+        {
+          "id": 5210899,
+          "tag": "Derwinning"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2042843,
+          "tag": "Soace700"
+        }
+      ],
+      "setId": "108244801"
+    },
+    {
+      "wChar": "Little Mac",
+      "lChar": "Mario",
+      "wEntrant": "24818543",
+      "lEntrant": "24819531",
+      "wPlayers": [
+        {
+          "id": 3450109,
+          "tag": "La friponne"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1193849,
+          "tag": "Yado"
+        }
+      ],
+      "setId": "108244795"
+    },
+    {
+      "wChar": "Little Mac",
+      "lChar": "Cloud",
+      "wEntrant": "24818543",
+      "lEntrant": "24819531",
+      "wPlayers": [
+        {
+          "id": 3450109,
+          "tag": "La friponne"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1193849,
+          "tag": "Yado"
+        }
+      ],
+      "setId": "108244795"
+    },
+    {
+      "wChar": "Cloud",
+      "lChar": "Little Mac",
+      "wEntrant": "24819531",
+      "lEntrant": "24818543",
+      "wPlayers": [
+        {
+          "id": 1193849,
+          "tag": "Yado"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3450109,
+          "tag": "La friponne"
+        }
+      ],
+      "setId": "108244795"
+    },
+    {
+      "wChar": "Little Mac",
+      "lChar": "Cloud",
+      "wEntrant": "24818543",
+      "lEntrant": "24819531",
+      "wPlayers": [
+        {
+          "id": 3450109,
+          "tag": "La friponne"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1193849,
+          "tag": "Yado"
+        }
+      ],
+      "setId": "108244795"
+    }
+  ],
+  "complete": true,
+  "fetchedAt": 1796900650787,
+  "source": "start.gg"
+}

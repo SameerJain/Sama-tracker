@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1734844,
+    "name": "Melee Doubles",
+    "slug": "tournament/pool-party-3-ft-smash-64/event/melee-doubles",
+    "numEntrants": 4,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  {
+    "id": 1734845,
+    "name": "Melee Singles",
+    "slug": "tournament/pool-party-3-ft-smash-64/event/melee-singles",
+    "numEntrants": 14,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  {
+    "id": 1734848,
+    "name": "64 Singles",
+    "slug": "tournament/pool-party-3-ft-smash-64/event/64-singles",
+    "numEntrants": 7,
+    "videogame": {
+      "id": 4,
+      "displayName": "Super Smash Bros."
+    }
+  }
+]

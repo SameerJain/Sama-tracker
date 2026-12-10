@@ -1,0 +1,717 @@
+{
+  "tournament": {
+    "id": 241105,
+    "name": "UB Esports Welcome Week",
+    "slug": "tournament/ub-esports-welcome-week",
+    "startAt": 1598484600,
+    "isOnline": false
+  },
+  "event": {
+    "id": 513796,
+    "name": "Ultimate: Singles",
+    "slug": "tournament/ub-esports-welcome-week/event/ultimate-singles",
+    "numEntrants": 13,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "chuddy",
+      "players": [
+        {
+          "id": 1924976,
+          "tag": "chuddy",
+          "slug": "user/bda9a3b6"
+        }
+      ]
+    },
+    {
+      "name": "LoopZoop",
+      "players": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop",
+          "slug": "user/a15db8b5"
+        }
+      ]
+    },
+    {
+      "name": "Hey look its | Jacob Belyea",
+      "players": [
+        {
+          "id": 2003333,
+          "tag": "Jacob Belyea",
+          "slug": "user/f24f7a80"
+        }
+      ]
+    },
+    {
+      "name": "UpTilted",
+      "players": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted",
+          "slug": "user/e4fd7bcb"
+        }
+      ]
+    },
+    {
+      "name": "Connor",
+      "players": [
+        {
+          "id": 2003294,
+          "tag": "Connor",
+          "slug": "user/650ec77a"
+        }
+      ]
+    },
+    {
+      "name": "ankle",
+      "players": [
+        {
+          "id": 871764,
+          "tag": "ankle",
+          "slug": "user/7ff20a71"
+        }
+      ]
+    },
+    {
+      "name": "Tony",
+      "players": [
+        {
+          "id": 2003245,
+          "tag": "Tony",
+          "slug": "user/984212e1"
+        }
+      ]
+    },
+    {
+      "name": "Zeyb",
+      "players": [
+        {
+          "id": 2003191,
+          "tag": "Zeyb",
+          "slug": "user/295ec939"
+        }
+      ]
+    },
+    {
+      "name": "King David",
+      "players": [
+        {
+          "id": 1075630,
+          "tag": "King David",
+          "slug": "user/f5213d7a"
+        }
+      ]
+    },
+    {
+      "name": "rats | Dionysian",
+      "players": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian",
+          "slug": "user/bd0b5e7b"
+        }
+      ]
+    },
+    {
+      "name": "KingKirb64",
+      "players": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64",
+          "slug": "user/023cc333"
+        }
+      ]
+    },
+    {
+      "name": "TP",
+      "players": [
+        {
+          "id": 1512891,
+          "tag": "TP",
+          "slug": "user/2b7ea748"
+        }
+      ]
+    },
+    {
+      "name": "funny",
+      "players": [
+        {
+          "id": 232362,
+          "tag": "funny",
+          "slug": "user/e9f9031b"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "KingKirb64",
+      "players": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64",
+          "slug": "user/023cc333"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "chuddy",
+      "players": [
+        {
+          "id": 1924976,
+          "tag": "chuddy",
+          "slug": "user/bda9a3b6"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "rats | Dionysian",
+      "players": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian",
+          "slug": "user/bd0b5e7b"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "UpTilted",
+      "players": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted",
+          "slug": "user/e4fd7bcb"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "TP",
+      "players": [
+        {
+          "id": 1512891,
+          "tag": "TP",
+          "slug": "user/2b7ea748"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "LoopZoop",
+      "players": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop",
+          "slug": "user/a15db8b5"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Tony",
+      "players": [
+        {
+          "id": 2003245,
+          "tag": "Tony",
+          "slug": "user/984212e1"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "ankle",
+      "players": [
+        {
+          "id": 871764,
+          "tag": "ankle",
+          "slug": "user/7ff20a71"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "31734374",
+      "wPlayers": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1924976,
+          "tag": "chuddy"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "31734405",
+      "wPlayers": [
+        {
+          "id": 1924976,
+          "tag": "chuddy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "31734404",
+      "wPlayers": [
+        {
+          "id": 1924976,
+          "tag": "chuddy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "31734373",
+      "wPlayers": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "31734403",
+      "wPlayers": [
+        {
+          "id": 1924976,
+          "tag": "chuddy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "31734402",
+      "wPlayers": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "31734372",
+      "wPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "31734400",
+      "wPlayers": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 871764,
+          "tag": "ankle"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "31734397",
+      "wPlayers": [
+        {
+          "id": 871764,
+          "tag": "ankle"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "31734401",
+      "wPlayers": [
+        {
+          "id": 1924976,
+          "tag": "chuddy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2003245,
+          "tag": "Tony"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "31734369",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 871764,
+          "tag": "ankle"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "31734396",
+      "wPlayers": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2003191,
+          "tag": "Zeyb"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "31734371",
+      "wPlayers": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "31734399",
+      "wPlayers": [
+        {
+          "id": 2003245,
+          "tag": "Tony"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2003294,
+          "tag": "Connor"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "31734370",
+      "wPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "31734367",
+      "wPlayers": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2003245,
+          "tag": "Tony"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "31734398",
+      "wPlayers": [
+        {
+          "id": 1924976,
+          "tag": "chuddy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1075630,
+          "tag": "King David"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "31734393",
+      "wPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2003333,
+          "tag": "Jacob Belyea"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "31734368",
+      "wPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1924976,
+          "tag": "chuddy"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "31734364",
+      "wPlayers": [
+        {
+          "id": 871764,
+          "tag": "ankle"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1075630,
+          "tag": "King David"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "31734360",
+      "wPlayers": [
+        {
+          "id": 2003245,
+          "tag": "Tony"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2003191,
+          "tag": "Zeyb"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "31734366",
+      "wPlayers": [
+        {
+          "id": 1645287,
+          "tag": "Dionysian"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2003294,
+          "tag": "Connor"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "31734361",
+      "wPlayers": [
+        {
+          "id": 1924976,
+          "tag": "chuddy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2003333,
+          "tag": "Jacob Belyea"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "31734362",
+      "wPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Kirby",
+      "lChar": "Zero Suit Samus",
+      "wEntrant": "5933760",
+      "lEntrant": "5935613",
+      "wPlayers": [
+        {
+          "id": 1504469,
+          "tag": "KingKirb64"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "setId": "31734371"
+    },
+    {
+      "wChar": "Ike",
+      "lChar": "Ness",
+      "wEntrant": "5935067",
+      "lEntrant": "5935333",
+      "wPlayers": [
+        {
+          "id": 2003245,
+          "tag": "Tony"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2003294,
+          "tag": "Connor"
+        }
+      ],
+      "setId": "31734399"
+    }
+  ],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

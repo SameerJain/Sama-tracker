@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1716018,
+    "name": "Ultimate Singles",
+    "slug": "tournament/smash-royale-47/event/ultimate-singles",
+    "numEntrants": 40,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1716019,
+    "name": "Redemption Bracket",
+    "slug": "tournament/smash-royale-47/event/redemption-bracket",
+    "numEntrants": 16,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1716690,
+    "name": "Melee Stampede",
+    "slug": "tournament/smash-royale-47/event/melee-stampede",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  }
+]

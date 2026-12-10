@@ -1,0 +1,176 @@
+{
+  "tournament": {
+    "id": 960315,
+    "name": "Bonas Bonfire #2",
+    "slug": "tournament/bonas-bonfire-2",
+    "city": "Saint Bonaventure",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "3261 W State St, St Bonaventure, NY 14778, USA",
+    "numAttendees": 3,
+    "startAt": 1791410400,
+    "endAt": 1791428400,
+    "isOnline": false,
+    "lat": 42.07857680000001,
+    "lng": -78.4829439,
+    "owner": {
+      "id": 675288
+    },
+    "county": "Cattaraugus"
+  },
+  "event": {
+    "id": 1724794,
+    "name": "Ultimate Singles",
+    "slug": "tournament/bonas-bonfire-2/event/ultimate-singles",
+    "numEntrants": 3,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "LuckyJade",
+      "players": [
+        {
+          "id": 5593372,
+          "tag": "Lucky Jade",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Bryce",
+      "players": [
+        {
+          "id": 5608460,
+          "tag": "Bryce",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "SPR | Destiny",
+      "players": [
+        {
+          "id": 1066318,
+          "tag": "Destiny",
+          "slug": "user/b9060c5d"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "SPR | Destiny",
+      "players": [
+        {
+          "id": 1066318,
+          "tag": "Destiny",
+          "slug": "user/b9060c5d"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "LuckyJade",
+      "players": [
+        {
+          "id": 5593372,
+          "tag": "Lucky Jade",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Bryce",
+      "players": [
+        {
+          "id": 5608460,
+          "tag": "Bryce",
+          "slug": null
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "109151510",
+      "wPlayers": [
+        {
+          "id": 1066318,
+          "tag": "Destiny"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5593372,
+          "tag": "Lucky Jade"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "109151517",
+      "wPlayers": [
+        {
+          "id": 5593372,
+          "tag": "Lucky Jade"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5608460,
+          "tag": "Bryce"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "109151509",
+      "wPlayers": [
+        {
+          "id": 1066318,
+          "tag": "Destiny"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5593372,
+          "tag": "Lucky Jade"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "109151508",
+      "wPlayers": [
+        {
+          "id": 5593372,
+          "tag": "Lucky Jade"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5608460,
+          "tag": "Bryce"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1796900650787,
+  "source": "start.gg"
+}

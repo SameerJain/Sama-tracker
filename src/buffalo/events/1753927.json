@@ -1,0 +1,575 @@
+{
+  "tournament": {
+    "id": 974058,
+    "name": "Buffalo Weekly 11/14/2026",
+    "slug": "tournament/buffalo-weekly-11-14-2026",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 23,
+    "startAt": 1794693600,
+    "endAt": 1794713400,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1753927,
+    "name": "Guilty Gear: Strive",
+    "slug": "tournament/buffalo-weekly-11-14-2026/event/guilty-gear-strive",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 33945,
+      "displayName": "Guilty Gear: Strive"
+    }
+  },
+  "entrants": [
+    {
+      "name": "playboifarti",
+      "players": [
+        {
+          "id": 5469658,
+          "tag": "playboifarti",
+          "slug": "user/2eff721d"
+        }
+      ]
+    },
+    {
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "name": "SomeRandomNerddd",
+      "players": [
+        {
+          "id": 5122916,
+          "tag": "SomeRandomNerddd",
+          "slug": "user/913e03f2"
+        }
+      ]
+    },
+    {
+      "name": "Xylophone",
+      "players": [
+        {
+          "id": 4952728,
+          "tag": "Xylophone",
+          "slug": "user/5f6e530d"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Nepped Hazama",
+      "players": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama",
+          "slug": "user/405082de"
+        }
+      ]
+    },
+    {
+      "name": "Softgreengo",
+      "players": [
+        {
+          "id": 5495574,
+          "tag": "Softgreengo",
+          "slug": "user/ad8767bc"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | ATKofOpportunity",
+      "players": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity",
+          "slug": "user/17d4400c"
+        }
+      ]
+    },
+    {
+      "name": "MT | Mystovert",
+      "players": [
+        {
+          "id": 5264885,
+          "tag": "Mystovert",
+          "slug": "user/49d7080a"
+        }
+      ]
+    },
+    {
+      "name": "ThePersonaMan",
+      "players": [
+        {
+          "id": 5264850,
+          "tag": "ThePersonaManYT",
+          "slug": "user/21835fa6"
+        }
+      ]
+    },
+    {
+      "name": "EFT_Ayjae",
+      "players": [
+        {
+          "id": 5459751,
+          "tag": "Ayjae",
+          "slug": "user/71386987"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Xylophone",
+      "players": [
+        {
+          "id": 4952728,
+          "tag": "Xylophone",
+          "slug": "user/5f6e530d"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "SomeRandomNerddd",
+      "players": [
+        {
+          "id": 5122916,
+          "tag": "SomeRandomNerddd",
+          "slug": "user/913e03f2"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "EFT_Ayjae",
+      "players": [
+        {
+          "id": 5459751,
+          "tag": "Ayjae",
+          "slug": "user/71386987"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Softgreengo",
+      "players": [
+        {
+          "id": 5495574,
+          "tag": "Softgreengo",
+          "slug": "user/ad8767bc"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "BFGC | Nepped Hazama",
+      "players": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama",
+          "slug": "user/405082de"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "ThePersonaMan",
+      "players": [
+        {
+          "id": 5264850,
+          "tag": "ThePersonaManYT",
+          "slug": "user/21835fa6"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "MT | Mystovert",
+      "players": [
+        {
+          "id": 5264885,
+          "tag": "Mystovert",
+          "slug": "user/49d7080a"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | ATKofOpportunity",
+      "players": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity",
+          "slug": "user/17d4400c"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "playboifarti",
+      "players": [
+        {
+          "id": 5469658,
+          "tag": "playboifarti",
+          "slug": "user/2eff721d"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "110176270",
+      "wPlayers": [
+        {
+          "id": 4952728,
+          "tag": "Xylophone"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5122916,
+          "tag": "SomeRandomNerddd"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110176301",
+      "wPlayers": [
+        {
+          "id": 5122916,
+          "tag": "SomeRandomNerddd"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5459751,
+          "tag": "Ayjae"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110176300",
+      "wPlayers": [
+        {
+          "id": 5459751,
+          "tag": "Ayjae"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5495574,
+          "tag": "Softgreengo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "110176269",
+      "wPlayers": [
+        {
+          "id": 4952728,
+          "tag": "Xylophone"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5122916,
+          "tag": "SomeRandomNerddd"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "110176299",
+      "wPlayers": [
+        {
+          "id": 5495574,
+          "tag": "Softgreengo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "110176298",
+      "wPlayers": [
+        {
+          "id": 5459751,
+          "tag": "Ayjae"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110176297",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5264850,
+          "tag": "ThePersonaManYT"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110176267",
+      "wPlayers": [
+        {
+          "id": 4952728,
+          "tag": "Xylophone"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110176268",
+      "wPlayers": [
+        {
+          "id": 5122916,
+          "tag": "SomeRandomNerddd"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5495574,
+          "tag": "Softgreengo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "110176294",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5469658,
+          "tag": "playboifarti"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110176264",
+      "wPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "110176296",
+      "wPlayers": [
+        {
+          "id": 5459751,
+          "tag": "Ayjae"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5264885,
+          "tag": "Mystovert"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110176265",
+      "wPlayers": [
+        {
+          "id": 5122916,
+          "tag": "SomeRandomNerddd"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5459751,
+          "tag": "Ayjae"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "110176263",
+      "wPlayers": [
+        {
+          "id": 4952728,
+          "tag": "Xylophone"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5264850,
+          "tag": "ThePersonaManYT"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110176292",
+      "wPlayers": [
+        {
+          "id": 5264885,
+          "tag": "Mystovert"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110176256",
+      "wPlayers": [
+        {
+          "id": 5264850,
+          "tag": "ThePersonaManYT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110176266",
+      "wPlayers": [
+        {
+          "id": 5495574,
+          "tag": "Softgreengo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5264885,
+          "tag": "Mystovert"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "110176260",
+      "wPlayers": [
+        {
+          "id": 5122916,
+          "tag": "SomeRandomNerddd"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5469658,
+          "tag": "playboifarti"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1796901649646,
+  "source": "start.gg"
+}

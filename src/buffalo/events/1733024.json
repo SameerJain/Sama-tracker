@@ -1,0 +1,233 @@
+{
+  "tournament": {
+    "id": 964058,
+    "name": "Buffalo Weekly 10/17/2026",
+    "slug": "tournament/buffalo-weekly-10-17-2026",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 16,
+    "startAt": 1792270800,
+    "endAt": 1792290600,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1733024,
+    "name": "Ultimate Marvel vs. Capcom 3",
+    "slug": "tournament/buffalo-weekly-10-17-2026/event/ultimate-marvel-vs-capcom-3",
+    "numEntrants": 4,
+    "videogame": {
+      "id": 18,
+      "displayName": "Ultimate Marvel vs Capcom 3"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Akuma",
+      "players": [
+        {
+          "id": 5632040,
+          "tag": "Akuma",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Cheesenut",
+      "players": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut",
+          "slug": "user/ce6501b3"
+        }
+      ]
+    },
+    {
+      "name": "Kellen",
+      "players": [
+        {
+          "id": 4408,
+          "tag": "Kellen",
+          "slug": "user/b3bf2140"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | ATKofOpportunity",
+      "players": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity",
+          "slug": "user/17d4400c"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Kellen",
+      "players": [
+        {
+          "id": 4408,
+          "tag": "Kellen",
+          "slug": "user/b3bf2140"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Cheesenut",
+      "players": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut",
+          "slug": "user/ce6501b3"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "BFGC | ATKofOpportunity",
+      "players": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity",
+          "slug": "user/17d4400c"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Akuma",
+      "players": [
+        {
+          "id": 5632040,
+          "tag": "Akuma",
+          "slug": null
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "109057092",
+      "wPlayers": [
+        {
+          "id": 4408,
+          "tag": "Kellen"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109057093",
+      "wPlayers": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5632040,
+          "tag": "Akuma"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109057094",
+      "wPlayers": [
+        {
+          "id": 4408,
+          "tag": "Kellen"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109057095",
+      "wPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5632040,
+          "tag": "Akuma"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109057091",
+      "wPlayers": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "109057090",
+      "wPlayers": [
+        {
+          "id": 4408,
+          "tag": "Kellen"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5632040,
+          "tag": "Akuma"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1796901649646,
+  "source": "start.gg"
+}

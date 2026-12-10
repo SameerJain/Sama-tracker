@@ -1,0 +1,819 @@
+{
+  "tournament": {
+    "id": 925785,
+    "name": "Pool Party!",
+    "slug": "tournament/pool-party-2",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "2444 Clinton St, Buffalo, NY 14224, USA",
+    "numAttendees": 38,
+    "startAt": 1786809600,
+    "endAt": 1786838400,
+    "isOnline": false,
+    "lat": 42.8720007,
+    "lng": -78.7852515,
+    "owner": {
+      "id": 1615416
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1656968,
+    "name": "Melee Doubles",
+    "slug": "tournament/pool-party-2/event/melee-doubles",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Shining Hal [1st Edition]",
+      "players": [
+        {
+          "id": 53558,
+          "tag": "StoobyGacks",
+          "slug": "user/456b74d2"
+        },
+        {
+          "id": 527427,
+          "tag": "catmaid33",
+          "slug": "user/a25949eb"
+        }
+      ]
+    },
+    {
+      "name": "Execution testers",
+      "players": [
+        {
+          "id": 63992,
+          "tag": "MOOSE",
+          "slug": "user/fda325a3"
+        },
+        {
+          "id": 3114476,
+          "tag": "SwebBy",
+          "slug": "user/302eca00"
+        }
+      ]
+    },
+    {
+      "name": "Chicken Fight!",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        },
+        {
+          "id": 5478209,
+          "tag": "Super Jr.",
+          "slug": "user/db186cd9"
+        }
+      ]
+    },
+    {
+      "name": "Boogie Woogie Technique",
+      "players": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie",
+          "slug": "user/e3e3095f"
+        },
+        {
+          "id": 180890,
+          "tag": "Legion",
+          "slug": "user/c31f47c4"
+        }
+      ]
+    },
+    {
+      "name": "Angie's Future",
+      "players": [
+        {
+          "id": 15298,
+          "tag": "Cowbell",
+          "slug": "user/7388f877"
+        },
+        {
+          "id": 66280,
+          "tag": "Bassyxx",
+          "slug": "user/6628738c"
+        }
+      ]
+    },
+    {
+      "name": "Werysetratio1",
+      "players": [
+        {
+          "id": 3206237,
+          "tag": "Werydan1",
+          "slug": "user/ed4ac091"
+        },
+        {
+          "id": 4705433,
+          "tag": "Karl Marths",
+          "slug": "user/75d88878"
+        }
+      ]
+    },
+    {
+      "name": "Rush Hour",
+      "players": [
+        {
+          "id": 490956,
+          "tag": "Jboss",
+          "slug": "user/605ea1fe"
+        },
+        {
+          "id": 936252,
+          "tag": "Blooky",
+          "slug": "user/cc325bca"
+        }
+      ]
+    },
+    {
+      "name": "Ken2Jank4You",
+      "players": [
+        {
+          "id": 14579,
+          "tag": "Jank",
+          "slug": "user/85f4b8dd"
+        },
+        {
+          "id": 2318509,
+          "tag": "Ken2",
+          "slug": "user/adef0c41"
+        }
+      ]
+    },
+    {
+      "name": "Knee Slappers",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        },
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r",
+          "slug": "user/09da061a"
+        }
+      ]
+    },
+    {
+      "name": "BK_Usa",
+      "players": [
+        {
+          "id": 136544,
+          "tag": "Kusa",
+          "slug": "user/57425b5f"
+        },
+        {
+          "id": 1442352,
+          "tag": "BK_Rib",
+          "slug": "user/85d1e6f9"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Execution testers",
+      "players": [
+        {
+          "id": 63992,
+          "tag": "MOOSE",
+          "slug": "user/fda325a3"
+        },
+        {
+          "id": 3114476,
+          "tag": "SwebBy",
+          "slug": "user/302eca00"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Boogie Woogie Technique",
+      "players": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie",
+          "slug": "user/e3e3095f"
+        },
+        {
+          "id": 180890,
+          "tag": "Legion",
+          "slug": "user/c31f47c4"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Ken2Jank4You",
+      "players": [
+        {
+          "id": 14579,
+          "tag": "Jank",
+          "slug": "user/85f4b8dd"
+        },
+        {
+          "id": 2318509,
+          "tag": "Ken2",
+          "slug": "user/adef0c41"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Rush Hour",
+      "players": [
+        {
+          "id": 490956,
+          "tag": "Jboss",
+          "slug": "user/605ea1fe"
+        },
+        {
+          "id": 936252,
+          "tag": "Blooky",
+          "slug": "user/cc325bca"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Shining Hal [1st Edition]",
+      "players": [
+        {
+          "id": 53558,
+          "tag": "StoobyGacks",
+          "slug": "user/456b74d2"
+        },
+        {
+          "id": 527427,
+          "tag": "catmaid33",
+          "slug": "user/a25949eb"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Angie's Future",
+      "players": [
+        {
+          "id": 15298,
+          "tag": "Cowbell",
+          "slug": "user/7388f877"
+        },
+        {
+          "id": 66280,
+          "tag": "Bassyxx",
+          "slug": "user/6628738c"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "BK_Usa",
+      "players": [
+        {
+          "id": 136544,
+          "tag": "Kusa",
+          "slug": "user/57425b5f"
+        },
+        {
+          "id": 1442352,
+          "tag": "BK_Rib",
+          "slug": "user/85d1e6f9"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Knee Slappers",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        },
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r",
+          "slug": "user/09da061a"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Chicken Fight!",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        },
+        {
+          "id": 5478209,
+          "tag": "Super Jr.",
+          "slug": "user/db186cd9"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Werysetratio1",
+      "players": [
+        {
+          "id": 3206237,
+          "tag": "Werydan1",
+          "slug": "user/ed4ac091"
+        },
+        {
+          "id": 4705433,
+          "tag": "Karl Marths",
+          "slug": "user/75d88878"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "106519490",
+      "wPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        },
+        {
+          "id": 3114476,
+          "tag": "SwebBy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        },
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "106519521",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        },
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        },
+        {
+          "id": 2318509,
+          "tag": "Ken2"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "106519520",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        },
+        {
+          "id": 2318509,
+          "tag": "Ken2"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 490956,
+          "tag": "Jboss"
+        },
+        {
+          "id": 936252,
+          "tag": "Blooky"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "106519519",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        },
+        {
+          "id": 2318509,
+          "tag": "Ken2"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 53558,
+          "tag": "StoobyGacks"
+        },
+        {
+          "id": 527427,
+          "tag": "catmaid33"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "106519518",
+      "wPlayers": [
+        {
+          "id": 490956,
+          "tag": "Jboss"
+        },
+        {
+          "id": 936252,
+          "tag": "Blooky"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 15298,
+          "tag": "Cowbell"
+        },
+        {
+          "id": 66280,
+          "tag": "Bassyxx"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "106519489",
+      "wPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        },
+        {
+          "id": 3114476,
+          "tag": "SwebBy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        },
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "106519517",
+      "wPlayers": [
+        {
+          "id": 53558,
+          "tag": "StoobyGacks"
+        },
+        {
+          "id": 527427,
+          "tag": "catmaid33"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        },
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "106519487",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        },
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 15298,
+          "tag": "Cowbell"
+        },
+        {
+          "id": 66280,
+          "tag": "Bassyxx"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "106519516",
+      "wPlayers": [
+        {
+          "id": 490956,
+          "tag": "Jboss"
+        },
+        {
+          "id": 936252,
+          "tag": "Blooky"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 136544,
+          "tag": "Kusa"
+        },
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "106519514",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        },
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3206237,
+          "tag": "Werydan1"
+        },
+        {
+          "id": 4705433,
+          "tag": "Karl Marths"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "106519488",
+      "wPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        },
+        {
+          "id": 3114476,
+          "tag": "SwebBy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        },
+        {
+          "id": 2318509,
+          "tag": "Ken2"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "106519512",
+      "wPlayers": [
+        {
+          "id": 490956,
+          "tag": "Jboss"
+        },
+        {
+          "id": 936252,
+          "tag": "Blooky"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        },
+        {
+          "id": 5478209,
+          "tag": "Super Jr."
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "106519483",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        },
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 53558,
+          "tag": "StoobyGacks"
+        },
+        {
+          "id": 527427,
+          "tag": "catmaid33"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "106519485",
+      "wPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        },
+        {
+          "id": 3114476,
+          "tag": "SwebBy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 136544,
+          "tag": "Kusa"
+        },
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "106519484",
+      "wPlayers": [
+        {
+          "id": 15298,
+          "tag": "Cowbell"
+        },
+        {
+          "id": 66280,
+          "tag": "Bassyxx"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        },
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "106519476",
+      "wPlayers": [
+        {
+          "id": 53558,
+          "tag": "StoobyGacks"
+        },
+        {
+          "id": 527427,
+          "tag": "catmaid33"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        },
+        {
+          "id": 5478209,
+          "tag": "Super Jr."
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "106519486",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        },
+        {
+          "id": 2318509,
+          "tag": "Ken2"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 490956,
+          "tag": "Jboss"
+        },
+        {
+          "id": 936252,
+          "tag": "Blooky"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "106519480",
+      "wPlayers": [
+        {
+          "id": 136544,
+          "tag": "Kusa"
+        },
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3206237,
+          "tag": "Werydan1"
+        },
+        {
+          "id": 4705433,
+          "tag": "Karl Marths"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1796900650787,
+  "source": "start.gg"
+}

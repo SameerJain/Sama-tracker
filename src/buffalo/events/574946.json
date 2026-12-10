@@ -1,0 +1,734 @@
+{
+  "tournament": {
+    "id": 287933,
+    "name": "UB Smash Spring 2021 #15",
+    "slug": "tournament/ub-smash-spring-2021-15-1",
+    "startAt": 1620261000,
+    "isOnline": false
+  },
+  "event": {
+    "id": 574946,
+    "name": "Ultimate Singles",
+    "slug": "tournament/ub-smash-spring-2021-15-1/event/ultimate-singles",
+    "numEntrants": 7,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Hylander",
+      "players": [
+        {
+          "id": 1739066,
+          "tag": "Hylander",
+          "slug": "user/c8f8d23a"
+        }
+      ]
+    },
+    {
+      "name": "QwillBlock91 | QwillBlock91",
+      "players": [
+        {
+          "id": 1843302,
+          "tag": "QwillBlock91",
+          "slug": "user/6fff9418"
+        }
+      ]
+    },
+    {
+      "name": "JIMR | Mizu",
+      "players": [
+        {
+          "id": 569195,
+          "tag": "Mizu",
+          "slug": "user/7db73ed7"
+        }
+      ]
+    },
+    {
+      "name": "Demo",
+      "players": [
+        {
+          "id": 2236901,
+          "tag": "Demo",
+          "slug": "user/0bf93dc8"
+        }
+      ]
+    },
+    {
+      "name": "Afoknas",
+      "players": [
+        {
+          "id": 2197822,
+          "tag": "Afoknas",
+          "slug": "user/ff7f9018"
+        }
+      ]
+    },
+    {
+      "name": "3H | AKFirez",
+      "players": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez",
+          "slug": "user/bdd6b8eb"
+        }
+      ]
+    },
+    {
+      "name": "funny",
+      "players": [
+        {
+          "id": 232362,
+          "tag": "funny",
+          "slug": "user/e9f9031b"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "3H | AKFirez",
+      "players": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez",
+          "slug": "user/bdd6b8eb"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "JIMR | Mizu",
+      "players": [
+        {
+          "id": 569195,
+          "tag": "Mizu",
+          "slug": "user/7db73ed7"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "QwillBlock91 | QwillBlock91",
+      "players": [
+        {
+          "id": 1843302,
+          "tag": "QwillBlock91",
+          "slug": "user/6fff9418"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Hylander",
+      "players": [
+        {
+          "id": 1739066,
+          "tag": "Hylander",
+          "slug": "user/c8f8d23a"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "funny",
+      "players": [
+        {
+          "id": 232362,
+          "tag": "funny",
+          "slug": "user/e9f9031b"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Afoknas",
+      "players": [
+        {
+          "id": 2197822,
+          "tag": "Afoknas",
+          "slug": "user/ff7f9018"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Demo",
+      "players": [
+        {
+          "id": 2236901,
+          "tag": "Demo",
+          "slug": "user/0bf93dc8"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "37200159",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 569195,
+          "tag": "Mizu"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "37200174",
+      "wPlayers": [
+        {
+          "id": 569195,
+          "tag": "Mizu"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1843302,
+          "tag": "QwillBlock91"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "37200173",
+      "wPlayers": [
+        {
+          "id": 569195,
+          "tag": "Mizu"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1739066,
+          "tag": "Hylander"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "37200172",
+      "wPlayers": [
+        {
+          "id": 569195,
+          "tag": "Mizu"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "37200158",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1843302,
+          "tag": "QwillBlock91"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "37200171",
+      "wPlayers": [
+        {
+          "id": 1739066,
+          "tag": "Hylander"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2197822,
+          "tag": "Afoknas"
+        }
+      ],
+      "wScore": -1,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "37200170",
+      "wPlayers": [
+        {
+          "id": 569195,
+          "tag": "Mizu"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2236901,
+          "tag": "Demo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "37200157",
+      "wPlayers": [
+        {
+          "id": 1843302,
+          "tag": "QwillBlock91"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1739066,
+          "tag": "Hylander"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "37200156",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "37200155",
+      "wPlayers": [
+        {
+          "id": 1843302,
+          "tag": "QwillBlock91"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2236901,
+          "tag": "Demo"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "37200154",
+      "wPlayers": [
+        {
+          "id": 1739066,
+          "tag": "Hylander"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 569195,
+          "tag": "Mizu"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "37200153",
+      "wPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2197822,
+          "tag": "Afoknas"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Shulk",
+      "lChar": "Byleth",
+      "wEntrant": "7306162",
+      "lEntrant": "7309972",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 569195,
+          "tag": "Mizu"
+        }
+      ],
+      "setId": "37200159"
+    },
+    {
+      "wChar": "Shulk",
+      "lChar": "Pokemon Trainer",
+      "wEntrant": "7306162",
+      "lEntrant": "7309972",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 569195,
+          "tag": "Mizu"
+        }
+      ],
+      "setId": "37200159"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Joker",
+      "wEntrant": "7306162",
+      "lEntrant": "7309972",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 569195,
+          "tag": "Mizu"
+        }
+      ],
+      "setId": "37200159"
+    },
+    {
+      "wChar": "Cloud",
+      "lChar": "Byleth",
+      "wEntrant": "7309972",
+      "lEntrant": "7306149",
+      "wPlayers": [
+        {
+          "id": 569195,
+          "tag": "Mizu"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "setId": "37200172"
+    },
+    {
+      "wChar": "Incineroar",
+      "lChar": "Byleth",
+      "wEntrant": "7309972",
+      "lEntrant": "7306149",
+      "wPlayers": [
+        {
+          "id": 569195,
+          "tag": "Mizu"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "setId": "37200172"
+    },
+    {
+      "wChar": "Pokemon Trainer",
+      "lChar": "Byleth",
+      "wEntrant": "7309972",
+      "lEntrant": "7306149",
+      "wPlayers": [
+        {
+          "id": 569195,
+          "tag": "Mizu"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "setId": "37200172"
+    },
+    {
+      "wChar": "Shulk",
+      "lChar": "Piranha Plant",
+      "wEntrant": "7306162",
+      "lEntrant": "7310305",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1843302,
+          "tag": "QwillBlock91"
+        }
+      ],
+      "setId": "37200158"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Luigi",
+      "wEntrant": "7306162",
+      "lEntrant": "7310305",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1843302,
+          "tag": "QwillBlock91"
+        }
+      ],
+      "setId": "37200158"
+    },
+    {
+      "wChar": "Shulk",
+      "lChar": "Pyra & Mythra",
+      "wEntrant": "7306162",
+      "lEntrant": "7310305",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1843302,
+          "tag": "QwillBlock91"
+        }
+      ],
+      "setId": "37200158"
+    },
+    {
+      "wChar": "Byleth",
+      "lChar": "Link",
+      "wEntrant": "7309972",
+      "lEntrant": "7308082",
+      "wPlayers": [
+        {
+          "id": 569195,
+          "tag": "Mizu"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2236901,
+          "tag": "Demo"
+        }
+      ],
+      "setId": "37200170"
+    },
+    {
+      "wChar": "Link",
+      "lChar": "Link",
+      "wEntrant": "7309972",
+      "lEntrant": "7308082",
+      "wPlayers": [
+        {
+          "id": 569195,
+          "tag": "Mizu"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2236901,
+          "tag": "Demo"
+        }
+      ],
+      "setId": "37200170"
+    },
+    {
+      "wChar": "Richter",
+      "lChar": "Link",
+      "wEntrant": "7309972",
+      "lEntrant": "7308082",
+      "wPlayers": [
+        {
+          "id": 569195,
+          "tag": "Mizu"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2236901,
+          "tag": "Demo"
+        }
+      ],
+      "setId": "37200170"
+    },
+    {
+      "wChar": "Piranha Plant",
+      "lChar": "Bowser",
+      "wEntrant": "7310305",
+      "lEntrant": "7310507",
+      "wPlayers": [
+        {
+          "id": 1843302,
+          "tag": "QwillBlock91"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1739066,
+          "tag": "Hylander"
+        }
+      ],
+      "setId": "37200157"
+    },
+    {
+      "wChar": "Pyra & Mythra",
+      "lChar": "Bowser",
+      "wEntrant": "7310305",
+      "lEntrant": "7310507",
+      "wPlayers": [
+        {
+          "id": 1843302,
+          "tag": "QwillBlock91"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1739066,
+          "tag": "Hylander"
+        }
+      ],
+      "setId": "37200157"
+    },
+    {
+      "wChar": "Luigi",
+      "lChar": "Toon Link",
+      "wEntrant": "7310305",
+      "lEntrant": "7310507",
+      "wPlayers": [
+        {
+          "id": 1843302,
+          "tag": "QwillBlock91"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1739066,
+          "tag": "Hylander"
+        }
+      ],
+      "setId": "37200157"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Byleth",
+      "wEntrant": "7306162",
+      "lEntrant": "7306149",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "setId": "37200156"
+    },
+    {
+      "wChar": "Hero",
+      "lChar": "Byleth",
+      "wEntrant": "7306162",
+      "lEntrant": "7306149",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "setId": "37200156"
+    },
+    {
+      "wChar": "Shulk",
+      "lChar": "Byleth",
+      "wEntrant": "7306162",
+      "lEntrant": "7306149",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 232362,
+          "tag": "funny"
+        }
+      ],
+      "setId": "37200156"
+    }
+  ],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

@@ -1,0 +1,1279 @@
+{
+  "tournament": {
+    "id": 267949,
+    "name": "UB Smash Winter 2021 ONLINE #4",
+    "slug": "tournament/ub-smash-winter-2021-online-4",
+    "startAt": 1611795600,
+    "isOnline": false
+  },
+  "event": {
+    "id": 548318,
+    "name": "Ultimate Singles",
+    "slug": "tournament/ub-smash-winter-2021-online-4/event/ultimate-singles",
+    "numEntrants": 12,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "flipflop",
+      "players": [
+        {
+          "id": 1393083,
+          "tag": "flipflop",
+          "slug": "user/280609a5"
+        }
+      ]
+    },
+    {
+      "name": "3H | AKFirez",
+      "players": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez",
+          "slug": "user/bdd6b8eb"
+        }
+      ]
+    },
+    {
+      "name": "Dom",
+      "players": [
+        {
+          "id": 338455,
+          "tag": "Dom",
+          "slug": "user/57c12cd5"
+        }
+      ]
+    },
+    {
+      "name": "TP",
+      "players": [
+        {
+          "id": 1512891,
+          "tag": "TP",
+          "slug": "user/2b7ea748"
+        }
+      ]
+    },
+    {
+      "name": "EnL | winters",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "winters",
+          "slug": "user/7564dbcc"
+        }
+      ]
+    },
+    {
+      "name": "LoopZoop",
+      "players": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop",
+          "slug": "user/a15db8b5"
+        }
+      ]
+    },
+    {
+      "name": "DTGG | Moxort",
+      "players": [
+        {
+          "id": 1077177,
+          "tag": "Moxort",
+          "slug": "user/88097970"
+        }
+      ]
+    },
+    {
+      "name": "SCG | DarkPuma",
+      "players": [
+        {
+          "id": 950422,
+          "tag": "DarkPuma",
+          "slug": "user/4300360c"
+        }
+      ]
+    },
+    {
+      "name": "TE | Lumaz",
+      "players": [
+        {
+          "id": 2035230,
+          "tag": "Lookingcooljoker",
+          "slug": "user/1c58e697"
+        }
+      ]
+    },
+    {
+      "name": "Chizl",
+      "players": [
+        {
+          "id": 1258200,
+          "tag": "Chizl",
+          "slug": "user/ccb8f3a5"
+        }
+      ]
+    },
+    {
+      "name": "Johnnyboy348",
+      "players": [
+        {
+          "id": 1870551,
+          "tag": "Jhawk",
+          "slug": "user/b240d7ae"
+        }
+      ]
+    },
+    {
+      "name": "King David",
+      "players": [
+        {
+          "id": 1075630,
+          "tag": "King David",
+          "slug": "user/f5213d7a"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Dom",
+      "players": [
+        {
+          "id": 338455,
+          "tag": "Dom",
+          "slug": "user/57c12cd5"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "3H | AKFirez",
+      "players": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez",
+          "slug": "user/bdd6b8eb"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "TP",
+      "players": [
+        {
+          "id": 1512891,
+          "tag": "TP",
+          "slug": "user/2b7ea748"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "flipflop",
+      "players": [
+        {
+          "id": 1393083,
+          "tag": "flipflop",
+          "slug": "user/280609a5"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "LoopZoop",
+      "players": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop",
+          "slug": "user/a15db8b5"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Chizl",
+      "players": [
+        {
+          "id": 1258200,
+          "tag": "Chizl",
+          "slug": "user/ccb8f3a5"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Johnnyboy348",
+      "players": [
+        {
+          "id": 1870551,
+          "tag": "Jhawk",
+          "slug": "user/b240d7ae"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "King David",
+      "players": [
+        {
+          "id": 1075630,
+          "tag": "King David",
+          "slug": "user/f5213d7a"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "34897762",
+      "wPlayers": [
+        {
+          "id": 338455,
+          "tag": "Dom"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "34897793",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "34897792",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "34897761",
+      "wPlayers": [
+        {
+          "id": 338455,
+          "tag": "Dom"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "34897791",
+      "wPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "34897790",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1258200,
+          "tag": "Chizl"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "34897760",
+      "wPlayers": [
+        {
+          "id": 338455,
+          "tag": "Dom"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "34897788",
+      "wPlayers": [
+        {
+          "id": 1258200,
+          "tag": "Chizl"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1075630,
+          "tag": "King David"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "34897789",
+      "wPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1870551,
+          "tag": "Jhawk"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "34897759",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "34897785",
+      "wPlayers": [
+        {
+          "id": 1258200,
+          "tag": "Chizl"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1077177,
+          "tag": "Moxort"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "34897787",
+      "wPlayers": [
+        {
+          "id": 1870551,
+          "tag": "Jhawk"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 950422,
+          "tag": "DarkPuma"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "34897784",
+      "wPlayers": [
+        {
+          "id": 1075630,
+          "tag": "King David"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2035230,
+          "tag": "Lookingcooljoker"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "34897786",
+      "wPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 997342,
+          "tag": "winters"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "34897757",
+      "wPlayers": [
+        {
+          "id": 338455,
+          "tag": "Dom"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1258200,
+          "tag": "Chizl"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "34897758",
+      "wPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1075630,
+          "tag": "King David"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "34897755",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1870551,
+          "tag": "Jhawk"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "34897756",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 997342,
+          "tag": "winters"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "34897752",
+      "wPlayers": [
+        {
+          "id": 1258200,
+          "tag": "Chizl"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "34897754",
+      "wPlayers": [
+        {
+          "id": 1075630,
+          "tag": "King David"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 950422,
+          "tag": "DarkPuma"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "34897750",
+      "wPlayers": [
+        {
+          "id": 997342,
+          "tag": "winters"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1077177,
+          "tag": "Moxort"
+        }
+      ],
+      "wScore": -1,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "34897748",
+      "wPlayers": [
+        {
+          "id": 1870551,
+          "tag": "Jhawk"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2035230,
+          "tag": "Lookingcooljoker"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Pokemon Trainer",
+      "lChar": "Shulk",
+      "wEntrant": "6726942",
+      "lEntrant": "6748198",
+      "wPlayers": [
+        {
+          "id": 338455,
+          "tag": "Dom"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "setId": "34897762"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Pokemon Trainer",
+      "wEntrant": "6748198",
+      "lEntrant": "6726942",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 338455,
+          "tag": "Dom"
+        }
+      ],
+      "setId": "34897762"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Bayonetta",
+      "wEntrant": "6748198",
+      "lEntrant": "6726942",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 338455,
+          "tag": "Dom"
+        }
+      ],
+      "setId": "34897762"
+    },
+    {
+      "wChar": "Bayonetta",
+      "lChar": "Steve",
+      "wEntrant": "6726942",
+      "lEntrant": "6748198",
+      "wPlayers": [
+        {
+          "id": 338455,
+          "tag": "Dom"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "setId": "34897762"
+    },
+    {
+      "wChar": "Bayonetta",
+      "lChar": "Shulk",
+      "wEntrant": "6726942",
+      "lEntrant": "6748198",
+      "wPlayers": [
+        {
+          "id": 338455,
+          "tag": "Dom"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "setId": "34897762"
+    },
+    {
+      "wChar": "Mii Swordfighter",
+      "lChar": "Snake",
+      "wEntrant": "6748198",
+      "lEntrant": "6748298",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "34897793"
+    },
+    {
+      "wChar": "Shulk",
+      "lChar": "Bowser",
+      "wEntrant": "6748198",
+      "lEntrant": "6748216",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "setId": "34897792"
+    },
+    {
+      "wChar": "Shulk",
+      "lChar": "Bowser",
+      "wEntrant": "6748198",
+      "lEntrant": "6748216",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "setId": "34897792"
+    },
+    {
+      "wChar": "Bayonetta",
+      "lChar": "Wario",
+      "wEntrant": "6726942",
+      "lEntrant": "6748298",
+      "wPlayers": [
+        {
+          "id": 338455,
+          "tag": "Dom"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "34897761"
+    },
+    {
+      "wChar": "Bayonetta",
+      "lChar": "Wario",
+      "wEntrant": "6726942",
+      "lEntrant": "6748298",
+      "wPlayers": [
+        {
+          "id": 338455,
+          "tag": "Dom"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "34897761"
+    },
+    {
+      "wChar": "Bayonetta",
+      "lChar": "Wario",
+      "wEntrant": "6726942",
+      "lEntrant": "6748298",
+      "wPlayers": [
+        {
+          "id": 338455,
+          "tag": "Dom"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "34897761"
+    },
+    {
+      "wChar": "Bowser",
+      "lChar": "Zero Suit Samus",
+      "wEntrant": "6748216",
+      "lEntrant": "6748711",
+      "wPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "setId": "34897791"
+    },
+    {
+      "wChar": "R.O.B.",
+      "lChar": "Ike",
+      "wEntrant": "6748711",
+      "lEntrant": "6748216",
+      "wPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "setId": "34897791"
+    },
+    {
+      "wChar": "Bowser",
+      "lChar": "Lucario",
+      "wEntrant": "6748216",
+      "lEntrant": "6748711",
+      "wPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "setId": "34897791"
+    },
+    {
+      "wChar": "Dark Samus",
+      "lChar": "Shulk",
+      "wEntrant": "6723673",
+      "lEntrant": "6748198",
+      "wPlayers": [
+        {
+          "id": 1258200,
+          "tag": "Chizl"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "setId": "34897790"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Dark Samus",
+      "wEntrant": "6748198",
+      "lEntrant": "6723673",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1258200,
+          "tag": "Chizl"
+        }
+      ],
+      "setId": "34897790"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Dark Samus",
+      "wEntrant": "6748198",
+      "lEntrant": "6723673",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1258200,
+          "tag": "Chizl"
+        }
+      ],
+      "setId": "34897790"
+    },
+    {
+      "wChar": "Bayonetta",
+      "lChar": "Bowser",
+      "wEntrant": "6726942",
+      "lEntrant": "6748216",
+      "wPlayers": [
+        {
+          "id": 338455,
+          "tag": "Dom"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "setId": "34897760"
+    },
+    {
+      "wChar": "Bayonetta",
+      "lChar": "Bowser",
+      "wEntrant": "6726942",
+      "lEntrant": "6748216",
+      "wPlayers": [
+        {
+          "id": 338455,
+          "tag": "Dom"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "setId": "34897760"
+    },
+    {
+      "wChar": "Dark Samus",
+      "lChar": "Fox",
+      "wEntrant": "6723673",
+      "lEntrant": "6715712",
+      "wPlayers": [
+        {
+          "id": 1258200,
+          "tag": "Chizl"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1075630,
+          "tag": "King David"
+        }
+      ],
+      "setId": "34897788"
+    },
+    {
+      "wChar": "Dark Samus",
+      "lChar": "Fox",
+      "wEntrant": "6723673",
+      "lEntrant": "6715712",
+      "wPlayers": [
+        {
+          "id": 1258200,
+          "tag": "Chizl"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1075630,
+          "tag": "King David"
+        }
+      ],
+      "setId": "34897788"
+    },
+    {
+      "wChar": "Zero Suit Samus",
+      "lChar": "Lucas",
+      "wEntrant": "6748711",
+      "lEntrant": "6719185",
+      "wPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1870551,
+          "tag": "Jhawk"
+        }
+      ],
+      "setId": "34897789"
+    },
+    {
+      "wChar": "R.O.B.",
+      "lChar": "Ness",
+      "wEntrant": "6748711",
+      "lEntrant": "6719185",
+      "wPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1870551,
+          "tag": "Jhawk"
+        }
+      ],
+      "setId": "34897789"
+    },
+    {
+      "wChar": "Wario",
+      "lChar": "Shulk",
+      "wEntrant": "6748298",
+      "lEntrant": "6748198",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "setId": "34897759"
+    },
+    {
+      "wChar": "Shulk",
+      "lChar": "Wario",
+      "wEntrant": "6748198",
+      "lEntrant": "6748298",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "setId": "34897759"
+    },
+    {
+      "wChar": "Wario",
+      "lChar": "Shulk",
+      "wEntrant": "6748298",
+      "lEntrant": "6748198",
+      "wPlayers": [
+        {
+          "id": 1512891,
+          "tag": "TP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "setId": "34897759"
+    },
+    {
+      "wChar": "Bayonetta",
+      "lChar": "Dark Samus",
+      "wEntrant": "6726942",
+      "lEntrant": "6723673",
+      "wPlayers": [
+        {
+          "id": 338455,
+          "tag": "Dom"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1258200,
+          "tag": "Chizl"
+        }
+      ],
+      "setId": "34897757"
+    },
+    {
+      "wChar": "Bayonetta",
+      "lChar": "Dark Samus",
+      "wEntrant": "6726942",
+      "lEntrant": "6723673",
+      "wPlayers": [
+        {
+          "id": 338455,
+          "tag": "Dom"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1258200,
+          "tag": "Chizl"
+        }
+      ],
+      "setId": "34897757"
+    },
+    {
+      "wChar": "Ganondorf",
+      "lChar": "Fox",
+      "wEntrant": "6748216",
+      "lEntrant": "6715712",
+      "wPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1075630,
+          "tag": "King David"
+        }
+      ],
+      "setId": "34897758"
+    },
+    {
+      "wChar": "Bowser",
+      "lChar": "Fox",
+      "wEntrant": "6748216",
+      "lEntrant": "6715712",
+      "wPlayers": [
+        {
+          "id": 1393083,
+          "tag": "flipflop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1075630,
+          "tag": "King David"
+        }
+      ],
+      "setId": "34897758"
+    },
+    {
+      "wChar": "Shulk",
+      "lChar": "Lucas",
+      "wEntrant": "6748198",
+      "lEntrant": "6719185",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1870551,
+          "tag": "Jhawk"
+        }
+      ],
+      "setId": "34897755"
+    },
+    {
+      "wChar": "Steve",
+      "lChar": "Lucas",
+      "wEntrant": "6748198",
+      "lEntrant": "6719185",
+      "wPlayers": [
+        {
+          "id": 1112983,
+          "tag": "AKFirez"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1870551,
+          "tag": "Jhawk"
+        }
+      ],
+      "setId": "34897755"
+    },
+    {
+      "wChar": "Dark Samus",
+      "lChar": "Falco",
+      "wEntrant": "6723673",
+      "lEntrant": "6748711",
+      "wPlayers": [
+        {
+          "id": 1258200,
+          "tag": "Chizl"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "setId": "34897752"
+    },
+    {
+      "wChar": "Dark Samus",
+      "lChar": "Zero Suit Samus",
+      "wEntrant": "6723673",
+      "lEntrant": "6748711",
+      "wPlayers": [
+        {
+          "id": 1258200,
+          "tag": "Chizl"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1262207,
+          "tag": "LoopZoop"
+        }
+      ],
+      "setId": "34897752"
+    }
+  ],
+  "complete": false,
+  "source": "research_notes/ub-smash-royale"
+}

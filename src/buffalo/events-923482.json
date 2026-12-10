@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1648741,
+    "name": "MarioKart Wii - Free For All (Single Elimination)",
+    "slug": "tournament/mariokart-wii-bracket-1-fair-trade-games-2-0/event/mariokart-wii-free-for-all-single-elimination",
+    "numEntrants": 3,
+    "videogame": {
+      "id": 5757,
+      "displayName": "Mario Kart Wii"
+    }
+  },
+  {
+    "id": 1648754,
+    "name": "MarioKart Wii - Team Balloon Battle (Single Elimination)",
+    "slug": "tournament/mariokart-wii-bracket-1-fair-trade-games-2-0/event/mariokart-wii-team-balloon-battle-single-elimination",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 5757,
+      "displayName": "Mario Kart Wii"
+    }
+  },
+  {
+    "id": 1648747,
+    "name": "MarioKart Wii - Team Coin Battle (Single Elimination)",
+    "slug": "tournament/mariokart-wii-bracket-1-fair-trade-games-2-0/event/mariokart-wii-team-coin-battle-single-elimination",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 5757,
+      "displayName": "Mario Kart Wii"
+    }
+  },
+  {
+    "id": 1648748,
+    "name": "MarioKart Wii - Team Versus Battle (Single Elimination)",
+    "slug": "tournament/mariokart-wii-bracket-1-fair-trade-games-2-0/event/mariokart-wii-team-versus-battle-single-elimination",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 5757,
+      "displayName": "Mario Kart Wii"
+    }
+  }
+]

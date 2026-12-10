@@ -1,0 +1,27 @@
+{
+  "tournament": {
+    "id": 644265,
+    "name": "Monday Night Smashball @ Heart of the Game 51 ft. All of them",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-51-ft-all",
+    "startAt": 1709593200,
+    "city": "Buffalo",
+    "venueName": null,
+    "isOnline": false
+  },
+  "event": {
+    "id": 1089797,
+    "name": "Melee Singles",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-51-ft-all/event/melee-singles",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [],
+  "standings": [],
+  "sets": [],
+  "games": [],
+  "complete": false,
+  "source": "research_notes/monday-night-smashball"
+}
