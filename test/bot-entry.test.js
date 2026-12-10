@@ -134,6 +134,19 @@ test('the real mention listener answers and logs a refused reply without crashin
   assert.match(denied.err, /mention failed: missing reply permission/);
 });
 
+test('AI answers replace their progress message in both mentions and slash commands', (t) => {
+  const result = runBot(t, { ...SINGLE, ANTHROPIC_API_KEY: 'test-key' }, {
+    messages: [{ content: 'How do I beat Palutena as Joker?' }],
+    interactions: [{ command: 'ask-me', strings: { prompt: 'Should I attend Monday Night SmashBall?' }, wait: 100 }],
+  });
+  assert.equal(result.status, 0, result.err);
+  assert.match(result.out, /FAKE mention .*Checking your question/);
+  assert.match(result.out, /FAKE mention edit .*Direct helper answer/);
+  assert.match(result.out, /FAKE edit .*Checking your question/);
+  assert.match(result.out, /FAKE edit .*Direct helper answer/);
+  assert.doesNotMatch(result.out, /Buffalo file covers|Wait 30 seconds/);
+});
+
 test('a command that fails hears why however far it got, and a button goes back the way it was', (t) => {
   // discord refusing the answer is what makes each of these fail, so the error reply has somewhere else to go
   const { status, out, err } = runBot(t, SINGLE, {

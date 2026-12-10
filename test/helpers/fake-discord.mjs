@@ -22,6 +22,14 @@ const { setRequestGap } = await import('../../src/startgg/queue.js');
 setRequestGap(0);
 
 globalThis.fetch = async (url, options) => {
+  if (String(url).includes('api.anthropic.com')) {
+    const request = JSON.parse(options.body);
+    return new Response(JSON.stringify({
+      id: 'test-message', type: 'message', role: 'assistant', model: request.model,
+      content: [{ type: 'text', text: request.system?.startsWith('Check whether') ? 'YES' : 'Direct helper answer.' }],
+      stop_reason: 'end_turn', usage: { input_tokens: 1, output_tokens: 1 },
+    }), { headers: { 'content-type': 'application/json' } });
+  }
   if (!String(url).includes('start.gg')) return { ok: false, status: 404, json: async () => ({}), arrayBuffer: async () => new ArrayBuffer(0) };
   const statuses = { 'bad-token': 401, down: 500 };
   const status = statuses[scenario.startgg] ?? 200;
@@ -120,6 +128,7 @@ async function afterBoot(client) {
       reply: async (payload) => {
         if (spec.fails) throw Error('missing reply permission');
         say('mention', payload);
+        return { edit: async (changed) => say('mention edit', changed) };
       },
     };
     await Promise.all(client.listeners(Events.MessageCreate).map((handler) => handler(message)));

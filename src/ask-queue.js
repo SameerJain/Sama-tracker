@@ -1,0 +1,29 @@
+import { t } from './i18n.js';
+
+const waiting = [];
+let running = 0;
+
+// AI jobs have their own limit; start.gg requests still take turns in its shared queue.
+export async function inAskQueue(work, { scope, onStatus = () => {} } = {}) {
+  if (waiting.length >= 20 || (scope && waiting.filter((job) => job.scope === scope).length >= 3)) {
+    return t('You already have several questions queued. Let one finish before sending another.');
+  }
+  const notify = async (text) => {
+    try { await onStatus(text); }
+    catch (err) { console.error('helper progress failed:', err.name); }
+  };
+  if (running >= 3) {
+    const position = waiting.length + 1;
+    const ready = new Promise((resolve) => waiting.push({ scope, resolve }));
+    await notify(t`Your question is queued. Position: ${position}.`);
+    await ready;
+  } else running++;
+  try {
+    await notify(t('Checking your question and sources...'));
+    return await work();
+  } finally {
+    const next = waiting.shift();
+    if (next) next.resolve();
+    else running--;
+  }
+}

@@ -26,8 +26,8 @@ test('a buffalo tag gets its attendance line, anything else gets the file plus l
   assert.ok(line.length <= 1900, `answer is ${line.length} chars`);
 
   const help = await askSmash('how do I use the bot');
-  assert.match(help, /Buffalo file covers/);
-  assert.match(help, /\/stats/);
+  assert.match(help, /couldn't finish that answer/);
+  assert.match(help, /\/help/);
 });
 
 test('AI follows read-only tool requests and preserves source citations', async () => {
@@ -52,6 +52,7 @@ test('AI follows read-only tool requests and preserves source citations', async 
   assert.equal(requests[0].tools[0].max_uses, 3);
   assert.match(requests[0].system, /not a watched video/);
   assert.match(requests[0].system, /Current UTC time: \d{4}-\d\d-\d\dT/);
+  assert.equal(requests[1].system, requests[0].system, 'thinking signatures require an unchanged system prompt across tool turns');
   assert.doesNotMatch(JSON.stringify(requests), /discordId/);
 });
 
@@ -66,17 +67,83 @@ test('failed sources, paused search, empty answers, and tool budgets never inven
     ] };
     return { content: [] };
   } } };
-  assert.match(await askSmash('What can you do?', { client, lookup: async () => { throw Error('fail'); } }), /Buffalo file covers/);
+  assert.match(await askSmash('What can you do?', { client, lookup: async () => { throw Error('fail'); } }), /couldn't finish that answer/);
   assert.equal(n, 3);
   const loop = { messages: { create: async () => ({ content: [{ type: 'tool_use', name: 'unknown', id: 'loop', input: {} }] }) } };
-  assert.match(await askSmash('help', { client: loop }), /Buffalo file covers/);
-  assert.match(await askSmash('help', { client: { messages: { create: async () => { throw Error('offline'); } } } }), /Buffalo file covers/);
+  assert.match(await askSmash('help', { client: loop }), /couldn't finish that answer/);
+  assert.match(await askSmash('help', { client: { messages: { create: async () => { throw Error('offline'); } } } }), /couldn't finish that answer/);
 });
 
-test('slash and mention calls share a per-person AI spending cooldown', async () => {
+test('one person can ask several questions without a spending cooldown rejecting them', async () => {
   const client = { messages: { create: async () => ({ content: [{ type: 'text', text: 'answer' }] }) } };
   assert.equal(await askSmash('help', { client, scope: 'cooldown' }), 'answer');
-  assert.match(await askSmash('help', { client, scope: 'cooldown' }), /Wait 30 seconds/);
+  assert.equal(await askSmash('help', { client, scope: 'cooldown' }), 'answer');
+});
+
+test('a stalled model gets a deadline, an honest fallback, and frees its chat slot', async () => {
+  let signal;
+  const status = [];
+  const client = { messages: { create: async (_request, options) => {
+    signal = options.signal;
+    return new Promise(() => {});
+  } } };
+  const result = await askSmash('How can I beat Palutena as Joker?', { client, timeoutMs: 10, onStatus: (text) => status.push(text) });
+  assert.match(result, /couldn't finish that answer/);
+  assert.doesNotMatch(result, /Buffalo file covers/);
+  assert.equal(signal.aborted, true);
+  assert.match(status[0], /Checking/);
+});
+
+test('the relevance failsafe repairs an unrelated reply once and rejects a second bad reply', async () => {
+  let checks = 0, answers = 0;
+  const client = { messages: { create: async (request) => {
+    if (request.system.startsWith('Check whether')) return { content: [{ type: 'text', text: ++checks === 1 ? 'No.' : 'YES' }] };
+    answers++;
+    return { content: [{ type: 'text', text: answers === 1 ? 'The Buffalo archive covers many players.' : 'As Joker, bait Palutena into an unsafe approach.' }] };
+  } } };
+  assert.match(await askSmash('How can I beat Palutena as Joker?', { client }), /As Joker/);
+  assert.equal(answers, 2);
+  const wrong = { messages: { create: async (request) => ({ content: [{ type: 'text', text: request.system.startsWith('Check whether') ? 'NO' : 'Unrelated answer.' }] }) } };
+  assert.match(await askSmash('How do I beat Fox in Melee?', { client: wrong }), /couldn't finish that answer/);
+  const checkDown = { messages: { create: async (request) => {
+    if (request.system.startsWith('Check whether')) throw Error('validator down');
+    return { content: [{ type: 'text', text: 'A direct answer.' }] };
+  } } };
+  assert.equal(await askSmash('help', { client: checkDown }), 'A direct answer.');
+});
+
+test('video questions can read transcripts rather than treating a title as evidence', async () => {
+  let calls = 0, input;
+  const client = { messages: { create: async (request) => {
+    if (request.system.startsWith('Check whether')) return { content: [{ type: 'text', text: 'YES' }] };
+    if (calls++ === 0) return { content: [{ type: 'tool_use', name: 'youtube_transcript', id: 'captions', input: { video: 'aaaaaaaaaaa', from: 8 } }] };
+    assert.match(request.messages.at(-1).content[0].content, /Punish the landing/);
+    return { content: [{ type: 'text', text: 'The caption at 8 seconds discusses punishing a landing: https://www.youtube.com/watch?v=aaaaaaaaaaa&t=8s' }] };
+  } } };
+  const answer = await askSmash('Read this guide', { client, transcript: async (video, options) => {
+    input = { video, from: options.from };
+    return { available: true, segments: [{ seconds: 8, text: 'Punish the landing.' }] };
+  } });
+  assert.deepEqual(input, { video: 'aaaaaaaaaaa', from: 8 });
+  assert.match(answer, /&t=8s/);
+});
+
+test('context stays within one persons channel, is bounded, and keeps only plain exchanges', async () => {
+  const seen = [];
+  const client = { messages: { create: async (request) => {
+    if (request.system.startsWith('Check whether')) return { content: [{ type: 'text', text: 'YES' }] };
+    seen.push(JSON.parse(request.messages[0].content));
+    return { content: [{ type: 'text', text: 'A useful answer.' }] };
+  } } };
+  for (const q of ['I play Joker', 'What about landing?', 'And recovery?', 'What about grabs?']) {
+    await askSmash(q, { client, contextKey: 'one-person-one-channel' });
+  }
+  assert.equal(seen[0].previousHelperExchanges.length, 0);
+  assert.equal(seen[1].previousHelperExchanges[0].question, 'I play Joker');
+  assert.equal(seen[3].previousHelperExchanges.length, 2);
+  assert.equal(seen[3].previousHelperExchanges[0].question, 'What about landing?');
+  await askSmash('Who am I?', { client, contextKey: 'someone-else-or-another-channel' });
+  assert.equal(seen.at(-1).previousHelperExchanges.length, 0);
 });
 
 test('live tools validate input, call queued start.gg lookups, and omit Discord connections', async () => {

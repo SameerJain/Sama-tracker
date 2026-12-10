@@ -360,7 +360,7 @@ const runs = [
   ['t-o', { group: 'role', subcommand: 'remove', values: { user: { id: 'someone', bot: false, displayName: 'Someone' } } }, /Someone isn't a TO/],
   ['t-o', { group: 'role', subcommand: 'set-matchmaking', values: { game: 'ult', role: { id: 'wifi-1', name: 'Wifi', mentionable: true } } }, /Using Wifi for Ultimate matchmaking pings now/],
   ['t-o', { group: 'role', subcommand: 'set-reminders', values: { role: { id: 'wifi-2', name: 'Wifi', mentionable: true } } }, /Using Wifi for reg reminder pings now/],
-  ['ask-me', { values: { prompt: 'how do I use the bot' } }, /Buffalo file covers/],
+  ['ask-me', { values: { prompt: 'how do I use the bot' } }, /couldn't finish that answer/],
   ['stream_link', {}, /twitch\.tv\/localstream/],
   ['who-registered', { values: { tournament: 'start.gg/tournament/soon' } }, /Registered from this server · 1/],
   ['registration-warn', { values: { tournament: 'start.gg/tournament/soon', user: { id: 'someone', bot: false, displayName: 'Someone' } } }, /"content":"<@someone>"/],

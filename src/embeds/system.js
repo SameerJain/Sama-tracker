@@ -389,7 +389,7 @@ export function help(verbose = false) {
     showGroup('ask',
       t('**Smash helper**'),
       t('`/ask-me` ask about Buffalo stats, matchups, or how to use the bot. Plain text answer, like "how often did Tea attend" or "how do I beat Snake"'),
-      t('-# Mention me directly for the same helper in plain text. It can research guides, memes, upcoming events and registration links, and use saved Buffalo brackets or live start.gg lookups. Sources and sample limits matter. `/t-o feature-select group:ask` turns both forms on or off'),
+      t('-# Mention me for the same plain-text helper. It reads available YouTube captions, researches guides and registration, and checks saved or live results. Three questions run at once; others show a queued position. `/t-o feature-select group:ask` controls both'),
     ),
     showGroup('stats',
       t('**Player stats**'),

@@ -10,12 +10,11 @@ delete process.env.ANTHROPIC_API_KEY;
 const { state } = await import('../src/store.js');
 const { groupOf } = await import('../src/commands/definitions.js');
 const { handleCommand } = await import('../src/commands/index.js');
-const { handleMention, __resetMentions } = await import('../src/mentions.js');
+const { handleMention } = await import('../src/mentions.js');
 after(() => rmSync(directory, { recursive: true, force: true }));
 
 beforeEach(() => {
   Object.assign(state, { messages: { commandsOff: [] } });
-  __resetMentions();
 });
 
 function slash() {
@@ -53,7 +52,7 @@ test('/ask-me is in the Smash helper group, off and on like any feature', async 
   state.messages.commandsOff = [];
   const on = slash();
   await handleCommand(on);
-  assert.match(on.calls.map(([, result]) => result.content ?? '').join('\n'), /Buffalo file covers/);
+  assert.match(on.calls.map(([, result]) => result.content ?? '').join('\n'), /couldn't finish that answer/);
 });
 
 test('@mentions answer when on and point at feature-select when off', async () => {

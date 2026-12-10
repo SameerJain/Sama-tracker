@@ -6,30 +6,30 @@ import { split } from './embeds/shared.js';
 import { t } from './i18n.js';
 import { asCommand } from './startgg.js';
 
-const lastAsked = new Map();
 export async function handleMention(message, client) {
   if (!message.guildId || message.author?.bot || message.webhookId) return false;
   if (!isMultiGuild() && process.env.GUILD_ID && message.guildId !== process.env.GUILD_ID) return false;
   const direct = message.mentions?.users?.has(client.user.id) ?? message.mentions?.has(client.user);
   if (!direct) return false;
+  let progress;
+  const payload = (content) => ({ content, allowedMentions: { parse: [], repliedUser: false } });
+  const onStatus = async (content) => {
+    if (progress?.edit) await progress.edit(payload(content));
+    else progress = await message.reply(payload(content));
+  };
   const run = async () => {
     if (!commandsOn('ask')) return t('The Smash helper is off in this server. A TO can turn it back on with `/t-o feature-select`.');
     const key = `${message.guildId}:${message.author.id}`;
-    const at = lastAsked.get(key);
-    if (at && Date.now() - at < 30000) return t('The helper is busy. Wait 30 seconds and try again.');
-    lastAsked.set(key, Date.now());
-    while (lastAsked.size > 500) lastAsked.delete(lastAsked.keys().next().value);
     const q = String(message.content ?? '').replace(/<@!?\d+>/g, '').trim();
     if (!q) return t('Ask me with your question after the ping, like "@Sama-tracker how often did Tea attend"');
     await message.channel.sendTyping().catch(() => {});
-    return asCommand(() => askSmash(q, { scope: key }), undefined, message.guildId);
+    return asCommand(() => askSmash(q, { scope: key, contextKey: `${key}:${message.channelId ?? message.channel?.id ?? ''}`, onStatus }), undefined, message.guildId);
   };
   if (isMultiGuild()) forGuild(message.guildId);
   const answer = isMultiGuild() ? await guildLocal.run(message.guildId, run) : await run();
-  for (const part of split(answer.split('\n'), 2000)) {
-    await message.reply({ content: part.join('\n'), allowedMentions: { parse: [], repliedUser: false } });
-  }
+  const [first, ...rest] = split(answer.split('\n'), 2000).map((part) => part.join('\n'));
+  if (progress?.edit) await progress.edit(payload(first));
+  else await message.reply(payload(first));
+  for (const content of rest) await message.reply(payload(content));
   return true;
 }
-
-export const __resetMentions = () => lastAsked.clear();
