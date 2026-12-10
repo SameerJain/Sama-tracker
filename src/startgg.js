@@ -13,7 +13,7 @@ export {
 } from './startgg/sets.js';
 export { getPlayerById, getPlayer, getProfiles, getConnectCodes } from './startgg/players.js';
 export {
-  getTournamentStreams, getUpcomingTournaments, getTournament, getTopEight, getRegistration, getRegistrationById, getParticipants,
-  attendeesHidden,
+  getTournamentStreams, getUpcomingTournaments, getTournament, getTopEight, getRegistration, getRegistrationById, findUpcomingTournaments,
+  getParticipants, attendeesHidden,
 } from './startgg/tournaments.js';
 export { getCharacterArt, isStartggImage, getImage } from './startgg/media.js';

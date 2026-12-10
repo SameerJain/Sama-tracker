@@ -7,7 +7,7 @@ import { join } from 'node:path';
 const directory = mkdtempSync(join(tmpdir(), 'sama-buffalo-'));
 process.env.STATE_DIR = directory;
 delete process.env.ANTHROPIC_API_KEY;
-const { buffaloTotals, matchBuffaloPlayers, buffaloPlayerLine, recentBuffaloTournaments, topBuffaloPlayers, buffaloContext, playerStats } = await import('../src/buffalo-stats.js');
+const { buffaloTotals, matchBuffaloPlayers, buffaloPlayerLine, recentBuffaloTournaments, topBuffaloPlayers, buffaloContext, playerStats, closestBuffaloPlayers } = await import('../src/buffalo-stats.js');
 after(() => rmSync(directory, { recursive: true, force: true }));
 
 test('the committed buffalo file covers the series', () => {
@@ -43,7 +43,23 @@ test('a precise query labels partial coverage and applies game, date and opponen
   const recent = buffaloContext().recent;
   assert.ok(recent.length > 0);
   assert.ok(recent.every((r, i) => !i || r.date <= recent[i - 1].date), 'recent is date-ordered, not filename-ordered');
+  assert.ok(recent.every((r) => Number.isInteger(r.entrants) && r.day), 'each recent bracket says how many entered and when, in Buffalo time');
   assert.equal(buffaloContext({ gameId: -1 }).totals.events, 0);
+});
+
+test('a partial, spaced or misspelled tag finds the most active saved player it likely means', () => {
+  for (const typed of ['kingcorey', 'King Corey', 'KingCoryFTW']) {
+    const [first] = closestBuffaloPlayers(typed);
+    assert.equal(first.tag, 'KingCoreyFTW', typed);
+    assert.ok(first.nights > 100 && first.games.includes('Ultimate'), 'the regular, with the games they played');
+  }
+  assert.equal(closestBuffaloPlayers('samitron')[0].tag, 'Samatron', 'a typo beats a short tag inside what was typed');
+  assert.ok(closestBuffaloPlayers('Samatron (Melee)').some((p) => p.tag === 'Samatron'), 'a tag inside what was typed still counts');
+  assert.deepEqual(closestBuffaloPlayers('jo'), [], 'too short to guess');
+  const missing = buffaloContext({ player: 'KingCoryFTW' });
+  assert.equal(missing.found, false);
+  assert.equal(missing.candidates[0].tag, 'KingCoreyFTW');
+  assert.match(missing.note, /Pick the likely person/);
 });
 
 test('DQs, missing scores, doubles and repeated tournament appearances stay distinct', () => {

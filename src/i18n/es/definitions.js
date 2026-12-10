@@ -238,6 +238,6 @@ export default {
   'Existing role to ping for those games': 'Rol existente para esos pings',
   'Use an existing role for Reg Reminders pings. Needs Manage Server': 'Usa un rol que ya existe para los pings de recordatorios. Necesita Gestionar servidor',
   'Existing role to ping for reg reminders': 'Rol existente para los recordatorios',
-  'Ask the Smash helper: Buffalo stats, matchups, or how to use the bot': 'Pregunta al ayudante de Smash: estadísticas de Buffalo, matchups o cómo usar el bot',
+  'Ask the Smash helper: players, upcoming events, matchups, Buffalo stats or how to use the bot': 'Pregunta al ayudante: jugadores, próximos eventos, matchups, estadísticas de Buffalo o el bot',
   'What to ask, like how often did Tea attend or how do I beat Snake': 'Qué preguntar, como cuántas veces fue Tea o cómo le gano a Snake',
 };

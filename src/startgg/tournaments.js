@@ -160,6 +160,28 @@ export async function getRegistrationById(id) {
   return data.tournament;
 }
 
+// upcoming tournaments by name anywhere, or else within 60 miles of buffalo, soonest first. the filter goes
+// in as a variable since the name is typed by whoever asked
+export async function findUpcomingTournaments({ name, gameIds } = {}) {
+  const filter = {
+    upcoming: true, past: false, ...(name ? { name } : { location: { distanceFrom: '42.8864,-78.8784', distance: '60mi' } }),
+    ...(gameIds?.length && { videogameIds: gameIds }),
+  };
+  const getPage = pagesOf(`
+    query ($filter: TournamentPageFilter, $page: Int!, $perPage: Int!) {
+      tournaments(query: { page: $page, perPage: $perPage, sortBy: "startAt asc", filter: $filter }) {
+        pageInfo { totalPages }
+        nodes {
+          name slug startAt registrationClosesAt isRegistrationOpen numAttendees city addrState venueName isOnline
+          owner { player { gamerTag } }
+          events { name numEntrants videogame { id displayName } }
+        }
+      }
+    }
+  `, { filter }, (data) => data.tournaments);
+  return (await fitPage(getPage, 1, 20)).nodes;
+}
+
 // everyone registered, with the discord they connected on start.gg if they did, and the slug a tracked
 // tournament's crew card links them by. a participant is ~3 objects, so 200 a page stays under the limit
 export async function getParticipants(tournamentId) {
