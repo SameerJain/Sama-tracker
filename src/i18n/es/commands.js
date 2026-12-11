@@ -164,7 +164,7 @@ export default {
   'You already have several questions queued. Let one finish before sending another.': 'Ya hay varias preguntas en espera. Deja que termine una antes de enviar otra.',
   'Your question is queued. Position: {0}.': 'Tu pregunta está en espera. Posición: {0}.',
   'Sama-tracker is typing...': 'Sama-tracker está escribiendo...',
-  'Error: the Smash helper is out of AI credits.': 'Error: el ayudante de Smash se quedó sin créditos de IA.',
+  'Error code 67.': 'Código de error 67.',
   'I couldn\'t finish that answer. Please try again, or use `/help` for bot commands.': 'No pude terminar esa respuesta. Vuelve a intentarlo o usa `/help` para ver los comandos del bot.',
   '{0}{1}: {2} recorded tournaments, {3} bracket wins, best placement {4}; sets {5}-{6}; scored games {7}-{8}.': '{0}{1}: {2} torneos registrados, {3} brackets ganados, mejor puesto {4}; sets {5}-{6}; juegos con marcador {7}-{8}.',
   'Pick a non-staff role below my role, not a managed role or @everyone. People can give themselves this role.': 'Elige un rol sin permisos de moderación y debajo del mío, no uno administrado ni @everyone. Cualquiera puede darse este rol.',
