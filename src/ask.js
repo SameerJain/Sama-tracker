@@ -18,7 +18,7 @@ const conversations = new Map();
 // rivals and rivals ii. upcoming searches default to these so nearby fighting game events stay out
 const SMASH_GAMES = [1386, 1, 33602, 3, 29, 4, 24, 53945];
 const FAILED = 'I couldn\'t finish that answer. Please try again, or use `/help` for bot commands.';
-const NO_CREDITS = 'Error: the Smash helper is out of AI credits.';
+const NO_CREDITS = 'Error code 67.';
 const SYSTEM = `You are Sama-tracker's clear, practical Smash helper, not sam.ai's character.
 Help people use the bot, research Buffalo and western NY results, and improve at any Smash game, Project+ or Rivals.
 Stat commands accept pasted start.gg profile links or IDs without tracking or linking that player first. Linking is only needed to identify yourself when leaving a player option blank.

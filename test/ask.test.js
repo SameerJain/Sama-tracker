@@ -124,7 +124,7 @@ test('the relevance failsafe repairs an unrelated reply once and rejects a secon
   const lowBalance = Object.assign(Error('400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API."}}'), { status: 400 });
   for (const err of [lowBalance, Object.assign(Error('billing'), { status: 402 })]) {
     const broke = { messages: { create: async () => { throw err; } } };
-    assert.equal(await askSmash('who is samatron', { client: broke, contextKey: 'out-of-credits' }), 'Error: the Smash helper is out of AI credits.', 'no credits reads as a plain error, with no archive lines');
+    assert.equal(await askSmash('who is samatron', { client: broke, contextKey: 'out-of-credits' }), 'Error code 67.', 'no credits reads as a plain error, with no archive lines');
   }
   let remembered;
   await askSmash('who is samatron', { contextKey: 'out-of-credits', client: { messages: { create: async (request) => {
