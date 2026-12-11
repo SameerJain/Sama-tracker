@@ -12,6 +12,9 @@ after(() => rmSync(directory, { recursive: true, force: true }));
 const nextTurn = () => new Promise(setImmediate);
 
 test('three chats run together, waiting questions get an immediate position and start in order', async () => {
+  const direct = [];
+  assert.equal(await inAskQueue(async () => 'direct', { onStatus: (s) => direct.push(s) }), 'direct');
+  assert.equal(direct.length, 0, 'unqueued jobs get no status');
   const releases = [], started = [], statuses = [];
   const work = (id) => async () => { started.push(id); await new Promise((resolve) => releases.push(resolve)); return id; };
   const jobs = [0, 1, 2].map((id) => inAskQueue(work(id)));
@@ -28,7 +31,7 @@ test('three chats run together, waiting questions get an immediate position and 
   releases[0]();
   await nextTurn();
   assert.deepEqual(started, [0, 1, 2, 3]);
-  assert.match(statuses.at(-1), /Checking/);
+  assert.match(statuses.at(-1), /Sama-tracker is typing/);
   releases[1]();
   releases[2]();
   await nextTurn();
@@ -45,5 +48,11 @@ test('the global queue is bounded, and a failed job or progress edit never wedge
   releases.forEach((release) => release());
   await Promise.all([...running, ...waiting]);
   await assert.rejects(inAskQueue(async () => { throw Error('failed job'); }), /failed job/);
-  assert.equal(await inAskQueue(async () => 'still works', { onStatus: () => { throw Error('Discord refused'); } }), 'still works');
+  const held = [0, 1, 2].map(() => inAskQueue(() => new Promise((resolve) => releases.push(resolve))));
+  await nextTurn();
+  const queuedRefused = inAskQueue(async () => 'still works', { onStatus: () => { throw Error('Discord refused'); } });
+  await nextTurn();
+  releases.splice(-3).forEach((release) => release());
+  assert.equal(await queuedRefused, 'still works', 'a refused progress edit still lets the queued job run');
+  await Promise.all(held);
 });

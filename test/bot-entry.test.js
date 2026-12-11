@@ -140,9 +140,10 @@ test('AI answers replace their progress message in both mentions and slash comma
     interactions: [{ command: 'ask-me', strings: { prompt: 'Should I attend Monday Night SmashBall?' }, wait: 100 }],
   });
   assert.equal(result.status, 0, result.err);
-  assert.match(result.out, /FAKE mention .*Checking your question/);
-  assert.match(result.out, /FAKE mention edit .*Direct helper answer/);
-  assert.match(result.out, /FAKE edit .*Checking your question/);
+  assert.match(result.out, /FAKE typing/);
+  assert.match(result.out, /FAKE mention .*Direct helper answer/);
+  assert.doesNotMatch(result.out, /Checking your question/);
+  assert.doesNotMatch(result.out, /FAKE mention edit/);
   assert.match(result.out, /FAKE edit .*Direct helper answer/);
   assert.doesNotMatch(result.out, /Buffalo file covers|Wait 30 seconds/);
 });

@@ -49,11 +49,23 @@ test('AI follows read-only tool requests without tacking a sources list onto eve
   assert.equal(answer, 'Here are the recorded results.', 'citation blocks join into one sentence, with no Sources list added');
   assert.match(requests[1].messages.at(-1).content[0].content, /setWins/);
   assert.equal(requests[0].tools[0].max_uses, 5);
+  assert.deepEqual(requests.find((r) => r.system.startsWith('Check whether')).thinking, { type: 'disabled' }, 'between_tools is sonnet 5.5 only and 400s on haiku');
   assert.equal(requests[0].tools[0].allowed_domains, undefined, 'web search can reach any public page');
   assert.match(requests[0].system, /most likely person instead of asking/);
   assert.match(requests[0].system, /SMASH ROYALE/);
+  assert.match(requests[0].system, /Never list their events one by one/);
+  assert.match(requests[0].system, /A lookup, like a date, a result, a link or who someone is, gets just the answer and its link/);
+  assert.match(requests[0].system, /none goes over 1500/);
+  assert.match(requests[0].system, /not about Smash or this bot, reply with one short sentence/);
+  assert.match(requests[0].system, /Nerves, tilt, losing streaks and confidence at tournaments are Smash questions/);
   assert.equal(requests[0].max_tokens, 16000, 'thinking shares the budget, so it needs room to answer');
   assert.match(requests[0].system, /not a watched video/);
+  assert.match(requests[0].system, /Mention a video or VOD only with its link/);
+  assert.match(requests[0].system, /Name only commands in the supplied commands list/);
+  assert.match(requests[0].system, /who-registered/);
+  assert.match(requests[0].system, /never attribute it in the text/);
+  assert.match(requests[0].system, /Start with the answer itself, never a restatement of the question/);
+  assert.match(requests[0].system, /If one line answers it, send only that line, and a fragment is fine/);
   assert.match(requests[0].system, /Current UTC time: \d{4}-\d\d-\d\dT/);
   assert.equal(requests[1].system, requests[0].system, 'thinking signatures require an unchanged system prompt across tool turns');
   assert.doesNotMatch(JSON.stringify(requests), /discordId/);
@@ -94,7 +106,7 @@ test('a stalled model gets a deadline, an honest fallback, and frees its chat sl
   assert.match(result, /couldn't finish that answer/);
   assert.doesNotMatch(result, /Buffalo file covers/);
   assert.equal(signal.aborted, true);
-  assert.match(status[0], /Checking/);
+  assert.equal(status.length, 0, 'an unqueued job sends no status while it stalls');
 });
 
 test('the relevance failsafe repairs an unrelated reply once and rejects a second bad reply', async () => {
@@ -108,6 +120,18 @@ test('the relevance failsafe repairs an unrelated reply once and rejects a secon
   assert.equal(answers, 2);
   const wrong = { messages: { create: async (request) => ({ content: [{ type: 'text', text: request.system.startsWith('Check whether') ? 'NO' : 'Unrelated answer.' }] }) } };
   assert.match(await askSmash('How do I beat Fox in Melee?', { client: wrong }), /couldn't finish that answer/);
+  // the real reply on 2026-12-10 was a 400 with this message, not the documented 402
+  const lowBalance = Object.assign(Error('400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API."}}'), { status: 400 });
+  for (const err of [lowBalance, Object.assign(Error('billing'), { status: 402 })]) {
+    const broke = { messages: { create: async () => { throw err; } } };
+    assert.equal(await askSmash('who is samatron', { client: broke, contextKey: 'out-of-credits' }), 'Error: the Smash helper is out of AI credits.', 'no credits reads as a plain error, with no archive lines');
+  }
+  let remembered;
+  await askSmash('who is samatron', { contextKey: 'out-of-credits', client: { messages: { create: async (request) => {
+    remembered ??= JSON.parse(request.messages[0].content).previousHelperExchanges;
+    return { content: [{ type: 'text', text: 'A direct answer.' }] };
+  } } } });
+  assert.deepEqual(remembered, [], 'the error is not remembered as an exchange');
   const checkDown = { messages: { create: async (request) => {
     if (request.system.startsWith('Check whether')) throw Error('validator down');
     return { content: [{ type: 'text', text: 'A direct answer.' }] };
@@ -158,7 +182,11 @@ test('live tools validate input, call queued start.gg lookups, and omit Discord 
     const { query, variables } = JSON.parse(options.body);
     let data;
     const user = { id: 1, slug: 'user/deadbeef', player: { id: 10, gamerTag: 'Player' }, images: [], authorizations: [{ externalId: 'private-discord-id' }] };
-    if (query.includes('events(query:')) {
+    if (query.includes('participants(query:')) {
+      data = { tournament: { participants: { pageInfo: { totalPages: 1 }, nodes: variables.id === 2 ? [] : [{ gamerTag: 'IcyYoYo', user: { id: 5, slug: 'user/abc', authorizations: [{ externalId: 'private-discord-id' }] } }] } } };
+    } else if (query.includes('standings(query:')) {
+      data = { e7: { state: 'COMPLETED', standings: { nodes: [{ placement: 1, isFinal: true, entrant: { name: 'IcyYoYo' } }] } } };
+    } else if (query.includes('events(query:')) {
       data = { user: { events: { pageInfo: { totalPages: 1 }, nodes: [
         { name: 'Melee', slug: 'tournament/local/event/melee', startAt: 100, state: 'COMPLETED', videogame: { id: 1, displayName: 'Melee' }, tournament: { name: 'Local' }, userEntrant: { standing: { placement: 1 } } },
         { name: 'Ultimate', startAt: 200, state: 'COMPLETED', videogame: { id: 1386 }, tournament: { name: 'Local' }, userEntrant: { standing: { placement: 2 } } },
@@ -172,7 +200,11 @@ test('live tools validate input, call queued start.gg lookups, and omit Discord 
           owner: { player: { gamerTag: 'TO' } }, events: [{ name: 'Ultimate Singles', numEntrants: 20, videogame: { id: 1386, displayName: 'Ultimate' } }] },
         { name: 'No events yet', slug: 'tournament/empty', startAt: 4000, isOnline: true },
       ] } };
-    } else if (query.includes('tournament(slug:')) data = { tournament: variables.slug.endsWith('missing') ? null : { name: 'Local', startAt: 2000, isRegistrationOpen: true, events: [{ name: 'Melee' }] } };
+    } else if (query.includes('tournament(slug:')) {
+      const kind = variables.slug.split('/')[1];
+      data = { tournament: kind === 'missing' ? null : { id: { hidden: 2, big: 3 }[kind] ?? 1, name: 'Local', startAt: kind === 'big' ? 9e9 : 2000, isRegistrationOpen: true,
+        numAttendees: { hidden: null, big: 500 }[kind] ?? 1, ...(kind === 'local' && { events: [{ id: 7, name: 'Melee', slug: 'tournament/local/event/melee' }] }) } };
+    }
     else data = { user: variables.slug.endsWith('missing') ? null : user };
     return { ok: true, status: 200, json: async () => ({ data }) };
   };
@@ -208,6 +240,15 @@ test('live tools validate input, call queued start.gg lookups, and omit Discord 
     assert.equal(t.isRegistrationOpen, true);
     assert.match(t.starts, /^Wednesday, December 31, 1969/, 'times come as Buffalo dates, not unix seconds');
     assert.equal(t.register, 'https://www.start.gg/tournament/local/register');
+    assert.deepEqual(t.registered, ['IcyYoYo']);
+    assert.deepEqual(t.events, [{ name: 'Melee', link: 'https://www.start.gg/tournament/local/event/melee', finished: true, top8: [{ placement: 1, tag: 'IcyYoYo' }] }]);
+    assert.doesNotMatch(JSON.stringify(t), /private-discord-id/, 'registered tags only, never discord ids');
+    assert.equal((await tool('startgg_tournament', { slug: 'tournament/hidden' })).registered, 'hidden by the organizer');
+    const before = requests;
+    const big = await tool('startgg_tournament', { slug: 'tournament/big' });
+    assert.equal(big.registered, null);
+    assert.deepEqual(big.events, []);
+    assert.equal(requests - before, 1, 'a big upcoming tournament costs one request: no entrant list, no results');
     assert.match((await tool('upcoming_tournaments', { name: '  ' })).error, /tournament name/);
     assert.match((await tool('upcoming_tournaments', { gameId: '1386' })).error, /game id/);
     assert.equal(filters.length, 0, 'bad input never reaches start.gg');

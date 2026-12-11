@@ -15,7 +15,10 @@ const client = { user: { id: 'bot-id', username: 'Sama-tracker' } };
 function message({ content, author = 'someone', mentioned = true, guildId = 'guild-1' }) {
   const sent = [];
   // discord's reply returns a message, which has its own reply for the follow-ups
-  const followUp = async (payload) => { sent.push(payload.content); return { reply: followUp }; };
+  const followUp = async (payload) => {
+    sent.push(payload.content);
+    return { edit: async (changed) => { sent.push(changed.content); }, reply: followUp };
+  };
   return {
     sent, content, guildId, author: { id: author, bot: author === 'bot' },
     mentions: { has: (user) => mentioned && user?.id === 'bot-id' },

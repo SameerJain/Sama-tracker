@@ -22,8 +22,15 @@ export async function handleMention(message, client) {
     const key = `${message.guildId}:${message.author.id}`;
     const q = String(message.content ?? '').replace(/<@!?\d+>/g, '').trim();
     if (!q) return t('Ask me with your question after the ping, like "@Sama-tracker how often did Tea attend"');
-    await message.channel.sendTyping().catch(() => {});
-    return asCommand(() => askSmash(q, { scope: key, contextKey: `${key}:${message.channelId ?? message.channel?.id ?? ''}`, onStatus }), undefined, message.guildId);
+    const typing = () => message.channel.sendTyping().catch(() => {});
+    typing();
+    // discord's typing line fades after ~10s, so it needs refreshing
+    const keepTyping = setInterval(typing, 8000);
+    try {
+      return await asCommand(() => askSmash(q, { scope: key, contextKey: `${key}:${message.channelId ?? message.channel?.id ?? ''}`, onStatus }), undefined, message.guildId);
+    } finally {
+      clearInterval(keepTyping);
+    }
   };
   if (isMultiGuild()) forGuild(message.guildId);
   const answer = isMultiGuild() ? await guildLocal.run(message.guildId, run) : await run();

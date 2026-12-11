@@ -39,7 +39,7 @@ test('a precise query labels partial coverage and applies game, date and opponen
   assert.ok(context.players.length >= 1);
   assert.ok(context.players.every((p) => p.sets.every((s) => s.game.id === 1386)));
   assert.ok(context.players.every((p) => p.sets.every((s) => [...s.wPlayers, ...s.lPlayers].some((who) => who.tag === 'MysticArts'))));
-  assert.match(context.note, /not proof of physical attendance/);
+  assert.match(context.note, /counts are minimums/);
   const recent = buffaloContext().recent;
   assert.ok(recent.length > 0);
   assert.ok(recent.every((r, i) => !i || r.date <= recent[i - 1].date), 'recent is date-ordered, not filename-ordered');

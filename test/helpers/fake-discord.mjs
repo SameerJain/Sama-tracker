@@ -124,7 +124,7 @@ async function afterBoot(client) {
   for (const spec of scenario.messages ?? []) {
     const message = {
       guildId: process.env.GUILD_ID, content: spec.content, author: { id: 'mentioner' },
-      mentions: { users: { has: () => true } }, channel: { sendTyping: async () => {} },
+      mentions: { users: { has: () => true } }, channel: { sendTyping: async () => say('typing') },
       reply: async (payload) => {
         if (spec.fails) throw Error('missing reply permission');
         say('mention', payload);
