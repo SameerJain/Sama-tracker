@@ -140,6 +140,6 @@ export function buffaloContext({ player, gameId, since, until, tournament, oppon
         .map((s) => ({ ...s, tournament: r.tournament.name, game: r.event.videogame, source: `https://www.start.gg/set/${s.id}` })));
       return { stats, sets: sets.slice(-20), matchingSets: sets.length };
     }),
-    note: 'Recorded tournaments are appearances in saved entrant/standing lists, not proof of physical attendance. Partial brackets, guests and separate accounts may undercount people or results. No career-wide claims.',
+    note: 'Saved brackets miss some events, so counts are minimums, not a whole career.',
   };
 }

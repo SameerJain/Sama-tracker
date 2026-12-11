@@ -12,14 +12,15 @@ export async function inAskQueue(work, { scope, onStatus = () => {} } = {}) {
     try { await onStatus(text); }
     catch (err) { console.error('helper progress failed:', err.name); }
   };
-  if (running >= 3) {
+  const queued = running >= 3;
+  if (queued) {
     const position = waiting.length + 1;
     const ready = new Promise((resolve) => waiting.push({ scope, resolve }));
     await notify(t`Your question is queued. Position: ${position}.`);
     await ready;
   } else running++;
   try {
-    await notify(t('Checking your question and sources...'));
+    if (queued) await notify(t('Sama-tracker is typing...'));
     return await work();
   } finally {
     const next = waiting.shift();

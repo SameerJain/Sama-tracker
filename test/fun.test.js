@@ -667,14 +667,14 @@ test('queued fun posts survive a restart instead of discarding paid-for Claude p
   assert.deepEqual(state.funQueue['queue-test'] ?? [], []);
 });
 
-test('posts queued under another model get remade on sonnet instead of served', async (t) => {
+test('posts queued under another model get remade on haiku instead of served', async (t) => {
   fakeSites();
   t.mock.method(Math, 'random', () => 0.5);
-  assert.equal(MODEL, 'claude-sonnet-5-5');
+  assert.equal(MODEL, 'claude-haiku-5-5');
   const shot = (n) => ({ url: `https://images.example/old-${n}.png` });
   state.funQueue['model-test'] = [
     { id: 0, text: 'old post', screenshot: shot(0) },
-    { id: 1, text: 'older post', screenshot: shot(1), model: 'claude-haiku-5-5' },
+    { id: 1, text: 'older post', screenshot: shot(1), model: 'claude-sonnet-5-5' },
   ];
   const sent = [];
   countingFun('model-test', sent, 'fresh');
