@@ -63,7 +63,7 @@ globalThis.fetch = async (url) => {
     if (detailsFail) throw new Error('ESPN down');
     return { ok: true, json: async () => summary };
   }
-  assert.match(String(url), /site\.api\.espn\.com/);
+  assert.match(String(url), /site\.web\.api\.espn\.com/);
   return { ok: true, json: async () => ({ events: scheduled }) };
 };
 
