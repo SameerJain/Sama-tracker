@@ -3,8 +3,20 @@
     "id": 877254,
     "name": "UB Smash Club SQUAD STRIKE",
     "slug": "tournament/ub-smash-club-squad-strike-1",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "170 Founders Prom, Buffalo, NY 14228, USA",
+    "numAttendees": 12,
     "startAt": 1770249600,
-    "isOnline": false
+    "endAt": 1770264000,
+    "isOnline": false,
+    "lat": 43.00107999999999,
+    "lng": -78.78855999999999,
+    "owner": {
+      "id": 629921
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1553004,
@@ -16,7 +28,128 @@
       "displayName": "Ultimate"
     }
   },
-  "entrants": [],
+  "entrants": [
+    {
+      "name": "DREAM BIG | liakk",
+      "players": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420",
+          "slug": "user/46892a0d"
+        }
+      ]
+    },
+    {
+      "name": "Antslayer01",
+      "players": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01",
+          "slug": "user/0135683f"
+        }
+      ]
+    },
+    {
+      "name": "Dook",
+      "players": [
+        {
+          "id": 861679,
+          "tag": "Dook",
+          "slug": "user/c698b57f"
+        }
+      ]
+    },
+    {
+      "name": "Mr. Matty O",
+      "players": [
+        {
+          "id": 3573687,
+          "tag": "Mr. Matty O",
+          "slug": "user/c57b56da"
+        }
+      ]
+    },
+    {
+      "name": "Balls | CAT",
+      "players": [
+        {
+          "id": 1423851,
+          "tag": "CAT",
+          "slug": "user/24520163"
+        }
+      ]
+    },
+    {
+      "name": "Ban",
+      "players": [
+        {
+          "id": 4964740,
+          "tag": "Ban",
+          "slug": "user/91863931"
+        }
+      ]
+    },
+    {
+      "name": "Humza",
+      "players": [
+        {
+          "id": 1493023,
+          "tag": "Humza",
+          "slug": "user/54015e1e"
+        }
+      ]
+    },
+    {
+      "name": "felix",
+      "players": [
+        {
+          "id": 1256236,
+          "tag": "felix",
+          "slug": "user/17eb61f6"
+        }
+      ]
+    },
+    {
+      "name": "SCCS | Liam1283",
+      "players": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283",
+          "slug": "user/ab92e39c"
+        }
+      ]
+    },
+    {
+      "name": "Bishop",
+      "players": [
+        {
+          "id": 2530077,
+          "tag": "Bishop",
+          "slug": "user/d633150e"
+        }
+      ]
+    },
+    {
+      "name": "Neptun3",
+      "players": [
+        {
+          "id": 4955680,
+          "tag": "Neptun3",
+          "slug": "user/5e382026"
+        }
+      ]
+    },
+    {
+      "name": "MBS | MEGA CHAD",
+      "players": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD",
+          "slug": "user/1744b404"
+        }
+      ]
+    }
+  ],
   "standings": [
     {
       "placement": 1,
@@ -105,10 +238,1244 @@
           "slug": "user/ab92e39c"
         }
       ]
+    },
+    {
+      "placement": 9,
+      "name": "Neptun3",
+      "players": [
+        {
+          "id": 4955680,
+          "tag": "Neptun3",
+          "slug": "user/5e382026"
+        }
+      ]
+    },
+    {
+      "placement": 10,
+      "name": "DREAM BIG | liakk",
+      "players": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420",
+          "slug": "user/46892a0d"
+        }
+      ]
+    },
+    {
+      "placement": 11,
+      "name": "Antslayer01",
+      "players": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01",
+          "slug": "user/0135683f"
+        }
+      ]
+    },
+    {
+      "placement": 12,
+      "name": "Ban",
+      "players": [
+        {
+          "id": 4964740,
+          "tag": "Ban",
+          "slug": "user/91863931"
+        }
+      ]
     }
   ],
-  "sets": [],
+  "sets": [
+    {
+      "id": "98963227",
+      "wPlayers": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3573687,
+          "tag": "Mr. Matty O"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963230",
+      "wPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4964740,
+          "tag": "Ban"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963178",
+      "wPlayers": [
+        {
+          "id": 4955680,
+          "tag": "Neptun3"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "98963184",
+      "wPlayers": [
+        {
+          "id": 4964740,
+          "tag": "Ban"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "98963214",
+      "wPlayers": [
+        {
+          "id": 1493023,
+          "tag": "Humza"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "98963199",
+      "wPlayers": [
+        {
+          "id": 1493023,
+          "tag": "Humza"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4955680,
+          "tag": "Neptun3"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963221",
+      "wPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1493023,
+          "tag": "Humza"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "98963219",
+      "wPlayers": [
+        {
+          "id": 4955680,
+          "tag": "Neptun3"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4964740,
+          "tag": "Ban"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963217",
+      "wPlayers": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963204",
+      "wPlayers": [
+        {
+          "id": 1493023,
+          "tag": "Humza"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "98963209",
+      "wPlayers": [
+        {
+          "id": 1493023,
+          "tag": "Humza"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963192",
+      "wPlayers": [
+        {
+          "id": 4955680,
+          "tag": "Neptun3"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963212",
+      "wPlayers": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4964740,
+          "tag": "Ban"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963210",
+      "wPlayers": [
+        {
+          "id": 3573687,
+          "tag": "Mr. Matty O"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "98963235",
+      "wPlayers": [
+        {
+          "id": 1493023,
+          "tag": "Humza"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4964740,
+          "tag": "Ban"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963197",
+      "wPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963208",
+      "wPlayers": [
+        {
+          "id": 2530077,
+          "tag": "Bishop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963215",
+      "wPlayers": [
+        {
+          "id": 2530077,
+          "tag": "Bishop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3573687,
+          "tag": "Mr. Matty O"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963207",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963185",
+      "wPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4955680,
+          "tag": "Neptun3"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963232",
+      "wPlayers": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963216",
+      "wPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963242",
+      "wPlayers": [
+        {
+          "id": 1493023,
+          "tag": "Humza"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963241",
+      "wPlayers": [
+        {
+          "id": 3573687,
+          "tag": "Mr. Matty O"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963198",
+      "wPlayers": [
+        {
+          "id": 2530077,
+          "tag": "Bishop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4964740,
+          "tag": "Ban"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963218",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963233",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963186",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963205",
+      "wPlayers": [
+        {
+          "id": 3573687,
+          "tag": "Mr. Matty O"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4964740,
+          "tag": "Ban"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "98963201",
+      "wPlayers": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963203",
+      "wPlayers": [
+        {
+          "id": 2530077,
+          "tag": "Bishop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963243",
+      "wPlayers": [
+        {
+          "id": 2530077,
+          "tag": "Bishop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963187",
+      "wPlayers": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963195",
+      "wPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3573687,
+          "tag": "Mr. Matty O"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "98963191",
+      "wPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4964740,
+          "tag": "Ban"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963190",
+      "wPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963213",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4955680,
+          "tag": "Neptun3"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963228",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1493023,
+          "tag": "Humza"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963222",
+      "wPlayers": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2530077,
+          "tag": "Bishop"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963202",
+      "wPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "98963225",
+      "wPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4964740,
+          "tag": "Ban"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963224",
+      "wPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4955680,
+          "tag": "Neptun3"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "98963188",
+      "wPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2530077,
+          "tag": "Bishop"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963189",
+      "wPlayers": [
+        {
+          "id": 3573687,
+          "tag": "Mr. Matty O"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1493023,
+          "tag": "Humza"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963180",
+      "wPlayers": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "98963181",
+      "wPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963229",
+      "wPlayers": [
+        {
+          "id": 2530077,
+          "tag": "Bishop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4955680,
+          "tag": "Neptun3"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963182",
+      "wPlayers": [
+        {
+          "id": 3573687,
+          "tag": "Mr. Matty O"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963179",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4964740,
+          "tag": "Ban"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963196",
+      "wPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963226",
+      "wPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963211",
+      "wPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963183",
+      "wPlayers": [
+        {
+          "id": 1493023,
+          "tag": "Humza"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2530077,
+          "tag": "Bishop"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963239",
+      "wPlayers": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4955680,
+          "tag": "Neptun3"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963223",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963231",
+      "wPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "98963200",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3573687,
+          "tag": "Mr. Matty O"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963194",
+      "wPlayers": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1493023,
+          "tag": "Humza"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963206",
+      "wPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4955680,
+          "tag": "Neptun3"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963220",
+      "wPlayers": [
+        {
+          "id": 3573687,
+          "tag": "Mr. Matty O"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963193",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2530077,
+          "tag": "Bishop"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963237",
+      "wPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963236",
+      "wPlayers": [
+        {
+          "id": 2530077,
+          "tag": "Bishop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963240",
+      "wPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4964740,
+          "tag": "Ban"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963238",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98963234",
+      "wPlayers": [
+        {
+          "id": 3573687,
+          "tag": "Mr. Matty O"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4955680,
+          "tag": "Neptun3"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/ub-smash-royale"
+  "complete": true,
+  "fetchedAt": 1797043050565,
+  "source": "start.gg"
 }

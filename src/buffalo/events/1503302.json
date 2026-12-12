@@ -3,10 +3,20 @@
     "id": 851391,
     "name": "Monday Night SmashBall 141 @ Heart Of The Game",
     "slug": "tournament/monday-night-smashball-141-heart-of-the-game-1",
-    "startAt": 1763422200,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 16,
+    "startAt": 1763422200,
+    "endAt": 1763441940,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 629994
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1503302,
@@ -154,7 +164,7 @@
       "players": [
         {
           "id": 3331431,
-          "tag": "lucipawz",
+          "tag": "super sonic4420",
           "slug": "user/46892a0d"
         }
       ]
@@ -174,7 +184,7 @@
       "players": [
         {
           "id": 997342,
-          "tag": "winters",
+          "tag": "Pirate token",
           "slug": "user/7564dbcc"
         }
       ]
@@ -209,7 +219,7 @@
       "players": [
         {
           "id": 3331431,
-          "tag": "lucipawz",
+          "tag": "super sonic4420",
           "slug": "user/46892a0d"
         }
       ]
@@ -220,7 +230,7 @@
       "players": [
         {
           "id": 997342,
-          "tag": "winters",
+          "tag": "Pirate token",
           "slug": "user/7564dbcc"
         }
       ]
@@ -268,6 +278,94 @@
           "slug": "user/64a38efa"
         }
       ]
+    },
+    {
+      "placement": 9,
+      "name": "ICYoyo",
+      "players": [
+        {
+          "id": 177352,
+          "tag": "ICYoyo",
+          "slug": "user/b67aa2d5"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "DG",
+      "players": [
+        {
+          "id": 2450682,
+          "tag": "DG",
+          "slug": "user/8f20fe51"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "PPB | Tone",
+      "players": [
+        {
+          "id": 1285997,
+          "tag": "Tone",
+          "slug": "user/4f0fe1f4"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "MRW",
+      "players": [
+        {
+          "id": 297614,
+          "tag": "MRW",
+          "slug": "user/81aaff42"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Bishop",
+      "players": [
+        {
+          "id": 2530077,
+          "tag": "Bishop",
+          "slug": "user/d633150e"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Grilled Cheese",
+      "players": [
+        {
+          "id": 4114317,
+          "tag": "Grilled Cheese",
+          "slug": "user/708077d5"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Jacy",
+      "players": [
+        {
+          "id": 4359792,
+          "tag": "Jacy",
+          "slug": "user/6da4d6f6"
+        }
+      ]
     }
   ],
   "sets": [
@@ -300,7 +398,7 @@
       "lPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "wScore": 3,
@@ -318,7 +416,7 @@
       "lPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "wScore": 3,
@@ -336,7 +434,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "wScore": 3,
@@ -348,13 +446,13 @@
       "wPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "wScore": 3,
@@ -366,7 +464,7 @@
       "wPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "lPlayers": [
@@ -384,7 +482,7 @@
       "wPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "lPlayers": [
@@ -474,7 +572,7 @@
       "wPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "lPlayers": [
@@ -564,7 +662,7 @@
       "wPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "lPlayers": [
@@ -690,7 +788,7 @@
       "wPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "lPlayers": [
@@ -780,7 +878,7 @@
       "wPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "lPlayers": [
@@ -827,7 +925,7 @@
       "lPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "setId": "96447696"
@@ -846,7 +944,7 @@
       "lPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "setId": "96447696"
@@ -865,7 +963,7 @@
       "lPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "setId": "96447696"
@@ -884,7 +982,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "setId": "96447697"
@@ -903,7 +1001,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "setId": "96447697"
@@ -922,7 +1020,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "setId": "96447697"
@@ -935,13 +1033,13 @@
       "wPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "setId": "96447729"
@@ -954,13 +1052,13 @@
       "wPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "lPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "setId": "96447729"
@@ -973,13 +1071,13 @@
       "wPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "setId": "96447729"
@@ -992,13 +1090,13 @@
       "wPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "lPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "setId": "96447729"
@@ -1011,13 +1109,13 @@
       "wPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "setId": "96447729"
@@ -1030,7 +1128,7 @@
       "wPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "lPlayers": [
@@ -1055,7 +1153,7 @@
       "lPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "setId": "96447727"
@@ -1074,7 +1172,7 @@
       "lPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "setId": "96447727"
@@ -1087,7 +1185,7 @@
       "wPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "lPlayers": [
@@ -1106,7 +1204,7 @@
       "wPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "lPlayers": [
@@ -1125,7 +1223,7 @@
       "wPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "lPlayers": [
@@ -1144,7 +1242,7 @@
       "wPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "lPlayers": [
@@ -1163,7 +1261,7 @@
       "wPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "lPlayers": [
@@ -1403,6 +1501,7 @@
       "setId": "96447690"
     }
   ],
-  "complete": false,
-  "source": "research_notes/monday-night-smashball"
+  "complete": true,
+  "fetchedAt": 1797043050565,
+  "source": "start.gg"
 }

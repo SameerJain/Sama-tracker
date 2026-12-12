@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1586202,
+    "name": "Garfunk Event",
+    "slug": "tournament/garfunk-bracket/event/garfunk-event",
+    "numEntrants": 16,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

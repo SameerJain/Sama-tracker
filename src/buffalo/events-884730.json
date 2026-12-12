@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1570220,
+    "name": "LETS GO GAMBLING: Umamusume",
+    "slug": "tournament/daybreak-8/event/lets-go-gambling-umamusume",
+    "numEntrants": 3,
+    "videogame": {
+      "id": 103791,
+      "displayName": "Uma Musume: Pretty Derby"
+    }
+  },
+  {
+    "id": 1568238,
+    "name": "Ultimate Singles",
+    "slug": "tournament/daybreak-8/event/ultimate-singles",
+    "numEntrants": 12,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

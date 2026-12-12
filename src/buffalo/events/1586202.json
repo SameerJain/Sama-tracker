@@ -1,0 +1,918 @@
+{
+  "tournament": {
+    "id": 893206,
+    "name": "Garfunk bracket",
+    "slug": "tournament/garfunk-bracket",
+    "city": null,
+    "addrState": null,
+    "venueName": null,
+    "venueAddress": null,
+    "numAttendees": 16,
+    "startAt": 1774065600,
+    "endAt": 1774152000,
+    "isOnline": true,
+    "lat": null,
+    "lng": null,
+    "owner": {
+      "id": 100279
+    },
+    "foundBy": "local organizer online",
+    "county": null
+  },
+  "event": {
+    "id": 1586202,
+    "name": "Garfunk Event",
+    "slug": "tournament/garfunk-bracket/event/garfunk-event",
+    "numEntrants": 16,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "WWJD",
+      "players": [
+        {
+          "id": 5277138,
+          "tag": "WWJD",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Who Next",
+      "players": [
+        {
+          "id": 5277139,
+          "tag": "Who Next",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "The Big 50",
+      "players": [
+        {
+          "id": 5277140,
+          "tag": "The Big 50",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Take The High Road",
+      "players": [
+        {
+          "id": 5277141,
+          "tag": "Take The High Road",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Really Bad Ping",
+      "players": [
+        {
+          "id": 5277142,
+          "tag": "Really Bad Ping",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Old School",
+      "players": [
+        {
+          "id": 5277144,
+          "tag": "Old School",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "No Excuses",
+      "players": [
+        {
+          "id": 5277149,
+          "tag": "No Excuses",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Niners Fan",
+      "players": [
+        {
+          "id": 5277150,
+          "tag": "Niners Fan",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Garfunk",
+      "players": [
+        {
+          "id": 5277152,
+          "tag": "Garfunk",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Gamerovski",
+      "players": [
+        {
+          "id": 5277153,
+          "tag": "Gamerovski",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Here We Goooo",
+      "players": [
+        {
+          "id": 5277155,
+          "tag": "Here We Goooo",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Farmboy G",
+      "players": [
+        {
+          "id": 5277156,
+          "tag": "Farmboy G",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Down in the Town",
+      "players": [
+        {
+          "id": 5277157,
+          "tag": "Down in the Town",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Dober Man",
+      "players": [
+        {
+          "id": 5277158,
+          "tag": "Dober Man",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Big Time",
+      "players": [
+        {
+          "id": 5277159,
+          "tag": "Big Time",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "All Directions",
+      "players": [
+        {
+          "id": 5277160,
+          "tag": "All Directions",
+          "slug": null
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Garfunk",
+      "players": [
+        {
+          "id": 5277152,
+          "tag": "Garfunk",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Old School",
+      "players": [
+        {
+          "id": 5277144,
+          "tag": "Old School",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Gamerovski",
+      "players": [
+        {
+          "id": 5277153,
+          "tag": "Gamerovski",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "All Directions",
+      "players": [
+        {
+          "id": 5277160,
+          "tag": "All Directions",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "The Big 50",
+      "players": [
+        {
+          "id": 5277140,
+          "tag": "The Big 50",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Niners Fan",
+      "players": [
+        {
+          "id": 5277150,
+          "tag": "Niners Fan",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Big Time",
+      "players": [
+        {
+          "id": 5277159,
+          "tag": "Big Time",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Here We Goooo",
+      "players": [
+        {
+          "id": 5277155,
+          "tag": "Here We Goooo",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Who Next",
+      "players": [
+        {
+          "id": 5277139,
+          "tag": "Who Next",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Really Bad Ping",
+      "players": [
+        {
+          "id": 5277142,
+          "tag": "Really Bad Ping",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Take The High Road",
+      "players": [
+        {
+          "id": 5277141,
+          "tag": "Take The High Road",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "No Excuses",
+      "players": [
+        {
+          "id": 5277149,
+          "tag": "No Excuses",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Farmboy G",
+      "players": [
+        {
+          "id": 5277156,
+          "tag": "Farmboy G",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "WWJD",
+      "players": [
+        {
+          "id": 5277138,
+          "tag": "WWJD",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Dober Man",
+      "players": [
+        {
+          "id": 5277158,
+          "tag": "Dober Man",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Down in the Town",
+      "players": [
+        {
+          "id": 5277157,
+          "tag": "Down in the Town",
+          "slug": null
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "100597948",
+      "wPlayers": [
+        {
+          "id": 5277152,
+          "tag": "Garfunk"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5277144,
+          "tag": "Old School"
+        }
+      ],
+      "wScore": null,
+      "lScore": null,
+      "dq": false
+    },
+    {
+      "id": "100597979",
+      "wPlayers": [
+        {
+          "id": 5277144,
+          "tag": "Old School"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5277153,
+          "tag": "Gamerovski"
+        }
+      ],
+      "wScore": null,
+      "lScore": null,
+      "dq": false
+    },
+    {
+      "id": "100597978",
+      "wPlayers": [
+        {
+          "id": 5277153,
+          "tag": "Gamerovski"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5277160,
+          "tag": "All Directions"
+        }
+      ],
+      "wScore": null,
+      "lScore": null,
+      "dq": false
+    },
+    {
+      "id": "100597977",
+      "wPlayers": [
+        {
+          "id": 5277160,
+          "tag": "All Directions"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5277140,
+          "tag": "The Big 50"
+        }
+      ],
+      "wScore": null,
+      "lScore": null,
+      "dq": false
+    },
+    {
+      "id": "100597976",
+      "wPlayers": [
+        {
+          "id": 5277153,
+          "tag": "Gamerovski"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5277150,
+          "tag": "Niners Fan"
+        }
+      ],
+      "wScore": null,
+      "lScore": null,
+      "dq": false
+    },
+    {
+      "id": "100597975",
+      "wPlayers": [
+        {
+          "id": 5277140,
+          "tag": "The Big 50"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5277159,
+          "tag": "Big Time"
+        }
+      ],
+      "wScore": null,
+      "lScore": null,
+      "dq": false
+    },
+    {
+      "id": "100597974",
+      "wPlayers": [
+        {
+          "id": 5277150,
+          "tag": "Niners Fan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5277155,
+          "tag": "Here We Goooo"
+        }
+      ],
+      "wScore": null,
+      "lScore": null,
+      "dq": false
+    },
+    {
+      "id": "100597973",
+      "wPlayers": [
+        {
+          "id": 5277159,
+          "tag": "Big Time"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5277149,
+          "tag": "No Excuses"
+        }
+      ],
+      "wScore": null,
+      "lScore": null,
+      "dq": false
+    },
+    {
+      "id": "100597972",
+      "wPlayers": [
+        {
+          "id": 5277140,
+          "tag": "The Big 50"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5277141,
+          "tag": "Take The High Road"
+        }
+      ],
+      "wScore": null,
+      "lScore": null,
+      "dq": false
+    },
+    {
+      "id": "100597971",
+      "wPlayers": [
+        {
+          "id": 5277155,
+          "tag": "Here We Goooo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5277142,
+          "tag": "Really Bad Ping"
+        }
+      ],
+      "wScore": null,
+      "lScore": null,
+      "dq": false
+    },
+    {
+      "id": "100597970",
+      "wPlayers": [
+        {
+          "id": 5277150,
+          "tag": "Niners Fan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5277139,
+          "tag": "Who Next"
+        }
+      ],
+      "wScore": null,
+      "lScore": null,
+      "dq": false
+    },
+    {
+      "id": "100597969",
+      "wPlayers": [
+        {
+          "id": 5277149,
+          "tag": "No Excuses"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5277157,
+          "tag": "Down in the Town"
+        }
+      ],
+      "wScore": null,
+      "lScore": null,
+      "dq": false
+    },
+    {
+      "id": "100597968",
+      "wPlayers": [
+        {
+          "id": 5277141,
+          "tag": "Take The High Road"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5277158,
+          "tag": "Dober Man"
+        }
+      ],
+      "wScore": null,
+      "lScore": null,
+      "dq": false
+    },
+    {
+      "id": "100597967",
+      "wPlayers": [
+        {
+          "id": 5277142,
+          "tag": "Really Bad Ping"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5277138,
+          "tag": "WWJD"
+        }
+      ],
+      "wScore": null,
+      "lScore": null,
+      "dq": false
+    },
+    {
+      "id": "100597966",
+      "wPlayers": [
+        {
+          "id": 5277139,
+          "tag": "Who Next"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5277156,
+          "tag": "Farmboy G"
+        }
+      ],
+      "wScore": null,
+      "lScore": null,
+      "dq": false
+    },
+    {
+      "id": "100597947",
+      "wPlayers": [
+        {
+          "id": 5277152,
+          "tag": "Garfunk"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5277144,
+          "tag": "Old School"
+        }
+      ],
+      "wScore": null,
+      "lScore": null,
+      "dq": false
+    },
+    {
+      "id": "100597946",
+      "wPlayers": [
+        {
+          "id": 5277144,
+          "tag": "Old School"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5277160,
+          "tag": "All Directions"
+        }
+      ],
+      "wScore": null,
+      "lScore": null,
+      "dq": false
+    },
+    {
+      "id": "100597945",
+      "wPlayers": [
+        {
+          "id": 5277152,
+          "tag": "Garfunk"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5277153,
+          "tag": "Gamerovski"
+        }
+      ],
+      "wScore": null,
+      "lScore": null,
+      "dq": false
+    },
+    {
+      "id": "100597944",
+      "wPlayers": [
+        {
+          "id": 5277160,
+          "tag": "All Directions"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5277150,
+          "tag": "Niners Fan"
+        }
+      ],
+      "wScore": null,
+      "lScore": null,
+      "dq": false
+    },
+    {
+      "id": "100597943",
+      "wPlayers": [
+        {
+          "id": 5277144,
+          "tag": "Old School"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5277155,
+          "tag": "Here We Goooo"
+        }
+      ],
+      "wScore": null,
+      "lScore": null,
+      "dq": false
+    },
+    {
+      "id": "100597942",
+      "wPlayers": [
+        {
+          "id": 5277153,
+          "tag": "Gamerovski"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5277140,
+          "tag": "The Big 50"
+        }
+      ],
+      "wScore": null,
+      "lScore": null,
+      "dq": false
+    },
+    {
+      "id": "100597941",
+      "wPlayers": [
+        {
+          "id": 5277152,
+          "tag": "Garfunk"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5277159,
+          "tag": "Big Time"
+        }
+      ],
+      "wScore": null,
+      "lScore": null,
+      "dq": false
+    },
+    {
+      "id": "100597940",
+      "wPlayers": [
+        {
+          "id": 5277150,
+          "tag": "Niners Fan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5277157,
+          "tag": "Down in the Town"
+        }
+      ],
+      "wScore": null,
+      "lScore": null,
+      "dq": false
+    },
+    {
+      "id": "100597939",
+      "wPlayers": [
+        {
+          "id": 5277160,
+          "tag": "All Directions"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5277149,
+          "tag": "No Excuses"
+        }
+      ],
+      "wScore": null,
+      "lScore": null,
+      "dq": false
+    },
+    {
+      "id": "100597938",
+      "wPlayers": [
+        {
+          "id": 5277155,
+          "tag": "Here We Goooo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5277158,
+          "tag": "Dober Man"
+        }
+      ],
+      "wScore": null,
+      "lScore": null,
+      "dq": false
+    },
+    {
+      "id": "100597937",
+      "wPlayers": [
+        {
+          "id": 5277144,
+          "tag": "Old School"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5277141,
+          "tag": "Take The High Road"
+        }
+      ],
+      "wScore": null,
+      "lScore": null,
+      "dq": false
+    },
+    {
+      "id": "100597936",
+      "wPlayers": [
+        {
+          "id": 5277140,
+          "tag": "The Big 50"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5277138,
+          "tag": "WWJD"
+        }
+      ],
+      "wScore": null,
+      "lScore": null,
+      "dq": false
+    },
+    {
+      "id": "100597935",
+      "wPlayers": [
+        {
+          "id": 5277153,
+          "tag": "Gamerovski"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5277142,
+          "tag": "Really Bad Ping"
+        }
+      ],
+      "wScore": null,
+      "lScore": null,
+      "dq": false
+    },
+    {
+      "id": "100597934",
+      "wPlayers": [
+        {
+          "id": 5277159,
+          "tag": "Big Time"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5277156,
+          "tag": "Farmboy G"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "100597933",
+      "wPlayers": [
+        {
+          "id": 5277152,
+          "tag": "Garfunk"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5277139,
+          "tag": "Who Next"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797043050565,
+  "source": "start.gg"
+}

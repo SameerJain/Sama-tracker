@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1525859,
+    "name": "Tekken 8",
+    "slug": "tournament/bfgc-weekly-12-20-25/event/tekken-8",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  {
+    "id": 1525861,
+    "name": "SF6",
+    "slug": "tournament/bfgc-weekly-12-20-25/event/sf6",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  }
+]

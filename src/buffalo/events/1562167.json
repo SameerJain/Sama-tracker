@@ -3,8 +3,20 @@
     "id": 881775,
     "name": "Midweek Melee at UB #7",
     "slug": "tournament/midweek-melee-at-ub-7",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "170 Founders Prom, Buffalo, NY 14228, USA",
+    "numAttendees": 9,
     "startAt": 1771461900,
-    "isOnline": false
+    "endAt": 1771488900,
+    "isOnline": false,
+    "lat": 43.00107999999999,
+    "lng": -78.78855999999999,
+    "owner": {
+      "id": 8861
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1562167,
@@ -22,7 +34,8 @@
       "players": [
         {
           "id": 5222541,
-          "tag": "Gio"
+          "tag": "Gio",
+          "slug": null
         }
       ]
     },
@@ -193,6 +206,17 @@
           "id": 2308594,
           "tag": "Plum",
           "slug": "user/6512a980"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Gio",
+      "players": [
+        {
+          "id": 5222541,
+          "tag": "Gio",
+          "slug": null
         }
       ]
     }
@@ -488,6 +512,7 @@
     }
   ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/ub-smash-royale"
+  "complete": true,
+  "fetchedAt": 1797043050565,
+  "source": "start.gg"
 }

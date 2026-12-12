@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1509104,
+    "name": "Ultimate Singles",
+    "slug": "tournament/monday-night-smashball-142-heart-of-the-game/event/ultimate-singles",
+    "numEntrants": 25,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1509107,
+    "name": "YO DUBS",
+    "slug": "tournament/monday-night-smashball-142-heart-of-the-game/event/yo-dubs",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

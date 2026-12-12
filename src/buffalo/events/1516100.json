@@ -3,8 +3,20 @@
     "id": 858121,
     "name": "Midweek Melee at UB 2025 Finale",
     "slug": "tournament/midweek-melee-at-ub-2025-finale",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "170 Founders Prom, Buffalo, NY 14228, USA",
+    "numAttendees": 9,
     "startAt": 1764809100,
-    "isOnline": false
+    "endAt": 1764824400,
+    "isOnline": false,
+    "lat": 43.00107999999999,
+    "lng": -78.78855999999999,
+    "owner": {
+      "id": 8861
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1516100,
@@ -22,7 +34,8 @@
       "players": [
         {
           "id": 5115875,
-          "tag": "Silktail"
+          "tag": "Silktail",
+          "slug": null
         }
       ]
     },
@@ -31,7 +44,8 @@
       "players": [
         {
           "id": 5115873,
-          "tag": "Dennis Hopper"
+          "tag": "Dennis Hopper",
+          "slug": null
         }
       ]
     },
@@ -168,7 +182,8 @@
       "players": [
         {
           "id": 5115875,
-          "tag": "Silktail"
+          "tag": "Silktail",
+          "slug": null
         }
       ]
     },
@@ -191,6 +206,17 @@
           "id": 2238020,
           "tag": "Composure",
           "slug": "user/ae1b615c"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Dennis Hopper",
+      "players": [
+        {
+          "id": 5115873,
+          "tag": "Dennis Hopper",
+          "slug": null
         }
       ]
     }
@@ -504,6 +530,7 @@
     }
   ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/ub-smash-royale"
+  "complete": true,
+  "fetchedAt": 1797043050565,
+  "source": "start.gg"
 }

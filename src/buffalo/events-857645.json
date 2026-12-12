@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1515236,
+    "name": "Redemption Bracket",
+    "slug": "tournament/smash-royale-36-semester-finale/event/redemption-bracket",
+    "numEntrants": 7,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1515235,
+    "name": "Ultimate Singles",
+    "slug": "tournament/smash-royale-36-semester-finale/event/ultimate-singles",
+    "numEntrants": 23,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

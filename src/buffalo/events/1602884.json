@@ -3,8 +3,20 @@
     "id": 901065,
     "name": "SMASH CLUB X JTOMO X SASE X SGA Student Tournament",
     "slug": "tournament/smash-club-x-jtomo-x-sase-x-sga-student-tournament",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "170 Founders Prom, Buffalo, NY 14228, USA",
+    "numAttendees": 43,
     "startAt": 1775862000,
-    "isOnline": false
+    "endAt": 1775876400,
+    "isOnline": false,
+    "lat": 43.00107999999999,
+    "lng": -78.78855999999999,
+    "owner": {
+      "id": 629921
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1602884,
@@ -22,7 +34,8 @@
       "players": [
         {
           "id": 5311999,
-          "tag": "Johnny Li"
+          "tag": "Johnny Li",
+          "slug": null
         }
       ]
     },
@@ -31,7 +44,8 @@
       "players": [
         {
           "id": 5311990,
-          "tag": "Oscar Ramos Reyes"
+          "tag": "Oscar Ramos Reyes",
+          "slug": null
         }
       ]
     },
@@ -40,7 +54,8 @@
       "players": [
         {
           "id": 5311962,
-          "tag": "Oliver Hernandez"
+          "tag": "Oliver Hernandez",
+          "slug": null
         }
       ]
     },
@@ -49,7 +64,8 @@
       "players": [
         {
           "id": 5311961,
-          "tag": "felix"
+          "tag": "Felix Bento",
+          "slug": null
         }
       ]
     },
@@ -58,7 +74,8 @@
       "players": [
         {
           "id": 5311958,
-          "tag": "Brandon Perez"
+          "tag": "Brandon Perez",
+          "slug": null
         }
       ]
     },
@@ -67,7 +84,8 @@
       "players": [
         {
           "id": 5311798,
-          "tag": "Jaden Schinella"
+          "tag": "Jaden Schinella",
+          "slug": null
         }
       ]
     },
@@ -76,7 +94,8 @@
       "players": [
         {
           "id": 5311799,
-          "tag": "Salim Hadi"
+          "tag": "Salim Hadi",
+          "slug": null
         }
       ]
     },
@@ -85,7 +104,8 @@
       "players": [
         {
           "id": 5311795,
-          "tag": "Justin Gu"
+          "tag": "Justin Gu",
+          "slug": null
         }
       ]
     },
@@ -94,7 +114,8 @@
       "players": [
         {
           "id": 5311796,
-          "tag": "Aaron Pao"
+          "tag": "Aaron Pao",
+          "slug": null
         }
       ]
     },
@@ -103,7 +124,8 @@
       "players": [
         {
           "id": 5311797,
-          "tag": "Isaac Loc"
+          "tag": "Isaac Loc",
+          "slug": null
         }
       ]
     },
@@ -112,7 +134,8 @@
       "players": [
         {
           "id": 5311792,
-          "tag": "Osaze Daniel"
+          "tag": "Osaze Daniel",
+          "slug": null
         }
       ]
     },
@@ -121,7 +144,8 @@
       "players": [
         {
           "id": 5311794,
-          "tag": "Jared Suarez"
+          "tag": "Jared Suarez",
+          "slug": null
         }
       ]
     },
@@ -130,7 +154,8 @@
       "players": [
         {
           "id": 5311789,
-          "tag": "Ethan Auguste"
+          "tag": "Ethan Auguste",
+          "slug": null
         }
       ]
     },
@@ -139,7 +164,8 @@
       "players": [
         {
           "id": 5311790,
-          "tag": "Connor La"
+          "tag": "Connor La",
+          "slug": null
         }
       ]
     },
@@ -148,7 +174,8 @@
       "players": [
         {
           "id": 5311791,
-          "tag": "Matthew Barone"
+          "tag": "Matthew Barone",
+          "slug": null
         }
       ]
     },
@@ -157,7 +184,8 @@
       "players": [
         {
           "id": 5311785,
-          "tag": "Elijah Leon Collins"
+          "tag": "Elijah Leon Collins",
+          "slug": null
         }
       ]
     },
@@ -166,7 +194,8 @@
       "players": [
         {
           "id": 5311786,
-          "tag": "Cory Wu"
+          "tag": "Cory Wu",
+          "slug": null
         }
       ]
     },
@@ -175,7 +204,8 @@
       "players": [
         {
           "id": 5311787,
-          "tag": "Isiah Diallo"
+          "tag": "Isiah Diallo",
+          "slug": null
         }
       ]
     },
@@ -184,7 +214,8 @@
       "players": [
         {
           "id": 5311788,
-          "tag": "Emilio Jr Reynoso"
+          "tag": "Emilio Jr Reynoso",
+          "slug": null
         }
       ]
     },
@@ -193,7 +224,8 @@
       "players": [
         {
           "id": 5311782,
-          "tag": "Patrick Joseph Kelly III"
+          "tag": "Patrick Joseph Kelly III",
+          "slug": null
         }
       ]
     },
@@ -202,7 +234,8 @@
       "players": [
         {
           "id": 5311783,
-          "tag": "Andres Pujols"
+          "tag": "Andres Pujols",
+          "slug": null
         }
       ]
     },
@@ -211,7 +244,8 @@
       "players": [
         {
           "id": 5311784,
-          "tag": "Gavin Meyer"
+          "tag": "Gavin Meyer",
+          "slug": null
         }
       ]
     },
@@ -220,7 +254,8 @@
       "players": [
         {
           "id": 5311779,
-          "tag": "Talha Akkaya"
+          "tag": "Talha Akkaya",
+          "slug": null
         }
       ]
     },
@@ -229,7 +264,8 @@
       "players": [
         {
           "id": 5311780,
-          "tag": "Giovanni Louis Mccrae"
+          "tag": "Giovanni Louis Mccrae",
+          "slug": null
         }
       ]
     },
@@ -238,7 +274,8 @@
       "players": [
         {
           "id": 5311781,
-          "tag": "Brian Yee"
+          "tag": "Brian Yee",
+          "slug": null
         }
       ]
     },
@@ -247,7 +284,8 @@
       "players": [
         {
           "id": 5311775,
-          "tag": "Santos magdaleno Garcia"
+          "tag": "Santos magdaleno Garcia",
+          "slug": null
         }
       ]
     },
@@ -256,7 +294,8 @@
       "players": [
         {
           "id": 5311776,
-          "tag": "Ryan Gallego"
+          "tag": "Ryan Gallego",
+          "slug": null
         }
       ]
     },
@@ -265,7 +304,8 @@
       "players": [
         {
           "id": 5311777,
-          "tag": "Aizen Fanara"
+          "tag": "Aizen Fanara",
+          "slug": null
         }
       ]
     },
@@ -274,7 +314,8 @@
       "players": [
         {
           "id": 5311778,
-          "tag": "Eugene Kim"
+          "tag": "Eugene Kim",
+          "slug": null
         }
       ]
     },
@@ -283,7 +324,8 @@
       "players": [
         {
           "id": 5311772,
-          "tag": "Isaac Li"
+          "tag": "Isaac Li",
+          "slug": null
         }
       ]
     },
@@ -292,7 +334,8 @@
       "players": [
         {
           "id": 5311773,
-          "tag": "Devon Sukhdeo"
+          "tag": "Devon Sukhdeo",
+          "slug": null
         }
       ]
     },
@@ -301,7 +344,8 @@
       "players": [
         {
           "id": 5311774,
-          "tag": "Kalina Huang"
+          "tag": "Kalina Huang",
+          "slug": null
         }
       ]
     },
@@ -310,7 +354,8 @@
       "players": [
         {
           "id": 5311769,
-          "tag": "Gabriel Morris"
+          "tag": "Gabriel Morris",
+          "slug": null
         }
       ]
     },
@@ -319,7 +364,8 @@
       "players": [
         {
           "id": 5311770,
-          "tag": "Tre’Juan Copeland"
+          "tag": "Tre’Juan Copeland",
+          "slug": null
         }
       ]
     },
@@ -328,7 +374,8 @@
       "players": [
         {
           "id": 5311771,
-          "tag": "Christian Thomas"
+          "tag": "Christian Thomas",
+          "slug": null
         }
       ]
     },
@@ -337,7 +384,8 @@
       "players": [
         {
           "id": 5311765,
-          "tag": "Tomohito"
+          "tag": "Tomohito",
+          "slug": null
         }
       ]
     },
@@ -346,7 +394,8 @@
       "players": [
         {
           "id": 5311766,
-          "tag": "Benjamin Caskie"
+          "tag": "Benjamin Caskie",
+          "slug": null
         }
       ]
     },
@@ -355,7 +404,8 @@
       "players": [
         {
           "id": 5311767,
-          "tag": "Sahir Subhi"
+          "tag": "Sahir Subhi",
+          "slug": null
         }
       ]
     },
@@ -364,7 +414,8 @@
       "players": [
         {
           "id": 5311768,
-          "tag": "Matthew O’Brien"
+          "tag": "Matthew O’Brien",
+          "slug": null
         }
       ]
     },
@@ -373,7 +424,8 @@
       "players": [
         {
           "id": 5311762,
-          "tag": "Amartya Verma"
+          "tag": "Amartya Verma",
+          "slug": null
         }
       ]
     },
@@ -382,7 +434,8 @@
       "players": [
         {
           "id": 5311763,
-          "tag": "Anthony Tom"
+          "tag": "Anthony Tom",
+          "slug": null
         }
       ]
     },
@@ -391,7 +444,8 @@
       "players": [
         {
           "id": 5311764,
-          "tag": "Jeremy Lynch"
+          "tag": "Jeremy Lynch",
+          "slug": null
         }
       ]
     }
@@ -403,7 +457,8 @@
       "players": [
         {
           "id": 5311771,
-          "tag": "Christian Thomas"
+          "tag": "Christian Thomas",
+          "slug": null
         }
       ]
     },
@@ -413,7 +468,8 @@
       "players": [
         {
           "id": 5311768,
-          "tag": "Matthew O’Brien"
+          "tag": "Matthew O’Brien",
+          "slug": null
         }
       ]
     },
@@ -423,7 +479,8 @@
       "players": [
         {
           "id": 5311961,
-          "tag": "felix"
+          "tag": "Felix Bento",
+          "slug": null
         }
       ]
     },
@@ -433,7 +490,8 @@
       "players": [
         {
           "id": 5311962,
-          "tag": "Oliver Hernandez"
+          "tag": "Oliver Hernandez",
+          "slug": null
         }
       ]
     },
@@ -443,7 +501,8 @@
       "players": [
         {
           "id": 5311787,
-          "tag": "Isiah Diallo"
+          "tag": "Isiah Diallo",
+          "slug": null
         }
       ]
     },
@@ -453,7 +512,8 @@
       "players": [
         {
           "id": 5311766,
-          "tag": "Benjamin Caskie"
+          "tag": "Benjamin Caskie",
+          "slug": null
         }
       ]
     },
@@ -463,7 +523,8 @@
       "players": [
         {
           "id": 5311791,
-          "tag": "Matthew Barone"
+          "tag": "Matthew Barone",
+          "slug": null
         }
       ]
     },
@@ -473,7 +534,382 @@
       "players": [
         {
           "id": 5311770,
-          "tag": "Tre’Juan Copeland"
+          "tag": "Tre’Juan Copeland",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Gabriel Morris",
+      "players": [
+        {
+          "id": 5311769,
+          "tag": "Gabriel Morris",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Jared Suarez",
+      "players": [
+        {
+          "id": 5311794,
+          "tag": "Jared Suarez",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Osaze Daniel",
+      "players": [
+        {
+          "id": 5311792,
+          "tag": "Osaze Daniel",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Gavin Meyer",
+      "players": [
+        {
+          "id": 5311784,
+          "tag": "Gavin Meyer",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Jaden Schinella",
+      "players": [
+        {
+          "id": 5311798,
+          "tag": "Jaden Schinella",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Santos magdaleno Garcia",
+      "players": [
+        {
+          "id": 5311775,
+          "tag": "Santos magdaleno Garcia",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Patrick Joseph Kelly III",
+      "players": [
+        {
+          "id": 5311782,
+          "tag": "Patrick Joseph Kelly III",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Ethan Auguste",
+      "players": [
+        {
+          "id": 5311789,
+          "tag": "Ethan Auguste",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Aizen Fanara",
+      "players": [
+        {
+          "id": 5311777,
+          "tag": "Aizen Fanara",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Elijah Leon Collins",
+      "players": [
+        {
+          "id": 5311785,
+          "tag": "Elijah Leon Collins",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "SHPE | Brandon Perez",
+      "players": [
+        {
+          "id": 5311958,
+          "tag": "Brandon Perez",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Connor La",
+      "players": [
+        {
+          "id": 5311790,
+          "tag": "Connor La",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Giovanni Louis Mccrae",
+      "players": [
+        {
+          "id": 5311780,
+          "tag": "Giovanni Louis Mccrae",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Brian Yee",
+      "players": [
+        {
+          "id": 5311781,
+          "tag": "Brian Yee",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Sahir Subhi",
+      "players": [
+        {
+          "id": 5311767,
+          "tag": "Sahir Subhi",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Ryan Gallego",
+      "players": [
+        {
+          "id": 5311776,
+          "tag": "Ryan Gallego",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Cory Wu",
+      "players": [
+        {
+          "id": 5311786,
+          "tag": "Cory Wu",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Isaac Li",
+      "players": [
+        {
+          "id": 5311772,
+          "tag": "Isaac Li",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Devon Sukhdeo",
+      "players": [
+        {
+          "id": 5311773,
+          "tag": "Devon Sukhdeo",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Isaac Loc",
+      "players": [
+        {
+          "id": 5311797,
+          "tag": "Isaac Loc",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Justin Gu",
+      "players": [
+        {
+          "id": 5311795,
+          "tag": "Justin Gu",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Talha Akkaya",
+      "players": [
+        {
+          "id": 5311779,
+          "tag": "Talha Akkaya",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Jeremy Lynch",
+      "players": [
+        {
+          "id": 5311764,
+          "tag": "Jeremy Lynch",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Aaron Pao",
+      "players": [
+        {
+          "id": 5311796,
+          "tag": "Aaron Pao",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "Andres Pujols",
+      "players": [
+        {
+          "id": 5311783,
+          "tag": "Andres Pujols",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "Salim Hadi",
+      "players": [
+        {
+          "id": 5311799,
+          "tag": "Salim Hadi",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "Emilio Jr Reynoso",
+      "players": [
+        {
+          "id": 5311788,
+          "tag": "Emilio Jr Reynoso",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "Eugene Kim",
+      "players": [
+        {
+          "id": 5311778,
+          "tag": "Eugene Kim",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "Anthony Tom",
+      "players": [
+        {
+          "id": 5311763,
+          "tag": "Anthony Tom",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "Kalina Huang",
+      "players": [
+        {
+          "id": 5311774,
+          "tag": "Kalina Huang",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "Tomohito",
+      "players": [
+        {
+          "id": 5311765,
+          "tag": "Tomohito",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "Johnny Li",
+      "players": [
+        {
+          "id": 5311999,
+          "tag": "Johnny Li",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "Oscar Ramos Reyes",
+      "players": [
+        {
+          "id": 5311990,
+          "tag": "Oscar Ramos Reyes",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "Amartya Verma",
+      "players": [
+        {
+          "id": 5311762,
+          "tag": "Amartya Verma",
+          "slug": null
         }
       ]
     }
@@ -484,7 +920,7 @@
       "wPlayers": [
         {
           "id": 5311961,
-          "tag": "felix"
+          "tag": "Felix Bento"
         }
       ],
       "lPlayers": [
@@ -544,7 +980,7 @@
       "lPlayers": [
         {
           "id": 5311961,
-          "tag": "felix"
+          "tag": "Felix Bento"
         }
       ],
       "wScore": 3,
@@ -556,7 +992,7 @@
       "wPlayers": [
         {
           "id": 5311961,
-          "tag": "felix"
+          "tag": "Felix Bento"
         }
       ],
       "lPlayers": [
@@ -646,7 +1082,7 @@
       "wPlayers": [
         {
           "id": 5311961,
-          "tag": "felix"
+          "tag": "Felix Bento"
         }
       ],
       "lPlayers": [
@@ -808,7 +1244,7 @@
       "wPlayers": [
         {
           "id": 5311961,
-          "tag": "felix"
+          "tag": "Felix Bento"
         }
       ],
       "lPlayers": [
@@ -1237,6 +1673,7 @@
     }
   ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/ub-smash-royale"
+  "complete": true,
+  "fetchedAt": 1797043050565,
+  "source": "start.gg"
 }

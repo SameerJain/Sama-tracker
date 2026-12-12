@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1596199,
+    "name": "Round Robin",
+    "slug": "tournament/smash-royale-42/event/round-robin",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1595376,
+    "name": "Redemption Bracket",
+    "slug": "tournament/smash-royale-42/event/redemption-bracket",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1595375,
+    "name": "Ultimate Singles",
+    "slug": "tournament/smash-royale-42/event/ultimate-singles",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]
