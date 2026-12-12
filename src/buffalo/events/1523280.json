@@ -1,0 +1,461 @@
+{
+  "tournament": {
+    "id": 861881,
+    "name": "BFGC January MONTHLY Tournament - 1/3/26",
+    "slug": "tournament/bfgc-january-monthly-tournament-1-3-26",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 20,
+    "startAt": 1767477600,
+    "endAt": 1767502740,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1523280,
+    "name": "2XKO",
+    "slug": "tournament/bfgc-january-monthly-tournament-1-3-26/event/2xko",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 64423,
+      "displayName": "2XKO"
+    }
+  },
+  "entrants": [
+    {
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    },
+    {
+      "name": "TheeeCHAD",
+      "players": [
+        {
+          "id": 869720,
+          "tag": "TheeeCHAD",
+          "slug": "user/03e68682"
+        }
+      ]
+    },
+    {
+      "name": "FERN | Jboss",
+      "players": [
+        {
+          "id": 490956,
+          "tag": "Jboss",
+          "slug": "user/605ea1fe"
+        }
+      ]
+    },
+    {
+      "name": "Perry",
+      "players": [
+        {
+          "id": 1125686,
+          "tag": "Perry",
+          "slug": "user/364a397a"
+        }
+      ]
+    },
+    {
+      "name": "DrGogoplex",
+      "players": [
+        {
+          "id": 3793900,
+          "tag": "DrGogoplex",
+          "slug": "user/eb0d274a"
+        }
+      ]
+    },
+    {
+      "name": "Thlorp Co. | James Granblue VT",
+      "players": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue",
+          "slug": "user/aa0a2b57"
+        }
+      ]
+    },
+    {
+      "name": "Cheesenut",
+      "players": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut",
+          "slug": "user/ce6501b3"
+        }
+      ]
+    },
+    {
+      "name": "Ferny",
+      "players": [
+        {
+          "id": 577833,
+          "tag": "Ferny",
+          "slug": "user/23e69db7"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Ferny",
+      "players": [
+        {
+          "id": 577833,
+          "tag": "Ferny",
+          "slug": "user/23e69db7"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "TheeeCHAD",
+      "players": [
+        {
+          "id": 869720,
+          "tag": "TheeeCHAD",
+          "slug": "user/03e68682"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Perry",
+      "players": [
+        {
+          "id": 1125686,
+          "tag": "Perry",
+          "slug": "user/364a397a"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "FERN | Jboss",
+      "players": [
+        {
+          "id": 490956,
+          "tag": "Jboss",
+          "slug": "user/605ea1fe"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Cheesenut",
+      "players": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut",
+          "slug": "user/ce6501b3"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "DrGogoplex",
+      "players": [
+        {
+          "id": 3793900,
+          "tag": "DrGogoplex",
+          "slug": "user/eb0d274a"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Thlorp Co. | James Granblue VT",
+      "players": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue",
+          "slug": "user/aa0a2b57"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "97842960",
+      "wPlayers": [
+        {
+          "id": 577833,
+          "tag": "Ferny"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 869720,
+          "tag": "TheeeCHAD"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "97842975",
+      "wPlayers": [
+        {
+          "id": 869720,
+          "tag": "TheeeCHAD"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1125686,
+          "tag": "Perry"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "97842974",
+      "wPlayers": [
+        {
+          "id": 1125686,
+          "tag": "Perry"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 490956,
+          "tag": "Jboss"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "97842959",
+      "wPlayers": [
+        {
+          "id": 577833,
+          "tag": "Ferny"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 869720,
+          "tag": "TheeeCHAD"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "97842973",
+      "wPlayers": [
+        {
+          "id": 1125686,
+          "tag": "Perry"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "97842972",
+      "wPlayers": [
+        {
+          "id": 490956,
+          "tag": "Jboss"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "97842971",
+      "wPlayers": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "97842958",
+      "wPlayers": [
+        {
+          "id": 869720,
+          "tag": "TheeeCHAD"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 490956,
+          "tag": "Jboss"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "97842970",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3793900,
+          "tag": "DrGogoplex"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "97842957",
+      "wPlayers": [
+        {
+          "id": 577833,
+          "tag": "Ferny"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1125686,
+          "tag": "Perry"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "97842955",
+      "wPlayers": [
+        {
+          "id": 869720,
+          "tag": "TheeeCHAD"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "97842956",
+      "wPlayers": [
+        {
+          "id": 490956,
+          "tag": "Jboss"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "97842954",
+      "wPlayers": [
+        {
+          "id": 1125686,
+          "tag": "Perry"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3793900,
+          "tag": "DrGogoplex"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "97842953",
+      "wPlayers": [
+        {
+          "id": 577833,
+          "tag": "Ferny"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797043050565,
+  "source": "start.gg"
+}

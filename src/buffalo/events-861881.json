@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1523279,
+    "name": "Tekken 8",
+    "slug": "tournament/bfgc-january-monthly-tournament-1-3-26/event/tekken-8",
+    "numEntrants": 12,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  {
+    "id": 1523280,
+    "name": "2XKO",
+    "slug": "tournament/bfgc-january-monthly-tournament-1-3-26/event/2xko",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 64423,
+      "displayName": "2XKO"
+    }
+  }
+]

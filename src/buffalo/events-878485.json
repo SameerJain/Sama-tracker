@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1555490,
+    "name": "Smash ultimate",
+    "slug": "tournament/monday-night-smashball-151-heart-of-the-game/event/smash-ultimate",
+    "numEntrants": 19,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1555494,
+    "name": "Smash 4",
+    "slug": "tournament/monday-night-smashball-151-heart-of-the-game/event/smash-4",
+    "numEntrants": 15,
+    "videogame": {
+      "id": 3,
+      "displayName": "Super Smash Bros. for Wii U"
+    }
+  }
+]

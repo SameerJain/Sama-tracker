@@ -1,0 +1,479 @@
+{
+  "tournament": {
+    "id": 863369,
+    "name": "BFGC Weekly 12/20/25",
+    "slug": "tournament/bfgc-weekly-12-20-25",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 15,
+    "startAt": 1766268000,
+    "endAt": 1766293140,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1525861,
+    "name": "SF6",
+    "slug": "tournament/bfgc-weekly-12-20-25/event/sf6",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "name": "BourgeoisieTag",
+      "players": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Cheesenut",
+      "players": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut",
+          "slug": "user/ce6501b3"
+        }
+      ]
+    },
+    {
+      "name": "N8",
+      "players": [
+        {
+          "id": 5532182,
+          "tag": "N8",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Saul Bueno",
+      "players": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno",
+          "slug": "user/9b4c8f5c"
+        }
+      ]
+    },
+    {
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "name": "Gibbz",
+      "players": [
+        {
+          "id": 5140174,
+          "tag": "Gibbz",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "ONi/585Z | MacsSama",
+      "players": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama",
+          "slug": "user/72df2444"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "ONi/585Z | MacsSama",
+      "players": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama",
+          "slug": "user/72df2444"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Saul Bueno",
+      "players": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno",
+          "slug": "user/9b4c8f5c"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Gibbz",
+      "players": [
+        {
+          "id": 5140174,
+          "tag": "Gibbz",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Cheesenut",
+      "players": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut",
+          "slug": "user/ce6501b3"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "N8",
+      "players": [
+        {
+          "id": 5532182,
+          "tag": "N8",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "BourgeoisieTag",
+      "players": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag",
+          "slug": null
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "97593525",
+      "wPlayers": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "97593524",
+      "wPlayers": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "97593539",
+      "wPlayers": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "97593523",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "97593538",
+      "wPlayers": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "97593536",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5140174,
+          "tag": "Gibbz"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "97593537",
+      "wPlayers": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "97593535",
+      "wPlayers": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "97593522",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5140174,
+          "tag": "Gibbz"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "97593534",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5532182,
+          "tag": "N8"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "97593521",
+      "wPlayers": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "97593520",
+      "wPlayers": [
+        {
+          "id": 5140174,
+          "tag": "Gibbz"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "97593518",
+      "wPlayers": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5532182,
+          "tag": "N8"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "97593519",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "97593517",
+      "wPlayers": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797043050565,
+  "source": "start.gg"
+}

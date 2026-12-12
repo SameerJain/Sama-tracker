@@ -3,10 +3,20 @@
     "id": 897626,
     "name": "Smash Royale #42",
     "slug": "tournament/smash-royale-42",
-    "startAt": 1775086200,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "170 Founders Prom, Buffalo, NY 14228, USA",
+    "numAttendees": 10,
+    "startAt": 1775086200,
+    "endAt": 1775098800,
+    "isOnline": false,
+    "lat": 43.00107999999999,
+    "lng": -78.78855999999999,
+    "owner": {
+      "id": 629921
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1595375,
@@ -206,6 +216,28 @@
           "id": 2899697,
           "tag": "QBrawl",
           "slug": "user/333ccb37"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Neptun3",
+      "players": [
+        {
+          "id": 4955680,
+          "tag": "Neptun3",
+          "slug": "user/5e382026"
+        }
+      ]
+    },
+    {
+      "placement": 10,
+      "name": "savasaps2004",
+      "players": [
+        {
+          "id": 5247042,
+          "tag": "savasaps2004",
+          "slug": "user/655c16ee"
         }
       ]
     }
@@ -1366,6 +1398,7 @@
       "setId": "101112955"
     }
   ],
-  "complete": false,
-  "source": "research_notes/ub-smash-royale"
+  "complete": true,
+  "fetchedAt": 1797043050565,
+  "source": "start.gg"
 }

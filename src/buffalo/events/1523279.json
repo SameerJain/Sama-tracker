@@ -1,0 +1,689 @@
+{
+  "tournament": {
+    "id": 861881,
+    "name": "BFGC January MONTHLY Tournament - 1/3/26",
+    "slug": "tournament/bfgc-january-monthly-tournament-1-3-26",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 20,
+    "startAt": 1767477600,
+    "endAt": 1767502740,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1523279,
+    "name": "Tekken 8",
+    "slug": "tournament/bfgc-january-monthly-tournament-1-3-26/event/tekken-8",
+    "numEntrants": 12,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  "entrants": [
+    {
+      "name": "The Clobber",
+      "players": [
+        {
+          "id": 1348308,
+          "tag": "The Clobber",
+          "slug": "user/10c287ce"
+        }
+      ]
+    },
+    {
+      "name": "ThuhRealMak",
+      "players": [
+        {
+          "id": 311769,
+          "tag": "ThuhRealMak",
+          "slug": "user/b4d27784"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | DongleDingus",
+      "players": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus",
+          "slug": "user/dd2e07c2"
+        }
+      ]
+    },
+    {
+      "name": "Knighter",
+      "players": [
+        {
+          "id": 4211294,
+          "tag": "Knighter",
+          "slug": "user/28aa0de7"
+        }
+      ]
+    },
+    {
+      "name": "585Z | Gibbs",
+      "players": [
+        {
+          "id": 1367542,
+          "tag": "Gibbs",
+          "slug": "user/d7a139b9"
+        }
+      ]
+    },
+    {
+      "name": "585Z | D Antonio",
+      "players": [
+        {
+          "id": 1770199,
+          "tag": "D Antonio",
+          "slug": "user/984687e5"
+        }
+      ]
+    },
+    {
+      "name": "585Z | Tyger",
+      "players": [
+        {
+          "id": 3518028,
+          "tag": "Tyger",
+          "slug": "user/e95d560b"
+        }
+      ]
+    },
+    {
+      "name": "LS | MrSandwich",
+      "players": [
+        {
+          "id": 1042503,
+          "tag": "MrSandwich",
+          "slug": "user/ee5957a0"
+        }
+      ]
+    },
+    {
+      "name": "Harleeezy",
+      "players": [
+        {
+          "id": 5146471,
+          "tag": "Harleeezy",
+          "slug": "user/48745125"
+        }
+      ]
+    },
+    {
+      "name": "Tiny Threat",
+      "players": [
+        {
+          "id": 4434384,
+          "tag": "Tiny Threat",
+          "slug": "user/a0f4fcc8"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Themail",
+      "players": [
+        {
+          "id": 2066733,
+          "tag": "Themail",
+          "slug": "user/45848e30"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Menis Puncher",
+      "players": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher",
+          "slug": "user/0d9483c3"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "LS | MrSandwich",
+      "players": [
+        {
+          "id": 1042503,
+          "tag": "MrSandwich",
+          "slug": "user/ee5957a0"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "ThuhRealMak",
+      "players": [
+        {
+          "id": 311769,
+          "tag": "ThuhRealMak",
+          "slug": "user/b4d27784"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Tiny Threat",
+      "players": [
+        {
+          "id": 4434384,
+          "tag": "Tiny Threat",
+          "slug": "user/a0f4fcc8"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "585Z | Gibbs",
+      "players": [
+        {
+          "id": 1367542,
+          "tag": "Gibbs",
+          "slug": "user/d7a139b9"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "585Z | Tyger",
+      "players": [
+        {
+          "id": 3518028,
+          "tag": "Tyger",
+          "slug": "user/e95d560b"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "BFGC | DongleDingus",
+      "players": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus",
+          "slug": "user/dd2e07c2"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "BFGC | Menis Puncher",
+      "players": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher",
+          "slug": "user/0d9483c3"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "The Clobber",
+      "players": [
+        {
+          "id": 1348308,
+          "tag": "The Clobber",
+          "slug": "user/10c287ce"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Harleeezy",
+      "players": [
+        {
+          "id": 5146471,
+          "tag": "Harleeezy",
+          "slug": "user/48745125"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | Themail",
+      "players": [
+        {
+          "id": 2066733,
+          "tag": "Themail",
+          "slug": "user/45848e30"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Knighter",
+      "players": [
+        {
+          "id": 4211294,
+          "tag": "Knighter",
+          "slug": "user/28aa0de7"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "585Z | D Antonio",
+      "players": [
+        {
+          "id": 1770199,
+          "tag": "D Antonio",
+          "slug": "user/984687e5"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "97840751",
+      "wPlayers": [
+        {
+          "id": 1042503,
+          "tag": "MrSandwich"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 311769,
+          "tag": "ThuhRealMak"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "97840782",
+      "wPlayers": [
+        {
+          "id": 311769,
+          "tag": "ThuhRealMak"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4434384,
+          "tag": "Tiny Threat"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "97840781",
+      "wPlayers": [
+        {
+          "id": 4434384,
+          "tag": "Tiny Threat"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1367542,
+          "tag": "Gibbs"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "97840750",
+      "wPlayers": [
+        {
+          "id": 1042503,
+          "tag": "MrSandwich"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 311769,
+          "tag": "ThuhRealMak"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "97840780",
+      "wPlayers": [
+        {
+          "id": 1367542,
+          "tag": "Gibbs"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3518028,
+          "tag": "Tyger"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "97840779",
+      "wPlayers": [
+        {
+          "id": 4434384,
+          "tag": "Tiny Threat"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "97840777",
+      "wPlayers": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1348308,
+          "tag": "The Clobber"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "97840749",
+      "wPlayers": [
+        {
+          "id": 1042503,
+          "tag": "MrSandwich"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1367542,
+          "tag": "Gibbs"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "97840778",
+      "wPlayers": [
+        {
+          "id": 3518028,
+          "tag": "Tyger"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "97840748",
+      "wPlayers": [
+        {
+          "id": 311769,
+          "tag": "ThuhRealMak"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4434384,
+          "tag": "Tiny Threat"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "97840776",
+      "wPlayers": [
+        {
+          "id": 3518028,
+          "tag": "Tyger"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1770199,
+          "tag": "D Antonio"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "97840773",
+      "wPlayers": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5146471,
+          "tag": "Harleeezy"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "97840774",
+      "wPlayers": [
+        {
+          "id": 1348308,
+          "tag": "The Clobber"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4211294,
+          "tag": "Knighter"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "97840744",
+      "wPlayers": [
+        {
+          "id": 311769,
+          "tag": "ThuhRealMak"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3518028,
+          "tag": "Tyger"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "97840775",
+      "wPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2066733,
+          "tag": "Themail"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "97840747",
+      "wPlayers": [
+        {
+          "id": 1367542,
+          "tag": "Gibbs"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "97840746",
+      "wPlayers": [
+        {
+          "id": 1042503,
+          "tag": "MrSandwich"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4211294,
+          "tag": "Knighter"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "97840745",
+      "wPlayers": [
+        {
+          "id": 4434384,
+          "tag": "Tiny Threat"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "97840743",
+      "wPlayers": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1770199,
+          "tag": "D Antonio"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "97840741",
+      "wPlayers": [
+        {
+          "id": 4211294,
+          "tag": "Knighter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2066733,
+          "tag": "Themail"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "97840739",
+      "wPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1348308,
+          "tag": "The Clobber"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "97840737",
+      "wPlayers": [
+        {
+          "id": 3518028,
+          "tag": "Tyger"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5146471,
+          "tag": "Harleeezy"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797043050565,
+  "source": "start.gg"
+}

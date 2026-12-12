@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1572322,
+    "name": "Ultimate Singles",
+    "slug": "tournament/ub-smash-club-spring-2026-arcadian/event/ultimate-singles",
+    "numEntrants": 18,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1572323,
+    "name": "Redemption Bracket",
+    "slug": "tournament/ub-smash-club-spring-2026-arcadian/event/redemption-bracket",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

@@ -1,0 +1,461 @@
+{
+  "tournament": {
+    "id": 847922,
+    "name": "SmashCade 2026",
+    "slug": "tournament/smashcade-2026",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 60,
+    "startAt": 1772298000,
+    "endAt": 1772341140,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 629994
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1553043,
+    "name": "Rivals 1",
+    "slug": "tournament/smashcade-2026/event/rivals-1",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 24,
+      "displayName": "Rivals of Aether"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Nimbus",
+      "players": [
+        {
+          "id": 4808003,
+          "tag": "Nimbus",
+          "slug": "user/5d1e0837"
+        }
+      ]
+    },
+    {
+      "name": "Dagel",
+      "players": [
+        {
+          "id": 179750,
+          "tag": "Dagel",
+          "slug": "user/a8a237c3"
+        }
+      ]
+    },
+    {
+      "name": "Akbros | SassyFlygon",
+      "players": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon",
+          "slug": "user/50cc0b3b"
+        }
+      ]
+    },
+    {
+      "name": "SRN | Alkali",
+      "players": [
+        {
+          "id": 1714803,
+          "tag": "Alkali",
+          "slug": "user/dfee81f8"
+        }
+      ]
+    },
+    {
+      "name": "NAZ | RedPhantom",
+      "players": [
+        {
+          "id": 2423882,
+          "tag": "RedPhantom",
+          "slug": "user/cce677a0"
+        }
+      ]
+    },
+    {
+      "name": "MobileGearEnjoyer",
+      "players": [
+        {
+          "id": 2052255,
+          "tag": "MobileGearEnjoyer",
+          "slug": "user/c74fa62b"
+        }
+      ]
+    },
+    {
+      "name": "BHaus | Mirror Magic",
+      "players": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic",
+          "slug": "user/996e9412"
+        }
+      ]
+    },
+    {
+      "name": "585Z | Shotglass",
+      "players": [
+        {
+          "id": 1406590,
+          "tag": "Shotglass",
+          "slug": "user/d92578fa"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "MobileGearEnjoyer",
+      "players": [
+        {
+          "id": 2052255,
+          "tag": "MobileGearEnjoyer",
+          "slug": "user/c74fa62b"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Akbros | SassyFlygon",
+      "players": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon",
+          "slug": "user/50cc0b3b"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "585Z | Shotglass",
+      "players": [
+        {
+          "id": 1406590,
+          "tag": "Shotglass",
+          "slug": "user/d92578fa"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Nimbus",
+      "players": [
+        {
+          "id": 4808003,
+          "tag": "Nimbus",
+          "slug": "user/5d1e0837"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "BHaus | Mirror Magic",
+      "players": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic",
+          "slug": "user/996e9412"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "SRN | Alkali",
+      "players": [
+        {
+          "id": 1714803,
+          "tag": "Alkali",
+          "slug": "user/dfee81f8"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "NAZ | RedPhantom",
+      "players": [
+        {
+          "id": 2423882,
+          "tag": "RedPhantom",
+          "slug": "user/cce677a0"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Dagel",
+      "players": [
+        {
+          "id": 179750,
+          "tag": "Dagel",
+          "slug": "user/a8a237c3"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "99882356",
+      "wPlayers": [
+        {
+          "id": 2052255,
+          "tag": "MobileGearEnjoyer"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "99882371",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1406590,
+          "tag": "Shotglass"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "99882370",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4808003,
+          "tag": "Nimbus"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "99882369",
+      "wPlayers": [
+        {
+          "id": 4808003,
+          "tag": "Nimbus"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "99882368",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1714803,
+          "tag": "Alkali"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "99882355",
+      "wPlayers": [
+        {
+          "id": 2052255,
+          "tag": "MobileGearEnjoyer"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1406590,
+          "tag": "Shotglass"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "99882367",
+      "wPlayers": [
+        {
+          "id": 4808003,
+          "tag": "Nimbus"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 179750,
+          "tag": "Dagel"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "99882354",
+      "wPlayers": [
+        {
+          "id": 2052255,
+          "tag": "MobileGearEnjoyer"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "99882353",
+      "wPlayers": [
+        {
+          "id": 1406590,
+          "tag": "Shotglass"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "99882366",
+      "wPlayers": [
+        {
+          "id": 1714803,
+          "tag": "Alkali"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2423882,
+          "tag": "RedPhantom"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "99882351",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 179750,
+          "tag": "Dagel"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "99882352",
+      "wPlayers": [
+        {
+          "id": 2052255,
+          "tag": "MobileGearEnjoyer"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4808003,
+          "tag": "Nimbus"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "99882349",
+      "wPlayers": [
+        {
+          "id": 1406590,
+          "tag": "Shotglass"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2423882,
+          "tag": "RedPhantom"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "99882350",
+      "wPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1714803,
+          "tag": "Alkali"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797043050565,
+  "source": "start.gg"
+}

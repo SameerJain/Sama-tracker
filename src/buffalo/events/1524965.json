@@ -1,0 +1,632 @@
+{
+  "tournament": {
+    "id": 847922,
+    "name": "SmashCade 2026",
+    "slug": "tournament/smashcade-2026",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 60,
+    "startAt": 1772298000,
+    "endAt": 1772341140,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 629994
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1524965,
+    "name": "Rivals 2",
+    "slug": "tournament/smashcade-2026/event/rivals-2",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 53945,
+      "displayName": "Rivals of Aether II"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Nimbus",
+      "players": [
+        {
+          "id": 4808003,
+          "tag": "Nimbus",
+          "slug": "user/5d1e0837"
+        }
+      ]
+    },
+    {
+      "name": "-R | Mask",
+      "players": [
+        {
+          "id": 318371,
+          "tag": "Mask",
+          "slug": "user/ffba365d"
+        }
+      ]
+    },
+    {
+      "name": "Dagel",
+      "players": [
+        {
+          "id": 179750,
+          "tag": "Dagel",
+          "slug": "user/a8a237c3"
+        }
+      ]
+    },
+    {
+      "name": "Akbros | SassyFlygon",
+      "players": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon",
+          "slug": "user/50cc0b3b"
+        }
+      ]
+    },
+    {
+      "name": "SRN | Alkali",
+      "players": [
+        {
+          "id": 1714803,
+          "tag": "Alkali",
+          "slug": "user/dfee81f8"
+        }
+      ]
+    },
+    {
+      "name": "NAZ | RedPhantom",
+      "players": [
+        {
+          "id": 2423882,
+          "tag": "RedPhantom",
+          "slug": "user/cce677a0"
+        }
+      ]
+    },
+    {
+      "name": "Shrek 2 on VHS",
+      "players": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS",
+          "slug": "user/99fd1616"
+        }
+      ]
+    },
+    {
+      "name": "MobileGearEnjoyer",
+      "players": [
+        {
+          "id": 2052255,
+          "tag": "MobileGearEnjoyer",
+          "slug": "user/c74fa62b"
+        }
+      ]
+    },
+    {
+      "name": "BHaus | Mirror Magic",
+      "players": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic",
+          "slug": "user/996e9412"
+        }
+      ]
+    },
+    {
+      "name": "DREAM BIG | liakk",
+      "players": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420",
+          "slug": "user/46892a0d"
+        }
+      ]
+    },
+    {
+      "name": "585Z | Shotglass",
+      "players": [
+        {
+          "id": 1406590,
+          "tag": "Shotglass",
+          "slug": "user/d92578fa"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Akbros | SassyFlygon",
+      "players": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon",
+          "slug": "user/50cc0b3b"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Nimbus",
+      "players": [
+        {
+          "id": 4808003,
+          "tag": "Nimbus",
+          "slug": "user/5d1e0837"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "SRN | Alkali",
+      "players": [
+        {
+          "id": 1714803,
+          "tag": "Alkali",
+          "slug": "user/dfee81f8"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "-R | Mask",
+      "players": [
+        {
+          "id": 318371,
+          "tag": "Mask",
+          "slug": "user/ffba365d"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "MobileGearEnjoyer",
+      "players": [
+        {
+          "id": 2052255,
+          "tag": "MobileGearEnjoyer",
+          "slug": "user/c74fa62b"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "585Z | Shotglass",
+      "players": [
+        {
+          "id": 1406590,
+          "tag": "Shotglass",
+          "slug": "user/d92578fa"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Dagel",
+      "players": [
+        {
+          "id": 179750,
+          "tag": "Dagel",
+          "slug": "user/a8a237c3"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "BHaus | Mirror Magic",
+      "players": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic",
+          "slug": "user/996e9412"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "NAZ | RedPhantom",
+      "players": [
+        {
+          "id": 2423882,
+          "tag": "RedPhantom",
+          "slug": "user/cce677a0"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "DREAM BIG | liakk",
+      "players": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420",
+          "slug": "user/46892a0d"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Shrek 2 on VHS",
+      "players": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS",
+          "slug": "user/99fd1616"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "99889969",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4808003,
+          "tag": "Nimbus"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "99890000",
+      "wPlayers": [
+        {
+          "id": 4808003,
+          "tag": "Nimbus"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1714803,
+          "tag": "Alkali"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "99889999",
+      "wPlayers": [
+        {
+          "id": 4808003,
+          "tag": "Nimbus"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 318371,
+          "tag": "Mask"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "99889998",
+      "wPlayers": [
+        {
+          "id": 318371,
+          "tag": "Mask"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1406590,
+          "tag": "Shotglass"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "99889997",
+      "wPlayers": [
+        {
+          "id": 4808003,
+          "tag": "Nimbus"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2052255,
+          "tag": "MobileGearEnjoyer"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "99889996",
+      "wPlayers": [
+        {
+          "id": 1406590,
+          "tag": "Shotglass"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 179750,
+          "tag": "Dagel"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "99889968",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1714803,
+          "tag": "Alkali"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "99889993",
+      "wPlayers": [
+        {
+          "id": 1406590,
+          "tag": "Shotglass"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "99889967",
+      "wPlayers": [
+        {
+          "id": 1714803,
+          "tag": "Alkali"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 318371,
+          "tag": "Mask"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "99889966",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4808003,
+          "tag": "Nimbus"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "99889963",
+      "wPlayers": [
+        {
+          "id": 4808003,
+          "tag": "Nimbus"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1406590,
+          "tag": "Shotglass"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "99889994",
+      "wPlayers": [
+        {
+          "id": 179750,
+          "tag": "Dagel"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "99889995",
+      "wPlayers": [
+        {
+          "id": 2052255,
+          "tag": "MobileGearEnjoyer"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "99889964",
+      "wPlayers": [
+        {
+          "id": 318371,
+          "tag": "Mask"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2052255,
+          "tag": "MobileGearEnjoyer"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "99889962",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 179750,
+          "tag": "Dagel"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "99889959",
+      "wPlayers": [
+        {
+          "id": 2052255,
+          "tag": "MobileGearEnjoyer"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "99889991",
+      "wPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2423882,
+          "tag": "RedPhantom"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "99889955",
+      "wPlayers": [
+        {
+          "id": 179750,
+          "tag": "Dagel"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2423882,
+          "tag": "RedPhantom"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "99889965",
+      "wPlayers": [
+        {
+          "id": 1714803,
+          "tag": "Alkali"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "99889961",
+      "wPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797043050565,
+  "source": "start.gg"
+}

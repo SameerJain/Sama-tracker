@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1538540,
+    "name": "Ultimate Singles",
+    "slug": "tournament/king-of-the-console-presented-by-arg-replay/event/ultimate-singles",
+    "numEntrants": 22,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1545661,
+    "name": "Sm4sh Singles",
+    "slug": "tournament/king-of-the-console-presented-by-arg-replay/event/sm4sh-singles",
+    "numEntrants": 16,
+    "videogame": {
+      "id": 3,
+      "displayName": "Super Smash Bros. for Wii U"
+    }
+  }
+]

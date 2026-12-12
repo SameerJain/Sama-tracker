@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1545061,
+    "name": "Ultimate Singles",
+    "slug": "tournament/game-shakers-1/event/ultimate-singles",
+    "numEntrants": 150,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

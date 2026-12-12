@@ -3,10 +3,20 @@
     "id": 893039,
     "name": "Monday Night SmashBall 157 @ Heart Of The Game",
     "slug": "tournament/monday-night-smashball-157-heart-of-the-game",
-    "startAt": 1774305000,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 25,
+    "startAt": 1774305000,
+    "endAt": 1774324740,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 629994
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1587544,
@@ -388,6 +398,7 @@
     }
   ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/monday-night-smashball"
+  "complete": true,
+  "fetchedAt": 1797043050565,
+  "source": "start.gg"
 }

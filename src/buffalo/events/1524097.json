@@ -3,10 +3,20 @@
     "id": 862334,
     "name": "SmashBall 146 Holiday Party $250 pot bonus!!!! @ Heart Of The Game",
     "slug": "tournament/smashball-146-holiday-party-250-pot-bonus-heart-of-the-game",
-    "startAt": 1766446200,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 38,
+    "startAt": 1766446200,
+    "endAt": 1766465940,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 629994
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1524097,
@@ -154,7 +164,7 @@
       "players": [
         {
           "id": 171589,
-          "tag": "SassyFlygon",
+          "tag": "MissyMygon",
           "slug": "user/50cc0b3b"
         }
       ]
@@ -354,7 +364,7 @@
       "players": [
         {
           "id": 3331431,
-          "tag": "lucipawz",
+          "tag": "super sonic4420",
           "slug": "user/46892a0d"
         }
       ]
@@ -394,7 +404,7 @@
       "players": [
         {
           "id": 997342,
-          "tag": "winters",
+          "tag": "Pirate token",
           "slug": "user/7564dbcc"
         }
       ]
@@ -418,7 +428,7 @@
       "players": [
         {
           "id": 171589,
-          "tag": "SassyFlygon",
+          "tag": "MissyMygon",
           "slug": "user/50cc0b3b"
         }
       ]
@@ -486,6 +496,336 @@
           "id": 989934,
           "tag": "KingCoreyFTW",
           "slug": "user/4c99d3df"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "EMW ESPORTS | Baconator",
+      "players": [
+        {
+          "id": 3451131,
+          "tag": "Baconator",
+          "slug": "user/bf01ee68"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "TTD | SWISH",
+      "players": [
+        {
+          "id": 148134,
+          "tag": "SWISH",
+          "slug": "user/b325655c"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Dook",
+      "players": [
+        {
+          "id": 861679,
+          "tag": "Dook",
+          "slug": "user/c698b57f"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Bloom/EMWesp | feminine",
+      "players": [
+        {
+          "id": 3529377,
+          "tag": "feminine",
+          "slug": "user/a75e9e8c"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Playmaker",
+      "players": [
+        {
+          "id": 2025333,
+          "tag": "Playmaker",
+          "slug": "user/ed019b4e"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Dagel",
+      "players": [
+        {
+          "id": 179750,
+          "tag": "Dagel",
+          "slug": "user/a8a237c3"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "liakk",
+      "players": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420",
+          "slug": "user/46892a0d"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "DG",
+      "players": [
+        {
+          "id": 2450682,
+          "tag": "DG",
+          "slug": "user/8f20fe51"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "716 | Zambo",
+      "players": [
+        {
+          "id": 181296,
+          "tag": "Zambo",
+          "slug": "user/8c2715a7"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "ICYoyo",
+      "players": [
+        {
+          "id": 177352,
+          "tag": "ICYoyo",
+          "slug": "user/b67aa2d5"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "reverse",
+      "players": [
+        {
+          "id": 3563797,
+          "tag": "reverse",
+          "slug": "user/a4af1a55"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "HVI | HermanVI",
+      "players": [
+        {
+          "id": 2383086,
+          "tag": "HermanVI",
+          "slug": "user/110e022d"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Bishop",
+      "players": [
+        {
+          "id": 2530077,
+          "tag": "Bishop",
+          "slug": "user/d633150e"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "716 | winters",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "Pirate token",
+          "slug": "user/7564dbcc"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "PPB | Tone",
+      "players": [
+        {
+          "id": 1285997,
+          "tag": "Tone",
+          "slug": "user/4f0fe1f4"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Fal | ShockFire101",
+      "players": [
+        {
+          "id": 1997837,
+          "tag": "ShockFire101",
+          "slug": "user/c2a604e5"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Grilled Cheese",
+      "players": [
+        {
+          "id": 4114317,
+          "tag": "Grilled Cheese",
+          "slug": "user/708077d5"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Yoyo | SoP | benny",
+      "players": [
+        {
+          "id": 1990254,
+          "tag": "benny",
+          "slug": "user/30bffee3"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Jacy",
+      "players": [
+        {
+          "id": 4359792,
+          "tag": "Jacy",
+          "slug": "user/6da4d6f6"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Cloud Main | Seven",
+      "players": [
+        {
+          "id": 2828358,
+          "tag": "7",
+          "slug": "user/3ff22783"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Humza",
+      "players": [
+        {
+          "id": 1493023,
+          "tag": "Humza",
+          "slug": "user/54015e1e"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "DT | DynamicMeme",
+      "players": [
+        {
+          "id": 409328,
+          "tag": "DynamicMeme",
+          "slug": "user/8d5d873e"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Akbros | akberfortnite",
+      "players": [
+        {
+          "id": 1598829,
+          "tag": "akberfortnite",
+          "slug": "user/7f43cc4e"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "YorzTruly | Links",
+      "players": [
+        {
+          "id": 1584208,
+          "tag": "Links",
+          "slug": "user/64a38efa"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "BHaus | Mirror Magic",
+      "players": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic",
+          "slug": "user/996e9412"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "Chari",
+      "players": [
+        {
+          "id": 3876951,
+          "tag": "Chari",
+          "slug": "user/8b213022"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "King David",
+      "players": [
+        {
+          "id": 1075630,
+          "tag": "King David",
+          "slug": "user/f5213d7a"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "Kneemaster12 | MetiCu Rivals 2/Ult/Etc.",
+      "players": [
+        {
+          "id": 4404404,
+          "tag": "MetiCu Rivals 2/Ult/Etc.",
+          "slug": "user/3ebf3827"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "Akbros | Awww Stin",
+      "players": [
+        {
+          "id": 5141978,
+          "tag": "Awww Stin",
+          "slug": "user/3462ae01"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "Winds",
+      "players": [
+        {
+          "id": 134119,
+          "tag": "Winds",
+          "slug": "user/f43193a4"
         }
       ]
     }
@@ -574,7 +914,7 @@
       "lPlayers": [
         {
           "id": 171589,
-          "tag": "SassyFlygon"
+          "tag": "MissyMygon"
         }
       ],
       "wScore": 3,
@@ -586,7 +926,7 @@
       "wPlayers": [
         {
           "id": 171589,
-          "tag": "SassyFlygon"
+          "tag": "MissyMygon"
         }
       ],
       "lPlayers": [
@@ -664,7 +1004,7 @@
       "lPlayers": [
         {
           "id": 171589,
-          "tag": "SassyFlygon"
+          "tag": "MissyMygon"
         }
       ],
       "wScore": 3,
@@ -712,7 +1052,7 @@
       "wPlayers": [
         {
           "id": 171589,
-          "tag": "SassyFlygon"
+          "tag": "MissyMygon"
         }
       ],
       "lPlayers": [
@@ -790,7 +1130,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "wScore": 2,
@@ -862,7 +1202,7 @@
       "lPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "wScore": 2,
@@ -928,7 +1268,7 @@
       "wPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "lPlayers": [
@@ -1000,7 +1340,7 @@
       "wPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "lPlayers": [
@@ -1018,7 +1358,7 @@
       "wPlayers": [
         {
           "id": 171589,
-          "tag": "SassyFlygon"
+          "tag": "MissyMygon"
         }
       ],
       "lPlayers": [
@@ -1042,7 +1382,7 @@
       "lPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "wScore": 2,
@@ -1054,7 +1394,7 @@
       "wPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "lPlayers": [
@@ -1216,7 +1556,7 @@
       "wPlayers": [
         {
           "id": 171589,
-          "tag": "SassyFlygon"
+          "tag": "MissyMygon"
         }
       ],
       "lPlayers": [
@@ -1360,13 +1700,13 @@
       "wPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "wScore": 2,
@@ -1576,7 +1916,7 @@
       "wPlayers": [
         {
           "id": 171589,
-          "tag": "SassyFlygon"
+          "tag": "MissyMygon"
         }
       ],
       "lPlayers": [
@@ -2200,7 +2540,7 @@
       "lPlayers": [
         {
           "id": 171589,
-          "tag": "SassyFlygon"
+          "tag": "MissyMygon"
         }
       ],
       "setId": "97641559"
@@ -2219,7 +2559,7 @@
       "lPlayers": [
         {
           "id": 171589,
-          "tag": "SassyFlygon"
+          "tag": "MissyMygon"
         }
       ],
       "setId": "97641559"
@@ -2238,7 +2578,7 @@
       "lPlayers": [
         {
           "id": 171589,
-          "tag": "SassyFlygon"
+          "tag": "MissyMygon"
         }
       ],
       "setId": "97641559"
@@ -2428,7 +2768,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "setId": "97641670"
@@ -2441,7 +2781,7 @@
       "wPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "lPlayers": [
@@ -2466,7 +2806,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "setId": "97641670"
@@ -2662,6 +3002,7 @@
       "setId": "97641542"
     }
   ],
-  "complete": false,
-  "source": "research_notes/monday-night-smashball"
+  "complete": true,
+  "fetchedAt": 1797043050565,
+  "source": "start.gg"
 }

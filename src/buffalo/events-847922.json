@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1496715,
+    "name": "Ultimate",
+    "slug": "tournament/smashcade-2026/event/ultimate",
+    "numEntrants": 43,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1524964,
+    "name": "Melee",
+    "slug": "tournament/smashcade-2026/event/melee",
+    "numEntrants": 14,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  {
+    "id": 1524965,
+    "name": "Rivals 2",
+    "slug": "tournament/smashcade-2026/event/rivals-2",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 53945,
+      "displayName": "Rivals of Aether II"
+    }
+  },
+  {
+    "id": 1528835,
+    "name": "Ultimate tag teams (doubles)",
+    "slug": "tournament/smashcade-2026/event/ultimate-tag-teams-doubles",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1553043,
+    "name": "Rivals 1",
+    "slug": "tournament/smashcade-2026/event/rivals-1",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 24,
+      "displayName": "Rivals of Aether"
+    }
+  },
+  {
+    "id": 1528836,
+    "name": "Melee Tag Teams (doubles)",
+    "slug": "tournament/smashcade-2026/event/melee-tag-teams-doubles",
+    "numEntrants": 5,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  }
+]

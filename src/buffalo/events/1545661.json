@@ -1,0 +1,2342 @@
+{
+  "tournament": {
+    "id": 869727,
+    "name": "King of the Console - Presented by ARG Replay",
+    "slug": "tournament/king-of-the-console-presented-by-arg-replay",
+    "city": "Depew",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "6061 Transit Rd, Depew, NY 14043, USA",
+    "numAttendees": 23,
+    "startAt": 1769900400,
+    "endAt": 1769914800,
+    "isOnline": false,
+    "lat": 42.9203543,
+    "lng": -78.6963093,
+    "owner": {
+      "id": 3249421
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1545661,
+    "name": "Sm4sh Singles",
+    "slug": "tournament/king-of-the-console-presented-by-arg-replay/event/sm4sh-singles",
+    "numEntrants": 16,
+    "videogame": {
+      "id": 3,
+      "displayName": "Super Smash Bros. for Wii U"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Balls | CAT",
+      "players": [
+        {
+          "id": 1423851,
+          "tag": "CAT",
+          "slug": "user/24520163"
+        }
+      ]
+    },
+    {
+      "name": "Orbular",
+      "players": [
+        {
+          "id": 3216222,
+          "tag": "Orbular",
+          "slug": "user/7371261a"
+        }
+      ]
+    },
+    {
+      "name": "Samatron",
+      "players": [
+        {
+          "id": 1176894,
+          "tag": "Samatron",
+          "slug": "user/f64a83c8"
+        }
+      ]
+    },
+    {
+      "name": "felix",
+      "players": [
+        {
+          "id": 1256236,
+          "tag": "felix",
+          "slug": "user/17eb61f6"
+        }
+      ]
+    },
+    {
+      "name": "Bishop",
+      "players": [
+        {
+          "id": 2530077,
+          "tag": "Bishop",
+          "slug": "user/d633150e"
+        }
+      ]
+    },
+    {
+      "name": "MRW",
+      "players": [
+        {
+          "id": 297614,
+          "tag": "MRW",
+          "slug": "user/81aaff42"
+        }
+      ]
+    },
+    {
+      "name": "Dook",
+      "players": [
+        {
+          "id": 861679,
+          "tag": "Dook",
+          "slug": "user/c698b57f"
+        }
+      ]
+    },
+    {
+      "name": "MysticArts",
+      "players": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts",
+          "slug": "user/b77c4dd1"
+        }
+      ]
+    },
+    {
+      "name": "Bree",
+      "players": [
+        {
+          "id": 5192724,
+          "tag": "Bree",
+          "slug": "user/9d295c7e"
+        }
+      ]
+    },
+    {
+      "name": "Gabe",
+      "players": [
+        {
+          "id": 5197214,
+          "tag": "Gabe",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Rowan",
+      "players": [
+        {
+          "id": 5197208,
+          "tag": "Rowan",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Maddox",
+      "players": [
+        {
+          "id": 5197207,
+          "tag": "Maddox",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Chari",
+      "players": [
+        {
+          "id": 3876951,
+          "tag": "Chari",
+          "slug": "user/8b213022"
+        }
+      ]
+    },
+    {
+      "name": "Sauce",
+      "players": [
+        {
+          "id": 2276114,
+          "tag": "Sauce",
+          "slug": "user/813de782"
+        }
+      ]
+    },
+    {
+      "name": "yeehaw",
+      "players": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw",
+          "slug": "user/7f7f1a0e"
+        }
+      ]
+    },
+    {
+      "name": "KingCoreyFTW",
+      "players": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW",
+          "slug": "user/4c99d3df"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "KingCoreyFTW",
+      "players": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW",
+          "slug": "user/4c99d3df"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Balls | CAT",
+      "players": [
+        {
+          "id": 1423851,
+          "tag": "CAT",
+          "slug": "user/24520163"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "yeehaw",
+      "players": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw",
+          "slug": "user/7f7f1a0e"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Sauce",
+      "players": [
+        {
+          "id": 2276114,
+          "tag": "Sauce",
+          "slug": "user/813de782"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Orbular",
+      "players": [
+        {
+          "id": 3216222,
+          "tag": "Orbular",
+          "slug": "user/7371261a"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Samatron",
+      "players": [
+        {
+          "id": 1176894,
+          "tag": "Samatron",
+          "slug": "user/f64a83c8"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Dook",
+      "players": [
+        {
+          "id": 861679,
+          "tag": "Dook",
+          "slug": "user/c698b57f"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "felix",
+      "players": [
+        {
+          "id": 1256236,
+          "tag": "felix",
+          "slug": "user/17eb61f6"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "MRW",
+      "players": [
+        {
+          "id": 297614,
+          "tag": "MRW",
+          "slug": "user/81aaff42"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Bree",
+      "players": [
+        {
+          "id": 5192724,
+          "tag": "Bree",
+          "slug": "user/9d295c7e"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Bishop",
+      "players": [
+        {
+          "id": 2530077,
+          "tag": "Bishop",
+          "slug": "user/d633150e"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "MysticArts",
+      "players": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts",
+          "slug": "user/b77c4dd1"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Chari",
+      "players": [
+        {
+          "id": 3876951,
+          "tag": "Chari",
+          "slug": "user/8b213022"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Maddox",
+      "players": [
+        {
+          "id": 5197207,
+          "tag": "Maddox",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Gabe",
+      "players": [
+        {
+          "id": 5197214,
+          "tag": "Gabe",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Rowan",
+      "players": [
+        {
+          "id": 5197208,
+          "tag": "Rowan",
+          "slug": null
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "98852042",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "98852041",
+      "wPlayers": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2276114,
+          "tag": "Sauce"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98852040",
+      "wPlayers": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98852038",
+      "wPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "98852039",
+      "wPlayers": [
+        {
+          "id": 2276114,
+          "tag": "Sauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "98852012",
+      "wPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "98852011",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "98852010",
+      "wPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "98852035",
+      "wPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5192724,
+          "tag": "Bree"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98852036",
+      "wPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98852032",
+      "wPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5197208,
+          "tag": "Rowan"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98852031",
+      "wPlayers": [
+        {
+          "id": 5192724,
+          "tag": "Bree"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5197214,
+          "tag": "Gabe"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98852030",
+      "wPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5197207,
+          "tag": "Maddox"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98852037",
+      "wPlayers": [
+        {
+          "id": 2276114,
+          "tag": "Sauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "98852033",
+      "wPlayers": [
+        {
+          "id": 2276114,
+          "tag": "Sauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2530077,
+          "tag": "Bishop"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98852029",
+      "wPlayers": [
+        {
+          "id": 2276114,
+          "tag": "Sauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3876951,
+          "tag": "Chari"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98852009",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98852008",
+      "wPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98852007",
+      "wPlayers": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2530077,
+          "tag": "Bishop"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "98852006",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98852003",
+      "wPlayers": [
+        {
+          "id": 2530077,
+          "tag": "Bishop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98852002",
+      "wPlayers": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5197208,
+          "tag": "Rowan"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98852001",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5192724,
+          "tag": "Bree"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98852000",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5197214,
+          "tag": "Gabe"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98852004",
+      "wPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98852005",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98851997",
+      "wPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2276114,
+          "tag": "Sauce"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98851998",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5197207,
+          "tag": "Maddox"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98851999",
+      "wPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98851996",
+      "wPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3876951,
+          "tag": "Chari"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "98852034",
+      "wPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Robin",
+      "lChar": "Marth",
+      "wEntrant": "22467558",
+      "lEntrant": "22479911",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw"
+        }
+      ],
+      "setId": "98852042"
+    },
+    {
+      "wChar": "Marth",
+      "lChar": "Robin",
+      "wEntrant": "22479911",
+      "lEntrant": "22467558",
+      "wPlayers": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "setId": "98852042"
+    },
+    {
+      "wChar": "Robin",
+      "lChar": "Marth",
+      "wEntrant": "22467558",
+      "lEntrant": "22479911",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw"
+        }
+      ],
+      "setId": "98852042"
+    },
+    {
+      "wChar": "Robin",
+      "lChar": "Marth",
+      "wEntrant": "22467558",
+      "lEntrant": "22479911",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw"
+        }
+      ],
+      "setId": "98852042"
+    },
+    {
+      "wChar": "Marth",
+      "lChar": "Cloud",
+      "wEntrant": "22479911",
+      "lEntrant": "22486932",
+      "wPlayers": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2276114,
+          "tag": "Sauce"
+        }
+      ],
+      "setId": "98852041"
+    },
+    {
+      "wChar": "Marth",
+      "lChar": "Cloud",
+      "wEntrant": "22479911",
+      "lEntrant": "22486932",
+      "wPlayers": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2276114,
+          "tag": "Sauce"
+        }
+      ],
+      "setId": "98852041"
+    },
+    {
+      "wChar": "Marth",
+      "lChar": "Donkey Kong",
+      "wEntrant": "22479911",
+      "lEntrant": "22493364",
+      "wPlayers": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "setId": "98852040"
+    },
+    {
+      "wChar": "Marth",
+      "lChar": "Donkey Kong",
+      "wEntrant": "22479911",
+      "lEntrant": "22493364",
+      "wPlayers": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "setId": "98852040"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Villager",
+      "wEntrant": "22493364",
+      "lEntrant": "22493282",
+      "wPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "setId": "98852038"
+    },
+    {
+      "wChar": "Villager",
+      "lChar": "Donkey Kong",
+      "wEntrant": "22493282",
+      "lEntrant": "22493364",
+      "wPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "setId": "98852038"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Villager",
+      "wEntrant": "22493364",
+      "lEntrant": "22493282",
+      "wPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "setId": "98852038"
+    },
+    {
+      "wChar": "Cloud",
+      "lChar": "Cloud",
+      "wEntrant": "22486932",
+      "lEntrant": "22428845",
+      "wPlayers": [
+        {
+          "id": 2276114,
+          "tag": "Sauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "setId": "98852039"
+    },
+    {
+      "wChar": "Cloud",
+      "lChar": "Cloud",
+      "wEntrant": "22428845",
+      "lEntrant": "22486932",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2276114,
+          "tag": "Sauce"
+        }
+      ],
+      "setId": "98852039"
+    },
+    {
+      "wChar": "Cloud",
+      "lChar": "Cloud",
+      "wEntrant": "22486932",
+      "lEntrant": "22428845",
+      "wPlayers": [
+        {
+          "id": 2276114,
+          "tag": "Sauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "setId": "98852039"
+    },
+    {
+      "wChar": "Olimar",
+      "lChar": "Shulk",
+      "wEntrant": "22467934",
+      "lEntrant": "22467558",
+      "wPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "setId": "98852012"
+    },
+    {
+      "wChar": "Shulk",
+      "lChar": "Olimar",
+      "wEntrant": "22467558",
+      "lEntrant": "22467934",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "setId": "98852012"
+    },
+    {
+      "wChar": "Olimar",
+      "lChar": "Shulk",
+      "wEntrant": "22467934",
+      "lEntrant": "22467558",
+      "wPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "setId": "98852012"
+    },
+    {
+      "wChar": "Olimar",
+      "lChar": "Shulk",
+      "wEntrant": "22467934",
+      "lEntrant": "22467558",
+      "wPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "setId": "98852012"
+    },
+    {
+      "wChar": "Robin",
+      "lChar": "Bayonetta",
+      "wEntrant": "22467558",
+      "lEntrant": "22467934",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "setId": "98852011"
+    },
+    {
+      "wChar": "Robin",
+      "lChar": "Bayonetta",
+      "wEntrant": "22467558",
+      "lEntrant": "22467934",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "setId": "98852011"
+    },
+    {
+      "wChar": "Olimar",
+      "lChar": "Robin",
+      "wEntrant": "22467934",
+      "lEntrant": "22467558",
+      "wPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "setId": "98852011"
+    },
+    {
+      "wChar": "Olimar",
+      "lChar": "Shulk",
+      "wEntrant": "22467934",
+      "lEntrant": "22467558",
+      "wPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "setId": "98852011"
+    },
+    {
+      "wChar": "Shulk",
+      "lChar": "Olimar",
+      "wEntrant": "22467558",
+      "lEntrant": "22467934",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "setId": "98852011"
+    },
+    {
+      "wChar": "Olimar",
+      "lChar": "Robin",
+      "wEntrant": "22467934",
+      "lEntrant": "22467558",
+      "wPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "setId": "98852010"
+    },
+    {
+      "wChar": "Shulk",
+      "lChar": "Olimar",
+      "wEntrant": "22467558",
+      "lEntrant": "22467934",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "setId": "98852010"
+    },
+    {
+      "wChar": "Shulk",
+      "lChar": "Greninja",
+      "wEntrant": "22467558",
+      "lEntrant": "22467934",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "setId": "98852010"
+    },
+    {
+      "wChar": "Bayonetta",
+      "lChar": "Shulk",
+      "wEntrant": "22467934",
+      "lEntrant": "22467558",
+      "wPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "setId": "98852010"
+    },
+    {
+      "wChar": "Bayonetta",
+      "lChar": "Shulk",
+      "wEntrant": "22467934",
+      "lEntrant": "22467558",
+      "wPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "setId": "98852010"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Marth",
+      "wEntrant": "22493364",
+      "lEntrant": "22463033",
+      "wPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5192724,
+          "tag": "Bree"
+        }
+      ],
+      "setId": "98852035"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Marth",
+      "wEntrant": "22493364",
+      "lEntrant": "22463033",
+      "wPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5192724,
+          "tag": "Bree"
+        }
+      ],
+      "setId": "98852035"
+    },
+    {
+      "wChar": "Villager",
+      "lChar": "Cloud",
+      "wEntrant": "22493282",
+      "lEntrant": "22475275",
+      "wPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        }
+      ],
+      "setId": "98852036"
+    },
+    {
+      "wChar": "Villager",
+      "lChar": "Cloud",
+      "wEntrant": "22493282",
+      "lEntrant": "22475275",
+      "wPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        }
+      ],
+      "setId": "98852036"
+    },
+    {
+      "wChar": "Cloud",
+      "lChar": "Cloud",
+      "wEntrant": "22475275",
+      "lEntrant": "22493434",
+      "wPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5197208,
+          "tag": "Rowan"
+        }
+      ],
+      "setId": "98852032"
+    },
+    {
+      "wChar": "Cloud",
+      "lChar": "Cloud",
+      "wEntrant": "22475275",
+      "lEntrant": "22493434",
+      "wPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5197208,
+          "tag": "Rowan"
+        }
+      ],
+      "setId": "98852032"
+    },
+    {
+      "wChar": "Marth",
+      "lChar": "Kirby",
+      "wEntrant": "22463033",
+      "lEntrant": "22493466",
+      "wPlayers": [
+        {
+          "id": 5192724,
+          "tag": "Bree"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5197214,
+          "tag": "Gabe"
+        }
+      ],
+      "setId": "98852031"
+    },
+    {
+      "wChar": "Marth",
+      "lChar": "Kirby",
+      "wEntrant": "22463033",
+      "lEntrant": "22493466",
+      "wPlayers": [
+        {
+          "id": 5192724,
+          "tag": "Bree"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5197214,
+          "tag": "Gabe"
+        }
+      ],
+      "setId": "98852031"
+    },
+    {
+      "wChar": "Bayonetta",
+      "lChar": "Cloud",
+      "wEntrant": "22486905",
+      "lEntrant": "22493432",
+      "wPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5197207,
+          "tag": "Maddox"
+        }
+      ],
+      "setId": "98852030"
+    },
+    {
+      "wChar": "Bayonetta",
+      "lChar": "Cloud",
+      "wEntrant": "22486905",
+      "lEntrant": "22493432",
+      "wPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5197207,
+          "tag": "Maddox"
+        }
+      ],
+      "setId": "98852030"
+    },
+    {
+      "wChar": "Cloud",
+      "lChar": "Bayonetta",
+      "wEntrant": "22486932",
+      "lEntrant": "22486905",
+      "wPlayers": [
+        {
+          "id": 2276114,
+          "tag": "Sauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "setId": "98852037"
+    },
+    {
+      "wChar": "Bayonetta",
+      "lChar": "Cloud",
+      "wEntrant": "22486905",
+      "lEntrant": "22486932",
+      "wPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2276114,
+          "tag": "Sauce"
+        }
+      ],
+      "setId": "98852037"
+    },
+    {
+      "wChar": "Cloud",
+      "lChar": "Bayonetta",
+      "wEntrant": "22486932",
+      "lEntrant": "22486905",
+      "wPlayers": [
+        {
+          "id": 2276114,
+          "tag": "Sauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "setId": "98852037"
+    },
+    {
+      "wChar": "Cloud",
+      "lChar": "Cloud",
+      "wEntrant": "22486932",
+      "lEntrant": "22456955",
+      "wPlayers": [
+        {
+          "id": 2276114,
+          "tag": "Sauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2530077,
+          "tag": "Bishop"
+        }
+      ],
+      "setId": "98852033"
+    },
+    {
+      "wChar": "Cloud",
+      "lChar": "Cloud",
+      "wEntrant": "22486932",
+      "lEntrant": "22456955",
+      "wPlayers": [
+        {
+          "id": 2276114,
+          "tag": "Sauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2530077,
+          "tag": "Bishop"
+        }
+      ],
+      "setId": "98852033"
+    },
+    {
+      "wChar": "Lucas",
+      "lChar": "Yoshi",
+      "wEntrant": "22486932",
+      "lEntrant": "22494011",
+      "wPlayers": [
+        {
+          "id": 2276114,
+          "tag": "Sauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3876951,
+          "tag": "Chari"
+        }
+      ],
+      "setId": "98852029"
+    },
+    {
+      "wChar": "Lucas",
+      "lChar": "Yoshi",
+      "wEntrant": "22486932",
+      "lEntrant": "22494011",
+      "wPlayers": [
+        {
+          "id": 2276114,
+          "tag": "Sauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3876951,
+          "tag": "Chari"
+        }
+      ],
+      "setId": "98852029"
+    },
+    {
+      "wChar": "Robin",
+      "lChar": "Marth",
+      "wEntrant": "22467558",
+      "lEntrant": "22479911",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw"
+        }
+      ],
+      "setId": "98852009"
+    },
+    {
+      "wChar": "Robin",
+      "lChar": "Marth",
+      "wEntrant": "22467558",
+      "lEntrant": "22479911",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw"
+        }
+      ],
+      "setId": "98852009"
+    },
+    {
+      "wChar": "Cloud",
+      "lChar": "Bowser Jr.",
+      "wEntrant": "22467934",
+      "lEntrant": "22428845",
+      "wPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "setId": "98852008"
+    },
+    {
+      "wChar": "Cloud",
+      "lChar": "Bowser Jr.",
+      "wEntrant": "22467934",
+      "lEntrant": "22428845",
+      "wPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "setId": "98852008"
+    },
+    {
+      "wChar": "Marth",
+      "lChar": "Cloud",
+      "wEntrant": "22479911",
+      "lEntrant": "22456955",
+      "wPlayers": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2530077,
+          "tag": "Bishop"
+        }
+      ],
+      "setId": "98852007"
+    },
+    {
+      "wChar": "Cloud",
+      "lChar": "Marth",
+      "wEntrant": "22456955",
+      "lEntrant": "22479911",
+      "wPlayers": [
+        {
+          "id": 2530077,
+          "tag": "Bishop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw"
+        }
+      ],
+      "setId": "98852007"
+    },
+    {
+      "wChar": "Marth",
+      "lChar": "Cloud",
+      "wEntrant": "22479911",
+      "lEntrant": "22456955",
+      "wPlayers": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2530077,
+          "tag": "Bishop"
+        }
+      ],
+      "setId": "98852007"
+    },
+    {
+      "wChar": "Robin",
+      "lChar": "Corrin",
+      "wEntrant": "22467558",
+      "lEntrant": "22493936",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "setId": "98852006"
+    },
+    {
+      "wChar": "Robin",
+      "lChar": "Corrin",
+      "wEntrant": "22467558",
+      "lEntrant": "22493936",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "setId": "98852006"
+    },
+    {
+      "wChar": "Cloud",
+      "lChar": "Cloud",
+      "wEntrant": "22456955",
+      "lEntrant": "22475275",
+      "wPlayers": [
+        {
+          "id": 2530077,
+          "tag": "Bishop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        }
+      ],
+      "setId": "98852003"
+    },
+    {
+      "wChar": "Cloud",
+      "lChar": "Cloud",
+      "wEntrant": "22456955",
+      "lEntrant": "22475275",
+      "wPlayers": [
+        {
+          "id": 2530077,
+          "tag": "Bishop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        }
+      ],
+      "setId": "98852003"
+    },
+    {
+      "wChar": "Marth",
+      "lChar": "Cloud",
+      "wEntrant": "22479911",
+      "lEntrant": "22493434",
+      "wPlayers": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5197208,
+          "tag": "Rowan"
+        }
+      ],
+      "setId": "98852002"
+    },
+    {
+      "wChar": "Marth",
+      "lChar": "Cloud",
+      "wEntrant": "22479911",
+      "lEntrant": "22493434",
+      "wPlayers": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5197208,
+          "tag": "Rowan"
+        }
+      ],
+      "setId": "98852002"
+    },
+    {
+      "wChar": "Corrin",
+      "lChar": "Marth",
+      "wEntrant": "22493936",
+      "lEntrant": "22463033",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5192724,
+          "tag": "Bree"
+        }
+      ],
+      "setId": "98852001"
+    },
+    {
+      "wChar": "Corrin",
+      "lChar": "Marth",
+      "wEntrant": "22493936",
+      "lEntrant": "22463033",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5192724,
+          "tag": "Bree"
+        }
+      ],
+      "setId": "98852001"
+    },
+    {
+      "wChar": "Robin",
+      "lChar": "Kirby",
+      "wEntrant": "22467558",
+      "lEntrant": "22493466",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5197214,
+          "tag": "Gabe"
+        }
+      ],
+      "setId": "98852000"
+    },
+    {
+      "wChar": "Robin",
+      "lChar": "Kirby",
+      "wEntrant": "22467558",
+      "lEntrant": "22493466",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5197214,
+          "tag": "Gabe"
+        }
+      ],
+      "setId": "98852000"
+    },
+    {
+      "wChar": "Greninja",
+      "lChar": "Villager",
+      "wEntrant": "22467934",
+      "lEntrant": "22493282",
+      "wPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "setId": "98852004"
+    },
+    {
+      "wChar": "Greninja",
+      "lChar": "Villager",
+      "wEntrant": "22467934",
+      "lEntrant": "22493282",
+      "wPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "setId": "98852004"
+    },
+    {
+      "wChar": "Bowser Jr.",
+      "lChar": "Donkey Kong",
+      "wEntrant": "22428845",
+      "lEntrant": "22493364",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "setId": "98852005"
+    },
+    {
+      "wChar": "Bowser Jr.",
+      "lChar": "Donkey Kong",
+      "wEntrant": "22428845",
+      "lEntrant": "22493364",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "setId": "98852005"
+    },
+    {
+      "wChar": "Villager",
+      "lChar": "Lucas",
+      "wEntrant": "22493282",
+      "lEntrant": "22486932",
+      "wPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2276114,
+          "tag": "Sauce"
+        }
+      ],
+      "setId": "98851997"
+    },
+    {
+      "wChar": "Villager",
+      "lChar": "Lucas",
+      "wEntrant": "22493282",
+      "lEntrant": "22486932",
+      "wPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2276114,
+          "tag": "Sauce"
+        }
+      ],
+      "setId": "98851997"
+    },
+    {
+      "wChar": "Ike",
+      "lChar": "Cloud",
+      "wEntrant": "22428845",
+      "lEntrant": "22493432",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5197207,
+          "tag": "Maddox"
+        }
+      ],
+      "setId": "98851998"
+    },
+    {
+      "wChar": "Ike",
+      "lChar": "Cloud",
+      "wEntrant": "22428845",
+      "lEntrant": "22493432",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5197207,
+          "tag": "Maddox"
+        }
+      ],
+      "setId": "98851998"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Bayonetta",
+      "wEntrant": "22493364",
+      "lEntrant": "22486905",
+      "wPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "setId": "98851999"
+    },
+    {
+      "wChar": "Donkey Kong",
+      "lChar": "Bayonetta",
+      "wEntrant": "22493364",
+      "lEntrant": "22486905",
+      "wPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "setId": "98851999"
+    },
+    {
+      "wChar": "Greninja",
+      "lChar": "Yoshi",
+      "wEntrant": "22467934",
+      "lEntrant": "22494011",
+      "wPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3876951,
+          "tag": "Chari"
+        }
+      ],
+      "setId": "98851996"
+    },
+    {
+      "wChar": "Cloud",
+      "lChar": "Link",
+      "wEntrant": "22467934",
+      "lEntrant": "22494011",
+      "wPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3876951,
+          "tag": "Chari"
+        }
+      ],
+      "setId": "98851996"
+    }
+  ],
+  "complete": true,
+  "fetchedAt": 1797043050565,
+  "source": "start.gg"
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1566914,
+    "name": "Ultimate Singles",
+    "slug": "tournament/smash-royale-39/event/ultimate-singles",
+    "numEntrants": 18,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1566915,
+    "name": "Redemption Bracket",
+    "slug": "tournament/smash-royale-39/event/redemption-bracket",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]
