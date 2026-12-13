@@ -3,10 +3,20 @@
     "id": 823064,
     "name": "Monday Night SmashBall 130 @ Heart Of The Game",
     "slug": "tournament/monday-night-smashball-130-heart-of-the-game",
-    "startAt": 1756765800,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 21,
+    "startAt": 1756765800,
+    "endAt": 1756785540,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 629994
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1447294,
@@ -64,7 +74,7 @@
       "players": [
         {
           "id": 3331431,
-          "tag": "lucipawz",
+          "tag": "super sonic4420",
           "slug": "user/46892a0d"
         }
       ]
@@ -224,7 +234,7 @@
       "players": [
         {
           "id": 997342,
-          "tag": "winters",
+          "tag": "Pirate token",
           "slug": "user/7564dbcc"
         }
       ]
@@ -303,7 +313,7 @@
       "players": [
         {
           "id": 3331431,
-          "tag": "lucipawz",
+          "tag": "super sonic4420",
           "slug": "user/46892a0d"
         }
       ]
@@ -316,6 +326,149 @@
           "id": 1176894,
           "tag": "Samatron",
           "slug": "user/f64a83c8"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Dagel",
+      "players": [
+        {
+          "id": 179750,
+          "tag": "Dagel",
+          "slug": "user/a8a237c3"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Mr. Matty O",
+      "players": [
+        {
+          "id": 3573687,
+          "tag": "Mr. Matty O",
+          "slug": "user/c57b56da"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "YorzTruly | Links",
+      "players": [
+        {
+          "id": 1584208,
+          "tag": "Links",
+          "slug": "user/64a38efa"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Dook",
+      "players": [
+        {
+          "id": 861679,
+          "tag": "Dook",
+          "slug": "user/c698b57f"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Gman1506",
+      "players": [
+        {
+          "id": 4948042,
+          "tag": "Gman1506",
+          "slug": "user/38711eb6"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Kyubi~",
+      "players": [
+        {
+          "id": 4947159,
+          "tag": "Kyubi~",
+          "slug": "user/b6eefb21"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "ICYoyo",
+      "players": [
+        {
+          "id": 177352,
+          "tag": "ICYoyo",
+          "slug": "user/b67aa2d5"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "716 | winters",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "Pirate token",
+          "slug": "user/7564dbcc"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": ":): | vital",
+      "players": [
+        {
+          "id": 4953334,
+          "tag": "vital",
+          "slug": "user/34cc841c"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Antslayer01",
+      "players": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01",
+          "slug": "user/0135683f"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "TTD | WoJo",
+      "players": [
+        {
+          "id": 2976929,
+          "tag": "WoJo",
+          "slug": "user/6c707720"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Jacy",
+      "players": [
+        {
+          "id": 4359792,
+          "tag": "Jacy",
+          "slug": "user/6da4d6f6"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "SCCS | Liam1283",
+      "players": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283",
+          "slug": "user/ab92e39c"
         }
       ]
     }
@@ -440,7 +593,7 @@
       "lPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "wScore": 3,
@@ -506,7 +659,7 @@
       "wPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "lPlayers": [
@@ -602,7 +755,7 @@
       "lPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "wScore": 2,
@@ -692,7 +845,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "wScore": 2,
@@ -794,7 +947,7 @@
       "wPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "lPlayers": [
@@ -962,7 +1115,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "wScore": 2,
@@ -974,7 +1127,7 @@
       "wPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "lPlayers": [
@@ -1190,7 +1343,7 @@
       "lPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "setId": "93381402"
@@ -1209,7 +1362,7 @@
       "lPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "setId": "93381402"
@@ -1228,7 +1381,7 @@
       "lPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "setId": "93381402"
@@ -1323,7 +1476,7 @@
       "lPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "setId": "93381337"
@@ -1342,7 +1495,7 @@
       "lPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "setId": "93381337"
@@ -1595,6 +1748,7 @@
       "setId": "93381333"
     }
   ],
-  "complete": false,
-  "source": "research_notes/monday-night-smashball"
+  "complete": true,
+  "fetchedAt": 1797124810350,
+  "source": "start.gg"
 }

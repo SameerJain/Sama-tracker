@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1406788,
+    "name": "Melee Amateur bracket",
+    "slug": "tournament/buffalove-melee-2-heart-of-the-game/event/melee-amateur-bracket",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  {
+    "id": 1406786,
+    "name": "Melee Singles",
+    "slug": "tournament/buffalove-melee-2-heart-of-the-game/event/melee-singles",
+    "numEntrants": 9,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  {
+    "id": 1406787,
+    "name": "Melee Doubles",
+    "slug": "tournament/buffalove-melee-2-heart-of-the-game/event/melee-doubles",
+    "numEntrants": 3,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  }
+]

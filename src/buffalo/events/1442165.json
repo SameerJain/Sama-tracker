@@ -3,10 +3,20 @@
     "id": 820517,
     "name": "Monday Night SmashBall 129 @ Heart Of The Game",
     "slug": "tournament/monday-night-smashball-129-heart-of-the-game",
-    "startAt": 1756161000,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 38,
+    "startAt": 1756161000,
+    "endAt": 1756180740,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 629994
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1442165,
@@ -174,7 +184,7 @@
       "players": [
         {
           "id": 997342,
-          "tag": "winters",
+          "tag": "Pirate token",
           "slug": "user/7564dbcc"
         }
       ]
@@ -266,6 +276,94 @@
           "id": 136544,
           "tag": "Kusa",
           "slug": "user/57425b5f"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Slade",
+      "players": [
+        {
+          "id": 4932747,
+          "tag": "Slade",
+          "slug": "user/f81fad5d"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "585Z | Clibs",
+      "players": [
+        {
+          "id": 1055253,
+          "tag": "Clibs",
+          "slug": "user/10e4bb31"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Samatron",
+      "players": [
+        {
+          "id": 1176894,
+          "tag": "Samatron",
+          "slug": "user/f64a83c8"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BigRigBlues",
+      "players": [
+        {
+          "id": 2161187,
+          "tag": "BigRigBlues",
+          "slug": "user/bb8abd8b"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "NAP | | Silktail",
+      "players": [
+        {
+          "id": 276378,
+          "tag": "Silktail",
+          "slug": "user/a01aface"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Composure",
+      "players": [
+        {
+          "id": 2238020,
+          "tag": "Composure",
+          "slug": "user/ae1b615c"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "716 | winters",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "Pirate token",
+          "slug": "user/7564dbcc"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Kame | GeminiWolf",
+      "players": [
+        {
+          "id": 280213,
+          "tag": "GeminiWolf",
+          "slug": "user/f15be139"
         }
       ]
     }
@@ -516,7 +614,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "wScore": 2,
@@ -606,7 +704,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "wScore": 2,
@@ -813,6 +911,7 @@
     }
   ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/monday-night-smashball"
+  "complete": true,
+  "fetchedAt": 1797124810350,
+  "source": "start.gg"
 }

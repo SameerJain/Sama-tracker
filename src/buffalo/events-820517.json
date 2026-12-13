@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1442163,
+    "name": "Ultimate Singles",
+    "slug": "tournament/monday-night-smashball-129-heart-of-the-game/event/ultimate-singles",
+    "numEntrants": 26,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1442165,
+    "name": "Melee",
+    "slug": "tournament/monday-night-smashball-129-heart-of-the-game/event/melee",
+    "numEntrants": 16,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  }
+]

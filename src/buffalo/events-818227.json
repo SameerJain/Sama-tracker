@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1437616,
+    "name": "Ultimate Singles",
+    "slug": "tournament/monday-night-smashball-128-heart-of-the-game-1/event/ultimate-singles",
+    "numEntrants": 24,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1440140,
+    "name": "Random Squad Strike",
+    "slug": "tournament/monday-night-smashball-128-heart-of-the-game-1/event/random-squad-strike",
+    "numEntrants": 18,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

@@ -3,8 +3,20 @@
     "id": 850928,
     "name": "Midweek Melee at UB #4",
     "slug": "tournament/midweek-melee-at-ub-4",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "170 Founders Prom, Buffalo, NY 14228, USA",
+    "numAttendees": 8,
     "startAt": 1762950600,
-    "isOnline": false
+    "endAt": 1763010000,
+    "isOnline": false,
+    "lat": 43.00107999999999,
+    "lng": -78.78855999999999,
+    "owner": {
+      "id": 8861
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1502463,
@@ -443,6 +455,7 @@
     }
   ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/ub-smash-royale"
+  "complete": true,
+  "fetchedAt": 1797124810350,
+  "source": "start.gg"
 }

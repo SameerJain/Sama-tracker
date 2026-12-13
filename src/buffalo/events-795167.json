@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1390578,
+    "name": "Street Fighter 6",
+    "slug": "tournament/shut-up-and-play-3/event/street-fighter-6",
+    "numEntrants": 40,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  },
+  {
+    "id": 1390583,
+    "name": "Super Smash Bros. Ultimate Singles",
+    "slug": "tournament/shut-up-and-play-3/event/super-smash-bros-ultimate-singles",
+    "numEntrants": 18,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1390599,
+    "name": "Mortal Kombat 1",
+    "slug": "tournament/shut-up-and-play-3/event/mortal-kombat-1",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 48599,
+      "displayName": "Mortal Kombat 1"
+    }
+  },
+  {
+    "id": 1390580,
+    "name": "Under Night In-Birth II",
+    "slug": "tournament/shut-up-and-play-3/event/under-night-in-birth-ii",
+    "numEntrants": 12,
+    "videogame": {
+      "id": 50203,
+      "displayName": "Under Night In-Birth II Sys:Celes"
+    }
+  },
+  {
+    "id": 1390603,
+    "name": "Fatal Fury: City Of The Wolves",
+    "slug": "tournament/shut-up-and-play-3/event/fatal-fury-city-of-the-wolves",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 73221,
+      "displayName": "Fatal Fury: City of the Wolves"
+    }
+  },
+  {
+    "id": 1390576,
+    "name": "Tekken 8",
+    "slug": "tournament/shut-up-and-play-3/event/tekken-8",
+    "numEntrants": 54,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  {
+    "id": 1390579,
+    "name": "Guilty Gear Strive",
+    "slug": "tournament/shut-up-and-play-3/event/guilty-gear-strive",
+    "numEntrants": 18,
+    "videogame": {
+      "id": 33945,
+      "displayName": "Guilty Gear: Strive"
+    }
+  }
+]

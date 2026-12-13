@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1407204,
+    "name": "Smash Ultimate Singles",
+    "slug": "tournament/denny-s-cup-2/event/smash-ultimate-singles",
+    "numEntrants": 19,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1411162,
+    "name": "Rivals Singles",
+    "slug": "tournament/denny-s-cup-2/event/rivals-singles",
+    "numEntrants": 9,
+    "videogame": {
+      "id": 24,
+      "displayName": "Rivals of Aether"
+    }
+  },
+  {
+    "id": 1414857,
+    "name": "Rivals 2 Singles",
+    "slug": "tournament/denny-s-cup-2/event/rivals-2-singles",
+    "numEntrants": 7,
+    "videogame": {
+      "id": 53945,
+      "displayName": "Rivals of Aether II"
+    }
+  }
+]

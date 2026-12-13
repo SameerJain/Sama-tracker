@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1470275,
+    "name": "Redemption Bracket",
+    "slug": "tournament/items-on-ub-smash-club/event/redemption-bracket",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1470276,
+    "name": "ITEMS ON",
+    "slug": "tournament/items-on-ub-smash-club/event/items-on",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

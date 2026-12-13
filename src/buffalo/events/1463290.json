@@ -3,8 +3,20 @@
     "id": 831045,
     "name": "Midweek Melee at UB #2",
     "slug": "tournament/midweek-melee-at-ub-2",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "170 Founders Prom, Buffalo, NY 14228, USA",
+    "numAttendees": 9,
     "startAt": 1758756600,
-    "isOnline": false
+    "endAt": 1758772500,
+    "isOnline": false,
+    "lat": 43.00107999999999,
+    "lng": -78.78855999999999,
+    "owner": {
+      "id": 8861
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1463290,
@@ -194,6 +206,17 @@
           "id": 2238020,
           "tag": "Composure",
           "slug": "user/ae1b615c"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "ORBUTRON | Orbular",
+      "players": [
+        {
+          "id": 3216222,
+          "tag": "Orbular",
+          "slug": "user/7371261a"
         }
       ]
     }
@@ -489,6 +512,7 @@
     }
   ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/ub-smash-royale"
+  "complete": true,
+  "fetchedAt": 1797124810350,
+  "source": "start.gg"
 }

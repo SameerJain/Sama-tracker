@@ -3,10 +3,20 @@
     "id": 833295,
     "name": "Monday Night SmashBall 134 @ Heart Of The Game",
     "slug": "tournament/monday-night-smashball-134-heart-of-the-game",
-    "startAt": 1759185000,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 30,
+    "startAt": 1759185000,
+    "endAt": 1759204740,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 629994
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1467885,
@@ -104,7 +114,7 @@
       "players": [
         {
           "id": 997342,
-          "tag": "winters",
+          "tag": "Pirate token",
           "slug": "user/7564dbcc"
         }
       ]
@@ -266,6 +276,94 @@
           "id": 2308594,
           "tag": "Plum",
           "slug": "user/6512a980"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Kyubi~",
+      "players": [
+        {
+          "id": 4947159,
+          "tag": "Kyubi~",
+          "slug": "user/b6eefb21"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Kame | GeminiWolf",
+      "players": [
+        {
+          "id": 280213,
+          "tag": "GeminiWolf",
+          "slug": "user/f15be139"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | Themail",
+      "players": [
+        {
+          "id": 2066733,
+          "tag": "Themail",
+          "slug": "user/45848e30"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Dook",
+      "players": [
+        {
+          "id": 861679,
+          "tag": "Dook",
+          "slug": "user/c698b57f"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Loagnnnn",
+      "players": [
+        {
+          "id": 4374451,
+          "tag": "Loagnnnn",
+          "slug": "user/2ca1e77e"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "ORBUTRON | Orbular",
+      "players": [
+        {
+          "id": 3216222,
+          "tag": "Orbular",
+          "slug": "user/7371261a"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "kaydeeaye",
+      "players": [
+        {
+          "id": 4137348,
+          "tag": "kaydeeaye",
+          "slug": "user/e7d95f67"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "716 | winters",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "Pirate token",
+          "slug": "user/7564dbcc"
         }
       ]
     }
@@ -498,7 +596,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "wScore": 2,
@@ -750,7 +848,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "wScore": 2,
@@ -813,6 +911,7 @@
     }
   ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/monday-night-smashball"
+  "complete": true,
+  "fetchedAt": 1797124810350,
+  "source": "start.gg"
 }

@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1443115,
+    "name": "Ultimate Singles",
+    "slug": "tournament/smash-royale-28/event/ultimate-singles",
+    "numEntrants": 40,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1443116,
+    "name": "Redemption Bracket",
+    "slug": "tournament/smash-royale-28/event/redemption-bracket",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

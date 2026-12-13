@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1482622,
+    "name": "Redemption Bracket",
+    "slug": "tournament/ub-smash-club-doubles/event/redemption-bracket",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1482627,
+    "name": "DOUBLES",
+    "slug": "tournament/ub-smash-club-doubles/event/doubles",
+    "numEntrants": 7,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

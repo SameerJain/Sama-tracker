@@ -1,0 +1,536 @@
+{
+  "tournament": {
+    "id": 803247,
+    "name": "Denny's Cup 2",
+    "slug": "tournament/denny-s-cup-2",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 24,
+    "startAt": 1752422400,
+    "endAt": 1752451200,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 688643
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1411162,
+    "name": "Rivals Singles",
+    "slug": "tournament/denny-s-cup-2/event/rivals-singles",
+    "numEntrants": 9,
+    "videogame": {
+      "id": 24,
+      "displayName": "Rivals of Aether"
+    }
+  },
+  "entrants": [
+    {
+      "name": "DNY | Mr. BIG BU$INES$",
+      "players": [
+        {
+          "id": 1082864,
+          "tag": "Mr. BIG BU$INES$",
+          "slug": "user/91d19ff4"
+        }
+      ]
+    },
+    {
+      "name": "BUF | Heavyy",
+      "players": [
+        {
+          "id": 257901,
+          "tag": "Heavyy",
+          "slug": "user/c2c7ea87"
+        }
+      ]
+    },
+    {
+      "name": "Bagel is Friend",
+      "players": [
+        {
+          "id": 465255,
+          "tag": "Bagel is Friend",
+          "slug": "user/8e7eaaee"
+        }
+      ]
+    },
+    {
+      "name": "FW | Night6",
+      "players": [
+        {
+          "id": 1741521,
+          "tag": "Night6",
+          "slug": "user/f461ebe0"
+        }
+      ]
+    },
+    {
+      "name": "Plunj",
+      "players": [
+        {
+          "id": 1764296,
+          "tag": "Plunj",
+          "slug": "user/5a645661"
+        }
+      ]
+    },
+    {
+      "name": "BHaus | Mirror Magic",
+      "players": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic",
+          "slug": "user/996e9412"
+        }
+      ]
+    },
+    {
+      "name": "DerkDurski",
+      "players": [
+        {
+          "id": 1010035,
+          "tag": "DerkDurski",
+          "slug": "user/a342158b"
+        }
+      ]
+    },
+    {
+      "name": "DNY | Dumbboard",
+      "players": [
+        {
+          "id": 1306717,
+          "tag": "Dumbboard",
+          "slug": "user/55749b8e"
+        }
+      ]
+    },
+    {
+      "name": "716 | winters",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "Pirate token",
+          "slug": "user/7564dbcc"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "DNY | Dumbboard",
+      "players": [
+        {
+          "id": 1306717,
+          "tag": "Dumbboard",
+          "slug": "user/55749b8e"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Plunj",
+      "players": [
+        {
+          "id": 1764296,
+          "tag": "Plunj",
+          "slug": "user/5a645661"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Bagel is Friend",
+      "players": [
+        {
+          "id": 465255,
+          "tag": "Bagel is Friend",
+          "slug": "user/8e7eaaee"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "FW | Night6",
+      "players": [
+        {
+          "id": 1741521,
+          "tag": "Night6",
+          "slug": "user/f461ebe0"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "BUF | Heavyy",
+      "players": [
+        {
+          "id": 257901,
+          "tag": "Heavyy",
+          "slug": "user/c2c7ea87"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "BHaus | Mirror Magic",
+      "players": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic",
+          "slug": "user/996e9412"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "DNY | Mr. BIG BU$INES$",
+      "players": [
+        {
+          "id": 1082864,
+          "tag": "Mr. BIG BU$INES$",
+          "slug": "user/91d19ff4"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "DerkDurski",
+      "players": [
+        {
+          "id": 1010035,
+          "tag": "DerkDurski",
+          "slug": "user/a342158b"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "716 | winters",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "Pirate token",
+          "slug": "user/7564dbcc"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "91371652",
+      "wPlayers": [
+        {
+          "id": 1306717,
+          "tag": "Dumbboard"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1764296,
+          "tag": "Plunj"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "91371651",
+      "wPlayers": [
+        {
+          "id": 1306717,
+          "tag": "Dumbboard"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1764296,
+          "tag": "Plunj"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "91371682",
+      "wPlayers": [
+        {
+          "id": 1306717,
+          "tag": "Dumbboard"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 465255,
+          "tag": "Bagel is Friend"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "91371681",
+      "wPlayers": [
+        {
+          "id": 1306717,
+          "tag": "Dumbboard"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1741521,
+          "tag": "Night6"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "91371679",
+      "wPlayers": [
+        {
+          "id": 1306717,
+          "tag": "Dumbboard"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 257901,
+          "tag": "Heavyy"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "91371677",
+      "wPlayers": [
+        {
+          "id": 257901,
+          "tag": "Heavyy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1010035,
+          "tag": "DerkDurski"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "91371680",
+      "wPlayers": [
+        {
+          "id": 1741521,
+          "tag": "Night6"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "91371650",
+      "wPlayers": [
+        {
+          "id": 1764296,
+          "tag": "Plunj"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 465255,
+          "tag": "Bagel is Friend"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "91371673",
+      "wPlayers": [
+        {
+          "id": 1010035,
+          "tag": "DerkDurski"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 997342,
+          "tag": "Pirate token"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "91371649",
+      "wPlayers": [
+        {
+          "id": 465255,
+          "tag": "Bagel is Friend"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "91371648",
+      "wPlayers": [
+        {
+          "id": 1764296,
+          "tag": "Plunj"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1306717,
+          "tag": "Dumbboard"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "91371678",
+      "wPlayers": [
+        {
+          "id": 1741521,
+          "tag": "Night6"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1082864,
+          "tag": "Mr. BIG BU$INES$"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "91371647",
+      "wPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1010035,
+          "tag": "DerkDurski"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "91371644",
+      "wPlayers": [
+        {
+          "id": 1306717,
+          "tag": "Dumbboard"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1082864,
+          "tag": "Mr. BIG BU$INES$"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "91371646",
+      "wPlayers": [
+        {
+          "id": 465255,
+          "tag": "Bagel is Friend"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 257901,
+          "tag": "Heavyy"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "91371645",
+      "wPlayers": [
+        {
+          "id": 1764296,
+          "tag": "Plunj"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1741521,
+          "tag": "Night6"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "91371637",
+      "wPlayers": [
+        {
+          "id": 1082864,
+          "tag": "Mr. BIG BU$INES$"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 997342,
+          "tag": "Pirate token"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797124810350,
+  "source": "start.gg"
+}

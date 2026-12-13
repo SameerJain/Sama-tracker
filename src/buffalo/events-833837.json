@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1475855,
+    "name": "SmaFOURsh Singles",
+    "slug": "tournament/daybreak-7-the-return/event/smafoursh-singles",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 3,
+      "displayName": "Super Smash Bros. for Wii U"
+    }
+  },
+  {
+    "id": 1468931,
+    "name": "Ultimate Singles",
+    "slug": "tournament/daybreak-7-the-return/event/ultimate-singles",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

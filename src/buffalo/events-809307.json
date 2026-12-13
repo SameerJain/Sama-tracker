@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1419489,
+    "name": "Uni2 Double Elim 2/3",
+    "slug": "tournament/bfgc-weeklies-7-19-25-1/event/uni2-double-elim-2-3",
+    "numEntrants": 2,
+    "videogame": {
+      "id": 50203,
+      "displayName": "Under Night In-Birth II Sys:Celes"
+    }
+  },
+  {
+    "id": 1419493,
+    "name": "Tekken 8 2/3",
+    "slug": "tournament/bfgc-weeklies-7-19-25-1/event/tekken-8-2-3",
+    "numEntrants": 7,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  {
+    "id": 1419488,
+    "name": "SF6 Double Elim 2/3",
+    "slug": "tournament/bfgc-weeklies-7-19-25-1/event/sf6-double-elim-2-3",
+    "numEntrants": 12,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  }
+]

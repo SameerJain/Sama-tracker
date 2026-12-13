@@ -1,0 +1,2303 @@
+{
+  "tournament": {
+    "id": 795167,
+    "name": "Shut Up And Play! 3",
+    "slug": "tournament/shut-up-and-play-3",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 127,
+    "startAt": 1757775600,
+    "endAt": 1757815200,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 91044
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1390578,
+    "name": "Street Fighter 6",
+    "slug": "tournament/shut-up-and-play-3/event/street-fighter-6",
+    "numEntrants": 40,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  },
+  "entrants": [
+    {
+      "name": "ONi | Kharsonist",
+      "players": [
+        {
+          "id": 2010930,
+          "tag": "Kharsonist",
+          "slug": "user/dd8aaab4"
+        }
+      ]
+    },
+    {
+      "name": "AFAS | Chris Dechene",
+      "players": [
+        {
+          "id": 399451,
+          "tag": "Chris Dechene",
+          "slug": "user/b9f2400c"
+        }
+      ]
+    },
+    {
+      "name": "Triiiclops",
+      "players": [
+        {
+          "id": 156811,
+          "tag": "Triiiclops",
+          "slug": "user/b72c1ae9"
+        }
+      ]
+    },
+    {
+      "name": "SMN/BB | samba_migo",
+      "players": [
+        {
+          "id": 2909572,
+          "tag": "samba_migo",
+          "slug": "user/b7509f58"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Doropipa",
+      "players": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa",
+          "slug": "user/328893f7"
+        }
+      ]
+    },
+    {
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    },
+    {
+      "name": "UnbuffBane",
+      "players": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane",
+          "slug": "user/aa8893c1"
+        }
+      ]
+    },
+    {
+      "name": "Twentysix",
+      "players": [
+        {
+          "id": 2310894,
+          "tag": "Twentysix",
+          "slug": "user/ed62964f"
+        }
+      ]
+    },
+    {
+      "name": "AFAS | Mike Webb",
+      "players": [
+        {
+          "id": 140132,
+          "tag": "Mike Webb",
+          "slug": "user/531e4e63"
+        }
+      ]
+    },
+    {
+      "name": "GIS | Bret",
+      "players": [
+        {
+          "id": 1229091,
+          "tag": "Bret",
+          "slug": "user/75a526b0"
+        }
+      ]
+    },
+    {
+      "name": "AFAS | Etched",
+      "players": [
+        {
+          "id": 3917523,
+          "tag": "Etched",
+          "slug": "user/81ba0b05"
+        }
+      ]
+    },
+    {
+      "name": "716 | Zambo",
+      "players": [
+        {
+          "id": 181296,
+          "tag": "Zambo",
+          "slug": "user/8c2715a7"
+        }
+      ]
+    },
+    {
+      "name": "DeAnthrax",
+      "players": [
+        {
+          "id": 148829,
+          "tag": "DeAnthrax",
+          "slug": "user/02af5ccf"
+        }
+      ]
+    },
+    {
+      "name": "Ludi",
+      "players": [
+        {
+          "id": 405717,
+          "tag": "Ludi",
+          "slug": "user/3e284340"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Brando",
+      "players": [
+        {
+          "id": 1336928,
+          "tag": "Brando",
+          "slug": "user/dacd10c0"
+        }
+      ]
+    },
+    {
+      "name": "JM | Lebryant",
+      "players": [
+        {
+          "id": 1348677,
+          "tag": "Lebryant",
+          "slug": "user/b5bfea22"
+        }
+      ]
+    },
+    {
+      "name": "Unit",
+      "players": [
+        {
+          "id": 1289685,
+          "tag": "Unit",
+          "slug": "user/e85bd2ce"
+        }
+      ]
+    },
+    {
+      "name": "Saul Bueno",
+      "players": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno",
+          "slug": "user/9b4c8f5c"
+        }
+      ]
+    },
+    {
+      "name": "AFAS | Purple",
+      "players": [
+        {
+          "id": 3443483,
+          "tag": "CodedPurple",
+          "slug": "user/0c4d8ac2"
+        }
+      ]
+    },
+    {
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "name": "JM | TTT | cptneccbrd",
+      "players": [
+        {
+          "id": 2645514,
+          "tag": "cptneccbrd",
+          "slug": "user/80c2a1f2"
+        }
+      ]
+    },
+    {
+      "name": "585Z | MadWRLD_FGC",
+      "players": [
+        {
+          "id": 2296018,
+          "tag": "MadWRLD_FGC",
+          "slug": "user/b404f5ca"
+        }
+      ]
+    },
+    {
+      "name": "AFAS | Honnon",
+      "players": [
+        {
+          "id": 2981639,
+          "tag": "Honnon",
+          "slug": "user/e449af1c"
+        }
+      ]
+    },
+    {
+      "name": "AGN | ShadowPayaso",
+      "players": [
+        {
+          "id": 176820,
+          "tag": "ShadowPayaso",
+          "slug": "user/689fdce9"
+        }
+      ]
+    },
+    {
+      "name": "neight",
+      "players": [
+        {
+          "id": 4802430,
+          "tag": "neighthan",
+          "slug": "user/618b2e5e"
+        }
+      ]
+    },
+    {
+      "name": "KangasKhanh",
+      "players": [
+        {
+          "id": 1354381,
+          "tag": "KangasKhanh",
+          "slug": "user/e6085f9b"
+        }
+      ]
+    },
+    {
+      "name": "Cujo Kate",
+      "players": [
+        {
+          "id": 173506,
+          "tag": "Cujo Kate",
+          "slug": "user/9f252e7d"
+        }
+      ]
+    },
+    {
+      "name": "Cheesenut",
+      "players": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut",
+          "slug": "user/ce6501b3"
+        }
+      ]
+    },
+    {
+      "name": "McMoney",
+      "players": [
+        {
+          "id": 155175,
+          "tag": "McMoney",
+          "slug": "user/ecccc1e7"
+        }
+      ]
+    },
+    {
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Rebrand",
+      "players": [
+        {
+          "id": 3850380,
+          "tag": "Rebrand",
+          "slug": "user/3f73b5f3"
+        }
+      ]
+    },
+    {
+      "name": "DemolitionKirby",
+      "players": [
+        {
+          "id": 3067074,
+          "tag": "DemolitionKirby",
+          "slug": "user/698df147"
+        }
+      ]
+    },
+    {
+      "name": "DrGogoplex",
+      "players": [
+        {
+          "id": 3793900,
+          "tag": "DrGogoplex",
+          "slug": "user/eb0d274a"
+        }
+      ]
+    },
+    {
+      "name": "Eldlich",
+      "players": [
+        {
+          "id": 4816084,
+          "tag": "Eldlich",
+          "slug": "user/59773d61"
+        }
+      ]
+    },
+    {
+      "name": "KSK | Erebus",
+      "players": [
+        {
+          "id": 3055084,
+          "tag": "Erebus",
+          "slug": "user/1ae330ae"
+        }
+      ]
+    },
+    {
+      "name": "SJTimothy",
+      "players": [
+        {
+          "id": 4571366,
+          "tag": "SJTimothy",
+          "slug": "user/e70f095d"
+        }
+      ]
+    },
+    {
+      "name": "kosmzone",
+      "players": [
+        {
+          "id": 3190816,
+          "tag": "kosmzone",
+          "slug": "user/f56e5aa9"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | ChaCha",
+      "players": [
+        {
+          "id": 152664,
+          "tag": "ChaCha",
+          "slug": "user/ae7dbbec"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Bourgeois Tag",
+      "players": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "BGS | Futch",
+      "players": [
+        {
+          "id": 4837787,
+          "tag": "Futch",
+          "slug": "user/bcaf5379"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "AFAS | Chris Dechene",
+      "players": [
+        {
+          "id": 399451,
+          "tag": "Chris Dechene",
+          "slug": "user/b9f2400c"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "ONi | Kharsonist",
+      "players": [
+        {
+          "id": 2010930,
+          "tag": "Kharsonist",
+          "slug": "user/dd8aaab4"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "SMN/BB | samba_migo",
+      "players": [
+        {
+          "id": 2909572,
+          "tag": "samba_migo",
+          "slug": "user/b7509f58"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "GIS | Bret",
+      "players": [
+        {
+          "id": 1229091,
+          "tag": "Bret",
+          "slug": "user/75a526b0"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Triiiclops",
+      "players": [
+        {
+          "id": 156811,
+          "tag": "Triiiclops",
+          "slug": "user/b72c1ae9"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "UnbuffBane",
+      "players": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane",
+          "slug": "user/aa8893c1"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Ludi",
+      "players": [
+        {
+          "id": 405717,
+          "tag": "Ludi",
+          "slug": "user/3e284340"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | Doropipa",
+      "players": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa",
+          "slug": "user/328893f7"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "DeAnthrax",
+      "players": [
+        {
+          "id": 148829,
+          "tag": "DeAnthrax",
+          "slug": "user/02af5ccf"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "AGN | ShadowPayaso",
+      "players": [
+        {
+          "id": 176820,
+          "tag": "ShadowPayaso",
+          "slug": "user/689fdce9"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "585Z | MadWRLD_FGC",
+      "players": [
+        {
+          "id": 2296018,
+          "tag": "MadWRLD_FGC",
+          "slug": "user/b404f5ca"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "716 | Zambo",
+      "players": [
+        {
+          "id": 181296,
+          "tag": "Zambo",
+          "slug": "user/8c2715a7"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Unit",
+      "players": [
+        {
+          "id": 1289685,
+          "tag": "Unit",
+          "slug": "user/e85bd2ce"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "AFAS | Etched",
+      "players": [
+        {
+          "id": 3917523,
+          "tag": "Etched",
+          "slug": "user/81ba0b05"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Saul Bueno",
+      "players": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno",
+          "slug": "user/9b4c8f5c"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "McMoney",
+      "players": [
+        {
+          "id": 155175,
+          "tag": "McMoney",
+          "slug": "user/ecccc1e7"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "neight",
+      "players": [
+        {
+          "id": 4802430,
+          "tag": "neighthan",
+          "slug": "user/618b2e5e"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "AFAS | Honnon",
+      "players": [
+        {
+          "id": 2981639,
+          "tag": "Honnon",
+          "slug": "user/e449af1c"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "JM | TTT | cptneccbrd",
+      "players": [
+        {
+          "id": 2645514,
+          "tag": "cptneccbrd",
+          "slug": "user/80c2a1f2"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Twentysix",
+      "players": [
+        {
+          "id": 2310894,
+          "tag": "Twentysix",
+          "slug": "user/ed62964f"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "AFAS | Purple",
+      "players": [
+        {
+          "id": 3443483,
+          "tag": "CodedPurple",
+          "slug": "user/0c4d8ac2"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "JM | Lebryant",
+      "players": [
+        {
+          "id": 1348677,
+          "tag": "Lebryant",
+          "slug": "user/b5bfea22"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "BFGC | Brando",
+      "players": [
+        {
+          "id": 1336928,
+          "tag": "Brando",
+          "slug": "user/dacd10c0"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "DrGogoplex",
+      "players": [
+        {
+          "id": 3793900,
+          "tag": "DrGogoplex",
+          "slug": "user/eb0d274a"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "BGS | Futch",
+      "players": [
+        {
+          "id": 4837787,
+          "tag": "Futch",
+          "slug": "user/bcaf5379"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Cheesenut",
+      "players": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut",
+          "slug": "user/ce6501b3"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Eldlich",
+      "players": [
+        {
+          "id": 4816084,
+          "tag": "Eldlich",
+          "slug": "user/59773d61"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Cujo Kate",
+      "players": [
+        {
+          "id": 173506,
+          "tag": "Cujo Kate",
+          "slug": "user/9f252e7d"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "BFGC | Rebrand",
+      "players": [
+        {
+          "id": 3850380,
+          "tag": "Rebrand",
+          "slug": "user/3f73b5f3"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "KangasKhanh",
+      "players": [
+        {
+          "id": 1354381,
+          "tag": "KangasKhanh",
+          "slug": "user/e6085f9b"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "DemolitionKirby",
+      "players": [
+        {
+          "id": 3067074,
+          "tag": "DemolitionKirby",
+          "slug": "user/698df147"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "SJTimothy",
+      "players": [
+        {
+          "id": 4571366,
+          "tag": "SJTimothy",
+          "slug": "user/e70f095d"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "kosmzone",
+      "players": [
+        {
+          "id": 3190816,
+          "tag": "kosmzone",
+          "slug": "user/f56e5aa9"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "AFAS | Mike Webb",
+      "players": [
+        {
+          "id": 140132,
+          "tag": "Mike Webb",
+          "slug": "user/531e4e63"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "BFGC | Bourgeois Tag",
+      "players": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "KSK | Erebus",
+      "players": [
+        {
+          "id": 3055084,
+          "tag": "Erebus",
+          "slug": "user/1ae330ae"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "BFGC | ChaCha",
+      "players": [
+        {
+          "id": 152664,
+          "tag": "ChaCha",
+          "slug": "user/ae7dbbec"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "93849201",
+      "wPlayers": [
+        {
+          "id": 399451,
+          "tag": "Chris Dechene"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2010930,
+          "tag": "Kharsonist"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "93849200",
+      "wPlayers": [
+        {
+          "id": 2010930,
+          "tag": "Kharsonist"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 399451,
+          "tag": "Chris Dechene"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "93849215",
+      "wPlayers": [
+        {
+          "id": 2010930,
+          "tag": "Kharsonist"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2909572,
+          "tag": "samba_migo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "93849214",
+      "wPlayers": [
+        {
+          "id": 2909572,
+          "tag": "samba_migo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1229091,
+          "tag": "Bret"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "93849199",
+      "wPlayers": [
+        {
+          "id": 399451,
+          "tag": "Chris Dechene"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2010930,
+          "tag": "Kharsonist"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "93849212",
+      "wPlayers": [
+        {
+          "id": 1229091,
+          "tag": "Bret"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 156811,
+          "tag": "Triiiclops"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "93849213",
+      "wPlayers": [
+        {
+          "id": 2909572,
+          "tag": "samba_migo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "93849211",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93849210",
+      "wPlayers": [
+        {
+          "id": 1229091,
+          "tag": "Bret"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 405717,
+          "tag": "Ludi"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "93849198",
+      "wPlayers": [
+        {
+          "id": 2010930,
+          "tag": "Kharsonist"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 156811,
+          "tag": "Triiiclops"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93849197",
+      "wPlayers": [
+        {
+          "id": 399451,
+          "tag": "Chris Dechene"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2909572,
+          "tag": "samba_migo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93840440",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2296018,
+          "tag": "MadWRLD_FGC"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "93840441",
+      "wPlayers": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 176820,
+          "tag": "ShadowPayaso"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "93840438",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3917523,
+          "tag": "Etched"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93840434",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1336928,
+          "tag": "Brando"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93840439",
+      "wPlayers": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93840377",
+      "wPlayers": [
+        {
+          "id": 2010930,
+          "tag": "Kharsonist"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 176820,
+          "tag": "ShadowPayaso"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93840374",
+      "wPlayers": [
+        {
+          "id": 176820,
+          "tag": "ShadowPayaso"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93840436",
+      "wPlayers": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1348677,
+          "tag": "Lebryant"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93840437",
+      "wPlayers": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2310894,
+          "tag": "Twentysix"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93840435",
+      "wPlayers": [
+        {
+          "id": 3917523,
+          "tag": "Etched"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3443483,
+          "tag": "CodedPurple"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93840432",
+      "wPlayers": [
+        {
+          "id": 1348677,
+          "tag": "Lebryant"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 173506,
+          "tag": "Cujo Kate"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93840378",
+      "wPlayers": [
+        {
+          "id": 156811,
+          "tag": "Triiiclops"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2296018,
+          "tag": "MadWRLD_FGC"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93840430",
+      "wPlayers": [
+        {
+          "id": 1336928,
+          "tag": "Brando"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1354381,
+          "tag": "KangasKhanh"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "93840373",
+      "wPlayers": [
+        {
+          "id": 2010930,
+          "tag": "Kharsonist"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3443483,
+          "tag": "CodedPurple"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93840433",
+      "wPlayers": [
+        {
+          "id": 2310894,
+          "tag": "Twentysix"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4816084,
+          "tag": "Eldlich"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93840426",
+      "wPlayers": [
+        {
+          "id": 1348677,
+          "tag": "Lebryant"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3055084,
+          "tag": "Erebus"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "93840376",
+      "wPlayers": [
+        {
+          "id": 2296018,
+          "tag": "MadWRLD_FGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "93840375",
+      "wPlayers": [
+        {
+          "id": 156811,
+          "tag": "Triiiclops"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93840368",
+      "wPlayers": [
+        {
+          "id": 176820,
+          "tag": "ShadowPayaso"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1348677,
+          "tag": "Lebryant"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "93840365",
+      "wPlayers": [
+        {
+          "id": 2010930,
+          "tag": "Kharsonist"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4816084,
+          "tag": "Eldlich"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93840371",
+      "wPlayers": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1354381,
+          "tag": "KangasKhanh"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93840431",
+      "wPlayers": [
+        {
+          "id": 3917523,
+          "tag": "Etched"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3850380,
+          "tag": "Rebrand"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "93840424",
+      "wPlayers": [
+        {
+          "id": 3917523,
+          "tag": "Etched"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93840422",
+      "wPlayers": [
+        {
+          "id": 1336928,
+          "tag": "Brando"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "93840428",
+      "wPlayers": [
+        {
+          "id": 2310894,
+          "tag": "Twentysix"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "93840372",
+      "wPlayers": [
+        {
+          "id": 2296018,
+          "tag": "MadWRLD_FGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1336928,
+          "tag": "Brando"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93840367",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 173506,
+          "tag": "Cujo Kate"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93840366",
+      "wPlayers": [
+        {
+          "id": 3443483,
+          "tag": "CodedPurple"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2310894,
+          "tag": "Twentysix"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "93840370",
+      "wPlayers": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3917523,
+          "tag": "Etched"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93840369",
+      "wPlayers": [
+        {
+          "id": 156811,
+          "tag": "Triiiclops"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3850380,
+          "tag": "Rebrand"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "93840358",
+      "wPlayers": [
+        {
+          "id": 3850380,
+          "tag": "Rebrand"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3055084,
+          "tag": "Erebus"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "93840354",
+      "wPlayers": [
+        {
+          "id": 173506,
+          "tag": "Cujo Kate"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "93835069",
+      "wPlayers": [
+        {
+          "id": 1229091,
+          "tag": "Bret"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 148829,
+          "tag": "DeAnthrax"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "93840362",
+      "wPlayers": [
+        {
+          "id": 1354381,
+          "tag": "KangasKhanh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "93840350",
+      "wPlayers": [
+        {
+          "id": 4816084,
+          "tag": "Eldlich"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "93835068",
+      "wPlayers": [
+        {
+          "id": 405717,
+          "tag": "Ludi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "93835005",
+      "wPlayers": [
+        {
+          "id": 399451,
+          "tag": "Chris Dechene"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1229091,
+          "tag": "Bret"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "93835067",
+      "wPlayers": [
+        {
+          "id": 148829,
+          "tag": "DeAnthrax"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1289685,
+          "tag": "Unit"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93835066",
+      "wPlayers": [
+        {
+          "id": 405717,
+          "tag": "Ludi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 181296,
+          "tag": "Zambo"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93835006",
+      "wPlayers": [
+        {
+          "id": 2909572,
+          "tag": "samba_migo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93835065",
+      "wPlayers": [
+        {
+          "id": 1289685,
+          "tag": "Unit"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2981639,
+          "tag": "Honnon"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93835064",
+      "wPlayers": [
+        {
+          "id": 148829,
+          "tag": "DeAnthrax"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4802430,
+          "tag": "neighthan"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "93835063",
+      "wPlayers": [
+        {
+          "id": 405717,
+          "tag": "Ludi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93835003",
+      "wPlayers": [
+        {
+          "id": 2909572,
+          "tag": "samba_migo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2981639,
+          "tag": "Honnon"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93835059",
+      "wPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4837787,
+          "tag": "Futch"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "93835004",
+      "wPlayers": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 148829,
+          "tag": "DeAnthrax"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93835062",
+      "wPlayers": [
+        {
+          "id": 181296,
+          "tag": "Zambo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2645514,
+          "tag": "cptneccbrd"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93835001",
+      "wPlayers": [
+        {
+          "id": 399451,
+          "tag": "Chris Dechene"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 405717,
+          "tag": "Ludi"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93835061",
+      "wPlayers": [
+        {
+          "id": 1289685,
+          "tag": "Unit"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3793900,
+          "tag": "DrGogoplex"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93835002",
+      "wPlayers": [
+        {
+          "id": 1229091,
+          "tag": "Bret"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 181296,
+          "tag": "Zambo"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "93835058",
+      "wPlayers": [
+        {
+          "id": 2645514,
+          "tag": "cptneccbrd"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "93834997",
+      "wPlayers": [
+        {
+          "id": 2909572,
+          "tag": "samba_migo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93835056",
+      "wPlayers": [
+        {
+          "id": 1289685,
+          "tag": "Unit"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3190816,
+          "tag": "kosmzone"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "93835060",
+      "wPlayers": [
+        {
+          "id": 4802430,
+          "tag": "neighthan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "93834999",
+      "wPlayers": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93835050",
+      "wPlayers": [
+        {
+          "id": 2645514,
+          "tag": "cptneccbrd"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3067074,
+          "tag": "DemolitionKirby"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93835054",
+      "wPlayers": [
+        {
+          "id": 4802430,
+          "tag": "neighthan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4571366,
+          "tag": "SJTimothy"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "93834986",
+      "wPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4571366,
+          "tag": "SJTimothy"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "93834995",
+      "wPlayers": [
+        {
+          "id": 181296,
+          "tag": "Zambo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93834993",
+      "wPlayers": [
+        {
+          "id": 399451,
+          "tag": "Chris Dechene"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3793900,
+          "tag": "DrGogoplex"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93834994",
+      "wPlayers": [
+        {
+          "id": 405717,
+          "tag": "Ludi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1289685,
+          "tag": "Unit"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93835052",
+      "wPlayers": [
+        {
+          "id": 4837787,
+          "tag": "Futch"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 140132,
+          "tag": "Mike Webb"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "93835000",
+      "wPlayers": [
+        {
+          "id": 148829,
+          "tag": "DeAnthrax"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2645514,
+          "tag": "cptneccbrd"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "93834982",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4837787,
+          "tag": "Futch"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "93834990",
+      "wPlayers": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3190816,
+          "tag": "kosmzone"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93834978",
+      "wPlayers": [
+        {
+          "id": 3793900,
+          "tag": "DrGogoplex"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3067074,
+          "tag": "DemolitionKirby"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93834996",
+      "wPlayers": [
+        {
+          "id": 1229091,
+          "tag": "Bret"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4802430,
+          "tag": "neighthan"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "93834998",
+      "wPlayers": [
+        {
+          "id": 2981639,
+          "tag": "Honnon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 140132,
+          "tag": "Mike Webb"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797124810350,
+  "source": "start.gg"
+}

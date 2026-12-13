@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1419670,
+    "name": "Melee Singles",
+    "slug": "tournament/fast-fall-2025/event/melee-singles",
+    "numEntrants": 85,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  {
+    "id": 1419671,
+    "name": "Melee Doubles",
+    "slug": "tournament/fast-fall-2025/event/melee-doubles",
+    "numEntrants": 25,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  }
+]

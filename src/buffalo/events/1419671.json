@@ -1,0 +1,2090 @@
+{
+  "tournament": {
+    "id": 809397,
+    "name": "FAST FALL$ 2025",
+    "slug": "tournament/fast-fall-2025",
+    "city": "Niagara Falls",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "310 4th St, Niagara Falls, NY 14303, USA",
+    "numAttendees": 102,
+    "startAt": 1762617600,
+    "endAt": 1762750740,
+    "isOnline": false,
+    "lat": 43.0866087,
+    "lng": -79.0570905,
+    "owner": {
+      "id": 240913
+    },
+    "county": "Niagara"
+  },
+  "event": {
+    "id": 1419671,
+    "name": "Melee Doubles",
+    "slug": "tournament/fast-fall-2025/event/melee-doubles",
+    "numEntrants": 25,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Beezy / Swift",
+      "players": [
+        {
+          "id": 49131,
+          "tag": "Swift",
+          "slug": "user/51cc0993"
+        },
+        {
+          "id": 66043,
+          "tag": "Beezy",
+          "slug": "user/0c867bfd"
+        }
+      ]
+    },
+    {
+      "name": "True / Jank",
+      "players": [
+        {
+          "id": 14579,
+          "tag": "Jank",
+          "slug": "user/85f4b8dd"
+        },
+        {
+          "id": 479991,
+          "tag": "True",
+          "slug": "user/ee4e567e"
+        }
+      ]
+    },
+    {
+      "name": "stradius / RSQ",
+      "players": [
+        {
+          "id": 7793,
+          "tag": "stradius",
+          "slug": "user/248dcaf9"
+        },
+        {
+          "id": 288252,
+          "tag": "RSQ",
+          "slug": "user/45e6691b"
+        }
+      ]
+    },
+    {
+      "name": "Joshman / n0ne",
+      "players": [
+        {
+          "id": 4107,
+          "tag": "n0ne",
+          "slug": "user/88547be1"
+        },
+        {
+          "id": 72157,
+          "tag": "Joshman",
+          "slug": "user/dbff9f24"
+        }
+      ]
+    },
+    {
+      "name": "DonB / Mono",
+      "players": [
+        {
+          "id": 38789,
+          "tag": "DonB",
+          "slug": "user/bcf96a41"
+        },
+        {
+          "id": 158003,
+          "tag": "Mono",
+          "slug": "user/c41d8636"
+        }
+      ]
+    },
+    {
+      "name": "Panda / Preeminent",
+      "players": [
+        {
+          "id": 27638,
+          "tag": "Panda",
+          "slug": "user/d865e317"
+        },
+        {
+          "id": 318568,
+          "tag": "Preeminent",
+          "slug": "user/760514b0"
+        }
+      ]
+    },
+    {
+      "name": "YungWaff / TheRealThing",
+      "players": [
+        {
+          "id": 3954,
+          "tag": "YungWaff",
+          "slug": "user/0486ffb0"
+        },
+        {
+          "id": 8043,
+          "tag": "TheRealThing",
+          "slug": "user/fb51e987"
+        }
+      ]
+    },
+    {
+      "name": "Ampp / M1sf1re",
+      "players": [
+        {
+          "id": 551111,
+          "tag": "Ampp",
+          "slug": "user/cad34404"
+        },
+        {
+          "id": 2347007,
+          "tag": "M1sf1re",
+          "slug": "user/0738f756"
+        }
+      ]
+    },
+    {
+      "name": "nicklebackair / SRM13",
+      "players": [
+        {
+          "id": 233010,
+          "tag": "nicklebackair",
+          "slug": "user/9cc01606"
+        },
+        {
+          "id": 1623937,
+          "tag": "SRM13",
+          "slug": "user/5ca55326"
+        }
+      ]
+    },
+    {
+      "name": "MOF / SDJ",
+      "players": [
+        {
+          "id": 325974,
+          "tag": "SDJ",
+          "slug": "user/0350ea24"
+        },
+        {
+          "id": 631158,
+          "tag": "Free Cuba",
+          "slug": "user/ca0310c6"
+        }
+      ]
+    },
+    {
+      "name": "Joe(y) Bats / Toronto Joe",
+      "players": [
+        {
+          "id": 5869,
+          "tag": "Joe(y) Bats",
+          "slug": "user/4899b53c"
+        },
+        {
+          "id": 5045199,
+          "tag": "Toronto Joe",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "WoodMaster / Springleman",
+      "players": [
+        {
+          "id": 126134,
+          "tag": "WoodMaster",
+          "slug": "user/ba1f97a9"
+        },
+        {
+          "id": 2043771,
+          "tag": "Puigi",
+          "slug": "user/583817c9"
+        }
+      ]
+    },
+    {
+      "name": "KYOU / BK_Rib",
+      "players": [
+        {
+          "id": 519883,
+          "tag": "KYOU",
+          "slug": "user/20a46288"
+        },
+        {
+          "id": 1442352,
+          "tag": "BK_Rib",
+          "slug": "user/85d1e6f9"
+        }
+      ]
+    },
+    {
+      "name": "OG Kid / RapMonster",
+      "players": [
+        {
+          "id": 2011959,
+          "tag": "RapMonster",
+          "slug": "user/a04e4aed"
+        },
+        {
+          "id": 2281949,
+          "tag": "OG Kid",
+          "slug": "user/d6b5a970"
+        }
+      ]
+    },
+    {
+      "name": "MOOSE / Zachhhh",
+      "players": [
+        {
+          "id": 63992,
+          "tag": "MOOSE",
+          "slug": "user/fda325a3"
+        },
+        {
+          "id": 4374455,
+          "tag": "Rakewell",
+          "slug": "user/0475f2ed"
+        }
+      ]
+    },
+    {
+      "name": "spencie / Stockholm Syndrome",
+      "players": [
+        {
+          "id": 271389,
+          "tag": "spencie BOE",
+          "slug": "user/2962b9df"
+        },
+        {
+          "id": 318582,
+          "tag": "Stockholm Syndrome",
+          "slug": "user/425d14e3"
+        }
+      ]
+    },
+    {
+      "name": "Ben / Lamonster",
+      "players": [
+        {
+          "id": 427342,
+          "tag": "Lamonster",
+          "slug": "user/b22d0680"
+        },
+        {
+          "id": 694497,
+          "tag": "Ben",
+          "slug": "user/0ad21baa"
+        }
+      ]
+    },
+    {
+      "name": "Ble$$é / JChu",
+      "players": [
+        {
+          "id": 1908359,
+          "tag": "Ble$$é",
+          "slug": "user/2510aaeb"
+        },
+        {
+          "id": 2785736,
+          "tag": "JChu",
+          "slug": "user/a925eb29"
+        }
+      ]
+    },
+    {
+      "name": "BING / Junebug",
+      "players": [
+        {
+          "id": 5620,
+          "tag": "Junebug",
+          "slug": "user/5a13ee71"
+        },
+        {
+          "id": 47727,
+          "tag": "BING",
+          "slug": "user/c875a8c3"
+        }
+      ]
+    },
+    {
+      "name": "Flow / Ghast",
+      "players": [
+        {
+          "id": 20372,
+          "tag": "Ghast",
+          "slug": "user/22761677"
+        },
+        {
+          "id": 3470683,
+          "tag": "Flow",
+          "slug": "user/6c6b34bb"
+        }
+      ]
+    },
+    {
+      "name": "Avie / Legion",
+      "players": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie",
+          "slug": "user/e3e3095f"
+        },
+        {
+          "id": 180890,
+          "tag": "Legion",
+          "slug": "user/c31f47c4"
+        }
+      ]
+    },
+    {
+      "name": "ayeGiohh / SwebBy",
+      "players": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh",
+          "slug": "user/a93187a0"
+        },
+        {
+          "id": 3114476,
+          "tag": "SwebBy",
+          "slug": "user/302eca00"
+        }
+      ]
+    },
+    {
+      "name": "Loagnnnn / Lanceam",
+      "players": [
+        {
+          "id": 4224131,
+          "tag": "Lanceam",
+          "slug": "user/d34398bc"
+        },
+        {
+          "id": 4374451,
+          "tag": "Loagnnnn",
+          "slug": "user/2ca1e77e"
+        }
+      ]
+    },
+    {
+      "name": "Smeef / SeniorFluffie",
+      "players": [
+        {
+          "id": 630691,
+          "tag": "Smeef",
+          "slug": "user/000cb3f9"
+        },
+        {
+          "id": 2133877,
+          "tag": "SeniorFluffie",
+          "slug": "user/dcea8d8d"
+        }
+      ]
+    },
+    {
+      "name": "Drephen / Boyd",
+      "players": [
+        {
+          "id": 6839,
+          "tag": "Drephen",
+          "slug": "user/fbfaae48"
+        },
+        {
+          "id": 153248,
+          "tag": "Boyd",
+          "slug": "user/400facfd"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "MOF / SDJ",
+      "players": [
+        {
+          "id": 325974,
+          "tag": "SDJ",
+          "slug": "user/0350ea24"
+        },
+        {
+          "id": 631158,
+          "tag": "Free Cuba",
+          "slug": "user/ca0310c6"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Panda / Preeminent",
+      "players": [
+        {
+          "id": 27638,
+          "tag": "Panda",
+          "slug": "user/d865e317"
+        },
+        {
+          "id": 318568,
+          "tag": "Preeminent",
+          "slug": "user/760514b0"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "BING / Junebug",
+      "players": [
+        {
+          "id": 5620,
+          "tag": "Junebug",
+          "slug": "user/5a13ee71"
+        },
+        {
+          "id": 47727,
+          "tag": "BING",
+          "slug": "user/c875a8c3"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Drephen / Boyd",
+      "players": [
+        {
+          "id": 6839,
+          "tag": "Drephen",
+          "slug": "user/fbfaae48"
+        },
+        {
+          "id": 153248,
+          "tag": "Boyd",
+          "slug": "user/400facfd"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "YungWaff / TheRealThing",
+      "players": [
+        {
+          "id": 3954,
+          "tag": "YungWaff",
+          "slug": "user/0486ffb0"
+        },
+        {
+          "id": 8043,
+          "tag": "TheRealThing",
+          "slug": "user/fb51e987"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "OG Kid / RapMonster",
+      "players": [
+        {
+          "id": 2011959,
+          "tag": "RapMonster",
+          "slug": "user/a04e4aed"
+        },
+        {
+          "id": 2281949,
+          "tag": "OG Kid",
+          "slug": "user/d6b5a970"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Avie / Legion",
+      "players": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie",
+          "slug": "user/e3e3095f"
+        },
+        {
+          "id": 180890,
+          "tag": "Legion",
+          "slug": "user/c31f47c4"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Joshman / n0ne",
+      "players": [
+        {
+          "id": 4107,
+          "tag": "n0ne",
+          "slug": "user/88547be1"
+        },
+        {
+          "id": 72157,
+          "tag": "Joshman",
+          "slug": "user/dbff9f24"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "MOOSE / Zachhhh",
+      "players": [
+        {
+          "id": 63992,
+          "tag": "MOOSE",
+          "slug": "user/fda325a3"
+        },
+        {
+          "id": 4374455,
+          "tag": "Rakewell",
+          "slug": "user/0475f2ed"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Ampp / M1sf1re",
+      "players": [
+        {
+          "id": 551111,
+          "tag": "Ampp",
+          "slug": "user/cad34404"
+        },
+        {
+          "id": 2347007,
+          "tag": "M1sf1re",
+          "slug": "user/0738f756"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "spencie / Stockholm Syndrome",
+      "players": [
+        {
+          "id": 271389,
+          "tag": "spencie BOE",
+          "slug": "user/2962b9df"
+        },
+        {
+          "id": 318582,
+          "tag": "Stockholm Syndrome",
+          "slug": "user/425d14e3"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Ble$$é / JChu",
+      "players": [
+        {
+          "id": 1908359,
+          "tag": "Ble$$é",
+          "slug": "user/2510aaeb"
+        },
+        {
+          "id": 2785736,
+          "tag": "JChu",
+          "slug": "user/a925eb29"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "ayeGiohh / SwebBy",
+      "players": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh",
+          "slug": "user/a93187a0"
+        },
+        {
+          "id": 3114476,
+          "tag": "SwebBy",
+          "slug": "user/302eca00"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "DonB / Mono",
+      "players": [
+        {
+          "id": 38789,
+          "tag": "DonB",
+          "slug": "user/bcf96a41"
+        },
+        {
+          "id": 158003,
+          "tag": "Mono",
+          "slug": "user/c41d8636"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Smeef / SeniorFluffie",
+      "players": [
+        {
+          "id": 630691,
+          "tag": "Smeef",
+          "slug": "user/000cb3f9"
+        },
+        {
+          "id": 2133877,
+          "tag": "SeniorFluffie",
+          "slug": "user/dcea8d8d"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Beezy / Swift",
+      "players": [
+        {
+          "id": 49131,
+          "tag": "Swift",
+          "slug": "user/51cc0993"
+        },
+        {
+          "id": 66043,
+          "tag": "Beezy",
+          "slug": "user/0c867bfd"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Loagnnnn / Lanceam",
+      "players": [
+        {
+          "id": 4224131,
+          "tag": "Lanceam",
+          "slug": "user/d34398bc"
+        },
+        {
+          "id": 4374451,
+          "tag": "Loagnnnn",
+          "slug": "user/2ca1e77e"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "nicklebackair / SRM13",
+      "players": [
+        {
+          "id": 233010,
+          "tag": "nicklebackair",
+          "slug": "user/9cc01606"
+        },
+        {
+          "id": 1623937,
+          "tag": "SRM13",
+          "slug": "user/5ca55326"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Flow / Ghast",
+      "players": [
+        {
+          "id": 20372,
+          "tag": "Ghast",
+          "slug": "user/22761677"
+        },
+        {
+          "id": 3470683,
+          "tag": "Flow",
+          "slug": "user/6c6b34bb"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "True / Jank",
+      "players": [
+        {
+          "id": 14579,
+          "tag": "Jank",
+          "slug": "user/85f4b8dd"
+        },
+        {
+          "id": 479991,
+          "tag": "True",
+          "slug": "user/ee4e567e"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "KYOU / BK_Rib",
+      "players": [
+        {
+          "id": 519883,
+          "tag": "KYOU",
+          "slug": "user/20a46288"
+        },
+        {
+          "id": 1442352,
+          "tag": "BK_Rib",
+          "slug": "user/85d1e6f9"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "WoodMaster / Springleman",
+      "players": [
+        {
+          "id": 126134,
+          "tag": "WoodMaster",
+          "slug": "user/ba1f97a9"
+        },
+        {
+          "id": 2043771,
+          "tag": "Puigi",
+          "slug": "user/583817c9"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Joe(y) Bats / Toronto Joe",
+      "players": [
+        {
+          "id": 5869,
+          "tag": "Joe(y) Bats",
+          "slug": "user/4899b53c"
+        },
+        {
+          "id": 5045199,
+          "tag": "Toronto Joe",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "stradius / RSQ",
+      "players": [
+        {
+          "id": 7793,
+          "tag": "stradius",
+          "slug": "user/248dcaf9"
+        },
+        {
+          "id": 288252,
+          "tag": "RSQ",
+          "slug": "user/45e6691b"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Ben / Lamonster",
+      "players": [
+        {
+          "id": 427342,
+          "tag": "Lamonster",
+          "slug": "user/b22d0680"
+        },
+        {
+          "id": 694497,
+          "tag": "Ben",
+          "slug": "user/0ad21baa"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "96094575",
+      "wPlayers": [
+        {
+          "id": 325974,
+          "tag": "SDJ"
+        },
+        {
+          "id": 631158,
+          "tag": "Free Cuba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 27638,
+          "tag": "Panda"
+        },
+        {
+          "id": 318568,
+          "tag": "Preeminent"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "96094574",
+      "wPlayers": [
+        {
+          "id": 325974,
+          "tag": "SDJ"
+        },
+        {
+          "id": 631158,
+          "tag": "Free Cuba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 27638,
+          "tag": "Panda"
+        },
+        {
+          "id": 318568,
+          "tag": "Preeminent"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "96094589",
+      "wPlayers": [
+        {
+          "id": 325974,
+          "tag": "SDJ"
+        },
+        {
+          "id": 631158,
+          "tag": "Free Cuba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5620,
+          "tag": "Junebug"
+        },
+        {
+          "id": 47727,
+          "tag": "BING"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "96094588",
+      "wPlayers": [
+        {
+          "id": 325974,
+          "tag": "SDJ"
+        },
+        {
+          "id": 631158,
+          "tag": "Free Cuba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 6839,
+          "tag": "Drephen"
+        },
+        {
+          "id": 153248,
+          "tag": "Boyd"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "96094587",
+      "wPlayers": [
+        {
+          "id": 325974,
+          "tag": "SDJ"
+        },
+        {
+          "id": 631158,
+          "tag": "Free Cuba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3954,
+          "tag": "YungWaff"
+        },
+        {
+          "id": 8043,
+          "tag": "TheRealThing"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "96094573",
+      "wPlayers": [
+        {
+          "id": 27638,
+          "tag": "Panda"
+        },
+        {
+          "id": 318568,
+          "tag": "Preeminent"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5620,
+          "tag": "Junebug"
+        },
+        {
+          "id": 47727,
+          "tag": "BING"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "96094586",
+      "wPlayers": [
+        {
+          "id": 6839,
+          "tag": "Drephen"
+        },
+        {
+          "id": 153248,
+          "tag": "Boyd"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2011959,
+          "tag": "RapMonster"
+        },
+        {
+          "id": 2281949,
+          "tag": "OG Kid"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "96094571",
+      "wPlayers": [
+        {
+          "id": 5620,
+          "tag": "Junebug"
+        },
+        {
+          "id": 47727,
+          "tag": "BING"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 325974,
+          "tag": "SDJ"
+        },
+        {
+          "id": 631158,
+          "tag": "Free Cuba"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "96094584",
+      "wPlayers": [
+        {
+          "id": 6839,
+          "tag": "Drephen"
+        },
+        {
+          "id": 153248,
+          "tag": "Boyd"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        },
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "96094572",
+      "wPlayers": [
+        {
+          "id": 27638,
+          "tag": "Panda"
+        },
+        {
+          "id": 318568,
+          "tag": "Preeminent"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2011959,
+          "tag": "RapMonster"
+        },
+        {
+          "id": 2281949,
+          "tag": "OG Kid"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "96094585",
+      "wPlayers": [
+        {
+          "id": 3954,
+          "tag": "YungWaff"
+        },
+        {
+          "id": 8043,
+          "tag": "TheRealThing"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4107,
+          "tag": "n0ne"
+        },
+        {
+          "id": 72157,
+          "tag": "Joshman"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "96086334",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        },
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1908359,
+          "tag": "Ble$$é"
+        },
+        {
+          "id": 2785736,
+          "tag": "JChu"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "96086274",
+      "wPlayers": [
+        {
+          "id": 5620,
+          "tag": "Junebug"
+        },
+        {
+          "id": 47727,
+          "tag": "BING"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1908359,
+          "tag": "Ble$$é"
+        },
+        {
+          "id": 2785736,
+          "tag": "JChu"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "96086336",
+      "wPlayers": [
+        {
+          "id": 3954,
+          "tag": "YungWaff"
+        },
+        {
+          "id": 8043,
+          "tag": "TheRealThing"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 551111,
+          "tag": "Ampp"
+        },
+        {
+          "id": 2347007,
+          "tag": "M1sf1re"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "96086337",
+      "wPlayers": [
+        {
+          "id": 4107,
+          "tag": "n0ne"
+        },
+        {
+          "id": 72157,
+          "tag": "Joshman"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        },
+        {
+          "id": 4374455,
+          "tag": "Rakewell"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "96086332",
+      "wPlayers": [
+        {
+          "id": 551111,
+          "tag": "Ampp"
+        },
+        {
+          "id": 2347007,
+          "tag": "M1sf1re"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        },
+        {
+          "id": 3114476,
+          "tag": "SwebBy"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "96086275",
+      "wPlayers": [
+        {
+          "id": 2011959,
+          "tag": "RapMonster"
+        },
+        {
+          "id": 2281949,
+          "tag": "OG Kid"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4107,
+          "tag": "n0ne"
+        },
+        {
+          "id": 72157,
+          "tag": "Joshman"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "96086327",
+      "wPlayers": [
+        {
+          "id": 551111,
+          "tag": "Ampp"
+        },
+        {
+          "id": 2347007,
+          "tag": "M1sf1re"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519883,
+          "tag": "KYOU"
+        },
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "96086276",
+      "wPlayers": [
+        {
+          "id": 27638,
+          "tag": "Panda"
+        },
+        {
+          "id": 318568,
+          "tag": "Preeminent"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3954,
+          "tag": "YungWaff"
+        },
+        {
+          "id": 8043,
+          "tag": "TheRealThing"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "96086335",
+      "wPlayers": [
+        {
+          "id": 6839,
+          "tag": "Drephen"
+        },
+        {
+          "id": 153248,
+          "tag": "Boyd"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 271389,
+          "tag": "spencie BOE"
+        },
+        {
+          "id": 318582,
+          "tag": "Stockholm Syndrome"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "96086267",
+      "wPlayers": [
+        {
+          "id": 5620,
+          "tag": "Junebug"
+        },
+        {
+          "id": 47727,
+          "tag": "BING"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 551111,
+          "tag": "Ampp"
+        },
+        {
+          "id": 2347007,
+          "tag": "M1sf1re"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "96086333",
+      "wPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        },
+        {
+          "id": 4374455,
+          "tag": "Rakewell"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 630691,
+          "tag": "Smeef"
+        },
+        {
+          "id": 2133877,
+          "tag": "SeniorFluffie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "96086330",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        },
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 49131,
+          "tag": "Swift"
+        },
+        {
+          "id": 66043,
+          "tag": "Beezy"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "96086331",
+      "wPlayers": [
+        {
+          "id": 271389,
+          "tag": "spencie BOE"
+        },
+        {
+          "id": 318582,
+          "tag": "Stockholm Syndrome"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 38789,
+          "tag": "DonB"
+        },
+        {
+          "id": 158003,
+          "tag": "Mono"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "96086273",
+      "wPlayers": [
+        {
+          "id": 325974,
+          "tag": "SDJ"
+        },
+        {
+          "id": 631158,
+          "tag": "Free Cuba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 6839,
+          "tag": "Drephen"
+        },
+        {
+          "id": 153248,
+          "tag": "Boyd"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "96086329",
+      "wPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        },
+        {
+          "id": 4374455,
+          "tag": "Rakewell"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 126134,
+          "tag": "WoodMaster"
+        },
+        {
+          "id": 2043771,
+          "tag": "Puigi"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "96086322",
+      "wPlayers": [
+        {
+          "id": 49131,
+          "tag": "Swift"
+        },
+        {
+          "id": 66043,
+          "tag": "Beezy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4224131,
+          "tag": "Lanceam"
+        },
+        {
+          "id": 4374451,
+          "tag": "Loagnnnn"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "96086272",
+      "wPlayers": [
+        {
+          "id": 3954,
+          "tag": "YungWaff"
+        },
+        {
+          "id": 8043,
+          "tag": "TheRealThing"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 49131,
+          "tag": "Swift"
+        },
+        {
+          "id": 66043,
+          "tag": "Beezy"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "96086328",
+      "wPlayers": [
+        {
+          "id": 630691,
+          "tag": "Smeef"
+        },
+        {
+          "id": 2133877,
+          "tag": "SeniorFluffie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 7793,
+          "tag": "stradius"
+        },
+        {
+          "id": 288252,
+          "tag": "RSQ"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "96086323",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        },
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5869,
+          "tag": "Joe(y) Bats"
+        },
+        {
+          "id": 5045199,
+          "tag": "Toronto Joe"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "96086271",
+      "wPlayers": [
+        {
+          "id": 27638,
+          "tag": "Panda"
+        },
+        {
+          "id": 318568,
+          "tag": "Preeminent"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        },
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "96086324",
+      "wPlayers": [
+        {
+          "id": 38789,
+          "tag": "DonB"
+        },
+        {
+          "id": 158003,
+          "tag": "Mono"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 233010,
+          "tag": "nicklebackair"
+        },
+        {
+          "id": 1623937,
+          "tag": "SRM13"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "96086325",
+      "wPlayers": [
+        {
+          "id": 271389,
+          "tag": "spencie BOE"
+        },
+        {
+          "id": 318582,
+          "tag": "Stockholm Syndrome"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 20372,
+          "tag": "Ghast"
+        },
+        {
+          "id": 3470683,
+          "tag": "Flow"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "96086262",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        },
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 630691,
+          "tag": "Smeef"
+        },
+        {
+          "id": 2133877,
+          "tag": "SeniorFluffie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "96086326",
+      "wPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        },
+        {
+          "id": 3114476,
+          "tag": "SwebBy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        },
+        {
+          "id": 479991,
+          "tag": "True"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "96086268",
+      "wPlayers": [
+        {
+          "id": 1908359,
+          "tag": "Ble$$é"
+        },
+        {
+          "id": 2785736,
+          "tag": "JChu"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        },
+        {
+          "id": 3114476,
+          "tag": "SwebBy"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "96086266",
+      "wPlayers": [
+        {
+          "id": 6839,
+          "tag": "Drephen"
+        },
+        {
+          "id": 153248,
+          "tag": "Boyd"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 7793,
+          "tag": "stradius"
+        },
+        {
+          "id": 288252,
+          "tag": "RSQ"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "96086254",
+      "wPlayers": [
+        {
+          "id": 551111,
+          "tag": "Ampp"
+        },
+        {
+          "id": 2347007,
+          "tag": "M1sf1re"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 233010,
+          "tag": "nicklebackair"
+        },
+        {
+          "id": 1623937,
+          "tag": "SRM13"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "96086270",
+      "wPlayers": [
+        {
+          "id": 2011959,
+          "tag": "RapMonster"
+        },
+        {
+          "id": 2281949,
+          "tag": "OG Kid"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 38789,
+          "tag": "DonB"
+        },
+        {
+          "id": 158003,
+          "tag": "Mono"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "96086264",
+      "wPlayers": [
+        {
+          "id": 3954,
+          "tag": "YungWaff"
+        },
+        {
+          "id": 8043,
+          "tag": "TheRealThing"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 126134,
+          "tag": "WoodMaster"
+        },
+        {
+          "id": 2043771,
+          "tag": "Puigi"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "96086269",
+      "wPlayers": [
+        {
+          "id": 4107,
+          "tag": "n0ne"
+        },
+        {
+          "id": 72157,
+          "tag": "Joshman"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 271389,
+          "tag": "spencie BOE"
+        },
+        {
+          "id": 318582,
+          "tag": "Stockholm Syndrome"
+        }
+      ],
+      "wScore": 4,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "96086315",
+      "wPlayers": [
+        {
+          "id": 5869,
+          "tag": "Joe(y) Bats"
+        },
+        {
+          "id": 5045199,
+          "tag": "Toronto Joe"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 427342,
+          "tag": "Lamonster"
+        },
+        {
+          "id": 694497,
+          "tag": "Ben"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "96086251",
+      "wPlayers": [
+        {
+          "id": 6839,
+          "tag": "Drephen"
+        },
+        {
+          "id": 153248,
+          "tag": "Boyd"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5869,
+          "tag": "Joe(y) Bats"
+        },
+        {
+          "id": 5045199,
+          "tag": "Toronto Joe"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "96086260",
+      "wPlayers": [
+        {
+          "id": 38789,
+          "tag": "DonB"
+        },
+        {
+          "id": 158003,
+          "tag": "Mono"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519883,
+          "tag": "KYOU"
+        },
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "96086256",
+      "wPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        },
+        {
+          "id": 3114476,
+          "tag": "SwebBy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 20372,
+          "tag": "Ghast"
+        },
+        {
+          "id": 3470683,
+          "tag": "Flow"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "96086265",
+      "wPlayers": [
+        {
+          "id": 325974,
+          "tag": "SDJ"
+        },
+        {
+          "id": 631158,
+          "tag": "Free Cuba"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        },
+        {
+          "id": 4374455,
+          "tag": "Rakewell"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "96086258",
+      "wPlayers": [
+        {
+          "id": 271389,
+          "tag": "spencie BOE"
+        },
+        {
+          "id": 318582,
+          "tag": "Stockholm Syndrome"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        },
+        {
+          "id": 479991,
+          "tag": "True"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "96086252",
+      "wPlayers": [
+        {
+          "id": 7793,
+          "tag": "stradius"
+        },
+        {
+          "id": 288252,
+          "tag": "RSQ"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 427342,
+          "tag": "Lamonster"
+        },
+        {
+          "id": 694497,
+          "tag": "Ben"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "96086250",
+      "wPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        },
+        {
+          "id": 4374455,
+          "tag": "Rakewell"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4224131,
+          "tag": "Lanceam"
+        },
+        {
+          "id": 4374451,
+          "tag": "Loagnnnn"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797124810350,
+  "source": "start.gg"
+}

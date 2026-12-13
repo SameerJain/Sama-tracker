@@ -1,0 +1,1222 @@
+{
+  "tournament": {
+    "id": 833837,
+    "name": "DayBreak #7: The Return",
+    "slug": "tournament/daybreak-7-the-return",
+    "city": "Silver Creek",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "60 Buffalo St, Silver Creek, NY 14136, USA",
+    "numAttendees": 12,
+    "startAt": 1761451260,
+    "endAt": 1761474600,
+    "isOnline": false,
+    "lat": 42.548981,
+    "lng": -79.16046430000002,
+    "owner": {
+      "id": 1493392
+    },
+    "county": "Chautauqua"
+  },
+  "event": {
+    "id": 1475855,
+    "name": "SmaFOURsh Singles",
+    "slug": "tournament/daybreak-7-the-return/event/smafoursh-singles",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 3,
+      "displayName": "Super Smash Bros. for Wii U"
+    }
+  },
+  "entrants": [
+    {
+      "name": "KirbyTheDerby",
+      "players": [
+        {
+          "id": 5024494,
+          "tag": "KirbyTheDerby",
+          "slug": "user/1ed32fd8"
+        }
+      ]
+    },
+    {
+      "name": "YorzTruly | Links",
+      "players": [
+        {
+          "id": 1584208,
+          "tag": "Links",
+          "slug": "user/64a38efa"
+        }
+      ]
+    },
+    {
+      "name": "Go team | RODAWG",
+      "players": [
+        {
+          "id": 4005862,
+          "tag": "RODAWG",
+          "slug": "user/9860c875"
+        }
+      ]
+    },
+    {
+      "name": "Fal | Eliminate",
+      "players": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate",
+          "slug": "user/c6819c61"
+        }
+      ]
+    },
+    {
+      "name": "Fal | ShockFire101",
+      "players": [
+        {
+          "id": 1997837,
+          "tag": "ShockFire101",
+          "slug": "user/c2a604e5"
+        }
+      ]
+    },
+    {
+      "name": "Dook",
+      "players": [
+        {
+          "id": 861679,
+          "tag": "Dook",
+          "slug": "user/c698b57f"
+        }
+      ]
+    },
+    {
+      "name": "XFACTOR | Acererak0912",
+      "players": [
+        {
+          "id": 4505064,
+          "tag": "Acererak0912",
+          "slug": "user/aa7af094"
+        }
+      ]
+    },
+    {
+      "name": "yeehaw",
+      "players": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw",
+          "slug": "user/7f7f1a0e"
+        }
+      ]
+    },
+    {
+      "name": "ORBUTRON | Orbular",
+      "players": [
+        {
+          "id": 3216222,
+          "tag": "Orbular",
+          "slug": "user/7371261a"
+        }
+      ]
+    },
+    {
+      "name": "SCCS | Liam1283",
+      "players": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283",
+          "slug": "user/ab92e39c"
+        }
+      ]
+    },
+    {
+      "name": "Shiftythecat",
+      "players": [
+        {
+          "id": 4136625,
+          "tag": "Shiftythecat",
+          "slug": "user/65faddb2"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "ORBUTRON | Orbular",
+      "players": [
+        {
+          "id": 3216222,
+          "tag": "Orbular",
+          "slug": "user/7371261a"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "SCCS | Liam1283",
+      "players": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283",
+          "slug": "user/ab92e39c"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Shiftythecat",
+      "players": [
+        {
+          "id": 4136625,
+          "tag": "Shiftythecat",
+          "slug": "user/65faddb2"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "XFACTOR | Acererak0912",
+      "players": [
+        {
+          "id": 4505064,
+          "tag": "Acererak0912",
+          "slug": "user/aa7af094"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Go team | RODAWG",
+      "players": [
+        {
+          "id": 4005862,
+          "tag": "RODAWG",
+          "slug": "user/9860c875"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Fal | Eliminate",
+      "players": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate",
+          "slug": "user/c6819c61"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "yeehaw",
+      "players": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw",
+          "slug": "user/7f7f1a0e"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Fal | ShockFire101",
+      "players": [
+        {
+          "id": 1997837,
+          "tag": "ShockFire101",
+          "slug": "user/c2a604e5"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "KirbyTheDerby",
+      "players": [
+        {
+          "id": 5024494,
+          "tag": "KirbyTheDerby",
+          "slug": "user/1ed32fd8"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Dook",
+      "players": [
+        {
+          "id": 861679,
+          "tag": "Dook",
+          "slug": "user/c698b57f"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "YorzTruly | Links",
+      "players": [
+        {
+          "id": 1584208,
+          "tag": "Links",
+          "slug": "user/64a38efa"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "95541650",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "95541681",
+      "wPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4136625,
+          "tag": "Shiftythecat"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "95541680",
+      "wPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4505064,
+          "tag": "Acererak0912"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "95541679",
+      "wPlayers": [
+        {
+          "id": 4505064,
+          "tag": "Acererak0912"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "95541649",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4136625,
+          "tag": "Shiftythecat"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "95541677",
+      "wPlayers": [
+        {
+          "id": 4505064,
+          "tag": "Acererak0912"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1997837,
+          "tag": "ShockFire101"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "95541674",
+      "wPlayers": [
+        {
+          "id": 1997837,
+          "tag": "ShockFire101"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "95541678",
+      "wPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4005862,
+          "tag": "RODAWG"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "95541676",
+      "wPlayers": [
+        {
+          "id": 4005862,
+          "tag": "RODAWG"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "95541648",
+      "wPlayers": [
+        {
+          "id": 4136625,
+          "tag": "Shiftythecat"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "95541645",
+      "wPlayers": [
+        {
+          "id": 4136625,
+          "tag": "Shiftythecat"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "95541640",
+      "wPlayers": [
+        {
+          "id": 4136625,
+          "tag": "Shiftythecat"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1997837,
+          "tag": "ShockFire101"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "95541675",
+      "wPlayers": [
+        {
+          "id": 4505064,
+          "tag": "Acererak0912"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5024494,
+          "tag": "KirbyTheDerby"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "95541672",
+      "wPlayers": [
+        {
+          "id": 4005862,
+          "tag": "RODAWG"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1584208,
+          "tag": "Links"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "95541646",
+      "wPlayers": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1584208,
+          "tag": "Links"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "95541642",
+      "wPlayers": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5024494,
+          "tag": "KirbyTheDerby"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "95541647",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "95541643",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4505064,
+          "tag": "Acererak0912"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "95541644",
+      "wPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "95541636",
+      "wPlayers": [
+        {
+          "id": 4505064,
+          "tag": "Acererak0912"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4005862,
+          "tag": "RODAWG"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Bowser Jr.",
+      "lChar": "Mii Brawler",
+      "wEntrant": "21488250",
+      "lEntrant": "21475776",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "setId": "95541650"
+    },
+    {
+      "wChar": "Bowser Jr.",
+      "lChar": "Mii Brawler",
+      "wEntrant": "21488250",
+      "lEntrant": "21475776",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "setId": "95541650"
+    },
+    {
+      "wChar": "Mii Brawler",
+      "lChar": "Bowser Jr.",
+      "wEntrant": "21475776",
+      "lEntrant": "21488250",
+      "wPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "setId": "95541650"
+    },
+    {
+      "wChar": "Bowser Jr.",
+      "lChar": "Mii Brawler",
+      "wEntrant": "21488250",
+      "lEntrant": "21475776",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "setId": "95541650"
+    },
+    {
+      "wChar": "Mii Brawler",
+      "lChar": "Captain Falcon",
+      "wEntrant": "21475776",
+      "lEntrant": "21475760",
+      "wPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4136625,
+          "tag": "Shiftythecat"
+        }
+      ],
+      "setId": "95541681"
+    },
+    {
+      "wChar": "Mii Brawler",
+      "lChar": "Captain Falcon",
+      "wEntrant": "21475776",
+      "lEntrant": "21475760",
+      "wPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4136625,
+          "tag": "Shiftythecat"
+        }
+      ],
+      "setId": "95541681"
+    },
+    {
+      "wChar": "Mii Brawler",
+      "lChar": "Captain Falcon",
+      "wEntrant": "21475776",
+      "lEntrant": "21475760",
+      "wPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4136625,
+          "tag": "Shiftythecat"
+        }
+      ],
+      "setId": "95541681"
+    },
+    {
+      "wChar": "Cloud",
+      "lChar": "Ryu",
+      "wEntrant": "21475776",
+      "lEntrant": "21499152",
+      "wPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4505064,
+          "tag": "Acererak0912"
+        }
+      ],
+      "setId": "95541680"
+    },
+    {
+      "wChar": "Cloud",
+      "lChar": "Ryu",
+      "wEntrant": "21475776",
+      "lEntrant": "21499152",
+      "wPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4505064,
+          "tag": "Acererak0912"
+        }
+      ],
+      "setId": "95541680"
+    },
+    {
+      "wChar": "Cloud",
+      "lChar": "Ryu",
+      "wEntrant": "21475776",
+      "lEntrant": "21499152",
+      "wPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4505064,
+          "tag": "Acererak0912"
+        }
+      ],
+      "setId": "95541680"
+    },
+    {
+      "wChar": "Ike",
+      "lChar": "Captain Falcon",
+      "wEntrant": "21488250",
+      "lEntrant": "21475760",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4136625,
+          "tag": "Shiftythecat"
+        }
+      ],
+      "setId": "95541649"
+    },
+    {
+      "wChar": "Ike",
+      "lChar": "Captain Falcon",
+      "wEntrant": "21488250",
+      "lEntrant": "21475760",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4136625,
+          "tag": "Shiftythecat"
+        }
+      ],
+      "setId": "95541649"
+    },
+    {
+      "wChar": "Ike",
+      "lChar": "Ganondorf",
+      "wEntrant": "21488250",
+      "lEntrant": "21475760",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4136625,
+          "tag": "Shiftythecat"
+        }
+      ],
+      "setId": "95541649"
+    },
+    {
+      "wChar": "Cloud",
+      "lChar": "Wario",
+      "wEntrant": "21499152",
+      "lEntrant": "21672917",
+      "wPlayers": [
+        {
+          "id": 4505064,
+          "tag": "Acererak0912"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5024494,
+          "tag": "KirbyTheDerby"
+        }
+      ],
+      "setId": "95541675"
+    },
+    {
+      "wChar": "Cloud",
+      "lChar": "Wario",
+      "wEntrant": "21499152",
+      "lEntrant": "21672917",
+      "wPlayers": [
+        {
+          "id": 4505064,
+          "tag": "Acererak0912"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5024494,
+          "tag": "KirbyTheDerby"
+        }
+      ],
+      "setId": "95541675"
+    },
+    {
+      "wChar": "Ryu",
+      "lChar": "Sonic",
+      "wEntrant": "21499152",
+      "lEntrant": "21672917",
+      "wPlayers": [
+        {
+          "id": 4505064,
+          "tag": "Acererak0912"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5024494,
+          "tag": "KirbyTheDerby"
+        }
+      ],
+      "setId": "95541675"
+    },
+    {
+      "wChar": "Lucario",
+      "lChar": "King Dedede",
+      "wEntrant": "21669362",
+      "lEntrant": "21672917",
+      "wPlayers": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5024494,
+          "tag": "KirbyTheDerby"
+        }
+      ],
+      "setId": "95541642"
+    },
+    {
+      "wChar": "Lucario",
+      "lChar": "Wario",
+      "wEntrant": "21669362",
+      "lEntrant": "21672917",
+      "wPlayers": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5024494,
+          "tag": "KirbyTheDerby"
+        }
+      ],
+      "setId": "95541642"
+    },
+    {
+      "wChar": "Lucario",
+      "lChar": "Wario",
+      "wEntrant": "21669362",
+      "lEntrant": "21672917",
+      "wPlayers": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5024494,
+          "tag": "KirbyTheDerby"
+        }
+      ],
+      "setId": "95541642"
+    },
+    {
+      "wChar": "Bowser Jr.",
+      "lChar": "Mii Brawler",
+      "wEntrant": "21488250",
+      "lEntrant": "21475776",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "setId": "95541647"
+    },
+    {
+      "wChar": "Mii Brawler",
+      "lChar": "Bowser Jr.",
+      "wEntrant": "21475776",
+      "lEntrant": "21488250",
+      "wPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "setId": "95541647"
+    },
+    {
+      "wChar": "Bowser Jr.",
+      "lChar": "Mii Brawler",
+      "wEntrant": "21488250",
+      "lEntrant": "21475776",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "setId": "95541647"
+    },
+    {
+      "wChar": "Mii Brawler",
+      "lChar": "Bowser Jr.",
+      "wEntrant": "21475776",
+      "lEntrant": "21488250",
+      "wPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "setId": "95541647"
+    },
+    {
+      "wChar": "Bowser Jr.",
+      "lChar": "Mii Brawler",
+      "wEntrant": "21488250",
+      "lEntrant": "21475776",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "setId": "95541647"
+    },
+    {
+      "wChar": "Ike",
+      "lChar": "Cloud",
+      "wEntrant": "21488250",
+      "lEntrant": "21499152",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4505064,
+          "tag": "Acererak0912"
+        }
+      ],
+      "setId": "95541643"
+    },
+    {
+      "wChar": "Ike",
+      "lChar": "Cloud",
+      "wEntrant": "21488250",
+      "lEntrant": "21499152",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4505064,
+          "tag": "Acererak0912"
+        }
+      ],
+      "setId": "95541643"
+    },
+    {
+      "wChar": "Ike",
+      "lChar": "Cloud",
+      "wEntrant": "21488250",
+      "lEntrant": "21499152",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4505064,
+          "tag": "Acererak0912"
+        }
+      ],
+      "setId": "95541643"
+    },
+    {
+      "wChar": "Villager",
+      "lChar": "Mii Brawler",
+      "wEntrant": "21644183",
+      "lEntrant": "21475776",
+      "wPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "setId": "95541644"
+    },
+    {
+      "wChar": "Mii Brawler",
+      "lChar": "Villager",
+      "wEntrant": "21475776",
+      "lEntrant": "21644183",
+      "wPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "setId": "95541644"
+    },
+    {
+      "wChar": "Mii Brawler",
+      "lChar": "Villager",
+      "wEntrant": "21475776",
+      "lEntrant": "21644183",
+      "wPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "setId": "95541644"
+    },
+    {
+      "wChar": "Mii Brawler",
+      "lChar": "Villager",
+      "wEntrant": "21475776",
+      "lEntrant": "21644183",
+      "wPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "setId": "95541644"
+    }
+  ],
+  "complete": true,
+  "fetchedAt": 1797124810350,
+  "source": "start.gg"
+}

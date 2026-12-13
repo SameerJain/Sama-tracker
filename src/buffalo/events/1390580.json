@@ -1,0 +1,707 @@
+{
+  "tournament": {
+    "id": 795167,
+    "name": "Shut Up And Play! 3",
+    "slug": "tournament/shut-up-and-play-3",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 127,
+    "startAt": 1757775600,
+    "endAt": 1757815200,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 91044
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1390580,
+    "name": "Under Night In-Birth II",
+    "slug": "tournament/shut-up-and-play-3/event/under-night-in-birth-ii",
+    "numEntrants": 12,
+    "videogame": {
+      "id": 50203,
+      "displayName": "Under Night In-Birth II Sys:Celes"
+    }
+  },
+  "entrants": [
+    {
+      "name": "AFAS | Mordred",
+      "players": [
+        {
+          "id": 634892,
+          "tag": "Mordred",
+          "slug": "user/57f3bcef"
+        }
+      ]
+    },
+    {
+      "name": "bills shion | totsugeki memorial",
+      "players": [
+        {
+          "id": 532044,
+          "tag": "totsumemo",
+          "slug": "user/0339fb71"
+        }
+      ]
+    },
+    {
+      "name": "Nepped Hazama",
+      "players": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama",
+          "slug": "user/405082de"
+        }
+      ]
+    },
+    {
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "name": "Blams",
+      "players": [
+        {
+          "id": 1374667,
+          "tag": "Blams",
+          "slug": "user/39e190c6"
+        }
+      ]
+    },
+    {
+      "name": "RIT FGC | Wish",
+      "players": [
+        {
+          "id": 1315528,
+          "tag": "Wish",
+          "slug": "user/18224464"
+        }
+      ]
+    },
+    {
+      "name": "585Z | JoeIdaho",
+      "players": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho",
+          "slug": "user/92cb25b1"
+        }
+      ]
+    },
+    {
+      "name": "GLZD | FluffyWish",
+      "players": [
+        {
+          "id": 2263349,
+          "tag": "FluffyWish",
+          "slug": "user/23fc9310"
+        }
+      ]
+    },
+    {
+      "name": "Pineapples",
+      "players": [
+        {
+          "id": 965627,
+          "tag": "Pineapples",
+          "slug": "user/195815ce"
+        }
+      ]
+    },
+    {
+      "name": "Thlorp Co. | James Granblue VT",
+      "players": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue",
+          "slug": "user/aa0a2b57"
+        }
+      ]
+    },
+    {
+      "name": "neight",
+      "players": [
+        {
+          "id": 4802430,
+          "tag": "neighthan",
+          "slug": "user/618b2e5e"
+        }
+      ]
+    },
+    {
+      "name": "ROC | Doomer",
+      "players": [
+        {
+          "id": 3524292,
+          "tag": "Doomer",
+          "slug": "user/7c6dc0fa"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "RIT FGC | Wish",
+      "players": [
+        {
+          "id": 1315528,
+          "tag": "Wish",
+          "slug": "user/18224464"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Blams",
+      "players": [
+        {
+          "id": 1374667,
+          "tag": "Blams",
+          "slug": "user/39e190c6"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "bills shion | totsugeki memorial",
+      "players": [
+        {
+          "id": 532044,
+          "tag": "totsumemo",
+          "slug": "user/0339fb71"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "AFAS | Mordred",
+      "players": [
+        {
+          "id": 634892,
+          "tag": "Mordred",
+          "slug": "user/57f3bcef"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Pineapples",
+      "players": [
+        {
+          "id": 965627,
+          "tag": "Pineapples",
+          "slug": "user/195815ce"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "GLZD | FluffyWish",
+      "players": [
+        {
+          "id": 2263349,
+          "tag": "FluffyWish",
+          "slug": "user/23fc9310"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "585Z | JoeIdaho",
+      "players": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho",
+          "slug": "user/92cb25b1"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "ROC | Doomer",
+      "players": [
+        {
+          "id": 3524292,
+          "tag": "Doomer",
+          "slug": "user/7c6dc0fa"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Thlorp Co. | James Granblue VT",
+      "players": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue",
+          "slug": "user/aa0a2b57"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "neight",
+      "players": [
+        {
+          "id": 4802430,
+          "tag": "neighthan",
+          "slug": "user/618b2e5e"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Nepped Hazama",
+      "players": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama",
+          "slug": "user/405082de"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "93844829",
+      "wPlayers": [
+        {
+          "id": 1315528,
+          "tag": "Wish"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "93844828",
+      "wPlayers": [
+        {
+          "id": 1315528,
+          "tag": "Wish"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "93844835",
+      "wPlayers": [
+        {
+          "id": 1315528,
+          "tag": "Wish"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 532044,
+          "tag": "totsumemo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "93844834",
+      "wPlayers": [
+        {
+          "id": 1315528,
+          "tag": "Wish"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 634892,
+          "tag": "Mordred"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93844827",
+      "wPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 532044,
+          "tag": "totsumemo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "93839137",
+      "wPlayers": [
+        {
+          "id": 634892,
+          "tag": "Mordred"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 965627,
+          "tag": "Pineapples"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "93839138",
+      "wPlayers": [
+        {
+          "id": 1315528,
+          "tag": "Wish"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93839107",
+      "wPlayers": [
+        {
+          "id": 532044,
+          "tag": "totsumemo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1315528,
+          "tag": "Wish"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "93839106",
+      "wPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 634892,
+          "tag": "Mordred"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "93839135",
+      "wPlayers": [
+        {
+          "id": 965627,
+          "tag": "Pineapples"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "93839136",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2263349,
+          "tag": "FluffyWish"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93839132",
+      "wPlayers": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3524292,
+          "tag": "Doomer"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93839134",
+      "wPlayers": [
+        {
+          "id": 2263349,
+          "tag": "FluffyWish"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4802430,
+          "tag": "neighthan"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93839131",
+      "wPlayers": [
+        {
+          "id": 965627,
+          "tag": "Pineapples"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93839133",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "93839104",
+      "wPlayers": [
+        {
+          "id": 532044,
+          "tag": "totsumemo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93839102",
+      "wPlayers": [
+        {
+          "id": 634892,
+          "tag": "Mordred"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2263349,
+          "tag": "FluffyWish"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93839105",
+      "wPlayers": [
+        {
+          "id": 1315528,
+          "tag": "Wish"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93839103",
+      "wPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93839101",
+      "wPlayers": [
+        {
+          "id": 1315528,
+          "tag": "Wish"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4802430,
+          "tag": "neighthan"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93839099",
+      "wPlayers": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93839095",
+      "wPlayers": [
+        {
+          "id": 2263349,
+          "tag": "FluffyWish"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 965627,
+          "tag": "Pineapples"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "93839097",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3524292,
+          "tag": "Doomer"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797124810350,
+  "source": "start.gg"
+}

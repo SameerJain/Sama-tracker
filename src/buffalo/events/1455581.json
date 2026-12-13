@@ -3,8 +3,20 @@
     "id": 827323,
     "name": "Midweek Melee at UB",
     "slug": "tournament/midweek-melee-at-ub",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "170 Founders Prom, Buffalo, NY 14228, USA",
+    "numAttendees": 10,
     "startAt": 1757503800,
-    "isOnline": false
+    "endAt": 1757519700,
+    "isOnline": false,
+    "lat": 43.00107999999999,
+    "lng": -78.78855999999999,
+    "owner": {
+      "id": 8861
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1455581,
@@ -92,7 +104,8 @@
       "players": [
         {
           "id": 4968153,
-          "tag": "Tire"
+          "tag": "Tire",
+          "slug": null
         }
       ]
     },
@@ -168,7 +181,8 @@
       "players": [
         {
           "id": 4968153,
-          "tag": "Tire"
+          "tag": "Tire",
+          "slug": null
         }
       ]
     },
@@ -202,6 +216,28 @@
           "id": 2308594,
           "tag": "Plum",
           "slug": "user/6512a980"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "KnockedArrow",
+      "players": [
+        {
+          "id": 2022234,
+          "tag": "KnockedArrow",
+          "slug": "user/674dfecf"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | Themail",
+      "players": [
+        {
+          "id": 2066733,
+          "tag": "Themail",
+          "slug": "user/45848e30"
         }
       ]
     }
@@ -533,6 +569,7 @@
     }
   ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/ub-smash-royale"
+  "complete": true,
+  "fetchedAt": 1797124810350,
+  "source": "start.gg"
 }

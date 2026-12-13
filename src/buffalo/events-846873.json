@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1494555,
+    "name": "Tekken 8",
+    "slug": "tournament/bfgc-s-nightmare-after-halloween-tournament-11-1-25/event/tekken-8",
+    "numEntrants": 7,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  {
+    "id": 1494565,
+    "name": "2xko",
+    "slug": "tournament/bfgc-s-nightmare-after-halloween-tournament-11-1-25/event/2xko",
+    "numEntrants": 9,
+    "videogame": {
+      "id": 64423,
+      "displayName": "2XKO"
+    }
+  }
+]

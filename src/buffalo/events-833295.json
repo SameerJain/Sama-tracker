@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1467885,
+    "name": "Melee",
+    "slug": "tournament/monday-night-smashball-134-heart-of-the-game/event/melee",
+    "numEntrants": 16,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  {
+    "id": 1467883,
+    "name": "Ultimate Singles",
+    "slug": "tournament/monday-night-smashball-134-heart-of-the-game/event/ultimate-singles",
+    "numEntrants": 16,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1467891,
+    "name": "Side event rivals 2",
+    "slug": "tournament/monday-night-smashball-134-heart-of-the-game/event/side-event-rivals-2",
+    "numEntrants": 7,
+    "videogame": {
+      "id": 53945,
+      "displayName": "Rivals of Aether II"
+    }
+  }
+]

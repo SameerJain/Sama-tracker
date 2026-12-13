@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1489184,
+    "name": "Ultimate Singles",
+    "slug": "tournament/monday-night-smashball-138-heart-of-the-game/event/ultimate-singles",
+    "numEntrants": 25,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1489185,
+    "name": "SMASH 4 side bracket",
+    "slug": "tournament/monday-night-smashball-138-heart-of-the-game/event/smash-4-side-bracket",
+    "numEntrants": 21,
+    "videogame": {
+      "id": 3,
+      "displayName": "Super Smash Bros. for Wii U"
+    }
+  }
+]

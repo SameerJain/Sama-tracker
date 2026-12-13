@@ -1,0 +1,461 @@
+{
+  "tournament": {
+    "id": 795167,
+    "name": "Shut Up And Play! 3",
+    "slug": "tournament/shut-up-and-play-3",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 127,
+    "startAt": 1757775600,
+    "endAt": 1757815200,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 91044
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1390599,
+    "name": "Mortal Kombat 1",
+    "slug": "tournament/shut-up-and-play-3/event/mortal-kombat-1",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 48599,
+      "displayName": "Mortal Kombat 1"
+    }
+  },
+  "entrants": [
+    {
+      "name": "SRTV | Poseidon",
+      "players": [
+        {
+          "id": 158055,
+          "tag": "Poseidon",
+          "slug": "user/32aace73"
+        }
+      ]
+    },
+    {
+      "name": "Ludi",
+      "players": [
+        {
+          "id": 405717,
+          "tag": "Ludi",
+          "slug": "user/3e284340"
+        }
+      ]
+    },
+    {
+      "name": "Triiiclops",
+      "players": [
+        {
+          "id": 156811,
+          "tag": "Triiiclops",
+          "slug": "user/b72c1ae9"
+        }
+      ]
+    },
+    {
+      "name": "Eldlich",
+      "players": [
+        {
+          "id": 4816084,
+          "tag": "Eldlich",
+          "slug": "user/59773d61"
+        }
+      ]
+    },
+    {
+      "name": "SJTimothy",
+      "players": [
+        {
+          "id": 4571366,
+          "tag": "SJTimothy",
+          "slug": "user/e70f095d"
+        }
+      ]
+    },
+    {
+      "name": "Pvpdog",
+      "players": [
+        {
+          "id": 4827672,
+          "tag": "Pvpdog",
+          "slug": "user/68a58cee"
+        }
+      ]
+    },
+    {
+      "name": "Chimkan Sangwith",
+      "players": [
+        {
+          "id": 4622084,
+          "tag": "Chimkan Sangwith",
+          "slug": "user/a85dbb25"
+        }
+      ]
+    },
+    {
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Ludi",
+      "players": [
+        {
+          "id": 405717,
+          "tag": "Ludi",
+          "slug": "user/3e284340"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Eldlich",
+      "players": [
+        {
+          "id": 4816084,
+          "tag": "Eldlich",
+          "slug": "user/59773d61"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "SRTV | Poseidon",
+      "players": [
+        {
+          "id": 158055,
+          "tag": "Poseidon",
+          "slug": "user/32aace73"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Triiiclops",
+      "players": [
+        {
+          "id": 156811,
+          "tag": "Triiiclops",
+          "slug": "user/b72c1ae9"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Pvpdog",
+      "players": [
+        {
+          "id": 4827672,
+          "tag": "Pvpdog",
+          "slug": "user/68a58cee"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "SJTimothy",
+      "players": [
+        {
+          "id": 4571366,
+          "tag": "SJTimothy",
+          "slug": "user/e70f095d"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Chimkan Sangwith",
+      "players": [
+        {
+          "id": 4622084,
+          "tag": "Chimkan Sangwith",
+          "slug": "user/a85dbb25"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "93835477",
+      "wPlayers": [
+        {
+          "id": 405717,
+          "tag": "Ludi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4816084,
+          "tag": "Eldlich"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93835492",
+      "wPlayers": [
+        {
+          "id": 4816084,
+          "tag": "Eldlich"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 158055,
+          "tag": "Poseidon"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93835476",
+      "wPlayers": [
+        {
+          "id": 405717,
+          "tag": "Ludi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 158055,
+          "tag": "Poseidon"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "93835491",
+      "wPlayers": [
+        {
+          "id": 4816084,
+          "tag": "Eldlich"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 156811,
+          "tag": "Triiiclops"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93835490",
+      "wPlayers": [
+        {
+          "id": 4816084,
+          "tag": "Eldlich"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4827672,
+          "tag": "Pvpdog"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93835489",
+      "wPlayers": [
+        {
+          "id": 156811,
+          "tag": "Triiiclops"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "93835487",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4571366,
+          "tag": "SJTimothy"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "93835488",
+      "wPlayers": [
+        {
+          "id": 4827672,
+          "tag": "Pvpdog"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4622084,
+          "tag": "Chimkan Sangwith"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93835475",
+      "wPlayers": [
+        {
+          "id": 158055,
+          "tag": "Poseidon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 156811,
+          "tag": "Triiiclops"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93835474",
+      "wPlayers": [
+        {
+          "id": 405717,
+          "tag": "Ludi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4816084,
+          "tag": "Eldlich"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93835471",
+      "wPlayers": [
+        {
+          "id": 4816084,
+          "tag": "Eldlich"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4571366,
+          "tag": "SJTimothy"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "93835473",
+      "wPlayers": [
+        {
+          "id": 156811,
+          "tag": "Triiiclops"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4827672,
+          "tag": "Pvpdog"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "93835472",
+      "wPlayers": [
+        {
+          "id": 158055,
+          "tag": "Poseidon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4622084,
+          "tag": "Chimkan Sangwith"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "93835470",
+      "wPlayers": [
+        {
+          "id": 405717,
+          "tag": "Ludi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797124810350,
+  "source": "start.gg"
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1491653,
+    "name": "Off Week Singles",
+    "slug": "tournament/ub-smash-club-spooky-singles/event/off-week-singles",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1491652,
+    "name": "Redemption Bracket",
+    "slug": "tournament/ub-smash-club-spooky-singles/event/redemption-bracket",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]
