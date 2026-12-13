@@ -27,7 +27,7 @@ Made by Samatron. See it running in [this Discord server](https://discord.gg/VuM
 
 **Master web view.** Set a long random `MASTER_KEY` (or `ADMIN_SECRET`) and open `/master` on the health port. Pick a server to run commands as the bot owner. On a phone, tap **Commands** to open the menu. **Log out** clears the password from this tab. Ten wrong attempts from one address block it for 15 minutes. The bot logs a warning for keys under 16 characters.
 
-Changes to tracking, roles, settings and Discord events take effect on that server. Switches save in order and keep your place. A warning beside the switch tells you if the change failed or Discord couldn't refresh its command picker. Command switches and automatic posts work independently.
+Changes to tracking, roles, settings and Discord events take effect on that server. Switches save in order and keep your place. A warning beside the switch tells you if the change failed, Discord couldn't refresh its command picker, or nothing will post because the server has no main bot channel. If the bot turns down a dropdown's change, like a channel it can't post in, the dropdown goes back to what's saved and says why beside it. Command switches and automatic posts work independently.
 
 The dashboard uses Discord's command handlers, autocomplete, confirmations and Undo. Replies appear in **Answers**. Commands marked **posts**, including `/matchmaking search`, `/registration-warn` and fun posts, also send a message to Discord. For `/samai image:`, use a link to a picture already in Discord.
 

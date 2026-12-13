@@ -165,10 +165,11 @@ export function masterScript(doc, win) {
       show(`/${name}`, out.messages, inline);
       const posted = out.messages.find((reply) => reply.posted)?.posted;
       say(posted ? `Posted /${name} in #${posted}.` : `Ran /${name}.`);
+      await load(false);
+      return out.messages;
     } catch (err) {
       return say(err.message, true);
     }
-    await load(false);
   }
 
   async function press(button) {
@@ -237,12 +238,12 @@ export function masterScript(doc, win) {
     const statReplyOptions = Object.entries(s.statReplyModes).map(([value, label]) => `<option value="${esc(value)}"${settings.statReplies === value ? ' selected' : ''}>${esc(label)}</option>`).join('');
     html += section('Features', 'Commands and automatic posts have separate switches. Turning off a command hides it from Discord and /help. Your data stays saved.',
       table(['Feature', 'Commands', 'Commands on', 'Automatic posts'], features, '')
-      + `<dl><dt>Who sees stat answers</dt><dd><select data-stat-replies aria-label="Who sees stat answers">${statReplyOptions}</select><small>/scout and /run always answer privately in every mode.</small></dd></dl>`
+      + `<dl><dt>Who sees stat answers</dt><dd><span class="switch"><select data-stat-replies aria-label="Who sees stat answers">${statReplyOptions}</select><small role="status"></small></span><small>/scout and /run always answer privately in every mode.</small></dd></dl>`
       + actions(fill('t-o feature-select', 'Change command groups'), fill('t-o auto-posts', 'Change posts')));
 
     const textChannels = s.channels.filter((channel) => channel.type === 0 || channel.type === 5 || channel.type === undefined);
-    const channelPicker = (attr, current, fallbackLabel) => `<select ${attr}>${fallbackLabel ? `<option value=""${!current ? ' selected' : ''}>${esc(fallbackLabel)}</option>` : ''}${
-      textChannels.map((channel) => `<option value="${esc(channel.id)}"${current === channel.id ? ' selected' : ''}>#${esc(channel.name)}</option>`).join('')}</select>`;
+    const channelPicker = (attr, current, fallbackLabel) => `<span class="switch"><select ${attr}>${fallbackLabel ? `<option value=""${!current ? ' selected' : ''}>${esc(fallbackLabel)}</option>` : ''}${
+      textChannels.map((channel) => `<option value="${esc(channel.id)}"${current === channel.id ? ' selected' : ''}>#${esc(channel.name)}</option>`).join('')}</select><small role="status"></small></span>`;
     const channelRows = [
       ['Main bot channel', 'Default channel for commands and any area left on the main channel', channelPicker('data-main-channel aria-label="Main bot channel"', s.channelId, s.channelId ? '' : 'Not picked yet')],
       ...Object.entries(s.channelAreas).map(([area, { label, about }]) => [
@@ -397,6 +398,10 @@ export function masterScript(doc, win) {
         if (list) input.closest('dd').querySelector('[data-scope]').textContent = on ? 'Only the saved list' : 'Everyone tracked';
         // Discord can reject the command list even after the switch saves.
         if (group && messages[1]) status.textContent = messages[1].content;
+        // the background checks skip a server whose bot channel was never picked or got deleted
+        if (post && on && !snap.channels.some((channel) => channel.id === snap.channelId)) {
+          status.textContent = 'Saved, but nothing posts until you pick a main bot channel under Channels.';
+        }
         say(status.textContent || `Ran /${name}.`, Boolean(status.textContent));
       } catch (err) {
         input.checked = !on;
@@ -408,17 +413,29 @@ export function masterScript(doc, win) {
     });
   }
 
-  async function statRepliesChanged(select) {
-    await run('t-o feature-select', { stat_replies: select.value }, true);
+  // the bot can turn a dropdown's change down, like a channel it can't post in. the dropdown then goes back to
+  // what's saved with the reason beside it, since the answer itself is far down the page
+  async function pick(selector, name, values, saved) {
+    const before = snap;
+    const messages = await run(name, values, true);
+    const answered = messages && snap !== before;
+    if (snap.current !== before.current || (answered && saved())) return;
+    // a request that failed has already said why
+    if (answered) say(messages[0].content.replace(/<#(\d+)>/g, (_, id) => `#${nameOf(snap.channels, id)}`), true);
+    if (open !== '') return;
+    overview();
+    $('view').querySelector(selector).closest('.switch').querySelector('small').textContent = $('msg').textContent;
   }
 
-  async function mainChannelChanged(select) {
-    if (select.value) await run('t-o auto-posts', { channel: select.value }, true);
+  const statRepliesChanged = ({ value }) => pick('[data-stat-replies]', 't-o feature-select', { stat_replies: value }, () => snap.settings.statReplies === value);
+
+  function mainChannelChanged({ value }) {
+    if (value) pick('[data-main-channel]', 't-o auto-posts', { channel: value }, () => snap.channelId === value);
   }
 
-  async function areaChannelChanged(select) {
-    const area = select.dataset.areaChannel;
-    await run('t-o channels', select.value ? { [area]: select.value } : { same: area }, true);
+  function areaChannelChanged({ value, dataset: { areaChannel: area } }) {
+    // picking the main channel saves as same as main, so this goes by where the area ends up
+    pick(`[data-area-channel="${area}"]`, 't-o channels', value ? { [area]: value } : { same: area }, () => (snap.areaChannels?.[area] ?? snap.channelId) === (value || snap.channelId));
   }
 
   // on a phone the command list folds away behind the Commands button

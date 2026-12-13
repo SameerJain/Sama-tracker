@@ -697,6 +697,79 @@ test('rejected and disconnected switches revert in place and say why', async () 
   assert.equal(Boolean(doc.scrolledTo), false);
 });
 
+test('a post switched on with no bot channel says nothing will post yet', async (t) => {
+  const before = { messages: state.messages, channelId: state.channelId };
+  t.after(() => { Object.assign(state, before); });
+  state.messages = { bills: false };
+  // never picked, then picked and deleted since
+  for (const channelId of [null, '999']) {
+    state.channelId = channelId;
+    const { $ } = page();
+    await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
+    const bills = $('view').querySelector('[data-settings-switch="bills"]');
+    const flip = async (on) => {
+      bills.checked = on;
+      bills.dispatch('change');
+      await until(() => !bills.disabled);
+      assert.equal(state.messages.bills, on);
+      return bills.closest('.switch').querySelector('small').textContent;
+    };
+    assert.match(await flip(true), /nothing posts until you pick a main bot channel/);
+    // off means nothing posts either way
+    assert.equal(await flip(false), '');
+    // a command group works without one
+    const fun = $('view').querySelector('[data-group-switch="fun"]');
+    fun.checked = false;
+    fun.dispatch('change');
+    await until(() => !fun.disabled);
+    assert.equal(fun.closest('.switch').querySelector('small').textContent, '');
+  }
+});
+
+test('a dropdown the bot turns down goes back to what is saved and says why', async (t) => {
+  const before = { channelId: state.channelId, channels: state.channels, messages: state.messages };
+  guild.channels.cache.set('104', { ...channel('104', 'locked', 0), permissionsFor: () => ({ has: () => false, missing: () => [] }) });
+  t.after(() => { Object.assign(state, before); guild.channels.cache.delete('104'); });
+  state.channelId = TEXT;
+  state.channels = {};
+  state.messages = {};
+  const { $, win } = page();
+  await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
+  // the top line scrolls away on a phone, so the reason has to be by the dropdown too
+  const beside = (selector) => $('view').querySelector(selector).closest('.switch').querySelector('small').textContent;
+  for (const selector of ['[data-main-channel]', '[data-area-channel="updates"]']) {
+    const select = $('view').querySelector(selector);
+    select.value = '104';
+    select.dispatch('change');
+    await until(() => /^I need /.test($('msg').textContent));
+    assert.match($('msg').textContent, /in #locked to post there/);
+    assert.equal($('msg').className, 'err');
+    assert.equal(beside(selector), $('msg').textContent);
+    $('msg').textContent = '';
+  }
+  assert.equal(state.channelId, TEXT);
+  assert.equal(state.channels.updates, undefined);
+  assert.match($('view').innerHTML, new RegExp(`data-main-channel[^>]*>[^/]*value="${TEXT}" selected`));
+  // the save never got there, so the dropdown can't keep showing it
+  win.fetch = async () => { throw new Error('offline'); };
+  const stats = $('view').querySelector('[data-stat-replies]');
+  stats.value = 'private';
+  stats.dispatch('change');
+  await until(() => $('view').querySelector('[data-stat-replies]') !== stats);
+  assert.equal($('msg').textContent, 'offline');
+  assert.equal(beside('[data-stat-replies]'), 'offline');
+  // leaving the overview before it fails still says so at the top
+  const again = $('view').querySelector('[data-stat-replies]');
+  again.value = 'private';
+  again.dispatch('change');
+  find($('nav'), 'button', '/help').click();
+  await until(() => $('msg').textContent === 'offline');
+  assert.match($('view').innerHTML, /<h2>\/help<\/h2>/);
+  find($('nav'), 'button', 'Overview').click();
+  assert.ok($('view').querySelector('[data-stat-replies]') !== stats);
+  assert.match($('view').innerHTML, /data-stat-replies[^>]*>[^/]*value="both" selected/);
+});
+
 test('the Features list has every command group and every automatic post once', () => {
   const snap = master.masterSnapshot('guild-1');
   const groups = snap.features.map((feature) => feature.group).filter(Boolean);
@@ -749,7 +822,10 @@ test('command groups flip as switches that run /t-o feature-select, and the over
   const areaSel = $('view').querySelector('[data-area-channel="updates"]');
   areaSel.value = TEXT;
   areaSel.dispatch('change');
-  await until(() => /^Ran \/t-o channels/.test($('msg').textContent));
+  await until(() => /^Ran \/t-o channels/.test($('msg').textContent) && $('view').querySelector('[data-area-channel="updates"]') !== areaSel);
+  await new Promise((resolve) => setTimeout(resolve, 20));
+  // the main channel saves as same as main, which isn't a refusal
+  assert.equal($('msg').className, 'ok');
   // selecting empty ("Same as main channel") runs /t-o channels same:
   state.channels = { updates: 'other' };
   $('msg').textContent = '';
