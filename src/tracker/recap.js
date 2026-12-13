@@ -13,7 +13,7 @@ export async function postWeeklyRecap(postChannel = currentChannel(), now = seco
   // built once and saved, so a restart partway through sends the rest instead of starting over
   if (state.weeklyRecap?.until !== period.until) {
     const crew = [];
-    // everyone tracked, or only the saved list when /t-o list narrows the recap to it
+    // everyone tracked, or only the saved list when /t-o saved-list narrows the recap to it
     const players = Object.values(playersFor('recap'));
     // most of a big tracked list didn't play that week, and one request rules out 50 of them
     const played = await startgg.getActivePlayers(players.map((player) => player.playerId), period.since);
@@ -48,7 +48,7 @@ export async function postWeeklyRecap(postChannel = currentChannel(), now = seco
 }
 
 // Upcoming this week, on its own day and time: tracked tournaments and the ones tracked players are in that start
-// before the next one, with who's registered. everyone tracked, or only the saved list when /t-o list narrows it.
+// before the next one, with who's registered. everyone tracked, or only the saved list when /t-o saved-list narrows it.
 // nothing when nobody's registered for anything. the first run after it existed starts with the next one, so it
 // didn't post right after the recap that used to carry it
 export async function postWeeklyUpcoming(postChannel = currentChannel(), now = secondsNow()) {

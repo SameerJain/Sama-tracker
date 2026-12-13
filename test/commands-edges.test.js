@@ -288,7 +288,7 @@ test('the matchmaking check drops what it can\'t ever finish and keeps what migh
 
 const account = (id, tag, discordId) => ({ id, slug: `user/${tag.toLowerCase()}`, images: [], player: { id: id * 10, gamerTag: tag }, authorizations: discordId ? [{ externalId: discordId }] : [] });
 
-test('/track add on someone already tracked says so', async () => {
+test('/player-track add on someone already tracked says so', async () => {
   state.players = { 1: { ...crew } };
   startggSays(() => ({ user: account(1, 'Crew') }));
   const { run, text } = command({ strings: { profile: 'user/crew' } });

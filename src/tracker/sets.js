@@ -39,7 +39,7 @@ function recordNotableUpset(set) {
 export async function postNewSets(postChannel = currentChannel()) {
   const players = Object.values(state.players);
   const playerIds = players.map((player) => player.playerId);
-  // only players with results on get asked about, by playerId to when /track posts turned them on
+  // only players with results on get asked about, by playerId to when /player-track posts turned them on
   const showingSince = new Map(players.filter(resultsOn).map((player) => [player.playerId, player.setResultsOnAt ?? 0]));
   const checkedAt = secondsNow();
   // one request for everyone, so go from the oldest lastCheck
@@ -91,10 +91,10 @@ export async function postNewSets(postChannel = currentChannel()) {
       const dqed = set.sides.find((side) => side.score === -1);
       if (dqed && (!dqed.playerIds.some((id) => playerIds.includes(id)) || state.dqs.includes(dqed.id))) continue;
 
-      // every set at a tracked tournament. otherwise one finished before /track posts turned results on for
+      // every set at a tracked tournament. otherwise one finished before /player-track posts turned results on for
       // everyone tracked in it stays out of the channel. it still counts as posted so the next check doesn't look at it again
       const resultsWereOn = set.sides.some((side) => side.playerIds.some((id) => set.completedAt >= (showingSince.get(id) ?? Infinity)));
-      // narrowed by /t-o list, a set with nobody from the list in it still counts as posted, so it isn't looked at again
+      // narrowed by /t-o saved-list, a set with nobody from the list in it still counts as posted, so it isn't looked at again
       if ((covered.has(set.id) || resultsWereOn) && setCounts('sets', set) && postsOn('sets', trackedFor(set), set.completedAt)) {
         // no head to head button, the set's over
         try {

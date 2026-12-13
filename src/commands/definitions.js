@@ -14,11 +14,11 @@ function playerOption(description, name = 'player', required = true) {
 }
 
 function memberOption() {
-  return { type: Option.User, name: 'user', description: 'Server member instead of player. Use /track add or /link first' };
+  return { type: Option.User, name: 'user', description: 'Server member instead of player. Use /player-track add or /link first' };
 }
 
 function opponentMemberOption() {
-  return { type: Option.User, name: 'user', description: 'Server member instead of opponent. Use /track add or /link first' };
+  return { type: Option.User, name: 'user', description: 'Server member instead of opponent. Use /player-track add or /link first' };
 }
 
 // every stat command also takes a start.gg profile link or ID, so nobody has to be tracked or linked to look up
@@ -167,7 +167,7 @@ const commands = [
   { name: 'data', description: 'The MNSB and UB Smash data pages' },
   { name: 'socials', description: 'Streams and social links saved for this server' },
   {
-    name: 'track',
+    name: 'player-track',
     description: 'Players whose placements, sets and streams get posted here',
     options: [
       {
@@ -186,7 +186,7 @@ const commands = [
         options: [playerOption('Tracked player, leave out for yourself. Someone else needs a TO', 'player', false)],
       },
       { type: Option.Subcommand, name: 'list', description: 'List tracked players and tournaments' },
-      // opt-out off: /track posts, a player's set results and stream alerts on or off. every tracked player's post for
+      // opt-out off: /player-track posts, a player's set results and stream alerts on or off. every tracked player's post for
       // now, see resultsOn in tracker/shared.js
       // {
       //   type: Option.Subcommand,
@@ -383,7 +383,7 @@ const commands = [
       // a TO-picked part of the tracked players, for a big server where everyone tracked is too many
       {
         type: Option.SubcommandGroup,
-        name: 'list',
+        name: 'saved-list',
         description: 'The saved list: tracked players a TO picks, that chosen posts can be narrowed to',
         options: [
           { type: Option.Subcommand, name: 'show', description: 'Who\'s on the saved list and which posts only cover them' },
@@ -467,13 +467,13 @@ const commands = [
   },
   {
     name: 'link',
-    description: 'Link your own start.gg so commands know who you are. Unlike /track, nothing gets posted',
+    description: 'Link your start.gg profile so commands know who you are. Linking alone posts nothing',
     options: [{ type: Option.String, name: 'profile', description: 'Your start.gg profile link or ID. Leave out to find it by the Discord connected on start.gg' }],
   },
   { name: 'unlink', description: 'Remove your /link, with an Undo button for a minute. Doesn\'t change whether you\'re tracked' },
   {
     name: 'profile',
-    description: 'Someone\'s start.gg profile. They need /track add or /link with their profile link first',
+    description: 'Someone\'s start.gg profile. They need /player-track add or /link with their profile link first',
     options: [
       { type: Option.User, name: 'user', description: 'Server member, leave out for yourself' },
       playerOption('Tracked or linked player, instead of a server member', 'player', false),

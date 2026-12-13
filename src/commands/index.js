@@ -17,7 +17,7 @@ import { tournamentAdd, tournamentRemove, tournamentEvent, tournamentList } from
 // opt-out off: tournamentPosts, for /t-o tournament posts
 import { toAdd, toSet, toRemove, toList, toSetMatchmaking, toSetReminders } from './to.js';
 import { configureSettings, configureSchedule, configureChannels, commandGroups, timezoneChoices, socialsAdd, socialsRemove, notify } from './settings.js';
-// opt-out off: trackPosts, for /track posts
+// opt-out off: trackPosts, for /player-track posts
 import { slippiAdd, slippiRemove, slippiRank, slippiLeaderboard, slippiChoices } from './slippi.js';
 import { matchmakingRole, matchmakingSearch, matchmakingChannel } from './matchmaking.js';
 import {
@@ -26,6 +26,7 @@ import {
 } from './shared.js';
 import { handleChoice, isChoice } from './confirm.js';
 import { askSmash } from '../ask.js';
+import { logAskHistory } from '../ask-history.js';
 import { split } from '../embeds/shared.js';
 
 import { ANYWHERE, COMMAND_GROUPS, MEMBER_H2H, MEMBER_SCOUT, commands, groupOf } from './definitions.js';
@@ -52,16 +53,16 @@ export async function clearLeftoverCommands(managers) {
 }
 
 // these change what gets posted, so only tracked players can be picked. the rest are lookups, where linked people can be too
-const TRACKED_ONLY = ['track remove', 'track posts', 'get-roles', 't-o list add', 't-o list remove'];
+const TRACKED_ONLY = ['player-track remove', 'player-track posts', 'get-roles', 't-o saved-list add', 't-o saved-list remove'];
 // all means everyone tracked
-const TAKES_ALL = ['upcoming', 'recent', 'track posts', 'get-roles'];
+const TAKES_ALL = ['upcoming', 'recent', 'player-track posts', 'get-roles'];
 // the stat commands, whose player boxes also take a start.gg profile link or ID for anyone, tracked or not
 const TAKES_LINK = ['stats', 'doubles', 'characters', 'progress', 'run', 'recent', 'upcoming', 'h2h', 'predict', 'scout'];
 // a tournament link, or one the bot already knows. new is the ones /t-o tournament add can still track, tracked the ones it does,
 // event is every tracked one plus the upcoming ones for /t-o tournament event
 const TAKES_TOURNAMENT = { 't-o tournament add': 'new', 't-o tournament remove': 'tracked', 't-o tournament posts': 'tracked', 't-o tournament event': 'event', 'who-registered': 'known', 'registration-warn': 'known' };
 
-// "track add", or just the command for the ones without subcommands. a subcommand group would go in the middle
+// "player-track add", or just the command for the ones without subcommands. a subcommand group would go in the middle
 function commandName(interaction) {
   const group = interaction.options.getSubcommandGroup?.(false);
   const subcommand = interaction.options.getSubcommand(false);
@@ -83,18 +84,18 @@ const handlers = new Map([
   ['t-o schedule', configureSchedule],
   ['t-o channels', configureChannels],
   ['t-o feature-select', commandGroups],
-  ['t-o list show', listShow],
-  ['t-o list add', listAdd],
-  ['t-o list remove', listRemove],
-  ['t-o list settings', listSettings],
+  ['t-o saved-list show', listShow],
+  ['t-o saved-list add', listAdd],
+  ['t-o saved-list remove', listRemove],
+  ['t-o saved-list settings', listSettings],
   ['data', (interaction) => sendEmbeds(interaction, embeds.dataPages())],
   ['socials', (interaction) => sendEmbeds(interaction, embeds.socials(state.socials))],
   ['t-o socials add', socialsAdd],
   ['t-o socials remove', socialsRemove],
-  ['track add', trackAdd],
-  ['track remove', trackRemove],
-  ['track list', trackList],
-  // opt-out off: ['track posts', trackPosts],
+  ['player-track add', trackAdd],
+  ['player-track remove', trackRemove],
+  ['player-track list', trackList],
+  // opt-out off: ['player-track posts', trackPosts],
   ['t-o cleanup', trackCleanup],
   ['t-o role add', toAdd],
   ['t-o role set', toSet],
@@ -146,10 +147,10 @@ const ALWAYS_PRIVATE = new Set(['scout', 'run', MEMBER_SCOUT]);
 const STAT_COMMANDS = new Set(COMMAND_GROUPS.stats.commands);
 
 // every public reply stays in the posts channel or its threads, or the stats channel when /t-o channels sets one.
-// settings stay reachable for setup, matchmaking has its own channel choice, and /t-o list only ever answers privately
+// settings stay reachable for setup, matchmaking has its own channel choice, and /t-o saved-list only ever answers privately
 function wrongChannel(interaction, name = interaction.commandName) {
   if ([ANYWHERE, 'matchmaking'].includes(interaction.commandName)) return null;
-  if (interaction.commandName === 't-o' && (['t-o auto-posts', 't-o schedule', 't-o channels', 't-o feature-select'].includes(commandName(interaction)) || commandName(interaction).startsWith('t-o list '))) return null;
+  if (interaction.commandName === 't-o' && (['t-o auto-posts', 't-o schedule', 't-o channels', 't-o feature-select'].includes(commandName(interaction)) || commandName(interaction).startsWith('t-o saved-list '))) return null;
   const statsId = STAT_COMMANDS.has(name) ? state.channels?.stats ?? null : null;
   const channelId = statsId || postsChannelId();
   // partial interactions in tests have no channel; real server interactions always do
@@ -472,9 +473,9 @@ async function autocomplete(interaction) {
     const takesLink = TAKES_LINK.includes(name);
     let why;
     if (takesLink && looksLikeProfile(focused)) why = t`Look up ${focused.trim()} on start.gg`;
-    else if (!people.length) why = takesLink ? t('Nobody is tracked yet. Paste a start.gg profile link to look anyone up') : t('Nobody is tracked yet, /track add someone first');
+    else if (!people.length) why = takesLink ? t('Nobody is tracked yet. Paste a start.gg profile link to look anyone up') : t('Nobody is tracked yet, /player-track add someone first');
     else if (takesLink) why = t`Nobody tracked or linked matches "${focused}". Paste their start.gg profile link`;
-    else why = trackedOnly ? t`Nobody tracked matches "${focused}"` : t`Nobody tracked or linked matches "${focused}", /track add them first`;
+    else why = trackedOnly ? t`Nobody tracked matches "${focused}"` : t`Nobody tracked or linked matches "${focused}", /player-track add them first`;
     choices.push({ name: why.slice(0, 100), value: focused.trim().slice(0, 100) || 'nobody' });
   }
 
@@ -530,6 +531,7 @@ async function askMe(interaction) {
   const [first, ...rest] = split(answer.split('\n'), 2000).map((lines) => lines.join('\n'));
   await interaction.editReply({ content: first, allowedMentions: { parse: [] } });
   for (const content of rest) await interaction.followUp({ content, allowedMentions: { parse: [] } });
+  if (!interaction.master) logAskHistory({ kind: 'ask-me', question: prompt, answer, by: interaction.user.id, name: interaction.user.displayName ?? interaction.user.username });
 }
 
 // just the picture, as big as discord has it

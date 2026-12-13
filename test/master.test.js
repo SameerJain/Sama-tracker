@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
 import { EventEmitter } from 'node:events';
 import { createHash } from 'node:crypto';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fakeDocument, fakeStorage, blockedStorage } from './helpers/fake-dom.js';
@@ -149,7 +149,7 @@ test('commands run the bot\'s own handlers as the owner, so they do what discord
   out = await command('t-o schedule', { day: 5, time: '20:00' });
   assert.match(text(out), /Friday 20:00/);
 
-  out = await command('track add', { profile: 'https://start.gg/user/crew' });
+  out = await command('player-track add', { profile: 'https://start.gg/user/crew' });
   assert.equal(state.players[1].tag, 'Crew');
 
   // the hand-written copy this replaced tracked it with no reminders. opt-out off: it had its own schedule too
@@ -211,7 +211,7 @@ test('options get discord\'s checks before a handler sees them', async () => {
 });
 
 test('Are you sure, Undo and a report\'s buttons press the way they do in discord', async () => {
-  let out = await command('track remove', { player: '1' });
+  let out = await command('player-track remove', { player: '1' });
   const [confirm, cancel] = out.messages[0].buttons;
   assert.match(confirm.customId, /^confirm:/);
   assert.match(cancel.customId, /^cancel:/);
@@ -237,7 +237,7 @@ test('Are you sure, Undo and a report\'s buttons press the way they do in discor
 
 test('autocomplete answers with the bot\'s own choices', async () => {
   // opt-out off: this asked track posts, which is gone for now
-  let out = await master.masterAction(null, 'autocomplete', { name: 'track remove', option: 'player', value: 'cr' });
+  let out = await master.masterAction(null, 'autocomplete', { name: 'player-track remove', option: 'player', value: 'cr' });
   assert.ok(out.choices.some((choice) => choice.value === '1'));
   out = await master.masterAction(null, 'autocomplete', { name: 't-o schedule', option: 'timezone', value: 'New_Y' });
   assert.ok(out.choices.some((choice) => choice.value === 'America/New_York'));
@@ -347,7 +347,8 @@ test('the page only runs its own script, and nothing keeps a copy of the page or
   assert.equal(api.headers['cache-control'], 'no-store');
 });
 
-test('on a phone the command list folds behind Commands, and Lock forgets the password', async () => {
+test('on a phone the command list folds behind Commands, and Log out forgets the password', async () => {
+  assert.match(master.MASTER_PAGE, /<button id="lock" hidden>Log out<\/button>/);
   const storage = fakeStorage({ master_pw: 'test-key' });
   const { $, win } = page({ storage });
   await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
@@ -358,6 +359,7 @@ test('on a phone the command list folds behind Commands, and Lock forgets the pa
   $('nav').querySelector('[data-open="stats"]').click();
   assert.equal($('layout').classList.contains('menu-open'), false);
   assert.match($('view').innerHTML, /<h2>\/stats<\/h2>/);
+  assert.doesNotMatch($('view').innerHTML, /class="note|Its answer shows|Leave a box empty/);
   let reloaded = false;
   win.location = { reload: () => { reloaded = true; } };
   $('lock').click();
@@ -377,6 +379,13 @@ function mockReq({ method = 'GET', url = '/', key = 'test-key', body = null } = 
   if (body !== null) process.nextTick(() => { req.emit('data', body); req.emit('end'); });
   return req;
 }
+
+test('the web shell and direct dashboard use the same Josh Allen tab icon', () => {
+  for (const page of [master.MASTER_PAGE, readFileSync('web/index.html', 'utf8')]) {
+    const icon = page.match(/<link rel="icon"[^>]*href="([^"]+)"/)?.[1];
+    assert.equal(icon, 'https://static.clubs.nfl.com/image/upload/c_fill,g_face,w_64,h_64/f_png/bills/rupi1nytycprinqanj2l.png');
+  }
+});
 
 test('the master handler serves the page and gates the api', async () => {
   // the page needs no password, like sam.ai/admin, and runs masterScript as it is
@@ -482,7 +491,7 @@ test('the page loads the server, lists what it tracks and runs commands from its
   assert.match($('view').innerHTML, /<dt>Auto-track<\/dt><dd><span class="mute">Off<\/span>/);
   assert.match($('view').innerHTML, /#bot/);
   assert.match($('view').innerHTML, /@TO/);
-  assert.match($('view').innerHTML, /The bot runs in Buffalo Smash/);
+  assert.match($('view').innerHTML, /<h2>Buffalo Smash<\/h2>/);
   // the sidebar lists every command by area, marking the ones that post in the channel
   assert.match($('nav').innerHTML, /All \d+ commands and subcommands/);
   assert.match($('nav').innerHTML, /\/registration-warn <span class="tag">posts<\/span>/);
@@ -505,10 +514,10 @@ test('the page loads the server, lists what it tracks and runs commands from its
   assert.match($('opts').innerHTML, /list="people"/);
   // a command that posts says where it goes instead of keeping its answer on the page
   $('nav').querySelector('[data-open="registration-warn"]').click();
-  assert.match($('view').innerHTML, /This one posts in #bot for everyone/);
+  assert.match($('view').innerHTML, /Posts publicly in #bot/);
 
   // typing in an autocomplete box asks the bot
-  $('nav').querySelector('[data-open="track remove"]').click();
+  $('nav').querySelector('[data-open="player-track remove"]').click();
   const player = $('opts').querySelector('[data-opt="player"]');
   player.value = 'cr';
   player.dispatch('input');
@@ -522,7 +531,7 @@ test('the page loads the server, lists what it tracks and runs commands from its
   $('opts').querySelector('[data-opt="event_length"]').value = '6';
   $('opts').querySelector('[data-opt="auto_track"]').value = 'MNSB';
   $('run').onclick();
-  await until(() => $('msg').textContent === 'Ran /t-o auto-posts. Its answer is in Answers.');
+  await until(() => $('msg').textContent === 'Ran /t-o auto-posts.');
   assert.deepEqual(sent.find((body) => body?.params?.name === 't-o auto-posts').params.values, { bills: true, event_length: 6, auto_track: 'MNSB' });
   assert.equal(state.messages.bills, true);
   assert.match($('out').innerHTML, /<b>Automatic posts<\/b>/);
@@ -535,11 +544,17 @@ test('the page loads the server, lists what it tracks and runs commands from its
 });
 
 test('the dashboard buttons run commands, open their form and run checks', async () => {
-  const { $ } = page();
+  const { $, win } = page();
   await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
-  // opt-out off: each tracked player had set result and stream alert switches that ran /track posts, and a
+  // opt-out off: each tracked player had set result and stream alert switches that ran /player-track posts, and a
   // tracked tournament had a Change its posts button for /t-o tournament posts
   assert.equal($('view').querySelectorAll('[data-flip]').length, 0);
+  let top = 2400;
+  win.scrollTo = (x, y) => { top = y; };
+  find($('view'), 'button', 'Track a player').click();
+  assert.match($('view').innerHTML, /<h2>\/player-track add<\/h2>/);
+  assert.equal(top, 0);
+  find($('nav'), 'button', 'Overview').click();
   // a form button opens the command
   find($('view'), 'button', 'Change auto-track').click();
   assert.match($('view').innerHTML, /\/t-o auto-posts/);
@@ -582,8 +597,8 @@ test('tournaments tracked players entered that nobody tracks get their own list,
   }
 });
 
-test('automatic posts flip as switches that run /t-o auto-posts', async () => {
-  const { $ } = page();
+test('automatic posts flip in place without jumping to Answers', async () => {
+  const { $, doc } = page();
   await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
   // one switch per automatic post plus set result colors, the same switch ui as the tracked players
   assert.ok($('view').querySelector('[data-settings-switch="bills"]'));
@@ -598,6 +613,8 @@ test('automatic posts flip as switches that run /t-o auto-posts', async () => {
   bills.dispatch('change');
   await until(() => /^Ran \/t-o auto-posts/.test($('msg').textContent));
   assert.equal(state.messages.bills, false);
+  assert.equal(Boolean(doc.scrolledTo), false);
+  assert.ok($('view').querySelector('[data-settings-switch="bills"]') === bills);
   assert.equal($('view').querySelector('[data-settings-switch="bills"]').checked, false);
   $('msg').textContent = '';
   const back = $('view').querySelector('[data-settings-switch="bills"]');
@@ -605,6 +622,79 @@ test('automatic posts flip as switches that run /t-o auto-posts', async () => {
   back.dispatch('change');
   await until(() => /^Ran \/t-o auto-posts/.test($('msg').textContent));
   assert.equal(state.messages.bills, true);
+});
+
+test('returning to Overview during a save shows the final switch position', async (t) => {
+  const before = state.messages;
+  t.after(() => { state.messages = before; });
+  state.messages = {};
+  const { $, doc } = page();
+  await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
+  const colors = () => $('view').querySelector('[data-settings-switch="set_colors"]');
+  const input = colors();
+  input.checked = true;
+  input.dispatch('change');
+  find($('view'), 'button', 'Track a player').click();
+  input.isConnected = false; // the fake DOM doesn't track detached nodes
+  find($('nav'), 'button', 'Overview').click();
+  await until(() => !input.disabled);
+  assert.equal(state.messages.setColors, true);
+  assert.equal(colors().checked, true);
+  assert.equal(Boolean(doc.scrolledTo), false);
+});
+
+test('a saved switch shows a Discord command registration failure beside it', async (t) => {
+  const before = state.messages;
+  t.after(() => { state.messages = before; });
+  state.messages = {};
+  t.mock.method(guild.commands, 'set', async () => { throw new Error('unavailable'); });
+  const { $, doc } = page();
+  await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
+  const input = $('view').querySelector('[data-group-switch="ask"]');
+  input.checked = false;
+  input.dispatch('change');
+  await until(() => !input.disabled);
+  assert.equal(input.checked, false);
+  assert.deepEqual(state.messages.commandsOff, ['ask']);
+  assert.match(input.closest('.switch').querySelector('small').textContent, /command picker/);
+  assert.equal(Boolean(doc.scrolledTo), false);
+});
+
+test('five quick changes all reach the Discord command list in order', async (t) => {
+  const before = state.messages;
+  t.after(() => { state.messages = before; });
+  state.messages = {};
+  const set = t.mock.method(guild.commands, 'set');
+  const { $, doc } = page();
+  await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
+  const groups = ['fun', 'samai', 'socials', 'matchmaking', 'ask'];
+  for (const group of groups) {
+    const input = $('view').querySelector('[data-group-switch="' + group + '"]');
+    input.checked = false;
+    input.dispatch('change');
+  }
+  await until(() => set.mock.calls.length === groups.length);
+  assert.deepEqual(state.messages.commandsOff, groups);
+  const names = set.mock.calls.at(-1).arguments[0].map((command) => command.name);
+  for (const name of ['64', 'samai', 'socials', 'matchmaking', 'ask-me']) assert.ok(!names.includes(name), name);
+  assert.ok(names.includes('help'));
+  assert.equal(Boolean(doc.scrolledTo), false);
+});
+
+test('rejected and disconnected switches revert in place and say why', async () => {
+  const { $, doc, win } = page();
+  await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
+  const events = $('view').querySelector('[data-settings-switch="events"]');
+  events.checked = true;
+  events.dispatch('change');
+  await until(() => !events.checked);
+  assert.match($('msg').textContent, /Couldn't make a Discord event/);
+  win.fetch = async () => { throw new Error('offline'); };
+  events.checked = true;
+  events.dispatch('change');
+  await until(() => !events.checked);
+  assert.match($('msg').textContent, /offline/);
+  assert.equal(Boolean(doc.scrolledTo), false);
 });
 
 test('the Features list has every command group and every automatic post once', () => {
@@ -675,17 +765,19 @@ test('the saved list shows who\'s on it, and its switches narrow a post to it', 
   state.players = { 1: { userId: 1, playerId: 10, tag: 'Crew', slug: 'user/crew' }, 2: { userId: 2, playerId: 20, tag: 'Rival', slug: 'user/rival' } };
   state.savedList = { name: 'Buffalo', userIds: [1], posts: ['recap'] };
   try {
-    const { $ } = page();
+    const { $, doc } = page();
     await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
-    assert.match($('view').innerHTML, /<h2>Buffalo \(1\)<\/h2>[\s\S]*Crew[\s\S]*data-run="t-o list remove" data-player="1"/);
+    assert.match($('view').innerHTML, /<h2>Buffalo \(1\)<\/h2>[\s\S]*Crew[\s\S]*data-run="t-o saved-list remove" data-player="1"/);
     assert.doesNotMatch($('view').innerHTML.split('<h2>Buffalo (1)</h2>')[1].split('<h2>')[0], /Rival/);
     assert.equal($('view').querySelector('[data-list-switch="recap"]').checked, true);
     const streams = $('view').querySelector('[data-list-switch="streams"]');
     assert.equal(streams.checked, false);
     streams.checked = true;
     streams.dispatch('change');
-    await until(() => /^Ran \/t-o list settings/.test($('msg').textContent));
+    await until(() => /^Ran \/t-o saved-list settings/.test($('msg').textContent));
     assert.deepEqual(state.savedList.posts, ['streams', 'recap']);
+    assert.equal(Boolean(doc.scrolledTo), false);
+    assert.equal(streams.closest('dd').querySelector('[data-scope]').textContent, 'Only the saved list');
     assert.equal($('view').querySelector('[data-list-switch="streams"]').checked, true);
   } finally {
     Object.assign(state, before);
@@ -696,12 +788,24 @@ test('the overview names every server in a multi-server build', async () => {
   process.env.MULTI_GUILD = 'true';
   client.guilds.cache.set('g2', { id: 'g2', name: 'Rochester', channels: { cache: new Map() }, roles: { cache: new Map() } });
   try {
-    const { $ } = page();
+    const { $, win } = page();
     await until(() => /^Opened /.test($('msg').textContent));
+    const fetch = win.fetch;
+    const { promise, resolve } = Promise.withResolvers();
+    win.fetch = async (url, options) => {
+      if (options.body) await promise;
+      return fetch(url, options);
+    };
+    const input = $('view').querySelector('[data-group-switch="ask"]');
+    input.checked = !input.checked;
+    input.dispatch('change');
     $('guild').value = 'g2';
     $('guild').onchange();
     await until(() => $('msg').textContent === 'Opened Rochester.');
-    assert.match($('view').innerHTML, /The bot is in \d+ servers/);
+    resolve();
+    await until(() => !input.disabled);
+    assert.equal($('msg').textContent, 'Opened Rochester.');
+    assert.match($('view').innerHTML, /<dt>Servers<\/dt><dd>[^<]*Buffalo Smash[^<]*Rochester/);
   } finally {
     client.guilds.cache.delete('g2');
     delete state.guilds.g2;

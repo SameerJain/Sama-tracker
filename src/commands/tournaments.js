@@ -162,7 +162,7 @@ async function tournamentAdd(interaction) {
 function tournamentRemove(interaction) {
   if (!isTO(interaction)) return notTO(interaction, t('stop tracking tournaments'));
   const tournament = trackedPick(interaction);
-  if (!tournament) return replyEphemeral(interaction, t('That tournament isn\'t tracked. `/track list` shows the ones that are.'));
+  if (!tournament) return replyEphemeral(interaction, t('That tournament isn\'t tracked. `/player-track list` shows the ones that are.'));
   const name = escapeMarkdown(tournament.name);
   const question = t`Stop tracking ${name}? Everything it posts stops.`;
   return askFirst(interaction, 'untrack_tournament', tournament.id, question, t('Stop tracking'));

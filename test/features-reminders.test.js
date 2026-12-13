@@ -79,7 +79,7 @@ test('/help is one short card by default, and verbose lists every command', () =
   assert.deepEqual(shortRest, []);
   assert.ok(short.data.description.length < 4096);
   assert.match(short.data.description, /`\/help verbose:True`/);
-  assert.match(short.data.description, /`\/track add`/);
+  assert.match(short.data.description, /`\/player-track add`/);
   assert.doesNotMatch(short.data.description, /Page \d+\//);
 
   const previous = state.messages;

@@ -160,11 +160,11 @@ export async function getRegistrationById(id) {
   return data.tournament;
 }
 
-// upcoming tournaments by name anywhere, or else within 60 miles of buffalo, soonest first. the filter goes
-// in as a variable since the name is typed by whoever asked
-export async function findUpcomingTournaments({ name, gameIds } = {}) {
+// a state search covers more than the default Buffalo radius. named searches can be anywhere.
+export async function findUpcomingTournaments({ name, gameIds, addrState } = {}) {
   const filter = {
-    upcoming: true, past: false, ...(name ? { name } : { location: { distanceFrom: '42.8864,-78.8784', distance: '60mi' } }),
+    upcoming: true, past: false, ...(name && { name }), ...(addrState && { addrState }),
+    ...(!name && !addrState && { location: { distanceFrom: '42.8864,-78.8784', distance: '60mi' } }),
     ...(gameIds?.length && { videogameIds: gameIds }),
   };
   const getPage = pagesOf(`

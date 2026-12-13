@@ -283,11 +283,11 @@ async function press(message, label, user = 'runner', guildId = null) {
 
 const labels = (message) => message.components.flatMap((row) => row.toJSON().components).map((button) => button.label);
 
-test('/track remove asks first, only whoever ran it can answer, and Undo puts them back with their settings', async () => {
+test('/player-track remove asks first, only whoever ran it can answer, and Undo puts them back with their settings', async () => {
   const rival = { userId: 2, playerId: 20, tag: 'Rival', slug: 'user/rival', setResults: true, streamAlerts: false, callPings: true, lastCheck: now };
   state.players = { 2: rival };
   const ask = () => {
-    const run = command('track', { subcommand: 'remove', values: { player: '2' } });
+    const run = command('player-track', { subcommand: 'remove', values: { player: '2' } });
     return handleCommand(run).then(() => run.calls[0][1]);
   };
 
@@ -299,7 +299,7 @@ test('/track remove asks first, only whoever ran it can answer, and Undo puts th
 
   const stranger = await press(asked, 'Stop tracking', 'someone-else');
   assert.deepEqual(stranger.calls.map(([kind]) => kind), ['reply']);
-  assert.equal(stranger.calls[0][1].content, 'Only whoever ran `/track remove` can press this.');
+  assert.equal(stranger.calls[0][1].content, 'Only whoever ran `/player-track remove` can press this.');
   assert.equal(stranger.calls[0][1].flags, MessageFlags.Ephemeral);
   assert.ok(state.players[2]);
 
@@ -328,7 +328,7 @@ test('/track remove asks first, only whoever ran it can answer, and Undo puts th
 test('Undo comes off after a minute, and pressing it then puts nothing back', async (t) => {
   t.mock.timers.enable({ apis: ['setTimeout', 'Date'], now: Date.now() });
   state.players = { 2: { userId: 2, playerId: 20, tag: 'Rival', slug: 'user/rival', lastCheck: now } };
-  const run = command('track', { subcommand: 'remove', values: { player: '2' } });
+  const run = command('player-track', { subcommand: 'remove', values: { player: '2' } });
   await handleCommand(run);
   const confirmed = await press(run.calls[0][1], 'Stop tracking');
   const removed = confirmed.calls[0][1];
@@ -337,7 +337,7 @@ test('Undo comes off after a minute, and pressing it then puts nothing back', as
   await new Promise(setImmediate);
   assert.deepEqual(confirmed.calls.at(-1), ['edit', { components: [] }]);
   const late = await press(removed, 'Undo');
-  assert.match(late.calls[1][1].content, /Too late to undo/);
+  assert.equal(late.calls[1][1].content, 'Too late to undo. Use `/player-track add` to track them again.');
   assert.equal(state.players[2], undefined);
 });
 
@@ -471,12 +471,12 @@ test('/t-o auto-posts asks before turning off two or more kinds of post, and one
 });
 
 test('/tournament remove asks first, Undo puts it back, and auto-track leaves a stopped one alone', async () => {
-  // opt-out off: /track posts player:all sets:off asked first here too, and went straight through when already off
+  // opt-out off: /player-track posts player:all sets:off asked first here too, and went straight through when already off
   // state.players = {
   //   1: { ...crew, setResults: true },
   //   2: { userId: 2, playerId: 20, tag: 'Rival', slug: 'user/rival', setResults: false },
   // };
-  // const sets = command('track', { subcommand: 'posts', values: { player: 'all', sets: 'off', stream: 'on' } });
+  // const sets = command('player-track', { subcommand: 'posts', values: { player: 'all', sets: 'off', stream: 'on' } });
   // await handleCommand(sets);
   // const asked = sets.calls[0][1];
   // assert.match(asked.content, /^Turn set results off for all 2 tracked players\?/);
@@ -486,7 +486,7 @@ test('/tournament remove asks first, Undo puts it back, and auto-track leaves a 
   // assert.equal((await press(asked, 'Turn off')).calls[0][1].content, 'Set results off and stream alerts on for everyone.');
   // assert.ok(Object.values(state.players).every((player) => player.setResults === false && player.streamAlerts === true));
   //
-  // const already = command('track', { subcommand: 'posts', values: { player: 'all', sets: 'off' } });
+  // const already = command('player-track', { subcommand: 'posts', values: { player: 'all', sets: 'off' } });
   // await handleCommand(already);
   // assert.equal(already.calls[0][1].content, 'Set results off for everyone.');
   // assert.equal(already.calls[0][1].components, undefined);
@@ -641,7 +641,7 @@ test('a name that matches nobody suggests the closest tracked, linked or watchli
   // part of the name, or a typo or two away
   assert.equal(await answer('stats', { values: { player: 'leo' } }), 'Nobody tracked or linked goes by `leo`. Did you mean **Tea | Leo**?');
   assert.equal(await answer('stats', { values: { player: 'Tea Loe' } }), 'Nobody tracked or linked goes by `Tea Loe`. Did you mean **Tea | Leo**?');
-  assert.equal(await answer('track', { subcommand: 'remove', values: { player: 'Rivl' } }), 'Nobody tracked goes by `Rivl`. Did you mean **Rival**?');
+  assert.equal(await answer('player-track', { subcommand: 'remove', values: { player: 'Rivl' } }), 'Nobody tracked goes by `Rivl`. Did you mean **Rival**?');
   // nothing close, or an id from a list that's changed since
   assert.equal(await answer('stats', { values: { player: 'zzzz' } }), 'Nobody tracked or linked goes by `zzzz`. Paste their start.gg profile link or ID, like start.gg/user/f64a83c8.');
   assert.match(await answer('stats', { values: { player: '12345' } }), /^Nobody tracked or linked goes by `12345`. Paste their start.gg profile link/);
@@ -657,7 +657,7 @@ test('a name that matches nobody suggests the closest tracked, linked or watchli
 
 test('an Undo pressed in another server finds nothing to put back', async () => {
   state.players = { 2: { userId: 2, playerId: 20, tag: 'Rival', slug: 'user/rival', lastCheck: now } };
-  const run = command('track', { subcommand: 'remove', values: { player: '2' }, guildId: 'g1' });
+  const run = command('player-track', { subcommand: 'remove', values: { player: '2' }, guildId: 'g1' });
   await handleCommand(run);
   const removed = (await press(run.calls[0][1], 'Stop tracking', 'runner', 'g1')).calls[0][1];
   assert.equal(removed.content, 'Stopped tracking Rival.');

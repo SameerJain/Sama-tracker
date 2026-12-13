@@ -435,9 +435,9 @@ confirmable('social', {
   tooLate: () => t('Too late to undo. `/t-o socials add` it again.'),
 });
 
-// opt-out off: /track posts, everything down to the /get-roles switches. every tracked player's sets and streams
+// opt-out off: /player-track posts, everything down to the /get-roles switches. every tracked player's sets and streams
 // post for now, see resultsOn in tracker/shared.js
-// // /track posts switches and the player field each one sets. onAt saves when set results went from off to on,
+// // /player-track posts switches and the player field each one sets. onAt saves when set results went from off to on,
 // // since the set check never asked start.gg about sets from while they were off
 // const POST_SWITCHES = {
 //   sets: { field: 'setResults', onAt: 'setResultsOnAt' },
@@ -472,7 +472,7 @@ confirmable('social', {
 // // set results off for everyone asks first, since sets finished while they're off never get posted. the target
 // // says what the same command did to stream alerts, so pressing it changes both
 // confirmable('sets_off', {
-//   command: '/track posts player:all sets:off',
+//   command: '/player-track posts player:all sets:off',
 //   run: (target) => {
 //     const changes = { sets: false };
 //     const stream = { 'all-stream-on': true, 'all-stream-off': false }[target];
@@ -482,7 +482,7 @@ confirmable('social', {
 //   cancel: () => t('Set results stay the way they were.'),
 // });
 //
-// // where a player's or everyone's are at, for /track posts with no switches
+// // where a player's or everyone's are at, for /player-track posts with no switches
 // function postsText(choice) {
 //   if (choice !== 'all') {
 //     const tag = escapeMarkdown(choice.tag);
@@ -498,7 +498,7 @@ confirmable('social', {
 //   return t`Set results are on for ${on('setResults')} and stream alerts for ${on('streamAlerts')} of the ${count(players.length, 'tracked player')}.`;
 // }
 //
-// // /track posts: a tracked player's set results and stream alerts, or everyone's with all. anyone can see them and
+// // /player-track posts: a tracked player's set results and stream alerts, or everyone's with all. anyone can see them and
 // // change their own, only TOs can change someone else's or everyone's
 // function trackPosts(interaction) {
 //   const choice = interaction.options.getString('player')?.toLowerCase() === 'all' ? 'all' : readTracked(interaction);
@@ -525,7 +525,7 @@ confirmable('social', {
 // }
 
 // what each /get-roles switch keeps a list of, how the bulk question names a change, lowercase since that capitalizes
-// only the first letter like /track posts, and what the reply says, to whoever ran it when self or about someone else.
+// only the first letter like /player-track posts, and what the reply says, to whoever ran it when self or about someone else.
 // the ones that go by start.gg say what's missing without a /link, and what turning them on means while the server
 // switch of the same name has them off by default
 const PINGS = {
@@ -615,7 +615,7 @@ function notifyText(discordId, me, name = null) {
   if (me && state.players[me.userId]) {
     // opt-out off: const setOn = onOff(isOn(me, 'setResults'));
     // opt-out off: const streamOn = onOff(isOn(me, 'streamAlerts'));
-    // opt-out off: const posts = t`with set results ${setOn} and stream alerts ${streamOn}. \`/track posts\` changes those`;
+    // opt-out off: const posts = t`with set results ${setOn} and stream alerts ${streamOn}. \`/player-track posts\` changes those`;
     const posts = t('so set results and stream alerts post here');
     lines.push(yours ? t`-# You're tracked as ${escapeMarkdown(me.tag)}, ${posts}` : t`-# They're tracked as ${escapeMarkdown(me.tag)}, ${posts}`);
   }
@@ -681,7 +681,7 @@ function eligibleNotify() {
   return Object.values(state.players).filter((player) => player.discordId);
 }
 
-// "Match calls on and stream alerts off", capitalized like /track posts
+// "Match calls on and stream alerts off", capitalized like /player-track posts
 function notifyChangesText(changes) {
   const text = listOf(Object.entries(changes).map(([ping, on]) => PINGS[ping].changed(on)));
   return text.charAt(0).toUpperCase() + text.slice(1);
@@ -745,7 +745,7 @@ function notifyEveryone(interaction, changes) {
   const eligible = eligibleNotify();
   const skipped = players.length - eligible.length;
   if (!Object.keys(changes).length) {
-    if (!players.length) return replyEphemeral(interaction, t('Nobody is tracked yet, `/track add` someone first.'));
+    if (!players.length) return replyEphemeral(interaction, t('Nobody is tracked yet, `/player-track add` someone first.'));
     const on = (ping) => eligible.filter((player) => state[PINGS[ping].list].includes(player.discordId)).length;
     const summary = `${t`**Pings for ${count(eligible.length, 'tracked player')}**`}\n`
       + `${t`**Match calls:** on for ${on('calls')} · **Next opponents:** on for ${on('next')} · **Stream alerts:** on for ${on('streams')}`}\n`

@@ -191,7 +191,7 @@ export function mapUrl(address) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`.replaceAll('(', '%28').replaceAll(')', '%29');
 }
 
-// reminder hours the way /track list shows them: 7d, 3d, 1d, 6h
+// reminder hours the way /player-track list shows them: 7d, 3d, 1d, 6h
 export function shortSchedule(schedule) {
   return schedule.map((hours) => (hours % 24 ? `${hours}h` : `${hours / 24}d`)).join(', ');
 }

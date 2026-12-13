@@ -34,11 +34,11 @@ export default {
   '**{0}** · {1} of {2} start.gg requests done, about {3} left\n-# start.gg allows 80 requests a minute, so the first look takes a while. Asking again in the next few hours is quick':
     '**{0}** · {1} de {2} consultas a start.gg listas, faltan unos {3}\n-# start.gg permite 80 consultas por minuto, así que la primera vez tarda. Volver a preguntar en las próximas horas es rápido',
   ' Did you mean **{0}**?': ' ¿Quisiste decir **{0}**?',
-  'You aren\'t tracked. `/track add` tracks you.': 'No te sigo. `/track add` te agrega.',
-  'Only tracked or linked players can be picked. `/track add` them, or they can `/link` their own start.gg.':
-    'Solo se puede elegir a jugadores seguidos o vinculados. Agrégalos con `/track add`, o que vinculen su start.gg con `/link`.',
-  'Only tracked players can be picked here. `/track list` shows who\'s tracked.':
-    'Aquí solo se puede elegir a jugadores seguidos. `/track list` muestra a quién sigo.',
+  'You aren\'t tracked. `/player-track add` tracks you.': 'No te sigo. `/player-track add` te agrega.',
+  'Only tracked or linked players can be picked. `/player-track add` them, or they can `/link` their own start.gg.':
+    'Solo se puede elegir a jugadores seguidos o vinculados. Agrégalos con `/player-track add`, o que vinculen su start.gg con `/link`.',
+  'Only tracked players can be picked here. `/player-track list` shows who\'s tracked.':
+    'Aquí solo se puede elegir a jugadores seguidos. `/player-track list` muestra a quién sigo.',
   'Pick a player, or `/link` your start.gg so leaving it out looks you up.':
     'Elige un jugador, o vincula tu start.gg con `/link` para que dejarlo vacío te busque a ti.',
   'Nobody tracked goes by `{0}`.{1}': 'No sigo a nadie llamado `{0}`.{1}',
@@ -70,8 +70,8 @@ export default {
     'start.gg ya está trabajando en eso. El informe completo aparece cuando termine.',
   '{0} (linked)': '{0} (vinculado)',
   'Nobody tracked matches "{0}"': 'Ningún jugador seguido coincide con "{0}"',
-  'Nobody tracked or linked matches "{0}", /track add them first': 'Nadie seguido ni vinculado coincide con "{0}", agrégalo con /track add primero',
-  'Nobody is tracked yet, /track add someone first': 'Todavía no sigo a nadie, agrega a alguien con /track add primero',
+  'Nobody tracked or linked matches "{0}", /player-track add them first': 'Nadie seguido ni vinculado coincide con "{0}", agrégalo con /player-track add primero',
+  'Nobody is tracked yet, /player-track add someone first': 'Todavía no sigo a nadie, agrega a alguien con /player-track add primero',
   // players.js: track add and remove, cleanup, link, profile, recent, run
   '{0}\'s start.gg has a different Discord connected.': 'El start.gg de {0} tiene otro Discord conectado.',
   'If {0} is you, connect this Discord on your start.gg first.': 'Si {0} eres tú, conecta este Discord en tu start.gg primero.',
@@ -90,8 +90,8 @@ export default {
   'Still tracking {0}.': 'Sigo siguiendo a {0}.',
   '{0} is already tracked again.': 'Ya volví a seguir a {0}.',
   'Tracking {0} again, with the same settings as before.': 'Vuelvo a seguir a {0}, con los mismos ajustes de antes.',
-  'Too late to undo. `/track add` them again, with set results and stream alerts starting off.':
-    'Ya es tarde para deshacer. Agrégalo otra vez con `/track add`, con los resultados de sets y avisos de stream empezando apagados.',
+  'Too late to undo. Use `/player-track add` to track them again.':
+    'Ya es tarde para deshacer. Usa `/player-track add` para volver a seguirlo.',
   'clean up the track list': 'limpiar la lista de seguidos',
   '\n-# 1 player has no Discord on start.gg and stays. `no_discord:True` untracks them too':
     '\n-# 1 jugador no tiene Discord en start.gg y se queda. `no_discord:True` también lo quita',
@@ -107,7 +107,7 @@ export default {
   'That button doesn\'t work anymore. Run `/t-o cleanup` again.': 'Ese botón ya no funciona. Usa `/t-o cleanup` otra vez.',
   'Untracked {0}.': 'Dejé de seguir a {0}.',
   'Everyone stays tracked.': 'Sigo siguiendo a todos.',
-  'Too late to undo. `/track add` anyone you want back.': 'Ya es tarde para deshacer. Agrega con `/track add` a quien quieras de vuelta.',
+  'Too late to undo. `/player-track add` anyone you want back.': 'Ya es tarde para deshacer. Agrega con `/player-track add` a quien quieras de vuelta.',
   '{0}\'s start.gg has a different Discord account connected.': 'El start.gg de {0} tiene otra cuenta de Discord conectada.',
   'Connect your Discord on your start.gg profile first, then try again.':
     'Conecta tu Discord en tu perfil de start.gg primero y vuelve a intentarlo.',
@@ -191,7 +191,7 @@ export default {
   '{0} is already over.': '{0} ya terminó.',
   '{0} is already tracked. `/t-o tournament posts` changes what it posts.': 'Ya sigo {0}. `/t-o tournament posts` cambia lo que publica.',
   'stop tracking tournaments': 'dejar de seguir torneos',
-  'That tournament isn\'t tracked. `/track list` shows the ones that are.': 'No sigo ese torneo. `/track list` muestra los que sí.',
+  'That tournament isn\'t tracked. `/player-track list` shows the ones that are.': 'No sigo ese torneo. `/player-track list` muestra los que sí.',
   'Stop tracking {0}? Everything it posts stops.': '¿Dejar de seguir {0}? Todo lo que publica se detiene.',
   'It isn\'t tracked anymore.': 'Ya no lo sigo.',
   // the same replies about a tournament, which takes no personal "a"
@@ -372,9 +372,9 @@ export default {
   'Use the bot in <#{0}>. A TO picks the channel with `/t-o auto-posts channel:`.': 'Usa el bot en <#{0}>. Un TO elige el canal con `/t-o auto-posts channel:`.',
   'Use stat commands in <#{0}>. A TO picks that channel with `/t-o channels`.': 'Usa los comandos de estadísticas en <#{0}>. Un TO elige ese canal con `/t-o channels`.',
   'A TO needs to pick the bot channel with `/t-o auto-posts channel:` first.': 'Un TO debe elegir primero el canal del bot con `/t-o auto-posts channel:`.',
-  'Couldn\'t find a start.gg with your Discord connected. Connect Discord on start.gg, then run `/track add` or `/link` with your profile link first.': 'No encontré una cuenta de start.gg con tu Discord conectado. Conecta Discord en start.gg y usa primero `/track add` o `/link` con el enlace a tu perfil.',
-  'Couldn\'t find a start.gg with {0}\'s Discord connected.\n-# Use `/track add` with their start.gg profile link first (TOs can add someone else), or ask them to `/link` it. Connect Discord on start.gg so `user:` can find them': 'No encontré una cuenta de start.gg con el Discord de {0} conectado.\n-# Usa primero `/track add` con el enlace a su perfil de start.gg (los TO pueden agregar a otra persona), o pídele que use `/link`. Conecta Discord en start.gg para que `user:` pueda encontrarla',
-  'No start.gg found for that member. Use `/track add` with their profile link, or ask them to `/link` it first.': 'No encontré el start.gg de ese miembro. Usa `/track add` con el enlace a su perfil, o pídele que use `/link` primero.',
+  'Couldn\'t find a start.gg with your Discord connected. Connect Discord on start.gg, then run `/player-track add` or `/link` with your profile link first.': 'No encontré una cuenta de start.gg con tu Discord conectado. Conecta Discord en start.gg y usa primero `/player-track add` o `/link` con el enlace a tu perfil.',
+  'Couldn\'t find a start.gg with {0}\'s Discord connected.\n-# Use `/player-track add` with their start.gg profile link first (TOs can add someone else), or ask them to `/link` it. Connect Discord on start.gg so `user:` can find them': 'No encontré una cuenta de start.gg con el Discord de {0} conectado.\n-# Usa primero `/player-track add` con el enlace a su perfil de start.gg (los TO pueden agregar a otra persona), o pídele que use `/link`. Conecta Discord en start.gg para que `user:` pueda encontrarla',
+  'No start.gg found for that member. Use `/player-track add` with their profile link, or ask them to `/link` it first.': 'No encontré el start.gg de ese miembro. Usa `/player-track add` con el enlace a su perfil, o pídele que use `/link` primero.',
   'That doesn\'t look like a picture. Pick an image file.': 'Eso no parece una foto. Elige un archivo de imagen.',
   'Ask something, or add a picture.': 'Pregunta algo o agrega una foto.',
   'Talk to sam.ai here: {0}': 'Habla con sam.ai aquí: {0}',
@@ -382,9 +382,9 @@ export default {
   '-# Every set, stream alert, match call, next opponent, top 8 and reg reminder that `/t-o auto-posts` has on posts from it.': '-# Cada set, aviso de stream, llamado de partida, próximo rival, top 8 y recordatorio de inscripción que tenga activado `/t-o auto-posts` se publica de este torneo.',
   '{0} is already tracked. `/t-o auto-posts` changes what every tournament posts.': '{0} ya está seguido. `/t-o auto-posts` cambia lo que publican todos los torneos.',
   'Saved list': 'Lista guardada',
-  'Nobody on it yet. `/t-o list add` puts a tracked player on it.': 'Todavía no hay nadie. `/t-o list add` agrega a un jugador seguido.',
-  'No posts are narrowed to it yet, so every post covers everyone tracked. `/t-o list settings` picks which ones only cover it.':
-    'Todavía no hay publicaciones limitadas a la lista, así que todas cubren a todos los seguidos. `/t-o list settings` elige cuáles solo la cubren.',
+  'Nobody on it yet. `/t-o saved-list add` puts a tracked player on it.': 'Todavía no hay nadie. `/t-o saved-list add` agrega a un jugador seguido.',
+  'No posts are narrowed to it yet, so every post covers everyone tracked. `/t-o saved-list settings` picks which ones only cover it.':
+    'Todavía no hay publicaciones limitadas a la lista, así que todas cubren a todos los seguidos. `/t-o saved-list settings` elige cuáles solo la cubren.',
   '**Only covers the list:** {0}': '**Solo cubre la lista:** {0}',
   '-# Every other post covers everyone tracked.': '-# Las demás publicaciones cubren a todos los seguidos.',
   '-# Nobody is on it, so those posts won\'t go out until someone is.': '-# No hay nadie en la lista, así que esas publicaciones no saldrán hasta que haya alguien.',

@@ -146,7 +146,7 @@ async function pair(interaction) {
         const account = await findAccount(opponentUser.id);
         second = account && await startgg.getPlayer(account.slug);
         if (!second) {
-          await replyEphemeralAfterDefer(interaction, t('No start.gg found for that member. Use `/track add` with their profile link, or ask them to `/link` it first.'));
+          await replyEphemeralAfterDefer(interaction, t('No start.gg found for that member. Use `/player-track add` with their profile link, or ask them to `/link` it first.'));
           return null;
         }
         rememberPick(interaction.user.id, second.userId);
@@ -227,7 +227,7 @@ async function scout(interaction) {
       const account = await findAccount(pickedUser.id);
       opponent = account && await startgg.getPlayer(account.slug);
       if (!opponent) {
-        return interaction.editReply({ content: t('No start.gg found for that member. Use `/track add` with their profile link, or ask them to `/link` it first.'), allowedMentions: { parse: [] } });
+        return interaction.editReply({ content: t('No start.gg found for that member. Use `/player-track add` with their profile link, or ask them to `/link` it first.'), allowedMentions: { parse: [] } });
       }
       rememberPick(interaction.user.id, opponent.userId);
     }

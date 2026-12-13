@@ -218,10 +218,10 @@ const runs = [
   ['data', {}, /Monday Night SmashBall.*monday-night-smashball\.vercel\.app.*University at Buffalo Smash.*ub-smash\.vercel\.app/],
   ['t-o', { group: 'socials', subcommand: 'add', values: { name: '716 Esports', link: 'twitch.tv/716esports' } }, /Added https:\/\/twitch\.tv\/716esports under 716 Esports/],
   ['t-o', { group: 'socials', subcommand: 'remove', values: { link: 'https://twitch.tv/716esports' } }, /Removed/],
-  ['track', { subcommand: 'add', values: { profile: 'start.gg/user/opponent' } }, /Now tracking \[Opponent\].*Their placements, set results and stream alerts post here/],
-  ['track', { subcommand: 'list' }, /Tracking 3.*Tracked tournaments · 0/],
+  ['player-track', { subcommand: 'add', values: { profile: 'start.gg/user/opponent' } }, /Now tracking \[Opponent\].*Their placements, set results and stream alerts post here/],
+  ['player-track', { subcommand: 'list' }, /Tracking 3.*Tracked tournaments · 0/],
   // press answers the Are you sure the command asked
-  ['track', { subcommand: 'remove', values: { player: '3' }, press: 'Stop tracking' }, /Stop tracking Opponent\?.*"update",\{"content":"Stopped tracking Opponent\.".*"label":"Undo"/],
+  ['player-track', { subcommand: 'remove', values: { player: '3' }, press: 'Stop tracking' }, /Stop tracking Opponent\?.*"update",\{"content":"Stopped tracking Opponent\.".*"label":"Undo"/],
   ['link', { values: { profile: 'start.gg/user/opponent' }, user: 'opponent-discord' }, /Linked to Opponent/],
   // left out, it searches the accounts the bot has seen, and nobody has this discord
   ['link', { user: 'stranger-discord' }, /Couldn't find a start\.gg with this Discord connected/],
@@ -299,22 +299,22 @@ const runs = [
   ['predict', { values: { user: { id: 'rival-discord', bot: false, displayName: 'Rival' } } }, /Crew \d+% · \d+% Rival/],
   ['predict', { values: { opponent: '2', user: { id: 'rival-discord', bot: false, displayName: 'Rival' } } }, /Pick either `opponent` or `user`, not both/],
   // crew has no set results field, which counts as on
-  // opt-out off: /track posts
-  // ['track', { subcommand: 'posts', values: { player: '1' } }, /Crew: set results on, stream alerts on\.\\n-# These only cover tournaments nobody tracks\. A tracked tournament posts every set/],
-  // opt-out off: /track posts
-  // ['track', { subcommand: 'posts', values: { player: 'all', stream: 'off' } }, /Stream alerts off for everyone\./],
-  // opt-out off: /track posts
-  // ['track', { subcommand: 'posts', values: { player: 'all', sets: 'off' }, press: 'Turn off' }, /Turn set results off for all 2 tracked players\?.*"update",\{"content":"Set results off for everyone\."/],
+  // opt-out off: /player-track posts
+  // ['player-track', { subcommand: 'posts', values: { player: '1' } }, /Crew: set results on, stream alerts on\.\\n-# These only cover tournaments nobody tracks\. A tracked tournament posts every set/],
+  // opt-out off: /player-track posts
+  // ['player-track', { subcommand: 'posts', values: { player: 'all', stream: 'off' } }, /Stream alerts off for everyone\./],
+  // opt-out off: /player-track posts
+  // ['player-track', { subcommand: 'posts', values: { player: 'all', sets: 'off' }, press: 'Turn off' }, /Turn set results off for all 2 tracked players\?.*"update",\{"content":"Set results off for everyone\."/],
   // everyone tracked has their discord in the fake server
   ['t-o', { subcommand: 'cleanup' }, /Everyone tracked has their start\.gg Discord in this server/],
-  ['t-o', { group: 'list', subcommand: 'show' }, /Saved list\*\* · 0 players.*Nobody on it yet.*No posts are narrowed to it yet/],
-  ['t-o', { group: 'list', subcommand: 'add', values: { player: '1' } }, /Put Crew on the list\..*Saved list\*\* · 1 player\\nCrew/],
-  ['t-o', { group: 'list', subcommand: 'add', values: { player: '1' } }, /Crew is already on the list\./],
-  ['t-o', { group: 'list', subcommand: 'settings', values: { name: 'Buffalo', streams: 'list', recap: 'list' } }, /Saved\..*\*\*Buffalo\*\* · 1 player.*Only covers the list:\*\* Stream alerts, Weekly recap.*Every other post covers everyone tracked/],
-  ['t-o', { group: 'list', subcommand: 'settings' }, /\*\*Buffalo\*\* · 1 player/],
-  ['t-o', { group: 'list', subcommand: 'remove', values: { player: '1' } }, /Took Crew off the list\..*Nobody on it yet.*won't go out until someone is/],
-  ['t-o', { group: 'list', subcommand: 'remove', values: { player: '1' } }, /Crew isn't on the list\./],
-  ['t-o', { group: 'list', subcommand: 'settings', values: { streams: 'everyone', recap: 'everyone' } }, /Saved\..*No posts are narrowed to it yet/],
+  ['t-o', { group: 'saved-list', subcommand: 'show' }, /Saved list\*\* · 0 players.*Nobody on it yet.*No posts are narrowed to it yet/],
+  ['t-o', { group: 'saved-list', subcommand: 'add', values: { player: '1' } }, /Put Crew on the list\..*Saved list\*\* · 1 player\\nCrew/],
+  ['t-o', { group: 'saved-list', subcommand: 'add', values: { player: '1' } }, /Crew is already on the list\./],
+  ['t-o', { group: 'saved-list', subcommand: 'settings', values: { name: 'Buffalo', streams: 'list', recap: 'list' } }, /Saved\..*\*\*Buffalo\*\* · 1 player.*Only covers the list:\*\* Stream alerts, Weekly recap.*Every other post covers everyone tracked/],
+  ['t-o', { group: 'saved-list', subcommand: 'settings' }, /\*\*Buffalo\*\* · 1 player/],
+  ['t-o', { group: 'saved-list', subcommand: 'remove', values: { player: '1' } }, /Took Crew off the list\..*Nobody on it yet.*won't go out until someone is/],
+  ['t-o', { group: 'saved-list', subcommand: 'remove', values: { player: '1' } }, /Crew isn't on the list\./],
+  ['t-o', { group: 'saved-list', subcommand: 'settings', values: { streams: 'everyone', recap: 'everyone' } }, /Saved\..*No posts are narrowed to it yet/],
   ['get-roles', {}, /Your pings.*Match calls:\*\* off.*Registration DMs:\*\* off.*Start DMs:\*\* off/],
   ['get-roles', { values: { calls: 'on' } }, /pinged when your match is called.*Match calls are off in `\/t-o auto-posts`/],
   ['get-roles', { values: { next: 'on' } }, /pinged when your next opponent is set/],
@@ -347,8 +347,8 @@ const runs = [
   // ['t-o', { group: 'tournament', subcommand: 'posts', values: { tournament: 'tournament/soon', schedule: 'soon' } }, /Couldn't read `soon` as a reminder time/],
   ['t-o', { group: 'tournament', subcommand: 'event', values: { tournament: 'start.gg/tournament/soon' } }, /"content":"Made a Discord event for Soon/],
   ['t-o', { group: 'tournament', subcommand: 'add', values: { tournament: 'start.gg/tournament/soon', add_event: 'on' } }, /Already tracking Soon.*Made a Discord event for Soon/],
-  // opt-out off: ['track', { subcommand: 'list' }, /Tracked tournaments · 1.*Soon.*top 8s off/],
-  ['track', { subcommand: 'list' }, /Tracked tournaments · 1.*Soon.*Every set from these posts, whoever plays/],
+  // opt-out off: ['player-track', { subcommand: 'list' }, /Tracked tournaments · 1.*Soon.*top 8s off/],
+  ['player-track', { subcommand: 'list' }, /Tracked tournaments · 1.*Soon.*Every set from these posts, whoever plays/],
   // opt-out off: ['t-o', { group: 'tournament', subcommand: 'list' }, /Tracked tournaments · 1.*\*\*\[Soon\]\(https:\/\/www\.start\.gg\/tournament\/soon\)\*\*\\n<t:\d+:f> · <t:\d+:R> · [^"]*top 8s off · reminders 2d, 6h · next reminder <t:\d+:R>/],
   ['t-o', { group: 'tournament', subcommand: 'list' }, /Tracked tournaments · 1.*\*\*\[Soon\]\(https:\/\/www\.start\.gg\/tournament\/soon\)\*\*\\n<t:\d+:f> · <t:\d+:R> · Buffalo, NY.*Every set from these posts, whoever plays.*\*\*Not tracked\*\*.*Only tracked players' sets post from these.*\[Local\]/],
   ['bracket', {}, /No tracked tournaments going on right now/],
@@ -436,15 +436,15 @@ test('every command and subcommand answers without throwing', async () => {
 test('command replies naming a player never ping, even for a tag like @everyone', async () => {
   state.players = { 9: { userId: 9, playerId: 90, tag: '@everyone', slug: 'user/evil' } };
   state.links = {};
-  const remove = interaction('track', { subcommand: 'remove', values: { player: '9' } });
+  const remove = interaction('player-track', { subcommand: 'remove', values: { player: '9' } });
   await runningCommand.run(remove, () => handleCommand(remove));
   const said = remove.calls.find(([kind]) => kind === 'reply')?.[1];
   assert.match(said.content, /Stop tracking @everyone\?/);
   assert.deepEqual(said.allowedMentions, { parse: [] });
 
-  // opt-out off: /track posts answered with the tag too, and never pinged
+  // opt-out off: /player-track posts answered with the tag too, and never pinged
   // state.players = { 9: { userId: 9, playerId: 90, tag: '@everyone', slug: 'user/evil' } };
-  // const toggled = interaction('track', { subcommand: 'posts', values: { player: '9', sets: 'off' } });
+  // const toggled = interaction('player-track', { subcommand: 'posts', values: { player: '9', sets: 'off' } });
   // await runningCommand.run(toggled, () => handleCommand(toggled));
   // const switched = toggled.calls.find(([kind]) => kind === 'reply')?.[1];
   // assert.match(switched.content, /Set results off/);

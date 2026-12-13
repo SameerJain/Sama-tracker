@@ -84,7 +84,7 @@ test('a Discord member pick loads their player ID and overrides the caller defau
   assert.ok(!asked.some(values => Object.values(values).includes(10)), 'does not use the caller');
 });
 
-test('/track add accepts every profile format that /link accepts', async () => {
+test('/player-track add accepts every profile format that /link accepts', async () => {
   const account = { id: 8, slug: 'user/f64a83c8', player: { id: 80, gamerTag: 'New' }, authorizations: [{ externalId: 'new-discord' }] };
   for (const input of ['https://www.start.gg/user/f64a83c8', 'start.gg/user/f64a83c8', 'user/f64a83c8', ' f64a83c8 ']) {
     state.players = {};
@@ -97,7 +97,7 @@ test('/track add accepts every profile format that /link accepts', async () => {
     });
     await run('link', 'new-discord', { profile: input });
     assert.equal(state.links['new-discord'].userId, 8, input);
-    await run('track', 'new-discord', { profile: input }, 'add');
+    await run('player-track', 'new-discord', { profile: input }, 'add');
     assert.equal(state.players[8].discordId, 'new-discord', input);
     await settle();
   }
@@ -341,7 +341,7 @@ test('linked people can be picked in lookups, but not in the commands about what
   assert.equal((await run('stats', 'crew-discord', { player: '7' })).embeds[0].data.title, 'Me');
   assert.equal((await run('stats', 'crew-discord', { player: 'me' })).embeds[0].data.title, 'Me');
   for (const subcommand of [/* opt-out off: 'posts', */ 'remove']) {
-    const reply = await run('track', 'crew-discord', { player: '7', sets: 'off', stream: 'off' }, subcommand);
+    const reply = await run('player-track', 'crew-discord', { player: '7', sets: 'off', stream: 'off' }, subcommand);
     assert.match(reply.content, /Only tracked players can be picked here/, subcommand);
   }
   assert.equal(state.links['me-discord'].streamAlerts, undefined);
@@ -372,7 +372,7 @@ test('/scout works for someone linked, as long as start.gg still has their disco
   assert.match(replies.at(-1), /needs to know who you are.*\/link/);
 });
 
-test('/scout says the same thing as /track add when start.gg has nobody for the profile', async () => {
+test('/scout says the same thing as /player-track add when start.gg has nobody for the profile', async () => {
   state.players = { 1: { ...crew, discordId: 'crew-discord' } };
   state.links = {};
   mockApi(({ query }) => (query.includes('user(id:')
@@ -436,52 +436,52 @@ test('/link with the profile left out finds your start.gg by the Discord connect
   state.accounts = {};
 });
 
-// opt-out off: /track posts is off for now, every tracked player's sets and streams post
-// test('/track posts for someone from /link says they aren\'t tracked instead of pretending', async () => {
+// opt-out off: /player-track posts is off for now, every tracked player's sets and streams post
+// test('/player-track posts for someone from /link says they aren\'t tracked instead of pretending', async () => {
 //   state.players = { 1: crew };
 //   state.links = { 'me-discord': me };
-//   const reply = await run('track', 'me-discord', { sets: 'off', stream: 'off' }, 'posts');
+//   const reply = await run('player-track', 'me-discord', { sets: 'off', stream: 'off' }, 'posts');
 //   assert.ok(reply.flags);
-//   assert.equal(reply.content, 'You aren\'t tracked. `/track add` tracks you.');
+//   assert.equal(reply.content, 'You aren\'t tracked. `/player-track add` tracks you.');
 //   assert.equal(state.links['me-discord'].streamAlerts, undefined);
 //   assert.equal(state.links['me-discord'].setResults, undefined);
 // });
 
-// opt-out off: /track posts is off for now
-// test('/track posts changes one or both switches, and with none says where they\'re at', async () => {
+// opt-out off: /player-track posts is off for now
+// test('/player-track posts changes one or both switches, and with none says where they\'re at', async () => {
 //   state.players = { 1: { ...crew, setResults: false, streamAlerts: false }, 2: { userId: 2, playerId: 20, tag: 'Old', slug: 'user/old' } };
 //   state.links = {};
 //   // anyone can look
-//   const shown = await run('track', 'someone', { player: '1' }, 'posts');
+//   const shown = await run('player-track', 'someone', { player: '1' }, 'posts');
 //   assert.ok(shown.flags);
 //   assert.equal(shown.content, 'Crew: set results off, stream alerts off.\n-# These only cover tournaments nobody tracks. A tracked tournament posts every set and stream alert whoever plays, following `/t-o tournament posts`');
 //   // saved before either started off, so both count as on
-//   assert.equal((await run('track', 'someone', { player: 'all' }, 'posts')).content, 'Set results are on for 1 and stream alerts for 1 of the 2 tracked players.\n-# These only cover tournaments nobody tracks. A tracked tournament posts every set and stream alert whoever plays, following `/t-o tournament posts`');
+//   assert.equal((await run('player-track', 'someone', { player: 'all' }, 'posts')).content, 'Set results are on for 1 and stream alerts for 1 of the 2 tracked players.\n-# These only cover tournaments nobody tracks. A tracked tournament posts every set and stream alert whoever plays, following `/t-o tournament posts`');
 //
-//   assert.equal((await run('track', 'to-discord', { player: '1', sets: 'on', stream: 'on' }, 'posts')).content, 'Set results and stream alerts on for Crew.');
+//   assert.equal((await run('player-track', 'to-discord', { player: '1', sets: 'on', stream: 'on' }, 'posts')).content, 'Set results and stream alerts on for Crew.');
 //   assert.ok(state.players[1].setResultsOnAt > 0);
 //   assert.equal(state.players[1].streamAlerts, true);
-//   assert.equal((await run('track', 'to-discord', { player: '1', sets: 'off', stream: 'on' }, 'posts')).content, 'Set results off and stream alerts on for Crew.');
+//   assert.equal((await run('player-track', 'to-discord', { player: '1', sets: 'off', stream: 'on' }, 'posts')).content, 'Set results off and stream alerts on for Crew.');
 //   // stream alerts save no on time: they're about sets live right now
 //   assert.equal(state.players[1].streamAlertsOnAt, undefined);
-//   assert.equal((await run('track', 'to-discord', { player: 'all', stream: 'off' }, 'posts')).content, 'Stream alerts off for everyone.');
+//   assert.equal((await run('player-track', 'to-discord', { player: 'all', stream: 'off' }, 'posts')).content, 'Stream alerts off for everyone.');
 //   assert.ok(Object.values(state.players).every((player) => player.streamAlerts === false));
 // });
 
-// opt-out off: /track posts is off for now
-// test('/track posts lets anyone change their own and only TOs change someone else\'s or everyone\'s', async () => {
+// opt-out off: /player-track posts is off for now
+// test('/player-track posts lets anyone change their own and only TOs change someone else\'s or everyone\'s', async () => {
 //   state.players = { 1: { ...crew, discordId: 'crew-discord', setResults: false }, 2: { userId: 2, playerId: 20, tag: 'Old', slug: 'user/old', setResults: false } };
 //   state.links = { 'me-discord': { ...me, userId: 2 } };
 //   // someone else's, by someone who isn't a TO, changes nothing
-//   const refused = await run('track', 'someone', { player: '1', sets: 'on' }, 'posts');
+//   const refused = await run('player-track', 'someone', { player: '1', sets: 'on' }, 'posts');
 //   assert.ok(refused.flags);
 //   assert.equal(refused.content, 'Only TOs can change someone else\'s posts. Leave out `player` to change yours.');
-//   assert.equal((await run('track', 'someone', { player: 'all', sets: 'on' }, 'posts')).content, 'Only TOs can change everyone\'s posts.');
+//   assert.equal((await run('player-track', 'someone', { player: 'all', sets: 'on' }, 'posts')).content, 'Only TOs can change everyone\'s posts.');
 //   assert.equal(state.players[1].setResults, false);
 //
 //   // their own, left out or picked, by the discord on their start.gg or their /link
-//   assert.equal((await run('track', 'crew-discord', { sets: 'on' }, 'posts')).content, 'Set results on for Crew.');
-//   assert.equal((await run('track', 'me-discord', { player: '2', sets: 'on' }, 'posts')).content, 'Set results on for Old.');
+//   assert.equal((await run('player-track', 'crew-discord', { sets: 'on' }, 'posts')).content, 'Set results on for Crew.');
+//   assert.equal((await run('player-track', 'me-discord', { player: '2', sets: 'on' }, 'posts')).content, 'Set results on for Old.');
 //   assert.equal(state.players[2].setResults, true);
 // });
 
@@ -690,13 +690,13 @@ test('/get-roles lets TOs pick a tracked player without a member mention', async
   assert.equal((await run('get-roles', 'to-discord', { player: '1', user: { id: 'crew-discord' } })).content, 'Pick either `user` or `player`, not both.');
 });
 
-test('/track add says their placements, set results and stream alerts post here', async () => {
+test('/player-track add says their placements, set results and stream alerts post here', async () => {
   state.players = {};
   state.links = {};
   state.tournaments = {};
   // the second answer is for the tournament check it kicks off
   mockApi(({ query }) => (query.includes('user(slug:') ? { user: { id: 8, slug: 'user/new', player: { id: 80, gamerTag: 'New' } } } : {}));
-  const reply = await run('track', 'to-discord', { profile: 'start.gg/user/new' }, 'add');
+  const reply = await run('player-track', 'to-discord', { profile: 'start.gg/user/new' }, 'add');
   assert.match(reply.embeds[0].data.description, /^Now tracking \[New\].*\. Their placements, set results and stream alerts post here\.$/);
   assert.equal(state.players[8].setResults, false);
   assert.equal(state.players[8].streamAlerts, false);
@@ -704,7 +704,7 @@ test('/track add says their placements, set results and stream alerts post here'
   await settle();
 });
 
-test('/track add and remove let anyone track or untrack themselves, and only TOs someone else', async () => {
+test('/player-track add and remove let anyone track or untrack themselves, and only TOs someone else', async () => {
   state.players = {};
   state.links = {};
   state.tournaments = {};
@@ -718,27 +718,27 @@ test('/track add and remove let anyone track or untrack themselves, and only TOs
   });
 
   // someone else's start.gg isn't theirs to track
-  const refused = await run('track', 'someone', { profile: 'start.gg/user/new' }, 'add');
+  const refused = await run('player-track', 'someone', { profile: 'start.gg/user/new' }, 'add');
   assert.equal(refused.content, 'Only TOs can track someone else. New\'s start.gg has a different Discord connected.');
   assert.ok(refused.flags);
   assert.equal(state.players[8], undefined);
 
   // left out, it finds theirs by the discord connected on start.gg
-  const added = await run('track', 'new-discord', {}, 'add');
+  const added = await run('player-track', 'new-discord', {}, 'add');
   assert.match(added.embeds[0].data.description, /^Now tracking \[New\]/);
   assert.equal(state.players[8].discordId, 'new-discord');
   await settle();
 
   // untracking: someone else can't, they can, left out or by name
-  const blocked = await run('track', 'someone', { player: '8' }, 'remove');
+  const blocked = await run('player-track', 'someone', { player: '8' }, 'remove');
   assert.equal(blocked.content, 'Only TOs can untrack someone else. Leave out `player` to untrack yourself.');
-  assert.match((await run('track', 'new-discord', {}, 'remove')).content, /^Stop tracking New\?/);
-  assert.match((await run('track', 'to-discord', { player: '8' }, 'remove')).content, /^Stop tracking New\?/);
-  assert.equal((await run('track', 'someone', {}, 'remove')).content, 'You aren\'t tracked. `/track add` tracks you.');
+  assert.match((await run('player-track', 'new-discord', {}, 'remove')).content, /^Stop tracking New\?/);
+  assert.match((await run('player-track', 'to-discord', { player: '8' }, 'remove')).content, /^Stop tracking New\?/);
+  assert.equal((await run('player-track', 'someone', {}, 'remove')).content, 'You aren\'t tracked. `/player-track add` tracks you.');
   state.accounts = {};
 });
 
-test('/track add user: picks a server member, found by the Discord on their start.gg, and someone else takes a TO', async () => {
+test('/player-track add user: picks a server member, found by the Discord on their start.gg, and someone else takes a TO', async () => {
   state.players = {};
   state.links = {};
   state.tournaments = {};
@@ -751,30 +751,30 @@ test('/track add user: picks a server member, found by the Discord on their star
   });
   const pick = (id, displayName = 'New') => ({ user: { id }, member: { displayName } });
 
-  const refused = await run('track', 'someone', pick('new-discord'), 'add');
+  const refused = await run('player-track', 'someone', pick('new-discord'), 'add');
   assert.equal(refused.content, 'Only TOs can track someone else. Leave out `user` to track yourself.');
   assert.ok(refused.flags);
   assert.equal(state.players[8], undefined);
 
-  const added = await run('track', 'to-discord', pick('new-discord'), 'add');
+  const added = await run('player-track', 'to-discord', pick('new-discord'), 'add');
   assert.match(added.embeds[0].data.description, /^Now tracking \[New\]/);
   assert.equal(state.players[8].discordId, 'new-discord');
   await settle();
 
   // picking yourself needs no TO, the same as leaving it out
   delete state.players[8];
-  const self = await run('track', 'new-discord', pick('new-discord'), 'add');
+  const self = await run('player-track', 'new-discord', pick('new-discord'), 'add');
   assert.match(self.embeds[0].data.description, /^Now tracking \[New\]/);
   await settle();
 
   // the name, never a mention, says why there's nothing to track yet
-  const unknown = await run('track', 'to-discord', pick('stranger-discord', 'Stranger'), 'add');
+  const unknown = await run('player-track', 'to-discord', pick('stranger-discord', 'Stranger'), 'add');
   assert.equal(unknown.content, 'Couldn\'t find a start.gg with Stranger\'s Discord connected. Ask them to run `/link` once, or add them with `profile:` and their start.gg link.');
   assert.deepEqual(unknown.allowedMentions, { parse: [] });
 
-  assert.equal((await run('track', 'to-discord', { user: { id: 'helper', bot: true }, member: {} }, 'add')).content, 'Bots don\'t have start.gg accounts.');
-  assert.equal((await run('track', 'to-discord', { ...pick('new-discord'), profile: 'start.gg/user/new' }, 'add')).content, 'Pick either `user` or `profile`, not both.');
-  assert.equal((await run('track', 'to-discord', { user: { id: 'gone' } }, 'add')).content, 'Pick someone in this server.');
+  assert.equal((await run('player-track', 'to-discord', { user: { id: 'helper', bot: true }, member: {} }, 'add')).content, 'Bots don\'t have start.gg accounts.');
+  assert.equal((await run('player-track', 'to-discord', { ...pick('new-discord'), profile: 'start.gg/user/new' }, 'add')).content, 'Pick either `user` or `profile`, not both.');
+  assert.equal((await run('player-track', 'to-discord', { user: { id: 'gone' } }, 'add')).content, 'Pick someone in this server.');
   state.accounts = {};
 });
 
@@ -794,7 +794,7 @@ test('/track add user: picks a server member, found by the Discord on their star
 //   assert.ok(asked.includes('p10'));
 // });
 
-test('/track list names each tracked player, then lists tracked tournaments with how they got tracked', () => {
+test('/player-track list names each tracked player, then lists tracked tournaments with how they got tracked', () => {
   const now = Math.floor(Date.now() / 1000);
   const [list, tournaments] = embeds.trackedList({
     1: { ...crew, setResults: false, streamAlerts: false },
@@ -899,20 +899,20 @@ test('autocomplete explains an empty list instead of showing nothing', async () 
   // a stat command looks up anyone by a pasted start.gg link, so what's typed is offered as one
   assert.deepEqual(await choicesFor('start.gg/user/abc123'), [{ name: 'Look up start.gg/user/abc123 on start.gg', value: 'start.gg/user/abc123' }]);
   assert.deepEqual(await choicesFor(''), [{ name: 'Nobody is tracked yet. Paste a start.gg profile link to look anyone up', value: 'nobody' }]);
-  assert.deepEqual(await choicesFor('Leo', 'profile'), [{ name: 'Nobody is tracked yet, /track add someone first', value: 'Leo' }]);
+  assert.deepEqual(await choicesFor('Leo', 'profile'), [{ name: 'Nobody is tracked yet, /player-track add someone first', value: 'Leo' }]);
   state.players = { 1: crew };
   // a name can't be a profile, so it isn't offered as a lookup
   assert.deepEqual(await choicesFor('Leo', 'h2h'), [{ name: 'Nobody tracked or linked matches "Leo". Paste their start.gg profile link', value: 'Leo' }]);
   assert.deepEqual(await choicesFor('f64a83c8', 'h2h'), [{ name: 'Look up f64a83c8 on start.gg', value: 'f64a83c8' }]);
-  assert.deepEqual(await choicesFor('Leo', 'profile'), [{ name: 'Nobody tracked or linked matches "Leo", /track add them first', value: 'Leo' }]);
+  assert.deepEqual(await choicesFor('Leo', 'profile'), [{ name: 'Nobody tracked or linked matches "Leo", /player-track add them first', value: 'Leo' }]);
   assert.deepEqual(await choicesFor('cr'), [{ name: 'Crew', value: '1' }]);
 
   // linked people come after the tracked ones, marked, and only where they can be picked
   state.links = { 'me-discord': { ...me, tag: 'Crewmate' } };
   assert.deepEqual(await choicesFor('cr'), [{ name: 'Crew', value: '1' }, { name: 'Crewmate (linked)', value: '7' }]);
-  assert.deepEqual(await choicesFor('cr', 'track', 'posts'), [{ name: 'Crew', value: '1' }]);
-  assert.deepEqual(await choicesFor('cr', 'track', 'remove'), [{ name: 'Crew', value: '1' }]);
-  assert.deepEqual(await choicesFor('mate', 'track', 'posts'), [{ name: 'Nobody tracked matches "mate"', value: 'mate' }]);
+  assert.deepEqual(await choicesFor('cr', 'player-track', 'posts'), [{ name: 'Crew', value: '1' }]);
+  assert.deepEqual(await choicesFor('cr', 'player-track', 'remove'), [{ name: 'Crew', value: '1' }]);
+  assert.deepEqual(await choicesFor('mate', 'player-track', 'posts'), [{ name: 'Nobody tracked matches "mate"', value: 'mate' }]);
 });
 
 // a won, b lost. seeds and rounds vary so every verbose line has something to show

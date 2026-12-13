@@ -283,7 +283,7 @@ export function linked(player, previous) {
     t('**Player list:** you\'re in it, marked linked, so anyone can pick you in those lookups'),
     t('**`/profile`** finds your start.gg from your Discord'),
     '',
-    t('**Not tracked:** nothing about you gets posted and you\'re not in `/track list`. That\'s what `/track add` is for.'),
+    t('**Not tracked:** nothing about you gets posted and you\'re not in `/player-track list`. That\'s what `/player-track add` is for.'),
   ];
   if (previous) lines.push(t`-# Replaced your link to ${escapeMarkdown(previous.tag)}`);
   lines.push(t('-# `/unlink` to undo'));
@@ -311,7 +311,7 @@ export function profile(account, member) {
 
 export function added(player) {
   const embed = baseEmbed(colors.brand)
-    // opt-out off: .setDescription(t`Now tracking ${playerLink(player)}. Their placements post here.\n-# Set results and stream alerts start off. \`/track posts\` turns them on`);
+    // opt-out off: .setDescription(t`Now tracking ${playerLink(player)}. Their placements post here.\n-# Set results and stream alerts start off. \`/player-track posts\` turns them on`);
     .setDescription(t`Now tracking ${playerLink(player)}. Their placements, set results and stream alerts post here.`);
   if (player.image) embed.setThumbnail(player.image);
   return embed;

@@ -88,7 +88,7 @@ const FEATURES = [
 // which the test fails on
 const AREAS = [
   ['Setup', ['t-o auto-posts', 't-o schedule', 't-o channels', 't-o feature-select', 't-o role', 't-o cleanup', 'sama-status', 'help', 'data', 'socials', 't-o socials']],
-  ['Players', ['track', 't-o list', 'link', 'unlink', 'get-roles']],
+  ['Players', ['player-track', 't-o saved-list', 'link', 'unlink', 'get-roles']],
   ['Tournaments', ['t-o tournament', 'upcoming', 'bracket', 'stream_link', 'who-registered', 'registration-warn']],
   ['Stats', ['profile', 'stats', 'recent', 'run', 'progress', 'h2h', 'predict', 'scout', 'doubles', 'characters']],
   ['Slippi', ['slippi']],
@@ -146,6 +146,7 @@ function readSnapshot() {
     nextPosts: state.nextPosts,
     resultPosts: state.resultPosts,
     callPosts: state.callPosts,
+    askHistory: state.askHistory.filter((entry) => entry?.kind === 'ask-me' || entry?.kind === 'mention'),
     deploy: state.deploy,
   });
 }
@@ -466,7 +467,9 @@ const SCRIPT_HASH = crypto.createHash('sha256').update(PAGE_SCRIPT).digest('base
 // masterScript from master-page.js, put in with toString so the test runs the same code
 export const MASTER_PAGE = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sama-tracker control panel</title><meta name="robots" content="noindex,nofollow">
+<title>SamaTracker control panel</title>
+<link rel="icon" type="image/png" href="https://static.clubs.nfl.com/image/upload/c_fill,g_face,w_64,h_64/f_png/bills/rupi1nytycprinqanj2l.png">
+<meta name="robots" content="noindex,nofollow">
 <style>
 :root{color-scheme:light dark;--bg:#f5f6f8;--panel:#fff;--side:#eceff4;--line:#dadfe6;--text:#16181d;--mute:#5a6170;--accent:#00338d;--accent-ink:#fff;--accent-soft:#e5ebf6;--on:#0b6634;--on-bg:#dff1e6;--off:#5a6170;--off-bg:#e8eaee;--bad:#b3261e;--warn:#7a4f00;--warn-bg:#fbf0d6;--head:57px}
 @media (prefers-color-scheme:dark){:root{--bg:#0f1115;--panel:#161920;--side:#12151b;--line:#2a2f39;--text:#e8eaef;--mute:#a0a8b6;--accent:#86a8f0;--accent-ink:#0b1020;--accent-soft:#1b2643;--on:#74d9a0;--on-bg:#15301f;--off:#aab1bd;--off-bg:#252a34;--bad:#ff8a80;--warn:#f2c661;--warn-bg:#33290f}}
@@ -504,10 +507,8 @@ h2{font-size:20px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
 section{border-top:1px solid var(--line);padding-top:22px;margin-top:30px}
 .about,.lead{margin:0 0 12px;max-width:70ch}
 .lead{font-size:16px}
-.about,.hint{color:var(--mute)}
-.hint{margin:0 0 12px;font-size:14px}
-.note{margin:0 0 16px;padding:10px 12px;border:1px solid var(--line);background:var(--accent-soft);border-radius:2px;max-width:70ch}
-.note.posts{background:var(--warn-bg);border-color:var(--warn)}
+.about{color:var(--mute)}
+.posts{color:var(--warn);font-weight:600}
 dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;margin:12px 0}
 dt{color:var(--mute)}dd{margin:0}dd small,td small{display:block;color:var(--mute);font-size:13px}
 .warn{color:var(--warn);font-weight:600}
@@ -537,6 +538,9 @@ button:disabled{opacity:.5;cursor:default}
 .flip span::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--panel);border:1px solid var(--line);transition:left .15s}
 .flip input:checked + span{background:var(--on);border-color:var(--on)}
 .flip input:checked + span::after{left:20px}
+.flip input:disabled + span{opacity:.55}
+.switch small:empty{display:none}
+.switch small{color:var(--bad);max-width:32ch}
 .flip input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.flip span,.flip span::after{transition:none}}
 .mute{color:var(--mute)}
@@ -551,7 +555,7 @@ small.tiny{color:var(--mute)}
 @media (pointer:coarse){input,select{font-size:16px}button,a.button,input,select{min-height:44px}#nav .item{padding:10px}}
 .menu{display:none}
 @media (max-width:800px){.menu{display:inline-block}#nav{display:none;max-height:none}#layout.menu-open #nav{display:block}}
-@media (max-width:640px){.brand span,.server span{display:none}.bar{gap:8px;padding:8px 14px}td:empty{display:none}td:first-child{font-weight:600}td:first-child::before{display:none!important}dl{grid-template-columns:minmax(0,1fr);gap:2px 0}dt{margin-top:10px}
+@media (max-width:640px){.brand span{display:none}.server{order:1;width:100%}#guild{flex:1;min-width:0}.bar{gap:8px;padding:8px 14px}td:empty{display:none}td:first-child{font-weight:600}td:first-child::before{display:none!important}dl{grid-template-columns:minmax(0,1fr);gap:2px 0}dt{margin-top:10px}
 .scroll{overflow:visible}table,tbody,tr,td{display:block;width:100%}tr.head{display:none}tr{border-bottom:1px solid var(--line);padding:10px 0}
 td{border:0;padding:3px 0}td[data-label]::before{content:attr(data-label);display:block;font-size:12px;font-weight:600;color:var(--mute)}#view{padding:16px 14px 32px}#answers{padding:16px 14px 32px}}
 </style>
@@ -559,15 +563,12 @@ td{border:0;padding:3px 0}td[data-label]::before{content:attr(data-label);displa
 <header><div class="bar"><button id="menu" class="menu" aria-expanded="false" aria-controls="nav" hidden>Commands</button><div class="brand">Sama-tracker <span>control panel</span></div>
 <label id="server" class="server" hidden><span>Server</span> <select id="guild" aria-label="Server"></select></label>
 <div id="signin" class="signin"><input id="pw" type="password" autocomplete="current-password" placeholder="Master password" aria-label="Master password"><button id="load" class="primary">Open</button></div>
-<button id="lock" hidden>Lock</button></div></header>
+<button id="lock" hidden>Log out</button></div></header>
 <p id="msg" role="status" aria-live="polite"></p>
-<div id="intro" class="intro"><h1>Run the Discord bot from here</h1>
-<p>Every slash command the bot has is on this page, and each one works the way it does in Discord. You're the bot's owner here, so the TO-only commands work too.</p>
-<p>What a command changes, like who's tracked or a setting, changes for real. Its answer shows on this page instead of in Discord, except for the few commands that are posts, like a registration warning. Those go in the bot channel.</p>
-<p>If the bot is in more than one server, you pick which one at the top, and each keeps its own settings and lists.</p>
-<p>Type the master password at the top to start. It's the <code>MASTER_KEY</code> set on Railway.</p></div>
+<div id="intro" class="intro"><h1>Manage SamaTracker</h1>
+<p>Enter the master password to run commands as the bot owner. Changes apply to the selected Discord server.</p></div>
 <div id="layout" hidden><nav id="nav" aria-label="Commands"></nav><main id="view"></main>
-<aside id="answers" aria-label="Answers"><h2>Answers</h2><p class="hint">What the bot said back, newest at the top. Its buttons work the way they do in Discord.</p><div id="out"></div></aside></div>
+<aside id="answers" aria-label="Answers"><h2>Answers</h2><div id="out"></div></aside></div>
 <datalist id="people"></datalist>
 <script>${PAGE_SCRIPT}</script></body></html>`;
 

@@ -143,7 +143,7 @@ test('a twitch name with spaces and parens still links instead of breaking', asy
   assert.ok(!watch.value.includes('](https://twitch.tv/my stream'));
 });
 
-test('/track remove escapes the tag in the question and the answer', async () => {
+test('/player-track remove escapes the tag in the question and the answer', async () => {
   state.players = { 9: { userId: 9, playerId: 90, tag: '@everyone *boss*', slug: 'user/evil', lastCheck: now } };
   const calls = [];
   await players.trackRemove({
@@ -220,7 +220,7 @@ test('bad command input answers instead of throwing', async () => {
     const calls = [];
     return {
       calls,
-      commandName: 'track',
+      commandName: 'player-track',
       user: { id: 'runner' },
       memberPermissions: { has: () => true },
       options: {

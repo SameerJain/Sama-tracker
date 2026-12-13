@@ -99,14 +99,14 @@ export default {
   '**Player list:** you\'re in it, marked linked, so anyone can pick you in those lookups':
     '**Lista de jugadores:** estás en ella, marcado como vinculado, así que cualquiera puede elegirte en esas búsquedas',
   '**`/profile`** finds your start.gg from your Discord': '**`/profile`** encuentra tu start.gg desde tu Discord',
-  '**Not tracked:** nothing about you gets posted and you\'re not in `/track list`. That\'s what `/track add` is for.':
-    '**Sin seguimiento:** no se publica nada sobre ti y no apareces en `/track list`. Para eso está `/track add`.',
+  '**Not tracked:** nothing about you gets posted and you\'re not in `/player-track list`. That\'s what `/player-track add` is for.':
+    '**Sin seguimiento:** no se publica nada sobre ti y no apareces en `/player-track list`. Para eso está `/player-track add`.',
   '-# Replaced your link to {0}': '-# Reemplaza tu vínculo con {0}',
   '-# `/unlink` to undo': '-# `/unlink` para deshacerlo',
   'Linked to {0}': 'Vinculado a {0}',
   '-# Discord connected on start.gg': '-# Discord conectado en start.gg',
-  'Now tracking {0}. Their placements post here.\n-# Set results and stream alerts start off. `/track posts` turns them on':
-    'Ahora sigo a {0}. Sus posiciones se publican aquí.\n-# Los resultados de sets y los avisos de stream empiezan apagados. `/track posts` los activa',
+  'Now tracking {0}. Their placements post here.\n-# Set results and stream alerts start off. `/player-track posts` turns them on':
+    'Ahora sigo a {0}. Sus posiciones se publican aquí.\n-# Los resultados de sets y los avisos de stream empiezan apagados. `/player-track posts` los activa',
 
   // stats.js
   'No Melee sets or events on start.gg yet matching those filters.': 'Todavía no hay sets ni eventos de Melee en start.gg con esos filtros.',
@@ -198,9 +198,9 @@ export default {
 
   // system.js
   'Tracking {0}': 'Jugadores seguidos · {0}',
-  'Nobody yet. `/track add` with your start.gg profile link tracks you.': 'Nadie todavía. `/track add` con tu enlace de perfil de start.gg te agrega.',
-  '-# Their placements get posted here, plus their sets and streams once `/track posts` turns them on. Anyone can track or untrack themselves, and TOs can do it for anyone. Players with no reported sets in 6 months come off the list on their own, and `/t-o cleanup` untracks anyone whose start.gg Discord isn\'t in this server. `/link` your own start.gg instead to use the lookups without being posted':
-    '-# Sus posiciones se publican aquí, y también sus sets y streams cuando `/track posts` los activa. Cualquiera puede agregarse o quitarse a sí mismo, y los TOs pueden hacerlo con cualquiera. Quien pase 6 meses sin sets reportados sale de la lista solo, y `/t-o cleanup` quita a quien no tenga su Discord de start.gg en este servidor. Para usar las búsquedas sin que se publique nada, vincula tu start.gg con `/link`',
+  'Nobody yet. `/player-track add` with your start.gg profile link tracks you.': 'Nadie todavía. `/player-track add` con tu enlace de perfil de start.gg te agrega.',
+  '-# Their placements get posted here, plus their sets and streams once `/player-track posts` turns them on. Anyone can track or untrack themselves, and TOs can do it for anyone. Players with no reported sets in 6 months come off the list on their own, and `/t-o cleanup` untracks anyone whose start.gg Discord isn\'t in this server. `/link` your own start.gg instead to use the lookups without being posted':
+    '-# Sus posiciones se publican aquí, y también sus sets y streams cuando `/player-track posts` los activa. Cualquiera puede agregarse o quitarse a sí mismo, y los TOs pueden hacerlo con cualquiera. Quien pase 6 meses sin sets reportados sale de la lista solo, y `/t-o cleanup` quita a quien no tenga su Discord de start.gg en este servidor. Para usar las búsquedas sin que se publique nada, vincula tu start.gg con `/link`',
   '-# {0} linked, for lookups only': '-# {0}, solo para búsquedas',
   'sets off': 'sets desactivados',
   'top 8s off': 'top 8 desactivados',
@@ -514,7 +514,7 @@ export default {
   'the game': 'el partido',
   '**{0}:** BUF {1} · {2}': '**{0}:** BUF {1} · {2}',
   'Now tracking {0}. Their placements, set results and stream alerts post here.': 'Ahora sigo a {0}. Sus posiciones, resultados de sets y avisos de stream se publican aquí.',
-  '-# Their placements, sets and streams get posted here, at any tournament. Tracking needs a start.gg profile link: `/track add` with yours, or `/link` it so commands know who you are. Anyone can track or untrack themselves, and TOs can do it for anyone. Players with no reported sets in 6 months come off the list on their own, and `/t-o cleanup` untracks anyone whose start.gg Discord isn\'t in this server. `/link` your own start.gg instead to use the lookups without being posted': '-# Sus posiciones, sets y streams se publican aquí, en cualquier torneo. Para seguirte hace falta tu enlace de perfil de start.gg: `/track add` con el tuyo, o `/link` para que los comandos sepan quién eres. Cualquiera puede seguirse o dejar de seguirse, y los TOs pueden hacerlo por cualquiera. Los jugadores sin sets reportados en 6 meses salen de la lista solos, y `/t-o cleanup` deja de seguir a quien no tenga su Discord de start.gg en este servidor. Usa `/link` con tu start.gg para usar las consultas sin que se publique nada sobre ti',
+  '-# Their placements, sets and streams get posted here, at any tournament. Tracking needs a start.gg profile link: `/player-track add` with yours, or `/link` it so commands know who you are. Anyone can track or untrack themselves, and TOs can do it for anyone. Players with no reported sets in 6 months come off the list on their own, and `/t-o cleanup` untracks anyone whose start.gg Discord isn\'t in this server. `/link` your own start.gg instead to use the lookups without being posted': '-# Sus posiciones, sets y streams se publican aquí, en cualquier torneo. Para seguirte hace falta tu enlace de perfil de start.gg: `/player-track add` con el tuyo, o `/link` para que los comandos sepan quién eres. Cualquiera puede seguirse o dejar de seguirse, y los TOs pueden hacerlo por cualquiera. Los jugadores sin sets reportados en 6 meses salen de la lista solos, y `/t-o cleanup` deja de seguir a quien no tenga su Discord de start.gg en este servidor. Usa `/link` con tu start.gg para usar las consultas sin que se publique nada sobre ti',
   'tracked on its own, its name has {0}': 'seguido solo, su nombre tiene {0}',
   'tracked on its own, {0} registered': 'seguido solo, {0} inscritos',
   '-# Every set from these posts, whoever plays, along with whatever else `/t-o auto-posts` has on': '-# Cada set de estos torneos se publica, juegue quien juegue, junto con lo demás que tenga activado `/t-o auto-posts`',

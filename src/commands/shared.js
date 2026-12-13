@@ -404,15 +404,15 @@ function readTracked(interaction) {
 }
 
 function replyNotTracked(interaction) {
-  if (interaction.options.getString('player') === null) return replyEphemeral(interaction, t('You aren\'t tracked. `/track add` tracks you.'));
+  if (interaction.options.getString('player') === null) return replyEphemeral(interaction, t('You aren\'t tracked. `/player-track add` tracks you.'));
   return replyNoPlayer(interaction, 'player', { trackedOnly: true });
 }
 
 // left out with no start.gg linked, or someone picked who isn't on the list
 function replyNoPlayer(interaction, name = 'player', { trackedOnly = false } = {}) {
   const typed = interaction.options.getString(name);
-  let content = t('Only tracked or linked players can be picked. `/track add` them, or they can `/link` their own start.gg.');
-  if (trackedOnly) content = t('Only tracked players can be picked here. `/track list` shows who\'s tracked.');
+  let content = t('Only tracked or linked players can be picked. `/player-track add` them, or they can `/link` their own start.gg.');
+  if (trackedOnly) content = t('Only tracked players can be picked here. `/player-track list` shows who\'s tracked.');
   if (typed === null) content = t('Pick a player, or `/link` your start.gg so leaving it out looks you up.');
   const near = didYouMean(Object.values(trackedOnly ? state.players : pickable()), typed);
   if (near) {
@@ -493,7 +493,7 @@ async function statPlayer(interaction, name = 'player', { ephemeral = false } = 
     if (!interaction.deferred) await defer();
     const account = await findAccount(user.id);
     const player = account && await startgg.getPlayer(account.slug);
-    if (!player) await replyEphemeralAfterDefer(interaction, t('No start.gg found for that member. Use `/track add` with their profile link, or ask them to `/link` it first.'));
+    if (!player) await replyEphemeralAfterDefer(interaction, t('No start.gg found for that member. Use `/player-track add` with their profile link, or ask them to `/link` it first.'));
     return player;
   }
   const picked = readPlayer(interaction, name);

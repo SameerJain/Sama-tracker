@@ -215,15 +215,15 @@ export async function sendPinging(postChannel, stillOn, ids, text, embed, compon
   return first;
 }
 
-// /track posts turns a player's automatic set results on. players saved before they started off have no field
+// /player-track posts turns a player's automatic set results on. players saved before they started off have no field
 // opt-out off: every tracked player's set results post for now, wherever they play. the commented line is the
-// /track posts switch, which comes back with it in definitions.js, index.js and commands/settings.js
+// /player-track posts switch, which comes back with it in definitions.js, index.js and commands/settings.js
 export function resultsOn(player) {
   return Boolean(player);
   // opt-out off: return Boolean(player) && player.setResults !== false;
 }
 
-// /track posts turns a player's stream alerts on. players saved before they started off have no field
+// /player-track posts turns a player's stream alerts on. players saved before they started off have no field
 // opt-out off: the same for stream alerts
 export function alertsOn(player) {
   return Boolean(player);

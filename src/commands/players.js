@@ -36,7 +36,7 @@ async function trackAdd(interaction) {
   let player;
   if (input) player = await findPlayer(interaction, input);
   else if (picked && picked.id !== interaction.user.id) player = await memberAccount(interaction, picked);
-  else player = await ownAccount(interaction, '/track add');
+  else player = await ownAccount(interaction, '/player-track add');
   if (!player) return;
   if (!to && player.discordId !== interaction.user.id) {
     const tag = escapeMarkdown(player.tag);
@@ -65,7 +65,7 @@ function trackRemove(interaction) {
 }
 
 confirmable('untrack', {
-  command: '/track remove',
+  command: '/player-track remove',
   run: (userId) => {
     const player = state.players[userId];
     if (!player) return { content: t('They aren\'t tracked anymore.') };
@@ -80,7 +80,7 @@ confirmable('untrack', {
     save();
     return t`Tracking ${escapeMarkdown(player.tag)} again, with the same settings as before.`;
   },
-  tooLate: () => t('Too late to undo. `/track add` them again, with set results and stream alerts starting off.'),
+  tooLate: () => t('Too late to undo. Use `/player-track add` to track them again.'),
 });
 
 // who /t-o cleanup asked about, by the id its buttons carry, until someone presses one. a restart in between
@@ -143,7 +143,7 @@ confirmable('cleanup', {
     save();
     return t`Tracking ${count(back.length, 'player')} again, with the same settings as before.`;
   },
-  tooLate: () => t('Too late to undo. `/track add` anyone you want back.'),
+  tooLate: () => t('Too late to undo. `/player-track add` anyone you want back.'),
 });
 
 // only lets commands default to them, they don't get tracked.
@@ -180,7 +180,7 @@ async function link(interaction) {
   return interaction.editReply({ content: null, embeds: embeds.withImage([embeds.linked(player, previous)]), allowedMentions: { parse: [] } });
 }
 
-// /link or /track add with the profile left out, so nobody has to copy a link over. start.gg can't be searched
+// /link or /player-track add with the profile left out, so nobody has to copy a link over. start.gg can't be searched
 // by discord, so it's the same search /profile does: accounts the bot has already seen. null and a reply if none
 async function ownAccount(interaction, command) {
   const account = await findAccount(interaction.user.id);
@@ -191,7 +191,7 @@ async function ownAccount(interaction, command) {
   return player;
 }
 
-// a member a TO picked in /track add user:, found the same way: by their discord among the accounts the bot has
+// a member a TO picked in /player-track add user:, found the same way: by their discord among the accounts the bot has
 // seen. their name, not a mention, says why there's nothing yet, so nobody gets pinged
 async function memberAccount(interaction, user) {
   const account = await findAccount(user.id);
@@ -265,11 +265,11 @@ async function profile(interaction) {
     return interaction.editReply({ content: null, embeds: embeds.withImage([card]), allowedMentions: { parse: [] } });
   }
   if (user.id === interaction.user.id) {
-    return interaction.editReply(t('Couldn\'t find a start.gg with your Discord connected. Connect Discord on start.gg, then run `/track add` or `/link` with your profile link first.'));
+    return interaction.editReply(t('Couldn\'t find a start.gg with your Discord connected. Connect Discord on start.gg, then run `/player-track add` or `/link` with your profile link first.'));
   }
   // their name and not a mention, so nobody gets pinged. a name can spell out a role mention, so mentions are off too
   return interaction.editReply({
-    content: t`Couldn't find a start.gg with ${escapeMarkdown(member.displayName)}'s Discord connected.\n-# Use \`/track add\` with their start.gg profile link first (TOs can add someone else), or ask them to \`/link\` it. Connect Discord on start.gg so \`user:\` can find them`,
+    content: t`Couldn't find a start.gg with ${escapeMarkdown(member.displayName)}'s Discord connected.\n-# Use \`/player-track add\` with their start.gg profile link first (TOs can add someone else), or ask them to \`/link\` it. Connect Discord on start.gg so \`user:\` can find them`,
     allowedMentions: { parse: [] },
   });
 }

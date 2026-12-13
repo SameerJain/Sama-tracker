@@ -369,8 +369,8 @@ export function migrateTournamentPosts() {
   }
 }
 
-// /track add saves this. set results and stream alerts start off since everyone with them on goes in a
-// check every 30 seconds. /track posts turns them on. trackedAt is when they were added, so the prune knows
+// /player-track add saves this. set results and stream alerts start off since everyone with them on goes in a
+// check every 30 seconds. /player-track posts turns them on. trackedAt is when they were added, so the prune knows
 // a player with no sets yet isn't inactive
 export function newTracked(player) {
   return { ...player, lastCheck: secondsNow(), trackedAt: secondsNow(), streamAlerts: false, setResults: false };

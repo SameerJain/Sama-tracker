@@ -214,15 +214,15 @@ function mockSetCheck(nodesFor) {
 const setsCommand = (values) => {
   const interaction = {
     // Manage Server counts as a TO while the server has no TO role, and only a TO can change someone else's posts
-    commandName: 'track', user: { id: 'someone' }, memberPermissions: { has: () => true },
+    commandName: 'player-track', user: { id: 'someone' }, memberPermissions: { has: () => true },
     options: { getSubcommand: () => 'posts', getString: name => values[name] ?? null },
     reply: async r => { interaction.replied = r; },
   };
   return handleCommand(interaction).then(() => interaction.replied);
 };
 
-// opt-out off: every tracked player's set results post for now, with no /track posts to turn them off
-// test('set results off keeps a player out of the set check and /track posts sets:on doesn\'t dump the backlog', async () => {
+// opt-out off: every tracked player's set results post for now, with no /player-track posts to turn them off
+// test('set results off keeps a player out of the set check and /player-track posts sets:on doesn\'t dump the backlog', async () => {
 //   const now = Math.floor(Date.now() / 1000);
 //   const sent = [];
 //   const channel = { send: async payload => sent.push(payload) };
@@ -270,8 +270,8 @@ const setsCommand = (values) => {
 //   assert.ok(state.players[1].lastCheck >= now);
 // });
 
-// opt-out off: /track posts is off for now
-// test('/track posts sets:on only marks when results came on for players switching from off', async () => {
+// opt-out off: /player-track posts is off for now
+// test('/player-track posts sets:on only marks when results came on for players switching from off', async () => {
 //   state.players = {
 //     1: { ...crewPlayer, setResults: false },
 //     2: { userId: 2, playerId: 20, tag: 'On', slug: 'user/on', setResults: true, setResultsOnAt: 5 },
@@ -494,7 +494,7 @@ test('opting into match calls mid-tournament catches a call already posted for t
   assert.deepEqual(sent[1].allowedMentions, { users: ['crew-discord'] });
 });
 
-// opt-out off: every tracked player's stream alerts post for now, with no /track posts to turn them off
+// opt-out off: every tracked player's stream alerts post for now, with no /player-track posts to turn them off
 // test('stream alerts start off, keeping a new player out of the stream check and their tournament\'s queues', async () => {
 //   const now = Math.floor(Date.now() / 1000);
 //   const sent = [];
@@ -527,7 +527,7 @@ test('opting into match calls mid-tournament catches a call already posted for t
 //
 //   const interaction = {
 //     // a TO, since it's someone else's
-//     commandName: 'track', user: { id: 'someone' }, memberPermissions: { has: () => true },
+//     commandName: 'player-track', user: { id: 'someone' }, memberPermissions: { has: () => true },
 //     options: { getSubcommand: () => 'posts', getString: name => ({ player: '1', stream: 'on' })[name] ?? null },
 //     reply: async r => { interaction.replied = r; },
 //   };

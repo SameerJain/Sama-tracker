@@ -109,6 +109,22 @@ test('a stalled model gets a deadline, an honest fallback, and frees its chat sl
   assert.equal(status.length, 0, 'an unqueued job sends no status while it stalls');
 });
 
+test('coaching drops trailing research notes before checking and remembering the reply', async () => {
+  const seen = [];
+  const tip = 'Bait the jump, then punish the landing.';
+  const client = { messages: { create: async (request) => {
+    seen.push(JSON.parse(request.messages[0].content));
+    if (request.system.startsWith('Check whether')) return { content: [{ type: 'text', text: 'YES' }] };
+    const tail = seen.length === 1 ? 'Missing: I only found a summary.' : "**What's missing:** No captions.";
+    return { content: [{ type: 'text', text: tip + '\n\n' + tail }] };
+  } } };
+  for (const q of ['how can i beat palutena as joker', 'what about landing?']) {
+    assert.equal(await askSmash(q, { client, contextKey: 'joker' }), tip);
+  }
+  assert.equal(seen[1].answer, tip);
+  assert.equal(seen[2].previousHelperExchanges[0].answer, tip);
+});
+
 test('the relevance failsafe repairs an unrelated reply once and rejects a second bad reply', async () => {
   let checks = 0, answers = 0;
   const client = { messages: { create: async (request) => {
@@ -208,14 +224,14 @@ test('live tools validate input, call queued start.gg lookups, and omit Discord 
     else data = { user: variables.slug.endsWith('missing') ? null : user };
     return { ok: true, status: 200, json: async () => ({ data }) };
   };
-  async function tool(name, input) {
+  async function tool(name, input, question = 'lookup') {
     let result, turn = 0;
     const client = { messages: { create: async (req) => {
       if (turn++ === 0) return { content: [{ type: 'tool_use', id: 'tool', name, input }] };
       result = JSON.parse(req.messages.at(-1).content[0].content);
       return { content: [{ type: 'text', text: 'done' }] };
     } } };
-    await askSmash('lookup', { client });
+    await askSmash(question, { client });
     return result;
   }
   try {
@@ -268,6 +284,17 @@ test('live tools validate input, call queued start.gg lookups, and omit Discord 
     assert.equal(filters[1].name, 'smashball');
     assert.equal(filters[1].location, undefined, 'a name search is not limited to Buffalo');
     assert.deepEqual(filters[1].videogameIds, [1386]);
+    const upstate = 'when is next upstate ny major';
+    const regional = await tool('upcoming_tournaments', { name: 'major' }, upstate);
+    assert.equal(filters[2].addrState, 'NY');
+    assert.equal(filters[2].name, undefined);
+    assert.equal(filters[2].location, undefined);
+    assert.match(regional.scope, /New York/);
+    assert.match(regional.scope, /web_search/);
+    await tool('upcoming_tournaments', {}, 'Next tournament in upstate New York?');
+    assert.equal(filters[3].addrState, 'NY');
+    await tool('upcoming_tournaments', { name: 'Metroplex Major' });
+    assert.equal(filters[4].name, 'Metroplex Major');
     assert.ok(requests > 0);
   } finally {
     globalThis.fetch = real;

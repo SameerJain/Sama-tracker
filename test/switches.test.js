@@ -122,7 +122,7 @@ test('server streams turned on mid-set announces a set already on stream', async
 });
 
 // opt-out off: every tournament follows /t-o auto-posts for now, with no setting of its own
-// test('a tracked tournament with sets off posts nothing from it, even for /track posts players', async () => {
+// test('a tracked tournament with sets off posts nothing from it, even for /player-track posts players', async () => {
 //   const now = clock();
 //   state.messages = {};
 //   state.players = { 1: { ...crewPlayer, lastCheck: now - 120 } };

@@ -1,4 +1,4 @@
-// /t-o auto-posts, /track posts, /get-roles and the other settings replies in src/commands/settings.js
+// /t-o auto-posts, /player-track posts, /get-roles and the other settings replies in src/commands/settings.js
 export default {
   // turning off several at once asks first
   'Turn off {0}? They stay off until a TO turns them back on, and what comes due meanwhile is skipped.':
@@ -103,7 +103,7 @@ export default {
   'That link is back in `/socials` already.': 'Ese enlace ya volvió a `/socials`.',
   'Put {0} back under {1}.': 'Volví a poner {0} en {1}.',
   'Too late to undo. `/t-o socials add` it again.': 'Ya es tarde para deshacer. Agrégalo otra vez con `/t-o socials add`.',
-  // /track posts
+  // /player-track posts
   'Set results on': 'Resultados de sets activados',
   'Set results off': 'Resultados de sets desactivados',
   'Stream alerts on': 'Avisos de stream activados',
@@ -136,7 +136,7 @@ export default {
   '**Start DMs:** {0}': '**DMs de inicio:** {0}',
   'on, but nothing to go by until you `/link`': 'sí, pero sin efecto hasta que uses `/link`',
   'on, but nothing to go by until they `/link`': 'sí, pero sin efecto hasta que use `/link`',
-  'with set results {0} and stream alerts {1}. `/track posts` changes those': 'con resultados de sets: {0} y avisos de stream: {1}. `/track posts` los cambia',
+  'with set results {0} and stream alerts {1}. `/player-track posts` changes those': 'con resultados de sets: {0} y avisos de stream: {1}. `/player-track posts` los cambia',
   '-# You\'re tracked as {0}, {1}': '-# Te sigo como {0}, {1}',
   '-# They\'re tracked as {0}, {1}': '-# Lo sigo como {0}, {1}',
   // /get-roles changes
@@ -190,7 +190,7 @@ export default {
   'Updated /get-roles for {0}.': 'Actualicé /get-roles para {0}.',
   ' Skipped {0} without Discord on start.gg.': ' Me salté a {0} sin Discord en start.gg.',
   'Bulk ping changes stay the way they were.': 'Los pings de todos se quedan como estaban.',
-  'Nobody is tracked yet, `/track add` someone first.': 'Todavía no sigo a nadie. Agrega a alguien con `/track add` primero.',
+  'Nobody is tracked yet, `/player-track add` someone first.': 'Todavía no sigo a nadie. Agrega a alguien con `/player-track add` primero.',
   '**Pings for {0}**': '**Pings de {0}**',
   '**Match calls:** on for {0} · **Next opponents:** on for {1} · **Stream alerts:** on for {2}':
     '**Llamados de partida:** activados para {0} · **Próximos rivales:** activados para {1} · **Avisos de stream:** activados para {2}',
