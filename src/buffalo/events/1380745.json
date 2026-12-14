@@ -3,10 +3,20 @@
     "id": 790402,
     "name": "Monday Night SmashBall 115 (Corey’s Birthday Celebration) @ Heart Of The Game",
     "slug": "tournament/monday-night-smashball-115-corey-s-birthday-celebration-heart-of",
-    "startAt": 1747693800,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 25,
+    "startAt": 1747693800,
+    "endAt": 1747713540,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 629994
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1380745,
@@ -194,7 +204,7 @@
       "players": [
         {
           "id": 997342,
-          "tag": "winters",
+          "tag": "Pirate token",
           "slug": "user/7564dbcc"
         }
       ]
@@ -298,10 +308,475 @@
           "slug": "user/8f20fe51"
         }
       ]
+    },
+    {
+      "placement": 9,
+      "name": "YorzTruly | Links",
+      "players": [
+        {
+          "id": 1584208,
+          "tag": "Links",
+          "slug": "user/64a38efa"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Grilled Cheese",
+      "players": [
+        {
+          "id": 4114317,
+          "tag": "Grilled Cheese",
+          "slug": "user/708077d5"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "winters",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "Pirate token",
+          "slug": "user/7564dbcc"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Yoyo | SoP | benny",
+      "players": [
+        {
+          "id": 1990254,
+          "tag": "benny",
+          "slug": "user/30bffee3"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "ZG",
+      "players": [
+        {
+          "id": 358345,
+          "tag": "ZG",
+          "slug": "user/15ab4bbf"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "yeehaw",
+      "players": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw",
+          "slug": "user/7f7f1a0e"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Theboom1",
+      "players": [
+        {
+          "id": 4767607,
+          "tag": "Theboom1",
+          "slug": "user/1bdd70c7"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "C",
+      "players": [
+        {
+          "id": 2649169,
+          "tag": "C",
+          "slug": "user/6170c063"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "LLG | PREACHER",
+      "players": [
+        {
+          "id": 3512116,
+          "tag": "Preacher",
+          "slug": "user/23e1e805"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "DNY | Mr. BIG BU$INES$",
+      "players": [
+        {
+          "id": 1082864,
+          "tag": "Mr. BIG BU$INES$",
+          "slug": "user/91d19ff4"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Dinoboy",
+      "players": [
+        {
+          "id": 3980981,
+          "tag": "Dinoboy",
+          "slug": "user/c8a145d9"
+        }
+      ]
     }
   ],
-  "sets": [],
+  "sets": [
+    {
+      "id": "89252111",
+      "wPlayers": [
+        {
+          "id": 404287,
+          "tag": "Phaethon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "89252112",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3233312,
+          "tag": "Szadubiii"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "89252109",
+      "wPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3233312,
+          "tag": "Szadubiii"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "89252110",
+      "wPlayers": [
+        {
+          "id": 404287,
+          "tag": "Phaethon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "89252107",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "89252108",
+      "wPlayers": [
+        {
+          "id": 404287,
+          "tag": "Phaethon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2450682,
+          "tag": "DG"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "89252105",
+      "wPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2530077,
+          "tag": "Bishop"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "89252103",
+      "wPlayers": [
+        {
+          "id": 2450682,
+          "tag": "DG"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 358345,
+          "tag": "ZG"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "89252104",
+      "wPlayers": [
+        {
+          "id": 404287,
+          "tag": "Phaethon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "89252097",
+      "wPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4767607,
+          "tag": "Theboom1"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "89252106",
+      "wPlayers": [
+        {
+          "id": 3233312,
+          "tag": "Szadubiii"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 148134,
+          "tag": "SWISH"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "89252101",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2649169,
+          "tag": "C"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "89252090",
+      "wPlayers": [
+        {
+          "id": 2649169,
+          "tag": "C"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1082864,
+          "tag": "Mr. BIG BU$INES$"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "89252102",
+      "wPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1990254,
+          "tag": "benny"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "89252082",
+      "wPlayers": [
+        {
+          "id": 4767607,
+          "tag": "Theboom1"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3512116,
+          "tag": "Preacher"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "89252100",
+      "wPlayers": [
+        {
+          "id": 3233312,
+          "tag": "Szadubiii"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 997342,
+          "tag": "Pirate token"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "89252099",
+      "wPlayers": [
+        {
+          "id": 148134,
+          "tag": "SWISH"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4114317,
+          "tag": "Grilled Cheese"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "89252094",
+      "wPlayers": [
+        {
+          "id": 2450682,
+          "tag": "DG"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3980981,
+          "tag": "Dinoboy"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "89252098",
+      "wPlayers": [
+        {
+          "id": 2530077,
+          "tag": "Bishop"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1584208,
+          "tag": "Links"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    }
+  ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/monday-night-smashball"
+  "complete": true,
+  "fetchedAt": 1797210453114,
+  "source": "start.gg"
 }

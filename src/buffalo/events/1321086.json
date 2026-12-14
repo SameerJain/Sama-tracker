@@ -3,10 +3,20 @@
     "id": 761480,
     "name": "Monday Night SmashBall 103 @ Heart Of The Game",
     "slug": "tournament/monday-night-smashball-103-heart-of-the-game-1",
-    "startAt": 1740438000,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 23,
+    "startAt": 1740438000,
+    "endAt": 1740459540,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 629994
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1321086,
@@ -34,7 +44,8 @@
       "players": [
         {
           "id": 4584721,
-          "tag": "jj"
+          "tag": "jj",
+          "slug": null
         }
       ]
     },
@@ -233,7 +244,7 @@
       "players": [
         {
           "id": 997342,
-          "tag": "winters",
+          "tag": "Pirate token",
           "slug": "user/7564dbcc"
         }
       ]
@@ -333,8 +344,173 @@
       "players": [
         {
           "id": 997342,
-          "tag": "winters",
+          "tag": "Pirate token",
           "slug": "user/7564dbcc"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Bishop",
+      "players": [
+        {
+          "id": 2530077,
+          "tag": "Bishop",
+          "slug": "user/d633150e"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "C",
+      "players": [
+        {
+          "id": 2649169,
+          "tag": "C",
+          "slug": "user/6170c063"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "PPB | Tone",
+      "players": [
+        {
+          "id": 1285997,
+          "tag": "Tone",
+          "slug": "user/4f0fe1f4"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "ICYoyo",
+      "players": [
+        {
+          "id": 177352,
+          "tag": "ICYoyo",
+          "slug": "user/b67aa2d5"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "DNY | Mr. BIG BU$INES$",
+      "players": [
+        {
+          "id": 1082864,
+          "tag": "Mr. BIG BU$INES$",
+          "slug": "user/91d19ff4"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Grilled Cheese",
+      "players": [
+        {
+          "id": 4114317,
+          "tag": "Grilled Cheese",
+          "slug": "user/708077d5"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Dagel",
+      "players": [
+        {
+          "id": 179750,
+          "tag": "Dagel",
+          "slug": "user/a8a237c3"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "YorzTruly | Links",
+      "players": [
+        {
+          "id": 1584208,
+          "tag": "Links",
+          "slug": "user/64a38efa"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Chari",
+      "players": [
+        {
+          "id": 3876951,
+          "tag": "Chari",
+          "slug": "user/8b213022"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Natalieee",
+      "players": [
+        {
+          "id": 4430962,
+          "tag": "Natalieee",
+          "slug": "user/ee4956d8"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Wormy",
+      "players": [
+        {
+          "id": 4359792,
+          "tag": "Jacy",
+          "slug": "user/6da4d6f6"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "jj",
+      "players": [
+        {
+          "id": 4584721,
+          "tag": "jj",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "TTD | WoJo",
+      "players": [
+        {
+          "id": 2976929,
+          "tag": "WoJo",
+          "slug": "user/6c707720"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Dinoboy",
+      "players": [
+        {
+          "id": 3980981,
+          "tag": "Dinoboy",
+          "slug": "user/c8a145d9"
         }
       ]
     }
@@ -531,7 +707,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "wScore": 3,
@@ -561,7 +737,7 @@
       "wPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "lPlayers": [
@@ -603,7 +779,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "wScore": 2,
@@ -957,7 +1133,7 @@
       "wPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "lPlayers": [
@@ -1812,7 +1988,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "setId": "85826258"
@@ -1831,7 +2007,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "setId": "85826258"
@@ -1850,7 +2026,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "setId": "85826258"
@@ -1894,6 +2070,7 @@
       "setId": "85826174"
     }
   ],
-  "complete": false,
-  "source": "research_notes/monday-night-smashball"
+  "complete": true,
+  "fetchedAt": 1797210453114,
+  "source": "start.gg"
 }

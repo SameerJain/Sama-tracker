@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1315857,
+    "name": "Redemption Bracket",
+    "slug": "tournament/smash-royale-22-the-return-of-drip/event/redemption-bracket",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1315856,
+    "name": "Ultimate Singles",
+    "slug": "tournament/smash-royale-22-the-return-of-drip/event/ultimate-singles",
+    "numEntrants": 42,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

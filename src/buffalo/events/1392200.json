@@ -1,0 +1,974 @@
+{
+  "tournament": {
+    "id": 795919,
+    "name": "BFGC Mini-Monthly 6/7/25 ft. COTW, SF6, and MK1",
+    "slug": "tournament/bfgc-mini-monthly-6-7-25-ft-cotw-sf6-and",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 22,
+    "startAt": 1749333600,
+    "endAt": 1749348000,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1392200,
+    "name": "SF6 Double Elim 3/5",
+    "slug": "tournament/bfgc-mini-monthly-6-7-25-ft-cotw-sf6-and/event/sf6-double-elim-3-5",
+    "numEntrants": 17,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  },
+  "entrants": [
+    {
+      "name": "ONi | MacsSama",
+      "players": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama",
+          "slug": "user/72df2444"
+        }
+      ]
+    },
+    {
+      "name": "Station",
+      "players": [
+        {
+          "id": 154526,
+          "tag": "Station",
+          "slug": "user/58482d8f"
+        }
+      ]
+    },
+    {
+      "name": "UnbuffBane",
+      "players": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane",
+          "slug": "user/aa8893c1"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Doropipa",
+      "players": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa",
+          "slug": "user/328893f7"
+        }
+      ]
+    },
+    {
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    },
+    {
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "name": "Ludi",
+      "players": [
+        {
+          "id": 405717,
+          "tag": "Ludi",
+          "slug": "user/3e284340"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Nooneman",
+      "players": [
+        {
+          "id": 158071,
+          "tag": "Nooneman",
+          "slug": "user/56fb397b"
+        }
+      ]
+    },
+    {
+      "name": "K-Money",
+      "players": [
+        {
+          "id": 155206,
+          "tag": "K-Money",
+          "slug": "user/def104da"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | DongleDingus",
+      "players": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus",
+          "slug": "user/dd2e07c2"
+        }
+      ]
+    },
+    {
+      "name": "DemolitionKirby",
+      "players": [
+        {
+          "id": 3067074,
+          "tag": "DemolitionKirby",
+          "slug": "user/698df147"
+        }
+      ]
+    },
+    {
+      "name": "TonyP",
+      "players": [
+        {
+          "id": 4285008,
+          "tag": "TonyP",
+          "slug": "user/f5c317b8"
+        }
+      ]
+    },
+    {
+      "name": "neighthan",
+      "players": [
+        {
+          "id": 4802430,
+          "tag": "neighthan",
+          "slug": "user/618b2e5e"
+        }
+      ]
+    },
+    {
+      "name": "SJTimothy",
+      "players": [
+        {
+          "id": 4571366,
+          "tag": "SJTimothy",
+          "slug": "user/e70f095d"
+        }
+      ]
+    },
+    {
+      "name": "Worsening",
+      "players": [
+        {
+          "id": 2391729,
+          "tag": "Worsening",
+          "slug": "user/71c5d45d"
+        }
+      ]
+    },
+    {
+      "name": "oKz | ZanZoonSMK",
+      "players": [
+        {
+          "id": 1321247,
+          "tag": "Altair",
+          "slug": "user/917013a4"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Bourgeois Tag",
+      "players": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag",
+          "slug": null
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Station",
+      "players": [
+        {
+          "id": 154526,
+          "tag": "Station",
+          "slug": "user/58482d8f"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "ONi | MacsSama",
+      "players": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama",
+          "slug": "user/72df2444"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "BFGC | Doropipa",
+      "players": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa",
+          "slug": "user/328893f7"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Ludi",
+      "players": [
+        {
+          "id": 405717,
+          "tag": "Ludi",
+          "slug": "user/3e284340"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "K-Money",
+      "players": [
+        {
+          "id": 155206,
+          "tag": "K-Money",
+          "slug": "user/def104da"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "UnbuffBane",
+      "players": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane",
+          "slug": "user/aa8893c1"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "oKz | ZanZoonSMK",
+      "players": [
+        {
+          "id": 1321247,
+          "tag": "Altair",
+          "slug": "user/917013a4"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "neighthan",
+      "players": [
+        {
+          "id": 4802430,
+          "tag": "neighthan",
+          "slug": "user/618b2e5e"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | DongleDingus",
+      "players": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus",
+          "slug": "user/dd2e07c2"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "TonyP",
+      "players": [
+        {
+          "id": 4285008,
+          "tag": "TonyP",
+          "slug": "user/f5c317b8"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "BFGC | Nooneman",
+      "players": [
+        {
+          "id": 158071,
+          "tag": "Nooneman",
+          "slug": "user/56fb397b"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "DemolitionKirby",
+      "players": [
+        {
+          "id": 3067074,
+          "tag": "DemolitionKirby",
+          "slug": "user/698df147"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Worsening",
+      "players": [
+        {
+          "id": 2391729,
+          "tag": "Worsening",
+          "slug": "user/71c5d45d"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "SJTimothy",
+      "players": [
+        {
+          "id": 4571366,
+          "tag": "SJTimothy",
+          "slug": "user/e70f095d"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "BFGC | Bourgeois Tag",
+      "players": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag",
+          "slug": null
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "90040952",
+      "wPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "90041015",
+      "wPlayers": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "90041014",
+      "wPlayers": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "90040951",
+      "wPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "90041013",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 405717,
+          "tag": "Ludi"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "90041012",
+      "wPlayers": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "90041010",
+      "wPlayers": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 155206,
+          "tag": "K-Money"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "90041011",
+      "wPlayers": [
+        {
+          "id": 405717,
+          "tag": "Ludi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "90041009",
+      "wPlayers": [
+        {
+          "id": 405717,
+          "tag": "Ludi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1321247,
+          "tag": "Altair"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "90040950",
+      "wPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "90041006",
+      "wPlayers": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4285008,
+          "tag": "TonyP"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "90041005",
+      "wPlayers": [
+        {
+          "id": 1321247,
+          "tag": "Altair"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 158071,
+          "tag": "Nooneman"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "90040949",
+      "wPlayers": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "90041008",
+      "wPlayers": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4802430,
+          "tag": "neighthan"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "90041007",
+      "wPlayers": [
+        {
+          "id": 155206,
+          "tag": "K-Money"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "90040948",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "90040945",
+      "wPlayers": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 155206,
+          "tag": "K-Money"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "90040946",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "90040937",
+      "wPlayers": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1321247,
+          "tag": "Altair"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "90040947",
+      "wPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 405717,
+          "tag": "Ludi"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "90041002",
+      "wPlayers": [
+        {
+          "id": 4285008,
+          "tag": "TonyP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4571366,
+          "tag": "SJTimothy"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "90041003",
+      "wPlayers": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2391729,
+          "tag": "Worsening"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "90040938",
+      "wPlayers": [
+        {
+          "id": 155206,
+          "tag": "K-Money"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 158071,
+          "tag": "Nooneman"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "90040994",
+      "wPlayers": [
+        {
+          "id": 4285008,
+          "tag": "TonyP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "90040944",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4285008,
+          "tag": "TonyP"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "90040941",
+      "wPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2391729,
+          "tag": "Worsening"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "90041004",
+      "wPlayers": [
+        {
+          "id": 4802430,
+          "tag": "neighthan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3067074,
+          "tag": "DemolitionKirby"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "90040943",
+      "wPlayers": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4571366,
+          "tag": "SJTimothy"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "90040942",
+      "wPlayers": [
+        {
+          "id": 405717,
+          "tag": "Ludi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "90040922",
+      "wPlayers": [
+        {
+          "id": 1321247,
+          "tag": "Altair"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "90040939",
+      "wPlayers": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4802430,
+          "tag": "neighthan"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "90040940",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3067074,
+          "tag": "DemolitionKirby"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797210453114,
+  "source": "start.gg"
+}

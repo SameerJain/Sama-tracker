@@ -1,0 +1,250 @@
+{
+  "tournament": {
+    "id": 748563,
+    "name": "BFGC 2025 Ranbats Season 1 Week 4",
+    "slug": "tournament/bfgc-2025-ranbats-season-1-week-4",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 23,
+    "startAt": 1741471200,
+    "endAt": 1741496400,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1294849,
+    "name": "Street Fighter Ranbats",
+    "slug": "tournament/bfgc-2025-ranbats-season-1-week-4/event/street-fighter-ranbats",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Station",
+      "players": [
+        {
+          "id": 3573091,
+          "tag": "Station",
+          "slug": "user/b1eec4db"
+        }
+      ]
+    },
+    {
+      "name": "Saul Bueno",
+      "players": [
+        {
+          "id": 4581977,
+          "tag": "Saul Bueno",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Doropipa",
+      "players": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa",
+          "slug": "user/328893f7"
+        }
+      ]
+    },
+    {
+      "name": "UnbuffBane",
+      "players": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane",
+          "slug": "user/aa8893c1"
+        }
+      ]
+    },
+    {
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Rebrand",
+      "players": [
+        {
+          "id": 3850380,
+          "tag": "Rebrand",
+          "slug": "user/3f73b5f3"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Bourgeois Tag",
+      "players": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "RKG | Abbey Street",
+      "players": [
+        {
+          "id": 48361,
+          "tag": "Abbey Street",
+          "slug": "user/70cab062"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Station",
+      "players": [
+        {
+          "id": 3573091,
+          "tag": "Station",
+          "slug": "user/b1eec4db"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "RKG | Abbey Street",
+      "players": [
+        {
+          "id": 48361,
+          "tag": "Abbey Street",
+          "slug": "user/70cab062"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "UnbuffBane",
+      "players": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane",
+          "slug": "user/aa8893c1"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Saul Bueno",
+      "players": [
+        {
+          "id": 4581977,
+          "tag": "Saul Bueno",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "BFGC | Doropipa",
+      "players": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa",
+          "slug": "user/328893f7"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | Rebrand",
+      "players": [
+        {
+          "id": 3850380,
+          "tag": "Rebrand",
+          "slug": "user/3f73b5f3"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | Bourgeois Tag",
+      "players": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag",
+          "slug": null
+        }
+      ]
+    }
+  ],
+  "sets": [],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797210453114,
+  "source": "start.gg"
+}

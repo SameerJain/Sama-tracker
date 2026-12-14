@@ -3,10 +3,20 @@
     "id": 772391,
     "name": "Monday Night SmashBall 108 + Melee Monthly @ Heart Of The Game",
     "slug": "tournament/monday-night-smashball-108-melee-monthly-heart-of-the-game",
-    "startAt": 1743460200,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 34,
+    "startAt": 1743460200,
+    "endAt": 1743479940,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 629994
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1343792,
@@ -246,6 +256,72 @@
           "id": 4374455,
           "tag": "Rakewell",
           "slug": "user/0475f2ed"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "20XX | Soulja",
+      "players": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS",
+          "slug": "user/99fd1616"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "無心 | KYOU",
+      "players": [
+        {
+          "id": 519883,
+          "tag": "KYOU",
+          "slug": "user/20a46288"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Mook",
+      "players": [
+        {
+          "id": 4382665,
+          "tag": "Mook",
+          "slug": "user/12cf2186"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BK_Rib",
+      "players": [
+        {
+          "id": 1442352,
+          "tag": "BK_Rib",
+          "slug": "user/85d1e6f9"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Tonedawg",
+      "players": [
+        {
+          "id": 1750182,
+          "tag": "Tonedawg",
+          "slug": "user/c99fa65d"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "585Z | Clibs",
+      "players": [
+        {
+          "id": 1055253,
+          "tag": "Clibs",
+          "slug": "user/10e4bb31"
         }
       ]
     }
@@ -739,6 +815,7 @@
     }
   ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/monday-night-smashball"
+  "complete": true,
+  "fetchedAt": 1797210453114,
+  "source": "start.gg"
 }

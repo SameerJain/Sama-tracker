@@ -1,0 +1,271 @@
+{
+  "tournament": {
+    "id": 748560,
+    "name": "BFGC 2025 Ranbats Season 1 Week 3",
+    "slug": "tournament/bfgc-2025-ranbats-season-1-week-3",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 21,
+    "startAt": 1740261600,
+    "endAt": 1740286800,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1294847,
+    "name": "Street Fighter Ranbats",
+    "slug": "tournament/bfgc-2025-ranbats-season-1-week-3/event/street-fighter-ranbats",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Station",
+      "players": [
+        {
+          "id": 3573091,
+          "tag": "Station",
+          "slug": "user/b1eec4db"
+        }
+      ]
+    },
+    {
+      "name": "Saul Bueno",
+      "players": [
+        {
+          "id": 4581977,
+          "tag": "Saul Bueno",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Doropipa",
+      "players": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa",
+          "slug": "user/328893f7"
+        }
+      ]
+    },
+    {
+      "name": "Cheesenut",
+      "players": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut",
+          "slug": "user/ce6501b3"
+        }
+      ]
+    },
+    {
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "name": "Blams",
+      "players": [
+        {
+          "id": 1374667,
+          "tag": "Blams",
+          "slug": "user/39e190c6"
+        }
+      ]
+    },
+    {
+      "name": "Twentysix",
+      "players": [
+        {
+          "id": 2310894,
+          "tag": "Twentysix",
+          "slug": "user/ed62964f"
+        }
+      ]
+    },
+    {
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Rebrand",
+      "players": [
+        {
+          "id": 3850380,
+          "tag": "Rebrand",
+          "slug": "user/3f73b5f3"
+        }
+      ]
+    },
+    {
+      "name": "RKG | Abbey Street",
+      "players": [
+        {
+          "id": 48361,
+          "tag": "Abbey Street",
+          "slug": "user/70cab062"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "BFGC | Doropipa",
+      "players": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa",
+          "slug": "user/328893f7"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Saul Bueno",
+      "players": [
+        {
+          "id": 4581977,
+          "tag": "Saul Bueno",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Twentysix",
+      "players": [
+        {
+          "id": 2310894,
+          "tag": "Twentysix",
+          "slug": "user/ed62964f"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Station",
+      "players": [
+        {
+          "id": 3573091,
+          "tag": "Station",
+          "slug": "user/b1eec4db"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "BFGC | Rebrand",
+      "players": [
+        {
+          "id": 3850380,
+          "tag": "Rebrand",
+          "slug": "user/3f73b5f3"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Blams",
+      "players": [
+        {
+          "id": 1374667,
+          "tag": "Blams",
+          "slug": "user/39e190c6"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Cheesenut",
+      "players": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut",
+          "slug": "user/ce6501b3"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "RKG | Abbey Street",
+      "players": [
+        {
+          "id": 48361,
+          "tag": "Abbey Street",
+          "slug": "user/70cab062"
+        }
+      ]
+    }
+  ],
+  "sets": [],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797210453114,
+  "source": "start.gg"
+}

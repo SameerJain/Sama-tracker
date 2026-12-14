@@ -1,0 +1,404 @@
+{
+  "tournament": {
+    "id": 795919,
+    "name": "BFGC Mini-Monthly 6/7/25 ft. COTW, SF6, and MK1",
+    "slug": "tournament/bfgc-mini-monthly-6-7-25-ft-cotw-sf6-and",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 22,
+    "startAt": 1749333600,
+    "endAt": 1749348000,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1392206,
+    "name": "MK1 double elim 3/5",
+    "slug": "tournament/bfgc-mini-monthly-6-7-25-ft-cotw-sf6-and/event/mk1-double-elim-3-5",
+    "numEntrants": 7,
+    "videogame": {
+      "id": 48599,
+      "displayName": "Mortal Kombat 1"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Ludi",
+      "players": [
+        {
+          "id": 405717,
+          "tag": "Ludi",
+          "slug": "user/3e284340"
+        }
+      ]
+    },
+    {
+      "name": "oKz | ZanZoonSMK",
+      "players": [
+        {
+          "id": 1321247,
+          "tag": "Altair",
+          "slug": "user/917013a4"
+        }
+      ]
+    },
+    {
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "name": "585Z | Shavoryy",
+      "players": [
+        {
+          "id": 3392492,
+          "tag": "Shavoryy",
+          "slug": "user/75444397"
+        }
+      ]
+    },
+    {
+      "name": "DG | Poseidon",
+      "players": [
+        {
+          "id": 158055,
+          "tag": "Poseidon",
+          "slug": "user/32aace73"
+        }
+      ]
+    },
+    {
+      "name": "Deliriums",
+      "players": [
+        {
+          "id": 4571300,
+          "tag": "Deliriums",
+          "slug": "user/639372c6"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Bourgeois Tag",
+      "players": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag",
+          "slug": null
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Ludi",
+      "players": [
+        {
+          "id": 405717,
+          "tag": "Ludi",
+          "slug": "user/3e284340"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "oKz | ZanZoonSMK",
+      "players": [
+        {
+          "id": 1321247,
+          "tag": "Altair",
+          "slug": "user/917013a4"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "585Z | Shavoryy",
+      "players": [
+        {
+          "id": 3392492,
+          "tag": "Shavoryy",
+          "slug": "user/75444397"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "DG | Poseidon",
+      "players": [
+        {
+          "id": 158055,
+          "tag": "Poseidon",
+          "slug": "user/32aace73"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Deliriums",
+      "players": [
+        {
+          "id": 4571300,
+          "tag": "Deliriums",
+          "slug": "user/639372c6"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "BFGC | Bourgeois Tag",
+      "players": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag",
+          "slug": null
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "90039210",
+      "wPlayers": [
+        {
+          "id": 405717,
+          "tag": "Ludi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1321247,
+          "tag": "Altair"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "90039225",
+      "wPlayers": [
+        {
+          "id": 1321247,
+          "tag": "Altair"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3392492,
+          "tag": "Shavoryy"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "90039224",
+      "wPlayers": [
+        {
+          "id": 3392492,
+          "tag": "Shavoryy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "90039209",
+      "wPlayers": [
+        {
+          "id": 405717,
+          "tag": "Ludi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1321247,
+          "tag": "Altair"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "90039223",
+      "wPlayers": [
+        {
+          "id": 3392492,
+          "tag": "Shavoryy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4571300,
+          "tag": "Deliriums"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "90039207",
+      "wPlayers": [
+        {
+          "id": 405717,
+          "tag": "Ludi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3392492,
+          "tag": "Shavoryy"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "90039222",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 158055,
+          "tag": "Poseidon"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "90039208",
+      "wPlayers": [
+        {
+          "id": 1321247,
+          "tag": "Altair"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "90039221",
+      "wPlayers": [
+        {
+          "id": 4571300,
+          "tag": "Deliriums"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "90039206",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4571300,
+          "tag": "Deliriums"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "90039205",
+      "wPlayers": [
+        {
+          "id": 1321247,
+          "tag": "Altair"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "90039204",
+      "wPlayers": [
+        {
+          "id": 3392492,
+          "tag": "Shavoryy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 158055,
+          "tag": "Poseidon"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797210453114,
+  "source": "start.gg"
+}

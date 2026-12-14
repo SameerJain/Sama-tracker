@@ -1,0 +1,461 @@
+{
+  "tournament": {
+    "id": 983048,
+    "name": "Buffalo Weekly 12/12/2026",
+    "slug": "tournament/buffalo-weekly-12-12-2026",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 21,
+    "startAt": 1797112800,
+    "endAt": 1797132600,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1773042,
+    "name": "Street Fighter 6",
+    "slug": "tournament/buffalo-weekly-12-12-2026/event/street-fighter-6",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  },
+  "entrants": [
+    {
+      "name": "BFGC | BlackandRed",
+      "players": [
+        {
+          "id": 5629008,
+          "tag": "BlackandRed",
+          "slug": "user/8bc7a89a"
+        }
+      ]
+    },
+    {
+      "name": "neighthan",
+      "players": [
+        {
+          "id": 4802430,
+          "tag": "neighthan",
+          "slug": "user/618b2e5e"
+        }
+      ]
+    },
+    {
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    },
+    {
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "name": "Adam",
+      "players": [
+        {
+          "id": 5721342,
+          "tag": "Adam",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Saul Bueno",
+      "players": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno",
+          "slug": "user/9b4c8f5c"
+        }
+      ]
+    },
+    {
+      "name": "585Z | MacsSama",
+      "players": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama",
+          "slug": "user/72df2444"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Saul Bueno",
+      "players": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno",
+          "slug": "user/9b4c8f5c"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "neighthan",
+      "players": [
+        {
+          "id": 4802430,
+          "tag": "neighthan",
+          "slug": "user/618b2e5e"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "BFGC | BlackandRed",
+      "players": [
+        {
+          "id": 5629008,
+          "tag": "BlackandRed",
+          "slug": "user/8bc7a89a"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "585Z | MacsSama",
+      "players": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama",
+          "slug": "user/72df2444"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Adam",
+      "players": [
+        {
+          "id": 5721342,
+          "tag": "Adam",
+          "slug": null
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "111164590",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "111164605",
+      "wPlayers": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "111164604",
+      "wPlayers": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4802430,
+          "tag": "neighthan"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "111164603",
+      "wPlayers": [
+        {
+          "id": 4802430,
+          "tag": "neighthan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5629008,
+          "tag": "BlackandRed"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "111164589",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "111164587",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5629008,
+          "tag": "BlackandRed"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "111164602",
+      "wPlayers": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "111164600",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "111164583",
+      "wPlayers": [
+        {
+          "id": 5629008,
+          "tag": "BlackandRed"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "111164588",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "111164601",
+      "wPlayers": [
+        {
+          "id": 4802430,
+          "tag": "neighthan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5721342,
+          "tag": "Adam"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "111164586",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5721342,
+          "tag": "Adam"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "111164584",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "111164585",
+      "wPlayers": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4802430,
+          "tag": "neighthan"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797210453114,
+  "source": "start.gg"
+}

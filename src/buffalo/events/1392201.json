@@ -1,0 +1,614 @@
+{
+  "tournament": {
+    "id": 795919,
+    "name": "BFGC Mini-Monthly 6/7/25 ft. COTW, SF6, and MK1",
+    "slug": "tournament/bfgc-mini-monthly-6-7-25-ft-cotw-sf6-and",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 22,
+    "startAt": 1749333600,
+    "endAt": 1749348000,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1392201,
+    "name": "FF: COTW double elim 3/5",
+    "slug": "tournament/bfgc-mini-monthly-6-7-25-ft-cotw-sf6-and/event/ff-cotw-double-elim-3-5",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 73221,
+      "displayName": "Fatal Fury: City of the Wolves"
+    }
+  },
+  "entrants": [
+    {
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Nooneman",
+      "players": [
+        {
+          "id": 158071,
+          "tag": "Nooneman",
+          "slug": "user/56fb397b"
+        }
+      ]
+    },
+    {
+      "name": "ONi | MacsSama",
+      "players": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama",
+          "slug": "user/72df2444"
+        }
+      ]
+    },
+    {
+      "name": "McCent",
+      "players": [
+        {
+          "id": 157391,
+          "tag": "McCent",
+          "slug": "user/b401e2d5"
+        }
+      ]
+    },
+    {
+      "name": "McMoney",
+      "players": [
+        {
+          "id": 155175,
+          "tag": "McMoney",
+          "slug": "user/ecccc1e7"
+        }
+      ]
+    },
+    {
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "name": "585Z | Shavoryy",
+      "players": [
+        {
+          "id": 3392492,
+          "tag": "Shavoryy",
+          "slug": "user/75444397"
+        }
+      ]
+    },
+    {
+      "name": "neighthan",
+      "players": [
+        {
+          "id": 4802430,
+          "tag": "neighthan",
+          "slug": "user/618b2e5e"
+        }
+      ]
+    },
+    {
+      "name": "SJTimothy",
+      "players": [
+        {
+          "id": 4571366,
+          "tag": "SJTimothy",
+          "slug": "user/e70f095d"
+        }
+      ]
+    },
+    {
+      "name": "Worsening",
+      "players": [
+        {
+          "id": 2391729,
+          "tag": "Worsening",
+          "slug": "user/71c5d45d"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Bourgeois Tag",
+      "players": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag",
+          "slug": null
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 2,
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "ONi | MacsSama",
+      "players": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama",
+          "slug": "user/72df2444"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "McMoney",
+      "players": [
+        {
+          "id": 155175,
+          "tag": "McMoney",
+          "slug": "user/ecccc1e7"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "McCent",
+      "players": [
+        {
+          "id": 157391,
+          "tag": "McCent",
+          "slug": "user/b401e2d5"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "585Z | Shavoryy",
+      "players": [
+        {
+          "id": 3392492,
+          "tag": "Shavoryy",
+          "slug": "user/75444397"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Worsening",
+      "players": [
+        {
+          "id": 2391729,
+          "tag": "Worsening",
+          "slug": "user/71c5d45d"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "BFGC | Nooneman",
+      "players": [
+        {
+          "id": 158071,
+          "tag": "Nooneman",
+          "slug": "user/56fb397b"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | Bourgeois Tag",
+      "players": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "neighthan",
+      "players": [
+        {
+          "id": 4802430,
+          "tag": "neighthan",
+          "slug": "user/618b2e5e"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "SJTimothy",
+      "players": [
+        {
+          "id": 4571366,
+          "tag": "SJTimothy",
+          "slug": "user/e70f095d"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "90032352",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "90032351",
+      "wPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "90032320",
+      "wPlayers": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "90032349",
+      "wPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3392492,
+          "tag": "Shavoryy"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "90032350",
+      "wPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "90032318",
+      "wPlayers": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3392492,
+          "tag": "Shavoryy"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "90032319",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "90032347",
+      "wPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2391729,
+          "tag": "Worsening"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "90032348",
+      "wPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 158071,
+          "tag": "Nooneman"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "90032343",
+      "wPlayers": [
+        {
+          "id": 2391729,
+          "tag": "Worsening"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4571366,
+          "tag": "SJTimothy"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "90032345",
+      "wPlayers": [
+        {
+          "id": 158071,
+          "tag": "Nooneman"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4802430,
+          "tag": "neighthan"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "90032346",
+      "wPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "90032314",
+      "wPlayers": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "90032316",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "90032317",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4571366,
+          "tag": "SJTimothy"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "90032307",
+      "wPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2391729,
+          "tag": "Worsening"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "90032311",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 158071,
+          "tag": "Nooneman"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "90032315",
+      "wPlayers": [
+        {
+          "id": 3392492,
+          "tag": "Shavoryy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4802430,
+          "tag": "neighthan"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "90032313",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797210453114,
+  "source": "start.gg"
+}

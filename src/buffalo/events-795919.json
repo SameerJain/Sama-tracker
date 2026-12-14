@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1392201,
+    "name": "FF: COTW double elim 3/5",
+    "slug": "tournament/bfgc-mini-monthly-6-7-25-ft-cotw-sf6-and/event/ff-cotw-double-elim-3-5",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 73221,
+      "displayName": "Fatal Fury: City of the Wolves"
+    }
+  },
+  {
+    "id": 1392200,
+    "name": "SF6 Double Elim 3/5",
+    "slug": "tournament/bfgc-mini-monthly-6-7-25-ft-cotw-sf6-and/event/sf6-double-elim-3-5",
+    "numEntrants": 17,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  },
+  {
+    "id": 1392206,
+    "name": "MK1 double elim 3/5",
+    "slug": "tournament/bfgc-mini-monthly-6-7-25-ft-cotw-sf6-and/event/mk1-double-elim-3-5",
+    "numEntrants": 7,
+    "videogame": {
+      "id": 48599,
+      "displayName": "Mortal Kombat 1"
+    }
+  }
+]

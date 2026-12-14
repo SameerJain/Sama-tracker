@@ -1,0 +1,518 @@
+{
+  "tournament": {
+    "id": 983048,
+    "name": "Buffalo Weekly 12/12/2026",
+    "slug": "tournament/buffalo-weekly-12-12-2026",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 21,
+    "startAt": 1797112800,
+    "endAt": 1797132600,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1773041,
+    "name": "Guilty Gear: Strive",
+    "slug": "tournament/buffalo-weekly-12-12-2026/event/guilty-gear-strive",
+    "numEntrants": 9,
+    "videogame": {
+      "id": 33945,
+      "displayName": "Guilty Gear: Strive"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "name": "Geo",
+      "players": [
+        {
+          "id": 5721358,
+          "tag": "Geo",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    },
+    {
+      "name": "Xylophone",
+      "players": [
+        {
+          "id": 4952728,
+          "tag": "Xylophone",
+          "slug": "user/5f6e530d"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Nepped Hazama",
+      "players": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama",
+          "slug": "user/405082de"
+        }
+      ]
+    },
+    {
+      "name": "MT | Mystovert",
+      "players": [
+        {
+          "id": 5264885,
+          "tag": "Mystovert",
+          "slug": "user/49d7080a"
+        }
+      ]
+    },
+    {
+      "name": "THS | ThePersonaManYT",
+      "players": [
+        {
+          "id": 5264850,
+          "tag": "ThePersonaManYT",
+          "slug": "user/21835fa6"
+        }
+      ]
+    },
+    {
+      "name": "EFT | Ayjae",
+      "players": [
+        {
+          "id": 5459751,
+          "tag": "Ayjae",
+          "slug": "user/71386987"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Xylophone",
+      "players": [
+        {
+          "id": 4952728,
+          "tag": "Xylophone",
+          "slug": "user/5f6e530d"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "EFT | Ayjae",
+      "players": [
+        {
+          "id": 5459751,
+          "tag": "Ayjae",
+          "slug": "user/71386987"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "BFGC | Nepped Hazama",
+      "players": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama",
+          "slug": "user/405082de"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "THS | ThePersonaManYT",
+      "players": [
+        {
+          "id": 5264850,
+          "tag": "ThePersonaManYT",
+          "slug": "user/21835fa6"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "MT | Mystovert",
+      "players": [
+        {
+          "id": 5264885,
+          "tag": "Mystovert",
+          "slug": "user/49d7080a"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Geo",
+      "players": [
+        {
+          "id": 5721358,
+          "tag": "Geo",
+          "slug": null
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "111160279",
+      "wPlayers": [
+        {
+          "id": 4952728,
+          "tag": "Xylophone"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5459751,
+          "tag": "Ayjae"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "111160310",
+      "wPlayers": [
+        {
+          "id": 5459751,
+          "tag": "Ayjae"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "111160309",
+      "wPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "111160307",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "111160278",
+      "wPlayers": [
+        {
+          "id": 4952728,
+          "tag": "Xylophone"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5459751,
+          "tag": "Ayjae"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "111160308",
+      "wPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "111160276",
+      "wPlayers": [
+        {
+          "id": 4952728,
+          "tag": "Xylophone"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "111160306",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5264850,
+          "tag": "ThePersonaManYT"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "111160305",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5264885,
+          "tag": "Mystovert"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "111160277",
+      "wPlayers": [
+        {
+          "id": 5459751,
+          "tag": "Ayjae"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "111160301",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5721358,
+          "tag": "Geo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "111160273",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "111160272",
+      "wPlayers": [
+        {
+          "id": 4952728,
+          "tag": "Xylophone"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5264850,
+          "tag": "ThePersonaManYT"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "111160274",
+      "wPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5264885,
+          "tag": "Mystovert"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "111160275",
+      "wPlayers": [
+        {
+          "id": 5459751,
+          "tag": "Ayjae"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "111160265",
+      "wPlayers": [
+        {
+          "id": 5264850,
+          "tag": "ThePersonaManYT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5721358,
+          "tag": "Geo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797210453114,
+  "source": "start.gg"
+}

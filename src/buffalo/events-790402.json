@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1380742,
+    "name": "Ultimate Singles",
+    "slug": "tournament/monday-night-smashball-115-corey-s-birthday-celebration-heart-of/event/ultimate-singles",
+    "numEntrants": 25,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1380745,
+    "name": "Random Squad Strike",
+    "slug": "tournament/monday-night-smashball-115-corey-s-birthday-celebration-heart-of/event/random-squad-strike",
+    "numEntrants": 19,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

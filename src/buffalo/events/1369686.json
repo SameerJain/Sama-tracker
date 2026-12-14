@@ -3,10 +3,20 @@
     "id": 785058,
     "name": "Monday Night SmashBall 113 + Melee Monthly @ Heart Of The Game",
     "slug": "tournament/monday-night-smashball-113-melee-monthly-heart-of-the-game",
-    "startAt": 1746484200,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 32,
+    "startAt": 1746484200,
+    "endAt": 1746503940,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 629994
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1369686,
@@ -196,6 +206,17 @@
           "id": 172316,
           "tag": "Woozie",
           "slug": "user/5ba7bd42"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "585Z | Clibs",
+      "players": [
+        {
+          "id": 1055253,
+          "tag": "Clibs",
+          "slug": "user/10e4bb31"
         }
       ]
     }
@@ -491,6 +512,7 @@
     }
   ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/monday-night-smashball"
+  "complete": true,
+  "fetchedAt": 1797210453114,
+  "source": "start.gg"
 }

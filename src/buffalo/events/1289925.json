@@ -1,0 +1,461 @@
+{
+  "tournament": {
+    "id": 746183,
+    "name": "Shut Up And Play! 2",
+    "slug": "tournament/shut-up-and-play-2",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 143,
+    "startAt": 1742616000,
+    "endAt": 1742695200,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1289925,
+    "name": "UMVC3",
+    "slug": "tournament/shut-up-and-play-2/event/umvc3",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 18,
+      "displayName": "Ultimate Marvel vs Capcom 3"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Wedge",
+      "players": [
+        {
+          "id": 538752,
+          "tag": "Wedge",
+          "slug": "user/b226a3de"
+        }
+      ]
+    },
+    {
+      "name": "OMG | NeoRussell",
+      "players": [
+        {
+          "id": 157384,
+          "tag": "Zatarra",
+          "slug": "user/9b943b23"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | ChaCha",
+      "players": [
+        {
+          "id": 152664,
+          "tag": "ChaCha",
+          "slug": "user/ae7dbbec"
+        }
+      ]
+    },
+    {
+      "name": "Kellen",
+      "players": [
+        {
+          "id": 4408,
+          "tag": "Kellen",
+          "slug": "user/b3bf2140"
+        }
+      ]
+    },
+    {
+      "name": "Dook",
+      "players": [
+        {
+          "id": 861679,
+          "tag": "Dook",
+          "slug": "user/c698b57f"
+        }
+      ]
+    },
+    {
+      "name": "NLG | | LastKnownSurvivor",
+      "players": [
+        {
+          "id": 902470,
+          "tag": "LastKnownSurvivor",
+          "slug": "user/a97f0f99"
+        }
+      ]
+    },
+    {
+      "name": "585Z | Clibs",
+      "players": [
+        {
+          "id": 1055253,
+          "tag": "Clibs",
+          "slug": "user/10e4bb31"
+        }
+      ]
+    },
+    {
+      "name": "Pineapples",
+      "players": [
+        {
+          "id": 965627,
+          "tag": "Pineapples",
+          "slug": "user/195815ce"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Wedge",
+      "players": [
+        {
+          "id": 538752,
+          "tag": "Wedge",
+          "slug": "user/b226a3de"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Kellen",
+      "players": [
+        {
+          "id": 4408,
+          "tag": "Kellen",
+          "slug": "user/b3bf2140"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "585Z | Clibs",
+      "players": [
+        {
+          "id": 1055253,
+          "tag": "Clibs",
+          "slug": "user/10e4bb31"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "OMG | NeoRussell",
+      "players": [
+        {
+          "id": 157384,
+          "tag": "Zatarra",
+          "slug": "user/9b943b23"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Dook",
+      "players": [
+        {
+          "id": 861679,
+          "tag": "Dook",
+          "slug": "user/c698b57f"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "NLG | | LastKnownSurvivor",
+      "players": [
+        {
+          "id": 902470,
+          "tag": "LastKnownSurvivor",
+          "slug": "user/a97f0f99"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "BFGC | ChaCha",
+      "players": [
+        {
+          "id": 152664,
+          "tag": "ChaCha",
+          "slug": "user/ae7dbbec"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Pineapples",
+      "players": [
+        {
+          "id": 965627,
+          "tag": "Pineapples",
+          "slug": "user/195815ce"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "86889576",
+      "wPlayers": [
+        {
+          "id": 538752,
+          "tag": "Wedge"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4408,
+          "tag": "Kellen"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "86889591",
+      "wPlayers": [
+        {
+          "id": 4408,
+          "tag": "Kellen"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1055253,
+          "tag": "Clibs"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "86889590",
+      "wPlayers": [
+        {
+          "id": 1055253,
+          "tag": "Clibs"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 157384,
+          "tag": "Zatarra"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "86889575",
+      "wPlayers": [
+        {
+          "id": 538752,
+          "tag": "Wedge"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4408,
+          "tag": "Kellen"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "86889589",
+      "wPlayers": [
+        {
+          "id": 1055253,
+          "tag": "Clibs"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 902470,
+          "tag": "LastKnownSurvivor"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "86889588",
+      "wPlayers": [
+        {
+          "id": 157384,
+          "tag": "Zatarra"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "86889587",
+      "wPlayers": [
+        {
+          "id": 1055253,
+          "tag": "Clibs"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 965627,
+          "tag": "Pineapples"
+        }
+      ],
+      "wScore": 4,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "86889573",
+      "wPlayers": [
+        {
+          "id": 538752,
+          "tag": "Wedge"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 902470,
+          "tag": "LastKnownSurvivor"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "86889586",
+      "wPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "wScore": 4,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "86889574",
+      "wPlayers": [
+        {
+          "id": 4408,
+          "tag": "Kellen"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 157384,
+          "tag": "Zatarra"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "86889570",
+      "wPlayers": [
+        {
+          "id": 902470,
+          "tag": "LastKnownSurvivor"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "86889571",
+      "wPlayers": [
+        {
+          "id": 157384,
+          "tag": "Zatarra"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 965627,
+          "tag": "Pineapples"
+        }
+      ],
+      "wScore": 4,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "86889572",
+      "wPlayers": [
+        {
+          "id": 4408,
+          "tag": "Kellen"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1055253,
+          "tag": "Clibs"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "86889569",
+      "wPlayers": [
+        {
+          "id": 538752,
+          "tag": "Wedge"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "wScore": 4,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797210453114,
+  "source": "start.gg"
+}

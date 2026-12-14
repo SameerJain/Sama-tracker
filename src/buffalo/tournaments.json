@@ -1,5 +1,24 @@
 [
   {
+    "id": 983048,
+    "name": "Buffalo Weekly 12/12/2026",
+    "slug": "tournament/buffalo-weekly-12-12-2026",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 21,
+    "startAt": 1797112800,
+    "endAt": 1797132600,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  {
     "id": 976231,
     "name": "Bonas Bonfire #5",
     "slug": "tournament/bonas-bonfire-5",

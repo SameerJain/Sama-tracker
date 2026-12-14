@@ -1,0 +1,575 @@
+{
+  "tournament": {
+    "id": 746183,
+    "name": "Shut Up And Play! 2",
+    "slug": "tournament/shut-up-and-play-2",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 143,
+    "startAt": 1742616000,
+    "endAt": 1742695200,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1289859,
+    "name": "Guilty Gear Strive",
+    "slug": "tournament/shut-up-and-play-2/event/guilty-gear-strive",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 33945,
+      "displayName": "Guilty Gear: Strive"
+    }
+  },
+  "entrants": [
+    {
+      "name": "NS | Kami99",
+      "players": [
+        {
+          "id": 879727,
+          "tag": "Kami99",
+          "slug": "user/969d29dc"
+        }
+      ]
+    },
+    {
+      "name": "585Z | Skar",
+      "players": [
+        {
+          "id": 1863548,
+          "tag": "Skar",
+          "slug": "user/efca1542"
+        }
+      ]
+    },
+    {
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "name": "Triiiclops",
+      "players": [
+        {
+          "id": 156811,
+          "tag": "Triiiclops",
+          "slug": "user/b72c1ae9"
+        }
+      ]
+    },
+    {
+      "name": "SN | Mugs",
+      "players": [
+        {
+          "id": 3386373,
+          "tag": "Mugs",
+          "slug": "user/619d0d26"
+        }
+      ]
+    },
+    {
+      "name": "SN | Gojira \"Joose\"",
+      "players": [
+        {
+          "id": 2437114,
+          "tag": "Gojira \"Joose\"",
+          "slug": "user/7433531b"
+        }
+      ]
+    },
+    {
+      "name": "Chimkan Sangwith",
+      "players": [
+        {
+          "id": 4622084,
+          "tag": "Chimkan Sangwith",
+          "slug": "user/a85dbb25"
+        }
+      ]
+    },
+    {
+      "name": "BB/SN | samba_migo",
+      "players": [
+        {
+          "id": 2909572,
+          "tag": "samba_migo",
+          "slug": "user/b7509f58"
+        }
+      ]
+    },
+    {
+      "name": "585Z | Clibs",
+      "players": [
+        {
+          "id": 1055253,
+          "tag": "Clibs",
+          "slug": "user/10e4bb31"
+        }
+      ]
+    },
+    {
+      "name": "585Z | JoeIdaho",
+      "players": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho",
+          "slug": "user/92cb25b1"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "NS | Kami99",
+      "players": [
+        {
+          "id": 879727,
+          "tag": "Kami99",
+          "slug": "user/969d29dc"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "585Z | Skar",
+      "players": [
+        {
+          "id": 1863548,
+          "tag": "Skar",
+          "slug": "user/efca1542"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "BB/SN | samba_migo",
+      "players": [
+        {
+          "id": 2909572,
+          "tag": "samba_migo",
+          "slug": "user/b7509f58"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Triiiclops",
+      "players": [
+        {
+          "id": 156811,
+          "tag": "Triiiclops",
+          "slug": "user/b72c1ae9"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "585Z | JoeIdaho",
+      "players": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho",
+          "slug": "user/92cb25b1"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "585Z | Clibs",
+      "players": [
+        {
+          "id": 1055253,
+          "tag": "Clibs",
+          "slug": "user/10e4bb31"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Chimkan Sangwith",
+      "players": [
+        {
+          "id": 4622084,
+          "tag": "Chimkan Sangwith",
+          "slug": "user/a85dbb25"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "SN | Mugs",
+      "players": [
+        {
+          "id": 3386373,
+          "tag": "Mugs",
+          "slug": "user/619d0d26"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "SN | Gojira \"Joose\"",
+      "players": [
+        {
+          "id": 2437114,
+          "tag": "Gojira \"Joose\"",
+          "slug": "user/7433531b"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "86898446",
+      "wPlayers": [
+        {
+          "id": 879727,
+          "tag": "Kami99"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1863548,
+          "tag": "Skar"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "86898477",
+      "wPlayers": [
+        {
+          "id": 1863548,
+          "tag": "Skar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2909572,
+          "tag": "samba_migo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "86898476",
+      "wPlayers": [
+        {
+          "id": 2909572,
+          "tag": "samba_migo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 156811,
+          "tag": "Triiiclops"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "86898475",
+      "wPlayers": [
+        {
+          "id": 156811,
+          "tag": "Triiiclops"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "86898474",
+      "wPlayers": [
+        {
+          "id": 2909572,
+          "tag": "samba_migo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "86898445",
+      "wPlayers": [
+        {
+          "id": 879727,
+          "tag": "Kami99"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1863548,
+          "tag": "Skar"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "86898472",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4622084,
+          "tag": "Chimkan Sangwith"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "86898444",
+      "wPlayers": [
+        {
+          "id": 1863548,
+          "tag": "Skar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 156811,
+          "tag": "Triiiclops"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "86898441",
+      "wPlayers": [
+        {
+          "id": 156811,
+          "tag": "Triiiclops"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "86898443",
+      "wPlayers": [
+        {
+          "id": 879727,
+          "tag": "Kami99"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2909572,
+          "tag": "samba_migo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "86898473",
+      "wPlayers": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1055253,
+          "tag": "Clibs"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "86898470",
+      "wPlayers": [
+        {
+          "id": 1055253,
+          "tag": "Clibs"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2437114,
+          "tag": "Gojira \"Joose\""
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "86898436",
+      "wPlayers": [
+        {
+          "id": 156811,
+          "tag": "Triiiclops"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1055253,
+          "tag": "Clibs"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "86898468",
+      "wPlayers": [
+        {
+          "id": 4622084,
+          "tag": "Chimkan Sangwith"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3386373,
+          "tag": "Mugs"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "86898442",
+      "wPlayers": [
+        {
+          "id": 1863548,
+          "tag": "Skar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4622084,
+          "tag": "Chimkan Sangwith"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "86898439",
+      "wPlayers": [
+        {
+          "id": 879727,
+          "tag": "Kami99"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "86898440",
+      "wPlayers": [
+        {
+          "id": 2909572,
+          "tag": "samba_migo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2437114,
+          "tag": "Gojira \"Joose\""
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "86898432",
+      "wPlayers": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3386373,
+          "tag": "Mugs"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797210453114,
+  "source": "start.gg"
+}

@@ -1,0 +1,518 @@
+{
+  "tournament": {
+    "id": 746183,
+    "name": "Shut Up And Play! 2",
+    "slug": "tournament/shut-up-and-play-2",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 143,
+    "startAt": 1742616000,
+    "endAt": 1742695200,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1289857,
+    "name": "Tekken Ball",
+    "slug": "tournament/shut-up-and-play-2/event/tekken-ball",
+    "numEntrants": 9,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  "entrants": [
+    {
+      "name": "BFGC | ChaCha",
+      "players": [
+        {
+          "id": 152664,
+          "tag": "ChaCha",
+          "slug": "user/ae7dbbec"
+        }
+      ]
+    },
+    {
+      "name": "Setsu",
+      "players": [
+        {
+          "id": 933904,
+          "tag": "Setsu",
+          "slug": "user/d3586cb3"
+        }
+      ]
+    },
+    {
+      "name": "JM | TTT | cptneccbrd",
+      "players": [
+        {
+          "id": 2645514,
+          "tag": "cptneccbrd",
+          "slug": "user/80c2a1f2"
+        }
+      ]
+    },
+    {
+      "name": "Valei",
+      "players": [
+        {
+          "id": 176565,
+          "tag": "Valei",
+          "slug": "user/d41e5ac9"
+        }
+      ]
+    },
+    {
+      "name": "Grandpa Feng",
+      "players": [
+        {
+          "id": 2038151,
+          "tag": "Grandpa Feng",
+          "slug": "user/fbb6b199"
+        }
+      ]
+    },
+    {
+      "name": "DEER | Mayasma",
+      "players": [
+        {
+          "id": 931739,
+          "tag": "Mayasma",
+          "slug": "user/9662ba7b"
+        }
+      ]
+    },
+    {
+      "name": "thewildvegetable",
+      "players": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable",
+          "slug": "user/bbb722c6"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | ATKofOpportunity",
+      "players": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity",
+          "slug": "user/17d4400c"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Bourgeois Tag",
+      "players": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag",
+          "slug": null
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "BFGC | ChaCha",
+      "players": [
+        {
+          "id": 152664,
+          "tag": "ChaCha",
+          "slug": "user/ae7dbbec"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "DEER | Mayasma",
+      "players": [
+        {
+          "id": 931739,
+          "tag": "Mayasma",
+          "slug": "user/9662ba7b"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Setsu",
+      "players": [
+        {
+          "id": 933904,
+          "tag": "Setsu",
+          "slug": "user/d3586cb3"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "thewildvegetable",
+      "players": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable",
+          "slug": "user/bbb722c6"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "BFGC | ATKofOpportunity",
+      "players": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity",
+          "slug": "user/17d4400c"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Grandpa Feng",
+      "players": [
+        {
+          "id": 2038151,
+          "tag": "Grandpa Feng",
+          "slug": "user/fbb6b199"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Valei",
+      "players": [
+        {
+          "id": 176565,
+          "tag": "Valei",
+          "slug": "user/d41e5ac9"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "JM | TTT | cptneccbrd",
+      "players": [
+        {
+          "id": 2645514,
+          "tag": "cptneccbrd",
+          "slug": "user/80c2a1f2"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | Bourgeois Tag",
+      "players": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag",
+          "slug": null
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "86907056",
+      "wPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 931739,
+          "tag": "Mayasma"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "86907087",
+      "wPlayers": [
+        {
+          "id": 931739,
+          "tag": "Mayasma"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 933904,
+          "tag": "Setsu"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "86907055",
+      "wPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 931739,
+          "tag": "Mayasma"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "86907086",
+      "wPlayers": [
+        {
+          "id": 933904,
+          "tag": "Setsu"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "86907084",
+      "wPlayers": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "86907085",
+      "wPlayers": [
+        {
+          "id": 933904,
+          "tag": "Setsu"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2038151,
+          "tag": "Grandpa Feng"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "86907083",
+      "wPlayers": [
+        {
+          "id": 933904,
+          "tag": "Setsu"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 176565,
+          "tag": "Valei"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "86907053",
+      "wPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "86907049",
+      "wPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 933904,
+          "tag": "Setsu"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "86907082",
+      "wPlayers": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2645514,
+          "tag": "cptneccbrd"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "86907078",
+      "wPlayers": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "86907042",
+      "wPlayers": [
+        {
+          "id": 933904,
+          "tag": "Setsu"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "86907054",
+      "wPlayers": [
+        {
+          "id": 931739,
+          "tag": "Mayasma"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2038151,
+          "tag": "Grandpa Feng"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "86907050",
+      "wPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 176565,
+          "tag": "Valei"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "86907052",
+      "wPlayers": [
+        {
+          "id": 2038151,
+          "tag": "Grandpa Feng"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "86907051",
+      "wPlayers": [
+        {
+          "id": 931739,
+          "tag": "Mayasma"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2645514,
+          "tag": "cptneccbrd"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797210453114,
+  "source": "start.gg"
+}

@@ -1,5 +1,5 @@
 {
-  "at": 1797043050565,
+  "at": 1797210453114,
   "tournaments": [
     {
       "id": 2270,
@@ -4499,6 +4499,24 @@
       "lng": -78.79334709999999,
       "owner": {
         "id": 629994
+      }
+    },
+    {
+      "id": 983048,
+      "name": "Buffalo Weekly 12/12/2026",
+      "slug": "tournament/buffalo-weekly-12-12-2026",
+      "city": "Buffalo",
+      "addrState": "NY",
+      "venueName": null,
+      "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+      "numAttendees": 21,
+      "startAt": 1797112800,
+      "endAt": 1797132600,
+      "isOnline": false,
+      "lat": 42.8753518,
+      "lng": -78.79334709999999,
+      "owner": {
+        "id": 2169072
       }
     },
     {

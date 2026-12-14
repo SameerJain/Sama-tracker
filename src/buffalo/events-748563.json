@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1294848,
+    "name": "Tekken 8 Ranbats",
+    "slug": "tournament/bfgc-2025-ranbats-season-1-week-4/event/tekken-8-ranbats",
+    "numEntrants": 16,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  {
+    "id": 1294849,
+    "name": "Street Fighter Ranbats",
+    "slug": "tournament/bfgc-2025-ranbats-season-1-week-4/event/street-fighter-ranbats",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  }
+]

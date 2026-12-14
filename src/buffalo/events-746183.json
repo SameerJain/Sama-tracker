@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1289856,
+    "name": "Tekken 8",
+    "slug": "tournament/shut-up-and-play-2/event/tekken-8",
+    "numEntrants": 60,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  {
+    "id": 1289858,
+    "name": "Street Fighter 6",
+    "slug": "tournament/shut-up-and-play-2/event/street-fighter-6",
+    "numEntrants": 46,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  },
+  {
+    "id": 1289864,
+    "name": "Super Smash Bros. Ultimate Singles",
+    "slug": "tournament/shut-up-and-play-2/event/super-smash-bros-ultimate-singles",
+    "numEntrants": 28,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1289863,
+    "name": "King of Fighters 15",
+    "slug": "tournament/shut-up-and-play-2/event/king-of-fighters-15",
+    "numEntrants": 14,
+    "videogame": {
+      "id": 36963,
+      "displayName": "The King of Fighters XV"
+    }
+  },
+  {
+    "id": 1289859,
+    "name": "Guilty Gear Strive",
+    "slug": "tournament/shut-up-and-play-2/event/guilty-gear-strive",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 33945,
+      "displayName": "Guilty Gear: Strive"
+    }
+  },
+  {
+    "id": 1289861,
+    "name": "Under Night In-Birth II",
+    "slug": "tournament/shut-up-and-play-2/event/under-night-in-birth-ii",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 50203,
+      "displayName": "Under Night In-Birth II Sys:Celes"
+    }
+  },
+  {
+    "id": 1289857,
+    "name": "Tekken Ball",
+    "slug": "tournament/shut-up-and-play-2/event/tekken-ball",
+    "numEntrants": 9,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  {
+    "id": 1289925,
+    "name": "UMVC3",
+    "slug": "tournament/shut-up-and-play-2/event/umvc3",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 18,
+      "displayName": "Ultimate Marvel vs Capcom 3"
+    }
+  },
+  {
+    "id": 1289862,
+    "name": "Granblue Fantasy Versus: Rising",
+    "slug": "tournament/shut-up-and-play-2/event/granblue-fantasy-versus-rising",
+    "numEntrants": 6,
+    "videogame": {
+      "id": 48548,
+      "displayName": "Granblue Fantasy Versus: Rising"
+    }
+  }
+]

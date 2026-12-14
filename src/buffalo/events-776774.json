@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1352752,
+    "name": "Redemption Bracket",
+    "slug": "tournament/ub-smash-club-home-stage-advantage/event/redemption-bracket",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1352753,
+    "name": "Home Stage Advantage",
+    "slug": "tournament/ub-smash-club-home-stage-advantage/event/home-stage-advantage",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

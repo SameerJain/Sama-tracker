@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1361534,
+    "name": "Redemption Bracket",
+    "slug": "tournament/the-arcadian-ub-smash-club/event/redemption-bracket",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1361533,
+    "name": "Ultimate Singles",
+    "slug": "tournament/the-arcadian-ub-smash-club/event/ultimate-singles",
+    "numEntrants": 22,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]
