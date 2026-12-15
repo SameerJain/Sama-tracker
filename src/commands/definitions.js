@@ -1,7 +1,7 @@
 import { ApplicationCommandOptionType as Option, ApplicationCommandType, ChannelType, PermissionFlagsBits } from 'discord.js';
 import * as startgg from '../startgg.js';
 import {
-  CHANNEL_AREAS, MAX_AUTO_TRACK_PLAYERS, MAX_STARTING_MAX, MIN_STARTING_MAX, STANDINGS, STARTING_LISTS, STAT_REPLY_MODES, SWITCHES, THREAD_MODES, WEEKDAYS, activeNotifications, commandsOn, messageEnabled, messageSettings,
+  CHANNEL_AREAS, MAX_AUTO_TRACK_PLAYERS, MAX_STARTING_MAX, MIN_STARTING_MAX, REG_REMINDER_LABELS, STANDINGS, STARTING_LISTS, STAT_REPLY_MODES, SWITCHES, THREAD_MODES, WEEKDAYS, activeNotifications, commandsOn, messageEnabled, messageSettings,
 } from '../message-settings.js';
 import { funCommands } from '../fun/index.js';
 import { commandsFor, language } from '../i18n.js';
@@ -73,9 +73,18 @@ const COMMAND_GROUPS = {
   status: { label: 'Bot status', commands: ['sama-status'] },
 };
 
-// the group a command is in, by its full name like "t-o tournament add", or null for one that's always on
-const groupOf = (name) => Object.keys(COMMAND_GROUPS)
-  .find((group) => COMMAND_GROUPS[group].commands.some((command) => `${name} `.startsWith(`${command} `))) ?? null;
+// A group can cover an entire command, a subcommand group or one subcommand.
+const commandGroups = new Map(Object.entries(COMMAND_GROUPS)
+  .flatMap(([group, { commands }]) => commands.map((name) => [name, group])));
+
+function groupOf(name) {
+  while (!commandGroups.has(name)) {
+    const end = name.lastIndexOf(' ');
+    if (end < 0) return null;
+    name = name.slice(0, end);
+  }
+  return commandGroups.get(name);
+}
 
 // The on/off switches stay available to TOs even when their dependent options are hidden.
 const POST_DEPENDENCIES = {
@@ -183,6 +192,7 @@ const SCHEDULE_OPTIONS = [
   { type: Option.Integer, name: 'upcoming_day', description: 'Upcoming this week day', choices: WEEKDAYS.map((name, value) => ({ name, value })) },
   { type: Option.String, name: 'upcoming_time', description: 'Upcoming this week time in 24-hour HH:MM, like 12:00' },
   { type: Option.String, name: 'timezone', description: 'Timezone for the weekly recap, standings and upcoming posts, like America/New_York', autocomplete: true },
+  { type: Option.String, name: 'reg_reminders', description: 'When registration reminders go out before registration ends', choices: Object.entries(REG_REMINDER_LABELS).map(([value, name]) => ({ name, value })) },
 ];
 
 const commands = [

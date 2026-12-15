@@ -1,4 +1,4 @@
-// /t-o auto-posts, /player-track posts, /notification-settings and the other settings replies in src/commands/settings.js
+// /t-o auto-posts, /notification-settings and the other settings replies in src/commands/settings.js
 export default {
   'Automatic tournament and weekly standings. Only TOs can change them': 'Clasificaciones automáticas por torneo y semanales. Solo los TO pueden cambiarlas',
   'Saved list tournament standings': 'Clasificación de la lista guardada por torneo',
@@ -37,8 +37,9 @@ export default {
   '**Weekly recap**': '**Resumen semanal**',
   '**Upcoming this week**': '**Próximos esta semana**',
   '**Posts:** {0} · **Day and time:** {1} {2} {3}': '**Se publica:** {0} · **Día y hora:** {1} {2} {3}',
-  '-# Set results, stream alerts, match calls, next opponents, top 8s and reg reminders here are the default for every tournament. /t-o tournament posts changes one tournament.':
-    '-# Los resultados de sets, avisos de stream, llamados de partida, próximos rivales, top 8 y recordatorios de inscripción de aquí son el valor por defecto de todos los torneos. /t-o tournament posts cambia un solo torneo.',
+  '**Registration reminders**': '**Recordatorios de registro**',
+  '**When:** {0}': '**Cuándo:** {0}',
+  'Pick usual, last day or last call for registration reminders.': 'Elige lo habitual, el último día o la última llamada para los recordatorios de registro.',
   '-# Stream alerts, match calls and next opponents still going on post when switched back on. Anything else missed while off stays skipped. Schedule changes apply to the next recap, weekly standings and Upcoming this week.':
     '-# Los avisos de stream, llamados de partida y próximos rivales que siguen en curso se publican al volver a encenderlos. Lo demás que pasó con el tipo apagado no se publica. Los cambios se aplican al próximo resumen, las clasificaciones semanales y Próximos esta semana.',
   '-# Weekly standings use the recap time even when the recap is off. Turn them on with `/t-o standings`.':
@@ -134,7 +135,6 @@ export default {
   'match calls on': 'llamados de partida activados',
   'match calls off': 'llamados de partida desactivados',
   'next opponents on': 'próximos rivales activados',
-  'set results on': 'resultados de sets activados',
   'stream alerts on': 'avisos de stream activados',
   'stream alerts off': 'avisos de stream desactivados',
   'reg reminders on': 'recordatorios de inscripción activados',

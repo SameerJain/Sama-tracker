@@ -8,17 +8,15 @@ export const STANDINGS = {
   saved_weekly: { label: 'Weekly standings for the saved list', about: 'Rank saved players by weekly singles set wins', startsOff: true },
 };
 
-// opt-out off: every tournament follows these switches for now. To restore /t-o tournament posts, put
-// tournament: true back on the six switches below and restore the subcommand in definitions.js and commands/tournaments.js.
 export const SWITCHES = {
-  sets: { label: 'Set results', about: 'Every finished set at a tracked tournament, and tracked players\' sets anywhere' /* opt-out off: , tournament: true */ },
-  streams: { label: 'Stream alerts', about: 'A set going on stream, pinging its players who turned on /notification-settings streams' /* opt-out off: , tournament: true */ },
-  calls: { label: 'Match calls', about: 'A set called to a station, pinging its players who turned on /notification-settings calls' /* opt-out off: , tournament: true */ },
-  next: { label: 'Next opponents', about: 'Who each player faces next, once both are known' /* opt-out off: , tournament: true */ },
+  sets: { label: 'Set results', about: 'Every finished set at a tracked tournament, and tracked players\' sets anywhere' },
+  streams: { label: 'Stream alerts', about: 'A set going on stream, pinging its players who turned on /notification-settings streams' },
+  calls: { label: 'Match calls', about: 'A set called to a station, pinging its players who turned on /notification-settings calls' },
+  next: { label: 'Next opponents', about: 'Who each player faces next, once both are known' },
   starting: { label: 'Tournament starting', about: 'An hour before a tournament starts, who\'s playing in it' },
   placements: { label: 'Tracked player placements', about: 'How tracked players placed at the end of a tournament' },
-  top8: { label: 'Top 8s', about: 'Each event\'s full top 8 at a tracked tournament' /* opt-out off: , tournament: true */ },
-  registration: { label: 'Registration reminders', about: 'Reminders before registration closes, plus the 1-hour DMs' /* opt-out off: , tournament: true */ },
+  top8: { label: 'Top 8s', about: 'Each event\'s full top 8 at a tracked tournament' },
+  registration: { label: 'Registration reminders', about: 'Reminders before registration closes, plus the 1-hour DMs' },
   events: { label: 'Discord events', about: 'A Discord event in the server for each tracked tournament', startsOff: true },
   slippi: { label: 'Slippi ranks', about: 'Slippi rank changes and the season wrap-up' },
   recap: { label: 'Weekly recap', about: 'Weekly singles records and placements for tracked players' },
@@ -43,12 +41,6 @@ export function messageEnabled(type, dueAt) {
   return dueAt == null || dueAt >= (messages.enabledAt?.[type] ?? 0);
 }
 
-// whether a post of this kind goes out for a tournament. every tournament follows the server switches now
-// (per-tournament overrides were retired), so a saved tracked.posts/onAt is left unread; the tournament
-// argument stays for callers that still have one at hand
-export function postsOn(type, tournament = null, dueAt) {
-  return messageEnabled(type, dueAt);
-}
 
 // how long a discord event runs when start.gg has no end time, per server. 5 hours is the
 // middle of a weekly, and each server tunes its own with /t-o auto-posts event_length
@@ -79,9 +71,22 @@ export const MAX_STARTING_MAX = 100;
 
 // who sees stat lookup replies, set by /t-o feature-select stat_replies. /scout and /run stay private in every mode
 export const STAT_REPLY_MODES = {
-  both: 'Both (public, or private:True)',
-  private: 'Private (only whoever ran it)',
-  public: 'Public (everyone sees them)',
+  both: 'Public, unless the runner asks for private',
+  private: 'Always private',
+  public: 'Always public',
+};
+
+// how many channel registration reminders go out, and when: hours before registration closes. the shorter
+// presets are suffixes of the usual four, so a saved reminder index still points at the same last calls
+export const REG_REMINDER_PRESETS = {
+  usual: [7 * 24, 3 * 24, 24, 6],
+  'last-day': [24, 6],
+  'last-call': [6],
+};
+export const REG_REMINDER_LABELS = {
+  usual: 'Usual (7 days, 3 days, 1 day, 6 hours)',
+  'last-day': 'Last day (1 day, 6 hours)',
+  'last-call': 'Last call only (6 hours)',
 };
 
 // optional separate channels set by /t-o channels. any area left unset falls back to the main posts channel
@@ -92,18 +97,24 @@ export const CHANNEL_AREAS = {
   stats: { label: 'Stat lookups', about: 'Stat lookup commands and their buttons only work here' },
 };
 
+const DEFAULT_SWITCHES = Object.fromEntries(Object.entries(SWITCHES).map(([type, { startsOff }]) => [type, !startsOff]));
+
+function disabledCommands() {
+  const { commandsOff } = state.messages;
+  return Array.isArray(commandsOff) ? commandsOff : [];
+}
+
 export function messageSettings() {
-  const defaults = Object.fromEntries(Object.entries(SWITCHES).map(([type, { startsOff }]) => [type, !startsOff]));
   const saved = state.messages.threads;
   // saved as true or false before there were three modes
   const threads = saved === true ? 'tournament' : Object.hasOwn(THREAD_MODES, saved) ? saved : 'off';
   const startingList = Object.hasOwn(STARTING_LISTS, state.messages.startingList) ? state.messages.startingList : 'members';
   const statReplies = Object.hasOwn(STAT_REPLY_MODES, state.messages.statReplies) ? state.messages.statReplies : 'both';
-  const commandsOff = Array.isArray(state.messages.commandsOff) ? state.messages.commandsOff : [];
+  const regReminders = Object.hasOwn(REG_REMINDER_PRESETS, state.messages.regReminders) ? state.messages.regReminders : 'usual';
   const autoTrackNames = Array.isArray(state.messages.autoTrackNames) ? state.messages.autoTrackNames.filter((name) => typeof name === 'string' && name) : [];
   return {
-    ...defaults, ...DEFAULT_RECAP_SCHEDULE, ...DEFAULT_UPCOMING_SCHEDULE, eventLength: DEFAULT_EVENT_LENGTH_HOURS, startingMax: DEFAULT_STARTING_MAX, autoTrackPlayers: 0,
-    ...state.messages, threads, startingList, statReplies, commandsOff, autoTrackNames,
+    ...DEFAULT_SWITCHES, ...DEFAULT_RECAP_SCHEDULE, ...DEFAULT_UPCOMING_SCHEDULE, eventLength: DEFAULT_EVENT_LENGTH_HOURS, startingMax: DEFAULT_STARTING_MAX, autoTrackPlayers: 0,
+    ...state.messages, threads, startingList, statReplies, regReminders, commandsOff: disabledCommands(), autoTrackNames,
   };
 }
 
@@ -120,7 +131,7 @@ export const NOTIFICATION_POSTS = {
   dm_registration: 'registration', dm_start: 'registration',
 };
 export const activeNotifications = () => Object.keys(NOTIFICATION_POSTS).filter((key) => messageEnabled(NOTIFICATION_POSTS[key]));
-export const commandsOn = (group) => !messageSettings().commandsOff.includes(group)
+export const commandsOn = (group) => !disabledCommands().includes(group)
   && (group !== 'pings' || activeNotifications().length > 0);
 
 // the role /notification-settings registration hands out and reg reminders ping, so one ping reaches everyone
@@ -130,7 +141,7 @@ export const REG_ROLE = 'Reg Reminders';
 // green for a tracked win, red for a loss, gold when two tracked players meet and blue when
 // nobody tracked played. off, every set result card stays blue. small crews turn it on to see
 // each member at a glance, big servers leave it off
-export const setResultColors = () => messageSettings().setColors === true;
+export const setResultColors = () => state.messages.setColors === true;
 
 // what /t-o saved-list can narrow to the players on it, in the order it lists them. colors is set_colors' green and red,
 // which then only go by how someone on the list did

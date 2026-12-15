@@ -10,7 +10,7 @@ process.env.STATE_DIR = directory;
 // the fun posts would call Claude on import
 delete process.env.ANTHROPIC_API_KEY;
 const { state, flushSave } = await import('../src/store.js');
-const { commands } = await import('../src/commands/index.js');
+const { commands, handleCommand } = await import('../src/commands/index.js');
 const embeds = await import('../src/embeds/index.js');
 const tracker = await import('../src/tracker.js');
 const startgg = await import('../src/startgg.js');
@@ -145,7 +145,7 @@ test('saved reg reminders become tracked tournaments, and match call pings move 
   tracker.migrateTracking(now);
 
   assert.equal(state.regReminders, undefined);
-  assert.deepEqual(state.tournaments[5].tracked, { by: 'manual', at: now, posts: {} });
+  assert.deepEqual(state.tournaments[5].tracked, { by: 'manual', at: now });
   assert.deepEqual(state.tournaments[5].reminder, { deadline: now + 3600, next: 2 });
   // its sets are looked at from now on, and the next tournament check fills in the rest
   assert.equal(state.tournaments[5].lastCheck, now);
@@ -229,6 +229,52 @@ test('the last call waits until 6 hours before registration closes', async () =>
   assert.equal(sent[0].content, '<@fan> last call');
   assert.equal(state.tournaments[1].reminder.next, 4);
   state.regPings = [];
+  state.tournaments = {};
+});
+
+test('the last-call reminder preset sends only the 6 hour call', async () => {
+  const now = Math.floor(Date.now() / 1000);
+  state.messages = { regReminders: 'last-call' };
+  state.regPings = ['fan'];
+  let closesAt = now + 8 * 3600;
+  state.tournaments = { 1: { id: 1, name: 'Local', slug: 'tournament/local', startAt: now + 86400, entries: [], tracked, reminder: {} } };
+  mockApi(({ query }) => {
+    if (query.includes('participants(')) return { tournament: { participants: { pageInfo: { totalPages: 1 }, nodes: [] } } };
+    return { tournament: { id: 1, name: 'Local', slug: 'tournament/local', startAt: now + 86400, endAt: now + 90000, registrationClosesAt: closesAt, isRegistrationOpen: true, images: [], events: [] } };
+  });
+  const sent = [];
+  const channel = { send: async (payload) => sent.push(payload) };
+
+  // 8 hours out is not due yet under the preset, and the next reminder is the only one left
+  await tracker.postRegReminders(channel);
+  assert.equal(sent.length, 0);
+  assert.equal(state.tournaments[1].reminder.next, 0);
+
+  closesAt = now + 5 * 3600;
+  await tracker.postRegReminders(channel);
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].content, '<@fan> last call');
+  assert.equal(state.tournaments[1].reminder.next, 1);
+  state.messages = {};
+  state.regPings = [];
+  state.tournaments = {};
+});
+
+test('changing the reminder preset re-spots each tournament\'s next reminder', async () => {
+  const now = Math.floor(Date.now() / 1000);
+  state.messages = {};
+  state.tournaments = { 1: { id: 1, name: 'Local', slug: 'tournament/local', startAt: now + 864000, entries: [], tracked, reminder: { deadline: now + 8 * 3600, next: 3 } } };
+  const calls = [];
+  await handleCommand({
+    commandName: 't-o', guildId: null, user: { id: 'me' }, memberPermissions: { has: () => true },
+    options: { getSubcommand: () => 'schedule', getSubcommandGroup: () => null, getString: (name) => name === 'reg_reminders' ? 'last-call' : null, getInteger: () => null },
+    reply: async (result) => calls.push(result), editReply: async (result) => calls.push(result), deferReply: async () => {}, followUp: async (result) => calls.push(result),
+  });
+  assert.equal(state.messages.regReminders, 'last-call');
+  // was the usual preset's 6 hour call (index 3); under last-call it is the only one left (index 0)
+  assert.equal(state.tournaments[1].reminder.next, 0);
+  assert.match(calls.at(-1).content, /Last call only \(6 hours\)/);
+  state.messages = {};
   state.tournaments = {};
 });
 

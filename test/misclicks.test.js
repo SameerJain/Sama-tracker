@@ -597,6 +597,11 @@ test('/t-o cleanup untracks players whose start.gg discord is not in the server,
   const removed = (await press(asked, 'Untrack them')).calls[0][1];
   assert.equal(removed.content, 'Untracked 1 player.');
   assert.deepEqual(Object.keys(state.players).sort(), ['1', '3']);
+  // revoked between removing and undoing: the undo is refused and its record kept for when they're a TO again
+  const refusedUndo = await press(removed, 'Undo', 'runner', null, { to: false });
+  assert.deepEqual(refusedUndo.calls.map(([kind]) => kind), ['update', 'followUp']);
+  assert.match(refusedUndo.calls[1][1].content, /not a TO anymore/);
+  assert.equal(state.players[2], undefined);
   assert.equal((await press(removed, 'Undo')).calls[0][1].content, 'Tracking 1 player again, with the same settings as before.');
   assert.equal(state.players[2].discordId, 'away-discord');
 
@@ -679,11 +684,12 @@ test('a confirm pressed twice at once in two servers runs once per server', asyn
     update: async () => { await gate; return 'updated'; },
     reply: async (result) => result,
   });
+  const untilRuns = async (n) => { for (let i = 0; i < 200 && runs < n; i++) await new Promise(setImmediate); };
   const first = pressAs('g1');
-  await new Promise(setImmediate);
+  await untilRuns(1);
   // the same press in another server is a different lock, so it runs too instead of hearing one press is enough
   const second = pressAs('g2');
-  await new Promise(setImmediate);
+  await untilRuns(2);
   release();
   assert.equal(await first, 'updated');
   assert.equal(await second, 'updated');
@@ -698,7 +704,7 @@ test('a confirm pressed twice at once in two servers runs once per server', asyn
     update: async () => { await gateSame; return 'updated'; },
     reply: async (result) => result,
   });
-  await new Promise(setImmediate);
+  await untilRuns(1);
   const two = await handleChoice({
     customId: 'confirm:server-lock-kind:target:runner', guildId: 'g1', user: { id: 'runner' },
     update: async () => 'updated',

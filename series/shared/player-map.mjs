@@ -106,6 +106,8 @@ export function wireMap(root, { pins, areas, home, outside, maxZoom }) {
     }
   }
   function load() {
+    // a page opened by double-click (file:) sends no Referer, and OpenStreetMap blocks its tiles without one; the live site and a local http server send one
+    if (window.location?.protocol === 'file:') { box.textContent = 'This page was opened as a local file, so the map tiles cannot load. Every place is in the list below.'; return; }
     const css = document.createElement('link');
     Object.assign(css, { rel: 'stylesheet', href: outside.css, integrity: outside.cssHash, crossOrigin: '' });
     const js = document.createElement('script');

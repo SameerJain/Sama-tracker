@@ -40663,5 +40663,200 @@
         ]
       }
     ]
+  },
+  {
+    "eventId": 1771611,
+    "tournamentId": 982363,
+    "entrants": [
+      {
+        "name": "knox",
+        "players": [
+          {
+            "id": 5723448,
+            "tag": "knox"
+          }
+        ]
+      },
+      {
+        "name": "DrkF | yeehaw",
+        "players": [
+          {
+            "id": 2194631,
+            "tag": "yeehaw"
+          }
+        ]
+      },
+      {
+        "name": "716 | mfy.gg | Fresh",
+        "players": [
+          {
+            "id": 271875,
+            "tag": "Fresh"
+          }
+        ]
+      },
+      {
+        "name": "Mufasa",
+        "players": [
+          {
+            "id": 5723434,
+            "tag": "Mufasa"
+          }
+        ]
+      },
+      {
+        "name": "Kyubi~",
+        "players": [
+          {
+            "id": 4947159,
+            "tag": "Kyubi~"
+          }
+        ]
+      },
+      {
+        "name": "Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
+          }
+        ]
+      },
+      {
+        "name": "Fal | DragonEmperorLuke",
+        "players": [
+          {
+            "id": 3512075,
+            "tag": "DragonEmperorLuke"
+          }
+        ]
+      },
+      {
+        "name": "Humza",
+        "players": [
+          {
+            "id": 1493023,
+            "tag": "Humza"
+          }
+        ]
+      },
+      {
+        "name": "Winds",
+        "players": [
+          {
+            "id": 134119,
+            "tag": "Winds"
+          }
+        ]
+      },
+      {
+        "name": "Samatron",
+        "players": [
+          {
+            "id": 1176894,
+            "tag": "Samatron"
+          }
+        ]
+      },
+      {
+        "name": "Fal | Eliminate",
+        "players": [
+          {
+            "id": 2676871,
+            "tag": "Eliminate"
+          }
+        ]
+      },
+      {
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      },
+      {
+        "name": "716 | Pirate token",
+        "players": [
+          {
+            "id": 997342,
+            "tag": "Pirate token"
+          }
+        ]
+      },
+      {
+        "name": "Fal | ShockFire101",
+        "players": [
+          {
+            "id": 1997837,
+            "tag": "ShockFire101"
+          }
+        ]
+      },
+      {
+        "name": "QBrawl",
+        "players": [
+          {
+            "id": 2899697,
+            "tag": "QBrawl"
+          }
+        ]
+      },
+      {
+        "name": "reverse",
+        "players": [
+          {
+            "id": 3563797,
+            "tag": "reverse"
+          }
+        ]
+      },
+      {
+        "name": "YorzTruly | Links",
+        "players": [
+          {
+            "id": 1584208,
+            "tag": "Links"
+          }
+        ]
+      },
+      {
+        "name": "iModerz",
+        "players": [
+          {
+            "id": 172486,
+            "tag": "iModerz"
+          }
+        ]
+      },
+      {
+        "name": "Grilled Cheese",
+        "players": [
+          {
+            "id": 4114317,
+            "tag": "Grilled Cheese"
+          }
+        ]
+      },
+      {
+        "name": "SC | King David",
+        "players": [
+          {
+            "id": 1075630,
+            "tag": "King David"
+          }
+        ]
+      },
+      {
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
+      }
+    ]
   }
 ]

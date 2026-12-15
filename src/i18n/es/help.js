@@ -3,8 +3,6 @@ export default {
   'Sama-tracker': 'Sama-tracker',
   // the short card
   '**Start here**': '**Empieza aquí**',
-  '`/player-track add` post your placements here · `/player-track posts` your set results and stream alerts too':
-    '`/player-track add` publica aquí tus posiciones · `/player-track posts` también tus resultados de sets y avisos de stream',
   '`/notification-settings` choose your pings and DMs': '`/notification-settings` elige tus avisos y mensajes directos',
   '`/help verbose:True` the full list with the details': '`/help verbose:True` la lista completa con los detalles',
   '**Look up stats**': '**Consulta estadísticas**',
@@ -17,8 +15,6 @@ export default {
   '`/characters` reported characters · `/doubles` 2v2 record':
     '`/characters` personajes reportados · `/doubles` récord en 2v2',
   '**TOs**': '**TOs**',
-  '`/t-o tournament add tournament:` post every set, stream, call and top 8 from it · `/t-o tournament posts` change what one posts':
-    '`/t-o tournament add tournament:` publica cada set, stream, llamado y top 8 de un torneo · `/t-o tournament posts` cambia lo que publica uno',
   '`/t-o role add user:` hand out the TO role · `/t-o role set role:` use an existing role':
     '`/t-o role add user:` da el rol TO · `/t-o role set role:` usa un rol que ya existe',
   '-# TOs can use `/t-o auto-posts`, track, untrack, change posts and set pings for anyone. Until the server has a TO role, Manage Server counts as one':
@@ -67,8 +63,6 @@ export default {
   '`/player-track remove` stop tracking yourself, or anyone if you\'re a TO. Asks first, then Undo puts them back with their settings for a minute':
     '`/player-track remove` deja de seguirte, o a cualquiera si eres TO. Pregunta primero, y luego Deshacer lo devuelve con sus ajustes durante un minuto',
   '`/player-track list` everyone tracked, and the tracked tournaments': '`/player-track list` todos los jugadores seguidos y los torneos seguidos',
-  '`/player-track posts` your set results and stream alerts on or off. TOs can change anyone\'s, or everyone\'s with `player:all`, which asks first. Anyone can look':
-    '`/player-track posts` enciende o apaga tus resultados de sets y avisos de stream. Los TOs pueden cambiar los de cualquiera, o los de todos con `player:all`, que pregunta primero. Cualquiera puede verlos',
   '`/t-o cleanup` untrack everyone whose start.gg Discord isn\'t in this server. Asks first. TOs only':
     '`/t-o cleanup` deja de seguir a todos los que no tengan su Discord de start.gg en este servidor. Pregunta primero. Solo TOs',
   '`/tracked-upcoming` tracked tournaments, and any other with 3 or more tracked players. `player:` checks one person, live from start.gg when linked but not tracked, `user:` a server member, and `game:` limits to Ultimate or Melee (both when left out)':
@@ -76,8 +70,6 @@ export default {
   '`/recent` latest sets': '`/recent` últimos sets',
   '`/run` your run and next opponent in each bracket, soonest first, with the station and scheduled time when the TO sets them. Only you see it, and its head-to-head buttons too':
     '`/run` tu recorrido y próximo rival en cada bracket, el más próximo primero, con la estación y la hora programada cuando el TO las pone. Solo tú lo ves, y sus botones de cara a cara también',
-  '-# New players start with set results and stream alerts off. `player:all` works with posts, upcoming and recent. Leaving `player` out means you':
-    '-# Los jugadores nuevos empiezan con los resultados de sets y avisos de stream apagados. `player:all` funciona con posts, upcoming y recent. Dejar `player` vacío significa tú',
   '-# Players with no reported sets in 6 months come off the track list on their own':
     '-# Quien pase 6 meses sin sets reportados sale solo de la lista de seguidos',
   '`/t-o role add` give someone the TO role. TOs only': '`/t-o role add` dale a alguien el rol TO. Solo TOs',
@@ -143,12 +135,8 @@ export default {
   '`/slippi leaderboard` best rank first. `hide_inactive:True` hides players with no ranked sets this season': '`/slippi leaderboard` primero el mejor rango. `hide_inactive:True` oculta a quienes no jugaron sets ranked esta temporada',
   '-# Cards show the rank badge and their most played character. Tracked players get added on their own once their code turns up in a start.gg netplay registration. Ranks come from slippi.gg, which has no public API, so this can break if Slippi changes it':
     '-# Las tarjetas muestran la insignia de rango y el personaje más jugado. Los jugadores seguidos se agregan solos en cuanto su código aparece en una inscripción de netplay en start.gg. Los rangos salen de slippi.gg, que no tiene API pública, así que esto puede fallar si Slippi la cambia',
-  '`/t-o tournament add` track a tournament. What it posts follows `/t-o auto-posts`, and `registration:` sets reg reminders and 1-hour DMs for it alone. `schedule:` sets custom reminder times, `add_event:on` also makes a Discord event':
-    '`/t-o tournament add` sigue un torneo. Lo que publica sigue a `/t-o auto-posts`, y `registration:` fija solo para él los recordatorios de inscripción y los DMs 1 hora antes. `schedule:` pone horarios de recordatorio propios, `add_event:on` también crea un evento de Discord',
   '`/t-o tournament remove` stop tracking one. Asks first, then Undo puts it back for a minute':
     '`/t-o tournament remove` deja de seguir uno. Pregunta primero, y luego Deshacer lo devuelve durante un minuto',
-  '`/t-o tournament posts` one tracked tournament\'s sets, streams, calls, next opponents, top 8s and registration on or off. `default` follows `/t-o auto-posts` again. `schedule:` changes the reminder times, `schedule:default` goes back to the usual four':
-    '`/t-o tournament posts` enciende o apaga los sets, streams, llamados, próximos rivales, top 8 e inscripción de un torneo seguido. `default` vuelve a seguir a `/t-o auto-posts`. `schedule:` cambia los horarios de recordatorio, `schedule:default` vuelve a los cuatro de siempre',
   '`/who-registered` who here is registered, by name so nobody gets pinged. `by_event:True` groups it by event':
     '`/who-registered` quién de aquí está inscrito, por nombre para que nadie reciba ping. `by_event:True` lo agrupa por evento',
   '`/registration-warn` warn someone who isn\'t registered yet. If they are, it just says so. Once per person per tournament in 12 hours, and 10 a day from anyone but a TO':
@@ -209,8 +197,6 @@ export default {
     '**Próximos esta semana.** Los torneos en los que se inscribieron los jugadores seguidos, hasta el siguiente. Se activa con `upcoming` en `/t-o auto-posts` y su horario va en `/t-o schedule`, domingo 9 pm ET por defecto',
   '**Back online.** After the bot was off 10 minutes or more, for how long and that commands sent then need sending again. While start.gg is down, commands say so right away and the bot\'s status shows it':
     '**De vuelta en línea.** Cuando el bot estuvo apagado 10 minutos o más, por cuánto tiempo y que los comandos de ese rato hay que mandarlos otra vez. Mientras start.gg está caído, los comandos lo avisan enseguida y el estado del bot lo muestra',
-  '-# Set results, stream alerts, match calls, next opponents, top 8s and registration reminders follow `/t-o auto-posts` at every tournament, and `/t-o tournament posts` turns them on or off for one. Off means none of those cards from it and no pings. Live ones still going on post when turned back on':
-    '-# Los resultados de sets, avisos de stream, llamados de partida, próximos rivales, top 8 y recordatorios de inscripción siguen `/t-o auto-posts` en todos los torneos, y `/t-o tournament posts` los enciende o apaga para uno. Apagado significa ninguna de esas tarjetas de ese torneo y ningún ping. Los que siguen en curso se publican al volver a encenderlos',
   '-# Tracked tournaments post their set results, stream alerts, match calls and next opponents in a thread. `/t-o auto-posts threads` picks off, one thread per tournament or one per event for everything, and one per event applies to tracked tournaments too. Each thread pins its channel card until the tournament ends. If a thread can\'t be used, they post here':
     '-# Los torneos seguidos publican sus resultados de sets, avisos de stream, llamados de partida y próximos rivales en un hilo. `/t-o auto-posts threads` elige entre apagado, un hilo por torneo o uno por evento para todo, y uno por evento aplica también a los torneos seguidos. Cada hilo fija su tarjeta en el canal hasta que termina el torneo. Si no se puede usar un hilo, se publican aquí',
   '-# Page {0}/{1}': '-# Página {0}/{1}',

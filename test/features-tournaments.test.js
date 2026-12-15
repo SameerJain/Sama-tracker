@@ -247,8 +247,6 @@ test('top 8s only come from tracked tournaments, every event with everyone in it
   assert.equal(untracked.resultsPosted, true);
   assert.equal(untracked.top8Posted, true);
 
-  // and switched off server-wide, neither does a tracked one. opt-out off: a tournament's own top8: false did too, as
-  // [{}, false] below
   for (const [messages, top8] of [[{ top8: false }, undefined]]) {
     state.messages = messages;
     sent.length = 0;

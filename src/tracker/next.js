@@ -2,7 +2,7 @@ import * as startgg from '../startgg.js';
 import * as embeds from '../embeds/index.js';
 import { t } from '../i18n.js';
 import { state, save } from '../store.js';
-import { postsOn } from '../message-settings.js';
+import { messageEnabled } from '../message-settings.js';
 import { linkedPlayer } from '../commands/shared.js';
 import {
   currentChannel, secondsNow, sendPinging, postRefs, editPost, named, mentionable, mentions, trackedLive, trackedFor, eventsOf, endTime,
@@ -106,7 +106,7 @@ export async function postNextOpponents(postChannel = currentChannel()) {
   try {
     const people = nexters();
     // nothing to look for costs no request. with next off server-wide, only tracked tournaments turned on can post
-    if (!trackedLive('next').length && (!people.length || !postsOn('next'))) return;
+    if (!trackedLive('next').length && (!people.length || !messageEnabled('next'))) return;
     const now = secondsNow();
     for (const set of await candidates(people)) {
       const tournament = trackedFor(set);
@@ -114,7 +114,7 @@ export async function postNextOpponents(postChannel = currentChannel()) {
       const inSet = people.filter((player) => set.sides.some((side) => side.playerIds.includes(player.playerId)));
       const ids = [...new Set(inSet.map((player) => player.discordId).filter(mentionable))];
       // off isn't consumed, so a set still unplayed when next comes back on posts then
-      if (!postsOn('next', tournament)) continue;
+      if (!messageEnabled('next')) continue;
       // untracked tournaments only post for someone pinged. a bracket or pool starting would be a wall of cards,
       // so round 1 at a tracked one does too
       if (!ids.length && (!tournament || set.roundNumber === 1)) continue;
@@ -160,7 +160,7 @@ async function sendNext(set, inSet, discordIds, postChannel) {
   const components = h2hRow(set, inSet[0] ?? { playerId: set.sides[0].playerIds[0] });
   const people = { ...Object.fromEntries(inSet.map((player) => [player.userId, player])), ...state.players };
   const text = t('Next opponent');
-  const sent = await sendPinging(tournamentPosts(set, postChannel), () => postsOn('next', trackedFor(set)), discordIds, text, embeds.nextOpponent(set, people), components);
+  const sent = await sendPinging(tournamentPosts(set, postChannel), () => messageEnabled('next'), discordIds, text, embeds.nextOpponent(set, people), components);
   rememberButton(sent, set, components);
   return { sent, text };
 }

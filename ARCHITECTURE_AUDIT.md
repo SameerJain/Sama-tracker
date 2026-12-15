@@ -6,6 +6,8 @@
 
 This is a read-only review of the Discord runtime, including its owner controls. The separate series websites, the quality of individual archive records and production data are outside scope. I made no changes to address the debt below. The new command names, dashboard interactions, helper answers and question feed were requested separately.
 
+> **Follow-up, 15 December 2026.** This audit describes the December 13 checkout. See the [current architecture and fixes](docs/architecture.md) for file locations, regression coverage and remaining tradeoffs.
+
 ## How the bot works today
 
 ```text

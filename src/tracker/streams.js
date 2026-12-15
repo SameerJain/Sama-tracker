@@ -3,9 +3,9 @@ import * as startgg from '../startgg.js';
 import * as embeds from '../embeds/index.js';
 import { t } from '../i18n.js';
 import { state, save } from '../store.js';
-import { playersFor, postsOn, setCounts } from '../message-settings.js';
+import { playersFor, messageEnabled, setCounts } from '../message-settings.js';
 import { linkedPlayer } from '../commands/shared.js';
-import { currentChannel, secondsNow, sendPinging, posting, trackedFor, alertsOn, endTime, RUNS_LATE_HOURS, HOUR } from './shared.js';
+import { currentChannel, secondsNow, sendPinging, posting, endTime, RUNS_LATE_HOURS, HOUR } from './shared.js';
 import { tournamentPosts } from './threads.js';
 import { h2hRow, rememberButton } from './buttons.js';
 
@@ -14,9 +14,10 @@ import { h2hRow, rememberButton } from './buttons.js';
 // someone from the list
 async function streamedNow() {
   const found = new Map();
+  if (!messageEnabled('streams')) return found;
   try {
-    const playerIds = Object.values(playersFor('streams')).filter(alertsOn).map((player) => player.playerId);
-    for (const set of await startgg.getStreamedSets(playerIds)) if (postsOn('streams', trackedFor(set))) found.set(set.id, set);
+    const playerIds = Object.values(playersFor('streams')).map((player) => player.playerId);
+    for (const set of await startgg.getStreamedSets(playerIds)) if (messageEnabled('streams')) found.set(set.id, set);
   } catch (err) {
     console.error('checking streams failed:', err.message);
   }
@@ -29,7 +30,7 @@ async function streamedNow() {
       for (const queue of await startgg.getStreamQueues(tournament.id)) {
         for (const set of setsToAnnounce(queue.sets)) {
           if (!setCounts('streams', set)) continue;
-          if (everyone || (hasPlayerWithAlerts(set) && postsOn('streams', trackedFor(set)))) found.set(set.id, set);
+          if (everyone || (hasPlayerWithAlerts(set) && messageEnabled('streams'))) found.set(set.id, set);
         }
       }
     } catch (err) {
@@ -45,7 +46,7 @@ const STREAM_CONFIRM_MS = 30_000;
 // the card in the set's thread, pinging ids, with its head to head button saved to come off later
 async function announce(set, ids, postChannel) {
   const components = h2hRow(set);
-  const sent = await sendPinging(tournamentPosts(set, postChannel), () => postsOn('streams', trackedFor(set)), ids, t('on stream'), embeds.onStream(set, state.players), components);
+  const sent = await sendPinging(tournamentPosts(set, postChannel), () => messageEnabled('streams'), ids, t('on stream'), embeds.onStream(set, state.players), components);
   rememberButton(sent, set, components);
 }
 
@@ -62,7 +63,7 @@ export async function postStreamAlerts(postChannel = currentChannel(), confirmAf
     }
     const newIds = ids.filter((id) => !pinged.discordIds.includes(id));
     if (!newIds.length) continue;
-    if (postsOn('streams', trackedFor(set))) {
+    if (messageEnabled('streams')) {
       try {
         await announce(set, newIds, postChannel);
       } catch (err) {
@@ -85,7 +86,7 @@ export async function postStreamAlerts(postChannel = currentChannel(), confirmAf
       // taken off stream or moved to another one. the next check looks again once it settles
       if (!set || set.stream.streamName !== stream.streamName || state.streamed.includes(id)) continue;
       // only whoever is playing and has /notification-settings streams on
-      if (postsOn('streams', trackedFor(set))) {
+      if (messageEnabled('streams')) {
         const ids = streamPingIds(set);
         try {
           await announce(set, ids, postChannel);
@@ -131,11 +132,11 @@ function liveTournaments() {
     // doneAt means every event they're in has finished, or every event at a tracked one
     if (tournament.resultsPosted || tournament.doneAt || !(tournament.startAt <= now)) return false;
     if (now > endTime(tournament) + RUNS_LATE_HOURS * HOUR) return false;
-    return posting(tournament, 'streams') || (tournament.entries ?? []).some((entry) => alertsOn(state.players[entry.userId]));
+    return posting(tournament, 'streams') || (tournament.entries ?? []).some((entry) => state.players[entry.userId]);
   });
 }
 
 function hasPlayerWithAlerts(set) {
-  const players = Object.values(state.players).filter(alertsOn);
+  const players = Object.values(state.players).filter(Boolean);
   return set.sides.some((side) => players.some((player) => side.playerIds.includes(player.playerId)));
 }

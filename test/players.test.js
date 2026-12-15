@@ -341,12 +341,9 @@ test('linked people can be picked in lookups, but not in the commands about what
   // by the id autocomplete sends, or typed out
   assert.equal((await run('stats', 'crew-discord', { player: '7' })).embeds[0].data.title, 'Me');
   assert.equal((await run('stats', 'crew-discord', { player: 'me' })).embeds[0].data.title, 'Me');
-  for (const subcommand of [/* opt-out off: 'posts', */ 'remove']) {
-    const reply = await run('player-track', 'crew-discord', { player: '7', sets: 'off', stream: 'off' }, subcommand);
-    assert.match(reply.content, /Only tracked players can be picked here/, subcommand);
-  }
-  assert.equal(state.links['me-discord'].streamAlerts, undefined);
-  assert.equal(state.links['me-discord'].setResults, undefined);
+  const reply = await run('player-track', 'crew-discord', { player: '7' }, 'remove');
+  assert.match(reply.content, /Only tracked players can be picked here/);
+  assert.equal(state.links['me-discord'], me);
 });
 
 test('/scout works for someone linked, as long as start.gg still has their discord', async () => {
@@ -595,8 +592,7 @@ test('/player-track add says their placements, set results and stream alerts pos
   mockApi(({ query }) => (query.includes('user(slug:') ? { user: { id: 8, slug: 'user/new', player: { id: 80, gamerTag: 'New' } } } : {}));
   const reply = await run('player-track', 'to-discord', { profile: 'start.gg/user/new' }, 'add');
   assert.match(reply.embeds[0].data.description, /^Now tracking \[New\].*\. Their placements, set results and stream alerts post here\.$/);
-  assert.equal(state.players[8].setResults, false);
-  assert.equal(state.players[8].streamAlerts, false);
+  assert.ok(state.players[8].trackedAt > 0);
   assert.equal(state.players[8].callPings, undefined);
   await settle();
 });

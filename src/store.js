@@ -28,13 +28,8 @@ export const isMultiGuild = () => process.env.MULTI_GUILD === 'true';
 // with it, for /t-o role list, and seeded whether the first TO got it.
 //
 // tournaments are keyed by id: the ones tracked players are in, and tracked ones.
-//   tracked: { by, at, posts, onAt, schedule } says it's tracked. by is 'manual', or 'admin' from before the TO role.
-//   posts holds only what a TO changed with /t-o tournament posts, { sets, streams, calls, next, top8, registration }
-//   as booleans. a kind left out follows the server's /t-o auto-posts, live. onAt is when each override was turned on,
-//   in unix seconds, so what came due before then stays skipped. registration has none, since its reminders start
-//   again from reminder.next instead. schedule is the TO's own reminder
-//   times in hours before registration closes, most first, left out for the default.
-//   reminder: { deadline, next } is its reg reminder progress, next being the index into that schedule.
+//   tracked: { by, at, because? }. All tournaments use the server's automatic post settings.
+//   reminder: { deadline, next } is its reg reminder progress, next is the index in REG_REMINDER_HOURS.
 //   dmRegSentFor and dmStartSentFor are the close and start times its 1-hour DMs went out for.
 //   startDms are [channelId, messageId] of its start DMs, kept until they get edited to past tense once it starts.
 //   events are all its events from start.gg. notableUpsets are tracked players' big upset wins, saved as their sets

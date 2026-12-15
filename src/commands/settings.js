@@ -1,10 +1,10 @@
 import { MessageFlags, escapeMarkdown } from 'discord.js';
 import { isMultiGuild, postsChannelId, state, save } from '../store.js';
-import { autoTrack, checkSportsNow, currentChannel, missingThreadPermissions, secondsNow } from '../tracker.js';
+import { autoTrack, checkSportsNow, currentChannel, missingThreadPermissions, nextRegReminder, secondsNow } from '../tracker.js';
 import { setChannel } from '../tracker/shared.js';
 import {
-  MAX_AUTO_TRACK_NAME_LENGTH, MAX_AUTO_TRACK_NAMES, MAX_AUTO_TRACK_PLAYERS, MAX_EVENT_LENGTH_HOURS, MAX_STARTING_MAX, MESSAGE_TYPES, NOTIFICATION_POSTS,
-  MIN_EVENT_LENGTH_HOURS, MIN_STARTING_MAX, STANDINGS, STARTING_LISTS, SWITCHES, THREAD_MODES, WEEKDAYS, messageSettings, postsOn,
+  MAX_AUTO_TRACK_NAME_LENGTH, MAX_AUTO_TRACK_NAMES, MAX_AUTO_TRACK_PLAYERS, MAX_EVENT_LENGTH_HOURS, MAX_STARTING_MAX, MESSAGE_TYPES, NOTIFICATION_POSTS, REG_REMINDER_LABELS,
+  MIN_EVENT_LENGTH_HOURS, MIN_STARTING_MAX, STANDINGS, STARTING_LISTS, SWITCHES, THREAD_MODES, WEEKDAYS, messageSettings,
 } from '../message-settings.js';
 import { registeredCommands } from './definitions.js';
 import { cantMakeEvents } from '../discord-events.js';
@@ -133,6 +133,8 @@ function scheduleLines() {
     t`**Posts:** ${onOff(settings.recap)} · **Day and time:** ${t(WEEKDAYS[settings.recapDay])} ${settings.recapTime} ${zoneLabel(settings.timezone)}`,
     '', t('**Upcoming this week**'),
     t`**Posts:** ${onOff(settings.upcoming)} · **Day and time:** ${t(WEEKDAYS[settings.upcomingDay])} ${settings.upcomingTime} ${zoneLabel(settings.timezone)}`,
+    '', t('**Registration reminders**'),
+    t`**When:** ${t(REG_REMINDER_LABELS[settings.regReminders])}`,
     t('-# Weekly standings use the recap time even when the recap is off. Turn them on with `/t-o standings`.'),
   ];
 }
@@ -150,6 +152,11 @@ async function configureSchedule(interaction) {
     if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) return fail(t('Use a 24-hour time in HH:MM format, like 09:00 or 21:30.'));
     changes[key] = time;
   }
+  const regReminders = interaction.options.getString('reg_reminders');
+  if (regReminders !== null) {
+    if (!Object.hasOwn(REG_REMINDER_LABELS, regReminders)) return fail(t('Pick usual, last day or last call for registration reminders.'));
+    changes.regReminders = regReminders;
+  }
   const timezone = interaction.options.getString('timezone')?.trim();
   if (timezone !== undefined) {
     try {
@@ -161,6 +168,13 @@ async function configureSchedule(interaction) {
   if (!Object.keys(changes).length) return replyEphemeral(interaction, scheduleLines().join('\n'));
   if (!isTO(interaction)) return notTO(interaction, t('change server settings'));
   applySettings({ changes });
+  // a shorter (or longer) reminder list re-spots each tournament's next reminder, so its saved index stays valid
+  if (changes.regReminders) {
+    for (const tournament of Object.values(state.tournaments)) {
+      if (tournament.reminder?.deadline) tournament.reminder.next = nextRegReminder(tournament.reminder.deadline);
+    }
+    save();
+  }
   return replyEphemeral(interaction, scheduleLines().join('\n'));
 }
 
@@ -281,7 +295,6 @@ function settingsLines(standings) {
     t`**Posts:** ${onOff(settings.recap)} · **Day and time:** ${t(WEEKDAYS[settings.recapDay])} ${settings.recapTime} ${zoneLabel(settings.timezone)}`,
     '', t('**Upcoming this week**'),
     t`**Posts:** ${onOff(settings.upcoming)} · **Day and time:** ${t(WEEKDAYS[settings.upcomingDay])} ${settings.upcomingTime} ${zoneLabel(settings.timezone)}`,
-    // opt-out off: t('-# Set results, stream alerts, match calls, next opponents, top 8s and reg reminders here are the default for every tournament. /t-o tournament posts changes one tournament.'),
     t('-# Every tracked tournament follows these. `auto_track` and `auto_track_players` track tournaments on their own, never ones with 128+ entrants.'),
     t('-# Stream alerts, match calls and next opponents still going on post when switched back on. Anything else missed while off stays skipped. Schedule changes apply to the next recap, weekly standings and Upcoming this week.'),
     t('-# `events` makes a Discord event for each upcoming tracked tournament, once each. Needs Manage Events'),

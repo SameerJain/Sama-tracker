@@ -95,8 +95,6 @@ export default {
   '-# and {0} more': '-# y {0} más',
   '-# Characters were reported in {0} of {1}': '-# Se reportaron personajes en {0} de {1}',
   '-# Discord connected on start.gg': '-# Discord conectado en start.gg',
-  'Now tracking {0}. Their placements post here.\n-# Set results and stream alerts start off. `/player-track posts` turns them on':
-    'Ahora sigo a {0}. Sus posiciones se publican aquí.\n-# Los resultados de sets y los avisos de stream empiezan apagados. `/player-track posts` los activa',
 
   // stats.js
   'No Melee sets or events on start.gg yet matching those filters.': 'Todavía no hay sets ni eventos de Melee en start.gg con esos filtros.',
@@ -190,14 +188,8 @@ export default {
   'Tracking {0}': 'Jugadores seguidos · {0}',
   'Nobody yet. `/player-track add` with your start.gg profile link tracks you.': 'Nadie todavía. `/player-track add` con tu enlace de perfil de start.gg te agrega.',
   '-# {0} linked, for lookups only': '-# {0}, solo para búsquedas',
-  'sets off': 'sets desactivados',
-  'top 8s off': 'top 8 desactivados',
   'None yet. A TO can track one with `/t-o tournament add`.': 'Ninguno todavía. Un TO puede seguir uno con `/t-o tournament add`.',
-  '-# Each follows /t-o auto-posts until a TO changes it with `/t-o tournament posts`. Only what is off shows here':
-    '-# Cada tipo sigue /t-o auto-posts hasta que un TO lo cambia con `/t-o tournament posts`. Aquí solo se ve lo que está apagado',
   'Tracked tournaments · {0}': 'Torneos seguidos · {0}',
-  '-# Each follows /t-o auto-posts until a TO changes it with `/t-o tournament posts`. Only what is off shows here. `/t-o tournament list` has more on each':
-    '-# Cada tipo sigue /t-o auto-posts hasta que un TO lo cambia con `/t-o tournament posts`. Aquí solo se ve lo que está apagado. `/t-o tournament list` tiene más de cada uno',
   // tournamentList
   'No start time yet': 'Todavía sin hora de inicio',
   'Going on now, started <t:{0}:R>': 'En curso, empezó <t:{0}:R>',
@@ -225,6 +217,8 @@ export default {
   '**Latest version deployed:** <t:{0}:R>': '**Última versión publicada:** <t:{0}:R>',
   '**Started:** {0}': '**Encendido:** {0}',
   '**Started:** {0} on {1}': '**Encendido:** {0} en {1}',
+  '**Stopped:** the owner killed the bot from the emergency section of `/master`. Nothing runs until it is restarted from there':
+    '**Detenido:** el dueño apagó el bot desde la sección de emergencia de `/master`. Nada funciona hasta reiniciarlo desde ahí',
   '**Last set check:** {0}': '**Última revisión de sets:** {0}',
   '**Signups and placements updated:** {0}': '**Inscripciones y posiciones actualizadas:** {0}',
   '**Tracking:** {0} · {1}': '**Siguiendo:** {0} · {1}',
@@ -343,6 +337,7 @@ export default {
   '-# Not on the watchlist. `/slippi add` them to see rank changes here':
     '-# No está en la lista de Slippi. Agrégalo con `/slippi add` para ver aquí sus cambios de rango',
   'Nobody on the watchlist has played a ranked set this season.': 'Nadie en la lista ha jugado un set ranked esta temporada.',
+  '-# Add `hide_inactive:True` to hide players with no ranked sets this season.': '-# Agrega `hide_inactive:True` para ocultar a quienes no jugaron sets ranked esta temporada.',
   'Slippi leaderboard · {0}': 'Clasificación de Slippi · {0}',
   'Nobody on the watchlist yet. `/slippi add` a connect code, or wait for the daily search to find tracked players\' codes on start.gg.':
     'Todavía no hay nadie en la lista de Slippi. Agrega un código de conexión con `/slippi add`, o espera a que la búsqueda diaria encuentre en start.gg los códigos de los jugadores seguidos.',

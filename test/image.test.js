@@ -26,8 +26,7 @@ test('everything the bot imports is in the Docker image', () => {
   const outside = [];
   for (const file of files(src)) {
     const text = readFileSync(file, 'utf8');
-    for (const [, spec] of text.matchAll(/(?:^import|^export)[^'"]*from '(\.[^']+)'|import\('(\.[^']+)'\)/gm)) {
-      if (!spec) continue;
+    for (const [, spec] of text.matchAll(/(?:(?:^import|^export)[^'"]*from |import\(|new URL\()'(\.[^']+)'/gm)) {
       const target = path.resolve(path.dirname(file), spec);
       if (!copied.some((dir) => target === dir || target.startsWith(dir + path.sep))) outside.push(`${path.relative(root, file)} -> ${spec}`);
     }

@@ -14,9 +14,7 @@ const { state } = await import('../src/store.js');
 const { t } = await import('../src/i18n.js');
 const { split, withLines, baseEmbed } = await import('../src/embeds/shared.js');
 const { readCode } = await import('../src/slippi/shared.js');
-const { parseSchedule } = await import('../src/commands/tournaments.js');
 const { looksLikeProfile, nameMatches } = await import('../src/commands/shared.js');
-const { MAX_REMINDERS, MAX_REMINDER_HOURS } = await import('../src/tracker/shared.js');
 after(() => rmSync(directory, { recursive: true, force: true }));
 
 // mulberry32, small and the same everywhere
@@ -67,20 +65,6 @@ test('connect codes come out as ABCD#123 or not at all', () => {
   }
   for (const [input, code] of [['abcd#123', 'ABCD#123'], ['  ab-9 ', 'AB#9'], ['https://slippi.gg/user/xyz-42/', 'XYZ#42'], ['#123', null], ['abcdefghi#1', null]]) {
     assert.equal(readCode(input), code, input);
-  }
-});
-
-test('reminder schedules are a sorted list inside the limits, an error, or nothing', () => {
-  const next = random(3);
-  const pieces = ['7d', '3d', '1d', '6h', '0', '0.5', '1.5h', '31d', '720', '721', 'x', '', ' ', ',', '1e3', '-2h', '24H', '2D'];
-  for (let i = 0; i < RUNS; i++) {
-    const input = Array.from({ length: Math.floor(next() * 14) }, () => pieces[Math.floor(next() * pieces.length)]).join(next() < 0.5 ? ',' : ' ');
-    const schedule = parseSchedule(input);
-    if (schedule === null || schedule.error) continue;
-    const where = JSON.stringify(input);
-    assert.ok(schedule.length >= 1 && schedule.length <= MAX_REMINDERS, where);
-    assert.deepEqual(schedule, [...new Set(schedule)].sort((x, y) => y - x), where);
-    assert.ok(schedule.every((hours) => hours >= 1 && hours <= MAX_REMINDER_HOURS), where);
   }
 });
 

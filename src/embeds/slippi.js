@@ -86,6 +86,7 @@ export function slippiLeaderboard(entries, players, inactive = false) {
     return `${i + 1}\\. [${who}](${profileUrl(entry.code)}) · **${entry.rank}**${isRanked(entry.rank) ? ` · ${rating(entry.rating)}` : ''} · ${entry.wins}-${entry.losses}${main ? ` · ${main}` : ''}`;
   });
   if (all.length > LEADERBOARD_SHOWN) lines.push(t`-# ${count(all.length - LEADERBOARD_SHOWN, 'more player')} not shown`);
+  if (all.some((entry) => !entry.updates)) lines.push(t`-# Add \`hide_inactive:True\` to hide players with no ranked sets this season.`);
   const checked = Math.min(...all.map((entry) => entry.checkedAt ?? 0));
   lines.push(checked ? t`-# This season's ranked ratings and records, as of ${`<t:${checked}:R>`}. Rank changes get posted here` : t('-# This season\'s ranked ratings and records. Rank changes get posted here'));
   return withLines(embed, lines);

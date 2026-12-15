@@ -2,10 +2,10 @@ import * as startgg from '../startgg.js';
 import * as embeds from '../embeds/index.js';
 import { t } from '../i18n.js';
 import { state, save } from '../store.js';
-import { postsOn } from '../message-settings.js';
+import { messageEnabled } from '../message-settings.js';
 import { linkedPlayer } from '../commands/shared.js';
 import {
-  currentChannel, secondsNow, postRefs, editPost, named, mentionable, mentions, trackedLive, trackedFor, eventsOf, CALL_WATCH_MINUTES, UNCALLED_STATES,
+  currentChannel, secondsNow, postRefs, editPost, named, mentionable, mentions, trackedLive, eventsOf, CALL_WATCH_MINUTES, UNCALLED_STATES,
 } from './shared.js';
 import { h2hRow, rememberButton } from './buttons.js';
 import { tournamentPosts } from './threads.js';
@@ -35,7 +35,7 @@ export async function postMatchCalls(postChannel = currentChannel()) {
         const watched = state.callPosts.find((each) => each.setId === set.id);
         const newIds = watched ? discordIds.filter((id) => !watched.discordIds.includes(id)) : [];
         // off, they aren't consumed: a set still called when calls come back on gets its ping then
-        if (newIds.length && postsOn('calls', trackedFor(set))) {
+        if (newIds.length && messageEnabled('calls')) {
           try {
             await sendMatchCall(set, inSet, newIds, postChannel);
           } catch (err) {
@@ -49,7 +49,7 @@ export async function postMatchCalls(postChannel = currentChannel()) {
         continue;
       }
       // off isn't consumed, so a set still called when calls come back on posts then
-      if (!postsOn('calls', trackedFor(set))) continue;
+      if (!messageEnabled('calls')) continue;
       try {
         const { sent, text } = await sendMatchCall(set, inSet, discordIds, postChannel);
         watchCall(sent, set, discordIds, text);
@@ -73,7 +73,7 @@ export async function postMatchCalls(postChannel = currentChannel()) {
       }
       for (const set of sets.sort((a, b) => (a.updatedAt ?? 0) - (b.updatedAt ?? 0))) {
         if (state.called.includes(set.id)) continue;
-        if (!postsOn('calls', tournament)) continue;
+        if (!messageEnabled('calls')) continue;
         try {
           const { sent, text } = await sendMatchCall(set, [], [], postChannel);
           watchCall(sent, set, [], text);

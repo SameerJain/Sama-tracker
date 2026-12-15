@@ -2,11 +2,11 @@ import * as startgg from '../startgg.js';
 import * as embeds from '../embeds/index.js';
 import { t } from '../i18n.js';
 import { state, save } from '../store.js';
-import { postsOn } from '../message-settings.js';
+import { messageEnabled } from '../message-settings.js';
 import { findRegRole } from '../commands/to.js';
 import { rememberAccounts, serverMembers } from '../accounts.js';
 import {
-  currentChannel, secondsNow, sendPinging, posting, named, regDeadline, reminderSchedule, nextRegReminder, mentionable, HOUR, DM_HOURS_BEFORE,
+  currentChannel, secondsNow, sendPinging, posting, named, regDeadline, regReminderSchedule, nextRegReminder, mentionable, HOUR, DM_HOURS_BEFORE,
   DM_LOOKAHEAD_HOURS,
 } from './shared.js';
 
@@ -22,7 +22,7 @@ export async function postRegReminders(postChannel = currentChannel()) {
   for (const tournament of Object.values(state.tournaments)) {
     const { reminder } = tournament;
     if (!posting(tournament, 'registration') || !reminder) continue;
-    const schedule = reminderSchedule(tournament);
+    const schedule = regReminderSchedule();
     // past the last call, or started, means none are left
     if (reminder.next >= schedule.length || secondsNow() > tournament.startAt) continue;
     try {
@@ -32,7 +32,7 @@ export async function postRegReminders(postChannel = currentChannel()) {
       const deadline = regDeadline(latest);
       reminder.deadline = deadline;
       // registration wasn't open yet when it was tracked, or reminders just turned back on
-      reminder.next ??= nextRegReminder(deadline, schedule);
+      reminder.next ??= nextRegReminder(deadline);
       // it closed, maybe while the bot was down
       if (deadline <= secondsNow()) continue;
 
@@ -43,7 +43,7 @@ export async function postRegReminders(postChannel = currentChannel()) {
 
       // not open means it filled up, or for the early ones that it hasn't opened yet
       const dueAt = deadline - schedule[due] * HOUR;
-      if (latest.isRegistrationOpen && postsOn('registration', tournament, dueAt)) {
+      if (latest.isRegistrationOpen && messageEnabled('registration', dueAt)) {
         // still remembered for /profile, but the ping goes to the role so registered members get it too
         const participants = await startgg.getParticipants(latest.id);
         rememberAccounts(participants);
@@ -55,7 +55,7 @@ export async function postRegReminders(postChannel = currentChannel()) {
         } else if (!role) {
           const registered = new Set(participants.map((participant) => participant.discordId));
           const ping = state.regPings.filter((id) => !registered.has(id));
-          await sendPinging(postChannel, () => postsOn('registration', tournament), ping, text, card);
+          await sendPinging(postChannel, () => messageEnabled('registration'), ping, text, card);
         } else {
           await postChannel.send({ embeds: embeds.withImage([card]), allowedMentions: { parse: [] } });
         }

@@ -287,7 +287,6 @@ export function profile(account, member) {
 
 export function added(player) {
   const embed = baseEmbed(colors.brand)
-    // opt-out off: .setDescription(t`Now tracking ${playerLink(player)}. Their placements post here.\n-# Set results and stream alerts start off. \`/player-track posts\` turns them on`);
     .setDescription(t`Now tracking ${playerLink(player)}. Their placements, set results and stream alerts post here.`);
   if (player.image) embed.setThumbnail(player.image);
   return embed;

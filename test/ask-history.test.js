@@ -17,7 +17,7 @@ const { logAskHistory, ASK_HISTORY_KEPT } = await import('../src/ask-history.js'
 const { handleCommand } = await import('../src/commands/index.js');
 const { handleMention } = await import('../src/mentions.js');
 const master = await import('../src/master.js');
-const { masterScript } = await import('../src/master-page.js');
+const { masterScript } = await import('../src/master/client.js');
 const startgg = await import('../src/startgg.js');
 startgg.setRequestGap(0);
 

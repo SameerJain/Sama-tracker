@@ -200,7 +200,10 @@ test('hide_inactive keeps pending players with one ranked set and never changes 
   assert.match(card.title, /leaderboard · 1/);
   assert.match(card.description, /Playing.*0-1/);
   assert.doesNotMatch(card.description, /Idle/);
-  assert.match((await show()).description, /Idle/);
+  assert.doesNotMatch(card.description, /hide_inactive:True/);
+  const shownAll = await show(false);
+  assert.match(shownAll.description, /Idle/);
+  assert.match(shownAll.description, /hide_inactive:True/);
   delete state.slippi.active;
   assert.match((await show(true)).description, /Nobody on the watchlist has played/);
   assert.match((await show(false)).description, /Idle/);

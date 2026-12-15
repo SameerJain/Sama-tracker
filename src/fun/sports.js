@@ -94,17 +94,17 @@ const BILLS = {
 };
 const SABRES = {
   name: 'Sabres', titles: SABRES_TITLES,
-  categories: ['Buffalo Sabres players'],
+  categories: ['Buffalo Sabres players', 'Buffalo Sabres', 'KeyBank Center'],
   gifs: [['1bGhM9gFRG5Hl0VK3l', 'Sabres goal dance'], ['VGVIMHWyLgI5vOfOgp', 'Sabres hockey'], ['tnl8lhHVtQ8EVMashk', 'Sabres celebration']],
   description: 'Buffalo Sabres photos and official GIFs with a cheer',
 };
 
 export async function imagePool(team = BILLS) {
   const pages = [];
-  const signal = AbortSignal.timeout(30_000);
-  // one category at a time to avoid a burst of requests on the first post
+  // one category at a time to avoid a burst of requests on the first post. the timeout is per category,
+  // so slow early ones don't starve the later ones and leave the pool to gifs alone
   for (const category of team.categories) {
-    if (signal.aborted) break;
+    const signal = AbortSignal.timeout(30_000);
     let next = {};
     try {
       while (next) {
@@ -128,7 +128,7 @@ export async function imagePool(team = BILLS) {
   const images = pages.flatMap((page) => {
     const info = page.imageinfo?.[0];
     // Commons also lists players pictured on their former teams.
-    if (blockedFile(page.title) || (team === SABRES && !/sabres/i.test(page.title))) return [];
+    if (blockedFile(page.title) || (team === SABRES && !/sabres|keybank/i.test(page.title))) return [];
     if (!info?.mime?.startsWith('image/') || info.mime === 'image/svg+xml' || !info.thumburl) return [];
     return [{
       name: page.title.replace(/^File:/, '').replace(/\.[^.]+$/, '').replaceAll('_', ' '),
@@ -217,8 +217,8 @@ function teamCommand(team) {
   }
 
   async function runPost() {
-    // one of each per round, so the larger photo pool doesn't crowd out gifs
-    if (!kinds.length) kinds = [0, 1];
+    // two photos to one gif per round, so the messages are mostly still pictures
+    if (!kinds.length) kinds = [0, 0, 1];
     let kind = kinds.splice(Math.floor(Math.random() * kinds.length), 1)[0];
     let picked;
     try {

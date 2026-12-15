@@ -11,25 +11,24 @@ process.env.STATE_DIR = directory;
 // the fun posts would call Claude on import
 delete process.env.ANTHROPIC_API_KEY;
 const { state } = await import('../src/store.js');
-const { postsOn, MESSAGE_TYPES } = await import('../src/message-settings.js');
+const { messageEnabled, MESSAGE_TYPES } = await import('../src/message-settings.js');
 const { posting } = await import('../src/tracker/shared.js');
-const { migrateTournamentPosts, migrateTracking, trackTournament } = await import('../src/tracker/maintenance.js');
+const { trackTournament } = await import('../src/tracker/maintenance.js');
 after(() => rmSync(directory, { recursive: true, force: true }));
 beforeEach(() => { state.messages = {}; state.tournaments = {}; });
 
 test('a tournament with no override follows the server switch, live', () => {
   const tournament = { tracked: { by: 'manual', at: 0, posts: {} } };
   state.messages = {};
-  assert.equal(postsOn('streams', tournament), true);
+  assert.equal(posting(tournament, 'streams'), true);
   state.messages = { streams: false };
-  assert.equal(postsOn('streams', tournament), false);
   assert.equal(posting(tournament, 'streams'), false);
 });
 
 test('next opponents and match calls start on server-wide', () => {
   state.messages = {};
-  assert.equal(postsOn('next'), true);
-  assert.equal(postsOn('calls'), true);
+  assert.equal(messageEnabled('next'), true);
+  assert.equal(messageEnabled('calls'), true);
 });
 
 test('an untracked tournament posts nothing, and the kinds are in order', () => {
@@ -40,23 +39,7 @@ test('an untracked tournament posts nothing, and the kinds are in order', () => 
 
 test('tracking a tournament saves no switches', () => {
   const tournament = trackTournament({ id: 9 }, 'manual', 50);
-  assert.deepEqual(tournament.tracked, { by: 'manual', at: 50, posts: {} });
-});
-
-test('old saved switches move to overrides only where a TO changed them, once', () => {
-  state.tournaments = {
-    1: { id: 1, tracked: { by: 'manual', at: 0, sets: true, stream: true, top8: true, reminders: true, calls: false } },
-    2: { id: 2, tracked: { by: 'manual', at: 0, sets: false, stream: true, top8: true, reminders: false, calls: true } },
-    3: { id: 3, tracked: { by: 'admin', at: 0, sets: true, stream: true, top8: true, reminders: true } },
-  };
-  migrateTournamentPosts();
-  assert.deepEqual(state.tournaments[1].tracked, { by: 'manual', at: 0, posts: {} });
-  assert.deepEqual(state.tournaments[2].tracked.posts, { sets: false, registration: false, calls: true });
-  assert.deepEqual(state.tournaments[3].tracked.posts, {});
-  // a TO's sets:on made after the move survives the next startup
-  state.tournaments[1].tracked.posts.sets = true;
-  migrateTracking();
-  assert.deepEqual(state.tournaments[1].tracked.posts, { sets: true });
+  assert.deepEqual(tournament.tracked, { by: 'manual', at: 50 });
 });
 
 // every existing post goes by the resolver
@@ -87,16 +70,23 @@ const collect = () => {
   return { sent, channel: { send: async (payload) => sent.push(payload) } };
 };
 
-test('server streams turned on mid-set announces a set already on stream', async () => {
+test('disabled stream alerts make no requests, then pick up a set already on stream when enabled', async () => {
   const now = clock();
-  state.messages = { streams: true, enabledAt: { streams: now } };
-  state.players = {};
+  state.messages = { streams: false };
+  state.players = { 1: crewPlayer };
+  let requests = 0;
   state.streamed = [];
   state.tournaments = live(now);
-  mockApi(({ query }) => (query.includes('streamQueue')
-    ? { tournament: { streamQueue: [{ stream: { streamName: 'example', streamSource: 'TWITCH' }, sets: [setIn('s1', 2, now)] }] } }
-    : { p10: { sets: { nodes: [] } } }));
+  mockApi(({ query }) => {
+    requests++;
+    return query.includes('streamQueue')
+      ? { tournament: { streamQueue: [{ stream: { streamName: 'example', streamSource: 'TWITCH' }, sets: [setIn('s1', 2, now)] }] } }
+      : { p10: { sets: { nodes: [] } } };
+  });
   const { sent, channel } = collect();
+  await tracker.postStreamAlerts(channel, 0);
+  assert.equal(requests, 0);
+  state.messages = { streams: true, enabledAt: { streams: now } };
   await tracker.postStreamAlerts(channel, 0);
   assert.equal(sent.length, 1);
   assert.match(sent[0].embeds[0].data.title, /Stream alert/);
@@ -132,6 +122,7 @@ async function run(commandName, user, { group = null, subcommand = null, values 
   const calls = [];
   const interaction = {
     calls, commandName, master, user: { id: user }, member: { id: user, roles: { cache: new Map() } },
+    client: { user: { displayAvatarURL: () => 'https://cdn.example/avatar.png' } },
     guild, memberPermissions: { has: () => manage },
     options: {
       getSubcommandGroup: () => group, getSubcommand: () => subcommand,
@@ -234,13 +225,15 @@ test('/t-o feature-select turns a group of commands off and on, and anyone can l
   assert.match(note.content, /^Saved, but Discord didn't take the new command list/);
 });
 
-test('a killed bot answers commands with stopped, except from /master', async (t) => {
+test('a killed bot answers commands with stopped, except from /master, whose status card says so', async (t) => {
   const before = state.emergency;
   t.after(() => { state.emergency = before; });
   state.emergency = { killed: true, awaiting: null, at: null };
   assert.match(said(await run('help', to)), /stopped by its owner from the emergency section of `\/master`\./);
   assert.doesNotMatch(JSON.stringify(await run('help', to, { master: true })), /stopped by its owner/);
+  assert.match(JSON.stringify(await run('sama-status', to, { master: true })), /Stopped:.*killed the bot from the emergency section/);
   state.emergency = { killed: false, awaiting: null, at: null };
+  assert.doesNotMatch(JSON.stringify(await run('sama-status', to, { master: true })), /Stopped:/);
 });
 
 test('a command or button from a group that\'s off answers privately that it\'s off', async () => {
@@ -316,13 +309,11 @@ test('every tournament follows /t-o auto-posts, even one with its own setting sa
   const tournament = to.options.find((option) => option.name === 'tournament');
   assert.deepEqual(tournament.options.map((option) => option.name), ['add', 'remove', 'event', 'list']);
   assert.deepEqual(tournament.options[0].options.map((option) => option.name), ['tournament', 'add_event']);
-  // sets off and calls on saved for one tournament don't count anymore, and neither does its reminder schedule
+  // sets off and calls on saved for one tournament don't count anymore, even after a restart
   const saved = { tracked: { by: 'manual', at: 0, posts: { sets: false, calls: true }, schedule: [48] } };
   state.messages = { calls: false };
-  assert.equal(postsOn('sets', saved), true);
-  assert.equal(postsOn('calls', saved), false);
-  const { reminderSchedule } = await import('../src/tracker/shared.js');
-  assert.deepEqual(reminderSchedule(saved), [168, 72, 24, 6]);
+  assert.equal(posting(saved, 'sets'), true);
+  assert.equal(posting(saved, 'calls'), false);
 });
 
 test('auto-track picks up tournaments by name or by how many tracked players registered, never a 128+ one or one a TO stopped', async () => {

@@ -222,19 +222,26 @@ test('bills keeps the available photos if one Commons category fails', async () 
   }
 });
 
-test('bills stops loading photo categories when the pool timeout expires', async (t) => {
-  const controller = new AbortController();
-  t.mock.method(AbortSignal, 'timeout', () => controller.signal);
+test('a photo category that times out does not stop the later ones', async (t) => {
+  const signals = [];
+  t.mock.method(AbortSignal, 'timeout', () => {
+    const controller = new AbortController();
+    signals.push(controller);
+    return controller.signal;
+  });
   let requests = 0;
   console.error = () => {};
   try {
-    globalThis.fetch = async () => {
+    globalThis.fetch = async (url) => {
       requests++;
-      controller.abort();
-      throw new Error('timed out');
+      if (new URL(url).searchParams.get('gcmtitle') === 'Category:Bills Mafia') {
+        signals.at(-1).abort();
+        throw new Error('timed out');
+      }
+      return json({ query: { pages: [{ title: 'File:Team.jpg', imageinfo: [{ mime: 'image/jpeg', thumburl: 'https://images.example/team.jpg', descriptionurl: 'https://commons.wikimedia.org/wiki/File:Team.jpg' }] }] } });
     };
-    await assert.rejects(imagePool(), /found no Bills images/);
-    assert.equal(requests, 1);
+    assert.equal((await imagePool())[0].name, 'Team');
+    assert.ok(requests > 1);
   } finally {
     console.error = originalError;
   }
@@ -286,15 +293,16 @@ test('bills rotates live photos and official Bills gifs, using each pool before 
     return { ok: true, arrayBuffer: async () => new Uint8Array([71, 73, 70, 56]).buffer };
   };
   const posts = [];
-  for (let i = 0; i < 40; i++) posts.push(await bills.takePost());
-  for (let i = 0; i < posts.length; i += 2) {
-    assert.match(posts[i].page, /^https:\/\/commons\.wikimedia\.org\//);
-    assert.match(posts[i + 1].page, /^https:\/\/giphy\.com\//);
+  for (let i = 0; i < 39; i++) posts.push(await bills.takePost());
+  // two photos to one gif each round
+  for (let i = 0; i < posts.length; i++) {
+    assert.match(posts[i].page, i % 3 === 2 ? /^https:\/\/giphy\.com\// : /^https:\/\/commons\.wikimedia\.org\//, `post ${i}`);
   }
-  assert.equal(new Set([posts[0].image, posts[2].image, posts[4].image]).size, 3);
-  assert.notEqual(posts[4].image, posts[6].image);
-  const gifs = posts.filter((_, i) => i % 2 === 1);
-  assert.equal(new Set(gifs.map(({ image }) => image)).size, 20);
+  const photos = posts.filter((_, i) => i % 3 !== 2);
+  assert.equal(new Set(photos.slice(0, 3).map(({ image }) => image)).size, 3);
+  assert.notEqual(photos[3].image, photos[2].image);
+  const gifs = posts.filter((_, i) => i % 3 === 2);
+  assert.equal(new Set(gifs.map(({ image }) => image)).size, 13);
   assert.ok(gifs.every(({ image }) => !image.includes('P50teGDm254KLd1xMK')));
   const reply = bills.format(gifs[0]);
   assert.equal(reply.embeds[0].data.image.url, 'attachment://bills.gif');
@@ -303,13 +311,16 @@ test('bills rotates live photos and official Bills gifs, using each pool before 
   assert.equal(reply.files[0].attachment.toString(), 'GIF8');
 });
 
-test('bills never sends the same image twice in a row across different pools', async (t) => {
+test('bills never sends the same image twice in a row', async (t) => {
   t.mock.method(Math, 'random', () => 0);
   const { bills } = await import('../src/fun/sports.js?consecutive-repeat');
   globalThis.fetch = async (url) => {
     if (String(url).includes('commons.wikimedia.org')) return json({ query: { pages: [{
       title: 'File:Duplicate.jpg',
       imageinfo: [{ mime: 'image/jpeg', thumburl: 'https://media.giphy.com/media/sameImage/giphy.gif', descriptionurl: 'https://commons.wikimedia.org/wiki/File:Duplicate.jpg' }],
+    }, {
+      title: 'File:Unique.jpg',
+      imageinfo: [{ mime: 'image/jpeg', thumburl: 'https://images.example/unique.jpg', descriptionurl: 'https://commons.wikimedia.org/wiki/File:Unique.jpg' }],
     }] } });
     if (url === 'https://giphy.com/buffalobills') return { ok: true, text: async () => [
       String.raw`\"id\":\"sameImage\",\"title\":\"Bills Celebration GIF by Buffalo Bills\",\"images\":{\"downsized\":{\"url\":\"https://media.giphy.com/media/sameImage/giphy.gif\"}}`,
@@ -369,9 +380,9 @@ test('bills keeps posts queued so bursts reply right away', async (t) => {
   const second = await bills.takePost();
   assert.ok(second.title);
   assert.notEqual(second.image, first.image);
-  // the second post was already queued in the backend: no new pool loads
+  // the second post was already queued in the backend: the photo pool stays loaded, and the gif pool loads at most once for the queued posts
   assert.equal(commons, loaded.commons);
-  assert.equal(giphy, loaded.giphy);
+  assert.ok(giphy <= 1);
 });
 
 test('bills starts filling its queue before the first command', async (t) => {
@@ -868,9 +879,13 @@ test('go-sabres cycles Sabres photos and official GIFs without using the Bills q
   state.sabresMeta = {};
   state.billsMeta = { lastImage: 'football.jpg' };
   const { sabres } = await import('../src/fun/sports.js?hockey');
+  const asked = [];
   globalThis.fetch = async (url) => {
     if (url.includes('commons.wikimedia.org')) {
-      assert.match(new URL(url).searchParams.get('gcmtitle'), /Buffalo Sabres/);
+      const category = new URL(url).searchParams.get('gcmtitle');
+      asked.push(category);
+      if (category === 'Category:KeyBank Center') return json({ query: { pages: [{ title: 'File:KeyBank Center interior.jpg', imageinfo: [{ mime: 'image/jpeg', thumburl: 'https://images.example/arena.jpg', descriptionurl: 'https://commons.wikimedia.org/wiki/File:KeyBank_Center_interior.jpg' }] }] } });
+      if (category !== 'Category:Buffalo Sabres players') return json({ query: { pages: [] } });
       return json({ query: { pages: [{ title: 'File:1963 Topps Don Marshall.jpg', imageinfo: [{ mime: 'image/jpeg', thumburl: 'https://images.example/wrong.jpg', descriptionurl: 'https://example.com/wrong' }] }, { title: 'File:Sabres Goal.jpg', imageinfo: [{ mime: 'image/jpeg', thumburl: 'https://images.example/goal.jpg', descriptionurl: 'https://commons.wikimedia.org/wiki/File:Goal.jpg' }] }] } });
     }
     if (url === 'https://giphy.com/buffalosabres') return { ok: true, text: async () => [
@@ -879,13 +894,16 @@ test('go-sabres cycles Sabres photos and official GIFs without using the Bills q
     ].join(',') };
     return { ok: true, arrayBuffer: async () => new Uint8Array([1, 2, 3]).buffer };
   };
-  const photo = sabres.format(await sabres.takePost());
-  const gif = sabres.format(await sabres.takePost());
+  // two photos to one gif a round, with the arena photos in the pool too
+  const posts = [];
+  for (let i = 0; i < 3; i++) posts.push(sabres.format(await sabres.takePost()));
+  const [photo, , gif] = [posts[0], posts[1], posts[2]];
   assert.equal(photo.embeds[0].data.title, 'GO SABRES! 🏒');
   assert.match(photo.embeds[0].data.footer.text, /Sabres Goal/);
   assert.equal(photo.embeds[0].data.image.url, 'attachment://sabres.jpg');
   assert.equal(gif.embeds[0].data.url, 'https://giphy.com/gifs/right');
   assert.equal(gif.embeds[0].data.image.url, 'attachment://sabres.gif');
+  assert.ok(asked.includes('Category:KeyBank Center'));
   assert.equal(state.billsMeta.lastImage, 'football.jpg');
   assert.equal(state.funQueue.bills, undefined);
 });

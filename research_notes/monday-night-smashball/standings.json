@@ -22056,5 +22056,99 @@
         ]
       }
     ]
+  },
+  {
+    "tournamentId": 982363,
+    "tournamentName": "Monday Night SmashBall 191 @ Heart Of The Game",
+    "slug": "tournament/monday-night-smashball-191-heart-of-the-game",
+    "startAt": 1797291000,
+    "numAttendees": 21,
+    "eventId": 1771611,
+    "eventName": "Ultimate Singles",
+    "numEntrants": 21,
+    "game": "Ultimate",
+    "eventSlug": "tournament/monday-night-smashball-191-heart-of-the-game/event/ultimate-singles",
+    "standings": [
+      {
+        "placement": 1,
+        "name": "iModerz",
+        "players": [
+          {
+            "id": 172486,
+            "tag": "iModerz"
+          }
+        ]
+      },
+      {
+        "placement": 2,
+        "name": "716 | mfy.gg | Fresh",
+        "players": [
+          {
+            "id": 271875,
+            "tag": "Fresh"
+          }
+        ]
+      },
+      {
+        "placement": 3,
+        "name": "DrkF | yeehaw",
+        "players": [
+          {
+            "id": 2194631,
+            "tag": "yeehaw"
+          }
+        ]
+      },
+      {
+        "placement": 4,
+        "name": "YorzTruly | Links",
+        "players": [
+          {
+            "id": 1584208,
+            "tag": "Links"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "Dook",
+        "players": [
+          {
+            "id": 861679,
+            "tag": "Dook"
+          }
+        ]
+      },
+      {
+        "placement": 5,
+        "name": "ICYoyo",
+        "players": [
+          {
+            "id": 177352,
+            "tag": "ICYoyo"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Mufasa",
+        "players": [
+          {
+            "id": 5723434,
+            "tag": "Mufasa"
+          }
+        ]
+      },
+      {
+        "placement": 7,
+        "name": "Bishop",
+        "players": [
+          {
+            "id": 2530077,
+            "tag": "Bishop"
+          }
+        ]
+      }
+    ]
   }
 ]

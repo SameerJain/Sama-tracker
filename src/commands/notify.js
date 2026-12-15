@@ -150,7 +150,6 @@ function eligibleNotify() {
   return Object.values(state.players).filter((player) => player.discordId);
 }
 
-// "Match calls on and stream alerts off", capitalized like /player-track posts
 function notifyChangesText(changes) {
   const text = listOf(Object.entries(changes).map(([ping, on]) => PINGS[ping].changed(on)));
   return text.charAt(0).toUpperCase() + text.slice(1);

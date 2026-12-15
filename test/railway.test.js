@@ -7,7 +7,7 @@ import { join } from 'node:path';
 const directory = mkdtempSync(join(tmpdir(), 'sama-railway-'));
 process.env.STATE_DIR = directory;
 delete process.env.ANTHROPIC_API_KEY;
-const { deployLatest, rollbackDeployment } = await import('../src/railway.js');
+const { deployLatest, latestDeployments, restartService, rollbackDeployment } = await import('../src/railway.js');
 
 const KEYS = ['RAILWAY_TOKEN', 'RAILWAY_SERVICE_ID', 'RAILWAY_ENVIRONMENT_ID', 'RAILWAY_PROJECT_ID', 'RAILWAY_DEPLOYMENT_ID', 'RAILWAY_GIT_REPO_OWNER', 'RAILWAY_GIT_REPO_NAME'];
 const savedEnv = Object.fromEntries(KEYS.map((key) => [key, process.env[key]]));
@@ -40,12 +40,14 @@ beforeEach(() => {
     if (String(url).includes('api.github.com')) {
       if (mode === 'github-missing') return { ok: false, status: 404, json: async () => ({}) };
       return String(url).endsWith('/commits/master')
-        ? { ok: true, status: 200, json: async () => [{ sha: 'abc123' }] }
+        ? { ok: true, status: 200, json: async () => ({ sha: 'abc123' }) }
         : { ok: true, status: 200, json: async () => ({ default_branch: 'master' }) };
     }
     if (mode === 'graphql-error') return { ok: true, status: 200, json: async () => ({ errors: [{ message: 'bad token' }] }) };
     if (mode === 'status') return { ok: false, status: 500, json: async () => ({}) };
+    if (mode === 'network') throw new Error('socket hang up');
     if (body.query.includes('deploymentRollback')) return ok({ deploymentRollback: { id: body.variables.id } });
+    if (body.query.includes('serviceInstanceRedeploy')) return ok({ serviceInstanceRedeploy: true });
     if (body.query.includes('serviceInstanceDeployV2')) return ok({ serviceInstanceDeployV2: 'dep-new' });
     return ok({ deployments: { edges: deployments.map((node) => ({ node })) } });
   };
@@ -91,6 +93,19 @@ test('deploy latest says when github cannot be read', async () => {
   mode = 'github-missing';
   await assert.rejects(deployLatest(), /latest commit from github\.com\/SameerJain\/Sama-tracker/);
   assert.ok(!sent('serviceInstanceDeployV2'));
+});
+
+test('restart service redeploys the current deployment as-is', async () => {
+  assert.equal(await restartService(), true);
+  assert.deepEqual(sent('serviceInstanceRedeploy').body.variables, { serviceId: 'service-1', environmentId: 'env-1' });
+});
+
+test('latest deployments lists the newest few, and is null when railway does not answer', async () => {
+  assert.deepEqual((await latestDeployments()).map((each) => each.id), ['dep-current', 'dep-failed', 'dep-prev']);
+  mode = 'network';
+  assert.equal(await latestDeployments(), null);
+  mode = 'status';
+  assert.equal(await latestDeployments(), null);
 });
 
 test('railway errors come through as their message, status when there is none', async () => {

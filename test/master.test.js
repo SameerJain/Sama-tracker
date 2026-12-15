@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
-import { EventEmitter } from 'node:events';
+import { PassThrough } from 'node:stream';
 import { createHash } from 'node:crypto';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -19,7 +19,7 @@ const { state, save, forGuild } = await import('../src/store.js');
 const startgg = await import('../src/startgg.js');
 startgg.setRequestGap(0);
 const master = await import('../src/master.js');
-const { masterScript } = await import('../src/master-page.js');
+const { masterScript } = await import('../src/master/client.js');
 const { startHealth, stopHealth } = await import('../src/health.js');
 
 const OWNER = '300000000000000001';
@@ -138,12 +138,7 @@ test('the snapshot names the server and offers its text channels, its roles and 
   for (const entry of snap.commands) assert.notEqual(entry.area, 'Other', entry.name);
   // the bot's picture isn't a stat
   assert.equal(snap.commands.find((entry) => entry.name === 'view_pfp').area, 'Fun');
-  // a ping or a fun post goes out in the channel for real, and says so
-  for (const name of ['registration-warn', 'matchmaking search', 'go-bills', 'go-sabres', 'melee']) {
-    assert.ok(names.includes(name), name);
-    assert.equal(snap.commands.find((entry) => entry.name === name).posts, true);
-  }
-  assert.equal(snap.commands.find((entry) => entry.name === 'stats').posts, false);
+  for (const name of ['registration-warn', 'matchmaking search', 'go-bills', 'go-sabres', 'melee', 'stats']) assert.ok(names.includes(name), name);
   // the Apps menu ones ride along as /h2h and /scout
   assert.deepEqual(snap.covers.menus, ['H2H with me', 'Scout them']);
   // a copy, so the page can't change the live state
@@ -163,7 +158,6 @@ test('commands run the bot\'s own handlers as the owner, so they do what discord
   out = await command('player-track add', { profile: 'https://start.gg/user/crew' });
   assert.equal(state.players[1].tag, 'Crew');
 
-  // the hand-written copy this replaced tracked it with no reminders. opt-out off: it had its own schedule too
   out = await command('t-o tournament add', { tournament: 'start.gg/tournament/local' });
   assert.match(text(out), /Tracking Local/);
   assert.equal(state.tournaments[7].tracked.schedule, undefined);
@@ -247,7 +241,6 @@ test('Are you sure, Undo and a report\'s buttons press the way they do in discor
 });
 
 test('autocomplete answers with the bot\'s own choices', async () => {
-  // opt-out off: this asked track posts, which is gone for now
   let out = await master.masterAction(null, 'autocomplete', { name: 'player-track remove', option: 'player', value: 'cr' });
   assert.ok(out.choices.some((choice) => choice.value === '1'));
   out = await master.masterAction(null, 'autocomplete', { name: 't-o schedule', option: 'timezone', value: 'New_Y' });
@@ -384,11 +377,11 @@ function mockRes() {
 }
 
 function mockReq({ method = 'GET', url = '/', key = 'test-key', body = null } = {}) {
-  const req = new EventEmitter();
+  const req = new PassThrough();
   req.method = method;
   req.url = url;
   req.headers = key ? { authorization: `Bearer ${key}` } : {};
-  if (body !== null) process.nextTick(() => { req.emit('data', body); req.emit('end'); });
+  if (body !== null) req.end(body);
   return req;
 }
 
@@ -438,8 +431,19 @@ test('the master handler serves the page and gates the api', async () => {
   // bad json and oversized bodies fail closed
   assert.equal((await post('{bad')).code, 400);
   assert.equal((await post('x'.repeat(100_001))).code, 400);
+  assert.match((await post(JSON.stringify({ action: '🍁'.repeat(26000) }))).body, /body too big/);
+  const split = mockReq({ method: 'POST', url: '/api/master/action' });
+  const bytes = Buffer.from(JSON.stringify({ action: '🍁' }));
+  const splitAt = bytes.indexOf('🍁') + 2;
+  const response = mockRes();
+  const pending = master.handleMaster(split, response);
+  split.write(bytes.subarray(0, splitAt));
+  await new Promise((resolve) => setImmediate(resolve));
+  split.end(bytes.subarray(splitAt));
+  await pending;
+  assert.equal(JSON.parse(response.body).error, 'unknown action 🍁');
   const broken = mockReq({ method: 'POST', url: '/api/master/action' });
-  process.nextTick(() => broken.emit('error', new Error('socket hung up')));
+  process.nextTick(() => broken.destroy(new Error('socket hung up')));
   res = mockRes();
   assert.equal(await master.handleMaster(broken, res), true);
   assert.equal(res.code, 400);
@@ -501,7 +505,6 @@ test('the page loads the server, lists what it tracks and runs commands from its
   assert.match($('people').innerHTML, new RegExp(`<option value="${MEMBER}">Crew</option>`));
   assert.match($('view').innerHTML, /Tracked players \(1\)/);
   assert.match($('view').innerHTML, /Tracked tournaments \(1\)/);
-  // opt-out off: a tournament's own reminder schedule showed here
   assert.match($('view').innerHTML, /<td data-label="Tracked">By a TO<\/td>/);
   // a tournament the crew entered that nobody tracks, with a button that tracks it
   assert.match($('view').innerHTML, /Not tracked \(0\)/);
@@ -509,9 +512,9 @@ test('the page loads the server, lists what it tracks and runs commands from its
   assert.match($('view').innerHTML, /#bot/);
   assert.match($('view').innerHTML, /@TO/);
   assert.match($('view').innerHTML, /<h2>Buffalo Smash<\/h2>/);
-  // the sidebar lists every command by area, marking the ones that post in the channel
-  assert.match($('nav').innerHTML, /All \d+ commands and subcommands/);
-  assert.match($('nav').innerHTML, /\/registration-warn <span class="tag">posts<\/span>/);
+  // the sidebar lists every command by area, and says answers post on discord
+  assert.match($('nav').innerHTML, /All \d+ commands and subcommands\. Running one posts its public answer in #bot/);
+  assert.match($('nav').innerHTML, /\/registration-warn<\/button>/);
   assert.match($('nav').innerHTML, /\/stats<\/button>/);
 
   // the form follows the command: on or off, choices, channels, roles, people, numbers and autocomplete
@@ -529,9 +532,9 @@ test('the page loads the server, lists what it tracks and runs commands from its
   assert.match($('opts').innerHTML, /Link to a picture in Discord/);
   $('nav').querySelector('[data-open="notification-settings"]').click();
   assert.match($('opts').innerHTML, /list="people"/);
-  // a command that posts says where it goes instead of keeping its answer on the page
+  // every command's page says its public answer goes to discord, with a copy here
   $('nav').querySelector('[data-open="registration-warn"]').click();
-  assert.match($('view').innerHTML, /Posts publicly in #bot/);
+  assert.match($('view').innerHTML, /Runs on Discord: its public answer posts in #bot/);
 
   // typing in an autocomplete box asks the bot
   $('nav').querySelector('[data-open="player-track remove"]').click();
@@ -567,8 +570,6 @@ test('the page loads the server, lists what it tracks and runs commands from its
 test('the dashboard buttons run commands, open their form and run checks', async () => {
   const { $, win } = page();
   await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
-  // opt-out off: each tracked player had set result and stream alert switches that ran /player-track posts, and a
-  // tracked tournament had a Change its posts button for /t-o tournament posts
   assert.equal($('view').querySelectorAll('[data-flip]').length, 0);
   let top = 2400;
   win.scrollTo = (x, y) => { top = y; };
@@ -668,6 +669,7 @@ test('the emergency section kills, rolls back with a confirm, then deploys lates
     railCalls.push(body);
     const ok = (data) => ({ ok: true, status: 200, json: async () => ({ data }) });
     if (body.query.includes('deploymentRollback')) return ok({ deploymentRollback: { id: body.variables.id } });
+    if (body.query.includes('serviceInstanceRedeploy')) return ok({ serviceInstanceRedeploy: true });
     if (body.query.includes('serviceInstanceDeployV2')) return ok({ serviceInstanceDeployV2: 'dep-new' });
     return ok({ deployments: { edges: [
       { node: { id: 'dep-current', status: 'ACTIVE', createdAt: '2026-12-15T00:00:00Z', canRollback: true } },
@@ -689,22 +691,32 @@ test('the emergency section kills, rolls back with a confirm, then deploys lates
   await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
   assert.match((await master.masterAction(master.masterSnapshot().current, 'emergency', { op: 'bogus' })).error, /unknown emergency op bogus/);
   assert.match($('view').innerHTML, /<h2>Emergency<\/h2>[\s\S]*Kill the bot[\s\S]*Roll back version/);
+  assert.ok($('view').querySelector('[data-emergency="restart-service"]'), 'restart service sits beside rollback');
+  assert.match($('view').innerHTML, /ACTIVE/, 'the deployments line shows the last deploy status');
   assert.ok(!$('view').querySelector('[data-emergency="deploy"]'), 'no deploy latest until a rollback is under way');
   const press = (op) => $('view').querySelector(`[data-emergency="${op}"]`).click();
 
-  press('kill');
+  assert.match((await master.masterAction(guild.id, 'emergency', { op: 'kill' })).error, /confirm/);
+  press('kill-open');
+  assert.match($('view').innerHTML, /Kill the bot on every server/);
+  press('cancel');
+  assert.ok(!$('view').querySelector('[data-emergency="kill-confirm"]'));
+  assert.equal(state.emergency.killed, false);
+  press('kill-open');
+  press('kill-confirm');
   await until(() => state.emergency.killed === true && $('view').querySelector('[data-emergency="restart"]'));
   assert.match($('view').innerHTML, /<b>Killed\.<\/b>/);
   assert.match((await command('help', {})).error, /stopped/, 'commands refuse while killed');
   assert.equal(master.masterSnapshot().emergency.killed, true, 'the page still loads');
 
   press('restart');
-  await until(() => state.emergency.killed === false && $('view').querySelector('[data-emergency="kill"]'));
+  await until(() => state.emergency.killed === false && $('view').querySelector('[data-emergency="kill-open"]'));
 
   // a failed action says why instead of pretending it worked, and kills nothing
   const pageFetch = win.fetch;
   win.fetch = async () => { throw new Error('offline'); };
-  press('kill');
+  press('kill-open');
+  press('kill-confirm');
   await until(() => /offline/.test($('msg').textContent));
   assert.equal(state.emergency.killed, false);
   win.fetch = pageFetch;
@@ -713,8 +725,8 @@ test('the emergency section kills, rolls back with a confirm, then deploys lates
 
   press('rollback-open');
   assert.match($('view').innerHTML, /Roll back to the previous version\?/);
-  assert.equal(railCalls.length, 0, 'nothing sent before confirming');
-  press('rollback-cancel');
+  assert.equal(railCalls.filter((each) => each.query.includes('mutation')).length, 0, 'no mutation sent before confirming (the deployments read is fine)');
+  press('cancel');
   assert.ok(!$('view').querySelector('[data-emergency="rollback-confirm"]'), 'cancel closes the confirm');
   press('rollback-open');
   press('rollback-confirm');
@@ -727,6 +739,10 @@ test('the emergency section kills, rolls back with a confirm, then deploys lates
   await until(() => railCalls.some((each) => each.query.includes('serviceInstanceDeployV2')) && state.emergency.awaiting === null);
   assert.equal(state.emergency.killed, false, 'deploy latest brings it back running');
   await until(() => !$('view').querySelector('[data-emergency="deploy"]'));
+
+  press('restart-service');
+  await until(() => railCalls.some((each) => each.query.includes('serviceInstanceRedeploy')));
+  assert.equal(state.emergency.killed, false, 'restart service leaves the kill switch alone');
 });
 
 test('tournaments tracked players entered that nobody tracks get their own list, each with a Track it button', async () => {
@@ -982,6 +998,8 @@ test('command groups flip as switches that run /t-o feature-select, and the over
   const { $ } = page();
   await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
   assert.match($('view').innerHTML, /<dt>Tournament starting<\/dt><dd>Server members who entered, skipped past 32 people/);
+  assert.match($('view').innerHTML, /command groups on · \d+ of \d+ automatic posts on/);
+  assert.match($('view').innerHTML, /<dt>Registration reminders<\/dt><dd>Usual \(7 days, 3 days, 1 day, 6 hours\)/);
   // one row per feature, in the usual order, with its commands and posts together
   assert.match($('view').innerHTML, /<h2>Features<\/h2>[\s\S]*Meme posts[\s\S]*<code>\/64<\/code>[\s\S]*sam\.ai[\s\S]*Data pages[\s\S]*<code>\/data<\/code>[\s\S]*Socials[\s\S]*Slippi ranked[\s\S]*data-group-switch="slippi"[\s\S]*data-settings-switch="slippi"[\s\S]*Discord events[\s\S]*No commands[\s\S]*Stat lookups[\s\S]*H2H with me[\s\S]*Set results[\s\S]*Tournament lookups[\s\S]*<code>\/registration-warn<\/code>/);
   const fun = $('view').querySelector('[data-group-switch="fun"]');
@@ -1392,8 +1410,9 @@ test('the web presets preview, cancel and then refresh this server’s commands 
   const { $, sent } = page();
   await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
   const click = (attribute, value) => $('view').querySelector(`[data-${attribute}="${value}"]`).click();
+  assert.match((await master.masterAction(guild.id, 'apply-preset', { preset: 'big' })).error, /confirm/);
   click('preset', 'big');
-  assert.match($('out').innerHTML, /Big server.*Buffalo Smash.*Player tracking.*Off/);
+  assert.match($('out').innerHTML, /Apply Big server to Buffalo Smash\?.*Player tracking.*Off.*Confirm Big server/);
   click('preset', 'cancel');
   assert.equal($('out').innerHTML, '');
   assert.equal(sent.filter((body) => body?.action === 'apply-preset').length, 0);
@@ -1411,6 +1430,8 @@ test('the web presets preview, cancel and then refresh this server’s commands 
   assert.deepEqual(state.messages.commandsOff, ['fun', 'tracking', 'saved_list']);
   assert.doesNotMatch(text(await command('help', { verbose: true })), /\/player-track|\/t-o saved-list/);
   click('preset', 'little');
+  assert.match($('out').innerHTML, /Apply Little server to Buffalo Smash\?.*Confirm Little server/);
+  assert.equal(set.mock.calls.length, 1);
   click('apply-preset', 'little');
   await until(() => /Applied Little server/.test($('msg').textContent));
   assert.equal(set.mock.calls.length, 2);
@@ -1420,7 +1441,7 @@ test('the web presets preview, cancel and then refresh this server’s commands 
   assert.ok(state.messages.enabledAt.sets);
   assert.deepEqual(state.messages.commandsOff, ['fun']);
   assert.match(text(await command('help', {})), /player-track/);
-  assert.match((await master.masterAction(guild.id, 'apply-preset', { preset: '__proto__' })).error, /preset/);
+  assert.match((await master.masterAction(guild.id, 'apply-preset', { preset: '__proto__', confirmed: true })).error, /preset/);
   set.mock.mockImplementation(async () => { throw Error('rejected'); });
   click('preset', 'little');
   click('apply-preset', 'little');
@@ -1450,4 +1471,35 @@ test('a post switch refreshes notification options and help without redeploying 
   await until(() => set.mock.calls.length === 2 && /^Saved/.test($('msg').textContent));
   assert.deepEqual(notification().options.map((option) => option.name), ['user', 'player', 'registration', 'dm_registration', 'dm_start', 'all']);
   assert.match(text(await command('help', {})), /notification-settings/);
+});
+
+test('the overview counts watched posts without sending their contents or bracket entries', (t) => {
+  const { tournaments, resultPosts } = state;
+  t.after(() => Object.assign(state, { tournaments, resultPosts }));
+  state.tournaments = { 8: { id: 8, name: 'Local', entries: [{ tag: 'Private entry' }] } };
+  const before = master.masterSnapshot().watching;
+  state.resultPosts = [...resultPosts, { messageId: 'internal-id' }];
+  const snapshot = master.masterSnapshot();
+  assert.equal(snapshot.watching, before + 1);
+  assert.equal(snapshot.tournaments[0].name, 'Local');
+  assert.doesNotMatch(JSON.stringify(snapshot), /Private entry|internal-id/);
+});
+
+test('out-of-order dashboard requests cannot replace a newer server or its status', async () => {
+  const { $, win } = page();
+  await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
+  const next = { ...master.masterSnapshot(), servers: [{ id: 'other', name: 'Other' }], current: 'other' };
+  const requests = [];
+  win.fetch = () => new Promise((resolve, reject) => requests.push({ resolve, reject }));
+  const slow = $('load').onclick();
+  const failed = $('load').onclick();
+  const newest = $('load').onclick();
+  requests[2].resolve({ ok: true, json: async () => next });
+  await newest;
+  requests[0].resolve({ ok: true, json: async () => master.masterSnapshot() });
+  requests[1].reject(new Error('old server went offline'));
+  await Promise.all([slow, failed]);
+  assert.equal($('msg').textContent, 'Opened Other.');
+  assert.equal($('guild').value, 'other');
+  assert.equal($('signin').hidden, true);
 });

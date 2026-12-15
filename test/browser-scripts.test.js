@@ -256,3 +256,14 @@ test('a few merged pins name them all, a phone scrolls past the map, and a map t
   js.onerror();
   assert.equal(root.querySelector('.pmap').textContent, 'The map could not load. Every place is in the list below.');
 });
+
+test('a page opened as a local file does not ask openstreetmap for tiles it would block', (t) => {
+  const doc = fakeDocument();
+  const { L } = fakeLeaflet();
+  // a double-clicked page (file:) sends no Referer, so its tile requests come back as blocked tiles; the list below still has every place
+  globals(t, { document: doc, window: { L, location: { protocol: 'file:' } } });
+  const root = mapRoot(doc);
+  wireMap(root, options);
+  assert.equal(doc.head.children.length, 0);
+  assert.equal(root.querySelector('.pmap').textContent, 'This page was opened as a local file, so the map tiles cannot load. Every place is in the list below.');
+});

@@ -26,14 +26,14 @@ export function masterScript(doc, win) {
   try { pw = win.sessionStorage.getItem('master_pw') ?? ''; } catch { /* blocked */ }
   $('pw').value = pw;
   let snap = null;
+  let loadId = 0;
   let people = new Map();
   let replies = 0;
   // the last command's answer. it goes under whatever ran it, a command's Run button or the overview section the button
   // is in. the overview is drawn again after each command, so spot remembers which section
   const out = $('out');
   let spot = 0;
-  // the rollback confirm panel, kept across redraws until it's confirmed or cancelled
-  let confirmRollback = false;
+  let confirming = '';
   const sections = () => [...$('view').querySelectorAll('section')];
   let typing = null;
   // the command whose page is open, or '' for the overview
@@ -145,9 +145,8 @@ export function masterScript(doc, win) {
     for (const command of snap.commands) groups.set(command.area, [...(groups.get(command.area) ?? []), command]);
     const item = (name, text) => `<button class="item" data-open="${esc(name)}"${open === name ? ' aria-current="page"' : ''}>${text}</button>`;
     $('nav').innerHTML = item('', 'Overview')
-      + `<p class="covers">All ${snap.commands.length} commands and subcommands. The ones marked <span class="tag">posts</span> go out in #${esc(channelName())}.</p>`
-      + [...groups].map(([area, list]) => `<h3>${esc(area)}</h3>${list.map((command) => item(command.name,
-        `/${esc(command.name)}${command.posts ? ' <span class="tag">posts</span>' : ''}`)).join('')}`).join('');
+      + `<p class="covers">All ${snap.commands.length} commands and subcommands. Running one posts its public answer in #${esc(channelName())}, the way it would on Discord. Private answers stay on this page.</p>`
+      + [...groups].map(([area, list]) => `<h3>${esc(area)}</h3>${list.map((command) => item(command.name, `/${esc(command.name)}`)).join('')}`).join('');
   }
 
   // one command's page: what it does, what running it here does, and its options
@@ -156,13 +155,13 @@ export function masterScript(doc, win) {
     open = name;
     nav();
     $('view').innerHTML = `<h2>/${esc(name)}</h2><p class="lead">${esc(command.description)}</p>`
-      + (command.posts ? `<p class="posts">Posts publicly in #${esc(channelName())}.</p>` : '')
+      + `<p class="posts">${snap.channelId ? `Runs on Discord: its public answer posts in #${esc(channelName())}, and a copy lands here. Private answers stay here.` : 'No bot channel is picked for this server, so its answer stays on this page instead of going to Discord.'}</p>`
       + '<div id="opts"></div><div class="row"><button id="run" class="primary"></button></div>';
     out.innerHTML = '';
     $('view').append(out);
     const options = name === 'notification-settings' ? command.options.filter((option) => snap.notificationOptions.includes(option.name)) : command.options;
     $('opts').innerHTML = options.map((option) => field(option, values[option.name])).join('') || '<p class="mute">Nothing to fill in.</p>';
-    $('run').textContent = command.posts ? `Post in #${channelName()}` : `Run /${name}`;
+    $('run').textContent = `Run /${name}`;
     $('run').onclick = () => run(name, readValues());
     $('opts').oninput = (event) => { if (event.target.getAttribute('list')?.startsWith('ac-')) suggest(event.target); };
   }
@@ -207,6 +206,20 @@ export function masterScript(doc, win) {
       return say(err.message, true);
     }
     await load(false);
+  }
+
+  // a Force button: the last automatic post of that kind, sent again in its channel
+  async function forcePost(button) {
+    const type = button.dataset.force;
+    const label = snap.switches[type];
+    tell(`Sending the last ${label}...`);
+    try {
+      const { sent } = await act('force', { type });
+      tell(sent ? `Sent the last ${label} in its channel.` : `Nothing to send for ${label} yet.`);
+    } catch (err) {
+      tell(err.message, true);
+    }
+    return load(false);
   }
 
   // asks the bot's own autocomplete, a moment after the typing stops
@@ -254,13 +267,19 @@ export function masterScript(doc, win) {
       + `<dt>Deployment</dt><dd>${link(railway, 'Open Railway')}${s.deploy ? `<small>${esc(s.deploy.message ?? s.deploy.id)}</small>` : ''}</dd></dl></details>`;
 
     const emergency = s.emergency ?? { killed: false, awaiting: null };
+    const deploymentLine = (s.deployments ?? []).map((each) => `${esc(each.status)} ${esc(new Date(each.createdAt).toLocaleString())}`).join(' · ');
     html += section('Emergency', 'Last resort. Killing stops every automatic post and command right away, and only this page can bring the bot back. Rolling back redeploys the previous version.',
-      `<dl><dt>Status</dt><dd>${emergency.killed ? '<b>Killed.</b> Nothing runs until you restart it or deploy latest.' : emergency.awaiting === 'rollback' ? 'Rolling back. Deploy latest below brings the newest version back.' : 'Running.'}</dd></dl>`
+      `<dl><dt>Status</dt><dd>${emergency.killed ? '<b>Killed.</b> Nothing runs until you restart it or deploy latest.' : emergency.awaiting === 'rollback' ? 'Rolling back. Deploy latest below brings the newest version back.' : 'Running.'}</dd>`
+      + (deploymentLine ? `<dt>Deployments</dt><dd>${deploymentLine}</dd>` : '') + '</dl>'
       + (s.railwayReady ? '' : `<p class="mute">Rollback and deploy latest need a Railway project token set as <code>RAILWAY_TOKEN</code> on the service.</p>`)
-      + (confirmRollback ? `<div class="confirm"><p>Roll back to the previous version? The bot redeploys the last deployment that can roll back. Nothing is deleted, and Deploy latest appears afterward to go back to the newest version.</p><button data-emergency="rollback-confirm" class="danger">Confirm rollback</button> <button data-emergency="rollback-cancel">Cancel</button></div>` : '')
-      + actions(`<button data-emergency="${emergency.killed ? 'restart' : 'kill'}" class="${emergency.killed ? 'primary' : 'danger'}">${emergency.killed ? 'Restart the bot' : 'Kill the bot'}</button>`,
+      + (confirming ? `<div class="confirm" role="alert"><p>${confirming === 'kill'
+        ? 'Kill the bot on every server? Commands and automatic posts will stop until you restart it or deploy latest.'
+        : 'Roll back to the previous version? Your saved data stays in place. Use Deploy latest to return to the newest version.'}</p>
+        <button data-emergency="${confirming}-confirm" class="danger">${confirming === 'kill' ? 'Confirm kill' : 'Confirm rollback'}</button>
+        <button data-emergency="cancel">Cancel</button></div>` : '')
+      + actions(`<button data-emergency="${emergency.killed ? 'restart' : 'kill-open'}" class="${emergency.killed ? 'primary' : 'danger'}">${emergency.killed ? 'Restart the bot' : 'Kill the bot'}</button>`,
         '<button data-emergency="rollback-open">Roll back version</button>',
-        emergency.awaiting === 'rollback' ? '<button data-emergency="deploy" class="primary">Deploy latest</button>' : ''));
+        emergency.awaiting === 'rollback' ? '<button data-emergency="deploy" class="primary">Deploy latest</button>' : '<button data-emergency="restart-service">Restart service</button>'));
 
     // one row per feature: its commands with their /t-o feature-select switch, and its automatic posts with their
     // /t-o auto-posts and /t-o standings switches. a post's switch is also the default for every tracked tournament
@@ -278,6 +297,7 @@ export function masterScript(doc, win) {
       '<h3>Server presets</h3><p class="about">Preview a starting point, then adjust any switch. Channels, players and personal notification choices stay as they are.</p>'
       + actions('<button data-preset="little">Little server</button>', '<button data-preset="big">Big server</button>')
       + '<div data-preset-details aria-live="polite"></div>'
+      + `<p class="dashsum" role="status">${Object.keys(s.groups).filter((group) => !settings.commandsOff.includes(group)).length} of ${Object.keys(s.groups).length} command groups on · ${Object.keys(s.switches).filter((key) => settings[key]).length} of ${Object.keys(s.switches).length} automatic posts on</p>`
       + table(['Feature', 'Commands', 'Commands on', 'Automatic posts'], features, '')
       + `<dl><dt>Who sees stat answers</dt><dd><span class="switch"><select data-stat-replies aria-label="Who sees stat answers">${statReplyOptions}</select><small role="status"></small></span><small>/scout and /run always answer privately in every mode.</small></dd></dl>`
       + actions(fill('t-o feature-select', 'Change command groups'), fill('t-o auto-posts', 'Change posts')));
@@ -302,12 +322,11 @@ export function masterScript(doc, win) {
       + `<dt>Discord events</dt><dd>${esc(settings.eventLength)} hours long when start.gg has no end time</dd>`
       + `<dt>Weekly recap and standings</dt><dd>${esc(DAYS[settings.recapDay])}s at ${esc(settings.recapTime)}, ${esc(settings.timezone)} time</dd>`
       + `<dt>Upcoming this week</dt><dd>${esc(DAYS[settings.upcomingDay])}s at ${esc(settings.upcomingTime)}, ${esc(settings.timezone)} time</dd>`
+      + `<dt>Registration reminders</dt><dd>${esc(s.regReminderLabels[settings.regReminders] ?? '')}</dd>`
       + `<dt>Language</dt><dd>${settings.language === 'es' ? 'Spanish' : 'English'}</dd></dl>`
       + actions(fill('t-o auto-posts', 'Change settings'), fill('t-o schedule', 'Change schedule')));
 
     const players = Object.values(s.players);
-    // opt-out off: the table had Set results and Stream alerts columns with flip(player, 'setResults', 'sets') and
-    // flip(player, 'streamAlerts', 'stream') between Discord and the button
     html += section(`Tracked players (${players.length})`, 'The bot posts their placements, set results and stream alerts here, at any tournament.',
       table(['Player', 'Discord', ''], players.map((player) => [
         profile(player), player.discordId ? person(player.discordId) : mute('Not connected'),
@@ -319,14 +338,12 @@ export function masterScript(doc, win) {
       + actions('<input id="tournament-link" aria-label="Tournament link or slug" placeholder="start.gg/tournament/…">', '<button data-preview="tournament">Preview tournament</button>', '<button data-preview="server">Preview server members</button>')
       + '</details>');
 
-    const tracked = Object.values(s.tournaments).filter((tournament) => tournament.tracked);
+    const tracked = s.tournaments.filter((tournament) => tournament.tracked);
     // how it got tracked: by a TO, or by an auto-track rule in /t-o auto-posts, which says which
     const how = ({ by, because }) => {
       if (by !== 'auto') return 'By a TO';
       return because?.name ? `On its own, its name has ${esc(because.name)}` : `On its own, ${plural(because?.players ?? 0, 'tracked player')} registered`;
     };
-    // opt-out off: a Posts column showed a tournament's own settings, with a Change its posts button for
-    // /t-o tournament posts. every tournament follows the Features list for now
     html += section(`Tracked tournaments (${tracked.length})`, 'Every set at these posts, whoever plays, plus anything else the Features list has on.',
       table(['Tournament', 'Starts', 'Tracked', 'Discord event', ''], tracked.map((tournament) => {
         const event = s.discordEvents[tournament.id];
@@ -346,7 +363,7 @@ export function masterScript(doc, win) {
 
     // the ones people miss: tracked players are in them, but only those players' sets post
     const now = Date.now() / 1000;
-    const untracked = Object.values(s.tournaments).filter((tournament) => !tournament.tracked && !tournament.resultsPosted
+    const untracked = s.tournaments.filter((tournament) => !tournament.tracked && !tournament.resultsPosted
       && (tournament.userIds ?? []).length && now <= (tournament.endAt ?? tournament.startAt ?? 0));
     html += section(`Not tracked (${untracked.length})`, 'Tournaments tracked players entered that nobody tracks. Only those players\' sets post from them. Track one to post every set.',
       table(['Tournament', 'Starts', 'Tracked players in it', ''], untracked.map((tournament) => [
@@ -409,10 +426,14 @@ export function masterScript(doc, win) {
         md(entry.answer || ''),
       ]), 'No /ask-me questions or direct mentions yet.'));
 
-    const watching = s.buttons.length + s.nextPosts.length + s.resultPosts.length + s.callPosts.length;
+    html += section('Force a post', 'Send the last automatic post of a kind again, right now, in the channel it normally goes to. This only works here on the web view, and only in the server above. No switch or schedule holds it back, and forcing one doesn\'t stop the next scheduled one, except the weekly posts, which count as that week\'s.',
+      table(['Post', 'What it sends', ''], Object.entries(s.switches).map(([type, label]) => [
+        esc(label), esc(s.about[type]), `<button data-force="${esc(type)}">Force last</button>`,
+      ]), ''));
+
     html += section('Run a check now', `The bot runs these on its own every 5 minutes${s.multi ? ', for every server' : ''}. Run one now if you just changed something and don't want to wait.`,
       actions('<button data-check="tournaments">Check tournaments</button>', '<button data-check="reminders">Send due registration reminders</button>', '<button data-check="dms">Send due 1-hour DMs</button>')
-      + `<p class="mute">Right now the bot has ${plural(Object.keys(s.threads).length, 'thread')} and ${plural(Object.keys(s.discordEvents).length, 'Discord event')}, and is watching ${plural(watching, 'post')} in case a TO changes something.</p>`);
+      + `<p class="mute">Right now the bot has ${plural(s.threadCount, 'thread')} and ${plural(Object.keys(s.discordEvents).length, 'Discord event')}, and is watching ${plural(s.watching, 'post')} in case a TO changes something.</p>`);
     $('view').innerHTML = html;
     sections()[spot].append(out);
     applyStaged();
@@ -494,7 +515,10 @@ export function masterScript(doc, win) {
     }
     let refreshed = false;
     if (snap.current === guildId) {
-      try { snap = await api(`/api/master/snapshot?guildId=${encodeURIComponent(guildId)}`); refreshed = true; } catch { /* keep the snapshot we have */ }
+      try {
+        const data = await api(`/api/master/snapshot?guildId=${encodeURIComponent(guildId)}`);
+        if (snap.current === guildId) { snap = data; refreshed = true; }
+      } catch { /* keep the snapshot we have */ }
     }
     const notes = [];
     for (const { entry, messages } of done) {
@@ -558,16 +582,20 @@ export function masterScript(doc, win) {
   // under way, and sends the newest commit, so it undoes the rollback instead of restarting the old one
   async function emergencyOp(op) {
     const server = snap.current;
-    if (op === 'rollback-open') { confirmRollback = true; return overview(); }
-    if (op === 'rollback-cancel') { confirmRollback = false; return overview(); }
-    confirmRollback = false;
+    if (op.endsWith('-open') || op === 'cancel') {
+      confirming = op === 'cancel' ? '' : op.split('-')[0];
+      return overview();
+    }
+    op = op.replace('-confirm', '');
+    confirming = '';
     say('Working...');
     try {
-      await act('emergency', { op: op === 'rollback-confirm' ? 'rollback' : op });
+      await act('emergency', { op, confirmed: true });
       if (snap.current !== server) return;
       say(op === 'kill' ? 'Bot killed. Nothing runs until you restart it or deploy latest.'
         : op === 'restart' ? 'Bot restarted.'
         : op === 'deploy' ? 'Deploying the latest version. This page may reload while it swaps.'
+        : op === 'restart-service' ? 'Restarting the service. This page may reload while it swaps.'
         : 'Rolling back to the previous version. Deploy latest appears below to go back to the newest.');
     } catch (err) {
       say(err.message, true);
@@ -589,15 +617,15 @@ export function masterScript(doc, win) {
     const summary = key === 'little'
       ? 'Follow friends through each set, see placements and get a weekly recap. Stat replies can be public or private.'
       : 'Share registration reminders and top 8s. Keep stat replies private and turn off player tracking commands and play-by-play posts.';
-    out.innerHTML = `<p><b>${esc(preset.name)} · ${esc(serverName())}</b></p><p>${summary}</p>`
+    out.innerHTML = `<p><b>Apply ${esc(preset.name)} to ${esc(serverName())}?</b></p><p>${summary}</p>`
       + (lines.length ? table(['What changes', 'New setting'], lines.map((row) => row.map(esc)), '') : '<p>Already using these settings.</p>')
-      + actions(`<button class="primary" data-apply-preset="${key}">Apply ${esc(preset.name)}</button>`, '<button data-preset="cancel">Cancel</button>');
+      + actions(`<button class="primary" data-apply-preset="${key}">Confirm ${esc(preset.name)}</button>`, '<button data-preset="cancel">Cancel</button>');
   }
 
   async function clicked(event) {
-    const button = event.target.closest('[data-open],[data-run],[data-fill],[data-check],[data-preview],[data-track],[data-emergency],[data-preset],[data-apply-preset]');
+    const button = event.target.closest('[data-open],[data-run],[data-fill],[data-check],[data-force],[data-preview],[data-track],[data-emergency],[data-preset],[data-apply-preset]');
     if (!button) return;
-    const { open: page, run: name, fill: form, check, emergency, ...values } = button.dataset;
+    const { open: page, run: name, fill: form, check, force, emergency, ...values } = button.dataset;
     if (button.hasAttribute('data-open') || form) {
       showMenu(false);
       win.scrollTo?.(0, 0);
@@ -608,6 +636,7 @@ export function masterScript(doc, win) {
     spot = sections().indexOf(home);
     home.append(out);
     if (emergency) return emergencyOp(emergency);
+    if (force) return forcePost(button);
     if (name) return run(name, typed(name, values));
     const { preview, track, preset, applyPreset } = button.dataset;
     if (preset || applyPreset) {
@@ -620,7 +649,8 @@ export function masterScript(doc, win) {
     tell('Checking...');
     try {
       if (applyPreset) {
-        const { registered } = await act('apply-preset', { preset: applyPreset }, server);
+        tell('Applying settings…');
+        const { registered } = await act('apply-preset', { preset: applyPreset, confirmed: true }, server);
         if (snap.current !== server) return;
         await load(false);
         if (snap.current !== server || open) return;
@@ -653,16 +683,20 @@ export function masterScript(doc, win) {
     pw = $('pw').value;
     try { win.sessionStorage.setItem('master_pw', pw); } catch { /* blocked */ }
     const picked = $('guild').value;
+    const id = ++loadId;
     if (fresh) say('Opening...');
     try {
-      snap = await api(`/api/master/snapshot${picked ? `?guildId=${encodeURIComponent(picked)}` : ''}`);
+      const data = await api(`/api/master/snapshot${picked ? `?guildId=${encodeURIComponent(picked)}` : ''}`);
+      if (id !== loadId) return;
+      snap = data;
     } catch (err) {
+      if (id !== loadId) return;
       $('signin').hidden = false;
       return say(err.message, true);
     }
     // staged switches belong to the server they were flipped in
     if (stagedFor !== null && stagedFor !== snap.current) { staged.clear(); stagedFor = null; }
-    if (fresh) confirmRollback = false;
+    confirming = '';
     saveBar();
     $('signin').hidden = true;
     $('intro').hidden = true;

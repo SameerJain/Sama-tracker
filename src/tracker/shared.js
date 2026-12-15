@@ -3,7 +3,7 @@ import { RESTJSONErrorCodes } from 'discord.js';
 import * as startgg from '../startgg.js';
 import * as embeds from '../embeds/index.js';
 import { state } from '../store.js';
-import { messageEnabled, postsOn } from '../message-settings.js';
+import { REG_REMINDER_PRESETS, messageEnabled, messageSettings } from '../message-settings.js';
 
 // tuned for one server, where start.gg's 80 requests a minute have room to spare: sets, stream alerts, match calls
 // and next opponents every 30 seconds, tournaments, reminders, top 8s and placements every 5 minutes. commands
@@ -37,10 +37,8 @@ export const TOURNAMENT_FORGOTTEN_DAYS = 30;
 export const MENTIONS_PER_MESSAGE = 80;
 // hours before registration closes. the last one is the last call
 export const REG_REMINDER_HOURS = [7 * 24, 3 * 24, 24, 6];
-// a custom schedule runs 1 hour to 30 days out, and at most this many reminders
-export const MAX_REMINDERS = 10;
-export const MAX_REMINDER_HOURS = 30 * 24;
-// DMs go out this long before registration closes and before the start
+// the preset this server picked in /t-o schedule, or the usual four
+export const regReminderSchedule = () => REG_REMINDER_PRESETS[messageSettings().regReminders] ?? REG_REMINDER_HOURS;
 export const DM_HOURS_BEFORE = 1;
 // the saved times can be a little stale, so start.gg gets asked this much before a DM is due. further out costs no request
 export const DM_LOOKAHEAD_HOURS = 2;
@@ -114,9 +112,8 @@ export const inChannel = (postChannel, fn) => channelLocal.run(postChannel, fn);
 // a tournament in the logs. one saved before its name came back has only the id
 export const named = (tournament) => tournament.name ?? tournament.id;
 
-// whether a tracked tournament has this /t-o tournament posts switch on. untracked ones have none
 export function posting(tournament, kind) {
-  return Boolean(tournament?.tracked) && postsOn(kind, tournament);
+  return Boolean(tournament?.tracked) && messageEnabled(kind);
 }
 
 // the tracked tournament a set is from. sets don't come with the tournament id, so it goes by slug
@@ -169,10 +166,9 @@ export function queued(check) {
 
 // fewest messages that fit discord's limits. the switch gets checked before each one in case it's turned off partway.
 // returns the messages that went out
-export async function post(list, type, dueAt, postChannel = currentChannel(), tournament = null) {
+export async function post(list, type, dueAt, postChannel = currentChannel()) {
   const sent = [];
-  // a tournament's own override counts for the kinds it has one of
-  const on = () => !state.emergency?.killed && postsOn(type, tournament, dueAt);
+  const on = () => !state.emergency?.killed && messageEnabled(type, dueAt);
   for (const batch of embeds.messages(list)) {
     // roll calls and placements name people but never ping them
     if (on()) sent.push(await postChannel.send({ embeds: batch, allowedMentions: { parse: [] } }));
@@ -219,21 +215,6 @@ export async function sendPinging(postChannel, stillOn, ids, text, embed, compon
   return first;
 }
 
-// /player-track posts turns a player's automatic set results on. players saved before they started off have no field
-// opt-out off: every tracked player's set results post for now, wherever they play. the commented line is the
-// /player-track posts switch, which comes back with it in definitions.js, index.js and commands/settings.js
-export function resultsOn(player) {
-  return Boolean(player);
-  // opt-out off: return Boolean(player) && player.setResults !== false;
-}
-
-// /player-track posts turns a player's stream alerts on. players saved before they started off have no field
-// opt-out off: the same for stream alerts
-export function alertsOn(player) {
-  return Boolean(player);
-  // opt-out off: return Boolean(player) && player.streamAlerts !== false;
-}
-
 export function endTime(tournament) {
   return Math.min(tournament.endAt ?? tournament.startAt, tournament.startAt + MAX_TOURNAMENT_DAYS * DAY);
 }
@@ -248,17 +229,9 @@ export function regDeadline(tournament) {
   return Math.min(tournament.registrationClosesAt ?? tournament.startAt, tournament.startAt);
 }
 
-// hours before the deadline each reminder goes out, most first. opt-out off: every tournament uses the default above
-// for now. a custom schedule from /t-o tournament add or posts schedule: came first, with these two lines
-export function reminderSchedule(tournament) {
-  // opt-out off: const custom = tournament?.tracked?.schedule;
-  // opt-out off: return Array.isArray(custom) && custom.length ? custom : REG_REMINDER_HOURS;
-  return REG_REMINDER_HOURS;
-}
-
 // index of the first reminder still to come. ones already past get skipped,
 // except the last call, so setting it late sends that right away
-export function nextRegReminder(deadline, schedule = REG_REMINDER_HOURS) {
+export function nextRegReminder(deadline, schedule = regReminderSchedule()) {
   const next = schedule.findIndex((hours) => secondsNow() < deadline - hours * HOUR);
   return next === -1 ? schedule.length - 1 : next;
 }
@@ -279,12 +252,9 @@ export function shouldForgetTournament(tournament, now = secondsNow()) {
   return !tournament.tracked && !tournament.resultsPosted && now > endTime(tournament) + TOURNAMENT_FORGOTTEN_DAYS * DAY;
 }
 
-// /t-o tournament add, or a reminder from before tournaments were tracked. it saves no switches, so every kind
-// follows the server's setting until /t-o tournament posts overrides one for this tournament. its sets are looked
-// at from now on, so tracking one partway through doesn't flood its thread with what already happened. reminder
-// fills in at the next reminder check
+// Start at tracking time so a tournament added mid-bracket doesn't replay old sets.
 export function trackTournament(tournament, by, now = secondsNow()) {
-  tournament.tracked = { by, at: now, posts: {} };
+  tournament.tracked = { by, at: now };
   tournament.reminder ??= {};
   tournament.lastCheck = now;
   // looked at on the next check even when it's far off, for its events and crew

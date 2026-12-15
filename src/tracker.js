@@ -1,7 +1,7 @@
 export {
-  ROLL_CALL_MIN_PLAYERS, REG_REMINDER_HOURS, MAX_REMINDERS, MAX_REMINDER_HOURS, DM_HOURS_BEFORE,
-  RUNS_LATE_HOURS, SPORTS_BASELINE_HOURS, PRUNE_AFTER_DAYS, secondsNow, health, crewOf, resultsOn,
-  endTime, regDeadline, reminderSchedule, nextRegReminder, shouldForgetTournament, currentChannel,
+  ROLL_CALL_MIN_PLAYERS, REG_REMINDER_HOURS, regReminderSchedule, DM_HOURS_BEFORE,
+  RUNS_LATE_HOURS, SPORTS_BASELINE_HOURS, PRUNE_AFTER_DAYS, secondsNow, health, crewOf,
+  endTime, regDeadline, nextRegReminder, shouldForgetTournament, currentChannel,
 } from './tracker/shared.js';
 export { missingThreadPermissions, unpinFinishedThreads, unpinTournamentThread } from './tracker/threads.js';
 export { clearFinishedButtons } from './tracker/buttons.js';

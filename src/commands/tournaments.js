@@ -2,12 +2,12 @@ import { escapeMarkdown } from 'discord.js';
 import * as startgg from '../startgg.js';
 import { postsChannelId, state, save } from '../store.js';
 import { ensureDiscordEvent } from '../discord-events.js';
-import { messageEnabled, postsOn } from '../message-settings.js';
+import { messageEnabled } from '../message-settings.js';
 import {
-  MAX_REMINDER_HOURS, MAX_REMINDERS, REG_REMINDER_HOURS, RUNS_LATE_HOURS, checkRegReminders, checkTournaments, endTime, missingThreadPermissions, nextRegReminder, regDeadline,
-  reminderSchedule, secondsNow, trackTournament,
+  regReminderSchedule, RUNS_LATE_HOURS, checkRegReminders, checkTournaments, endTime, missingThreadPermissions, nextRegReminder, regDeadline,
+  secondsNow, trackTournament,
 } from '../tracker.js';
-import { count, shortSchedule } from '../embeds/shared.js';
+import { count } from '../embeds/shared.js';
 import * as embeds from '../embeds/index.js';
 import { lookup, replyEphemeral, sendEmbeds, t, listOf } from './shared.js';
 import { permissionList } from '../i18n.js';
@@ -17,35 +17,9 @@ import { tournamentNotFound, tournamentSlug } from './registration.js';
 
 const HOUR = 60 * 60;
 
-// opt-out off: every tournament follows /t-o auto-posts for now, so /t-o tournament posts and what it listed are off
-// // /t-o tournament posts kinds, named the way the replies list them
-// const POSTS = {
-//   sets: () => t('Set results'), streams: () => t('Stream alerts'), calls: () => t('Match calls'), next: () => t('Next opponents'),
-//   top8: () => t('Top 8s'), registration: () => t('Reg reminders'),
-// };
-
 // 7 days, 3 days, 1 day and 6 hours
 const inWords = (hours) => (hours % 24 ? count(hours, 'hour') : count(hours / 24, 'day'));
 
-// custom reminder times before registration closes, like 7d,3d,1d,6h. bare numbers mean hours.
-// null when left out, { error } when it doesn't parse, otherwise hours before the deadline, most first
-function parseSchedule(input) {
-  if (!input) return null;
-  const hours = [];
-  for (const part of input.split(/[\s,]+/).filter(Boolean)) {
-    const match = part.match(/^(\d+(?:\.\d+)?)(h|d)?$/i);
-    const at = match && Number(match[1]) * (match[2]?.toLowerCase() === 'd' ? 24 : 1);
-    if (!match || !(at > 0)) return { error: t`Couldn't read \`${part}\` as a reminder time. Use hours or days, like 7d,3d,1d,6h.` };
-    hours.push(at);
-  }
-  const schedule = [...new Set(hours)].sort((a, b) => b - a);
-  if (!schedule.length || schedule.length > MAX_REMINDERS || schedule.some((at) => at < 1 || at > MAX_REMINDER_HOURS)) {
-    return { error: t`Reminders run 1 hour to 30 days out, up to ${MAX_REMINDERS} of them, like 7d,3d,1d,6h.` };
-  }
-  return schedule;
-}
-
-// a tracked tournament picked from the list, which sends its slug, or typed by name or link
 function trackedPick(interaction) {
   const value = interaction.options.getString('tournament', true).trim().toLowerCase();
   const tracked = Object.values(state.tournaments).filter((tournament) => tournament.tracked);
@@ -67,7 +41,7 @@ function threadWarning(interaction) {
 
 // tracks a tournament from getRegistration by hand for /t-o tournament add, and says what that set up. one
 // already tracked keeps its switches and reminder schedule
-function trackLines(interaction, found, registration, schedule, now = secondsNow()) {
+function trackLines(interaction, found, now) {
   const name = escapeMarkdown(found.name);
   if (state.tournaments[found.id]?.tracked) return [t`[tournament] Already tracking ${name}.`];
 
@@ -79,18 +53,12 @@ function trackLines(interaction, found, registration, schedule, now = secondsNow
   trackTournament(tournament, 'manual', now);
   // tracked by hand again after a TO stopped tracking it, so auto-track can have it back too
   delete tournament.autoSkip;
-  // no onAt: reminders start from the next one still to come anyway, and a time would hold back a last call
-  // that's already due
-  if (registration) tournament.tracked.posts.registration = registration === 'on';
-  const reminders = postsOn('registration', tournament);
-  if (schedule) tournament.tracked.schedule = schedule;
-
-  // opt-out off: const lines = [t`Tracking ${name}.`, postsText(tournament)];
+  const reminders = messageEnabled('registration');
   const lines = [t`Tracking ${name}.`, t('-# Every set, stream alert, match call, next opponent, top 8 and reg reminder that `/t-o auto-posts` has on posts from it.')];
   const deadline = regDeadline(found);
-  const hours = schedule ?? REG_REMINDER_HOURS;
-  const next = nextRegReminder(deadline, hours);
-  const firstAt = deadline - hours[next] * HOUR;
+  const schedule = regReminderSchedule();
+  const next = nextRegReminder(deadline, schedule);
+  const firstAt = deadline - schedule[next] * HOUR;
   // further out it might just not be open yet
   const open = deadline > now && (firstAt > now || found.isRegistrationOpen);
   if (open) tournament.reminder = { deadline, next };
@@ -98,7 +66,7 @@ function trackLines(interaction, found, registration, schedule, now = secondsNow
   else if (!open) lines.push(t('Registration is closed, so no reg reminders.'));
   else if (firstAt <= now) lines.push(t`Registration ends <t:${deadline}:R>, sending the last call now.`);
   else {
-    const when = listOf(hours.slice(next).map(inWords));
+    const when = listOf(schedule.slice(next).map(inWords));
     lines.push(t`Everyone with \`/notification-settings registration\` on gets pinged ${when} before registration ends, starting <t:${firstAt}:R>.`);
   }
   const warning = threadWarning(interaction);
@@ -110,12 +78,6 @@ function trackLines(interaction, found, registration, schedule, now = secondsNow
 async function tournamentAdd(interaction) {
   if (!isTO(interaction)) return notTO(interaction, t('track tournaments'));
   const input = interaction.options.getString('tournament', true).trim();
-  // opt-out off: a tournament's own reg reminders and reminder times, which follow /t-o auto-posts for now
-  // const registration = interaction.options.getString('registration');
-  // const schedule = parseSchedule(interaction.options.getString('schedule'));
-  // if (schedule?.error) return replyEphemeral(interaction, schedule.error);
-  const registration = null;
-  const schedule = null;
   const addEvent = interaction.options.getString('add_event') === 'on';
 
   await interaction.deferReply();
@@ -126,11 +88,10 @@ async function tournamentAdd(interaction) {
   if (now > endTime(found) + RUNS_LATE_HOURS * HOUR) return interaction.editReply({ content: t`${name} is already over.`, allowedMentions: { parse: [] } });
   // with add_event it still makes the event
   if (state.tournaments[found.id]?.tracked && !addEvent) {
-    // opt-out off: return interaction.editReply({ content: t`${name} is already tracked. \`/t-o tournament posts\` changes what it posts.`, allowedMentions: { parse: [] } });
     return interaction.editReply({ content: t`${name} is already tracked. \`/t-o auto-posts\` changes what every tournament posts.`, allowedMentions: { parse: [] } });
   }
 
-  const lines = trackLines(interaction, found, registration, schedule, now);
+  const lines = trackLines(interaction, found, now);
   if (addEvent) lines.push(...await eventLines(interaction, found));
   save();
   await interaction.editReply({ content: lines.join('\n'), allowedMentions: { parse: [] } });
@@ -210,8 +171,8 @@ async function tournamentEvent(interaction) {
 // when a tracked tournament's next reg reminder goes out, or null when it has none left or they're off
 function nextReminderAt(tournament, now) {
   const { reminder } = tournament;
-  if (!postsOn('registration', tournament) || !reminder?.deadline || reminder.deadline <= now) return null;
-  const hours = reminderSchedule(tournament)[reminder.next ?? 0];
+  if (!messageEnabled('registration') || !reminder?.deadline || reminder.deadline <= now) return null;
+  const hours = regReminderSchedule()[reminder.next ?? 0];
   return hours === undefined ? null : Math.max(now, reminder.deadline - hours * HOUR);
 }
 
@@ -224,5 +185,4 @@ function tournamentList(interaction) {
   }));
 }
 
-export { tournamentAdd, tournamentRemove, tournamentEvent, tournamentList, parseSchedule };
-// opt-out off: tournamentPosts goes back in the exports
+export { tournamentAdd, tournamentRemove, tournamentEvent, tournamentList };

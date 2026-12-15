@@ -1,10 +1,10 @@
 import * as startgg from '../startgg.js';
 import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
-import { postsOn, resultColors, setCounts } from '../message-settings.js';
+import { messageEnabled, resultColors, setCounts } from '../message-settings.js';
 import { MAJOR_UPSET, scoreText, upsetFactor } from '../embeds/shared.js';
 import {
-  currentChannel, secondsNow, health, post, postRefs, editPost, named, trackedLive, trackedFor, eventsOf, resultsOn, CATCH_UP_HOURS,
+  currentChannel, secondsNow, health, post, postRefs, editPost, named, trackedLive, eventsOf, CATCH_UP_HOURS,
   RESULT_WATCH_MINUTES, HOUR,
 } from './shared.js';
 import { tournamentPosts } from './threads.js';
@@ -39,8 +39,8 @@ function recordNotableUpset(set) {
 export async function postNewSets(postChannel = currentChannel()) {
   const players = Object.values(state.players);
   const playerIds = players.map((player) => player.playerId);
-  // only players with results on get asked about, by playerId to when /player-track posts turned them on
-  const showingSince = new Map(players.filter(resultsOn).map((player) => [player.playerId, player.setResultsOnAt ?? 0]));
+  // Respect the start time saved by older versions when a player opted in mid-event.
+  const showingSince = new Map(players.map((player) => [player.playerId, player.setResultsOnAt ?? 0]));
   const checkedAt = secondsNow();
   // one request for everyone, so go from the oldest lastCheck
   const lastCheck = Math.min(checkedAt, ...players.map((player) => player.lastCheck));
@@ -91,11 +91,11 @@ export async function postNewSets(postChannel = currentChannel()) {
       const dqed = set.sides.find((side) => side.score === -1);
       if (dqed && (!dqed.playerIds.some((id) => playerIds.includes(id)) || state.dqs.includes(dqed.id))) continue;
 
-      // every set at a tracked tournament. otherwise one finished before /player-track posts turned results on for
+      // every set at a tracked tournament. otherwise one finished before results were enabled for
       // everyone tracked in it stays out of the channel. it still counts as posted so the next check doesn't look at it again
       const resultsWereOn = set.sides.some((side) => side.playerIds.some((id) => set.completedAt >= (showingSince.get(id) ?? Infinity)));
       // narrowed by /t-o saved-list, a set with nobody from the list in it still counts as posted, so it isn't looked at again
-      if ((covered.has(set.id) || resultsWereOn) && setCounts('sets', set) && postsOn('sets', trackedFor(set), set.completedAt)) {
+      if ((covered.has(set.id) || resultsWereOn) && setCounts('sets', set) && messageEnabled('sets', set.completedAt)) {
         // no head to head button, the set's over
         try {
           const card = embeds.setResult(set, state.players, resultColors());

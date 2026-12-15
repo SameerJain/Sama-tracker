@@ -314,19 +314,13 @@ export function startTracking(client, singleChannel = null) {
   startChecks();
 }
 
-// saved from before tournaments could be tracked. a reg reminder becomes a tracked tournament that follows the
-// server's switches, and migrateTournamentPosts moves the old per-tournament ones to overrides. match call pings
-// were a switch anyone could flip on a player, now they're each person's own, so a player's
-// discord keeps them only if the server switch was on and they were actually getting pinged. tournament admins
-// gave way to the TO role, and their tournaments stay tracked. a discord event id moves to state.discordEvents
-// unsynced, so the next sync puts start.gg's latest on it, venue address included
+// Move legacy reminders, Discord events and personal pings to their current owners.
 export function migrateTracking(now = secondsNow()) {
   delete state.regAdmins;
   delete state.regSkipped;
   delete state.dqWarnPings;
   delete state.messages.callsWarn;
   delete state.messages.callsDq;
-  migrateTournamentPosts();
   for (const tournament of Object.values(state.tournaments)) {
     if (!tournament.discordEventId) continue;
     state.discordEvents[tournament.id] ??= { eventId: tournament.discordEventId, slug: tournament.slug, startAt: tournament.startAt, synced: null };
@@ -354,27 +348,9 @@ export function migrateTracking(now = secondsNow()) {
   }
 }
 
-// a tracked tournament used to save every switch as its own field, all on but match calls. now the server's
-// /t-o auto-posts is the default and only what a TO changed is saved, so the old fields become overrides where they
-// differ from what they started as, once, for tournaments with no posts yet
-const OLD_SWITCHES = { sets: ['sets', true], stream: ['streams', true], calls: ['calls', false], top8: ['top8', true], reminders: ['registration', true] };
-
-export function migrateTournamentPosts() {
-  for (const { tracked } of Object.values(state.tournaments)) {
-    if (!tracked || tracked.posts) continue;
-    tracked.posts = {};
-    for (const [old, [kind, fixed]] of Object.entries(OLD_SWITCHES)) {
-      if (typeof tracked[old] === 'boolean' && tracked[old] !== fixed) tracked.posts[kind] = tracked[old];
-      delete tracked[old];
-    }
-  }
-}
-
-// /player-track add saves this. set results and stream alerts start off since everyone with them on goes in a
-// check every 30 seconds. /player-track posts turns them on. trackedAt is when they were added, so the prune knows
-// a player with no sets yet isn't inactive
 export function newTracked(player) {
-  return { ...player, lastCheck: secondsNow(), trackedAt: secondsNow(), streamAlerts: false, setResults: false };
+  const now = secondsNow();
+  return { ...player, lastCheck: now, trackedAt: now };
 }
 
 // picks up tag, avatar and connected discord changes for tracked and connected profiles, 20 a request
@@ -466,7 +442,8 @@ function eachGuildOnly(fn) {
 // discord only, no start.gg, but queued keeps one run at a time like the rest
 export const checkMatchmaking = queued(() => isMultiGuild()
   ? eachGuildOnly((id) => checkMatchmakingExpiry(botClient?.guilds.cache.get(id)))
-  : checkMatchmakingExpiry(currentChannel()?.guild));
+  // single-server: the guild from the cache by GUILD_ID, so a lost post channel can't stall expiry either
+  : checkMatchmakingExpiry(botClient?.guilds.cache.get(process.env.GUILD_ID) ?? currentChannel()?.guild));
 
 // Enabling a team looks right away, so a final from the last few hours goes out now instead of at the
 // next daily check. only once the loop is running, which tests and a stopping bot skip

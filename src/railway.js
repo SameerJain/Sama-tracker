@@ -49,9 +49,31 @@ async function latestCommitSha(env = process.env) {
   const branch = repo?.ok ? (await repo.json().catch(() => null))?.default_branch : null;
   if (!branch) throw new Error(`Couldn't read the latest commit from github.com/${owner}/${name}.`);
   const commits = await fetch(`https://api.github.com/repos/${owner}/${name}/commits/${branch}`, { headers: { accept: 'application/vnd.github+json' }, signal: AbortSignal.timeout(15_000) }).catch(() => null);
-  const sha = commits?.ok ? (await commits.json().catch(() => null))?.[0]?.sha : null;
+  const sha = commits?.ok ? (await commits.json().catch(() => null))?.sha : null;
   if (!sha) throw new Error(`Couldn't read the latest commit from github.com/${owner}/${name}.`);
   return sha;
+}
+
+// a plain process restart: redeploys the current deployment as-is, no rebuild from a newer commit. this is
+// the escape hatch when the process itself is wedged but the code is fine
+export async function restartService(env = process.env) {
+  const { serviceId, environmentId } = config(env);
+  await graphql('mutation serviceInstanceRedeploy($serviceId: String!, $environmentId: String!) { serviceInstanceRedeploy(serviceId: $serviceId, environmentId: $environmentId) }', { serviceId, environmentId }, env);
+  return true;
+}
+
+// the newest few deployments, for the emergency section's status line. null when railway isn't set up or
+// doesn't answer, so the page just leaves that line out instead of failing to load
+export async function latestDeployments(env = process.env) {
+  try {
+    const { projectId, serviceId, environmentId } = config(env);
+    const data = await graphql(`query deployments($input: DeploymentListInput!, $first: Int) {
+      deployments(input: $input, first: $first) { edges { node { id status createdAt } } }
+    }`, { input: { projectId, serviceId, environmentId }, first: 3 }, env);
+    return (data?.deployments?.edges ?? []).map(({ node }) => node).filter((node) => node?.id);
+  } catch {
+    return null;
+  }
 }
 
 export async function deployLatest(env = process.env) {

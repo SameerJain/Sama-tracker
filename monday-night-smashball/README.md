@@ -5,17 +5,17 @@ Charts are static SVGs in `images/`, raw numbers in `data/` (JSON + CSV).
 
 ## What's inside
 
-- 188 events at the Buffalo local, Heart of the Game, 85 S Rossler Ave, Buffalo, NY (series numbers 1–190).
+- 189 events at the Buffalo local, Heart of the Game, 85 S Rossler Ave, Buffalo, NY (series numbers 1–191).
   The Ultimate | Melee | Street Fighter 6 | Rivals of Aether toggle at the top switches the whole page between games:
   `index.html` has Ultimate results, with the whole night in its events, players, attendance and sets total.
   `melee.html` is Melee brackets only.
 - Largest Attendance: Monday Night SmashBall 100 $100 POT BONUS @ Heart Of The Game, 58 attendees, 2025-02-03.
-- Ultimate only: 188 Ultimate Singles events, 8,388 sets, 4,763 games with
+- Ultimate only: 189 Ultimate Singles events, 8,426 sets, 4,790 games with
   reported characters, 86 distinct characters. Plus Melee brackets from 54 events, with their own page.
 - Winners merged by start.gg player id across alias/sponsor changes. Singles and doubles wins
   stay separate; each partner gets credit for a doubles win.
   Events-attended ranking from full Ultimate, side bracket and Melee entrant lists, one per player per event
-  (Unique lifetime players: ~402, a best guess).
+  (Unique lifetime players: ~403, a best guess).
 - Known multiple accounts share the same identity mapping as UB Smash and the hub, and
   guests with the same name count as one person. A night someone only got DQed on doesn't count for them, unless they
   made a top 8 that night, and someone with nothing but those isn't counted.

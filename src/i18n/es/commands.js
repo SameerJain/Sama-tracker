@@ -144,12 +144,7 @@ export default {
   'Pick a non-staff role below my role, not a managed role or @everyone. People can give themselves this role.': 'Elige un rol sin permisos de moderación y debajo del mío, no uno administrado ni @everyone. Cualquiera puede darse este rol.',
   'Make this role mentionable in Discord first, then select it again.': 'Primero permite que se mencione este rol en Discord y luego selecciónalo otra vez.',
   // tournaments.js
-  'Couldn\'t read `{0}` as a reminder time. Use hours or days, like 7d,3d,1d,6h.':
-    'No pude leer `{0}` como hora de recordatorio. Usa horas o días, como 7d,3d,1d,6h.',
-  'Reminders run 1 hour to 30 days out, up to {0} of them, like 7d,3d,1d,6h.':
-    'Los recordatorios van de 1 hora a 30 días antes, hasta {0}, como 7d,3d,1d,6h.',
   'Match calls': 'Llamados de partida',
-  'Reg reminders': 'Recordatorios de inscripción',
   'Threads can\'t be started in <#{0}>, so its sets, stream alerts, match calls and next opponents post there instead.':
     'No se pueden abrir hilos en <#{0}>, así que sus sets, avisos de stream, llamados de partida y próximos rivales se publican ahí directamente.',
   'I need {0} in <#{1}> to start its thread. Until then its sets, stream alerts, match calls and next opponents post there instead.':
@@ -162,7 +157,6 @@ export default {
     'Quienes tengan `/notification-settings registration` activado reciben un ping {0} antes de que cierre la inscripción, empezando <t:{1}:R>.',
   'track tournaments': 'seguir torneos',
   '{0} is already over.': '{0} ya terminó.',
-  '{0} is already tracked. `/t-o tournament posts` changes what it posts.': 'Ya sigo {0}. `/t-o tournament posts` cambia lo que publica.',
   'stop tracking tournaments': 'dejar de seguir torneos',
   'That tournament isn\'t tracked. `/player-track list` shows the ones that are.': 'No sigo ese torneo. `/player-track list` muestra los que sí.',
   'Stop tracking {0}? Everything it posts stops.': '¿Dejar de seguir {0}? Todo lo que publica se detiene.',

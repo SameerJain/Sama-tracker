@@ -2,7 +2,7 @@ import * as startgg from '../startgg.js';
 import * as embeds from '../embeds/index.js';
 import { t } from '../i18n.js';
 import { state, save } from '../store.js';
-import { BIG_EVENT_ATTENDEES, listOnly, messageEnabled, messageSettings, playersFor, postsOn, savedList, savedPlayers } from '../message-settings.js';
+import { BIG_EVENT_ATTENDEES, listOnly, messageEnabled, messageSettings, playersFor, savedList, savedPlayers } from '../message-settings.js';
 import { rememberAccounts, serverMembers } from '../accounts.js';
 import { cantMakeEvents, ensureDiscordEvent } from '../discord-events.js';
 import {
@@ -266,7 +266,7 @@ async function postPlacements(tournament, entries, dueAt, postChannel) {
 // a top 8 discord fails on gets marked for verifyTopEight to retry hourly. the messages that went out
 async function sendTopEight(tournament, events, dueAt, postChannel, now) {
   try {
-    const sent = await post(embeds.topEight(tournament, events), 'top8', dueAt, postChannel, tournament);
+    const sent = await post(embeds.topEight(tournament, events), 'top8', dueAt, postChannel);
     tournament.top8Posted = true;
     return sent;
   } catch (err) {
@@ -298,7 +298,7 @@ export async function postResults(tournament, postChannel = currentChannel()) {
   // fetched before anything posts, so a start.gg error retries both next hour instead of repeating placements.
   // skipped when the top 8 already went out early
   let events = [];
-  if (!tournament.top8Posted && topEightOn && postsOn('top8', tournament, dueAt)) {
+  if (!tournament.top8Posted && topEightOn && messageEnabled('top8', dueAt)) {
     try {
       events = await topEightEvents(scope.filter((entry) => entry.started));
     } catch (err) {
@@ -310,7 +310,7 @@ export async function postResults(tournament, postChannel = currentChannel()) {
   let topEight = [];
   if (!tournament.top8Posted && events.length) {
     topEight = await sendTopEight(tournament, events, dueAt, postChannel, now);
-  } else if (!tournament.top8Posted && (!topEightOn || !postsOn('top8', tournament, dueAt))) {
+  } else if (!tournament.top8Posted && (!topEightOn || !messageEnabled('top8', dueAt))) {
     // switched off, or not tracked, counts as posted, so the fail-safe doesn't replay it
     tournament.top8Posted = true;
   }
@@ -348,7 +348,7 @@ async function postFinishedResults(tournament, postChannel, now, topEightOn) {
     if (now < tournament.fullyReportedAt + FULLY_REPORTED_WAIT_HOURS * HOUR) return false;
     tournament.doneAt ??= tournament.fullyReportedAt;
   }
-  const withTopEight = topEightOn && postsOn('top8', tournament, now);
+  const withTopEight = topEightOn && messageEnabled('top8', now);
   if (withTopEight && !events.length) {
     try {
       events = await fetchDoneTopEight(started);
@@ -403,7 +403,7 @@ export async function verifyTopEight(tournament, postChannel = currentChannel(),
   try {
     const events = await fetchDoneTopEight(eventsOf(tournament));
     if (!events) return false;
-    await post(embeds.topEight(tournament, events), 'top8', now, postChannel, tournament);
+    await post(embeds.topEight(tournament, events), 'top8', now, postChannel);
   } catch (err) {
     console.error(`retrying the top 8 for ${named(tournament)} failed:`, err.message);
     return false;
@@ -452,7 +452,7 @@ export async function correctPlacements(tournament, postChannel = currentChannel
     // switched off waits for it to come back on instead of replaying later
     const events = await fetchDoneTopEight(eventsOf(tournament));
     if (events) {
-      await post(embeds.topEight(tournament, events), 'top8', now, postChannel, tournament);
+      await post(embeds.topEight(tournament, events), 'top8', now, postChannel);
       tournament.top8Posted = true;
     }
   }
@@ -468,7 +468,7 @@ async function editPosts(postChannel, refs, list, type, label, tournament) {
     return;
   }
   for (const [i, batch] of batches.entries()) {
-    if (postsOn(type, tournament)) await postChannel.send({ content: i ? undefined : label, embeds: batch, allowedMentions: { parse: [] } });
+    if (messageEnabled(type)) await postChannel.send({ content: i ? undefined : label, embeds: batch, allowedMentions: { parse: [] } });
   }
 }
 

@@ -336,13 +336,12 @@ test('/t-o tournament add tracks the tournament following /t-o auto-posts, with 
   // the reminder's own send is covered elsewhere, here it would post to no channel
   state.messages = { registration: false };
   mockStartgg();
-  // opt-out off: registration: 'on' here was the tournament's own reg reminders, which follow /t-o auto-posts for now
   const run = interaction('t-o', { tournament: 'start.gg/tournament/local' }, undefined, undefined, { group: 'tournament', subcommand: 'add' });
   await handleCommand(run);
   assert.deepEqual(state.players, {});
   const tracked = state.tournaments[5];
   assert.equal(tracked.name, 'Local');
-  assert.deepEqual({ ...tracked.tracked, at: undefined }, { by: 'manual', at: undefined, posts: {} });
+  assert.deepEqual({ ...tracked.tracked, at: undefined }, { by: 'manual', at: undefined });
   // sets from before it was tracked stay out of its thread
   assert.ok(tracked.lastCheck >= now);
   // closes in an hour, so the last call is all that's left
@@ -378,21 +377,6 @@ test('/t-o tournament add with reminders off or registration closed still tracks
 });
 
 
-
-test('reminder schedules read hours and days, most first, and reject nonsense', async () => {
-  const { parseSchedule } = await import('../src/commands/tournaments.js');
-  const { shortSchedule } = await import('../src/embeds/shared.js');
-  assert.deepEqual(parseSchedule('7d,3d,1d,6h'), [168, 72, 24, 6]);
-  assert.deepEqual(parseSchedule('6h, 7d'), [168, 6]);
-  assert.deepEqual(parseSchedule('48'), [48]);
-  assert.deepEqual(parseSchedule('7d,7d,168h'), [168]);
-  assert.equal(parseSchedule(null), null);
-  assert.equal(shortSchedule([168, 72, 24, 6]), '7d, 3d, 1d, 6h');
-  assert.match(parseSchedule('soon').error, /Couldn't read `soon` as a reminder time/);
-  assert.match(parseSchedule('1h,2h,3h,4h,5h,6h,7h,8h,9h,10h,11h').error, /up to 10/);
-  assert.match(parseSchedule('100d').error, /1 hour to 30 days out/);
-  assert.match(parseSchedule('0h').error, /Couldn't read `0h`/);
-});
 
 test('/t-o tournament commands go by the TO role once the server has one, and Manage Server only before then', async () => {
   mockStartgg();

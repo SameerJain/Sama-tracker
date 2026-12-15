@@ -494,6 +494,7 @@ function status(interaction) {
     startggDownSince: startgg.startggDownSince(),
     billsOn: messageEnabled('bills'),
     sabresOn: messageEnabled('sabres'),
+    killed: Boolean(state.emergency?.killed),
   };
   return interaction.reply({ embeds: [embeds.status(info)], allowedMentions: { parse: [] } });
 }

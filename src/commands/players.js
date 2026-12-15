@@ -2,7 +2,7 @@ import { MessageFlags, escapeMarkdown } from 'discord.js';
 import * as startgg from '../startgg.js';
 import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
-import { ROLL_CALL_MIN_PLAYERS, RUNS_LATE_HOURS, checkTournaments, crewOf, endTime, newTracked, resultsOn, secondsNow } from '../tracker.js';
+import { ROLL_CALL_MIN_PLAYERS, RUNS_LATE_HOURS, checkTournaments, crewOf, endTime, newTracked, secondsNow } from '../tracker.js';
 import { findAccount, serverMembers } from '../accounts.js';
 import { resultColors } from '../message-settings.js';
 import { count } from '../embeds/shared.js';
@@ -280,10 +280,9 @@ async function recent(interaction) {
 
   if (!interaction.deferred) await interaction.deferReply();
   // the latest 20 sets come from whoever played last, no need to ask about everyone.
-  // the set check keeps lastSetAt fresh only for players with results on, so they go first
   const asking = choice === 'all'
     ? Object.values(state.players)
-      .sort((a, b) => resultsOn(b) - resultsOn(a) || (b.lastSetAt ?? 0) - (a.lastSetAt ?? 0))
+      .sort((a, b) => (b.lastSetAt ?? 0) - (a.lastSetAt ?? 0))
       .slice(0, RECENT_ALL_PLAYERS)
     : [choice];
   const perPlayer = choice === 'all' ? 3 : 5;

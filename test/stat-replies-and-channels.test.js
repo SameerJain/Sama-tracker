@@ -151,8 +151,8 @@ test('stat_replies controls both, private and public modes, while /scout, /run a
   await handleCommand(cfg);
   assert.equal(state.messages.statReplies, 'private');
   assert.deepEqual(state.messages.commandsOff, ['fun']);
-  assert.match(cfg.calls[0][1].content, /Stat answers set to \*\*Private/);
-  assert.match(cfg.calls[0][1].content, /Who sees stat answers:\*\* Private/);
+  assert.match(cfg.calls[0][1].content, /Stat answers set to \*\*Always private\*\*/);
+  assert.match(cfg.calls[0][1].content, /Who sees stat answers:\*\* Always private/);
 
   // private mode makes /profile private even without private:True
   run = makeInteraction('profile', { values: { player: '1' } });

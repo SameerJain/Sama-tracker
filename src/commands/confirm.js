@@ -98,11 +98,18 @@ async function handleChoice(interaction) {
 
   const key = scopedKey(interaction, kind, target, discordId);
   const kept = removed.get(key);
-  removed.delete(key);
   if (!kept || kept.scope !== scopeOf(interaction) || Date.now() - kept.at > UNDO_SECONDS * 1000) {
+    removed.delete(key);
     await interaction.update({ components: [] });
     return interaction.followUp({ content: spec.tooLate(), flags: MessageFlags.Ephemeral, allowedMentions: { parse: [] } });
   }
+  // undoing is putting a change back, so a TO-only kind checks authority here too. a refused undo keeps
+  // its record until the minute is up, in case the role comes back
+  if (spec.authorize && !spec.authorize(interaction)) {
+    await interaction.update({ components: [] });
+    return interaction.followUp({ content: t('You\'re not a TO anymore, so this change won\'t go through. Run the command again if you get it back.'), flags: MessageFlags.Ephemeral, allowedMentions: { parse: [] } });
+  }
+  removed.delete(key);
   return interaction.update({ content: spec.undo(kept.record, discordId), components: [], allowedMentions: { parse: [] } });
 }
 
