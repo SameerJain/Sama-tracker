@@ -4,6 +4,8 @@ import { t } from '../i18n.js';
 import { postQueue } from './queue.js';
 
 const API = 'https://commons.wikimedia.org/w/api.php';
+// wikimedia asks for a descriptive user agent, and a bare name reads as a generic scraper from a hosting ip
+const USER_AGENT = 'Sama-tracker/1.0 (Buffalo Smash Discord bot)';
 // selected player galleries add photos without pulling in every former Bill's other teams
 const CATEGORIES = [
   'Bills Mafia', 'Buffalo Bills players', 'Buffalo Bills', 'Highmark Stadium (Orchard Park, New York)', 'New Highmark Stadium', 'Billy Buffalo',
@@ -113,7 +115,7 @@ export async function imagePool(team = BILLS) {
           gcmtitle: `Category:${category}`, gcmtype: 'file', gcmlimit: '500',
           prop: 'imageinfo', iiprop: 'url|mime', iiurlwidth: '1600', ...next,
         });
-        const res = await fetch(`${API}?${params}`, { headers: { 'User-Agent': 'Sama-tracker' }, signal });
+        const res = await fetch(`${API}?${params}`, { headers: { 'User-Agent': USER_AGENT }, signal });
         if (!res.ok) throw new Error(`Wikimedia Commons returned ${res.status}`);
         const data = await res.json();
         if (data.error) throw new Error(data.error.info);
@@ -141,7 +143,7 @@ export async function imagePool(team = BILLS) {
 }
 
 export async function gifPool(team = BILLS) {
-  const res = await fetch(`https://giphy.com/buffalo${team.name.toLowerCase()}`, { headers: { 'User-Agent': 'Sama-tracker' }, signal: AbortSignal.timeout(30_000) });
+  const res = await fetch(`https://giphy.com/buffalo${team.name.toLowerCase()}`, { headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(30_000) });
   if (!res.ok) throw new Error(`GIPHY returned ${res.status}`);
   const html = await res.text();
   const gifs = [...html.matchAll(/\\"id\\":\\"([A-Za-z0-9]+)\\",\\"title\\":\\"([^"\\]+) (?:GIF|Sticker) by Buffalo (Bills|Sabres)\\",\\"images\\":.*?\\"downsized\\":\{\\"url\\":\\"([^"\\]+\.gif)\\"/gs)]
@@ -210,7 +212,7 @@ function teamCommand(team) {
 
   // upload the original bytes so gifs keep their animation
   async function download(image) {
-    const res = await fetch(image, { headers: { 'User-Agent': 'Sama-tracker' }, signal: AbortSignal.timeout(30_000) });
+    const res = await fetch(image, { headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(30_000) });
     if (!res.ok) throw new Error(`${team.name} image returned ${res.status}`);
     const extension = new URL(image).pathname.split('.').pop().toLowerCase();
     return { attachment: Buffer.from(await res.arrayBuffer()), name: `${key}.${extension}` };

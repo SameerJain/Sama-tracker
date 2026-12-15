@@ -293,11 +293,13 @@ async function owner() {
   return (id && await client.users.fetch(id).catch(() => null)) ?? { id: id ?? 'master', bot: false, username: 'master', displayName: 'master' };
 }
 
-// a picture a reply uploads, like character art or a rank badge, as something the page can show. a link stays one
+// a picture a reply uploads, like character art or a rank badge, as something the page can show. a link stays one.
+// the type comes from the bytes: a jpeg labelled png shows broken, which is why the go-bills photos never showed here
 async function asPicture({ attachment, name }) {
   if (typeof attachment === 'string' && /^https?:\/\//.test(attachment)) return [name, attachment];
-  const bytes = typeof attachment === 'string' ? await readFile(attachment) : attachment;
-  return [name, `data:image/png;base64,${Buffer.from(bytes).toString('base64')}`];
+  const bytes = Buffer.from(typeof attachment === 'string' ? await readFile(attachment) : attachment);
+  const mime = bytes[0] === 0xff ? 'image/jpeg' : bytes[0] === 0x89 ? 'image/png' : bytes[0] === 0x47 ? 'image/gif' : bytes[0] === 0x52 && bytes[8] === 0x57 ? 'image/webp' : 'image/png';
+  return [name, `data:${mime};base64,${bytes.toString('base64')}`];
 }
 
 const isPrivate = (payload) => Boolean(payload?.flags & MessageFlags.Ephemeral);

@@ -144,7 +144,9 @@ test('youtube adds top viewer reactions without treating them as video facts', a
 
 test('bills images come from the fan, player, team, stadium and mascot Commons categories', async () => {
   const asked = [];
-  globalThis.fetch = async (url) => {
+  const agents = [];
+  globalThis.fetch = async (url, { headers } = {}) => {
+    agents.push(headers?.['User-Agent']);
     const params = new URL(url).searchParams;
     asked.push(params.get('gcmtitle'));
     return json({ query: { pages: [
@@ -158,6 +160,7 @@ test('bills images come from the fan, player, team, stadium and mascot Commons c
   for (const category of ['Bills Mafia', 'Buffalo Bills players', 'Buffalo Bills', 'Highmark Stadium (Orchard Park, New York)', 'New Highmark Stadium', 'Billy Buffalo', 'Buffalo Bills coaches', 'War Memorial Stadium (Buffalo, New York)', 'Josh Allen in 2021', 'Josh Allen in 2025', 'James Cook (running back)', 'Terrel Bernard', 'Dalton Kincaid', 'Khalil Shakir', 'Keon Coleman', 'Ed Oliver', 'Dion Dawkins', 'Matt Milano', 'Greg Rousseau', 'Christian Benford', 'Taron Johnson', 'Jim Kelly', 'Thurman Thomas', 'Andre Reed', 'Bruce Smith (defensive end)', 'Marv Levy', 'Sean McDermott', 'Damar Hamlin', 'Tyler Bass']) {
     assert.ok(asked.includes(`Category:${category}`), category);
   }
+  assert.ok(agents.length && agents.every((agent) => agent === 'Sama-tracker/1.0 (Buffalo Smash Discord bot)'));
 });
 
 test('bills leaves out a pageant photo from a charity event in the Damar Hamlin category', async () => {

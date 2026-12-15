@@ -1276,6 +1276,101 @@ test('a private reply stays on the page instead of going to the channel', async 
   }
 });
 
+test('a command run here posts its public answer in the bot channel, with a copy on the page', async () => {
+  const channel = guild.channels.cache.get(TEXT);
+  const posted = [];
+  channel.send = async (payload) => {
+    posted.push(payload);
+    const message = { edit: async () => message, delete: async () => {} };
+    return message;
+  };
+  try {
+    const out = await command('help', {});
+    assert.equal(out.error, undefined);
+    assert.ok(posted.length >= 1);
+    assert.ok(posted[0].embeds?.length);
+    assert.equal(out.messages[0].posted, 'bot');
+  } finally {
+    delete channel.send;
+  }
+});
+
+test('a go-bills or go-sabres run here posts its picture in the bot channel, at its real type on the page', async (t) => {
+  // two photos to one gif a round, in that order with the random pinned, so the third bills run is the gif
+  t.mock.method(Math, 'random', () => 0);
+  const channel = guild.channels.cache.get(TEXT);
+  const posted = [];
+  channel.send = async (payload) => {
+    posted.push(payload);
+    const message = { edit: async () => message, delete: async () => {} };
+    return message;
+  };
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const text = String(url);
+    if (text.includes('commons.wikimedia.org')) return { ok: true, json: async () => ({ query: { pages: ['One', 'Two', 'Three'].map((name) => ({ title: `File:Sabres ${name}.jpg`, imageinfo: [{ mime: 'image/jpeg', thumburl: `https://images.example/${name}.jpg`, descriptionurl: `https://commons.wikimedia.org/wiki/File:Sabres_${name}.jpg` }] })) } }) };
+    if (text === 'https://giphy.com/buffalobills') return { ok: true, text: async () => String.raw`\"id\":\"gif1\",\"title\":\"Bills Celebration GIF by Buffalo Bills\",\"images\":{\"downsized\":{\"url\":\"https://media.giphy.com/media/gif1/giphy.gif\"}}` };
+    if (text === 'https://giphy.com/buffalosabres') return { ok: true, text: async () => String.raw`\"id\":\"sgif1\",\"title\":\"Sabres Goal GIF by Buffalo Sabres\",\"images\":{\"downsized\":{\"url\":\"https://media.giphy.com/media/sgif1/giphy.gif\"}}` };
+    if (text.endsWith('.gif')) return { ok: true, arrayBuffer: async () => new Uint8Array([71, 73, 70, 56]).buffer };
+    return { ok: true, arrayBuffer: async () => new Uint8Array([255, 216, 255, 224]).buffer };
+  };
+  try {
+    const photo = await command('go-bills', {});
+    assert.equal(photo.error, undefined);
+    assert.equal(posted.length, 1);
+    assert.equal(posted[0].embeds[0].data.image.url, 'attachment://bills.jpg');
+    assert.equal(posted[0].files[0].name, 'bills.jpg');
+    assert.equal(posted[0].files[0].attachment[0], 0xff);
+    assert.equal(photo.messages[0].posted, 'bot');
+    assert.match(photo.messages[0].files['bills.jpg'], /^data:image\/jpeg;base64,/);
+    await command('go-bills', {});
+    const gif = await command('go-bills', {});
+    assert.equal(posted.at(-1).embeds[0].data.image.url, 'attachment://bills.gif');
+    assert.equal(posted.at(-1).files[0].name, 'bills.gif');
+    assert.match(gif.messages[0].files['bills.gif'], /^data:image\/gif;base64,/);
+    const sabres = await command('go-sabres', {});
+    assert.equal(posted.at(-1).embeds[0].data.image.url, 'attachment://sabres.jpg');
+    assert.match(sabres.messages[0].files['sabres.jpg'], /^data:image\/jpeg;base64,/);
+    // the made-ahead fills still running against this fake, so they don't leak into the next test's fetch
+    for (let i = 0; i < 1000 && ((state.funQueue.bills?.length ?? 0) < 5 || (state.funQueue.sabres?.length ?? 0) < 5); i++) await new Promise((resolve) => setTimeout(resolve, 1));
+  } finally {
+    delete channel.send;
+    globalThis.fetch = realFetch;
+  }
+});
+
+test('the Force buttons are on the overview, one per automatic post, and send through the force action', async () => {
+  const { $, answers, sent, win } = page();
+  await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
+  assert.match($('view').innerHTML, /Force a post/);
+  const buttons = $('view').querySelectorAll('[data-force]');
+  assert.equal(buttons.length, Object.keys(master.masterSnapshot().switches).length);
+  answers.push({ ok: true, type: 'sets', sent: 1 });
+  buttons[0].click();
+  await until(() => $('msg').textContent === 'Sent the last Set results in its channel.');
+  assert.deepEqual(sent.find((body) => body?.action === 'force')?.params, { type: 'sets' });
+
+  // a failed send says why instead of pretending it went out
+  const pageFetch = win.fetch;
+  win.fetch = async () => { throw new Error('offline'); };
+  $('view').querySelectorAll('[data-force]')[0].click();
+  await until(() => /offline/.test($('msg').textContent));
+  win.fetch = pageFetch;
+  $('load').click();
+  await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
+});
+
+test('force with an unknown kind or no bot channel picked says so', async () => {
+  assert.match((await master.masterAction('guild-1', 'force', { type: 'nope' })).error, /unknown post nope/);
+  const { channelId } = state;
+  state.channelId = null;
+  try {
+    assert.match((await master.masterAction('guild-1', 'force', { type: 'sets' })).error, /hasn't picked a bot channel/);
+  } finally {
+    state.channelId = channelId;
+  }
+});
+
 test('a post with no bot channel picked says to pick one instead of posting', async () => {
   const { channelId } = state;
   state.channelId = null;
