@@ -1,0 +1,860 @@
+{
+  "tournament": {
+    "id": 748554,
+    "name": "BFGC 2025 Ranbats Season 1 Week 2",
+    "slug": "tournament/bfgc-2025-ranbats-season-1-week-2",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 24,
+    "startAt": 1739052000,
+    "endAt": 1739077200,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1294842,
+    "name": "Tekken 8 Ranbats",
+    "slug": "tournament/bfgc-2025-ranbats-season-1-week-2/event/tekken-8-ranbats",
+    "numEntrants": 15,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  "entrants": [
+    {
+      "name": "BFGC | DongleDingus",
+      "players": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus",
+          "slug": "user/dd2e07c2"
+        }
+      ]
+    },
+    {
+      "name": "ThuhRealMak",
+      "players": [
+        {
+          "id": 311769,
+          "tag": "ThuhRealMak",
+          "slug": "user/b4d27784"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Menis Puncher",
+      "players": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher",
+          "slug": "user/0d9483c3"
+        }
+      ]
+    },
+    {
+      "name": "Ascendant",
+      "players": [
+        {
+          "id": 3498162,
+          "tag": "Ascendant",
+          "slug": "user/d08685d9"
+        }
+      ]
+    },
+    {
+      "name": "Valei",
+      "players": [
+        {
+          "id": 176565,
+          "tag": "Valei",
+          "slug": "user/d41e5ac9"
+        }
+      ]
+    },
+    {
+      "name": "LEMS | Tain",
+      "players": [
+        {
+          "id": 3541914,
+          "tag": "Tain",
+          "slug": "user/007ad889"
+        }
+      ]
+    },
+    {
+      "name": "Grandpa Feng",
+      "players": [
+        {
+          "id": 2038151,
+          "tag": "Grandpa Feng",
+          "slug": "user/fbb6b199"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Zeronuff",
+      "players": [
+        {
+          "id": 2788820,
+          "tag": "Zeronuff",
+          "slug": "user/cb96ad07"
+        }
+      ]
+    },
+    {
+      "name": "Brando",
+      "players": [
+        {
+          "id": 2722192,
+          "tag": "Brando",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "LA | Knighter",
+      "players": [
+        {
+          "id": 4134374,
+          "tag": "Knighter",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    },
+    {
+      "name": "thewildvegetable",
+      "players": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable",
+          "slug": "user/bbb722c6"
+        }
+      ]
+    },
+    {
+      "name": "BourgeoisieTag",
+      "players": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "BFGC | ATKofOpportunity",
+      "players": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity",
+          "slug": "user/17d4400c"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Themail",
+      "players": [
+        {
+          "id": 2066733,
+          "tag": "Themail",
+          "slug": "user/45848e30"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "ThuhRealMak",
+      "players": [
+        {
+          "id": 311769,
+          "tag": "ThuhRealMak",
+          "slug": "user/b4d27784"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "BFGC | DongleDingus",
+      "players": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus",
+          "slug": "user/dd2e07c2"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "LEMS | Tain",
+      "players": [
+        {
+          "id": 3541914,
+          "tag": "Tain",
+          "slug": "user/007ad889"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "BFGC | Menis Puncher",
+      "players": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher",
+          "slug": "user/0d9483c3"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "BFGC | Zeronuff",
+      "players": [
+        {
+          "id": 2788820,
+          "tag": "Zeronuff",
+          "slug": "user/cb96ad07"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Valei",
+      "players": [
+        {
+          "id": 176565,
+          "tag": "Valei",
+          "slug": "user/d41e5ac9"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Brando",
+      "players": [
+        {
+          "id": 2722192,
+          "tag": "Brando",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Ascendant",
+      "players": [
+        {
+          "id": 3498162,
+          "tag": "Ascendant",
+          "slug": "user/d08685d9"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Grandpa Feng",
+      "players": [
+        {
+          "id": 2038151,
+          "tag": "Grandpa Feng",
+          "slug": "user/fbb6b199"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | ATKofOpportunity",
+      "players": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity",
+          "slug": "user/17d4400c"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "LA | Knighter",
+      "players": [
+        {
+          "id": 4134374,
+          "tag": "Knighter",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "thewildvegetable",
+      "players": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable",
+          "slug": "user/bbb722c6"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "BFGC | Themail",
+      "players": [
+        {
+          "id": 2066733,
+          "tag": "Themail",
+          "slug": "user/45848e30"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "BourgeoisieTag",
+      "players": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag",
+          "slug": null
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "85188540",
+      "wPlayers": [
+        {
+          "id": 311769,
+          "tag": "ThuhRealMak"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "85188571",
+      "wPlayers": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3541914,
+          "tag": "Tain"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "85188570",
+      "wPlayers": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "85188569",
+      "wPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 176565,
+          "tag": "Valei"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "85188539",
+      "wPlayers": [
+        {
+          "id": 311769,
+          "tag": "ThuhRealMak"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3541914,
+          "tag": "Tain"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "85188568",
+      "wPlayers": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2788820,
+          "tag": "Zeronuff"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "85188538",
+      "wPlayers": [
+        {
+          "id": 311769,
+          "tag": "ThuhRealMak"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 176565,
+          "tag": "Valei"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "85188566",
+      "wPlayers": [
+        {
+          "id": 2788820,
+          "tag": "Zeronuff"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2722192,
+          "tag": "Brando"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "85188567",
+      "wPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3498162,
+          "tag": "Ascendant"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "85188562",
+      "wPlayers": [
+        {
+          "id": 2722192,
+          "tag": "Brando"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "85188537",
+      "wPlayers": [
+        {
+          "id": 3541914,
+          "tag": "Tain"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "85188563",
+      "wPlayers": [
+        {
+          "id": 2788820,
+          "tag": "Zeronuff"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "85188564",
+      "wPlayers": [
+        {
+          "id": 3498162,
+          "tag": "Ascendant"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4134374,
+          "tag": "Knighter"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "85188565",
+      "wPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2038151,
+          "tag": "Grandpa Feng"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "85188536",
+      "wPlayers": [
+        {
+          "id": 176565,
+          "tag": "Valei"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "85188559",
+      "wPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "85188560",
+      "wPlayers": [
+        {
+          "id": 4134374,
+          "tag": "Knighter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2066733,
+          "tag": "Themail"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "85188535",
+      "wPlayers": [
+        {
+          "id": 311769,
+          "tag": "ThuhRealMak"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2788820,
+          "tag": "Zeronuff"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "85188561",
+      "wPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "85188533",
+      "wPlayers": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2038151,
+          "tag": "Grandpa Feng"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "85188529",
+      "wPlayers": [
+        {
+          "id": 311769,
+          "tag": "ThuhRealMak"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2066733,
+          "tag": "Themail"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "85188532",
+      "wPlayers": [
+        {
+          "id": 176565,
+          "tag": "Valei"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "85188534",
+      "wPlayers": [
+        {
+          "id": 3541914,
+          "tag": "Tain"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3498162,
+          "tag": "Ascendant"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "85188531",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "85188530",
+      "wPlayers": [
+        {
+          "id": 2788820,
+          "tag": "Zeronuff"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4134374,
+          "tag": "Knighter"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "85188527",
+      "wPlayers": [
+        {
+          "id": 3498162,
+          "tag": "Ascendant"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "85188526",
+      "wPlayers": [
+        {
+          "id": 2038151,
+          "tag": "Grandpa Feng"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2722192,
+          "tag": "Brando"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "85188528",
+      "wPlayers": [
+        {
+          "id": 3541914,
+          "tag": "Tain"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797317417038,
+  "source": "start.gg"
+}

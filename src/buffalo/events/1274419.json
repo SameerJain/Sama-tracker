@@ -3,10 +3,20 @@
     "id": 738520,
     "name": "Monday Night SmashBall @ Heart of The Game 92 ft. Ult, Melee, SF6",
     "slug": "tournament/monday-night-smashball-heart-of-the-game-92-ft-ult",
-    "startAt": 1733785200,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 25,
+    "startAt": 1733785200,
+    "endAt": 1733799600,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 103566
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1274419,
@@ -124,7 +134,7 @@
       "players": [
         {
           "id": 997342,
-          "tag": "winters",
+          "tag": "Pirate token",
           "slug": "user/7564dbcc"
         }
       ]
@@ -164,7 +174,7 @@
       "players": [
         {
           "id": 2291502,
-          "tag": "GoreDelfino",
+          "tag": "GaurDelfino",
           "slug": "user/b6cf7031"
         }
       ]
@@ -321,7 +331,7 @@
       "players": [
         {
           "id": 2291502,
-          "tag": "GoreDelfino",
+          "tag": "GaurDelfino",
           "slug": "user/b6cf7031"
         }
       ]
@@ -356,6 +366,193 @@
           "id": 177352,
           "tag": "ICYoyo",
           "slug": "user/b67aa2d5"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Dook",
+      "players": [
+        {
+          "id": 861679,
+          "tag": "Dook",
+          "slug": "user/c698b57f"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "winters",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "Pirate token",
+          "slug": "user/7564dbcc"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "TTD | SWISH",
+      "players": [
+        {
+          "id": 148134,
+          "tag": "SWISH",
+          "slug": "user/b325655c"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "DKM | Shelltore",
+      "players": [
+        {
+          "id": 2390508,
+          "tag": "Shelltore",
+          "slug": "user/375ebb81"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Dagel",
+      "players": [
+        {
+          "id": 179750,
+          "tag": "Dagel",
+          "slug": "user/a8a237c3"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Grilled Cheese",
+      "players": [
+        {
+          "id": 4114317,
+          "tag": "Grilled Cheese",
+          "slug": "user/708077d5"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Bishop",
+      "players": [
+        {
+          "id": 2530077,
+          "tag": "Bishop",
+          "slug": "user/d633150e"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Links",
+      "players": [
+        {
+          "id": 1584208,
+          "tag": "Links",
+          "slug": "user/64a38efa"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "CSS",
+      "players": [
+        {
+          "id": 2874224,
+          "tag": "CSS",
+          "slug": "user/aedeff24"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "716 | Zambo",
+      "players": [
+        {
+          "id": 181296,
+          "tag": "Zambo",
+          "slug": "user/8c2715a7"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "B0BJ3ll0",
+      "players": [
+        {
+          "id": 4380666,
+          "tag": "B0BJ3ll0",
+          "slug": "user/b97fc05a"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "reverse",
+      "players": [
+        {
+          "id": 3563797,
+          "tag": "reverse",
+          "slug": "user/a4af1a55"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "DNY | Mr. BIG BU$INES$",
+      "players": [
+        {
+          "id": 1082864,
+          "tag": "Mr. BIG BU$INES$",
+          "slug": "user/91d19ff4"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Chari",
+      "players": [
+        {
+          "id": 3876951,
+          "tag": "Chari",
+          "slug": "user/8b213022"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "bruh | Floridaprotein4",
+      "players": [
+        {
+          "id": 4380691,
+          "tag": "Floridaprotein4",
+          "slug": "user/26888405"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Wormy",
+      "players": [
+        {
+          "id": 4359792,
+          "tag": "Jacy",
+          "slug": "user/6da4d6f6"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Dinoboy",
+      "players": [
+        {
+          "id": 3980981,
+          "tag": "Dinoboy",
+          "slug": "user/c8a145d9"
         }
       ]
     }
@@ -444,7 +641,7 @@
       "lPlayers": [
         {
           "id": 2291502,
-          "tag": "GoreDelfino"
+          "tag": "GaurDelfino"
         }
       ],
       "wScore": 3,
@@ -534,7 +731,7 @@
       "lPlayers": [
         {
           "id": 2291502,
-          "tag": "GoreDelfino"
+          "tag": "GaurDelfino"
         }
       ],
       "wScore": 3,
@@ -588,7 +785,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "wScore": 2,
@@ -690,7 +887,7 @@
       "wPlayers": [
         {
           "id": 2291502,
-          "tag": "GoreDelfino"
+          "tag": "GaurDelfino"
         }
       ],
       "lPlayers": [
@@ -714,7 +911,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "wScore": 2,
@@ -798,7 +995,7 @@
       "wPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "lPlayers": [
@@ -942,7 +1139,7 @@
       "wPlayers": [
         {
           "id": 2291502,
-          "tag": "GoreDelfino"
+          "tag": "GaurDelfino"
         }
       ],
       "lPlayers": [
@@ -1227,6 +1424,7 @@
     }
   ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/monday-night-smashball"
+  "complete": true,
+  "fetchedAt": 1797317417038,
+  "source": "start.gg"
 }

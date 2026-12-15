@@ -1,0 +1,461 @@
+{
+  "tournament": {
+    "id": 748554,
+    "name": "BFGC 2025 Ranbats Season 1 Week 2",
+    "slug": "tournament/bfgc-2025-ranbats-season-1-week-2",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 24,
+    "startAt": 1739052000,
+    "endAt": 1739077200,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1294843,
+    "name": "Street Fighter Ranbats",
+    "slug": "tournament/bfgc-2025-ranbats-season-1-week-2/event/street-fighter-ranbats",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  },
+  "entrants": [
+    {
+      "name": "BFGC | Station",
+      "players": [
+        {
+          "id": 162823,
+          "tag": "BFGC | Station",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Doropipa",
+      "players": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa",
+          "slug": "user/328893f7"
+        }
+      ]
+    },
+    {
+      "name": "Deleted user",
+      "players": [
+        {
+          "id": 378422,
+          "tag": "Deleted user",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    },
+    {
+      "name": "Blams",
+      "players": [
+        {
+          "id": 1374667,
+          "tag": "Blams",
+          "slug": "user/39e190c6"
+        }
+      ]
+    },
+    {
+      "name": "BourgeoisieTag",
+      "players": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "RKG | Abbey Street",
+      "players": [
+        {
+          "id": 48361,
+          "tag": "Abbey Street",
+          "slug": "user/70cab062"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "BFGC | Station",
+      "players": [
+        {
+          "id": 162823,
+          "tag": "BFGC | Station",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "BlackStardustFGC",
+      "players": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC",
+          "slug": "user/6644616a"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "BFGC | Doropipa",
+      "players": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa",
+          "slug": "user/328893f7"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Deleted user",
+      "players": [
+        {
+          "id": 378422,
+          "tag": "Deleted user",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Blams",
+      "players": [
+        {
+          "id": 1374667,
+          "tag": "Blams",
+          "slug": "user/39e190c6"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "RKG | Abbey Street",
+      "players": [
+        {
+          "id": 48361,
+          "tag": "Abbey Street",
+          "slug": "user/70cab062"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "BourgeoisieTag",
+      "players": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag",
+          "slug": null
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "85201194",
+      "wPlayers": [
+        {
+          "id": 162823,
+          "tag": "BFGC | Station"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "85201209",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "85201193",
+      "wPlayers": [
+        {
+          "id": 162823,
+          "tag": "BFGC | Station"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "85201208",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 378422,
+          "tag": "Deleted user"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "85201207",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "85201206",
+      "wPlayers": [
+        {
+          "id": 378422,
+          "tag": "Deleted user"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "85201191",
+      "wPlayers": [
+        {
+          "id": 162823,
+          "tag": "BFGC | Station"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "85201205",
+      "wPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "85201192",
+      "wPlayers": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "85201204",
+      "wPlayers": [
+        {
+          "id": 378422,
+          "tag": "Deleted user"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 48361,
+          "tag": "Abbey Street"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "85201188",
+      "wPlayers": [
+        {
+          "id": 4555692,
+          "tag": "BlackStardustFGC"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 378422,
+          "tag": "Deleted user"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "85201189",
+      "wPlayers": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "85201190",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "85201187",
+      "wPlayers": [
+        {
+          "id": 162823,
+          "tag": "BFGC | Station"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 48361,
+          "tag": "Abbey Street"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797317417038,
+  "source": "start.gg"
+}

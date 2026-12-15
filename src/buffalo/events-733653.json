@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1264728,
+    "name": "Ultimate Singles",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-90-ft-ult/event/ultimate-singles",
+    "numEntrants": 25,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1264730,
+    "name": "Melee Singles",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-90-ft-ult/event/melee-singles",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  }
+]

@@ -3,8 +3,20 @@
     "id": 730026,
     "name": "UB Smash Club - The Squad Strikes Back",
     "slug": "tournament/ub-smash-club-the-squad-strikes-back",
+    "city": "Amherst",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "45 Lee Rd, Amherst, NY 14228, USA",
+    "numAttendees": 17,
     "startAt": 1731542400,
-    "isOnline": false
+    "endAt": 1731560340,
+    "isOnline": false,
+    "lat": 43.0003462,
+    "lng": -78.7850373,
+    "owner": {
+      "id": 629921
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1257406,
@@ -16,7 +28,178 @@
       "displayName": "Ultimate"
     }
   },
-  "entrants": [],
+  "entrants": [
+    {
+      "name": "AFAS Comfy | Sovereign",
+      "players": [
+        {
+          "id": 599043,
+          "tag": "Sovereign",
+          "slug": "user/bf9fe465"
+        }
+      ]
+    },
+    {
+      "name": "Samatron",
+      "players": [
+        {
+          "id": 1176894,
+          "tag": "Samatron",
+          "slug": "user/f64a83c8"
+        }
+      ]
+    },
+    {
+      "name": "dumb bitch inc | robbie",
+      "players": [
+        {
+          "id": 768635,
+          "tag": "robbie",
+          "slug": "user/abc0b2df"
+        }
+      ]
+    },
+    {
+      "name": "Teku",
+      "players": [
+        {
+          "id": 2979661,
+          "tag": "TingTong",
+          "slug": "user/25fa3c8a"
+        }
+      ]
+    },
+    {
+      "name": "Dook",
+      "players": [
+        {
+          "id": 861679,
+          "tag": "Dook",
+          "slug": "user/c698b57f"
+        }
+      ]
+    },
+    {
+      "name": "MysticArts",
+      "players": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts",
+          "slug": "user/b77c4dd1"
+        }
+      ]
+    },
+    {
+      "name": "Spike",
+      "players": [
+        {
+          "id": 4291756,
+          "tag": "Spike",
+          "slug": "user/53fde1bd"
+        }
+      ]
+    },
+    {
+      "name": "PatoGrease",
+      "players": [
+        {
+          "id": 4291794,
+          "tag": "PatoGrease",
+          "slug": "user/b85d9a9c"
+        }
+      ]
+    },
+    {
+      "name": "Sauce",
+      "players": [
+        {
+          "id": 2276114,
+          "tag": "Sauce",
+          "slug": "user/813de782"
+        }
+      ]
+    },
+    {
+      "name": "Balls | CAT",
+      "players": [
+        {
+          "id": 1423851,
+          "tag": "CAT",
+          "slug": "user/24520163"
+        }
+      ]
+    },
+    {
+      "name": "SCCS | Liam1283",
+      "players": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283",
+          "slug": "user/ab92e39c"
+        }
+      ]
+    },
+    {
+      "name": "Goofball Zoner | Orbular",
+      "players": [
+        {
+          "id": 3216222,
+          "tag": "Orbular",
+          "slug": "user/7371261a"
+        }
+      ]
+    },
+    {
+      "name": "716 | Corey",
+      "players": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW",
+          "slug": "user/4c99d3df"
+        }
+      ]
+    },
+    {
+      "name": "DBQ | ~NEOS~",
+      "players": [
+        {
+          "id": 1788561,
+          "tag": "~NEOS~",
+          "slug": "user/4bd65fd9"
+        }
+      ]
+    },
+    {
+      "name": "yeehaw",
+      "players": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw",
+          "slug": "user/7f7f1a0e"
+        }
+      ]
+    },
+    {
+      "name": "felix",
+      "players": [
+        {
+          "id": 1256236,
+          "tag": "felix",
+          "slug": "user/17eb61f6"
+        }
+      ]
+    },
+    {
+      "name": "MBS | Tony Soprano",
+      "players": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD",
+          "slug": "user/1744b404"
+        }
+      ]
+    }
+  ],
   "standings": [
     {
       "placement": 1,
@@ -105,10 +288,687 @@
           "slug": "user/17eb61f6"
         }
       ]
+    },
+    {
+      "placement": 9,
+      "name": "Teku",
+      "players": [
+        {
+          "id": 2979661,
+          "tag": "TingTong",
+          "slug": "user/25fa3c8a"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Goofball Zoner | Orbular",
+      "players": [
+        {
+          "id": 3216222,
+          "tag": "Orbular",
+          "slug": "user/7371261a"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "yeehaw",
+      "players": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw",
+          "slug": "user/7f7f1a0e"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Samatron",
+      "players": [
+        {
+          "id": 1176894,
+          "tag": "Samatron",
+          "slug": "user/f64a83c8"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "PatoGrease",
+      "players": [
+        {
+          "id": 4291794,
+          "tag": "PatoGrease",
+          "slug": "user/b85d9a9c"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Spike",
+      "players": [
+        {
+          "id": 4291756,
+          "tag": "Spike",
+          "slug": "user/53fde1bd"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "SCCS | Liam1283",
+      "players": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283",
+          "slug": "user/ab92e39c"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "MysticArts",
+      "players": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts",
+          "slug": "user/b77c4dd1"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "dumb bitch inc | robbie",
+      "players": [
+        {
+          "id": 768635,
+          "tag": "robbie",
+          "slug": "user/abc0b2df"
+        }
+      ]
     }
   ],
-  "sets": [],
+  "sets": [
+    {
+      "id": "82216343",
+      "wPlayers": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1788561,
+          "tag": "~NEOS~"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "82216406",
+      "wPlayers": [
+        {
+          "id": 1788561,
+          "tag": "~NEOS~"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "82216342",
+      "wPlayers": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "82216405",
+      "wPlayers": [
+        {
+          "id": 1788561,
+          "tag": "~NEOS~"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2276114,
+          "tag": "Sauce"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "82216403",
+      "wPlayers": [
+        {
+          "id": 1788561,
+          "tag": "~NEOS~"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "82216404",
+      "wPlayers": [
+        {
+          "id": 2276114,
+          "tag": "Sauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "82216402",
+      "wPlayers": [
+        {
+          "id": 2276114,
+          "tag": "Sauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 599043,
+          "tag": "Sovereign"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "82216340",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "82216401",
+      "wPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "82216400",
+      "wPlayers": [
+        {
+          "id": 2276114,
+          "tag": "Sauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2979661,
+          "tag": "TingTong"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "82216397",
+      "wPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "82216398",
+      "wPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "82216341",
+      "wPlayers": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1788561,
+          "tag": "~NEOS~"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "82216399",
+      "wPlayers": [
+        {
+          "id": 599043,
+          "tag": "Sovereign"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "82216393",
+      "wPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "82216337",
+      "wPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "82216396",
+      "wPlayers": [
+        {
+          "id": 2979661,
+          "tag": "TingTong"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "82216338",
+      "wPlayers": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2276114,
+          "tag": "Sauce"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "82216395",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4291794,
+          "tag": "PatoGrease"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "82216394",
+      "wPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4291756,
+          "tag": "Spike"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "82216336",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "82216385",
+      "wPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 768635,
+          "tag": "robbie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "82216339",
+      "wPlayers": [
+        {
+          "id": 1788561,
+          "tag": "~NEOS~"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 599043,
+          "tag": "Sovereign"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "82216330",
+      "wPlayers": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "82216328",
+      "wPlayers": [
+        {
+          "id": 1423851,
+          "tag": "CAT"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "82216332",
+      "wPlayers": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4291756,
+          "tag": "Spike"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "82216333",
+      "wPlayers": [
+        {
+          "id": 2276114,
+          "tag": "Sauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "82216329",
+      "wPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2979661,
+          "tag": "TingTong"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "82216335",
+      "wPlayers": [
+        {
+          "id": 599043,
+          "tag": "Sovereign"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "82216313",
+      "wPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 768635,
+          "tag": "robbie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "82216331",
+      "wPlayers": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4291794,
+          "tag": "PatoGrease"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "82216334",
+      "wPlayers": [
+        {
+          "id": 1788561,
+          "tag": "~NEOS~"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/ub-smash-royale"
+  "complete": true,
+  "fetchedAt": 1797317417038,
+  "source": "start.gg"
 }

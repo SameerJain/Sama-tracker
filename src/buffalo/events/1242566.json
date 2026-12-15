@@ -1,0 +1,689 @@
+{
+  "tournament": {
+    "id": 722779,
+    "name": "Jank City 2 SPOOKY EDITION (Buffalo SSBM Biweekly)",
+    "slug": "tournament/jank-city-2-spooky-edition-buffalo-ssbm-biweekly",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "145 16th St, Buffalo, NY 14213, USA",
+    "numAttendees": 12,
+    "startAt": 1729897200,
+    "endAt": 1729915020,
+    "isOnline": false,
+    "lat": 42.9081603,
+    "lng": -78.8848496,
+    "owner": {
+      "id": 9288
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1242566,
+    "name": "Melee Singles",
+    "slug": "tournament/jank-city-2-spooky-edition-buffalo-ssbm-biweekly/event/melee-singles",
+    "numEntrants": 12,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Ken2",
+      "players": [
+        {
+          "id": 2318509,
+          "tag": "Ken2",
+          "slug": "user/adef0c41"
+        }
+      ]
+    },
+    {
+      "name": "Frogman",
+      "players": [
+        {
+          "id": 20375,
+          "tag": "be love now",
+          "slug": "user/2109826d"
+        }
+      ]
+    },
+    {
+      "name": "CORNCOBTV | Legion",
+      "players": [
+        {
+          "id": 3983973,
+          "tag": "Legion",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "NewPlayer | John",
+      "players": [
+        {
+          "id": 4388779,
+          "tag": "John",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "HotSauce",
+      "players": [
+        {
+          "id": 11847,
+          "tag": "HotSauce",
+          "slug": "user/0c3dcb0f"
+        }
+      ]
+    },
+    {
+      "name": "BigRigBlues",
+      "players": [
+        {
+          "id": 2161187,
+          "tag": "BigRigBlues",
+          "slug": "user/bb8abd8b"
+        }
+      ]
+    },
+    {
+      "name": "716 | Plum",
+      "players": [
+        {
+          "id": 2308594,
+          "tag": "Plum",
+          "slug": "user/6512a980"
+        }
+      ]
+    },
+    {
+      "name": "Eeyore",
+      "players": [
+        {
+          "id": 394139,
+          "tag": "EeyorE",
+          "slug": "user/0357a82b"
+        }
+      ]
+    },
+    {
+      "name": "BFLO | Soulja",
+      "players": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS",
+          "slug": "user/99fd1616"
+        }
+      ]
+    },
+    {
+      "name": "Skitter",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    },
+    {
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "name": "fLc | Jank",
+      "players": [
+        {
+          "id": 14579,
+          "tag": "Jank",
+          "slug": "user/85f4b8dd"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "fLc | Jank",
+      "players": [
+        {
+          "id": 14579,
+          "tag": "Jank",
+          "slug": "user/85f4b8dd"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "BFLO | Soulja",
+      "players": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS",
+          "slug": "user/99fd1616"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Frogman",
+      "players": [
+        {
+          "id": 20375,
+          "tag": "be love now",
+          "slug": "user/2109826d"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "HotSauce",
+      "players": [
+        {
+          "id": 11847,
+          "tag": "HotSauce",
+          "slug": "user/0c3dcb0f"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Skitter",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "CORNCOBTV | Legion",
+      "players": [
+        {
+          "id": 3983973,
+          "tag": "Legion",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Ken2",
+      "players": [
+        {
+          "id": 2318509,
+          "tag": "Ken2",
+          "slug": "user/adef0c41"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "716 | Plum",
+      "players": [
+        {
+          "id": 2308594,
+          "tag": "Plum",
+          "slug": "user/6512a980"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "NewPlayer | John",
+      "players": [
+        {
+          "id": 4388779,
+          "tag": "John",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Eeyore",
+      "players": [
+        {
+          "id": 394139,
+          "tag": "EeyorE",
+          "slug": "user/0357a82b"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BigRigBlues",
+      "players": [
+        {
+          "id": 2161187,
+          "tag": "BigRigBlues",
+          "slug": "user/bb8abd8b"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "81446653",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "81446684",
+      "wPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "81446652",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "81446683",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 20375,
+          "tag": "be love now"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "81446682",
+      "wPlayers": [
+        {
+          "id": 20375,
+          "tag": "be love now"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "81446681",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "81446679",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2318509,
+          "tag": "Ken2"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "81446680",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3983973,
+          "tag": "Legion"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "81446651",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 20375,
+          "tag": "be love now"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "81446675",
+      "wPlayers": [
+        {
+          "id": 2318509,
+          "tag": "Ken2"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2308594,
+          "tag": "Plum"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "81446650",
+      "wPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "81446676",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4388779,
+          "tag": "John"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "81446677",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 394139,
+          "tag": "EeyorE"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "81446648",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "81446649",
+      "wPlayers": [
+        {
+          "id": 20375,
+          "tag": "be love now"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2318509,
+          "tag": "Ken2"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "81446678",
+      "wPlayers": [
+        {
+          "id": 3983973,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2161187,
+          "tag": "BigRigBlues"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "81446647",
+      "wPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "81446646",
+      "wPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3983973,
+          "tag": "Legion"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "81446643",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 394139,
+          "tag": "EeyorE"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "81446645",
+      "wPlayers": [
+        {
+          "id": 20375,
+          "tag": "be love now"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2161187,
+          "tag": "BigRigBlues"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "81446641",
+      "wPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4388779,
+          "tag": "John"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "81446639",
+      "wPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2308594,
+          "tag": "Plum"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797317417038,
+  "source": "start.gg"
+}

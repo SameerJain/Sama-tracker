@@ -3,10 +3,20 @@
     "id": 744603,
     "name": "Monday Night SmashBall @ Heart Of The Game 96",
     "slug": "tournament/monday-night-smashball-heart-of-the-game-96",
-    "startAt": 1736204400,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 19,
+    "startAt": 1736204400,
+    "endAt": 1736225940,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 629994
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1286641,
@@ -34,7 +44,8 @@
       "players": [
         {
           "id": 4502703,
-          "tag": "Dinoboy"
+          "tag": "Dinoboy",
+          "slug": null
         }
       ]
     },
@@ -93,7 +104,7 @@
       "players": [
         {
           "id": 3331431,
-          "tag": "lucipawz",
+          "tag": "super sonic4420",
           "slug": "user/46892a0d"
         }
       ]
@@ -178,7 +189,8 @@
       "players": [
         {
           "id": 4502703,
-          "tag": "Dinoboy"
+          "tag": "Dinoboy",
+          "slug": null
         }
       ]
     },
@@ -234,6 +246,61 @@
           "id": 1082864,
           "tag": "Mr. BIG BU$INES$",
           "slug": "user/91d19ff4"
+        }
+      ]
+    },
+    {
+      "placement": 11,
+      "name": "liakk",
+      "players": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420",
+          "slug": "user/46892a0d"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "reverse",
+      "players": [
+        {
+          "id": 3563797,
+          "tag": "reverse",
+          "slug": "user/a4af1a55"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Goofball Zoner | Orbular",
+      "players": [
+        {
+          "id": 3216222,
+          "tag": "Orbular",
+          "slug": "user/7371261a"
+        }
+      ]
+    },
+    {
+      "placement": 15,
+      "name": "Wormy",
+      "players": [
+        {
+          "id": 4359792,
+          "tag": "Jacy",
+          "slug": "user/6da4d6f6"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Dook",
+      "players": [
+        {
+          "id": 861679,
+          "tag": "Dook",
+          "slug": "user/c698b57f"
         }
       ]
     }
@@ -352,7 +419,7 @@
       "wPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "lPlayers": [
@@ -484,7 +551,7 @@
       "lPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "wScore": 3,
@@ -532,7 +599,7 @@
       "wPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "lPlayers": [
@@ -700,7 +767,7 @@
       "lPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "wScore": 3,
@@ -766,7 +833,7 @@
       "wPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "lPlayers": [
@@ -892,7 +959,7 @@
       "wPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "lPlayers": [
@@ -979,6 +1046,7 @@
     }
   ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/monday-night-smashball"
+  "complete": true,
+  "fetchedAt": 1797317417038,
+  "source": "start.gg"
 }

@@ -1,0 +1,710 @@
+{
+  "tournament": {
+    "id": 745124,
+    "name": "BFGC 1/4/25",
+    "slug": "tournament/bfgc-1-4-25",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 13,
+    "startAt": 1736031600,
+    "endAt": 1736053140,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1287708,
+    "name": "Tekken 8",
+    "slug": "tournament/bfgc-1-4-25/event/tekken-8",
+    "numEntrants": 13,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  "entrants": [
+    {
+      "name": "8PG | Blackstar",
+      "players": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar",
+          "slug": "user/843b9a62"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Bourgeois Tag",
+      "players": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "BFGC | LoudQuan",
+      "players": [
+        {
+          "id": 3866024,
+          "tag": "LoudQuan",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Migi",
+      "players": [
+        {
+          "id": 1527728,
+          "tag": "Migi",
+          "slug": "user/4841d25b"
+        }
+      ]
+    },
+    {
+      "name": "iBrotherNature",
+      "players": [
+        {
+          "id": 4041692,
+          "tag": "iBrotherNature",
+          "slug": "user/e8ece585"
+        }
+      ]
+    },
+    {
+      "name": "ThuhRealMak",
+      "players": [
+        {
+          "id": 311769,
+          "tag": "ThuhRealMak",
+          "slug": "user/b4d27784"
+        }
+      ]
+    },
+    {
+      "name": "Valei",
+      "players": [
+        {
+          "id": 176565,
+          "tag": "Valei",
+          "slug": "user/d41e5ac9"
+        }
+      ]
+    },
+    {
+      "name": "thewildvegetable",
+      "players": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable",
+          "slug": "user/bbb722c6"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Themail",
+      "players": [
+        {
+          "id": 2066733,
+          "tag": "Themail",
+          "slug": "user/45848e30"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Rebrand",
+      "players": [
+        {
+          "id": 3850380,
+          "tag": "Rebrand",
+          "slug": "user/3f73b5f3"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | ChaCha",
+      "players": [
+        {
+          "id": 4506281,
+          "tag": "ChaCha",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "BFGC | ATKofOpportunity",
+      "players": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity",
+          "slug": "user/17d4400c"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Menis Puncher",
+      "players": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher",
+          "slug": "user/0d9483c3"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 2,
+      "name": "BFGC | Rebrand",
+      "players": [
+        {
+          "id": 3850380,
+          "tag": "Rebrand",
+          "slug": "user/3f73b5f3"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "iBrotherNature",
+      "players": [
+        {
+          "id": 4041692,
+          "tag": "iBrotherNature",
+          "slug": "user/e8ece585"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "ThuhRealMak",
+      "players": [
+        {
+          "id": 311769,
+          "tag": "ThuhRealMak",
+          "slug": "user/b4d27784"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "BFGC | Menis Puncher",
+      "players": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher",
+          "slug": "user/0d9483c3"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Valei",
+      "players": [
+        {
+          "id": 176565,
+          "tag": "Valei",
+          "slug": "user/d41e5ac9"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "BFGC | Themail",
+      "players": [
+        {
+          "id": 2066733,
+          "tag": "Themail",
+          "slug": "user/45848e30"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "8PG | Blackstar",
+      "players": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar",
+          "slug": "user/843b9a62"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "BFGC | ChaCha",
+      "players": [
+        {
+          "id": 4506281,
+          "tag": "ChaCha",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | ATKofOpportunity",
+      "players": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity",
+          "slug": "user/17d4400c"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | Migi",
+      "players": [
+        {
+          "id": 1527728,
+          "tag": "Migi",
+          "slug": "user/4841d25b"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | Bourgeois Tag",
+      "players": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | LoudQuan",
+      "players": [
+        {
+          "id": 3866024,
+          "tag": "LoudQuan",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "thewildvegetable",
+      "players": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable",
+          "slug": "user/bbb722c6"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "83897362",
+      "wPlayers": [
+        {
+          "id": 4041692,
+          "tag": "iBrotherNature"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "83897360",
+      "wPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 176565,
+          "tag": "Valei"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "83897361",
+      "wPlayers": [
+        {
+          "id": 4041692,
+          "tag": "iBrotherNature"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2066733,
+          "tag": "Themail"
+        }
+      ],
+      "wScore": null,
+      "lScore": null,
+      "dq": false
+    },
+    {
+      "id": "83897358",
+      "wPlayers": [
+        {
+          "id": 176565,
+          "tag": "Valei"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4506281,
+          "tag": "ChaCha"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "83897359",
+      "wPlayers": [
+        {
+          "id": 2066733,
+          "tag": "Themail"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "83897331",
+      "wPlayers": [
+        {
+          "id": 3850380,
+          "tag": "Rebrand"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 311769,
+          "tag": "ThuhRealMak"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "83897355",
+      "wPlayers": [
+        {
+          "id": 176565,
+          "tag": "Valei"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3866024,
+          "tag": "LoudQuan"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "83897357",
+      "wPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "83897356",
+      "wPlayers": [
+        {
+          "id": 2066733,
+          "tag": "Themail"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1527728,
+          "tag": "Migi"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "83897329",
+      "wPlayers": [
+        {
+          "id": 311769,
+          "tag": "ThuhRealMak"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "83897326",
+      "wPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2066733,
+          "tag": "Themail"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "83897325",
+      "wPlayers": [
+        {
+          "id": 311769,
+          "tag": "ThuhRealMak"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "83897354",
+      "wPlayers": [
+        {
+          "id": 4506281,
+          "tag": "ChaCha"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "83897330",
+      "wPlayers": [
+        {
+          "id": 3850380,
+          "tag": "Rebrand"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4041692,
+          "tag": "iBrotherNature"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "83897351",
+      "wPlayers": [
+        {
+          "id": 3866024,
+          "tag": "LoudQuan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "83897328",
+      "wPlayers": [
+        {
+          "id": 4041692,
+          "tag": "iBrotherNature"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4506281,
+          "tag": "ChaCha"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "83897319",
+      "wPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3866024,
+          "tag": "LoudQuan"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "83897327",
+      "wPlayers": [
+        {
+          "id": 3850380,
+          "tag": "Rebrand"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 176565,
+          "tag": "Valei"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "83897324",
+      "wPlayers": [
+        {
+          "id": 4041692,
+          "tag": "iBrotherNature"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "83897318",
+      "wPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "83897322",
+      "wPlayers": [
+        {
+          "id": 176565,
+          "tag": "Valei"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1527728,
+          "tag": "Migi"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "83897320",
+      "wPlayers": [
+        {
+          "id": 2066733,
+          "tag": "Themail"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797317417038,
+  "source": "start.gg"
+}

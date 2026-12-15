@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1271843,
+    "name": "Redemption Bracket",
+    "slug": "tournament/randittos-ii-ub-smash-club/event/redemption-bracket",
+    "numEntrants": 1,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1271842,
+    "name": "Randittos",
+    "slug": "tournament/randittos-ii-ub-smash-club/event/randittos",
+    "numEntrants": 15,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1272649,
+    "name": "Ultimate Doubles",
+    "slug": "tournament/randittos-ii-ub-smash-club/event/ultimate-doubles",
+    "numEntrants": 6,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

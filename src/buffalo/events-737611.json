@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1272550,
+    "name": "Melee Singles",
+    "slug": "tournament/jank-city-4-buffalo-ssbm-biweekly-1/event/melee-singles",
+    "numEntrants": 2,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  {
+    "id": 1272551,
+    "name": "Melee Doubles Random Teams/Partners",
+    "slug": "tournament/jank-city-4-buffalo-ssbm-biweekly-1/event/melee-doubles-random-teams-partners",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  }
+]

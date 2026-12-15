@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1274420,
+    "name": "Street Fighter 6",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-92-ft-ult/event/street-fighter-6",
+    "numEntrants": 3,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  },
+  {
+    "id": 1274421,
+    "name": "Melee Singles",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-92-ft-ult/event/melee-singles",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  {
+    "id": 1274419,
+    "name": "Ultimate Singles",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-92-ft-ult/event/ultimate-singles",
+    "numEntrants": 25,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

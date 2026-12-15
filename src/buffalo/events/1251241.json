@@ -1,0 +1,479 @@
+{
+  "tournament": {
+    "id": 726947,
+    "name": "BFGC Weekly 11/2/24",
+    "slug": "tournament/bfgc-weekly-11-2-24",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 26,
+    "startAt": 1730570400,
+    "endAt": 1730606340,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1251241,
+    "name": "Strive",
+    "slug": "tournament/bfgc-weekly-11-2-24/event/strive",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 33945,
+      "displayName": "Guilty Gear: Strive"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Station",
+      "players": [
+        {
+          "id": 154526,
+          "tag": "Station",
+          "slug": "user/58482d8f"
+        }
+      ]
+    },
+    {
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "name": "Koi | M0chaboat",
+      "players": [
+        {
+          "id": 3478524,
+          "tag": "SoleilTheHarpy!!",
+          "slug": "user/71b851b1"
+        }
+      ]
+    },
+    {
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Dr. Shanks",
+      "players": [
+        {
+          "id": 3080920,
+          "tag": "Dr. Shanks",
+          "slug": "user/d2926866"
+        }
+      ]
+    },
+    {
+      "name": "Asuyu",
+      "players": [
+        {
+          "id": 2030289,
+          "tag": "Asuyu",
+          "slug": "user/3acbb8e9"
+        }
+      ]
+    },
+    {
+      "name": "Blams",
+      "players": [
+        {
+          "id": 1374667,
+          "tag": "Blams",
+          "slug": "user/39e190c6"
+        }
+      ]
+    },
+    {
+      "name": "Mr.Mudkip",
+      "players": [
+        {
+          "id": 793599,
+          "tag": "Mr.Mudkip",
+          "slug": "user/f174280d"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Mr.Mudkip",
+      "players": [
+        {
+          "id": 793599,
+          "tag": "Mr.Mudkip",
+          "slug": "user/f174280d"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Asuyu",
+      "players": [
+        {
+          "id": 2030289,
+          "tag": "Asuyu",
+          "slug": "user/3acbb8e9"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Koi | M0chaboat",
+      "players": [
+        {
+          "id": 3478524,
+          "tag": "SoleilTheHarpy!!",
+          "slug": "user/71b851b1"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Blams",
+      "players": [
+        {
+          "id": 1374667,
+          "tag": "Blams",
+          "slug": "user/39e190c6"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Station",
+      "players": [
+        {
+          "id": 154526,
+          "tag": "Station",
+          "slug": "user/58482d8f"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "BFGC | Dr. Shanks",
+      "players": [
+        {
+          "id": 3080920,
+          "tag": "Dr. Shanks",
+          "slug": "user/d2926866"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "81800506",
+      "wPlayers": [
+        {
+          "id": 793599,
+          "tag": "Mr.Mudkip"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2030289,
+          "tag": "Asuyu"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "81800505",
+      "wPlayers": [
+        {
+          "id": 793599,
+          "tag": "Mr.Mudkip"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2030289,
+          "tag": "Asuyu"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "81800520",
+      "wPlayers": [
+        {
+          "id": 793599,
+          "tag": "Mr.Mudkip"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3478524,
+          "tag": "SoleilTheHarpy!!"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "81800519",
+      "wPlayers": [
+        {
+          "id": 3478524,
+          "tag": "SoleilTheHarpy!!"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "81800518",
+      "wPlayers": [
+        {
+          "id": 3478524,
+          "tag": "SoleilTheHarpy!!"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "81800517",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "81800504",
+      "wPlayers": [
+        {
+          "id": 2030289,
+          "tag": "Asuyu"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 793599,
+          "tag": "Mr.Mudkip"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "81800502",
+      "wPlayers": [
+        {
+          "id": 793599,
+          "tag": "Mr.Mudkip"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "81800503",
+      "wPlayers": [
+        {
+          "id": 2030289,
+          "tag": "Asuyu"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "81800516",
+      "wPlayers": [
+        {
+          "id": 3478524,
+          "tag": "SoleilTheHarpy!!"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "81800500",
+      "wPlayers": [
+        {
+          "id": 2030289,
+          "tag": "Asuyu"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "81800501",
+      "wPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3478524,
+          "tag": "SoleilTheHarpy!!"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "81800515",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3080920,
+          "tag": "Dr. Shanks"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "81800499",
+      "wPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "81800498",
+      "wPlayers": [
+        {
+          "id": 793599,
+          "tag": "Mr.Mudkip"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3080920,
+          "tag": "Dr. Shanks"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797317417038,
+  "source": "start.gg"
+}

@@ -1,0 +1,632 @@
+{
+  "tournament": {
+    "id": 731699,
+    "name": "MNSB Holiday Party",
+    "slug": "tournament/mnsb-holiday-party",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 54,
+    "startAt": 1734300000,
+    "endAt": 1734321600,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 103566
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1279319,
+    "name": "Impromptu Rivals Side Bracket!",
+    "slug": "tournament/mnsb-holiday-party/event/impromptu-rivals-side-bracket",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 24,
+      "displayName": "Rivals of Aether"
+    }
+  },
+  "entrants": [
+    {
+      "name": "qkope",
+      "players": [
+        {
+          "id": 4467993,
+          "tag": "qkope",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Heavyy",
+      "players": [
+        {
+          "id": 160161,
+          "tag": "Heavyy",
+          "slug": "user/5e613a69"
+        }
+      ]
+    },
+    {
+      "name": "ICYoyo",
+      "players": [
+        {
+          "id": 177352,
+          "tag": "ICYoyo",
+          "slug": "user/b67aa2d5"
+        }
+      ]
+    },
+    {
+      "name": "DNY | Mr. BIG BU$INES$",
+      "players": [
+        {
+          "id": 1082864,
+          "tag": "Mr. BIG BU$INES$",
+          "slug": "user/91d19ff4"
+        }
+      ]
+    },
+    {
+      "name": "Bishop",
+      "players": [
+        {
+          "id": 2530077,
+          "tag": "Bishop",
+          "slug": "user/d633150e"
+        }
+      ]
+    },
+    {
+      "name": "LB | DerkDurski",
+      "players": [
+        {
+          "id": 1010035,
+          "tag": "DerkDurski",
+          "slug": "user/a342158b"
+        }
+      ]
+    },
+    {
+      "name": "Battlehaus | Shotglass",
+      "players": [
+        {
+          "id": 1406590,
+          "tag": "Shotglass",
+          "slug": "user/d92578fa"
+        }
+      ]
+    },
+    {
+      "name": "winters",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "Pirate token",
+          "slug": "user/7564dbcc"
+        }
+      ]
+    },
+    {
+      "name": "THE HEAD RIPPEROFFER",
+      "players": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER",
+          "slug": "user/034f0f69"
+        }
+      ]
+    },
+    {
+      "name": "Mirror Magic",
+      "players": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic",
+          "slug": "user/996e9412"
+        }
+      ]
+    },
+    {
+      "name": "HenArten",
+      "players": [
+        {
+          "id": 1536781,
+          "tag": "HenArten",
+          "slug": "user/52124f83"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 2,
+      "name": "Battlehaus | Shotglass",
+      "players": [
+        {
+          "id": 1406590,
+          "tag": "Shotglass",
+          "slug": "user/d92578fa"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "HenArten",
+      "players": [
+        {
+          "id": 1536781,
+          "tag": "HenArten",
+          "slug": "user/52124f83"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "LB | DerkDurski",
+      "players": [
+        {
+          "id": 1010035,
+          "tag": "DerkDurski",
+          "slug": "user/a342158b"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Mirror Magic",
+      "players": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic",
+          "slug": "user/996e9412"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Heavyy",
+      "players": [
+        {
+          "id": 160161,
+          "tag": "Heavyy",
+          "slug": "user/5e613a69"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "THE HEAD RIPPEROFFER",
+      "players": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER",
+          "slug": "user/034f0f69"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "winters",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "Pirate token",
+          "slug": "user/7564dbcc"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "DNY | Mr. BIG BU$INES$",
+      "players": [
+        {
+          "id": 1082864,
+          "tag": "Mr. BIG BU$INES$",
+          "slug": "user/91d19ff4"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Bishop",
+      "players": [
+        {
+          "id": 2530077,
+          "tag": "Bishop",
+          "slug": "user/d633150e"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "ICYoyo",
+      "players": [
+        {
+          "id": 177352,
+          "tag": "ICYoyo",
+          "slug": "user/b67aa2d5"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "qkope",
+      "players": [
+        {
+          "id": 4467993,
+          "tag": "qkope",
+          "slug": null
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "83417141",
+      "wPlayers": [
+        {
+          "id": 1406590,
+          "tag": "Shotglass"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1536781,
+          "tag": "HenArten"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "83417172",
+      "wPlayers": [
+        {
+          "id": 1406590,
+          "tag": "Shotglass"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1010035,
+          "tag": "DerkDurski"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "83417171",
+      "wPlayers": [
+        {
+          "id": 1010035,
+          "tag": "DerkDurski"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "83417169",
+      "wPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "83417170",
+      "wPlayers": [
+        {
+          "id": 1010035,
+          "tag": "DerkDurski"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 160161,
+          "tag": "Heavyy"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "83417167",
+      "wPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1082864,
+          "tag": "Mr. BIG BU$INES$"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "83417140",
+      "wPlayers": [
+        {
+          "id": 1536781,
+          "tag": "HenArten"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1406590,
+          "tag": "Shotglass"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "83417163",
+      "wPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2530077,
+          "tag": "Bishop"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "83417139",
+      "wPlayers": [
+        {
+          "id": 1406590,
+          "tag": "Shotglass"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1010035,
+          "tag": "DerkDurski"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "83417137",
+      "wPlayers": [
+        {
+          "id": 1010035,
+          "tag": "DerkDurski"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "83417168",
+      "wPlayers": [
+        {
+          "id": 160161,
+          "tag": "Heavyy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 997342,
+          "tag": "Pirate token"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "83417138",
+      "wPlayers": [
+        {
+          "id": 1536781,
+          "tag": "HenArten"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "83417166",
+      "wPlayers": [
+        {
+          "id": 997342,
+          "tag": "Pirate token"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4467993,
+          "tag": "qkope"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "83417165",
+      "wPlayers": [
+        {
+          "id": 160161,
+          "tag": "Heavyy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 177352,
+          "tag": "ICYoyo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "83417136",
+      "wPlayers": [
+        {
+          "id": 1406590,
+          "tag": "Shotglass"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1082864,
+          "tag": "Mr. BIG BU$INES$"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "83417135",
+      "wPlayers": [
+        {
+          "id": 424918,
+          "tag": "Mirror Magic"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 160161,
+          "tag": "Heavyy"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "83417134",
+      "wPlayers": [
+        {
+          "id": 1536781,
+          "tag": "HenArten"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 997342,
+          "tag": "Pirate token"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "83417131",
+      "wPlayers": [
+        {
+          "id": 1082864,
+          "tag": "Mr. BIG BU$INES$"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 177352,
+          "tag": "ICYoyo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "83417127",
+      "wPlayers": [
+        {
+          "id": 997342,
+          "tag": "Pirate token"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2530077,
+          "tag": "Bishop"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "83417133",
+      "wPlayers": [
+        {
+          "id": 1010035,
+          "tag": "DerkDurski"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4467993,
+          "tag": "qkope"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797317417038,
+  "source": "start.gg"
+}

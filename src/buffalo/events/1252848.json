@@ -3,10 +3,20 @@
     "id": 727776,
     "name": "Smash Royale #17 - UB Smash Club",
     "slug": "tournament/smash-royale-17-ub-smash-club",
-    "startAt": 1730937600,
     "city": "Amherst",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "45 Lee Rd, Amherst, NY 14228, USA",
+    "numAttendees": 26,
+    "startAt": 1730937600,
+    "endAt": 1730955540,
+    "isOnline": false,
+    "lat": 43.0003462,
+    "lng": -78.7850373,
+    "owner": {
+      "id": 629921
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1252848,
@@ -366,6 +376,204 @@
           "id": 1256236,
           "tag": "felix",
           "slug": "user/17eb61f6"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "PatoGrease",
+      "players": [
+        {
+          "id": 4291794,
+          "tag": "PatoGrease",
+          "slug": "user/b85d9a9c"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "TTD | PolarChan",
+      "players": [
+        {
+          "id": 155979,
+          "tag": "PolarChan",
+          "slug": "user/8b77ad32"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "716 | Corey",
+      "players": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW",
+          "slug": "user/4c99d3df"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "PPB | Tone",
+      "players": [
+        {
+          "id": 1285997,
+          "tag": "Tone",
+          "slug": "user/4f0fe1f4"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "C",
+      "players": [
+        {
+          "id": 2649169,
+          "tag": "C",
+          "slug": "user/6170c063"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "TTD | WoJo",
+      "players": [
+        {
+          "id": 2976929,
+          "tag": "WoJo",
+          "slug": "user/6c707720"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "King David",
+      "players": [
+        {
+          "id": 1075630,
+          "tag": "King David",
+          "slug": "user/f5213d7a"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Samatron",
+      "players": [
+        {
+          "id": 1176894,
+          "tag": "Samatron",
+          "slug": "user/f64a83c8"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Grilled Cheese",
+      "players": [
+        {
+          "id": 4114317,
+          "tag": "Grilled Cheese",
+          "slug": "user/708077d5"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "SCCS | Liam1283",
+      "players": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283",
+          "slug": "user/ab92e39c"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "TTD | UpTilted",
+      "players": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted",
+          "slug": "user/e4fd7bcb"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "miku | Vital",
+      "players": [
+        {
+          "id": 3480773,
+          "tag": "vital",
+          "slug": "user/c33e0a31"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Vingus",
+      "players": [
+        {
+          "id": 4382005,
+          "tag": "Vingus",
+          "slug": "user/e405ac08"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "CZn | Orbular",
+      "players": [
+        {
+          "id": 3216222,
+          "tag": "Orbular",
+          "slug": "user/7371261a"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "TheConflict",
+      "players": [
+        {
+          "id": 4379725,
+          "tag": "TheConflict",
+          "slug": "user/e193bfa8"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "MysticArts",
+      "players": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts",
+          "slug": "user/b77c4dd1"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "dumb bitch inc | robbie",
+      "players": [
+        {
+          "id": 768635,
+          "tag": "robbie",
+          "slug": "user/abc0b2df"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "idiot08",
+      "players": [
+        {
+          "id": 4397345,
+          "tag": "idiot08",
+          "slug": "user/9ce0b00c"
         }
       ]
     }
@@ -3192,6 +3400,7 @@
       "setId": "81923117"
     }
   ],
-  "complete": false,
-  "source": "research_notes/ub-smash-royale"
+  "complete": true,
+  "fetchedAt": 1797317417038,
+  "source": "start.gg"
 }

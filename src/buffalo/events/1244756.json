@@ -3,10 +3,20 @@
     "id": 723835,
     "name": "Monday Night Smashball @ Heart of The Game 86 ft. Ult, Melee, SF6",
     "slug": "tournament/monday-night-smashball-heart-of-the-game-86-ft-ult",
-    "startAt": 1730152800,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 21,
+    "startAt": 1730152800,
+    "endAt": 1730167200,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 103566
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1244756,
@@ -217,6 +227,7 @@
     }
   ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/monday-night-smashball"
+  "complete": true,
+  "fetchedAt": 1797317417038,
+  "source": "start.gg"
 }

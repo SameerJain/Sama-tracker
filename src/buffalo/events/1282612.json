@@ -1,0 +1,860 @@
+{
+  "tournament": {
+    "id": 742660,
+    "name": "DayBreak #6",
+    "slug": "tournament/daybreak-6",
+    "city": "Silver Creek",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "64 Buffalo St, Silver Creek, NY 14136, USA",
+    "numAttendees": 16,
+    "startAt": 1736701200,
+    "endAt": 1736726400,
+    "isOnline": false,
+    "lat": 42.5489089,
+    "lng": -79.1599617,
+    "owner": {
+      "id": 1493392
+    },
+    "county": "Chautauqua"
+  },
+  "event": {
+    "id": 1282612,
+    "name": "Smash Ultimate Singles",
+    "slug": "tournament/daybreak-6/event/smash-ultimate-singles",
+    "numEntrants": 15,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "ShockFire101",
+      "players": [
+        {
+          "id": 1997837,
+          "tag": "ShockFire101",
+          "slug": "user/c2a604e5"
+        }
+      ]
+    },
+    {
+      "name": "Goofball Zoner | Orbular",
+      "players": [
+        {
+          "id": 3216222,
+          "tag": "Orbular",
+          "slug": "user/7371261a"
+        }
+      ]
+    },
+    {
+      "name": "SCCS | Liam1283",
+      "players": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283",
+          "slug": "user/ab92e39c"
+        }
+      ]
+    },
+    {
+      "name": "Fal | DragonEmperorLuke",
+      "players": [
+        {
+          "id": 3512075,
+          "tag": "DragonEmperorLuke",
+          "slug": "user/4ba7aeaf"
+        }
+      ]
+    },
+    {
+      "name": "Fal | Eliminate",
+      "players": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate",
+          "slug": "user/c6819c61"
+        }
+      ]
+    },
+    {
+      "name": "Antslayer01",
+      "players": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01",
+          "slug": "user/0135683f"
+        }
+      ]
+    },
+    {
+      "name": "Lord | Waddledee2",
+      "players": [
+        {
+          "id": 3980728,
+          "tag": "Waddledee2",
+          "slug": "user/a2f90710"
+        }
+      ]
+    },
+    {
+      "name": "Cheez | Aviator625",
+      "players": [
+        {
+          "id": 4505504,
+          "tag": "Aviator625",
+          "slug": "user/c04fe7e5"
+        }
+      ]
+    },
+    {
+      "name": "Acererak0912",
+      "players": [
+        {
+          "id": 4505064,
+          "tag": "Acererak0912",
+          "slug": "user/aa7af094"
+        }
+      ]
+    },
+    {
+      "name": "Level-5 | Splatstar01",
+      "players": [
+        {
+          "id": 3656307,
+          "tag": "Splatstar01",
+          "slug": "user/315e9152"
+        }
+      ]
+    },
+    {
+      "name": "Gai | Steverson",
+      "players": [
+        {
+          "id": 3654552,
+          "tag": "Steverson",
+          "slug": "user/d5ee98bb"
+        }
+      ]
+    },
+    {
+      "name": "Free Agent | Kontakt!",
+      "players": [
+        {
+          "id": 2967763,
+          "tag": "Kontakt!",
+          "slug": "user/74fd581a"
+        }
+      ]
+    },
+    {
+      "name": "(Edited)",
+      "players": [
+        {
+          "id": 2460274,
+          "tag": "(Edited)",
+          "slug": "user/8aed9d17"
+        }
+      ]
+    },
+    {
+      "name": "Vidiot",
+      "players": [
+        {
+          "id": 2724299,
+          "tag": "Vidiot",
+          "slug": "user/d63e694d"
+        }
+      ]
+    },
+    {
+      "name": "KleverClover",
+      "players": [
+        {
+          "id": 4136625,
+          "tag": "Shiftythecat",
+          "slug": "user/65faddb2"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "ShockFire101",
+      "players": [
+        {
+          "id": 1997837,
+          "tag": "ShockFire101",
+          "slug": "user/c2a604e5"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Fal | Eliminate",
+      "players": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate",
+          "slug": "user/c6819c61"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Goofball Zoner | Orbular",
+      "players": [
+        {
+          "id": 3216222,
+          "tag": "Orbular",
+          "slug": "user/7371261a"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "SCCS | Liam1283",
+      "players": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283",
+          "slug": "user/ab92e39c"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Cheez | Aviator625",
+      "players": [
+        {
+          "id": 4505504,
+          "tag": "Aviator625",
+          "slug": "user/c04fe7e5"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Fal | DragonEmperorLuke",
+      "players": [
+        {
+          "id": 3512075,
+          "tag": "DragonEmperorLuke",
+          "slug": "user/4ba7aeaf"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Level-5 | Splatstar01",
+      "players": [
+        {
+          "id": 3656307,
+          "tag": "Splatstar01",
+          "slug": "user/315e9152"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Antslayer01",
+      "players": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01",
+          "slug": "user/0135683f"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Gai | Steverson",
+      "players": [
+        {
+          "id": 3654552,
+          "tag": "Steverson",
+          "slug": "user/d5ee98bb"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "KleverClover",
+      "players": [
+        {
+          "id": 4136625,
+          "tag": "Shiftythecat",
+          "slug": "user/65faddb2"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Lord | Waddledee2",
+      "players": [
+        {
+          "id": 3980728,
+          "tag": "Waddledee2",
+          "slug": "user/a2f90710"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Acererak0912",
+      "players": [
+        {
+          "id": 4505064,
+          "tag": "Acererak0912",
+          "slug": "user/aa7af094"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Vidiot",
+      "players": [
+        {
+          "id": 2724299,
+          "tag": "Vidiot",
+          "slug": "user/d63e694d"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Free Agent | Kontakt!",
+      "players": [
+        {
+          "id": 2967763,
+          "tag": "Kontakt!",
+          "slug": "user/74fd581a"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "(Edited)",
+      "players": [
+        {
+          "id": 2460274,
+          "tag": "(Edited)",
+          "slug": "user/8aed9d17"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "84151238",
+      "wPlayers": [
+        {
+          "id": 1997837,
+          "tag": "ShockFire101"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "84151269",
+      "wPlayers": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "84151268",
+      "wPlayers": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "84151267",
+      "wPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3512075,
+          "tag": "DragonEmperorLuke"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "84151237",
+      "wPlayers": [
+        {
+          "id": 1997837,
+          "tag": "ShockFire101"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "84151266",
+      "wPlayers": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4505504,
+          "tag": "Aviator625"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "84151264",
+      "wPlayers": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3656307,
+          "tag": "Splatstar01"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "84151265",
+      "wPlayers": [
+        {
+          "id": 3512075,
+          "tag": "DragonEmperorLuke"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "84151236",
+      "wPlayers": [
+        {
+          "id": 1997837,
+          "tag": "ShockFire101"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "84151263",
+      "wPlayers": [
+        {
+          "id": 3512075,
+          "tag": "DragonEmperorLuke"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3654552,
+          "tag": "Steverson"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "84151260",
+      "wPlayers": [
+        {
+          "id": 3656307,
+          "tag": "Splatstar01"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4505064,
+          "tag": "Acererak0912"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "84151261",
+      "wPlayers": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4136625,
+          "tag": "Shiftythecat"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "84151262",
+      "wPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3980728,
+          "tag": "Waddledee2"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "84151234",
+      "wPlayers": [
+        {
+          "id": 1997837,
+          "tag": "ShockFire101"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4505064,
+          "tag": "Acererak0912"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "84151259",
+      "wPlayers": [
+        {
+          "id": 3512075,
+          "tag": "DragonEmperorLuke"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2460274,
+          "tag": "(Edited)"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "84151233",
+      "wPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "84151235",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4505504,
+          "tag": "Aviator625"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "84151232",
+      "wPlayers": [
+        {
+          "id": 4505504,
+          "tag": "Aviator625"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3980728,
+          "tag": "Waddledee2"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "84151231",
+      "wPlayers": [
+        {
+          "id": 3216222,
+          "tag": "Orbular"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3654552,
+          "tag": "Steverson"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "84151229",
+      "wPlayers": [
+        {
+          "id": 1997837,
+          "tag": "ShockFire101"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3512075,
+          "tag": "DragonEmperorLuke"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "84151257",
+      "wPlayers": [
+        {
+          "id": 4136625,
+          "tag": "Shiftythecat"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2724299,
+          "tag": "Vidiot"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "84151258",
+      "wPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2967763,
+          "tag": "Kontakt!"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "84151227",
+      "wPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "84151224",
+      "wPlayers": [
+        {
+          "id": 3654552,
+          "tag": "Steverson"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3656307,
+          "tag": "Splatstar01"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "84151225",
+      "wPlayers": [
+        {
+          "id": 3980728,
+          "tag": "Waddledee2"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4136625,
+          "tag": "Shiftythecat"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "84151228",
+      "wPlayers": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2967763,
+          "tag": "Kontakt!"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "84151226",
+      "wPlayers": [
+        {
+          "id": 4505504,
+          "tag": "Aviator625"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2724299,
+          "tag": "Vidiot"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "84151230",
+      "wPlayers": [
+        {
+          "id": 4505064,
+          "tag": "Acererak0912"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2460274,
+          "tag": "(Edited)"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797317417038,
+  "source": "start.gg"
+}

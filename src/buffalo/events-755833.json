@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1309581,
+    "name": "Melee Pro-Am doubles",
+    "slug": "tournament/melee-ub-smash-club-1-the-return/event/melee-pro-am-doubles",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  {
+    "id": 1309580,
+    "name": "Melee Singles",
+    "slug": "tournament/melee-ub-smash-club-1-the-return/event/melee-singles",
+    "numEntrants": 9,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  }
+]

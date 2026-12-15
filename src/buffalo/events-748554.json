@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1311895,
+    "name": "Virtua Fighter",
+    "slug": "tournament/bfgc-2025-ranbats-season-1-week-2/event/virtua-fighter",
+    "numEntrants": 5,
+    "videogame": {
+      "id": 38039,
+      "displayName": "Virtua Fighter 5 Ultimate Showdown Ver.2.0"
+    }
+  },
+  {
+    "id": 1294842,
+    "name": "Tekken 8 Ranbats",
+    "slug": "tournament/bfgc-2025-ranbats-season-1-week-2/event/tekken-8-ranbats",
+    "numEntrants": 15,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  {
+    "id": 1294843,
+    "name": "Street Fighter Ranbats",
+    "slug": "tournament/bfgc-2025-ranbats-season-1-week-2/event/street-fighter-ranbats",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  }
+]

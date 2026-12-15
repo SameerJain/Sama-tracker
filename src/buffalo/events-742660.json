@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1284623,
+    "name": "Smash Ultimate Singles But Random (OOOOOOOOOoooooo)",
+    "slug": "tournament/daybreak-6/event/smash-ultimate-singles-but-random-ooooooooooooooo",
+    "numEntrants": 14,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1282612,
+    "name": "Smash Ultimate Singles",
+    "slug": "tournament/daybreak-6/event/smash-ultimate-singles",
+    "numEntrants": 15,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

@@ -3,8 +3,20 @@
     "id": 755833,
     "name": "Melee @ UB Smash Club #1 - The Return",
     "slug": "tournament/melee-ub-smash-club-1-the-return",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "45 Lee Rd, Buffalo, NY 14228, USA",
+    "numAttendees": 9,
     "startAt": 1739401200,
-    "isOnline": false
+    "endAt": 1739415600,
+    "isOnline": false,
+    "lat": 43.0004893,
+    "lng": -78.78497829999999,
+    "owner": {
+      "id": 17322
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1309580,
@@ -22,7 +34,7 @@
       "players": [
         {
           "id": 1679984,
-          "tag": "AvaRising",
+          "tag": "AvaSnowing",
           "slug": "user/b0f81c9e"
         }
       ]
@@ -170,7 +182,7 @@
       "players": [
         {
           "id": 1679984,
-          "tag": "AvaRising",
+          "tag": "AvaSnowing",
           "slug": "user/b0f81c9e"
         }
       ]
@@ -194,6 +206,17 @@
           "id": 1176894,
           "tag": "Samatron",
           "slug": "user/f64a83c8"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "DJOheb",
+      "players": [
+        {
+          "id": 2266420,
+          "tag": "DJOheb",
+          "slug": "user/065fc9da"
         }
       ]
     }
@@ -300,7 +323,7 @@
       "lPlayers": [
         {
           "id": 1679984,
-          "tag": "AvaRising"
+          "tag": "AvaSnowing"
         }
       ],
       "wScore": 2,
@@ -366,7 +389,7 @@
       "wPlayers": [
         {
           "id": 1679984,
-          "tag": "AvaRising"
+          "tag": "AvaSnowing"
         }
       ],
       "lPlayers": [
@@ -420,7 +443,7 @@
       "wPlayers": [
         {
           "id": 1679984,
-          "tag": "AvaRising"
+          "tag": "AvaSnowing"
         }
       ],
       "lPlayers": [
@@ -462,7 +485,7 @@
       "lPlayers": [
         {
           "id": 1679984,
-          "tag": "AvaRising"
+          "tag": "AvaSnowing"
         }
       ],
       "wScore": 2,
@@ -489,6 +512,7 @@
     }
   ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/ub-smash-royale"
+  "complete": true,
+  "fetchedAt": 1797317417038,
+  "source": "start.gg"
 }

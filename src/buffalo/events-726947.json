@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1251237,
+    "name": "Tekken 8",
+    "slug": "tournament/bfgc-weekly-11-2-24/event/tekken-8",
+    "numEntrants": 9,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  {
+    "id": 1251238,
+    "name": "Street Fighter 6",
+    "slug": "tournament/bfgc-weekly-11-2-24/event/street-fighter-6",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  },
+  {
+    "id": 1251641,
+    "name": "Uni2",
+    "slug": "tournament/bfgc-weekly-11-2-24/event/uni2",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 50203,
+      "displayName": "Under Night In-Birth II Sys:Celes"
+    }
+  },
+  {
+    "id": 1251241,
+    "name": "Strive",
+    "slug": "tournament/bfgc-weekly-11-2-24/event/strive",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 33945,
+      "displayName": "Guilty Gear: Strive"
+    }
+  }
+]

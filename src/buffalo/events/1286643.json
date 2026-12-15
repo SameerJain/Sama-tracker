@@ -3,10 +3,20 @@
     "id": 744603,
     "name": "Monday Night SmashBall @ Heart Of The Game 96",
     "slug": "tournament/monday-night-smashball-heart-of-the-game-96",
-    "startAt": 1736204400,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 19,
+    "startAt": 1736204400,
+    "endAt": 1736225940,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 629994
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1286643,
@@ -331,6 +341,7 @@
     }
   ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/monday-night-smashball"
+  "complete": true,
+  "fetchedAt": 1797317417038,
+  "source": "start.gg"
 }

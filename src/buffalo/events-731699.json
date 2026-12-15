@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1279319,
+    "name": "Impromptu Rivals Side Bracket!",
+    "slug": "tournament/mnsb-holiday-party/event/impromptu-rivals-side-bracket",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 24,
+      "displayName": "Rivals of Aether"
+    }
+  },
+  {
+    "id": 1260833,
+    "name": "Melee Singles",
+    "slug": "tournament/mnsb-holiday-party/event/melee-singles",
+    "numEntrants": 6,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  {
+    "id": 1260831,
+    "name": "Ultimate Singles",
+    "slug": "tournament/mnsb-holiday-party/event/ultimate-singles",
+    "numEntrants": 49,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1260832,
+    "name": "Street Fighter 6",
+    "slug": "tournament/mnsb-holiday-party/event/street-fighter-6",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  }
+]

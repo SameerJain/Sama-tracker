@@ -1,0 +1,461 @@
+{
+  "tournament": {
+    "id": 726947,
+    "name": "BFGC Weekly 11/2/24",
+    "slug": "tournament/bfgc-weekly-11-2-24",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 26,
+    "startAt": 1730570400,
+    "endAt": 1730606340,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1251641,
+    "name": "Uni2",
+    "slug": "tournament/bfgc-weekly-11-2-24/event/uni2",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 50203,
+      "displayName": "Under Night In-Birth II Sys:Celes"
+    }
+  },
+  "entrants": [
+    {
+      "name": "BFGC | VirginityTheft",
+      "players": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue",
+          "slug": "user/aa0a2b57"
+        }
+      ]
+    },
+    {
+      "name": "McCent",
+      "players": [
+        {
+          "id": 157391,
+          "tag": "McCent",
+          "slug": "user/b401e2d5"
+        }
+      ]
+    },
+    {
+      "name": "Blams",
+      "players": [
+        {
+          "id": 1374667,
+          "tag": "Blams",
+          "slug": "user/39e190c6"
+        }
+      ]
+    },
+    {
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "name": "Asuyu",
+      "players": [
+        {
+          "id": 2030289,
+          "tag": "Asuyu",
+          "slug": "user/3acbb8e9"
+        }
+      ]
+    },
+    {
+      "name": "Koi | M0chaboat",
+      "players": [
+        {
+          "id": 3478524,
+          "tag": "SoleilTheHarpy!!",
+          "slug": "user/71b851b1"
+        }
+      ]
+    },
+    {
+      "name": "RIT FGC | Wish",
+      "players": [
+        {
+          "id": 1315528,
+          "tag": "Wish",
+          "slug": "user/18224464"
+        }
+      ]
+    },
+    {
+      "name": "ChunkEMunkE",
+      "players": [
+        {
+          "id": 2419344,
+          "tag": "ChunkEMunkE",
+          "slug": "user/eecbd61a"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "ChunkEMunkE",
+      "players": [
+        {
+          "id": 2419344,
+          "tag": "ChunkEMunkE",
+          "slug": "user/eecbd61a"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "RIT FGC | Wish",
+      "players": [
+        {
+          "id": 1315528,
+          "tag": "Wish",
+          "slug": "user/18224464"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Blams",
+      "players": [
+        {
+          "id": 1374667,
+          "tag": "Blams",
+          "slug": "user/39e190c6"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "McCent",
+      "players": [
+        {
+          "id": 157391,
+          "tag": "McCent",
+          "slug": "user/b401e2d5"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "BFGC | VirginityTheft",
+      "players": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue",
+          "slug": "user/aa0a2b57"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Asuyu",
+      "players": [
+        {
+          "id": 2030289,
+          "tag": "Asuyu",
+          "slug": "user/3acbb8e9"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Koi | M0chaboat",
+      "players": [
+        {
+          "id": 3478524,
+          "tag": "SoleilTheHarpy!!",
+          "slug": "user/71b851b1"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "81798559",
+      "wPlayers": [
+        {
+          "id": 2419344,
+          "tag": "ChunkEMunkE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1315528,
+          "tag": "Wish"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "81798574",
+      "wPlayers": [
+        {
+          "id": 1315528,
+          "tag": "Wish"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "81798573",
+      "wPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "81798571",
+      "wPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "81798558",
+      "wPlayers": [
+        {
+          "id": 2419344,
+          "tag": "ChunkEMunkE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1315528,
+          "tag": "Wish"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "81798572",
+      "wPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "81798570",
+      "wPlayers": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3478524,
+          "tag": "SoleilTheHarpy!!"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "81798556",
+      "wPlayers": [
+        {
+          "id": 2419344,
+          "tag": "ChunkEMunkE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "81798569",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2030289,
+          "tag": "Asuyu"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "81798557",
+      "wPlayers": [
+        {
+          "id": 1315528,
+          "tag": "Wish"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "81798554",
+      "wPlayers": [
+        {
+          "id": 1315528,
+          "tag": "Wish"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "81798552",
+      "wPlayers": [
+        {
+          "id": 2419344,
+          "tag": "ChunkEMunkE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2030289,
+          "tag": "Asuyu"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "81798555",
+      "wPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3478524,
+          "tag": "SoleilTheHarpy!!"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "81798553",
+      "wPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797317417038,
+  "source": "start.gg"
+}

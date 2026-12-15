@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1247192,
+    "name": "Redemption Bracket",
+    "slug": "tournament/ub-smash-club-randittos/event/redemption-bracket",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1247191,
+    "name": "Randittos",
+    "slug": "tournament/ub-smash-club-randittos/event/randittos",
+    "numEntrants": 21,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

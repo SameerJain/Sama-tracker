@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1257405,
+    "name": "Redemption Bracket",
+    "slug": "tournament/ub-smash-club-the-squad-strikes-back/event/redemption-bracket",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1257406,
+    "name": "Squad Strike",
+    "slug": "tournament/ub-smash-club-the-squad-strikes-back/event/squad-strike",
+    "numEntrants": 17,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1299969,
+    "name": "Ultimate Singles",
+    "slug": "tournament/monday-night-smashball-100-100-pot-bonus-heart-of-the/event/ultimate-singles",
+    "numEntrants": 49,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1299971,
+    "name": "Melee Singles",
+    "slug": "tournament/monday-night-smashball-100-100-pot-bonus-heart-of-the/event/melee-singles",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  }
+]
