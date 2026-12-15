@@ -44,7 +44,7 @@ function fakeStartgg(pages) {
   globalThis.fetch = async (_url, options) => {
     const { query, variables } = JSON.parse(options.body);
     let data;
-    if (query.includes('user(id:') && query.includes('authorizations')) data = { u1: { slug: 'user/me', player: { gamerTag: 'Me' }, authorizations: [{ externalId: 'me' }] } };
+    if (query.includes('user(id:') && query.includes('authorizations')) data = { u1: { id: 1, slug: 'user/me', player: { id: 10, gamerTag: 'Me' }, authorizations: [{ externalId: 'me' }] } };
     else if (query.includes('user(slug:')) data = { user: { id: 2, slug: 'user/them', player: { id: 99, gamerTag: 'Them' } } };
     else if (query.includes('events(query:')) data = { user: { events: { pageInfo: { totalPages: 1 }, nodes: [] } } };
     else {

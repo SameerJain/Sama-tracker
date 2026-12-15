@@ -32,6 +32,8 @@ beforeEach(() => {
   state.dqs = [];
   state.streamed = [];
   state.weeklyRecap = undefined;
+  state.weeklyResults = null;
+  state.savedWeekly = null;
   state.savedList = { name: null, userIds: [], posts: [] };
 });
 
@@ -103,7 +105,7 @@ test('stream alerts narrowed to the list skip sets with nobody from it, even at 
   assert.match(JSON.stringify(sent[0].embeds), /twitch\.tv\/iamdoomslug/);
 });
 
-test('crew placements narrowed to the list only show the people on it and their upsets', async () => {
+test('tracked player placements narrowed to the list only show the people on it and their upsets', async () => {
   const entries = [1, 2].map((userId) => ({ userId, eventId: 501, event: 'Singles', eventSlug: event.slug, entrants: 32, started: true, done: true, placement: userId * 3, final: true }));
   const upset = (userId, name) => ({ setId: `u${userId}`, eventSlug: event.slug, winnerUserId: userId, winnerName: name, winnerSeed: 20, loserName: 'Seed', loserSeed: 1, factor: 5 });
   const tournament = () => ({ name: 'Local', slug: 'tournament/local', startAt: now - 14 * 3600, endAt: now - 13 * 3600, entries, notableUpsets: [upset(1, 'Active'), upset(2, 'Opponent')] });
@@ -134,4 +136,149 @@ test('the weekly recap narrowed to the list only looks at the people on it', asy
   list(['recap']);
   await tracker.postWeeklyRecap({ send: async () => assert.fail('nobody played') }, until);
   assert.deepEqual(asked, [10]);
+});
+
+test('saved standings combine events into one tournament post even with placements off', async () => {
+  const entries = [1, 2, 3].flatMap((userId) => ['Singles', 'Doubles'].map((name) => ({
+    userId, event: name, eventSlug: name, started: true, done: true, placement: userId, final: true,
+  })));
+  const local = () => ({ name: 'Local', slug: 'tournament/local', startAt: now - 16 * 3600, endAt: now - 14 * 3600, entries });
+  const sent = [];
+  const channel = { send: async (payload) => sent.push(payload) };
+  list([], [1, 3]);
+  state.messages = { placements: false };
+  await tracker.postResults(local(), channel);
+  assert.equal(sent.length, 0);
+  state.messages.saved_results = true;
+  const tournament = local();
+  await tracker.postResults(tournament, channel);
+  await tracker.postResults(tournament, channel);
+  assert.equal(sent.length, 1);
+  assert.deepEqual(sent[0].allowedMentions, { parse: [] });
+  assert.equal(sent[0].embeds.length, 1);
+  const card = sent[0].embeds[0].data;
+  assert.match(card.title, /Local/);
+  assert.match(card.author.name, /Buffalo/);
+  assert.match(card.description, /Singles[\s\S]*1st.*Active[\s\S]*Doubles[\s\S]*1st.*Active/);
+  assert.doesNotMatch(card.description, /Opponent/);
+  list([], []);
+  await tracker.postResults(local(), channel);
+  assert.equal(sent.length, 1);
+});
+
+test('a projected saved post is corrected in place and a failed placements send does not repeat it', async () => {
+  state.messages = { saved_results: true, top8: false };
+  list([], [1]);
+  const local = { id: 4, name: 'Local', userIds: [1], slug: 'tournament/local', startAt: now - 16 * 3600, endAt: now - 14 * 3600,
+    entries: [{ userId: 1, event: 'Singles', eventSlug: event.slug, started: true, placement: 5 }] };
+  const sent = [];
+  const edited = [];
+  const channel = {
+    send: async (payload) => {
+      sent.push(payload);
+      if (sent.length === 2) throw new Error('offline');
+      return { id: String(sent.length), channelId: 'channel' };
+    },
+    client: { channels: { fetch: async () => ({ messages: { edit: async (id, payload) => edited.push({ id, payload }) } }) } },
+  };
+  await assert.rejects(tracker.postResults(local, channel), /offline/);
+  await tracker.postResults(local, channel);
+  assert.equal(sent.length, 3);
+  assert.match(sent[0].embeds[0].data.description, /projected/);
+  assert.equal(local.projected.saved[0].messageId, '1');
+  local.projected.at = now - 3700;
+  mockApi(() => ({ tournament: { events: [{ ...event, state: 'COMPLETED', u1: { standing: { placement: 2, isFinal: true } } }] } }));
+  await tracker.correctPlacements(local, channel);
+  assert.deepEqual(edited.map(({ id }) => id), ['3', '1']);
+  assert.match(edited[1].payload.embeds[0].data.description, /2nd.*Active/);
+  assert.equal(local.projected, undefined);
+});
+
+test('weekly standings split tracked and saved players, share lookups and resume the failed post', async () => {
+  const until = Date.parse('2026-10-26T01:00:00Z') / 1000;
+  state.players[2] = { ...opponent, playerId: 20 };
+  state.players[3] = other;
+  list(['recap'], [1, 3]);
+  state.messages = { recap: false, weekly_results: true, saved_weekly: true };
+  const histories = [];
+  mockApi(({ query, variables }) => {
+    if (query.includes('nodes { id }')) return playedThisWeek(query, [10, 20, 30]);
+    if (query.includes('user(id:')) return { user: { events: { pageInfo: { totalPages: 1 }, nodes: [] } } };
+    histories.push(variables.id);
+    const nodes = [node('a', until - 1, variables.id, variables.id === 30)];
+    if (variables.id === 20) nodes.push(node('b', until - 2, 20));
+    return { player: { sets: { pageInfo: { totalPages: 1 }, nodes } } };
+  });
+  const sent = [];
+  await assert.rejects(tracker.postWeeklyRecap({ send: async (payload) => {
+    if (sent.length) throw new Error('offline');
+    sent.push(payload);
+  } }, until), /offline/);
+  assert.deepEqual(histories.sort(), [10, 20, 30]);
+  mockApi(() => assert.fail('already built'));
+  const channel = { send: async (payload) => sent.push(payload) };
+  await tracker.postWeeklyRecap(channel, until + 60);
+  await tracker.postWeeklyRecap(channel, until + 120);
+  assert.equal(sent.length, 2);
+  const [trackedCard, savedCard] = sent.map((payload) => payload.embeds[0]);
+  assert.match(trackedCard.title, /tracked players/i);
+  assert.match(trackedCard.description, /Opponent.*2-0[\s\S]*Active.*1-0/);
+  assert.match(savedCard.title, /Buffalo/);
+  assert.match(savedCard.description, /Active.*1-0/);
+  assert.doesNotMatch(savedCard.description, /Opponent/);
+  for (const payload of sent) {
+    assert.deepEqual(payload.allowedMentions, { parse: [] });
+    assert.doesNotMatch(payload.embeds[0].description, /Other/);
+  }
+});
+
+test('a failed recap cannot hold up either weekly standings post', async () => {
+  const until = Date.parse('2026-10-26T01:00:00Z') / 1000;
+  state.messages = { recap: true, weekly_results: true, saved_weekly: true };
+  const progress = (title) => ({ until, sent: 0, done: false, batches: [[{ title }]] });
+  state.weeklyRecap = progress('recap');
+  state.weeklyResults = progress('tracked');
+  state.savedWeekly = progress('saved');
+  const sent = [];
+  const channel = { send: async ({ embeds }) => {
+    sent.push(embeds[0].title);
+    if (sent.length === 1) throw new Error('recap failed');
+  } };
+  await assert.rejects(tracker.postWeeklyRecap(channel, until), /recap failed/);
+  assert.deepEqual(sent, ['recap', 'tracked', 'saved']);
+  await tracker.postWeeklyRecap(channel, until + 60);
+  assert.deepEqual(sent, ['recap', 'tracked', 'saved', 'recap']);
+});
+
+test('saved weekly alone honors the schedule, uses only active members and skips empty weeks', async () => {
+  const until = Date.parse('2026-10-26T01:00:00Z') / 1000;
+  state.messages = { recap: false, saved_weekly: true, enabledAt: { saved_weekly: until + 1 } };
+  list([], ['1', 37]);
+  const sent = [];
+  const channel = { send: async (payload) => sent.push(payload) };
+  mockApi(() => assert.fail('turning it on does not backfill the previous week'));
+  await tracker.postWeeklyRecap(channel, until + 20);
+  assert.equal(state.savedWeekly, null);
+  state.messages.enabledAt.saved_weekly = until - 1;
+  state.players[1].image = 'https://example.com/player.png';
+  mockApi(({ query }) => {
+    if (query.includes('nodes { id }')) {
+      assert.doesNotMatch(query, /p99:/);
+      return playedThisWeek(query, [10]);
+    }
+    if (query.includes('user(id:')) return { user: { events: { pageInfo: { totalPages: 1 }, nodes: [
+      { ...event, state: 'COMPLETED', userEntrant: { standing: { placement: 3 } } },
+    ] } } };
+    return { player: { sets: { pageInfo: { totalPages: 1 }, nodes: [node('saved', until - 10)] } } };
+  });
+  await tracker.postWeeklyRecap(channel, until + 30);
+  assert.equal(sent.length, 1);
+  assert.match(sent[0].embeds[0].description, /Active.*3rd.*Local/);
+  assert.equal(sent[0].embeds[0].thumbnail.url, state.players[1].image);
+  assert.equal(state.weeklyResults, null);
+  list([], []);
+  mockApi(() => assert.fail('no saved players'));
+  await tracker.postWeeklyRecap(channel, until + 7 * 86400 + 3600);
+  assert.equal(sent.length, 1);
+  assert.equal(state.savedWeekly.until, until + 7 * 86400 + 3600);
 });

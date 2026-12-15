@@ -1,5 +1,5 @@
 // only direct mentions in a served guild reach the read-only helper.
-import { forGuild, guildLocal, isMultiGuild } from './store.js';
+import { inGuildContext, isMultiGuild, state } from './store.js';
 import { commandsOn } from './message-settings.js';
 import { askSmash } from './ask.js';
 import { logAskHistory } from './ask-history.js';
@@ -19,6 +19,7 @@ export async function handleMention(message, client) {
     else progress = await message.reply(payload(content));
   };
   const run = async () => {
+    if (state.emergency?.killed) return message.reply(payload(t('The bot is stopped by its owner from the emergency section of `/master`.')));
     if (!commandsOn('ask')) return message.reply(payload(t('The Smash helper is off in this server. A TO can turn it back on with `/t-o feature-select`.')));
     const key = `${message.guildId}:${message.author.id}`;
     const q = String(message.content ?? '').replace(/<@!?\d+>/g, '').trim();
@@ -39,9 +40,6 @@ export async function handleMention(message, client) {
     for (const content of rest) await message.reply(payload(content));
     logAskHistory({ kind: 'mention', question: q, answer, by: message.author.id, name: message.author.globalName ?? message.author.username });
   };
-  if (isMultiGuild()) {
-    forGuild(message.guildId);
-    await guildLocal.run(message.guildId, run);
-  } else await run();
+  await inGuildContext(message.guildId, run);
   return true;
 }

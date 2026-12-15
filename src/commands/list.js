@@ -21,10 +21,10 @@ function summary() {
   const lines = [t`**${name ? escapeMarkdown(name) : t('Saved list')}** · ${count(players.length, 'player')}`];
   lines.push(players.length ? listOf(players.map((player) => escapeMarkdown(player.tag))) : t('Nobody on it yet. `/t-o saved-list add` puts a tracked player on it.'), '');
   if (!posts.length) {
-    lines.push(t('No posts are narrowed to it yet, so every post covers everyone tracked. `/t-o saved-list settings` picks which ones only cover it.'));
+    lines.push(t('No posts are narrowed to it yet. Choose filters with `/t-o saved-list settings` or separate results with `/t-o standings`.'));
     return lines;
   }
-  lines.push(t`**Only covers the list:** ${posts.map((kind) => t(LIST_POSTS[kind])).join(', ')}`, t('-# Every other post covers everyone tracked.'));
+  lines.push(t`**Only covers the list:** ${posts.map((kind) => t(LIST_POSTS[kind])).join(', ')}`, t('-# Use `/t-o standings` for separate results.'));
   if (!players.length) lines.push(t('-# Nobody is on it, so those posts won\'t go out until someone is.'));
   return lines;
 }

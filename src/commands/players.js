@@ -3,14 +3,14 @@ import * as startgg from '../startgg.js';
 import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
 import { ROLL_CALL_MIN_PLAYERS, RUNS_LATE_HOURS, checkTournaments, crewOf, endTime, newTracked, resultsOn, secondsNow } from '../tracker.js';
-import { findAccount, linkedElsewhere, serverMembers } from '../accounts.js';
+import { findAccount, serverMembers } from '../accounts.js';
 import { resultColors } from '../message-settings.js';
 import { count } from '../embeds/shared.js';
 import {
-  buttonRow, findPlayer, flag, h2hButton, isSelf, linkedPlayer, readChoice, readPlayer, readTracked, replyEphemeral, replyEphemeralAfterDefer, replyNoPlayer,
+  buttonRow, findPlayer, flag, h2hButton, isSelf, readChoice, readTracked, replyEphemeral, replyEphemeralAfterDefer,
   replyNotTracked, sendEmbeds, statPlayer, t, listOf,
 } from './shared.js';
-import { askFirst, confirmable, undoRow } from './confirm.js';
+import { askFirst, confirmable } from './confirm.js';
 import { isTO, notTO } from './to.js';
 
 // /recent all only asks start.gg about whoever played most recently
@@ -36,7 +36,7 @@ async function trackAdd(interaction) {
   let player;
   if (input) player = await findPlayer(interaction, input);
   else if (picked && picked.id !== interaction.user.id) player = await memberAccount(interaction, picked);
-  else player = await ownAccount(interaction, '/player-track add');
+  else player = await ownAccount(interaction);
   if (!player) return;
   if (!to && player.discordId !== interaction.user.id) {
     const tag = escapeMarkdown(player.tag);
@@ -124,6 +124,7 @@ async function trackCleanup(interaction) {
 
 confirmable('cleanup', {
   command: '/t-o cleanup',
+  authorize: (press) => isTO(press),
   run: (target) => {
     const userIds = cleanups.get(target);
     cleanups.delete(target);
@@ -146,47 +147,10 @@ confirmable('cleanup', {
   tooLate: () => t('Too late to undo. `/player-track add` anyone you want back.'),
 });
 
-// only lets commands default to them, they don't get tracked.
-// their start.gg has to have this discord connected so nobody can link as someone else
-async function link(interaction) {
-  // commands already find them, a link would change nothing
-  const tracked = Object.values(state.players).find((player) => player.discordId === interaction.user.id);
-  if (tracked) return replyEphemeral(interaction, noLinkNeeded(tracked));
-
-  const input = interaction.options.getString('profile');
-
-  await interaction.deferReply({ flags: MessageFlags.Ephemeral });
-  const player = input ? await findPlayer(interaction, input, true) : await ownAccount(interaction, '/link');
-  if (!player) return;
-  if (player.discordId !== interaction.user.id) {
-    return interaction.editReply(player.discordId
-      ? t`${escapeMarkdown(player.tag)}'s start.gg has a different Discord account connected.`
-      : t('Connect your Discord on your start.gg profile first, then try again.'));
-  }
-  // tracked, but connected discord after the last profile refresh. saving it finds them right away
-  const trackedProfile = state.players[player.userId];
-  if (trackedProfile) {
-    trackedProfile.discordId = player.discordId;
-    save();
-    return interaction.editReply({ content: noLinkNeeded(trackedProfile), allowedMentions: { parse: [] } });
-  }
-
-  const previous = state.links[interaction.user.id];
-  state.links[interaction.user.id] = player;
-  save();
-  if (previous?.userId === player.userId) {
-    return interaction.editReply({ content: t`Already linked to ${escapeMarkdown(player.tag)}. Leave the player out of a command like \`/stats\` to look yourself up.`, allowedMentions: { parse: [] } });
-  }
-  return interaction.editReply({ content: null, embeds: embeds.withImage([embeds.linked(player, previous)]), allowedMentions: { parse: [] } });
-}
-
-// /link or /player-track add with the profile left out, so nobody has to copy a link over. start.gg can't be searched
-// by discord, so it's the same search /profile does: accounts the bot has already seen. null and a reply if none
-async function ownAccount(interaction, command) {
-  const account = await findAccount(interaction.user.id);
-  const player = account && await startgg.getPlayer(account.slug);
+async function ownAccount(interaction) {
+  const player = await findAccount(interaction.user.id);
   if (!player) {
-    await interaction.editReply(t`Couldn't find a start.gg with this Discord connected among the accounts I've seen. Connect it on your start.gg profile if you haven't, then run \`${command}\` with your profile link, like start.gg/user/f64a83c8.`);
+    await interaction.editReply(t`Couldn't find a start.gg with this Discord connected among the accounts I've seen. Connect it on your start.gg profile if you haven't, then run \`/player-track add\` with your profile link, like start.gg/user/f64a83c8.`);
   }
   return player;
 }
@@ -194,62 +158,32 @@ async function ownAccount(interaction, command) {
 // a member a TO picked in /player-track add user:, found the same way: by their discord among the accounts the bot has
 // seen. their name, not a mention, says why there's nothing yet, so nobody gets pinged
 async function memberAccount(interaction, user) {
-  const account = await findAccount(user.id);
-  const player = account && await startgg.getPlayer(account.slug);
+  const player = await findAccount(user.id);
   if (!player) {
     const name = escapeMarkdown(interaction.options.getMember('user')?.displayName ?? user.displayName ?? user.username);
     await interaction.editReply({
-      content: t`Couldn't find a start.gg with ${name}'s Discord connected. Ask them to run \`/link\` once, or add them with \`profile:\` and their start.gg link.`,
+      content: t`Couldn't find a start.gg with ${name}'s Discord connected. Use \`profile:\` with their start.gg link, or ask them to connect Discord on start.gg.`,
       allowedMentions: { parse: [] },
     });
   }
   return player;
 }
 
-function noLinkNeeded(player) {
-  return t`No need to link. You're tracked as ${escapeMarkdown(player.tag)} with this Discord on your start.gg, so leaving the player out of a command already looks you up.`;
-}
-
-// an Undo button puts the link back for a minute after
-function unlink(interaction) {
-  const linked = state.links[interaction.user.id];
-  if (!linked) {
-    // a link from another server counts here too, but it's that server's to take off
-    const trackedHere = Object.values(state.players).some((player) => player.discordId === interaction.user.id);
-    const elsewhere = !trackedHere && linkedElsewhere(interaction.user.id);
-    if (elsewhere) {
-      return replyEphemeral(interaction, t`You aren't linked in this server, but commands here still find you as ${escapeMarkdown(elsewhere.tag)} from another server the bot is in. \`/unlink\` there takes it off.`);
-    }
-    return replyEphemeral(interaction, t('You weren\'t linked.'));
-  }
-  delete state.links[interaction.user.id];
+// only start.gg can identify the caller. looking someone else up never claims their profile
+function rememberProfile(discordId, player) {
+  if (player.discordId !== discordId || !player.playerId) return;
+  const tracked = state.players[player.userId];
+  if (tracked) tracked.discordId = discordId;
+  else state.links[discordId] = player;
   save();
-  let content = t`Unlinked from ${escapeMarkdown(linked.tag)}.`;
-  // tracked with discord connected still counts
-  const still = linkedPlayer(interaction.user.id);
-  if (still) content += t` Commands still find you as ${escapeMarkdown(still.tag)}, since you're tracked with this Discord on your start.gg.`;
-  else content += t(' Leaving the player blank won\'t find you now, you\'re off the player list and `/scout` needs a link.');
-  return interaction.reply({ content, components: undoRow(interaction, 'unlink', linked.userId, linked), flags: MessageFlags.Ephemeral, allowedMentions: { parse: [] } });
 }
 
-confirmable('unlink', {
-  command: '/unlink',
-  undo: (linked, discordId) => {
-    if (state.links[discordId]) return t`You've linked ${escapeMarkdown(state.links[discordId].tag)} since, so that stays.`;
-    state.links[discordId] = linked;
-    save();
-    return t`Linked to ${escapeMarkdown(linked.tag)} again.`;
-  },
-  tooLate: () => t('Too late to undo. `/link` again with your start.gg profile link.'),
-});
-
-// goes by the discord connected on start.gg, so nobody can claim someone else's
-// a tracked or linked pick beats the server member picker, and needs no start.gg lookup
 async function profile(interaction) {
   if (interaction.options.getString('player')) {
-    const player = readPlayer(interaction);
-    if (!player) return replyNoPlayer(interaction);
-    await interaction.deferReply();
+    const player = await statPlayer(interaction);
+    if (!player) return;
+    if (!interaction.deferred) await interaction.deferReply();
+    rememberProfile(interaction.user.id, player);
     return interaction.editReply({ content: null, embeds: embeds.withImage([embeds.profile(player, { name: player.tag })]), allowedMentions: { parse: [] } });
   }
   const picked = interaction.options.getUser('user');
@@ -261,17 +195,30 @@ async function profile(interaction) {
   await interaction.deferReply();
   const account = await findAccount(user.id);
   if (account) {
+    rememberProfile(interaction.user.id, account);
     const card = embeds.profile(account, { name: member.displayName, avatar: member.displayAvatarURL() });
     return interaction.editReply({ content: null, embeds: embeds.withImage([card]), allowedMentions: { parse: [] } });
   }
   if (user.id === interaction.user.id) {
-    return interaction.editReply(t('Couldn\'t find a start.gg with your Discord connected. Connect Discord on start.gg, then run `/player-track add` or `/link` with your profile link first.'));
+    return interaction.editReply(t('Couldn\'t find a start.gg with your Discord connected. Connect Discord on start.gg, then paste your link in `/profile player:`.'));
   }
   // their name and not a mention, so nobody gets pinged. a name can spell out a role mention, so mentions are off too
   return interaction.editReply({
-    content: t`Couldn't find a start.gg with ${escapeMarkdown(member.displayName)}'s Discord connected.\n-# Use \`/player-track add\` with their start.gg profile link first (TOs can add someone else), or ask them to \`/link\` it. Connect Discord on start.gg so \`user:\` can find them`,
+    content: t`Couldn't find a start.gg with ${escapeMarkdown(member.displayName)}'s Discord connected.\n-# Paste their link in \`/profile player:\`. They need to connect Discord on start.gg for \`user:\` to find them`,
     allowedMentions: { parse: [] },
   });
+}
+
+// Melee and Ultimate only, both unless game: picks one. a tournament saved before its events carried a
+// game keeps showing whole, so nothing vanishes just because a refresh hasn't reached it yet
+const upcomingGames = (interaction) => ({ ult: [startgg.ULTIMATE], melee: [startgg.MELEE] }[interaction.options.getString('game')] ?? [startgg.ULTIMATE, startgg.MELEE]);
+function scopedToGame(tournament, games) {
+  const events = tournament.events ?? [];
+  const known = events.filter((event) => event.videogame?.id);
+  if (!known.length) return tournament;
+  const wanted = new Set(known.filter((event) => games.includes(startgg.namedGame(event).videogame.id)).map((event) => String(event.id)));
+  if (!wanted.size) return null;
+  return { ...tournament, events: events.filter((event) => wanted.has(String(event.id))), entries: (tournament.entries ?? []).filter((entry) => wanted.has(String(entry.eventId))) };
 }
 
 // tracked tournaments with whoever from the crew is going, and any other one 3 or more tracked players are in
@@ -282,11 +229,14 @@ async function upcoming(interaction) {
   // only tracked players' tournaments are saved
   if (choice !== 'all' && !state.players[choice.userId]) return upcomingFor(interaction, choice);
 
+  const games = upcomingGames(interaction);
   const now = secondsNow();
   const tournaments = [];
   const people = { ...state.players };
-  for (const tournament of Object.values(state.tournaments)) {
-    if (tournament.resultsPosted || !tournament.startAt || now > endTime(tournament)) continue;
+  for (const saved of Object.values(state.tournaments)) {
+    if (saved.resultsPosted || !saved.startAt || now > endTime(saved)) continue;
+    const tournament = scopedToGame(saved, games);
+    if (!tournament) continue;
     const crew = crewOf(tournament);
     // otherwise only where the crew shows up, the same 3 as a roll call
     const going = new Set(tournament.entries.map((entry) => entry.userId).filter((id) => state.players[id]));
@@ -308,14 +258,15 @@ async function upcoming(interaction) {
   return sendEmbeds(interaction, embeds.upcoming(tournaments, people, who, { minimum: ROLL_CALL_MIN_PLAYERS }));
 }
 
-// someone from /link, straight from start.gg
-async function upcomingFor(interaction, player) {
+// someone outside the track list, straight from start.gg
+async function upcomingFor(interaction, player, games = upcomingGames(interaction)) {
   if (!interaction.deferred) await interaction.deferReply();
   const [[, found]] = await startgg.getUpcomingTournaments([player.userId]);
   const tournaments = [];
   for (const { id } of found) {
-    const tournament = await startgg.getTournament(id, [player.userId]);
-    // no entries means they only admin it
+    const fetched = await startgg.getTournament(id, [player.userId]);
+    const tournament = fetched && scopedToGame(fetched, games);
+    // no entries means they only admin it, or none of theirs is the game picked
     if (tournament?.entries.length && secondsNow() <= endTime(tournament)) tournaments.push(tournament);
   }
   tournaments.sort((a, b) => a.startAt - b.startAt);
@@ -345,7 +296,7 @@ async function recent(interaction) {
     .slice(0, 20);
   if (!latest.length) return interaction.editReply(t('No sets found.'));
 
-  // someone from /link isn't tracked, the cards still need to know which side is theirs
+  // they might not be tracked, the cards still need to know which side is theirs
   const players = choice === 'all' ? state.players : { ...state.players, [choice.userId]: choice };
   const cards = latest.map((set) => embeds.setResult(set, players, resultColors()));
   // sort is stable, so each player's sets stay newest first
@@ -411,4 +362,4 @@ async function run(interaction) {
   return sendEmbeds(interaction, cards, h2hButtons(player, nextSets));
 }
 
-export { trackAdd, trackRemove, trackCleanup, link, unlink, profile, upcoming, recent, run };
+export { trackAdd, trackRemove, trackCleanup, profile, upcoming, recent, run };

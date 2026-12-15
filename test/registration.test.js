@@ -359,35 +359,6 @@ test('/t-o tournament add tracks the tournament following /t-o auto-posts, with 
   assert.match(again.calls.find(([kind]) => kind === 'edit')[1].content, /Local is already tracked\. `\/t-o auto-posts` changes what every tournament posts\./);
 });
 
-// opt-out off: a tournament's own registration setting is off for now, so this can't happen
-// test('turning registration on for one tournament inside the last 6 hours still sends the last call it promises', async () => {
-//   const { postRegReminders } = await import('../src/tracker.js');
-//   const lastCall = async (setUp) => {
-//     state.tournaments = {};
-//     Object.assign(state, { messages: { registration: false }, regPings: ['fan'] });
-//     mockStartgg();
-//     await setUp();
-//     const sent = [];
-//     await postRegReminders({ guild: null, send: async (payload) => { sent.push(payload); return {}; } });
-//     return { sent, tracked: state.tournaments[5] };
-//   };
-//
-//   // tracked with registration:on while the server has it off, registration closing in an hour
-//   const added = await lastCall(() => handleCommand(interaction('t-o', { tournament: 'local', registration: 'on' }, undefined, undefined, { group: 'tournament', subcommand: 'add' })));
-//   assert.equal(added.sent.length, 1);
-//   assert.equal(added.sent[0].content, '<@fan> last call');
-//   assert.equal(added.tracked.reminder.next, 4);
-//
-//   // tracked off, then turned on with /t-o tournament posts
-//   const turnedOn = await lastCall(async () => {
-//     await handleCommand(interaction('t-o', { tournament: 'local', registration: 'off' }, undefined, undefined, { group: 'tournament', subcommand: 'add' }));
-//     await handleCommand(interaction('t-o', { tournament: 'local', registration: 'on' }, undefined, undefined, { group: 'tournament', subcommand: 'posts' }));
-//   });
-//   assert.equal(turnedOn.tracked.tracked.onAt?.registration, undefined);
-//   assert.equal(turnedOn.sent.length, 1);
-//   assert.equal(turnedOn.sent[0].content, '<@fan> last call');
-//   state.regPings = [];
-// });
 
 test('/t-o tournament add with reminders off or registration closed still tracks it, without reminders', async () => {
   state.tournaments = {};
@@ -406,55 +377,7 @@ test('/t-o tournament add with reminders off or registration closed still tracks
   assert.match(closed.calls.find(([kind]) => kind === 'edit')[1].content, /Registration is closed, so no reg reminders\./);
 });
 
-// opt-out off: a tournament's own reminder times are off for now
-// test('/t-o tournament add takes a custom reminder schedule, and rejects a bad one', async () => {
-//   state.tournaments = {};
-//   state.messages = { registration: false };
-//   mockStartgg();
-//   const run = interaction('t-o', { tournament: 'start.gg/tournament/local', schedule: '7d, 12h', registration: 'on' }, undefined, undefined, { group: 'tournament', subcommand: 'add' });
-//   await handleCommand(run);
-//   assert.deepEqual(state.tournaments[5].tracked.schedule, [168, 12]);
-//   // closes in an hour, so only the last call is left and it goes now
-//   assert.deepEqual(state.tournaments[5].reminder, { deadline: now + 3600, next: 1 });
-//   assert.match(run.calls.find(([kind]) => kind === 'edit')[1].content, /sending the last call now/);
-//
-//   state.tournaments = {};
-//   const bad = interaction('t-o', { tournament: 'start.gg/tournament/local', schedule: 'soon' }, undefined, undefined, { group: 'tournament', subcommand: 'add' });
-//   await handleCommand(bad);
-//   assert.deepEqual(bad.calls.map(([kind]) => kind), ['reply']);
-//   assert.match(bad.calls[0][1].content, /Couldn't read `soon` as a reminder time/);
-//   assert.deepEqual(state.tournaments, {});
-// });
 
-// opt-out off: /t-o tournament posts is off for now
-// test('/t-o tournament posts sets, shows and clears a custom reminder schedule', async () => {
-//   state.tournaments = { 5: { id: 5, name: 'Local', slug: 'tournament/local', startAt: now + 86400, tracked: { by: 'manual', at: 0, posts: { registration: true } }, reminder: { deadline: now + 3600, next: 3 } } };
-//   const run = interaction('t-o', { tournament: 'local', schedule: '2d,6h' }, undefined, undefined, { group: 'tournament', subcommand: 'posts' });
-//   await handleCommand(run);
-//   assert.deepEqual(state.tournaments[5].tracked.schedule, [48, 6]);
-//   // the new schedule starts from its next one still to come
-//   assert.equal(state.tournaments[5].reminder.next, undefined);
-//   const [, reply] = run.calls.at(-1);
-//   assert.match(reply.content, /\*\*Reg reminders:\*\* on \(default is off\) · reminders 2d, 6h/);
-//   assert.match(reply.content, /Reg reminders go out 2 days and 6 hours before registration ends/);
-//
-//   // with nothing to change it says what's on, schedule included
-//   const status = interaction('t-o', { tournament: 'local' }, undefined, undefined, { group: 'tournament', subcommand: 'posts' });
-//   await handleCommand(status);
-//   assert.match(status.calls.at(-1)[1].content, /\*\*Reg reminders:\*\* on \(default is off\) · reminders 2d, 6h/);
-//
-//   const reset = interaction('t-o', { tournament: 'local', schedule: 'default' }, undefined, undefined, { group: 'tournament', subcommand: 'posts' });
-//   await handleCommand(reset);
-//   assert.equal(state.tournaments[5].tracked.schedule, undefined);
-//   assert.match(reset.calls.at(-1)[1].content, /Reg reminders:\*\* on \(default is off\)\n/);
-//   assert.match(reset.calls.at(-1)[1].content, /usual 7 days, 3 days, 1 day and 6 hours/);
-//
-//   const bad = interaction('t-o', { tournament: 'local', schedule: '100d' }, undefined, undefined, { group: 'tournament', subcommand: 'posts' });
-//   await handleCommand(bad);
-//   assert.deepEqual(bad.calls.map(([kind]) => kind), ['reply']);
-//   assert.match(bad.calls[0][1].content, /Reminders run 1 hour to 30 days out/);
-//   assert.deepEqual(state.tournaments[5].tracked.schedule, undefined);
-// });
 
 test('reminder schedules read hours and days, most first, and reject nonsense', async () => {
   const { parseSchedule } = await import('../src/commands/tournaments.js');

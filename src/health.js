@@ -1,5 +1,6 @@
 import http from 'node:http';
 import { handleMaster } from './master.js';
+import { state } from './store.js';
 
 // railway hits this before switching traffic to a new deploy, so it only answers
 // 200 once the bot is logged in and tracking. anything else is still starting or stopping
@@ -25,9 +26,11 @@ export function startHealth(port = healthPort()) {
     // public on railway, so anyone could send one
     const path = (req.url ?? '').split('?')[0];
     if (req.method === 'GET' && path === '/health') {
-      const code = ready ? 200 : 503;
+      // killed still answers 200: the process is up and /master has to stay reachable to bring it back
+      const killed = Boolean(state.emergency?.killed);
+      const code = killed || ready ? 200 : 503;
       res.writeHead(code, { 'content-type': 'application/json' });
-      res.end(JSON.stringify({ status: ready ? 'ok' : 'starting' }));
+      res.end(JSON.stringify({ status: killed ? 'killed' : ready ? 'ok' : 'starting' }));
       return;
     }
     if (await handleMaster(req, res).catch(() => false)) return;

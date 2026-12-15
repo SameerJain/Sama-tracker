@@ -58,7 +58,7 @@ export const chanceOf = (mean, variance) => sigmoid(mean / Math.sqrt(1 + (Math.P
 
 // the game they've both played the most singles sets in. DQs don't count, or a game someone only got
 // DQ'd out of could win and leave nothing to predict with
-export function sharedGame(a, b, historyA, historyB) {
+function sharedGame(a, b, historyA, historyB) {
   const count = (history, player) => {
     const games = new Map();
     for (const { set } of singles(history, player)) {

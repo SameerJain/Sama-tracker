@@ -15,7 +15,7 @@ const { commands } = await import('../src/commands/definitions.js');
 const { help } = await import('../src/embeds/system.js');
 const { handleCommand, anywhereCommands } = await import('../src/commands/index.js');
 const tracker = await import('../src/tracker.js');
-const { PermissionFlagsBits } = await import('discord.js');
+const { Collection, PermissionFlagsBits } = await import('discord.js');
 after(() => rmSync(directory, { recursive: true, force: true }));
 
 const THREADS = ['CreatePublicThreads', 'SendMessagesInThreads'];
@@ -129,12 +129,11 @@ test('keys nothing reads anymore come out of old files, root and servers alike',
   assert.equal(cleaned.guilds.old.messages?.commandChannels, undefined);
 });
 
-test('only /go-bills is registered globally, for DMs and group chats', () => {
+test('only team cheers are registered globally, for DMs and group chats', () => {
   assert.ok(commands.every((command) => command.contexts === undefined));
-  const [bills, ...rest] = anywhereCommands();
-  assert.equal(bills.name, 'go-bills');
-  assert.deepEqual(bills.contexts, [InteractionContextType.BotDM, InteractionContextType.PrivateChannel]);
-  assert.deepEqual(rest, []);
+  const teams = anywhereCommands();
+  assert.deepEqual(teams.map((team) => team.name), ['go-bills', 'go-sabres']);
+  for (const team of teams) assert.deepEqual(team.contexts, [InteractionContextType.BotDM, InteractionContextType.PrivateChannel]);
 });
 
 test('/t-o auto-posts includes the posts channel and shows in help', async () => {
@@ -324,6 +323,33 @@ test('checks skip servers the bot already left instead of fetching their channel
   assert.equal(forGuild('left-behind').channelId, 'gone-posts');
 });
 
+test('matchmaking expiry runs for a server with no post channel', async () => {
+  const now = Math.floor(Date.now() / 1000);
+  const held = new Set(['melee-role']);
+  const member = {
+    roles: {
+      cache: { has: (id) => held.has(id) },
+      remove: async (role) => held.delete(role.id),
+      add: async (role) => held.add(role.id),
+    },
+  };
+  const guild = {
+    id: 'g-expiry',
+    roles: { cache: new Collection([['melee-role', { id: 'melee-role', name: 'Melee Matchmaking' }]]) },
+    members: { fetch: async ({ user: ids }) => new Map(ids.filter((id) => id === 'me-discord').map((id) => [id, member])) },
+  };
+  // no channel picked, so the posting checks skip this server: expiry runs on the guild alone
+  forGuild('g-expiry');
+  await guildLocal.run('g-expiry', async () => {
+    state.matchmaking = { melee: 'melee-role' };
+    state.matchmakingExpiry = { 'me-discord:melee': now - 10 };
+  });
+  tracker.setBotClient({ guilds: { cache: new Map([['g-expiry', guild]]) }, channels: { fetch: async () => null } });
+  await tracker.checkMatchmaking();
+  assert.equal(held.has('melee-role'), false);
+  assert.deepEqual(forGuild('g-expiry').matchmakingExpiry, {});
+});
+
 test('only the migrated server claims saved reg reminders in a multi-server build', async () => {
   process.env.GUILD_ID = 'home';
   try {
@@ -352,7 +378,7 @@ test('finding your own start.gg also goes by what another server already knows, 
   globalThis.fetch = async (_url, options) => {
     const { query } = JSON.parse(options.body);
     asked.push(query);
-    const user = (id, discord) => ({ slug: `user/${id}`, images: [], player: { gamerTag: `Player ${id}` }, authorizations: [{ externalId: discord }] });
+    const user = (id, discord) => ({ id, slug: `user/${id}`, images: [], player: { id: id * 10, gamerTag: `Player ${id}` }, authorizations: [{ externalId: discord }] });
     return { ok: true, json: async () => ({ data: { u77: user(77, 'known-discord'), u88: user(88, 'someone-else') } }) };
   };
   try {

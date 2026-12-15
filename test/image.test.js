@@ -34,3 +34,9 @@ test('everything the bot imports is in the Docker image', () => {
   }
   assert.deepEqual(outside, []);
 });
+
+// npm doesn't pass railway's SIGTERM on to what it started, so under npm start the bot never saved on a redeploy
+test('the image starts node itself, so a stop signal reaches the bot', () => {
+  const cmd = readFileSync(path.join(root, 'Dockerfile'), 'utf8').match(/^CMD (.+)$/m)[1];
+  assert.deepEqual(JSON.parse(cmd), ['node', 'src/index.js']);
+});

@@ -94,16 +94,6 @@ export default {
   '-# Best vs {0} {1}-{2}': '-# Mejor contra {0} {1}-{2}',
   '-# and {0} more': '-# y {0} más',
   '-# Characters were reported in {0} of {1}': '-# Se reportaron personajes en {0} de {1}',
-  '**Leave the player blank to look yourself up**': '**Deja el jugador en blanco para buscarte a ti**',
-  '**`/scout`** any opponent, with your record and odds against them': '**`/scout`** a cualquier rival, con tu récord y tus probabilidades contra él',
-  '**Player list:** you\'re in it, marked linked, so anyone can pick you in those lookups':
-    '**Lista de jugadores:** estás en ella, marcado como vinculado, así que cualquiera puede elegirte en esas búsquedas',
-  '**`/profile`** finds your start.gg from your Discord': '**`/profile`** encuentra tu start.gg desde tu Discord',
-  '**Not tracked:** nothing about you gets posted and you\'re not in `/player-track list`. That\'s what `/player-track add` is for.':
-    '**Sin seguimiento:** no se publica nada sobre ti y no apareces en `/player-track list`. Para eso está `/player-track add`.',
-  '-# Replaced your link to {0}': '-# Reemplaza tu vínculo con {0}',
-  '-# `/unlink` to undo': '-# `/unlink` para deshacerlo',
-  'Linked to {0}': 'Vinculado a {0}',
   '-# Discord connected on start.gg': '-# Discord conectado en start.gg',
   'Now tracking {0}. Their placements post here.\n-# Set results and stream alerts start off. `/player-track posts` turns them on':
     'Ahora sigo a {0}. Sus posiciones se publican aquí.\n-# Los resultados de sets y los avisos de stream empiezan apagados. `/player-track posts` los activa',
@@ -192,19 +182,16 @@ export default {
   'Biggest wins': 'Mayores victorias',
   'Toughest losses': 'Derrotas más duras',
   'Most played': 'Más enfrentados',
-  'Vs the crew': 'Contra la crew',
+  'Vs tracked players': 'Contra jugadores seguidos',
   ' of {0}': ' de {0}',
   'seed {0}': 'seed {0}',
 
   // system.js
   'Tracking {0}': 'Jugadores seguidos · {0}',
   'Nobody yet. `/player-track add` with your start.gg profile link tracks you.': 'Nadie todavía. `/player-track add` con tu enlace de perfil de start.gg te agrega.',
-  '-# Their placements get posted here, plus their sets and streams once `/player-track posts` turns them on. Anyone can track or untrack themselves, and TOs can do it for anyone. Players with no reported sets in 6 months come off the list on their own, and `/t-o cleanup` untracks anyone whose start.gg Discord isn\'t in this server. `/link` your own start.gg instead to use the lookups without being posted':
-    '-# Sus posiciones se publican aquí, y también sus sets y streams cuando `/player-track posts` los activa. Cualquiera puede agregarse o quitarse a sí mismo, y los TOs pueden hacerlo con cualquiera. Quien pase 6 meses sin sets reportados sale de la lista solo, y `/t-o cleanup` quita a quien no tenga su Discord de start.gg en este servidor. Para usar las búsquedas sin que se publique nada, vincula tu start.gg con `/link`',
   '-# {0} linked, for lookups only': '-# {0}, solo para búsquedas',
   'sets off': 'sets desactivados',
   'top 8s off': 'top 8 desactivados',
-  'reminders {0}': 'recordatorios {0}',
   'None yet. A TO can track one with `/t-o tournament add`.': 'Ninguno todavía. Un TO puede seguir uno con `/t-o tournament add`.',
   '-# Each follows /t-o auto-posts until a TO changes it with `/t-o tournament posts`. Only what is off shows here':
     '-# Cada tipo sigue /t-o auto-posts hasta que un TO lo cambia con `/t-o tournament posts`. Aquí solo se ve lo que está apagado',
@@ -241,8 +228,8 @@ export default {
   '**Last set check:** {0}': '**Última revisión de sets:** {0}',
   '**Signups and placements updated:** {0}': '**Inscripciones y posiciones actualizadas:** {0}',
   '**Tracking:** {0} · {1}': '**Siguiendo:** {0} · {1}',
-  '**Bills finals checked:** {0}': '**Finales de los Bills revisadas:** {0}',
-  '**Bills finals:** off. `/t-o auto-posts bills:True` turns them on': '**Finales de los Bills:** apagadas. `/t-o auto-posts bills:True` las enciende',
+  '**{0} finals checked:** {1}': '**Finales de los {0} revisadas:** {1}',
+  '**{0} finals:** off. `/t-o auto-posts {1}:True` turns them on': '**Finales de los {0}:** apagadas. `/t-o auto-posts {1}:True` las enciende',
   '**Slippi ranks checked:** {0} · {1} on the watchlist': '**Rangos de Slippi revisados:** {0} · {1} en la lista',
   '**Threads:** last post went in the channel ({0})': '**Hilos:** la última publicación fue al canal ({0})',
   '**Waiting on start.gg:** {0}': '**Esperando a start.gg:** {0}',
@@ -355,6 +342,7 @@ export default {
   '**Past seasons**': '**Temporadas pasadas**',
   '-# Not on the watchlist. `/slippi add` them to see rank changes here':
     '-# No está en la lista de Slippi. Agrégalo con `/slippi add` para ver aquí sus cambios de rango',
+  'Nobody on the watchlist has played a ranked set this season.': 'Nadie en la lista ha jugado un set ranked esta temporada.',
   'Slippi leaderboard · {0}': 'Clasificación de Slippi · {0}',
   'Nobody on the watchlist yet. `/slippi add` a connect code, or wait for the daily search to find tracked players\' codes on start.gg.':
     'Todavía no hay nadie en la lista de Slippi. Agrega un código de conexión con `/slippi add`, o espera a que la búsqueda diaria encuentre en start.gg los códigos de los jugadores seguidos.',
@@ -456,14 +444,14 @@ export default {
   '(not reported)': '(sin reportar)',
   'Nobody is registered for anything yet.': 'Nadie está inscrito en nada todavía.',
   '{0} isn\'t registered for anything yet.': '{0} no está inscrito en nada todavía.',
-  'No upcoming tournament has {0} or more of the crew registered yet.': 'Ningún próximo torneo tiene todavía {0} o más de la crew inscritos.',
-  '{0} has no upcoming tournament with {1} or more of the crew registered yet.': '{0} no tiene próximos torneos con {1} o más de la crew inscritos.',
+  'No upcoming tournament has {0} or more tracked players registered yet.': 'Ningún próximo torneo tiene todavía {0} o más jugadores seguidos inscritos.',
+  '{0} has no upcoming tournament with {1} or more tracked players registered yet.': '{0} no tiene próximos torneos con {1} o más jugadores seguidos inscritos.',
   'Upcoming · {0}': 'Próximos · {0}',
   ' · next 10 of {0}': ' · próximos 10 de {0}',
   '{0} · {1}{2}': '{0} · {1}{2}',
   Upcoming: 'Próximos',
   '**Players:**': '**Jugadores:**',
-  'Nobody from the crew registered yet.': 'Nadie de la crew se ha inscrito todavía.',
+  'No tracked players have registered yet.': 'Ningún jugador seguido se ha inscrito todavía.',
   Disqualified: 'Descalificado',
   'Finished, placement pending': 'Terminó, posición pendiente',
   'Finished {0}{1}{2}': 'Terminó {0}{1}{2}',
@@ -502,9 +490,11 @@ export default {
   'reg now and you won\'t be seeded against steve': 'inscríbete ya y no te toca contra steve',
   'reg u fool': 'inscríbete ya, tonto',
 
-  // bills.js
-  'Bills final · Bills {0} – {1} {2}': 'Final de los Bills · Bills {0} – {1} {2}',
-  'Bills win': 'Ganaron los Bills',
+  // sports.js
+  '{0} final · {1} {2} – {3} {4}': 'Final de los {0} · {1} {2} – {3} {4}',
+  '**By period:** {0}': '**Por período:** {0}',
+  Shots: 'Tiros',
+  Hits: 'Golpes',
   '{0} win': 'Ganaron los {0}',
   '**{0}**{1} · <t:{2}:D>': '**{0}**{1} · <t:{2}:D>',
   '**By quarter:** {0}': '**Por cuarto:** {0}',
@@ -514,7 +504,7 @@ export default {
   'the game': 'el partido',
   '**{0}:** BUF {1} · {2}': '**{0}:** BUF {1} · {2}',
   'Now tracking {0}. Their placements, set results and stream alerts post here.': 'Ahora sigo a {0}. Sus posiciones, resultados de sets y avisos de stream se publican aquí.',
-  '-# Their placements, sets and streams get posted here, at any tournament. Tracking needs a start.gg profile link: `/player-track add` with yours, or `/link` it so commands know who you are. Anyone can track or untrack themselves, and TOs can do it for anyone. Players with no reported sets in 6 months come off the list on their own, and `/t-o cleanup` untracks anyone whose start.gg Discord isn\'t in this server. `/link` your own start.gg instead to use the lookups without being posted': '-# Sus posiciones, sets y streams se publican aquí, en cualquier torneo. Para seguirte hace falta tu enlace de perfil de start.gg: `/player-track add` con el tuyo, o `/link` para que los comandos sepan quién eres. Cualquiera puede seguirse o dejar de seguirse, y los TOs pueden hacerlo por cualquiera. Los jugadores sin sets reportados en 6 meses salen de la lista solos, y `/t-o cleanup` deja de seguir a quien no tenga su Discord de start.gg en este servidor. Usa `/link` con tu start.gg para usar las consultas sin que se publique nada sobre ti',
+  '-# Their placements, sets and streams get posted here, at any tournament. Anyone can track or untrack themselves, and TOs can do it for anyone. Players with no reported sets in 6 months come off the list on their own, and `/t-o cleanup` untracks anyone whose start.gg Discord isn\'t in this server. Connect Discord on start.gg for personal lookups without tracking': '-# Sus posiciones, sets y streams se publican aquí, en cualquier torneo. Cualquiera puede seguirse o dejar de seguirse, y los TOs pueden hacerlo por cualquiera. Los jugadores sin sets reportados en 6 meses salen de la lista solos, y `/t-o cleanup` deja de seguir a quien no tenga su Discord de start.gg en este servidor. Conecta Discord en start.gg para hacer consultas sin seguimiento',
   'tracked on its own, its name has {0}': 'seguido solo, su nombre tiene {0}',
   'tracked on its own, {0} registered': 'seguido solo, {0} inscritos',
   '-# Every set from these posts, whoever plays, along with whatever else `/t-o auto-posts` has on': '-# Cada set de estos torneos se publica, juegue quien juegue, junto con lo demás que tenga activado `/t-o auto-posts`',

@@ -6,12 +6,12 @@ import ult from './ult.js';
 import smash64 from './smash64.js';
 import brawl from './brawl.js';
 import pplus from './pplus.js';
-import bills from './bills.js';
+import { bills, sabres } from './sports.js';
 
 // release order, with project+ after the official games
-export const funCommands = Object.fromEntries([smash64, melee, brawl, sm4sh, ult, pplus, bills].map((fun) => [fun.name, fun]));
+export const funCommands = Object.fromEntries([smash64, melee, brawl, sm4sh, ult, pplus, bills, sabres].map((fun) => [fun.name, fun]));
 
-// a server picked a language, so the posts made ahead follow it. bills only translates its titles when shown
+// a server picked a language, so the posts made ahead follow it. team commands only translate their titles when shown
 export function switchFunLanguage(lang) {
   for (const fun of Object.values(funCommands)) fun.useLanguage?.(lang);
 }

@@ -15,7 +15,7 @@ delete process.env.ANTHROPIC_API_KEY;
 const { state } = await import('../src/store.js');
 const { handleButton } = await import('../src/commands/index.js');
 const { reportButton, buttonRow, findPlayer, fetchPlayer, statPlayer } = await import('../src/commands/shared.js');
-const { notify } = await import('../src/commands/settings.js');
+const { notify } = await import('../src/commands/notify.js');
 const { matchmakingRole, checkMatchmakingExpiry } = await import('../src/commands/matchmaking.js');
 const { MATCHMAKING } = await import('../src/commands/definitions.js');
 const { trackAdd, upcoming } = await import('../src/commands/players.js');
@@ -190,7 +190,7 @@ test('when the first press fails its waiters share one retry instead of each ask
   assert.match(third.calls[1][1].content, /already working/);
 });
 
-test('/get-roles registration says when it couldn\'t change the role, for you or them, and passes on anything else', async () => {
+test('/notification-settings registration says when it couldn\'t change the role, for you or them, and passes on anything else', async () => {
   const guild = server({ roles: [{ id: 'reg', name: 'Reg Reminders', mentionable: true }] });
   const self = command({ strings: { registration: 'on' }, guild, member: person('me', { add: noRoles }) });
   await notify(self.run);
@@ -205,7 +205,7 @@ test('/get-roles registration says when it couldn\'t change the role, for you or
   await assert.rejects(notify(broken.run), /Discord is out/);
 });
 
-test('/get-roles player:all with nothing changed counts who has what, and who stays out', async () => {
+test('/notification-settings player:all with nothing changed counts who has what, and who stays out', async () => {
   const none = command({ strings: { player: 'all' } });
   await notify(none.run);
   assert.match(none.text(), /Nobody is tracked yet/);
@@ -246,12 +246,13 @@ test('a Change pings button from the old longer form still works', async () => {
   state.streamPings = ['a'];
   let answer;
   await handleButton({
-    customId: 'confirm:notify_all:calls-on_streams-off_nothing-on:me', user: { id: 'me' }, guildId: null, message: null,
+    customId: 'confirm:notify_all:calls-on_streams-off_nothing-on:me', user: { id: 'me' }, guildId: null, message: null, memberPermissions: { has: () => true },
+    reply: async () => {},
     update: async (body) => { answer = body; },
   });
   assert.deepEqual(state.callPings, ['a']);
   assert.deepEqual(state.streamPings, []);
-  assert.match(answer.content, /Updated \/get-roles for 1 tracked player/);
+  assert.match(answer.content, /Updated \/notification-settings for 1 tracked player/);
 });
 
 test('a timed matchmaking role says hours and minutes', async () => {
@@ -296,7 +297,7 @@ test('/player-track add on someone already tracked says so', async () => {
   assert.match(text(), /Already tracking Crew\./);
 });
 
-test('/upcoming for someone only linked asks start.gg, leaving out what they only admin', async () => {
+test('/tracked-upcoming for someone only linked asks start.gg, leaving out what they only admin', async () => {
   state.links.me = { userId: 1, playerId: 10, tag: 'Linked', slug: 'user/linked' };
   const soon = (id, name, startAt) => ({ id, name, slug: `tournament/${id}`, startAt, endAt: startAt + 3600, images: [] });
   const list = [soon(61, 'Later', now() + 7200), soon(62, 'Sooner', now() + 3600), soon(63, 'They Admin', now() + 3600)];
@@ -313,7 +314,7 @@ test('/upcoming for someone only linked asks start.gg, leaving out what they onl
   assert.doesNotMatch(cards, /They Admin/);
 });
 
-test('/bracket lists what\'s live and what\'s about to start, with a link to each event', async () => {
+test('/bracket-path lists what\'s live and what\'s about to start, with a link to each event', async () => {
   const tracked = { by: 'manual', at: 0, posts: {} };
   state.tournaments = {
     1: { id: 1, name: 'Going', slug: 'tournament/going', startAt: now() - 600, endAt: now() + 3600, images: [], tracked, events: [{ name: 'Singles', slug: 'tournament/going/event/singles' }] },
@@ -327,12 +328,12 @@ test('/bracket lists what\'s live and what\'s about to start, with a link to eac
   assert.match(cards, /tournament\/going\/event\/singles\/brackets/);
 });
 
-test('a typed profile with nobody behind it gets the wording for whose it is', async () => {
+test('a missing profile gives a link example and a mistyped name gets a suggestion', async () => {
   startggSays(() => ({ user: null }));
   const own = command();
   own.run.deferred = true;
-  assert.equal(await findPlayer(own.run, 'user/deadbeef', true), null);
-  assert.match(own.text(), /Use your profile link/);
+  assert.equal(await findPlayer(own.run, 'user/deadbeef'), null);
+  assert.match(own.text(), /Use their profile link/);
 
   const typo = command();
   typo.run.deferred = true;
@@ -363,7 +364,6 @@ test('/h2h and /scout remember a member found through their start.gg, for next t
   state.accounts.them = 2;
   startggSays((query) => {
     if (query.includes('u1: user') || query.includes('u2: user')) return { u1: account(1, 'Me', 'me'), u2: account(2, 'Them', 'them') };
-    if (query.includes('user(slug')) return { user: account(2, 'Them', 'them') };
     return emptyHistories(query);
   });
   const h2h = command({ user: { id: 'them' }, memberOf: {} });

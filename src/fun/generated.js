@@ -6,8 +6,9 @@ import { LANGUAGES, language, languagesInUse } from '../i18n.js';
 
 // short timeout so it falls back to the line fast if claude is down
 const defaultClient = process.env.ANTHROPIC_API_KEY ? new Anthropic({ timeout: 20_000, maxRetries: 1 }) : null;
-// every fun post and spanish rewrite comes from here, so old queued posts get remade on a switch
-export const MODEL = 'claude-haiku-5-5';
+// fun posts and the /samai spanish rewrite come from here, so old queued posts get remade on a switch; the smash helper stays on haiku
+export const MODEL = 'claude-sonnet-5-5';
+export const HELPER_MODEL = 'claude-haiku-5-5';
 // new videos go up all the time, and a search's results are kept this long
 const VIDEO_REFRESH_HOURS = 24;
 // stubs come back empty, so it tries a few articles before going without

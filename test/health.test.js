@@ -11,6 +11,7 @@ process.env.STATE_DIR = directory;
 // the fun posts would call Claude on import
 delete process.env.ANTHROPIC_API_KEY;
 const { healthPort, isHealthReady, setHealthReady, startHealth, stopHealth } = await import('../src/health.js');
+const { state } = await import('../src/store.js');
 const tracker = await import('../src/tracker.js');
 after(async () => { await stopHealth(); rmSync(directory, { recursive: true, force: true }); });
 
@@ -45,6 +46,20 @@ test('the health endpoint answers 503 while starting and 200 once ready', async 
   assert.deepEqual(await get(port, '/health'), { status: 200, body: { status: 'ok' } });
   await stopHealth();
   setHealthReady(false);
+});
+
+test('a killed bot answers health killed, so the page stays up to bring it back', async () => {
+  const server = startHealth(0);
+  await new Promise((resolve) => server.on('listening', resolve));
+  const { port } = server.address();
+  const before = state.emergency;
+  try {
+    state.emergency = { killed: true, awaiting: null, at: null };
+    assert.deepEqual(await get(port, '/health'), { status: 200, body: { status: 'killed' } });
+  } finally {
+    state.emergency = before;
+    await stopHealth();
+  }
 });
 
 // a raw request, since fetch won't send a path this broken. node's URL parser throws on //[, and a throw in the

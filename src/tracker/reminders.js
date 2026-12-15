@@ -70,7 +70,7 @@ export async function postRegReminders(postChannel = currentChannel()) {
   save();
 }
 
-// 1-hour DMs for tracked tournaments with reminders on, to whoever turned them on with /get-roles, and nothing else
+// 1-hour DMs for tracked tournaments with reminders on, to whoever turned them on with /notification-settings, and nothing else
 // decides. reg DMs skip anyone registered. when registration closes within an hour of the start there's one DM,
 // the start one, since it carries the register link too. each goes once per close time and start time, so a
 // TO moving one sends it again for the new time
@@ -157,7 +157,7 @@ function dmSoon(tournament, now = secondsNow()) {
 }
 
 // the ones of these discord ids in the server right now. it's asked right before the DMs go out, since a start.gg
-// lookup can take long enough for someone to leave. leavers keep their /get-roles switches for if they rejoin.
+// lookup can take long enough for someone to leave. leavers keep their /notification-settings switches for if they rejoin.
 // throws when discord can't say, so the caller sends nothing
 async function stillInServer(guild, ids) {
   const wanted = ids.filter(mentionable);

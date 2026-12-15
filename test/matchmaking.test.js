@@ -418,6 +418,67 @@ test('expired timers take the role off, live ones stay', async () => {
   assert.equal(state.matchmakingExpiry[expiryKey('staying-discord', 'melee')], now + 3600);
 });
 
+test('a timer renewed while members fetch keeps the role and the new timer', async () => {
+  const now = Math.floor(Date.now() / 1000);
+  state.matchmaking = { melee: 'melee-role' };
+  const member = person(['melee-role']);
+  const guild = server(
+    [{ id: 'melee-role', name: 'Melee Matchmaking', mentionable: true }],
+    new Map([['me-discord', member]]),
+  );
+  const key = expiryKey('me-discord', 'melee');
+  state.matchmakingExpiry = { [key]: now - 10 };
+  const fetchMembers = guild.members.fetch;
+  guild.members.fetch = async (request) => { state.matchmakingExpiry[key] = now + 3600; return fetchMembers(request); };
+
+  const removed = await checkMatchmakingExpiry(guild, now);
+  assert.deepEqual(removed, []);
+  assert.ok(member.held.has('melee-role'));
+  assert.equal(state.matchmakingExpiry[key], now + 3600);
+});
+
+test('a timer renewed while the role comes off puts the role back', async () => {
+  const now = Math.floor(Date.now() / 1000);
+  state.matchmaking = { melee: 'melee-role' };
+  const key = expiryKey('me-discord', 'melee');
+  const member = person(['melee-role']);
+  const remove = member.roles.remove;
+  member.roles.remove = async (role) => { state.matchmakingExpiry[key] = now + 7200; return remove(role); };
+  const guild = server(
+    [{ id: 'melee-role', name: 'Melee Matchmaking', mentionable: true }],
+    new Map([['me-discord', member]]),
+  );
+  state.matchmakingExpiry = { [key]: now - 10 };
+
+  const removed = await checkMatchmakingExpiry(guild, now);
+  assert.deepEqual(removed, []);
+  assert.ok(member.held.has('melee-role'));
+  assert.equal(state.matchmakingExpiry[key], now + 7200);
+});
+
+test('a role replaced while members fetch is left for the next check', async () => {
+  const now = Math.floor(Date.now() / 1000);
+  state.matchmaking = { melee: 'melee-role' };
+  const member = person(['melee-role']);
+  const guild = server(
+    [{ id: 'melee-role', name: 'Melee Matchmaking', mentionable: true }],
+    new Map([['me-discord', member]]),
+  );
+  const key = expiryKey('me-discord', 'melee');
+  state.matchmakingExpiry = { [key]: now - 10 };
+  const fetchMembers = guild.members.fetch;
+  guild.members.fetch = async (request) => {
+    guild.roles.cache.delete('melee-role');
+    guild.roles.cache.set('melee-role-new', { id: 'melee-role-new', name: 'Melee Matchmaking', mentionable: true });
+    return fetchMembers(request);
+  };
+
+  const removed = await checkMatchmakingExpiry(guild, now);
+  assert.deepEqual(removed, []);
+  assert.ok(member.held.has('melee-role'));
+  assert.equal(state.matchmakingExpiry[key], now - 10);
+});
+
 test('someone who left or took it off by hand just clears the timer', async () => {
   const now = Math.floor(Date.now() / 1000);
   state.matchmaking = { ult: 'ult-role' };
@@ -594,6 +655,63 @@ test('a search the bot cannot post fails privately', async () => {
   assert.match(calls[0][1].content, /I couldn't post in <#quiet>\./);
   // kept, so it retries once the permission is fixed instead of silently moving
   assert.equal(state.matchmakingChannels.ult, 'quiet');
+});
+
+test('a search whose saved channel can\'t be reached posts nowhere and keeps it', async () => {
+  state.matchmaking = { melee: 'melee-role' };
+  state.matchmakingChannels = { melee: 'lfg-melee' };
+  const lfg = textChannel('lfg-melee');
+  const guild = server(
+    [{ id: 'melee-role', name: 'Melee Matchmaking', mentionable: true }],
+    new Map(),
+    new Map([['lfg-melee', lfg]]),
+  );
+  guild.channels.fetch = async () => { throw Object.assign(new Error('timed out'), { code: 'ETIMEDOUT' }); };
+  const calls = await run('matchmaking search', { guild, member: person(['melee-role']), values: { game: 'melee' }, channelId: 'here-channel' });
+
+  assert.equal(lfg.sent.length, 0);
+  assert.equal(calls.some(([, result]) => result.content === '<@&melee-role>'), false);
+  assert.equal(calls[0][1].flags, MessageFlags.Ephemeral);
+  assert.match(calls[0][1].content, /couldn't post in the saved Melee channel <#lfg-melee> just now, so nothing posted/);
+  assert.equal(state.matchmakingChannels.melee, 'lfg-melee');
+  // nothing posted, so no cooldown was burned: the next search goes through once Discord answers again
+  guild.channels.fetch = async () => lfg;
+  await run('matchmaking search', { guild, member: person(['melee-role']), values: { game: 'melee' }, channelId: 'here-channel' });
+  assert.equal(lfg.sent.length, 1);
+});
+
+test('a search channel Discord says is gone falls back here and clears itself', async () => {
+  state.matchmaking = { melee: 'melee-role' };
+  state.matchmakingChannels = { melee: 'gone' };
+  const guild = server([{ id: 'melee-role', name: 'Melee Matchmaking', mentionable: true }]);
+  guild.channels.fetch = async () => { throw Object.assign(new Error('Unknown Channel'), { code: 10003 }); };
+  const calls = await run('matchmaking search', { guild, member: person(['melee-role']), values: { game: 'melee' }, channelId: 'here-channel' });
+
+  assert.equal(calls[0][1].content, '<@&melee-role>');
+  assert.match(calls[1][1].content, /The saved Melee channel is gone, so this posted here/);
+  assert.deepEqual(state.matchmakingChannels, {});
+});
+
+test('two searches at once ping once', async () => {
+  state.matchmaking = { melee: 'melee-role' };
+  state.matchmakingChannels = { melee: 'lfg-melee' };
+  const lfg = textChannel('lfg-melee');
+  let openGate;
+  const gate = new Promise((resolve) => { openGate = resolve; });
+  const send = lfg.send;
+  lfg.send = async (payload) => { await gate; return send(payload); };
+  const guild = server(
+    [{ id: 'melee-role', name: 'Melee Matchmaking', mentionable: true }],
+    new Map(),
+    new Map([['lfg-melee', lfg]]),
+  );
+  const member = person(['melee-role']);
+  const first = run('matchmaking search', { guild, member, values: { game: 'melee' }, channelId: 'here-channel' });
+  const second = await run('matchmaking search', { guild, member, values: { game: 'melee' }, channelId: 'here-channel' });
+  assert.match(second.at(-1)[1].content, /You pinged \*\*Melee Matchmaking\*\*/);
+  openGate();
+  await first;
+  assert.equal(lfg.sent.length, 1);
 });
 
 test('a redirected search still starts its thread', async () => {

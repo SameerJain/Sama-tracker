@@ -63,9 +63,7 @@ export async function serverMembers(guild, ids) {
   return found;
 }
 
-// this discord id's /link from another server, or a tracked player there with it on their start.gg. both were
-// checked against start.gg when they were saved, so it's still them, and someone linked in one server doesn't have
-// to link again in every other. this server's own link and tracked players come first, in linkedPlayer
+// only the matching Discord connection carries over, never another server's settings
 export function linkedElsewhere(discordId) {
   for (const server of Object.values(state.guilds ?? {})) {
     const found = server.links?.[discordId] ?? Object.values(server.players ?? {}).find((player) => player.discordId === discordId);
@@ -97,28 +95,45 @@ export async function findAccount(discordId) {
     save();
   }
 
-  // every server's tracked tournaments, once each, so a server that tracks none still finds someone registered
-  // for another's. only this discord id is ever matched against them
-  const servers = [state, ...Object.values(state.guilds ?? {})];
-  const tracked = [...new Map(servers.flatMap((server) => Object.values(server.tournaments ?? {}))
-    .filter((tournament) => tournament.tracked && !tournament.resultsPosted).map((tournament) => [tournament.id, tournament])).values()];
-  // one failing lookup leaves the rest, so a bad tournament id can't break /scout
-  const participants = (await Promise.all(tracked.map((tournament) => participantsOf(tournament.id).catch(() => [])))).flat();
+  const participants = await registrations();
   rememberAccounts(participants);
   return connected(discordId, participants.filter((participant) => participant.discordId === discordId).map((participant) => participant.userId));
 }
 
-// for /scout: the tracked or linked account of whoever ran it, as long as start.gg still has their discord
-// connected to it, so disconnecting it there takes /scout away right away. one lookup at most. checking the
-// whole tracked list for someone who connected it since the daily refresh cost a request per 20 players on
-// every miss, and /link finds them right away instead
-export async function verifiedCaller(discordId) {
-  const saved = [
-    ...Object.values(state.players).filter((player) => player.discordId === discordId), state.links[discordId], linkedElsewhere(discordId),
-  ].filter(Boolean);
-  const found = await connected(discordId, saved.map((player) => player.userId));
-  if (!found) return null;
-  return state.players[found.userId] ?? saved.find((player) => String(player.userId) === found.userId);
+// a tournament tracked by more than one server only costs one lookup
+async function registrations() {
+  const servers = [state, ...Object.values(state.guilds)];
+  const ids = new Set(servers.flatMap((server) => Object.values(server.tournaments ?? {}))
+    .filter((tournament) => tournament.tracked && !tournament.resultsPosted).map((tournament) => tournament.id));
+  return (await Promise.all([...ids].map((id) => participantsOf(id).catch(() => [])))).flat();
+}
+
+// Discord can check known IDs in batches. start.gg has no reverse lookup by Discord name or ID.
+export async function serverAccounts(guild) {
+  const candidates = new Map();
+  function add(discordId, userId) {
+    if (!discordId || !userId) return;
+    if (!candidates.has(discordId)) candidates.set(discordId, new Set());
+    candidates.get(discordId).add(String(userId));
+  }
+  for (const server of [state, ...Object.values(state.guilds)]) {
+    for (const [id, userId] of Object.entries(server.accounts ?? {})) add(id, userId);
+    for (const [id, player] of Object.entries(server.links ?? {})) add(id, player.userId);
+    for (const player of Object.values(server.players ?? {})) add(player.discordId, player.userId);
+  }
+  for (const player of await registrations()) add(player.discordId, player.userId);
+  const members = await serverMembers(guild, [...candidates.keys()]);
+  for (const id of candidates.keys()) {
+    if (!members.has(id) || members.get(id).user?.bot) candidates.delete(id);
+  }
+  const ids = [...new Set([...candidates.values()].flatMap((group) => [...group]))];
+  const profiles = await startgg.getProfiles(ids);
+  return profiles.filter(([userId, profile]) => candidates.get(profile?.discordId)?.has(userId));
+}
+
+// /scout checks start.gg live, including accounts seen on registration lists
+export function verifiedCaller(discordId) {
+  return connected(discordId, savedFor(discordId));
 }
 
 // the first of these start.gg users with this discord connected, checked live
@@ -126,5 +141,5 @@ async function connected(discordId, userIds) {
   const ids = [...new Set(userIds.filter(Boolean).map(String))];
   if (!ids.length) return null;
   const match = (await startgg.getProfiles(ids)).find(([, profile]) => profile?.discordId === discordId);
-  return match ? { userId: match[0], ...match[1] } : null;
+  return match?.[1] ?? null;
 }

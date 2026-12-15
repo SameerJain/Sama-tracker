@@ -1,9 +1,10 @@
 import { ApplicationCommandOptionType as Option, ApplicationCommandType, ChannelType, PermissionFlagsBits } from 'discord.js';
 import * as startgg from '../startgg.js';
 import {
-  CHANNEL_AREAS, MAX_AUTO_TRACK_PLAYERS, MAX_STARTING_MAX, MESSAGE_TYPES, MIN_STARTING_MAX, STARTING_LISTS, STAT_REPLY_MODES, SWITCH_ABOUT, THREAD_MODES, WEEKDAYS,
+  CHANNEL_AREAS, MAX_AUTO_TRACK_PLAYERS, MAX_STARTING_MAX, MIN_STARTING_MAX, STANDINGS, STARTING_LISTS, STAT_REPLY_MODES, SWITCHES, THREAD_MODES, WEEKDAYS, activeNotifications, commandsOn, messageEnabled, messageSettings,
 } from '../message-settings.js';
 import { funCommands } from '../fun/index.js';
+import { commandsFor, language } from '../i18n.js';
 
 // /characters game choices. left out, it goes with whichever has more reported
 const PICKABLE_GAMES = [{ id: startgg.ULTIMATE, displayName: 'Ultimate' }, { id: startgg.MELEE, displayName: 'Melee' }];
@@ -14,11 +15,11 @@ function playerOption(description, name = 'player', required = true) {
 }
 
 function memberOption() {
-  return { type: Option.User, name: 'user', description: 'Server member instead of player. Use /player-track add or /link first' };
+  return { type: Option.User, name: 'user', description: 'Server member instead of player. Needs Discord connected on start.gg' };
 }
 
 function opponentMemberOption() {
-  return { type: Option.User, name: 'user', description: 'Server member instead of opponent. Use /player-track add or /link first' };
+  return { type: Option.User, name: 'user', description: 'Server member instead of opponent. Needs Discord connected on start.gg' };
 }
 
 // every stat command also takes a start.gg profile link or ID, so nobody has to be tracked or linked to look up
@@ -43,38 +44,65 @@ function scopeOption(name, description) {
   return { type: Option.String, name, description, choices: [{ name: 'Saved list only', value: 'list' }, { name: 'Everyone tracked', value: 'everyone' }] };
 }
 
-// opt-out off: a tracked tournament's own setting, for /t-o tournament posts. default drops it, so the tournament
-// follows /t-o auto-posts again
-// function overrideOption(name, description) {
-//   return { type: Option.String, name, description, choices: [...ON_OFF, { name: 'default', value: 'default' }] };
-// }
-
-// the /t-o auto-posts switches a tracked tournament can override, which makes them the default for every tournament
-// opt-out off: every tournament follows /t-o auto-posts for now, see SWITCHES in message-settings.js
-const TOURNAMENT_KINDS = [/* opt-out off: 'sets', 'streams', 'calls', 'next', 'top8', 'registration' */];
-
 // long-press a member, then Apps. these names are what the menu shows, so they can have capitals and spaces
 const MEMBER_H2H = 'H2H with me';
 const MEMBER_SCOUT = 'Scout them';
 
-// groups of commands a server can turn off with /t-o feature-select, by their top-level names, so a big server can run
-// a lean bot and a small one everything. setup, tracking, /t-o and /get-roles always stay on, since the
-// automatic posts need them. a group that's off answers privately that it's off, buttons included
+// These also register for DMs and group chats.
+const ANYWHERE = ['go-bills', 'go-sabres'];
+
+// groups of commands a server can turn off with /t-o feature-select, so a big server can run a lean bot and a small one
+// everything. a name covers the subcommands under it, so one part of /t-o can have a switch. only /help and the /t-o
+// setup commands are in no group, since a TO needs those to turn the rest back on
 const COMMAND_GROUPS = {
-  fun: { label: 'Fun commands', commands: [...Object.values(funCommands).map((fun) => fun.name).filter((name) => name !== 'go-bills'), 'view_pfp'] },
+  fun: { label: 'Fun commands', commands: [...Object.keys(funCommands).filter((name) => !ANYWHERE.includes(name)), 'view_pfp'] },
   bills: { label: 'Bills', commands: ['go-bills'] },
+  sabres: { label: 'Sabres', commands: ['go-sabres'] },
   samai: { label: 'sam.ai', commands: ['samai'] },
   ask: { label: 'Smash helper', commands: ['ask-me'] },
   data: { label: 'Data pages', commands: ['data'] },
-  socials: { label: 'Socials', commands: ['socials'] },
-  matchmaking: { label: 'Matchmaking', commands: ['matchmaking'] },
+  socials: { label: 'Socials', commands: ['socials', 't-o socials'] },
+  matchmaking: { label: 'Matchmaking', commands: ['matchmaking', 't-o role set-matchmaking'] },
   slippi: { label: 'Slippi commands', commands: ['slippi'] },
   stats: { label: 'Stat lookups', commands: ['stats', 'recent', 'run', 'progress', 'h2h', 'predict', 'scout', 'doubles', 'characters', 'profile', MEMBER_H2H, MEMBER_SCOUT] },
-  tournaments: { label: 'Tournament lookups', commands: ['upcoming', 'bracket', 'stream_link', 'who-registered', 'registration-warn'] },
+  tournaments: { label: 'Tournament lookups', commands: ['tracked-upcoming', 'bracket-path', 'stream_link', 'who-registered', 'registration-warn'] },
+  tracking: { label: 'Player tracking', commands: ['player-track', 't-o cleanup'] },
+  saved_list: { label: 'Saved list', commands: ['t-o saved-list'] },
+  tournament_tracking: { label: 'Tournament tracking', commands: ['t-o tournament'] },
+  pings: { label: 'Pings', commands: ['notification-settings'] },
+  status: { label: 'Bot status', commands: ['sama-status'] },
 };
 
-// the group a command is in, by its top-level name like interaction.commandName, or null for one that's always on
-const groupOf = (name) => Object.keys(COMMAND_GROUPS).find((group) => COMMAND_GROUPS[group].commands.includes(name)) ?? null;
+// the group a command is in, by its full name like "t-o tournament add", or null for one that's always on
+const groupOf = (name) => Object.keys(COMMAND_GROUPS)
+  .find((group) => COMMAND_GROUPS[group].commands.some((command) => `${name} `.startsWith(`${command} `))) ?? null;
+
+// The on/off switches stay available to TOs even when their dependent options are hidden.
+const POST_DEPENDENCIES = {
+  set_colors: ['sets'], threads: ['sets', 'calls', 'streams', 'next'],
+  starting_list: ['starting'], starting_max: ['starting'], event_length: ['events'],
+};
+
+export function notificationOption(name) {
+  const active = activeNotifications();
+  if (name === 'all') return active.length > 1;
+  if (name === 'player') return commandsOn('tracking');
+  return name === 'user' || active.includes(name);
+}
+
+// the commands this server has on, without the subcommands that are off
+const availableCommands = (list = commands, path = '') => list
+  .filter(({ name }) => commandsOn(groupOf(path + name)))
+  .filter(({ name }) => {
+    if (name === 'private') return messageSettings().statReplies === 'both';
+    if (path === 'notification-settings ') return notificationOption(name);
+    if (path === 't-o auto-posts ' && Object.hasOwn(POST_DEPENDENCIES, name)) return POST_DEPENDENCIES[name].some((post) => messageEnabled(post));
+    return true;
+  })
+  .map((item) => (item.options ? { ...item, options: availableCommands(item.options, `${path}${item.name} `) } : item));
+
+// guild registration uses the same saved switches as the handlers, in this server's language
+const registeredCommands = () => commandsFor(availableCommands(), language());
 
 // a role per game that people give themselves and anyone can ping, keyed by the game option's value.
 // role is the name it gets made with
@@ -112,13 +140,11 @@ function venueOption() {
   };
 }
 
+// Keep the three standings switches together. Adding them all to auto-posts exceeds 25 options.
+const postOptions = Object.entries(SWITCHES).map(([name, { about }]) => ({ type: Option.Boolean, name, description: about }));
 const SETTINGS_OPTIONS = [
-  ...Object.entries(MESSAGE_TYPES).map(([name, label]) => ({
-    // opt-out off: type: Option.Boolean, name, description: TOURNAMENT_KINDS.includes(name) ? `${label} on or off, the default for every tournament` : `${label} on or off`,
-    // what it posts, so each switch says how it differs from the others
-    type: Option.Boolean, name, description: SWITCH_ABOUT[name],
-  })),
-  { type: Option.Boolean, name: 'set_colors', description: 'Color set result cards green win, red loss, gold crew vs crew, blue otherwise' },
+  ...postOptions.filter(({ name }) => !Object.hasOwn(STANDINGS, name)),
+  { type: Option.Boolean, name: 'set_colors', description: 'Green for a win, red for a loss, gold when two tracked players meet, blue otherwise' },
   {
     type: Option.String, name: 'threads', description: 'Where set results, stream alerts, match calls and next opponents go: the channel or a thread',
     choices: Object.entries(THREAD_MODES).map(([value, name]) => ({ name, value })),
@@ -152,11 +178,11 @@ const SETTINGS_OPTIONS = [
 
 // kept separate from /t-o auto-posts so neither subcommand crosses discord's 25-option limit
 const SCHEDULE_OPTIONS = [
-  { type: Option.Integer, name: 'day', description: 'Weekly recap day', choices: WEEKDAYS.map((name, value) => ({ name, value })) },
-  { type: Option.String, name: 'time', description: 'Weekly recap time in 24-hour HH:MM, like 21:00' },
+  { type: Option.Integer, name: 'day', description: 'Weekly recap and standings day', choices: WEEKDAYS.map((name, value) => ({ name, value })) },
+  { type: Option.String, name: 'time', description: 'Weekly recap and standings time in 24-hour HH:MM, like 21:00' },
   { type: Option.Integer, name: 'upcoming_day', description: 'Upcoming this week day', choices: WEEKDAYS.map((name, value) => ({ name, value })) },
   { type: Option.String, name: 'upcoming_time', description: 'Upcoming this week time in 24-hour HH:MM, like 12:00' },
-  { type: Option.String, name: 'timezone', description: 'Timezone for the weekly recap and upcoming posts, like America/New_York', autocomplete: true },
+  { type: Option.String, name: 'timezone', description: 'Timezone for the weekly recap, standings and upcoming posts, like America/New_York', autocomplete: true },
 ];
 
 const commands = [
@@ -175,7 +201,7 @@ const commands = [
         name: 'add',
         description: 'Post your start.gg placements, sets and streams here. TOs can add anyone',
         options: [
-          { type: Option.String, name: 'profile', description: 'start.gg profile link or ID, required to track. Leave out to find yours. Someone else needs a TO' },
+          { type: Option.String, name: 'profile', description: 'start.gg profile link or ID. Leave blank to find yours. Only TOs can track someone else' },
           { type: Option.User, name: 'user', description: 'Server member, found by the Discord on their start.gg. Someone else needs a TO' },
         ],
       },
@@ -186,18 +212,6 @@ const commands = [
         options: [playerOption('Tracked player, leave out for yourself. Someone else needs a TO', 'player', false)],
       },
       { type: Option.Subcommand, name: 'list', description: 'List tracked players and tournaments' },
-      // opt-out off: /player-track posts, a player's set results and stream alerts on or off. every tracked player's post for
-      // now, see resultsOn in tracker/shared.js
-      // {
-      //   type: Option.Subcommand,
-      //   name: 'posts',
-      //   description: 'Your set results and stream alerts on or off, or anyone\'s if you\'re a TO. Leave both out to see',
-      //   options: [
-      //     playerOption('Tracked player or all, leave out for yourself. Changing someone else\'s needs a TO', 'player', false),
-      //     switchOption('sets', 'Their finished sets. Asks first unless already off for everyone'),
-      //     switchOption('stream', 'Their sets on stream or up next in the stream queue'),
-      //   ],
-      // },
     ],
   },
   {
@@ -258,8 +272,6 @@ const commands = [
             description: 'Track a tournament: sets, streams, calls, next opponents, top 8s and reminders, per /t-o auto-posts',
             options: [
               { type: Option.String, name: 'tournament', description: UPCOMING_TOURNAMENT, required: true, autocomplete: true },
-              // opt-out off: switchOption('registration', 'Reg reminders and 1-hour DMs. Leave out to follow /t-o auto-posts'),
-              // opt-out off: { type: Option.String, name: 'schedule', description: 'Custom reminder times, like 7d,3d,1d,6h. Leave out for the usual four' },
               switchOption('add_event', 'Also make a Discord event from it. Off unless you turn it on'),
             ],
           },
@@ -269,22 +281,6 @@ const commands = [
             description: 'Stop tracking a tournament. Asks first, then Undo puts it back for a minute',
             options: [{ type: Option.String, name: 'tournament', description: TRACKED_TOURNAMENT, required: true, autocomplete: true }],
           },
-          // opt-out off: /t-o tournament posts, one tracked tournament's own settings
-          // {
-          //   type: Option.Subcommand,
-          //   name: 'posts',
-          //   description: 'What one tracked tournament posts. default follows /t-o auto-posts. Leave all out to see',
-          //   options: [
-          //     { type: Option.String, name: 'tournament', description: TRACKED_TOURNAMENT, required: true, autocomplete: true },
-          //     overrideOption('sets', 'Every finished set'),
-          //     overrideOption('streams', 'Every set on stream or up next in the stream queue'),
-          //     overrideOption('calls', 'Every set the TO calls on start.gg'),
-          //     overrideOption('next', 'Each next opponent once both players are known, round 1 left out'),
-          //     overrideOption('top8', 'Each event\'s top 8 once the bracket is finished'),
-          //     overrideOption('registration', 'Reg reminders, plus 1-hour DMs for people with /get-roles on'),
-          //     { type: Option.String, name: 'schedule', description: 'Custom reminder times, like 7d,3d,1d,6h. default goes back to the usual four' },
-          //   ],
-          // },
           {
             type: Option.Subcommand,
             name: 'event',
@@ -308,8 +304,14 @@ const commands = [
       },
       {
         type: Option.Subcommand,
+        name: 'standings',
+        description: 'Automatic tournament and weekly standings. Only TOs can change them',
+        options: postOptions.filter(({ name }) => Object.hasOwn(STANDINGS, name)),
+      },
+      {
+        type: Option.Subcommand,
         name: 'schedule',
-        description: 'Day, time and timezone for the weekly recap and Upcoming this week. TOs only',
+        description: 'Day, time and timezone for the weekly recap, standings and Upcoming this week. TOs only',
         options: SCHEDULE_OPTIONS,
       },
       {
@@ -334,7 +336,7 @@ const commands = [
         description: 'Send the tournament feed, updates, other posts or stat commands to separate channels. TOs only',
         options: [
           {
-            type: Option.Channel, name: 'tournaments', description: 'Tournament feed: sets, streams, calls, next opponents, starting, placements, top 8s and threads',
+            type: Option.Channel, name: 'tournaments', description: 'Tournament feed including live sets, threads, placements, saved list standings and top 8s',
             channel_types: [ChannelType.GuildText, ChannelType.GuildAnnouncement],
           },
           {
@@ -342,7 +344,7 @@ const commands = [
             channel_types: [ChannelType.GuildText, ChannelType.GuildAnnouncement],
           },
           {
-            type: Option.Channel, name: 'posts', description: 'Other automatic posts: reg reminders, Slippi ranks, weekly recap, Upcoming this week, Bills',
+            type: Option.Channel, name: 'posts', description: 'Reminders, Slippi, weekly recap and standings, upcoming tournaments, Bills and Sabres',
             channel_types: [ChannelType.GuildText, ChannelType.GuildAnnouncement],
           },
           {
@@ -407,7 +409,7 @@ const commands = [
               { type: Option.String, name: 'name', description: 'What to call the list, like Buffalo', max_length: 40 },
               scopeOption('streams', 'Stream alerts: only sets with someone on the list'),
               scopeOption('sets', 'Set results: only sets with someone on the list'),
-              scopeOption('placements', 'Crew placements: only where people on the list placed'),
+              scopeOption('placements', 'Tracked player placements for the saved list only'),
               scopeOption('recap', 'Weekly recap: only people on the list'),
               scopeOption('upcoming', 'Upcoming this week: only people on the list'),
               scopeOption('colors', 'Set result colors: green and red only go by people on the list'),
@@ -418,21 +420,21 @@ const commands = [
     ],
   },
   {
-    name: 'get-roles',
-    description: 'Your pings for calls, next opponents, streams, reg reminders and 1-hour DMs. TOs can set anyone\'s',
+    name: 'notification-settings',
+    description: 'Choose which notifications you get in this server. TOs can manage them for others',
     options: [
       { type: Option.User, name: 'user', description: 'Server member. Leave out for yourself. Someone else needs a TO' },
       playerOption('Tracked player or all, leave out for yourself. Someone else needs a TO', 'player', false),
-      switchOption('calls', 'Your match getting called. Needs you linked, or tracked with Discord on start.gg'),
-      switchOption('next', 'Your next opponent being decided. Needs you linked, or tracked with Discord on start.gg'),
-      switchOption('streams', 'When your set is on stream. Needs you linked, or tracked with Discord on start.gg'),
+      switchOption('calls', 'Your match getting called. Needs Discord connected on start.gg'),
+      switchOption('next', 'Your next opponent being decided. Needs Discord connected on start.gg'),
+      switchOption('streams', 'When your set is on stream. Needs Discord connected on start.gg'),
       switchOption('registration', 'Reg Reminders role and its pings for tracked tournaments'),
       switchOption('dm_registration', 'DM 1 hour before registration closes, with link, location and image'),
       switchOption('dm_start', 'DM 1 hour before the tournament starts, with link, location and image'),
-      switchOption('all', 'All six at once'),
+      switchOption('all', 'All notifications available in this server'),
     ],
   },
-  // not under /get-roles: these are roles people ping each other with, not posts the bot sends
+  // not under /notification-settings: these are roles people ping each other with, not posts the bot sends
   {
     name: 'matchmaking',
     description: 'Ultimate and Melee roles people give themselves to find games, and the pings that find them',
@@ -466,21 +468,15 @@ const commands = [
     ],
   },
   {
-    name: 'link',
-    description: 'Link your start.gg profile so commands know who you are. Linking alone posts nothing',
-    options: [{ type: Option.String, name: 'profile', description: 'Your start.gg profile link or ID. Leave out to find it by the Discord connected on start.gg' }],
-  },
-  { name: 'unlink', description: 'Remove your /link, with an Undo button for a minute. Doesn\'t change whether you\'re tracked' },
-  {
     name: 'profile',
-    description: 'Someone\'s start.gg profile. They need /player-track add or /link with their profile link first',
+    description: 'Someone\'s start.gg profile. Pick a member or paste a start.gg profile link or ID',
     options: [
       { type: Option.User, name: 'user', description: 'Server member, leave out for yourself' },
-      playerOption('Tracked or linked player, instead of a server member', 'player', false),
+      playerOption('Player name, start.gg profile link or ID', 'player', false),
       privateOption(),
     ],
   },
-  { name: 'upcoming', description: 'Upcoming tournaments', options: [playerOption(YOU_OR_ALL, 'player', false), memberOption()] },
+  { name: 'tracked-upcoming', description: 'Upcoming tournaments for tracked players', options: [playerOption(YOU_OR_ALL, 'player', false), memberOption(), { type: Option.String, name: 'game', description: 'Ultimate or Melee. Leave out for both', choices: [{ name: 'Ultimate', value: 'ult' }, { name: 'Melee', value: 'melee' }] }] },
   { name: 'recent', description: 'Latest reported sets', options: [playerOption(YOU_OR_ALL, 'player', false), memberOption(), privateOption()] },
   { name: 'run', description: 'Current tournament run and next opponent. Only you see it', options: [playerOption(YOU, 'player', false), memberOption()] },
   {
@@ -580,11 +576,14 @@ const commands = [
         description: 'Rank, rating, record, characters and past seasons',
         options: [{ type: Option.String, name: 'player', description: 'Player on the watchlist or any connect code. Leave out for yourself', autocomplete: true }],
       },
-      { type: Option.Subcommand, name: 'leaderboard', description: 'Everyone on the watchlist, best rank first' },
+      {
+        type: Option.Subcommand, name: 'leaderboard', description: 'Everyone on the watchlist, best rank first',
+        options: [{ type: Option.Boolean, name: 'hide_inactive', description: 'Hide players with no ranked sets this season' }],
+      },
     ],
   },
   { name: 'sama-status', description: 'Uptime, when the latest version was deployed, and the last start.gg and Slippi checks' },
-  { name: 'bracket', description: 'Bracket links for tracked tournaments, 30 min before start to 6 hours after the end' },
+  { name: 'bracket-path', description: 'Bracket links for tracked tournaments, 30 min before start to 6 hours after the end' },
   { name: 'stream_link', description: 'Stream links for tournaments that are tracked or have tracked players, live or starting soon' },
   {
     name: 'who-registered',
@@ -626,7 +625,4 @@ const commands = [
   { type: ApplicationCommandType.User, name: MEMBER_SCOUT },
 ];
 
-// the one command that works anywhere: any channel, DMs and group chats. see anywhereCommands in index.js
-const ANYWHERE = 'go-bills';
-
-export { commands, ANYWHERE, PICKABLE_GAMES, MEMBER_H2H, MEMBER_SCOUT, MATCHMAKING, ALL_GAMES, COMMAND_GROUPS, groupOf };
+export { commands, ANYWHERE, PICKABLE_GAMES, MEMBER_H2H, MEMBER_SCOUT, MATCHMAKING, ALL_GAMES, COMMAND_GROUPS, availableCommands, groupOf, registeredCommands };

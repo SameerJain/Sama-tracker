@@ -19,10 +19,10 @@ export const isMultiGuild = () => process.env.MULTI_GUILD === 'true';
 
 // what's in state, server by server:
 //
-// players are tracked players keyed by start.gg user id. links are start.gg accounts keyed by the discord id that
-// ran /link. accounts are start.gg user ids keyed by the discord id connected to them, from participant lists.
+// players are tracked players keyed by start.gg user id. links cache profiles by the Discord id connected
+// on start.gg. accounts are start.gg user ids keyed by the discord id connected to them, from participant lists.
 // posted, streamed, called and dqs are set and entrant ids already announced.
-// regPings, streamPings and callPings are discord ids with /get-roles registration, streams or calls on. regDmPings and
+// regPings, streamPings and callPings are discord ids with /notification-settings registration, streams or calls on. regDmPings and
 // startDmPings are the same for the 1-hour DMs before registration closes and before the start.
 // toRole is the TO role: { id, members, seeded }. id is the discord role, members the discord ids the bot has seen
 // with it, for /t-o role list, and seeded whether the first TO got it.
@@ -45,8 +45,8 @@ export const isMultiGuild = () => process.env.MULTI_GUILD === 'true';
 //   was reported yet, and the final goes out as a new message once every event is finished.
 //   top8Posted means its top 8 went out or was switched off, and top8Failed that it's being retried hourly for 3 days.
 //
-// socials are { name, url } in the order they were added. messages holds the /t-o auto-posts switches, recap schedule and language,
-// and weeklyRecap is the recap partway through sending, built once so a restart sends the rest. weeklyUpcoming
+// socials are { name, url } in the order they were added. messages holds the /t-o auto-posts and /t-o standings switches, recap schedule and language,
+// weeklyRecap, weeklyResults and savedWeekly keep separate progress so a restart sends only the rest. weeklyUpcoming
 // is { until }, the last Upcoming this week that went out.
 // slippi is the /slippi watchlist keyed by slippi user id, which outlasts a code change, with the ranked numbers from
 // the last check. userId is set when the code came from that start.gg player's netplay registrations, and discordId
@@ -58,7 +58,7 @@ export const isMultiGuild = () => process.env.MULTI_GUILD === 'true';
 // { id, at, channelId, messageId, pinned }. the last three are its card in the channel, pinned saying if the pin
 // worked, so it comes off once the tournament or event is over.
 // recentPicks are the start.gg user ids each discord id last picked in a player option, newest first, for autocomplete.
-// nextPings are discord ids with /get-roles next on. nextPosted are the pairings whose next opponent card went out, as
+// nextPings are discord ids with /notification-settings next on. nextPosted are the pairings whose next opponent card went out, as
 // `setId:side:side` with each side's player ids joined by + (1000 kept), so the same two in a set post once. nextPosts
 // are the cards still watched for 60 minutes: { setId, key, channelId, messageId, at, discordIds, text } (200 kept),
 // key being that pairing, discordIds who got pinged, and text the ping as it went out, so a changed pairing crosses it out.
@@ -70,7 +70,7 @@ export const isMultiGuild = () => process.env.MULTI_GUILD === 'true';
 // streamPinged is who already got pinged for a live streamed set: { setId, discordIds }.
 // regWarned are /registration-warn pings from the last day: { tournamentId, discordId, by, at }, so nobody is warned twice for
 // a tournament, and by, whoever sent it, can't send more than the daily cap.
-// billsPosted are the ESPN ids of Bills finals already posted.
+// billsPosted and sabresPosted hold processed ESPN game IDs. billsSent and sabresSent hold posted finals.
 // matchmaking is each game's matchmaking role id, keyed ult and melee, so a role renamed in server settings still
 // counts. matchmakingChannels is the channel id each game's searches post in, left out for wherever the command ran.
 // matchmakingExpiry is when timed roles from /matchmaking role duration come off, in unix seconds keyed
@@ -90,9 +90,13 @@ export const isMultiGuild = () => process.env.MULTI_GUILD === 'true';
 //
 // deploy is the railway deployment that last started: { id, at, message }, at being the first time it started and
 // message the first line of RAILWAY_GIT_COMMIT_MESSAGE when there was one, for the bot update post. no commit id.
-// funQueue are the prefetched fun and bills posts still waiting, keyed by command name, so a restart serves them
+// funQueue are the prefetched fun and team posts still waiting, keyed by command name, so a restart serves them
 // instead of throwing away paid-for Claude posts. each is saved without its image bytes, which get downloaded again.
-// billsMeta is { lastImage, kinds }, so the bills no-repeat and even photo/gif rotation survive a restart too.
+// billsMeta and sabresMeta each hold { lastImage, kinds }, so the team no-repeat and even photo/gif rotation survive a restart too.
+// newGroupsSet means newGroupsOff below already ran on this file, so it never runs twice.
+// emergency is the /master kill switch: { killed, awaiting, at }. killed stops every loop and command
+// (the page itself still answers, so it can be rolled back, deployed latest, or restarted from there).
+// awaiting is 'rollback' after a rollback until deploy latest clears it, so that button survives a restart.
 // dmsSent are the 1-hour DMs that went out, as `discordId:tournamentId:reg|start:time` (1000 kept), so someone in two
 // servers that both track a tournament gets each DM once.
 const emptyGuild = {
@@ -104,9 +108,9 @@ const emptyGuild = {
   toRole: { id: null, members: [], seeded: false },
   regRole: null,
   tournaments: {},
-  socials: [], messages: {}, weeklyRecap: null, weeklyUpcoming: null,
+  socials: [], messages: {}, weeklyRecap: null, weeklyResults: null, savedWeekly: null, weeklyUpcoming: null,
   slippi: {}, slippiSkipped: [], slippiWrapped: [],
-  threads: {}, recentPicks: {}, buttons: [], resultPosts: [], callPosts: [], streamPinged: [], regWarned: [], billsPosted: [], billsSent: [],
+  threads: {}, recentPicks: {}, buttons: [], resultPosts: [], callPosts: [], streamPinged: [], regWarned: [], billsPosted: [], billsSent: [], sabresPosted: [], sabresSent: [],
   nextPings: [], nextPosted: [], nextPosts: [],
   matchmaking: {}, matchmakingChannels: {}, matchmakingExpiry: {}, discordEvents: {},
   savedList: { name: null, userIds: [], posts: [] },
@@ -115,13 +119,14 @@ const emptyGuild = {
 };
 
 // the root also keeps a copy of every guild key so old state files and tests keep working, and live servers
-// read their guild's copy through the state proxy below. deploy is one per bot. the fun queues and the bills
+// read their guild's copy through the state proxy below. deploy is one per bot. the fun queues and the sports
 // rotation are one per bot too: posts get made ahead at startup, outside any server, so a per-server copy
 // would save them where no command reads them. dmsSent is one per bot since a DM goes to the person, not a server
-const GLOBAL_KEYS = new Set(['deploy', 'guilds', 'funQueue', 'billsMeta', 'dmsSent']);
+const GLOBAL_KEYS = new Set(['deploy', 'guilds', 'funQueue', 'billsMeta', 'sabresMeta', 'dmsSent', 'newGroupsSet', 'emergency']);
 const empty = {
   ...structuredClone(emptyGuild),
-  deploy: null, guilds: {}, funQueue: {}, billsMeta: {}, dmsSent: [],
+  deploy: null, guilds: {}, funQueue: {}, billsMeta: {}, sabresMeta: {}, dmsSent: [], newGroupsSet: true,
+  emergency: { killed: false, awaiting: null, at: null },
 };
 
 function isPlainObject(value) {
@@ -165,17 +170,31 @@ function renameSwitches(messages) {
   }
 }
 
+// tracking, pings and the rest had no switch until 2026-12-14. a server that had turned off every group there was wanted
+// only setup left, so the new ones start off there too, once, and stay how a TO sets them after that
+const FIRST_GROUPS = ['fun', 'bills', 'samai', 'ask', 'data', 'socials', 'matchmaking', 'slippi', 'stats', 'tournaments'];
+const NEW_GROUPS = ['sabres', 'tracking', 'saved_list', 'tournament_tracking', 'pings', 'status'];
+function newGroupsOff(messages) {
+  const off = messages.commandsOff;
+  if (Array.isArray(off) && FIRST_GROUPS.every((group) => off.includes(group))) messages.commandsOff = [...new Set([...off, ...NEW_GROUPS])];
+}
+
 export function cleanState(parsed) {
   const out = withDefaults(parsed, empty);
-  for (const key of RETIRED_KEYS) delete out[key];
-  delete out.messages?.commandChannels;
-  renameSwitches(out.messages);
   for (const [id, guild] of Object.entries(out.guilds)) {
     out.guilds[id] = withDefaults(guild, emptyGuild);
     // a server saved before these were one per bot had its own copy, which nothing reads now
-    for (const key of [...GLOBAL_KEYS, ...RETIRED_KEYS]) delete out.guilds[id][key];
-    delete out.guilds[id].messages?.commandChannels;
-    renameSwitches(out.guilds[id].messages);
+    for (const key of GLOBAL_KEYS) delete out.guilds[id][key];
+  }
+  for (const server of [out, ...Object.values(out.guilds)]) {
+    if (!parsed?.newGroupsSet) newGroupsOff(server.messages);
+    for (const key of RETIRED_KEYS) delete server[key];
+    delete server.messages.commandChannels;
+    renameSwitches(server.messages);
+    // Older refreshes could leave a disconnected profile under its former Discord ID.
+    for (const [id, player] of Object.entries(server.links)) {
+      if (player?.discordId !== id) delete server.links[id];
+    }
   }
   return out;
 }
@@ -186,6 +205,14 @@ export function forGuild(id) {
   if (!id) return null;
   raw.guilds[id] ??= structuredClone(emptyGuild);
   return raw.guilds[id];
+}
+
+// run fn inside one server's context, making its entry first so reads don't fall back to the root's lists.
+// in a single-server build there is no per-server copy to switch to, so fn just runs
+export function inGuildContext(id, fn) {
+  if (!isMultiGuild() || !id) return fn();
+  forGuild(id);
+  return guildLocal.run(id, fn);
 }
 
 // what a read sees, without making an entry. writes still go through forGuild above,
@@ -228,19 +255,29 @@ export function migrateLegacyToGuild(id, channelId = null) {
 }
 
 function load() {
-  if (!fs.existsSync(FILE)) return structuredClone(empty);
-  try {
-    return cleanState(JSON.parse(fs.readFileSync(FILE, 'utf8')));
-  } catch (err) {
-    // a half-written main file shouldn't wipe the track list: fall back to the
-    // backup from the last good save, and only quit when both are unreadable
+  // a missing or wrong-shaped main file shouldn't wipe the track list either: the backup from the last
+  // good save is the only copy left. start empty only when neither file is there, and quit when files are
+  // there but neither reads as a state object, so a bad load can't save empty defaults over the backup.
+  // to reset on purpose, delete state.json and state.json.bak, then restart
+  const read = (file) => {
+    const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (!isPlainObject(parsed)) throw new Error('not a state object');
+    return cleanState(parsed);
+  };
+  if (fs.existsSync(FILE)) {
     try {
+      return read(FILE);
+    } catch (err) {
       console.error(`couldn't read ${FILE} (${err.message}), trying ${FILE}.bak`);
-      return cleanState(JSON.parse(fs.readFileSync(`${FILE}.bak`, 'utf8')));
-    } catch {
-      console.error(`couldn't read ${FILE} (${err.message}), fix or delete it`);
-      process.exit(1);
     }
+  } else if (fs.existsSync(`${FILE}.bak`)) {
+    console.error(`no state file at ${FILE}, trying ${FILE}.bak`);
+  } else return structuredClone(empty);
+  try {
+    return read(`${FILE}.bak`);
+  } catch {
+    console.error(`couldn't read ${FILE}, fix or delete it and ${FILE}.bak to start over`);
+    process.exit(1);
   }
 }
 

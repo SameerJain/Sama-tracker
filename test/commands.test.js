@@ -107,7 +107,7 @@ function respond(query, variables) {
   if (query.includes('player(id: $id)') && query.includes('user { id slug')) {
     return { player: { id: variables.id, gamerTag: 'Opponent', user: variables.id === '31' ? null : { id: 3, slug: 'user/opponent', images: [], authorizations: [] } } };
   }
-  if (query.includes('authorizations')) return each({ slug: 'user/crew', images: [], player: { gamerTag: 'Crew' }, authorizations: [{ externalId: 'crew-discord' }] });
+  if (query.includes('authorizations')) return each({ id: 1, slug: 'user/crew', images: [], player: { id: 10, gamerTag: 'Crew' }, authorizations: [{ externalId: 'crew-discord' }] });
   // the connect code on crew's netplay registrations
   if (query.includes('isEventOnline')) {
     return each({ sets: { nodes: [{ slots: [{ entrant: { participants: [{ player: { id: 10 }, connectedAccounts: { slippi: { value: 'crew#1' } } }] } }] }] } });
@@ -209,7 +209,7 @@ function interaction(commandName, { group = null, subcommand = null, values = {}
 
 // [command, options, what the answer should have in it]. players left out mean whoever ran it, which is Crew
 const runs = [
-  ['help', {}, /\/help verbose:True/], ['help', { values: { verbose: true } }, /Linking yourself/],
+  ['help', {}, /\/help verbose:True/], ['help', { values: { verbose: true } }, /notification-settings/],
   ['sama-status', {}, /Status/],
   ['t-o', { subcommand: 'auto-posts', values: { channel: { id: 'channel-9', isTextBased: () => true }, events: false, language: 'en' } }, /Automatic posts.*Automatic posts go in <#channel-9>/s],
   ['t-o', { subcommand: 'schedule', values: { day: 5, time: '20:00' } }, /Friday 20:00/],
@@ -222,14 +222,10 @@ const runs = [
   ['player-track', { subcommand: 'list' }, /Tracking 3.*Tracked tournaments · 0/],
   // press answers the Are you sure the command asked
   ['player-track', { subcommand: 'remove', values: { player: '3' }, press: 'Stop tracking' }, /Stop tracking Opponent\?.*"update",\{"content":"Stopped tracking Opponent\.".*"label":"Undo"/],
-  ['link', { values: { profile: 'start.gg/user/opponent' }, user: 'opponent-discord' }, /Linked to Opponent/],
-  // left out, it searches the accounts the bot has seen, and nobody has this discord
-  ['link', { user: 'stranger-discord' }, /Couldn't find a start\.gg with this Discord connected/],
-  ['unlink', { user: 'opponent-discord' }, /Unlinked from Opponent.*"label":"Undo"/],
   ['profile', {}, /"title":"Crew","url":"https:\/\/www\.start\.gg\/user\/crew"/],
   ['profile', { values: { player: '2' } }, /"title":"Rival","url":"https:\/\/www\.start\.gg\/user\/rival"/],
   ['profile', { values: { user: { id: 'stranger', bot: false, displayName: 'Stranger' } } }, /Couldn't find a start\.gg with Stranger's Discord connected/],
-  ['upcoming', {}, /Crew has no upcoming tournament with 3 or more/], ['upcoming', { values: { player: 'all' } }, /No upcoming tournament has 3 or more/],
+  ['tracked-upcoming', {}, /Crew has no upcoming tournament with 3 or more/], ['tracked-upcoming', { values: { player: 'all' } }, /No upcoming tournament has 3 or more/], ['tracked-upcoming', { values: { game: 'melee' } }, /Crew has no upcoming tournament with 3 or more/],
   ['recent', {}, /W · Crew 2-1 Rival/], ['recent', { values: { player: 'all' } }, /Crew 2-1 Rival/],
   ['run', {}, /Crew's run/], ['progress', {}, /Crew's progress/], ['progress', { values: { verbose: true } }, /Every 30 days, newest first/],
   // crew is on the slippi watchlist, rival and opponent aren't, so only crew shows up
@@ -298,28 +294,21 @@ const runs = [
   ['predict', { values: { opponent: 'start.gg/user/nobody', verbose: true } }, /Couldn't find a start\.gg player for `start\.gg\/user\/nobody`/],
   ['predict', { values: { user: { id: 'rival-discord', bot: false, displayName: 'Rival' } } }, /Crew \d+% · \d+% Rival/],
   ['predict', { values: { opponent: '2', user: { id: 'rival-discord', bot: false, displayName: 'Rival' } } }, /Pick either `opponent` or `user`, not both/],
-  // crew has no set results field, which counts as on
-  // opt-out off: /player-track posts
-  // ['player-track', { subcommand: 'posts', values: { player: '1' } }, /Crew: set results on, stream alerts on\.\\n-# These only cover tournaments nobody tracks\. A tracked tournament posts every set/],
-  // opt-out off: /player-track posts
-  // ['player-track', { subcommand: 'posts', values: { player: 'all', stream: 'off' } }, /Stream alerts off for everyone\./],
-  // opt-out off: /player-track posts
-  // ['player-track', { subcommand: 'posts', values: { player: 'all', sets: 'off' }, press: 'Turn off' }, /Turn set results off for all 2 tracked players\?.*"update",\{"content":"Set results off for everyone\."/],
   // everyone tracked has their discord in the fake server
   ['t-o', { subcommand: 'cleanup' }, /Everyone tracked has their start\.gg Discord in this server/],
   ['t-o', { group: 'saved-list', subcommand: 'show' }, /Saved list\*\* · 0 players.*Nobody on it yet.*No posts are narrowed to it yet/],
   ['t-o', { group: 'saved-list', subcommand: 'add', values: { player: '1' } }, /Put Crew on the list\..*Saved list\*\* · 1 player\\nCrew/],
   ['t-o', { group: 'saved-list', subcommand: 'add', values: { player: '1' } }, /Crew is already on the list\./],
-  ['t-o', { group: 'saved-list', subcommand: 'settings', values: { name: 'Buffalo', streams: 'list', recap: 'list' } }, /Saved\..*\*\*Buffalo\*\* · 1 player.*Only covers the list:\*\* Stream alerts, Weekly recap.*Every other post covers everyone tracked/],
+  ['t-o', { group: 'saved-list', subcommand: 'settings', values: { name: 'Buffalo', streams: 'list', recap: 'list' } }, /Saved\..*\*\*Buffalo\*\* · 1 player.*Only covers the list:\*\* Stream alerts, Weekly recap.*Use `\/t-o standings` for separate results/],
   ['t-o', { group: 'saved-list', subcommand: 'settings' }, /\*\*Buffalo\*\* · 1 player/],
   ['t-o', { group: 'saved-list', subcommand: 'remove', values: { player: '1' } }, /Took Crew off the list\..*Nobody on it yet.*won't go out until someone is/],
   ['t-o', { group: 'saved-list', subcommand: 'remove', values: { player: '1' } }, /Crew isn't on the list\./],
   ['t-o', { group: 'saved-list', subcommand: 'settings', values: { streams: 'everyone', recap: 'everyone' } }, /Saved\..*No posts are narrowed to it yet/],
-  ['get-roles', {}, /Your pings.*Match calls:\*\* off.*Registration DMs:\*\* off.*Start DMs:\*\* off/],
-  ['get-roles', { values: { calls: 'on' } }, /pinged when your match is called.*Match calls are off in `\/t-o auto-posts`/],
-  ['get-roles', { values: { next: 'on' } }, /pinged when your next opponent is set/],
-  ['get-roles', { values: { all: 'on' } }, /pinged when your match is called.*pinged when your next opponent is set.*pinged when your set is on stream.*Reg Reminders role and its pings.*DM 1 hour before registration closes.*DM 1 hour before the tournament starts/],
-  ['get-roles', { values: { dm_registration: 'on', dm_start: 'on' } }, /DM 1 hour before registration closes.*DM 1 hour before the tournament starts/],
+  ['notification-settings', {}, /Your pings.*Match calls:\*\* off.*Registration DMs:\*\* off.*Start DMs:\*\* off/],
+  ['notification-settings', { values: { calls: 'on' } }, /pinged when your match is called/],
+  ['notification-settings', { values: { next: 'on' } }, /pinged when your next opponent is set/],
+  ['notification-settings', { values: { all: 'on' } }, /pinged when your match is called.*pinged when your next opponent is set.*pinged when your set is on stream.*Reg Reminders role and its pings.*DM 1 hour before registration closes.*DM 1 hour before the tournament starts/],
+  ['notification-settings', { values: { dm_registration: 'on', dm_start: 'on' } }, /DM 1 hour before registration closes.*DM 1 hour before the tournament starts/],
   ['matchmaking', { subcommand: 'role', values: { game: 'melee' } }, /You have the \*\*Melee Matchmaking\*\* role now/],
   ['matchmaking', { subcommand: 'role', values: { game: 'melee', duration: 0.5 } }, /for 30 minutes.*comes off on its own/],
   ['matchmaking', { subcommand: 'search', values: { game: 'ult' } }, /You need the \*\*Ultimate Matchmaking\*\* role to ping it\. `\/matchmaking role game:Ultimate`/],
@@ -351,7 +340,7 @@ const runs = [
   ['player-track', { subcommand: 'list' }, /Tracked tournaments · 1.*Soon.*Every set from these posts, whoever plays/],
   // opt-out off: ['t-o', { group: 'tournament', subcommand: 'list' }, /Tracked tournaments · 1.*\*\*\[Soon\]\(https:\/\/www\.start\.gg\/tournament\/soon\)\*\*\\n<t:\d+:f> · <t:\d+:R> · [^"]*top 8s off · reminders 2d, 6h · next reminder <t:\d+:R>/],
   ['t-o', { group: 'tournament', subcommand: 'list' }, /Tracked tournaments · 1.*\*\*\[Soon\]\(https:\/\/www\.start\.gg\/tournament\/soon\)\*\*\\n<t:\d+:f> · <t:\d+:R> · Buffalo, NY.*Every set from these posts, whoever plays.*\*\*Not tracked\*\*.*Only tracked players' sets post from these.*\[Local\]/],
-  ['bracket', {}, /No tracked tournaments going on right now/],
+  ['bracket-path', {}, /No tracked tournaments going on right now/],
   ['t-o', { group: 'tournament', subcommand: 'remove', values: { tournament: 'soon' }, press: 'Stop tracking' }, /Stop tracking Soon\?.*"update",\{"content":"Stopped tracking Soon\."/],
   // no TO role yet, so Manage Server counts as one, and /t-o role add makes the role
   ['t-o', { group: 'role', subcommand: 'list' }, /There's no TO role yet/],
@@ -364,7 +353,7 @@ const runs = [
   ['stream_link', {}, /twitch\.tv\/localstream/],
   ['who-registered', { values: { tournament: 'start.gg/tournament/soon' } }, /Registered from this server · 1/],
   ['registration-warn', { values: { tournament: 'start.gg/tournament/soon', user: { id: 'someone', bot: false, displayName: 'Someone' } } }, /"content":"<@someone>"/],
-  ['sm4sh'], ['melee'], ['ult'], ['64'], ['brawl'], ['pplus'], ['go-bills', {}, /Wikimedia Commons|Imgflip|GIPHY/], ['view_pfp', {}, /pfp\.png/],
+  ['sm4sh'], ['melee'], ['ult'], ['64'], ['brawl'], ['pplus'], ['go-bills', {}, /Wikimedia Commons|Imgflip|GIPHY/], ['go-sabres', {}, /Wikimedia Commons|GIPHY/], ['view_pfp', {}, /pfp\.png/],
   ['samai', { values: { prompt: 'whats your main' } }, /> whats your main\\n\\nlucina, i just press A"/],
   ['samai', { values: { prompt: 'what do you think', image: { url: 'https://cdn.discordapp.com/pic.png', contentType: 'image/png' } } }, /what do you think[\s\S]*lucina[\s\S]*pic\.png/],
   ['samai', { values: { image: { url: 'https://cdn.discordapp.com/pic.png', contentType: 'image/png' } } }, /lucina[\s\S]*pic\.png/],
@@ -375,6 +364,7 @@ const runs = [
   ['samai', { values: { prompt: 'whats your main', link: true } }, /Talk to sam\.ai here: https:\/\/sam-ai-olive\.vercel\.app/],
   ['t-o', { subcommand: 'feature-select' }, /\*\*Fun commands:\*\* on · `\/64`.*Who sees stat answers/s],
   ['t-o', { subcommand: 'schedule' }, /\*\*Weekly recap\*\*.*Upcoming this week/],
+  ['t-o', { subcommand: 'standings' }, /Saved list tournament standings.*Weekly standings for tracked players.*Weekly standings for the saved list/],
   ['t-o', { subcommand: 'channels' }, /\*\*Main posts channel:\*\*.*Tournament feed/s],
 ];
 
@@ -401,6 +391,8 @@ test('every command and subcommand answers without throwing', async () => {
   for (const [name, options = {}, expected] of runs) {
     const key = [name, options.group, options.subcommand].filter(Boolean).join(' ');
     const label = `/${key}`;
+    const previous = state.messages;
+    if (name === 'notification-settings') state.messages = { ...previous, calls: true, next: true, streams: true, registration: true };
     const run = interaction(name, options);
     await runningCommand.run(run, () => handleCommand(run));
     if (options.press) {
@@ -408,8 +400,9 @@ test('every command and subcommand answers without throwing', async () => {
       const asked = run.calls.find(([kind, result]) => ['reply', 'edit'].includes(kind) && result?.components?.length)?.[1];
       const button = asked?.components?.flatMap((row) => row.toJSON().components).find((each) => each.label === options.press);
       assert.ok(button, `${label} has no ${options.press} button`);
-      await handleButton({ customId: button.custom_id, user: run.user, update: async (result) => run.calls.push(['update', result]), editReply: async () => {} });
+      await handleButton({ customId: button.custom_id, user: run.user, memberPermissions: { has: () => true }, reply: async (result) => run.calls.push(['reply', result]), update: async (result) => run.calls.push(['update', result]), editReply: async () => {} });
     }
+    if (name === 'notification-settings') state.messages = previous;
     covered.add(key);
     assert.deepEqual(run.waitedOn, [], `${label} waits on ${run.waitedOn.join(', ')} before answering, so discord can give up on it`);
     const answers = run.calls.filter(([kind]) => kind !== 'defer');
@@ -449,14 +442,6 @@ test('command replies naming a player never ping, even for a tag like @everyone'
   // const switched = toggled.calls.find(([kind]) => kind === 'reply')?.[1];
   // assert.match(switched.content, /Set results off/);
   // assert.deepEqual(switched.allowedMentions, { parse: [] });
-
-  state.players = {};
-  state.links = { 'evil-discord': { userId: 9, playerId: 90, tag: '@everyone', slug: 'user/evil' } };
-  const unlinked = interaction('unlink', { user: 'evil-discord' });
-  await runningCommand.run(unlinked, () => handleCommand(unlinked));
-  const told = unlinked.calls.find(([kind]) => kind === 'reply')?.[1];
-  assert.match(told.content, /Unlinked/);
-  assert.deepEqual(told.allowedMentions, { parse: [] });
 });
 
 // a press of a button on the message a command answered with

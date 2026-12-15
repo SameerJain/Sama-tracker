@@ -1,6 +1,6 @@
 import { ButtonBuilder, ButtonStyle, MessageFlags } from 'discord.js';
 import { guildId } from '../store.js';
-import { buttonRow, replyEphemeral, t } from './shared.js';
+import { buttonRow, replyEphemeral, t, turnedOff } from './shared.js';
 
 // a removal can be put back this long after
 const UNDO_SECONDS = 60;
@@ -8,9 +8,11 @@ const UNDO_SECONDS = 60;
 // are-you-sure for hard-to-undo, undo for removals. discord keeps
 // nothing but a button's id, so it's choice:kind:target:discordId, with discordId whoever ran the command,
 // the only one who can press it. each kind is set up with confirmable by the module whose command it is:
-//   command: the command, for telling anyone else who presses it
+//   command: the command, for telling anyone else who presses it, and for its /t-o feature-select group
 //   run(target, press): makes the change, returning { content } and undo, what was removed, when it can be put back.
 //     press is the button interaction, for anything that needs its server
+//   authorize(press): when it returns false the confirm is turned down instead of run. TO-only kinds
+//     recheck here, since the role can be taken away between the question and the press
 //   cancel(target): the reply when they press Cancel
 //   undo(record, discordId): puts record back, returning the reply
 //   tooLate(): the reply when Undo is pressed after the minute
@@ -78,12 +80,17 @@ async function handleChoice(interaction) {
 
   if (choice === 'cancel') return interaction.update({ content: spec.cancel(target), components: [], allowedMentions: { parse: [] } });
   if (choice === 'confirm') {
+    const off = turnedOff(interaction, spec.command.slice(1));
+    if (off) return replyEphemeral(interaction, off);
+    if (spec.authorize && !spec.authorize(interaction)) return replyEphemeral(interaction, t('You\'re not a TO anymore, so this change won\'t go through. Run the command again if you get it back.'));
     const key = scopedKey(interaction, interaction.customId);
     if (confirming.has(key)) return replyEphemeral(interaction, t('Already on it, one press is enough.'));
     confirming.add(key);
     try {
-      const { content, undo } = spec.run(target, interaction);
-      return await interaction.update({ content, components: undo ? undoRow(interaction, kind, target, undo) : [], allowedMentions: { parse: [] } });
+      const { content, undo, afterUpdate } = spec.run(target, interaction);
+      const result = await interaction.update({ content, components: undo ? undoRow(interaction, kind, target, undo) : [], allowedMentions: { parse: [] } });
+      await afterUpdate?.();
+      return result;
     } finally {
       confirming.delete(key);
     }
@@ -99,4 +106,4 @@ async function handleChoice(interaction) {
   return interaction.update({ content: spec.undo(kept.record, discordId), components: [], allowedMentions: { parse: [] } });
 }
 
-export { confirmable, isChoice, askFirst, undoRow, handleChoice, UNDO_SECONDS };
+export { confirmable, isChoice, askFirst, undoRow, handleChoice };

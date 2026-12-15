@@ -7,7 +7,7 @@ export function masterScript(doc, win) {
   // discord's option types the form handles
   const BOOLEAN = 5;
   const NUMBERS = [4, 10];
-  // each /get-roles list, the way its options describe it
+  // each /notification-settings list, the way its options describe it
   const PINGS = {
     calls: 'Their match gets called',
     next: 'Their next opponent is decided',
@@ -28,6 +28,13 @@ export function masterScript(doc, win) {
   let snap = null;
   let people = new Map();
   let replies = 0;
+  // the last command's answer. it goes under whatever ran it, a command's Run button or the overview section the button
+  // is in. the overview is drawn again after each command, so spot remembers which section
+  const out = $('out');
+  let spot = 0;
+  // the rollback confirm panel, kept across redraws until it's confirmed or cancelled
+  let confirmRollback = false;
+  const sections = () => [...$('view').querySelectorAll('section')];
   let typing = null;
   // the command whose page is open, or '' for the overview
   let open = '';
@@ -36,6 +43,11 @@ export function masterScript(doc, win) {
   function say(text, bad) {
     $('msg').textContent = text;
     $('msg').className = bad ? 'err' : 'ok';
+  }
+  // the top line scrolls away, so a button's answer says it too
+  function tell(text, bad) {
+    say(text, bad);
+    out.innerHTML = `<p class="${bad ? 'err' : 'mute'}">${esc(text)}</p>`;
   }
 
   async function api(path, body) {
@@ -93,11 +105,11 @@ export function masterScript(doc, win) {
     : reply.private ? '<small class="where">Only you would see this in Discord</small>' : '');
   const answer = (title, reply) => `<div class="who"><b>${esc(title)}</b>${where(reply)}</div>${message(reply)}`;
 
-  function show(title, messages, inline = false) {
+  function show(title, messages) {
     const shown = messages.length ? messages : [{ content: 'Done. The bot had nothing to say back.' }];
     const html = shown.map((reply) => `<div class="reply" data-reply="${replies++}">${answer(title, reply)}</div>`).join('');
-    $('out').innerHTML = html + $('out').innerHTML;
-    if (!inline) $('answers').scrollIntoView({ block: 'nearest' });
+    out.innerHTML = html + out.innerHTML;
+    out.scrollIntoView({ block: 'nearest' });
   }
 
   // one box for an option, the way discord shows it: a list for choices, channels, roles and true or false
@@ -146,7 +158,10 @@ export function masterScript(doc, win) {
     $('view').innerHTML = `<h2>/${esc(name)}</h2><p class="lead">${esc(command.description)}</p>`
       + (command.posts ? `<p class="posts">Posts publicly in #${esc(channelName())}.</p>` : '')
       + '<div id="opts"></div><div class="row"><button id="run" class="primary"></button></div>';
-    $('opts').innerHTML = command.options.map((option) => field(option, values[option.name])).join('') || '<p class="mute">Nothing to fill in.</p>';
+    out.innerHTML = '';
+    $('view').append(out);
+    const options = name === 'notification-settings' ? command.options.filter((option) => snap.notificationOptions.includes(option.name)) : command.options;
+    $('opts').innerHTML = options.map((option) => field(option, values[option.name])).join('') || '<p class="mute">Nothing to fill in.</p>';
     $('run').textContent = command.posts ? `Post in #${channelName()}` : `Run /${name}`;
     $('run').onclick = () => run(name, readValues());
     $('opts').oninput = (event) => { if (event.target.getAttribute('list')?.startsWith('ac-')) suggest(event.target); };
@@ -158,32 +173,37 @@ export function masterScript(doc, win) {
     return typed(open, values);
   }
 
-  async function run(name, values, inline = false) {
-    say(`Running /${name}...`);
+  // a dropdown says what happened beside itself, so it runs with the top line only
+  async function run(name, values, update = tell) {
+    update(`Running /${name}...`);
     try {
-      const out = await act('command', { name, values });
-      show(`/${name}`, out.messages, inline);
-      const posted = out.messages.find((reply) => reply.posted)?.posted;
+      const { messages } = await act('command', { name, values });
+      if (update === tell) {
+        out.innerHTML = '';
+        show(`/${name}`, messages);
+      }
+      const posted = messages.find((reply) => reply.posted)?.posted;
       say(posted ? `Posted /${name} in #${posted}.` : `Ran /${name}.`);
       await load(false);
-      return out.messages;
+      return messages;
     } catch (err) {
-      return say(err.message, true);
+      return update(err.message, true);
     }
   }
 
   async function press(button) {
     say('Pressing the button...');
     try {
-      const out = await act('button', { customId: button.dataset.press });
+      const { messages } = await act('button', { customId: button.dataset.press });
       const home = button.closest('[data-reply]');
       // more and Are you sure change their own message, anything else answers with a new one
-      const swapped = out.messages.find((reply) => reply.replaces);
+      const swapped = messages.find((reply) => reply.replaces);
       if (swapped && (swapped.content || swapped.embeds?.length)) home.innerHTML = answer(home.querySelector('b')?.textContent, swapped);
-      const rest = out.messages.filter((reply) => !reply.replaces);
+      const rest = messages.filter((reply) => !reply.replaces);
       if (rest.length) show('Button', rest);
       say('Done.');
     } catch (err) {
+      show('Button', [{ content: err.message }]);
       return say(err.message, true);
     }
     await load(false);
@@ -193,8 +213,8 @@ export function masterScript(doc, win) {
   function suggest(input) {
     win.clearTimeout(typing);
     typing = win.setTimeout(async () => {
-      const out = await act('autocomplete', { name: open, option: input.dataset.opt, value: input.value }).catch(() => ({ choices: [] }));
-      $(`ac-${input.dataset.opt}`).innerHTML = out.choices.map((choice) => `<option value="${esc(choice.value)}">${esc(choice.name)}</option>`).join('');
+      const { choices } = await act('autocomplete', { name: open, option: input.dataset.opt, value: input.value }).catch(() => ({ choices: [] }));
+      $(`ac-${input.dataset.opt}`).innerHTML = choices.map((choice) => `<option value="${esc(choice.value)}">${esc(choice.name)}</option>`).join('');
     }, 250);
   }
 
@@ -224,20 +244,41 @@ export function masterScript(doc, win) {
       + (s.multi ? `<dt>Servers</dt><dd>${serverNames}</dd>` : '')
       + `<dt>Commands</dt><dd>${s.covers.slash} slash commands, ${s.commands.length} including subcommands. Member menu shortcuts include ${esc(s.covers.menus.join(' and '))}.</dd></dl>`;
 
+    const railway = s.railwayProject ? `https://railway.com/project/${encodeURIComponent(s.railwayProject)}` : 'https://railway.com/dashboard';
+    html += '<details><summary>Developer stats</summary><dl>'
+      + `<dt>Server ID</dt><dd><code>${esc(s.current)}</code></dd>`
+      + `<dt>Bot channel ID</dt><dd><code>${esc(s.channelId ?? 'Not set')}</code></dd>`
+      + `<dt>Bot ID</dt><dd><code>${esc(s.botId ?? 'Offline')}</code></dd>`
+      + `<dt>Members</dt><dd>${esc(s.memberCount ?? 'Unknown')}</dd>`
+      + `<dt>Uptime</dt><dd>${Math.floor(s.uptime / 3600)}h ${Math.floor(s.uptime / 60) % 60}m</dd>`
+      + `<dt>Deployment</dt><dd>${link(railway, 'Open Railway')}${s.deploy ? `<small>${esc(s.deploy.message ?? s.deploy.id)}</small>` : ''}</dd></dl></details>`;
+
+    const emergency = s.emergency ?? { killed: false, awaiting: null };
+    html += section('Emergency', 'Last resort. Killing stops every automatic post and command right away, and only this page can bring the bot back. Rolling back redeploys the previous version.',
+      `<dl><dt>Status</dt><dd>${emergency.killed ? '<b>Killed.</b> Nothing runs until you restart it or deploy latest.' : emergency.awaiting === 'rollback' ? 'Rolling back. Deploy latest below brings the newest version back.' : 'Running.'}</dd></dl>`
+      + (s.railwayReady ? '' : `<p class="mute">Rollback and deploy latest need a Railway project token set as <code>RAILWAY_TOKEN</code> on the service.</p>`)
+      + (confirmRollback ? `<div class="confirm"><p>Roll back to the previous version? The bot redeploys the last deployment that can roll back. Nothing is deleted, and Deploy latest appears afterward to go back to the newest version.</p><button data-emergency="rollback-confirm" class="danger">Confirm rollback</button> <button data-emergency="rollback-cancel">Cancel</button></div>` : '')
+      + actions(`<button data-emergency="${emergency.killed ? 'restart' : 'kill'}" class="${emergency.killed ? 'primary' : 'danger'}">${emergency.killed ? 'Restart the bot' : 'Kill the bot'}</button>`,
+        '<button data-emergency="rollback-open">Roll back version</button>',
+        emergency.awaiting === 'rollback' ? '<button data-emergency="deploy" class="primary">Deploy latest</button>' : ''));
+
     // one row per feature: its commands with their /t-o feature-select switch, and its automatic posts with their
-    // /t-o auto-posts switches. a post's switch is also the default for every tracked tournament
+    // /t-o auto-posts and /t-o standings switches. a post's switch is also the default for every tracked tournament
     const features = s.features.map(({ label, group, posts = [] }) => {
       const names = group ? s.groups[group].commands : [];
       return [
         esc(label),
-        names.length ? names.map((name) => (name.includes(' ') ? esc(name) : `<code>/${esc(name)}</code>`)).join(' ') : mute('No commands'),
+        names.length ? names.map((name) => (/[A-Z]/.test(name) ? esc(name) : `<code>/${esc(name)}</code>`)).join(' ') : mute('No commands'),
         group ? toggle('group', group, s.groups[group].label, !settings.commandsOff.includes(group)) : '',
         posts.length ? posts.map((key) => `${toggle('settings', key, s.switches[key], settings[key])} ${esc(s.switches[key])}<small>${esc(s.about[key])}</small>`).join('') : mute('Nothing posted'),
       ];
     });
     const statReplyOptions = Object.entries(s.statReplyModes).map(([value, label]) => `<option value="${esc(value)}"${settings.statReplies === value ? ' selected' : ''}>${esc(label)}</option>`).join('');
-    html += section('Features', 'Commands and automatic posts have separate switches. Turning off a command hides it from Discord and /help. Your data stays saved.',
-      table(['Feature', 'Commands', 'Commands on', 'Automatic posts'], features, '')
+    html += section('Features', 'Commands and automatic posts have separate switches. Turning off a command hides it from Discord and /help right away. Your data stays saved, and you can still run it here. /help and the /t-o setup commands always stay on. Switches apply as soon as you flip them.',
+      '<h3>Server presets</h3><p class="about">Preview a starting point, then adjust any switch. Channels, players and personal notification choices stay as they are.</p>'
+      + actions('<button data-preset="little">Little server</button>', '<button data-preset="big">Big server</button>')
+      + '<div data-preset-details aria-live="polite"></div>'
+      + table(['Feature', 'Commands', 'Commands on', 'Automatic posts'], features, '')
       + `<dl><dt>Who sees stat answers</dt><dd><span class="switch"><select data-stat-replies aria-label="Who sees stat answers">${statReplyOptions}</select><small role="status"></small></span><small>/scout and /run always answer privately in every mode.</small></dd></dl>`
       + actions(fill('t-o feature-select', 'Change command groups'), fill('t-o auto-posts', 'Change posts')));
 
@@ -256,10 +297,10 @@ export function masterScript(doc, win) {
 
     html += section('Auto-post settings', 'How the automatic posts look and where they go, from /t-o auto-posts.',
       `<dl><dt>Threads</dt><dd>${esc(s.threadModes[settings.threads])}</dd>`
-      + `<dt>Set result colors</dt><dd>${toggle('settings', 'set_colors', 'Set result colors', settings.setColors)}<small>Green for a win, red for a loss, gold when two of the crew play.</small></dd>`
+      + `<dt>Set result colors</dt><dd>${toggle('settings', 'set_colors', 'Set result colors', settings.setColors)}<small>Green for a win, red for a loss, gold when two tracked players meet.</small></dd>`
       + `<dt>Tournament starting</dt><dd>${esc(s.startingLists[settings.startingList])}, skipped past ${esc(settings.startingMax)} people<small>Who the post an hour before a tracked tournament lists. At other tournaments it lists tracked players.</small></dd>`
       + `<dt>Discord events</dt><dd>${esc(settings.eventLength)} hours long when start.gg has no end time</dd>`
-      + `<dt>Weekly recap</dt><dd>${esc(DAYS[settings.recapDay])}s at ${esc(settings.recapTime)}, ${esc(settings.timezone)} time</dd>`
+      + `<dt>Weekly recap and standings</dt><dd>${esc(DAYS[settings.recapDay])}s at ${esc(settings.recapTime)}, ${esc(settings.timezone)} time</dd>`
       + `<dt>Upcoming this week</dt><dd>${esc(DAYS[settings.upcomingDay])}s at ${esc(settings.upcomingTime)}, ${esc(settings.timezone)} time</dd>`
       + `<dt>Language</dt><dd>${settings.language === 'es' ? 'Spanish' : 'English'}</dd></dl>`
       + actions(fill('t-o auto-posts', 'Change settings'), fill('t-o schedule', 'Change schedule')));
@@ -272,7 +313,11 @@ export function masterScript(doc, win) {
         profile(player), player.discordId ? person(player.discordId) : mute('Not connected'),
         command('player-track remove', 'Stop tracking', { player: player.userId }),
       ]), 'Nobody yet. Track someone to start.')
-      + actions(fill('player-track add', 'Track a player'), fill('t-o cleanup', 'Untrack people who left the server')));
+      + actions(fill('player-track add', 'Track a player'), fill('t-o cleanup', 'Untrack people who left the server'))
+      + '<details><summary>Track players in bulk</summary>'
+      + '<p class="about">Preview entrants with a start.gg profile or server members whose Discord connection the bot can verify on start.gg.</p>'
+      + actions('<input id="tournament-link" aria-label="Tournament link or slug" placeholder="start.gg/tournament/…">', '<button data-preview="tournament">Preview tournament</button>', '<button data-preview="server">Preview server members</button>')
+      + '</details>');
 
     const tracked = Object.values(s.tournaments).filter((tournament) => tournament.tracked);
     // how it got tracked: by a TO, or by an auto-track rule in /t-o auto-posts, which says which
@@ -296,7 +341,7 @@ export function masterScript(doc, win) {
       + `<dl><dt>Auto-track</dt><dd>${[
         settings.autoTrackNames.length ? `Names with ${esc(settings.autoTrackNames.join(', '))}` : '',
         settings.autoTrackPlayers ? `When ${plural(settings.autoTrackPlayers, 'tracked player')} register` : '',
-      ].filter(Boolean).join(', or ') || mute('Off')}<small>Tracks tournaments the crew enters on its own, never one with 128 or more entrants. Change it with /t-o auto-posts auto_track and auto_track_players.</small></dd></dl>`
+      ].filter(Boolean).join(', or ') || mute('Off')}<small>Automatically tracks tournaments that tracked players enter, never one with 128 or more entrants. Change it with /t-o auto-posts auto_track and auto_track_players.</small></dd></dl>`
       + actions(fill('t-o tournament add', 'Track a tournament'), fill('t-o auto-posts', 'Change auto-track'), fill('t-o tournament event', 'Only make a Discord event'), command('t-o tournament list', 'List them in full')));
 
     // the ones people miss: tracked players are in them, but only those players' sets post
@@ -309,16 +354,19 @@ export function masterScript(doc, win) {
         tournament.startAt ? esc(new Date(tournament.startAt * 1000).toLocaleString()) : mute('Not set'),
         (tournament.userIds ?? []).map((id) => s.players[id]?.tag).filter(Boolean).map(esc).join(', ') || mute('Nobody now'),
         command('t-o tournament add', 'Track it', { tournament: tournament.slug }),
-      ]), 'None. Every tournament the crew entered is tracked.'));
+      ]), 'None. All tournaments entered by tracked players are already tracked.'));
 
-    html += section('Pings', 'Who gets pinged or DMed for what. People turn these on for themselves with /get-roles, and you can change anyone\'s.',
-      table(['When', 'Who'], Object.entries(s.pings).map(([kind, ids]) => [esc(PINGS[kind]), ids.map(person).join(', ') || mute('Nobody')]), '')
-      + actions(fill('get-roles', 'Change someone\'s pings')));
+    html += section('Pings', 'Who gets pinged or DMed for what. People turn these on for themselves with /notification-settings, and you can change anyone\'s.',
+      table(['When', 'Who'], Object.entries(s.pings).filter(([kind]) => s.notificationOptions.includes(kind)).map(([kind, ids]) => [esc(PINGS[kind]), ids.map(person).join(', ') || mute('Nobody')]), '')
+      + actions(fill('notification-settings', 'Change someone\'s pings')));
 
-    html += section('TOs', 'TOs can change settings, track or untrack anyone, set anyone\'s pings and use the TO-only commands. The bot checks for this role, and until it exists, anyone with Manage Server counts as a TO.',
-      `<dl><dt>Role</dt><dd>${s.toRole.id ? `@${esc(nameOf(s.roles, s.toRole.id))}` : mute('Not made yet. Adding the first TO makes it.')}</dd>`
-      + `<dt>TOs seen so far</dt><dd>${s.toRole.members.map(person).join(', ') || mute('None yet')}</dd></dl>`
-      + actions(fill('t-o role add', 'Add a TO'), fill('t-o role remove', 'Remove a TO'), fill('t-o role set', 'Use a different role'), command('t-o role list', 'Check who has it')));
+    // its own thing, not a feature switch: the role picker and per-TO remove buttons run whatever the groups say
+    html += section('TOs', 'TOs can change settings, track or untrack anyone, set anyone\'s pings and use the TO-only commands. The bot checks for this role, and until it exists, anyone with Manage Server counts as a TO. This works even when every feature group is off.',
+      `<dl><dt>Role</dt><dd><span class="switch"><select data-to-role aria-label="TO role">${s.toRole.id ? '' : '<option value="">Not made yet</option>'}${
+        s.roles.map((role) => `<option value="${esc(role.id)}"${s.toRole.id === role.id ? ' selected' : ''}>@${esc(role.name)}</option>`).join('')}</select><small role="status"></small></span>`
+      + `<small>${s.toRole.id ? 'Changing it forgets the TOs below until they\'re seen again.' : 'Not made yet. Adding the first TO makes it, or pick a role here.'}</small></dd></dl>`
+      + table(['TO', ''], s.toRole.members.map((id) => [person(id), command('t-o role remove', 'Remove', { user: id })]), 'None yet. Add one below.')
+      + actions(fill('t-o role add', 'Add a TO'), command('t-o role list', 'Check who has it')));
 
     const list = s.savedList;
     const listed = list.userIds.map((id) => s.players[id]).filter(Boolean).sort((a, b) => a.tag.localeCompare(b.tag));
@@ -333,10 +381,10 @@ export function masterScript(doc, win) {
         esc(entry.name), esc(entry.code), esc(entry.rank ?? ''), entry.discordId ? person(entry.discordId) : '',
         command('slippi remove', 'Remove', { player: entry.uid }),
       ]), 'Nobody yet.')
-      + actions(fill('slippi add', 'Add a connect code'), command('slippi leaderboard', 'Show the leaderboard')));
+      + actions(fill('slippi add', 'Add a connect code'), command('slippi leaderboard', 'Show the leaderboard'), command('slippi leaderboard', 'Active players only', { hide_inactive: true })));
 
     const links = Object.entries(s.links);
-    html += section(`Linked accounts (${links.length})`, 'People who linked their start.gg so commands know who they are. Nothing gets posted about them unless they\'re tracked too.',
+    html += section(`Discord connections (${links.length})`, 'Profiles recognized through Discord on start.gg. Nothing gets posted about them unless they\'re tracked too.',
       table(['Discord', 'start.gg'], links.map(([id, player]) => [person(id), profile(player)]), 'Nobody yet.'));
 
     html += section('Social links', 'What /socials shows.',
@@ -366,68 +414,130 @@ export function masterScript(doc, win) {
       actions('<button data-check="tournaments">Check tournaments</button>', '<button data-check="reminders">Send due registration reminders</button>', '<button data-check="dms">Send due 1-hour DMs</button>')
       + `<p class="mute">Right now the bot has ${plural(Object.keys(s.threads).length, 'thread')} and ${plural(Object.keys(s.discordEvents).length, 'Discord event')}, and is watching ${plural(watching, 'post')} in case a TO changes something.</p>`);
     $('view').innerHTML = html;
+    sections()[spot].append(out);
+    applyStaged();
   }
 
   function openOverview() {
     open = '';
+    out.innerHTML = '';
     nav();
     overview();
   }
 
-  // Save in click order so rapid changes don't fill the owner's command queue.
-  let saving = Promise.resolve();
-  function flip(input) {
+  // a flip saves itself right away, in flip order. the staged map only holds each switch's place while its
+  // save is in flight and across redraws, so navigating mid-save never flips it back from an old snapshot
+  let staged = new Map();
+  let stagedFor = null;
+  let savingAll = false;
+  let saveQueued = false;
+  const switchOf = ({ type, key }) => type === 'settings' ? Boolean(snap.settings[key === 'set_colors' ? 'setColors' : key])
+    : type === 'list' ? snap.savedList.posts.includes(key) : !snap.settings.commandsOff.includes(key);
+  const stagedId = ({ type, key }) => `${type}:${key}`;
+  const findSwitch = (type, key) => $('view').querySelector(`[data-${type}-switch="${key}"]`);
+  const noteOf = (input, text) => { const small = input.closest('.switch')?.querySelector('small'); if (small) small.textContent = text; };
+  const scopeOf = (input, on) => { const scope = input.closest('dd')?.querySelector('[data-scope]'); if (scope) scope.textContent = on ? 'Only the saved list' : 'Everyone tracked'; };
+
+  function saveBar(note = '') {
+    $('savebar').hidden = staged.size === 0;
+    $('saveall').disabled = savingAll || staged.size === 0;
+    $('savecount').textContent = note || (savingAll ? 'Saving…' : staged.size ? 'Not saved. Press Retry save.' : '');
+  }
+
+  function stage(input) {
     const { settingsSwitch: post, groupSwitch: group, listSwitch: list } = input.dataset;
-    const on = input.checked;
-    const guildId = snap.current;
-    const status = input.closest('.switch').querySelector('small');
-    const name = group ? 't-o feature-select' : list ? 't-o saved-list settings' : 't-o auto-posts';
-    const values = group ? { group, on } : list ? { [list]: on ? 'list' : 'everyone' } : { [post]: on };
-    status.textContent = '';
-    input.disabled = true;
-    saving = saving.then(async () => {
+    const entry = { type: group ? 'group' : list ? 'list' : 'settings', key: group || list || post, on: input.checked };
+    // while a save is in flight the snapshot is stale, so a flip back to it still has to send after that save lands
+    if (!savingAll && entry.on === switchOf(entry)) staged.delete(stagedId(entry));
+    else { staged.set(stagedId(entry), entry); stagedFor = snap.current; }
+    noteOf(input, staged.has(stagedId(entry)) ? 'Saving…' : '');
+    if (entry.type === 'list') scopeOf(input, entry.on);
+    saveBar();
+    saveSoon();
+  }
+
+  // one save at a time, in flip order. flips made while one runs wait for the next pass
+  function saveSoon() {
+    if (savingAll) saveQueued = true;
+    else saveAll();
+  }
+
+  function applyStaged() {
+    for (const entry of staged.values()) {
+      const input = findSwitch(entry.type, entry.key);
+      if (!input) continue;
+      input.checked = entry.on;
+      noteOf(input, savingAll ? 'Saving…' : 'Not saved yet.');
+      if (entry.type === 'list') scopeOf(input, entry.on);
+    }
+  }
+
+  async function saveAll() {
+    if (savingAll || !staged.size) return;
+    savingAll = true;
+    saveBar();
+    const guildId = stagedFor ?? snap.current;
+    const done = [];
+    let failed = null;
+    for (const entry of [...staged.values()]) {
+      // flipped back (or again) while this batch runs: the newer flip sends its own pass instead
+      if (staged.get(stagedId(entry)) !== entry) continue;
+      if (entry.on === switchOf(entry)) { staged.delete(stagedId(entry)); continue; }
+      const standings = entry.type === 'settings' && commandOf('t-o standings').options.some((option) => option.name === entry.key);
+      const name = entry.type === 'group' ? 't-o feature-select' : entry.type === 'list' ? 't-o saved-list settings' : standings ? 't-o standings' : 't-o auto-posts';
+      const values = entry.type === 'group' ? { group: entry.key, on: entry.on } : entry.type === 'list' ? { [entry.key]: entry.on ? 'list' : 'everyone' } : { [entry.key]: entry.on };
       try {
         const { messages } = await act('command', { name, values }, guildId);
-        const saved = await api(`/api/master/snapshot?guildId=${encodeURIComponent(guildId)}`);
-        if (snap.current !== guildId) return;
-        snap = saved;
-        if (!open && input.isConnected === false) overview();
-        const checked = group ? !saved.settings.commandsOff.includes(group)
-          : list ? saved.savedList.posts.includes(list) : Boolean(saved.settings[post === 'set_colors' ? 'setColors' : post]);
-        if (checked !== on) throw new Error(messages[0].content);
-        if (list) input.closest('dd').querySelector('[data-scope]').textContent = on ? 'Only the saved list' : 'Everyone tracked';
-        // Discord can reject the command list even after the switch saves.
-        if (group && messages[1]) status.textContent = messages[1].content;
-        // the background checks skip a server whose bot channel was never picked or got deleted
-        if (post && on && !snap.channels.some((channel) => channel.id === snap.channelId)) {
-          status.textContent = 'Saved, but nothing posts until you pick a main bot channel under Channels.';
-        }
-        say(status.textContent || `Ran /${name}.`, Boolean(status.textContent));
-      } catch (err) {
-        input.checked = !on;
-        status.textContent = err.message;
-        if (snap.current === guildId) say(err.message, true);
-      } finally {
-        input.disabled = false;
+        done.push({ entry, messages });
+        staged.delete(stagedId(entry));
+      } catch (err) { failed = err; break; }
+    }
+    let refreshed = false;
+    if (snap.current === guildId) {
+      try { snap = await api(`/api/master/snapshot?guildId=${encodeURIComponent(guildId)}`); refreshed = true; } catch { /* keep the snapshot we have */ }
+    }
+    const notes = [];
+    for (const { entry, messages } of done) {
+      // without a fresh snapshot we can't tell a refusal from a save that landed, and retrying a blamed
+      // switch would flip it back. the saved changes are already off the staged list either way
+      if (!refreshed || snap.current !== guildId) break;
+      if (switchOf(entry) !== entry.on) {
+        staged.set(stagedId(entry), entry);
+        notes.push({ ...entry, text: messages[0]?.content || 'The bot turned that back off.' });
+      } else if (messages[1] && /command picker|lista de comandos/.test(messages[1].content)) notes.push({ ...entry, text: messages[1].content });
+      // the background checks skip a server whose bot channel was never picked or got deleted
+      else if (entry.type === 'settings' && entry.on && !snap.channels.some((channel) => channel.id === snap.channelId)) {
+        notes.push({ ...entry, text: 'Saved, but nothing posts until you pick a main bot channel under Channels.' });
       }
-    });
+    }
+    savingAll = false;
+    if (!open && snap.current === guildId) overview();
+    for (const note of notes) { const input = findSwitch(note.type, note.key); if (input) noteOf(input, note.text); }
+    saveBar(failed ? `Couldn't save everything. ${failed.message}` : '');
+    const saidText = failed ? `Couldn't save everything. ${failed.message}` : notes[0]?.text || (done.length ? `Saved ${plural(done.length, 'change')}.` : '');
+    if (saidText) say(saidText, Boolean(failed || notes.length));
+    // flips that came in while this ran get their own pass, unless this one broke off
+    if (saveQueued) { saveQueued = false; if (staged.size && !failed) return saveAll(); }
   }
 
   // the bot can turn a dropdown's change down, like a channel it can't post in. the dropdown then goes back to
-  // what's saved with the reason beside it, since the answer itself is far down the page
+  // what's saved with the reason beside it. one that saved can still say a permission is missing there
   async function pick(selector, name, values, saved) {
     const before = snap;
-    const messages = await run(name, values, true);
+    const messages = await run(name, values, say);
     const answered = messages && snap !== before;
-    if (snap.current !== before.current || (answered && saved())) return;
+    if (snap.current !== before.current) return;
+    const missing = messages?.flatMap(({ content }) => content.match(/^-# (Without|Sin) .+/gm) ?? []).map((line) => line.slice(3)).join(' ');
+    if (answered && saved() && !missing) return;
     // a request that failed has already said why
-    if (answered) say(messages[0].content.replace(/<#(\d+)>/g, (_, id) => `#${nameOf(snap.channels, id)}`), true);
+    if (answered) say((saved() ? missing : messages[0].content).replace(/<#(\d+)>/g, (_, id) => `#${nameOf(snap.channels, id)}`), true);
     if (open !== '') return;
     overview();
     $('view').querySelector(selector).closest('.switch').querySelector('small').textContent = $('msg').textContent;
   }
 
   const statRepliesChanged = ({ value }) => pick('[data-stat-replies]', 't-o feature-select', { stat_replies: value }, () => snap.settings.statReplies === value);
+  const toRoleChanged = ({ value }) => { if (value) pick('[data-to-role]', 't-o role set', { role: value }, () => snap.toRole.id === value); };
 
   function mainChannelChanged({ value }) {
     if (value) pick('[data-main-channel]', 't-o auto-posts', { channel: value }, () => snap.channelId === value);
@@ -444,23 +554,97 @@ export function masterScript(doc, win) {
     $('menu').setAttribute('aria-expanded', String(on));
   }
 
+  // the emergency section's buttons. rollback asks first; deploy latest only shows once a rollback is
+  // under way, and sends the newest commit, so it undoes the rollback instead of restarting the old one
+  async function emergencyOp(op) {
+    const server = snap.current;
+    if (op === 'rollback-open') { confirmRollback = true; return overview(); }
+    if (op === 'rollback-cancel') { confirmRollback = false; return overview(); }
+    confirmRollback = false;
+    say('Working...');
+    try {
+      await act('emergency', { op: op === 'rollback-confirm' ? 'rollback' : op });
+      if (snap.current !== server) return;
+      say(op === 'kill' ? 'Bot killed. Nothing runs until you restart it or deploy latest.'
+        : op === 'restart' ? 'Bot restarted.'
+        : op === 'deploy' ? 'Deploying the latest version. This page may reload while it swaps.'
+        : 'Rolling back to the previous version. Deploy latest appears below to go back to the newest.');
+    } catch (err) {
+      say(err.message, true);
+    }
+    return load(false);
+  }
+
+  function previewPreset(key) {
+    const preset = snap.presets[key];
+    const lines = [];
+    for (const [group, on] of Object.entries(preset.groups)) {
+      if (on === snap.settings.commandsOff.includes(group)) lines.push([snap.groups[group].label, on ? 'On' : 'Off']);
+    }
+    for (const [post, on] of Object.entries(preset.posts)) {
+      if (on !== snap.settings[post]) lines.push([snap.switches[post], on ? 'On' : 'Off']);
+    }
+    if (preset.statReplies !== snap.settings.statReplies) lines.push(['Stat replies', snap.statReplyModes[preset.statReplies]]);
+    if (preset.startingList !== snap.settings.startingList) lines.push(['Tournament starting list', snap.startingLists[preset.startingList]]);
+    const summary = key === 'little'
+      ? 'Follow friends through each set, see placements and get a weekly recap. Stat replies can be public or private.'
+      : 'Share registration reminders and top 8s. Keep stat replies private and turn off player tracking commands and play-by-play posts.';
+    out.innerHTML = `<p><b>${esc(preset.name)} · ${esc(serverName())}</b></p><p>${summary}</p>`
+      + (lines.length ? table(['What changes', 'New setting'], lines.map((row) => row.map(esc)), '') : '<p>Already using these settings.</p>')
+      + actions(`<button class="primary" data-apply-preset="${key}">Apply ${esc(preset.name)}</button>`, '<button data-preset="cancel">Cancel</button>');
+  }
+
   async function clicked(event) {
-    const button = event.target.closest('[data-open],[data-run],[data-fill],[data-check]');
+    const button = event.target.closest('[data-open],[data-run],[data-fill],[data-check],[data-preview],[data-track],[data-emergency],[data-preset],[data-apply-preset]');
     if (!button) return;
-    const { open: page, run: name, fill: form, check, ...values } = button.dataset;
+    const { open: page, run: name, fill: form, check, emergency, ...values } = button.dataset;
     if (button.hasAttribute('data-open') || form) {
       showMenu(false);
       win.scrollTo?.(0, 0);
       if (form) return openCommand(form, values);
       return page ? openCommand(page) : openOverview();
     }
+    const home = button.closest('section');
+    spot = sections().indexOf(home);
+    home.append(out);
+    if (emergency) return emergencyOp(emergency);
     if (name) return run(name, typed(name, values));
-    say('Checking...');
+    const { preview, track, preset, applyPreset } = button.dataset;
+    if (preset || applyPreset) {
+      $('view').querySelector('[data-preset-details]').append(out);
+      if (preset === 'cancel') { out.innerHTML = ''; return; }
+      if (savingAll || staged.size) return tell('Finish saving the switches before applying a preset.', true);
+      if (preset) return previewPreset(preset);
+    }
+    const server = snap.current;
+    tell('Checking...');
     try {
+      if (applyPreset) {
+        const { registered } = await act('apply-preset', { preset: applyPreset }, server);
+        if (snap.current !== server) return;
+        await load(false);
+        if (snap.current !== server || open) return;
+        $('view').querySelector('[data-preset-details]').append(out);
+        return tell(registered ? `Applied ${snap.presets[applyPreset].name} to ${serverName()}.` : 'Settings saved. Discord rejected the command list. Apply the preset again to retry.', !registered);
+      }
+      if (preview) {
+        const batch = await act('preview-tracking', { source: preview, tournament: $('tournament-link').value });
+        if (snap.current !== server) return;
+        const { name, total, matched, adding, tags, token } = batch;
+        tell(`${name} · ${matched} matched${total == null ? '' : ` out of ${total}`}. ${matched - adding} already tracked. ${adding} to add to ${serverName()}.`);
+        if (adding) out.innerHTML += `<p>${esc(tags.join(', '))}${adding > tags.length ? '…' : ''}</p><button data-track="${esc(token)}">Track ${plural(adding, 'player')}</button>`;
+        return;
+      }
+      if (track) {
+        const { added } = await act('track-players', { token: track });
+        if (snap.current !== server) return;
+        tell(`Added ${plural(added, 'player')} to ${serverName()}.`);
+        return load(false);
+      }
       await act('check', { name: check });
-      say(CHECKS[check]);
+      tell(CHECKS[check]);
     } catch (err) {
-      say(err.message, true);
+      tell(err.message, true);
     }
   }
 
@@ -476,6 +660,10 @@ export function masterScript(doc, win) {
       $('signin').hidden = false;
       return say(err.message, true);
     }
+    // staged switches belong to the server they were flipped in
+    if (stagedFor !== null && stagedFor !== snap.current) { staged.clear(); stagedFor = null; }
+    if (fresh) confirmRollback = false;
+    saveBar();
     $('signin').hidden = true;
     $('intro').hidden = true;
     $('server').hidden = false;
@@ -491,8 +679,6 @@ export function masterScript(doc, win) {
     ]);
     $('people').innerHTML = [...people].map(([id, tag]) => `<option value="${esc(id)}">${esc(tag)}</option>`).join('');
     if (fresh) {
-      // answers from another server would read as this one's
-      $('out').innerHTML = '';
       openOverview();
       say(`Opened ${serverName()}.`);
     } else if (open === '') {
@@ -501,6 +687,7 @@ export function masterScript(doc, win) {
   }
 
   $('load').onclick = () => load();
+  $('saveall').onclick = saveAll;
   $('menu').onclick = () => showMenu(!$('layout').classList.contains('menu-open'));
   // forgets the password in this tab, for a shared phone or computer
   $('lock').onclick = () => {
@@ -513,15 +700,17 @@ export function masterScript(doc, win) {
   $('view').onclick = clicked;
   $('view').onchange = (event) => {
     const input = event.target.closest('[role="switch"]');
-    if (input) flip(input);
+    if (input) stage(input);
     const statReplies = event.target.closest('[data-stat-replies]');
     if (statReplies) statRepliesChanged(statReplies);
     const mainChannel = event.target.closest('[data-main-channel]');
     if (mainChannel) mainChannelChanged(mainChannel);
     const areaChannel = event.target.closest('[data-area-channel]');
     if (areaChannel) areaChannelChanged(areaChannel);
+    const toRole = event.target.closest('[data-to-role]');
+    if (toRole) toRoleChanged(toRole);
   };
-  $('out').onclick = (event) => {
+  out.onclick = (event) => {
     const button = event.target.closest('[data-press]');
     if (button) press(button);
   };

@@ -3,7 +3,7 @@ import { singles, startggUrl } from '../startgg.js';
 import { characterUsage } from '../characters.js';
 import {
   colors, FOOTER, baseEmbed, split, withLines, percent, topText, step, upsetFactor, MAJOR_UPSET, count, winLoss, recordOf, gameName,
-  gameCount, closeLine, seedLine, sweepLine, streaks, section, bold, shortRecord, playerLink, setLink, vodLink, filterLine, filtersOn,
+  gameCount, closeLine, seedLine, sweepLine, streaks, section, bold, shortRecord, playerLink, setLink, vodLink, filterLine, filtersOn, winsOf,
   scoreText, sparkline, GAMES_SHOWN, LEANS_SHOWN, OPPONENTS_SHOWN, DAY, ordinal, medal, t, listOf,
 } from './shared.js';
 
@@ -206,6 +206,22 @@ function characterLine(sets) {
   return t`**Game record by character:** ${shown.join(' · ')}`;
 }
 
+export function weeklyStandings(rows, { since, until }, name) {
+  const records = rows.map(({ player, summary }) => {
+    const wins = winsOf(summary.played);
+    const best = summary.finishes.filter(({ event }) => event.numEntrants).sort(byFinish)[0];
+    return { player, wins, losses: summary.played.length - wins, best };
+  });
+  records.sort((a, b) => b.wins - a.wins || a.losses - b.losses || a.player.tag.localeCompare(b.player.tag));
+  const lines = [t`${`<t:${since}:d>`} to ${`<t:${until}:d>`}`, t('Singles sets by wins, then fewest losses. DQs excluded.'), ''];
+  for (const { player, wins, losses, best } of records) {
+    lines.push(`${playerLink(player)} · **${winLoss(wins, losses)}**${best ? ` · ${placementLine(best)}` : ''}`);
+  }
+  const card = baseEmbed(colors.results).setTitle(t`Weekly standings · ${escapeMarkdown(name)}`);
+  if (records[0].player.image) card.setThumbnail(records[0].player.image);
+  return withLines(card, lines);
+}
+
 // only notable wins show, the same major upsets as set result cards, tracked vs tracked included
 export function weeklyRecap(crew, { since, until }) {
   const lines = [t`${`<t:${since}:d>`} to ${`<t:${until}:d>`} · ${count(crew.length, 'active player')}`];
@@ -223,7 +239,7 @@ export function weeklyRecap(crew, { since, until }) {
     if (!summary.finishes.length) lines.push(t('No final placements reported for this week\'s events yet.'));
   }
   lines.push('', t('-# Singles only, and only people who played a set that wasn\'t a DQ'));
-  return withLines(baseEmbed(colors.results).setTitle(t('Weekly crew recap')), lines);
+  return withLines(baseEmbed(colors.results).setTitle(t('Weekly recap for tracked players')), lines);
 }
 
 // upcoming is [{ tournament, players }]: tournaments starting before the next one of these, soonest first,
@@ -384,7 +400,7 @@ export function lifetimeStats(player, events, sets, players, { label = t('Lifeti
   const crew = mostPlayed.filter((each) => each.crew);
   const opponentLines = (list) => list.slice(0, OPPONENTS_SHOWN).map(({ name, wins, losses }) => `${bold(name)} ${wins}-${losses}`).join('\n');
   if (mostPlayed.length) results.addFields({ name: t('Most played'), value: opponentLines(mostPlayed), inline: true });
-  if (crew.length) results.addFields({ name: t('Vs the crew'), value: opponentLines(crew), inline: true });
+  if (crew.length) results.addFields({ name: t('Vs tracked players'), value: opponentLines(crew), inline: true });
 
   return [overview, results];
 }

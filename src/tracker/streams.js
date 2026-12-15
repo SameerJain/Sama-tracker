@@ -84,7 +84,7 @@ export async function postStreamAlerts(postChannel = currentChannel(), confirmAf
       const set = still.get(id);
       // taken off stream or moved to another one. the next check looks again once it settles
       if (!set || set.stream.streamName !== stream.streamName || state.streamed.includes(id)) continue;
-      // only whoever is playing and has /get-roles streams on
+      // only whoever is playing and has /notification-settings streams on
       if (postsOn('streams', trackedFor(set))) {
         const ids = streamPingIds(set);
         try {
@@ -106,7 +106,7 @@ export async function postStreamAlerts(postChannel = currentChannel(), confirmAf
   save();
 }
 
-// everyone with /get-roles streams on who is in this set, by their /link or the tracked
+// everyone with /notification-settings streams on who is in this set, by their connected profile or the tracked
 // player with their discord on start.gg. doubles sides hold two player ids each
 function streamPingIds(set) {
   const ids = [];

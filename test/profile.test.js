@@ -26,7 +26,7 @@ const HERB = '200000000000000002';
 let users;
 let registered;
 let asked;
-const user = (slug, tag, discordId) => ({ slug, images: [{ url: `https://images.example/${tag}.png` }], player: { gamerTag: tag }, authorizations: discordId ? [{ externalId: discordId }] : [] });
+const user = (id, slug, tag, discordId) => ({ id, slug, images: [{ url: `https://images.example/${tag}.png` }], player: { id: id * 10, gamerTag: tag }, authorizations: discordId ? [{ externalId: discordId }] : [] });
 
 beforeEach(() => {
   forgetParticipants();
@@ -72,7 +72,7 @@ async function profile({ picked = null, pickedMember = picked && member('Herb'),
 
 test('a tracked player comes up by the discord on their start.gg, with their profile linked', async () => {
   state.players = { 1: { userId: 1, playerId: 10, tag: 'Herbert', slug: 'user/herb', discordId: HERB } };
-  users = { 1: user('user/herb', 'Herbert', HERB) };
+  users = { 1: user(1, 'user/herb', 'Herbert', HERB) };
   const calls = await profile({ picked: { id: HERB, bot: false } });
   assert.deepEqual(calls.map(([kind]) => kind), ['defer', 'edit']);
   assert.doesNotMatch(JSON.stringify(calls), /<@/);
@@ -86,9 +86,9 @@ test('a tracked player comes up by the discord on their start.gg, with their pro
   assert.deepEqual(asked, ['profiles']);
 });
 
-test('leaving the user out looks up whoever ran it, through /link', async () => {
+test('leaving the user out looks up whoever ran it, through the Discord connected on start.gg', async () => {
   state.links = { [ME]: { userId: 4, slug: 'user/me', tag: 'Me' } };
-  users = { 4: user('user/me', 'Me', ME) };
+  users = { 4: user(4, 'user/me', 'Me', ME) };
   const calls = await profile();
   assert.equal(calls[1][1].embeds[0].data.url, 'https://www.start.gg/user/me');
   assert.equal(calls[1][1].embeds[0].data.author.name, 'Me');
@@ -100,7 +100,7 @@ test('someone only registered for a tracked tournament gets found, then remember
     { gamerTag: 'Herbert', user: { id: 8, authorizations: [{ externalId: HERB }] } },
     { gamerTag: 'No Discord', user: { id: 9, authorizations: [] } },
   ];
-  users = { 8: user('user/herb', 'Herbert', HERB) };
+  users = { 8: user(8, 'user/herb', 'Herbert', HERB) };
   const first = await profile({ picked: { id: HERB, bot: false } });
   assert.equal(first[1][1].embeds[0].data.url, 'https://www.start.gg/user/herb');
   assert.deepEqual(state.accounts, { [HERB]: 8 });
@@ -120,13 +120,13 @@ test('someone nobody can find costs one read of the tracked tournaments in 10 mi
 
 test('a start.gg that disconnected their discord does not count, and gets forgotten', async () => {
   state.accounts = { [HERB]: 7 };
-  users = { 7: user('user/old', 'Old', null) };
+  users = { 7: user(7, 'user/old', 'Old', null) };
   const calls = await profile({ picked: { id: HERB, bot: false } });
   const [, miss] = calls[1];
   assert.match(miss.content, /^Couldn't find a start\.gg with Herb's Discord connected/);
   // says what they have to do, since start.gg has no way to search by discord
-  assert.match(miss.content, /ask them to `\/link` it/);
-  assert.match(miss.content, /\/player-track add/);
+  assert.match(miss.content, /connect Discord on start\.gg/);
+  assert.match(miss.content, /\/profile player:/);
   // by name, so they don't get pinged or even mentioned
   assert.doesNotMatch(miss.content, /<@/);
   assert.deepEqual(miss.allowedMentions, { parse: [] });
@@ -135,7 +135,7 @@ test('a start.gg that disconnected their discord does not count, and gets forgot
 
 test('not finding yourself says how to fix it', async () => {
   const calls = await profile();
-  assert.match(calls[1][1], /\/player-track add.*\/link/);
+  assert.match(calls[1][1], /Connect Discord on start\.gg.*\/profile player:/);
   // nothing saved for them and no reg reminder tournaments to look through
   assert.deepEqual(asked, []);
 });
@@ -157,7 +157,7 @@ test('picking nobody on the list says who can be picked', async () => {
   state.players = {};
   const calls = await profile({ player: 'nobody' });
   assert.deepEqual(calls.map(([kind]) => kind), ['reply']);
-  assert.match(calls[0][1].content, /Only tracked or linked players can be picked/);
+  assert.match(calls[0][1].content, /Nobody tracked or linked goes by/);
   assert.equal(calls[0][1].flags, MessageFlags.Ephemeral);
 });
 

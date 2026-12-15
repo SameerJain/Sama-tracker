@@ -51,17 +51,15 @@ export async function getPlayer(id) {
   return account(user, user.player);
 }
 
-// [userId, { slug, tag, image, discordId }] for each of them, null if they're gone from start.gg
+// keep the lookup key for callers with string IDs, and the same account as getPlayer
 export async function getProfiles(userIds) {
   const data = await lookupMany(userIds, (group) => `{
-    ${aliases(group, 'u', 'user', 'slug images(type: "profile") { url } player { gamerTag } authorizations(types: [DISCORD]) { externalId }')}
+    ${aliases(group, 'u', 'user', 'id slug images(type: "profile") { url } player { id gamerTag } authorizations(types: [DISCORD]) { externalId }')}
   }`);
 
   return userIds.map((userId) => {
     const user = data[`u${userId}`];
-    if (!user?.player) return [userId, null];
-    const { slug, tag, image, discordId } = account(user, user.player);
-    return [userId, { slug, tag, image, discordId }];
+    return [userId, user?.player ? account(user, user.player) : null];
   });
 }
 

@@ -59,6 +59,7 @@ export function postQueue(name, { make, toSaved, fromSaved, size = 3 }) {
   }
 
   function fill() {
+    if (state.emergency?.killed) return;
     while (queue.length < size) queueUp(make());
   }
 

@@ -266,12 +266,12 @@ function command(commandName, { group = null, subcommand = null, values = {}, us
 let commandsRun = 0;
 
 // pressing a button on the message something answered with
-async function press(message, label, user = 'runner', guildId = null) {
+async function press(message, label, user = 'runner', guildId = null, { to = true } = {}) {
   const button = message.components.flatMap((row) => row.toJSON().components).find((each) => each.label === label);
   assert.ok(button, `no ${label} button`);
   const calls = [];
   const click = {
-    calls, customId: button.custom_id, user: { id: user }, guildId, isButton: () => true,
+    calls, customId: button.custom_id, user: { id: user }, guildId, isButton: () => true, memberPermissions: { has: () => to },
     reply: async (result) => calls.push(['reply', result]),
     update: async (result) => calls.push(['update', result]),
     editReply: async (result) => calls.push(['edit', result]),
@@ -341,38 +341,6 @@ test('Undo comes off after a minute, and pressing it then puts nothing back', as
   assert.equal(state.players[2], undefined);
 });
 
-test('/unlink has an Undo that brings the link back, unless they linked someone else since', async () => {
-  const linked = { userId: 3, playerId: 30, tag: 'Opponent', slug: 'user/opponent', discordId: 'runner' };
-  state.players = {};
-  state.links = { runner: linked };
-  const unlink = async () => {
-    const run = command('unlink');
-    await handleCommand(run);
-    return run.calls[0][1];
-  };
-
-  let reply = await unlink();
-  assert.match(reply.content, /^Unlinked from Opponent\./);
-  assert.equal(reply.flags, MessageFlags.Ephemeral);
-  assert.deepEqual(labels(reply), ['Undo']);
-  assert.equal(state.links.runner, undefined);
-  assert.equal((await press(reply, 'Undo')).calls[0][1].content, 'Linked to Opponent again.');
-  assert.deepEqual(state.links.runner, linked);
-
-  reply = await unlink();
-  state.links.runner = { ...linked, userId: 4, tag: 'Newer' };
-  assert.equal((await press(reply, 'Undo')).calls[0][1].content, 'You\'ve linked Newer since, so that stays.');
-  assert.equal(state.links.runner.tag, 'Newer');
-
-  // nothing to undo
-  delete state.links.runner;
-  const nobody = command('unlink');
-  await handleCommand(nobody);
-  assert.equal(nobody.calls[0][1].content, 'You weren\'t linked.');
-  assert.equal(nobody.calls[0][1].components, undefined);
-});
-
-// /slippi add would start them over, without the rank the next change gets posted from or last season's numbers
 test('/slippi remove has an Undo that brings back their rank history and lets the code search find them again', async () => {
   const entry = { uid: 'fan-uid', code: 'FAN#1', name: 'FAN', rank: 'Gold 2', season: 's9', lastSeason: { name: 'Season 8', rating: 1700 }, discordId: 'runner' };
   state.slippi = { 'fan-uid': entry };
@@ -432,6 +400,18 @@ test('/t-o socials remove has an Undo that puts a link back where it was, once',
   assert.equal(state.socials.filter((each) => each.url === long).length, 1);
 });
 
+test('confirming both weekly standings switches keeps the recap and tournament standings on', async () => {
+  state.messages = { recap: true, weekly_results: true, saved_weekly: true, saved_results: true };
+  const run = command('t-o', { subcommand: 'standings', values: { weekly_results: false, saved_weekly: false } });
+  await handleCommand(run);
+  const asked = run.calls[0][1];
+  assert.match((await press(asked, 'Turn them off', 'someone-else')).calls[0][1].content, /t-o standings/);
+  assert.equal(state.messages.saved_weekly, true);
+  assert.match((await press(asked, 'Turn them off')).calls[0][1].content, /t-o standings/);
+  assert.deepEqual([state.messages.weekly_results, state.messages.saved_weekly, state.messages.recap, state.messages.saved_results], [false, false, true, true]);
+  state.messages = {};
+});
+
 test('/t-o auto-posts asks before turning off two or more kinds of post, and one at a time goes straight through', async () => {
   const settings = (values) => {
     const run = command('t-o', { subcommand: 'auto-posts', values });
@@ -456,7 +436,7 @@ test('/t-o auto-posts asks before turning off two or more kinds of post, and one
   // confirmed, the rest of the same command goes through with it
   const again = await settings({ sets: false, streams: false, calls: false, event_length: 6 });
   const done = (await press(again, 'Turn them off')).calls[0][1];
-  assert.equal(done.content, 'Turned off **Set results**, **Stream alerts**, and **Match calls**.\n-# `/t-o auto-posts` with no options shows every setting.');
+  assert.equal(done.content, 'Turned off **Set results**, **Stream alerts**, and **Match calls**.\n-# Run `/t-o auto-posts` without options to see the switches.');
   assert.deepEqual(done.components, []);
   assert.deepEqual([state.messages.sets, state.messages.streams, state.messages.calls, state.messages.eventLength], [false, false, false, 6]);
   // a second press of the same button has nothing left to do
@@ -470,26 +450,22 @@ test('/t-o auto-posts asks before turning off two or more kinds of post, and one
   state.messages = {};
 });
 
+test('a TO who loses the role between asking and pressing can\'t confirm the change', async () => {
+  state.messages = {};
+  const run = command('t-o', { subcommand: 'auto-posts', values: { sets: false, streams: false, calls: false } });
+  await handleCommand(run);
+  const asked = run.calls[0][1];
+  const refused = await press(asked, 'Turn them off', 'runner', null, { to: false });
+  assert.match(refused.calls[0][1].content, /not a TO anymore/);
+  assert.deepEqual(state.messages, {}, 'nothing changed for someone who is no longer a TO');
+  // still a TO: the same button goes through
+  const done = await press(asked, 'Turn them off');
+  assert.match(done.calls[0][1].content, /Turned off/);
+  assert.deepEqual([state.messages.sets, state.messages.streams, state.messages.calls], [false, false, false]);
+  state.messages = {};
+});
+
 test('/tournament remove asks first, Undo puts it back, and auto-track leaves a stopped one alone', async () => {
-  // opt-out off: /player-track posts player:all sets:off asked first here too, and went straight through when already off
-  // state.players = {
-  //   1: { ...crew, setResults: true },
-  //   2: { userId: 2, playerId: 20, tag: 'Rival', slug: 'user/rival', setResults: false },
-  // };
-  // const sets = command('player-track', { subcommand: 'posts', values: { player: 'all', sets: 'off', stream: 'on' } });
-  // await handleCommand(sets);
-  // const asked = sets.calls[0][1];
-  // assert.match(asked.content, /^Turn set results off for all 2 tracked players\?/);
-  // assert.deepEqual(labels(asked), ['Turn off', 'Cancel']);
-  // assert.equal(state.players[1].setResults, true);
-  // // the stream alerts asked for along with it go through on the same press
-  // assert.equal((await press(asked, 'Turn off')).calls[0][1].content, 'Set results off and stream alerts on for everyone.');
-  // assert.ok(Object.values(state.players).every((player) => player.setResults === false && player.streamAlerts === true));
-  //
-  // const already = command('player-track', { subcommand: 'posts', values: { player: 'all', sets: 'off' } });
-  // await handleCommand(already);
-  // assert.equal(already.calls[0][1].content, 'Set results off for everyone.');
-  // assert.equal(already.calls[0][1].components, undefined);
 
   // Undo puts back its switches and reminder progress
   const switches = { by: 'manual', at: now, posts: {} };
@@ -514,7 +490,7 @@ test('/tournament remove asks first, Undo puts it back, and auto-track leaves a 
   assert.equal(state.tournaments[6].autoSkip, undefined);
 });
 
-test('/get-roles player:all asks first and changes every tracked player with Discord', async () => {
+test('/notification-settings player:all asks first and changes every tracked player with Discord', async () => {
   state.players = {
     1: crew,
     2: { userId: 2, playerId: 20, tag: 'Rival', slug: 'user/rival', discordId: 'rival-discord' },
@@ -526,20 +502,33 @@ test('/get-roles player:all asks first and changes every tracked player with Dis
   state.regDmPings = [];
   state.startDmPings = [];
 
-  const run = command('get-roles', { values: { player: 'all', calls: 'on', streams: 'off' } });
+  const run = command('notification-settings', { values: { player: 'all', calls: 'on', streams: 'off' } });
   await handleCommand(run);
   const asked = run.calls[0][1];
-  assert.equal(asked.content, 'Change /get-roles for 2 tracked players? Match calls on and stream alerts off. 1 tracked player without Discord on start.gg will be skipped.');
+  assert.equal(asked.content, 'Change /notification-settings for 2 tracked players? Match calls on and stream alerts off. 1 tracked player without Discord on start.gg will be skipped.');
   assert.deepEqual(labels(asked), ['Change pings', 'Cancel']);
   assert.deepEqual(state.callPings, []);
 
   const changed = (await press(asked, 'Change pings')).calls[0][1];
-  assert.equal(changed.content, 'Updated /get-roles for 2 tracked players. Skipped 1 without Discord on start.gg.');
+  assert.equal(changed.content, 'Updated /notification-settings for 2 tracked players. Skipped 1 without Discord on start.gg.');
   assert.deepEqual(state.callPings.toSorted(), ['crew-discord', 'rival-discord']);
   assert.deepEqual(state.streamPings, ['old-discord']);
 });
 
-test('/get-roles player:all all:on fits discord\'s button limit and changes all six', async () => {
+test('a stale notification confirmation cannot overwrite preferences for a disabled post', async () => {
+  state.players = { 1: crew };
+  state.callPings = [];
+  state.messages = {};
+  const run = command('notification-settings', { values: { player: 'all', calls: 'on' } });
+  await handleCommand(run);
+  state.messages.calls = false;
+  const changed = (await press(run.calls[0][1], 'Change pings')).calls[0][1];
+  assert.match(changed.content, /notifications are off/);
+  assert.deepEqual(state.callPings, []);
+  state.messages = {};
+});
+
+test('/notification-settings player:all all:on fits discord\'s button limit and changes all six', async () => {
   state.players = {
     1: crew,
     2: { userId: 2, playerId: 20, tag: 'Rival', slug: 'user/rival', discordId: 'rival-discord' },
@@ -552,15 +541,15 @@ test('/get-roles player:all all:on fits discord\'s button limit and changes all 
   state.regDmPings = [];
   state.startDmPings = [];
 
-  const run = command('get-roles', { values: { player: 'all', all: 'on' }, user: 'runner-with-a-long-discord-id-1234567890' });
+  const run = command('notification-settings', { values: { player: 'all', all: 'on' }, user: 'runner-with-a-long-discord-id-1234567890' });
   await handleCommand(run);
   const asked = run.calls[0][1];
-  assert.match(asked.content, /Change \/get-roles for 2 tracked players\?.*Match calls on.*next opponents on.*stream alerts on.*reg reminders on.*registration DMs on.*start DMs on/);
+  assert.match(asked.content, /Change \/notification-settings for 2 tracked players\?.*Match calls on.*next opponents on.*stream alerts on.*reg reminders on.*registration DMs on.*start DMs on/);
   for (const row of asked.components) {
     for (const button of row.toJSON().components) assert.ok(button.custom_id.length <= 100, `button id too long: ${button.custom_id.length}`);
   }
   const changed = (await press(asked, 'Change pings', 'runner-with-a-long-discord-id-1234567890')).calls[0][1];
-  assert.equal(changed.content, 'Updated /get-roles for 2 tracked players. Skipped 1 without Discord on start.gg.');
+  assert.equal(changed.content, 'Updated /notification-settings for 2 tracked players. Skipped 1 without Discord on start.gg.');
   assert.deepEqual(state.callPings.toSorted(), ['crew-discord', 'rival-discord']);
   assert.deepEqual(state.nextPings.toSorted(), ['crew-discord', 'rival-discord']);
   assert.deepEqual(state.streamPings.toSorted(), ['crew-discord', 'rival-discord']);
@@ -575,13 +564,13 @@ test('a Change pings button from before next opponents still changes what it sai
   // five chars: match calls on, stream alerts off, the rest left alone
   const calls = [];
   await handleButton({
-    calls, customId: 'confirm:notify_all:10---:runner', user: { id: 'runner' }, guildId: null, isButton: () => true,
+    calls, customId: 'confirm:notify_all:10---:runner', user: { id: 'runner' }, guildId: null, isButton: () => true, memberPermissions: { has: () => true },
     reply: async (result) => calls.push(['reply', result]),
     update: async (result) => calls.push(['update', result]),
     editReply: async (result) => calls.push(['edit', result]),
     followUp: async (result) => calls.push(['followUp', result]),
   });
-  assert.equal(calls[0][1].content, 'Updated /get-roles for 2 tracked players.');
+  assert.equal(calls[0][1].content, 'Updated /notification-settings for 2 tracked players.');
   assert.deepEqual(state.callPings.toSorted(), ['crew-discord', 'rival-discord']);
   assert.deepEqual(state.streamPings, []);
   assert.deepEqual(state.nextPings, ['crew-discord']);

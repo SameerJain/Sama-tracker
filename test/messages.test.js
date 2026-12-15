@@ -37,7 +37,7 @@ test('server settings live on /t-o auto-posts and weekly schedules on /t-o sched
   const sched = to.options.find(o => o.name === 'schedule');
   assert.ok(command.options.length <= 25, `auto-posts has ${command.options.length} options`);
   assert.deepEqual(command.options.filter(o => o.type === 5).map(o => o.name),
-    ['sets', 'streams', 'calls', 'next', 'starting', 'placements', 'top8', 'registration', 'events', 'slippi', 'recap', 'upcoming', 'bills', 'updates', 'set_colors']);
+    ['sets', 'streams', 'calls', 'next', 'starting', 'placements', 'top8', 'registration', 'events', 'slippi', 'recap', 'upcoming', 'bills', 'sabres', 'updates', 'set_colors']);
   assert.ok(['language', 'channel'].every(name => command.options.some(o => o.name === name)));
   assert.deepEqual(sched.options.map(o => o.name), ['day', 'time', 'upcoming_day', 'upcoming_time', 'timezone']);
   assert.equal(sched.options.find(o => o.name === 'timezone').autocomplete, true);
@@ -51,6 +51,27 @@ test('server settings live on /t-o auto-posts and weekly schedules on /t-o sched
   assert.equal(eventLength.min_value, 2);
   assert.equal(eventLength.max_value, 12);
   assert.ok(eventLength.description.length <= 100);
+});
+
+test('standings have three independent opt-in switches, restricted to TOs and translated', async () => {
+  const options = commands.find(c => c.name === 't-o').options.find(o => o.name === 'standings').options;
+  assert.deepEqual(options.map(o => o.name), ['saved_results', 'weekly_results', 'saved_weekly']);
+  const standings = (values, allowed) => configure(values, allowed, undefined, 'manager', 'standings');
+  state.messages = { recap: false, placements: false };
+  const first = await standings({}, false);
+  assert.equal(first.content.match(/\*\* off/g).length, 3);
+  assert.match((await standings({ saved_weekly: true }, false)).content, /Only TOs/);
+  assert.equal(state.messages.saved_weekly, undefined);
+  await standings({ saved_results: true, saved_weekly: true });
+  assert.ok(state.messages.enabledAt.saved_results);
+  assert.ok(state.messages.enabledAt.saved_weekly);
+  const changed = await standings({ weekly_results: true, saved_weekly: false });
+  assert.match(changed.content, /tournament standings:\*\* on.*tracked players:\*\* on.*saved list:\*\* off/s);
+  assert.equal(state.messages.recap, false);
+  assert.equal(state.messages.placements, false);
+  state.messages.language = 'es';
+  assert.match((await standings({})).content, /Clasificaciones.*Clasificación semanal de jugadores seguidos.*Tarjetas semanales/s);
+  state.messages = {};
 });
 
 test('status answers where everyone sees it', async () => {
@@ -254,13 +275,14 @@ test('re-enabling categories saves cutoffs even if no muted poll happened', asyn
   assert.ok(state.messages.enabledAt.registration > 0);
 });
 
-test('only Bills finals and Discord events start off server-wide, and turning match calls back on posts a call still up', async () => {
+test('team finals and Discord events start off server-wide, and turning match calls back on posts a call still up', async () => {
   const { messageEnabled, messageSettings } = await import('../src/message-settings.js');
   state.messages = {};
   assert.equal(messageSettings().calls, true);
   assert.equal(messageSettings().top8, true);
   assert.equal(messageSettings().bills, false);
   assert.equal(messageEnabled('bills'), false);
+  assert.equal(messageEnabled('sabres'), false);
   assert.equal(messageSettings().events, false);
   assert.equal(messageEnabled('events'), false);
   assert.equal(messageSettings().sets, true);

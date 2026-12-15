@@ -89,14 +89,14 @@ async function registerCommands(manager, guildId) {
   });
 }
 
-// /go-bills in DMs and group chats too. never worth quitting over, since without it everything else still works:
+// /go-bills and /go-sabres in DMs and group chats too. never worth quitting over, since without it everything else still works:
 // false when discord turned it down, usually User Install being off in the Developer Portal
 async function registerAnywhere(manager) {
   try {
     await manager.set(anywhereCommands());
     return true;
   } catch (err) {
-    console.error(`couldn't register /go-bills for DMs and group chats, so it only works in servers (${err.message})`);
+    console.error(`couldn't register /go-bills and /go-sabres for DMs and group chats, so they only work in servers (${err.message})`);
     return false;
   }
 }
@@ -191,7 +191,7 @@ async function bootSingle() {
     quit(`couldn't load server ${process.env.GUILD_ID} from Discord (${err.message})`);
   });
   await registerCommands(guild.commands);
-  // the global ones are just /go-bills for DMs. either way, global ones left from a multi-server run go away
+  // the global ones are just /go-bills and /go-sabres for DMs. either way, global ones left from a multi-server run go away
   if (!await registerAnywhere(client.application.commands)) await clearLeftoverCommands([client.application.commands]);
 
   const channel = await client.channels.fetch(postsChannelId()).catch((err) => {
@@ -233,9 +233,9 @@ client.on(Events.MessageCreate, async (message) => {
 
 client.on(Events.InteractionCreate, async (interaction) => {
   // everything the bot does is about a server, and an answer outside one would be a DM to someone who may not
-  // be in it. the commands only show in servers, but a button on an old DM could still be pressed. /go-bills
-  // is the one that works anywhere
-  if (!interaction.inGuild() && !(interaction.isChatInputCommand() && interaction.commandName === ANYWHERE)) return;
+  // be in it. the commands only show in servers, but a button on an old DM could still be pressed. /go-bills and /go-sabres
+  // work anywhere
+  if (!interaction.inGuild() && !(interaction.isChatInputCommand() && ANYWHERE.includes(interaction.commandName))) return;
   if (interaction.isAutocomplete()) {
     await handleAutocomplete(interaction).catch(console.error);
     return;

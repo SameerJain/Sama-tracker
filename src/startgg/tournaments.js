@@ -47,8 +47,8 @@ export async function getTournament(tournamentId, userIds) {
     if (!tournament) return null;
 
     const { events, ...rest } = tournament;
-    // every event, crew in it or not, for a tracked tournament's top 8 and /bracket
-    const eventList = (events ?? []).map(({ id, name, slug, state, numEntrants }) => ({ id, name, slug, state, numEntrants }));
+    // every event, crew in it or not, for a tracked tournament's top 8 and /bracket-path
+    const eventList = (events ?? []).map(({ id, name, slug, state, numEntrants, videogame }) => ({ id, name, slug, state, numEntrants, videogame }));
     info = { ...rest, events: eventList };
     for (const event of events ?? []) {
       for (const userId of group) {
@@ -91,6 +91,7 @@ async function lookupEntries(tournamentId, userIds) {
           slug
           state
           numEntrants
+          videogame { id }
           ${entrantLookups}
         }
       }

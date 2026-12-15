@@ -86,6 +86,7 @@ test('a start fills in old saves, says how long it was off and runs every check'
     1: { userId: 1, playerId: 10, tag: 'Old tag', slug: 'user/old', lastCheck: longAgo, lastSetAt: longAgo },
     2: { userId: 2, playerId: 20, tag: 'Gone', slug: 'user/gone' },
   };
+  state.links = { old: { userId: 1, discordId: 'old', tag: 'Former owner' } };
   state.tournaments = { 9: { id: 9, name: 'Old save', slug: 'tournament/old', startAt: now() + 86400, endAt: now() + 90000 } };
   const heartbeat = now() - 3600;
   writeHeartbeat(heartbeat);
@@ -111,6 +112,7 @@ test('a start fills in old saves, says how long it was off and runs every check'
   assert.equal(channel.sent.length, 1);
   await until(() => state.players[1].tag === 'New tag', 'the profiles refreshing');
   assert.equal(state.players[1].discordId, 'new-discord');
+  assert.deepEqual(state.links, {}, 'a Discord account disconnected on start.gg loses its cached identity');
   // nothing came back for this one, so it keeps what it had
   assert.equal(state.players[2].tag, 'Gone');
   await until(() => bills.length === 1, 'the bills loop waiting');
@@ -127,6 +129,7 @@ test('every loop can fire again, and a shutdown leaves the bills waiting on noth
   t.mock.method(console, 'error', () => {});
   const { repeating, bills } = timers(t);
   fresh();
+  state.messages = { bills: true, sabres: true };
   state.players = { 1: { userId: 1, playerId: 10, tag: 'Old tag', slug: 'user/old', lastCheck: now() } };
   startggAnswers({ u1: profile });
   const channel = fakeChannel();

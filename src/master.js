@@ -1,10 +1,15 @@
 import crypto from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { ApplicationCommandOptionType as Option, MessageFlags } from 'discord.js';
-import { forGuild, guildLocal, isMultiGuild, postsChannelId, state } from './store.js';
-import { CHANNEL_AREAS, LIST_POSTS, MESSAGE_TYPES, STARTING_LISTS, STAT_REPLY_MODES, SWITCH_ABOUT, THREAD_MODES, TOURNAMENT_POSTS, messageSettings, savedList } from './message-settings.js';
-import { checkDmReminders, checkRegReminders, checkTournaments } from './tracker.js';
-import { COMMAND_GROUPS, commands } from './commands/definitions.js';
+import { flushSave, guildLocal, inGuildContext, isMultiGuild, postsChannelId, save, state } from './store.js';
+import { deployLatest, rollbackDeployment } from './railway.js';
+import { CHANNEL_AREAS, LIST_POSTS, MESSAGE_TYPES, STARTING_LISTS, STAT_REPLY_MODES, SWITCH_ABOUT, THREAD_MODES, messageSettings, savedList } from './message-settings.js';
+import { serverAccounts } from './accounts.js';
+import { tournamentSlug } from './commands/registration.js';
+import * as startgg from './startgg.js';
+import { checkDmReminders, checkRegReminders, checkTournaments, newTracked } from './tracker.js';
+import { COMMAND_GROUPS, commands, notificationOption } from './commands/definitions.js';
+import { applySettings, refreshCommands } from './commands/settings.js';
 import { handleAutocomplete, handleButton, handleCommand } from './commands/index.js';
 import { inTurn } from './commands/turns.js';
 import { failureMessage } from './commands/shared.js';
@@ -59,12 +64,16 @@ const FUN = Object.values(funCommands).map((fun) => fun.name);
 const POSTS = new Set(['matchmaking search', 'registration-warn', ...FUN]);
 
 // every feature the bot has, in the order they're usually listed, each with its /t-o feature-select command group and its
-// /t-o auto-posts automatic posts, so one row on the page turns a whole feature on or off. every group and every
+// /t-o auto-posts and /t-o standings switches, so one row on the page turns a whole feature on or off. every group and every
 // post switch is in here once, which the test checks
 const FEATURES = [
   { label: 'Meme posts', group: 'fun' },
   { label: 'sam.ai', group: 'samai' },
   { label: 'Smash helper', group: 'ask' },
+  { label: 'Player tracking', group: 'tracking' },
+  { label: 'Saved list', group: 'saved_list' },
+  { label: 'Tournament tracking', group: 'tournament_tracking' },
+  { label: 'Pings', group: 'pings' },
   { label: 'Data pages', group: 'data' },
   { label: 'Socials', group: 'socials' },
   { label: 'Matchmaking', group: 'matchmaking' },
@@ -78,18 +87,49 @@ const FEATURES = [
   { label: 'Match calls and next opponents', posts: ['calls', 'next'] },
   { label: 'Tournament starting', posts: ['starting'] },
   { label: 'Placements and top 8s', posts: ['placements', 'top8'] },
-  { label: 'Weekly crew recap', posts: ['recap'] },
+  { label: 'Standings', posts: ['saved_results', 'weekly_results', 'saved_weekly'] },
+  { label: 'Weekly recap for tracked players', posts: ['recap'] },
   { label: 'Upcoming this week', posts: ['upcoming'] },
   { label: 'Bills', group: 'bills', posts: ['bills'] },
-  { label: 'Bot updates', posts: ['updates'] },
+  { label: 'Sabres', group: 'sabres', posts: ['sabres'] },
+  { label: 'Bot status and updates', group: 'status', posts: ['updates'] },
 ];
+
+// Presets change the tournament feed and its commands, leaving personal choices and other features alone.
+function serverPreset(little) {
+  return {
+    name: little ? 'Little server' : 'Big server',
+    groups: { stats: true, tournaments: true, tournament_tracking: true, matchmaking: true, pings: true, tracking: little, saved_list: little },
+    posts: {
+      registration: true, top8: true, sets: little, streams: little, calls: little, next: little,
+      starting: little, placements: little, recap: little, upcoming: little, weekly_results: little,
+      ...(!little && { saved_results: false, saved_weekly: false }),
+    },
+    statReplies: little ? 'both' : 'private',
+    startingList: little ? 'tracked' : 'members',
+  };
+}
+const PRESETS = { little: serverPreset(true), big: serverPreset(false) };
+
+async function applyPreset(id, key) {
+  const guild = client?.guilds.cache.get(id);
+  if (!guild?.commands || !Object.hasOwn(PRESETS, key)) return { error: 'Pick a connected server and a preset.' };
+  const { groups, posts, statReplies, startingList } = PRESETS[key];
+  const off = new Set(messageSettings().commandsOff);
+  for (const [group, on] of Object.entries(groups)) {
+    if (on) off.delete(group);
+    else off.add(group);
+  }
+  applySettings({ changes: { ...posts, statReplies, startingList, commandsOff: [...off] } });
+  return { registered: await refreshCommands(guild) };
+}
 
 // how the page groups the commands, by how their names start. a new command left out of here shows under Other,
 // which the test fails on
 const AREAS = [
-  ['Setup', ['t-o auto-posts', 't-o schedule', 't-o channels', 't-o feature-select', 't-o role', 't-o cleanup', 'sama-status', 'help', 'data', 'socials', 't-o socials']],
-  ['Players', ['player-track', 't-o saved-list', 'link', 'unlink', 'get-roles']],
-  ['Tournaments', ['t-o tournament', 'upcoming', 'bracket', 'stream_link', 'who-registered', 'registration-warn']],
+  ['Setup', ['t-o auto-posts', 't-o standings', 't-o schedule', 't-o channels', 't-o feature-select', 't-o role', 't-o cleanup', 'sama-status', 'help', 'data', 'socials', 't-o socials']],
+  ['Players', ['player-track', 't-o saved-list', 'notification-settings']],
+  ['Tournaments', ['t-o tournament', 'tracked-upcoming', 'bracket-path', 'stream_link', 'who-registered', 'registration-warn']],
   ['Stats', ['profile', 'stats', 'recent', 'run', 'progress', 'h2h', 'predict', 'scout', 'doubles', 'characters']],
   ['Slippi', ['slippi']],
   ['Matchmaking', ['matchmaking']],
@@ -123,6 +163,7 @@ function readSnapshot() {
     channelId: postsChannelId(),
     areaChannels: state.channels,
     settings: messageSettings(),
+    notificationOptions: COMMANDS.find((entry) => entry.name === 'notification-settings').options.filter(({ name }) => notificationOption(name)).map(({ name }) => name),
     players: state.players,
     links: state.links,
     slippi: state.slippi,
@@ -137,6 +178,7 @@ function readSnapshot() {
       dm_start: state.startDmPings,
     },
     toRole: state.toRole,
+    emergency: state.emergency,
     socials: state.socials,
     threads: state.threads,
     discordEvents: state.discordEvents,
@@ -153,9 +195,7 @@ function readSnapshot() {
 
 // the entry first, like inGuild does for a command, or a server that never saved anything reads the root's lists
 function withGuild(guildId, fn) {
-  if (!isMultiGuild() || !guildId) return fn();
-  forGuild(guildId);
-  return guildLocal.run(guildId, fn);
+  return inGuildContext(guildId, fn);
 }
 
 // every server the bot serves, by name: the saved ones and any it joined since, or GUILD_ID in a single-server build
@@ -193,7 +233,9 @@ export function masterSnapshot(guildId) {
   return {
     servers: masterServers(), current, multi: isMultiGuild(), commands: COMMANDS, covers: COVERS,
     switches: MESSAGE_TYPES, threadModes: THREAD_MODES, startingLists: STARTING_LISTS, statReplyModes: STAT_REPLY_MODES, channelAreas: CHANNEL_AREAS,
-    groups: COMMAND_GROUPS, features: FEATURES, tournamentKinds: TOURNAMENT_POSTS, about: SWITCH_ABOUT, listPosts: LIST_POSTS,
+    groups: COMMAND_GROUPS, presets: PRESETS, features: FEATURES, about: SWITCH_ABOUT, listPosts: LIST_POSTS,
+    botId: client?.user?.id, memberCount: client?.guilds.cache.get(current)?.memberCount,
+    railwayProject: process.env.RAILWAY_PROJECT_ID, railwayReady: Boolean(process.env.RAILWAY_TOKEN), uptime: Math.floor(process.uptime()),
     ...pickers(client?.guilds.cache.get(current)), ...data,
   };
 }
@@ -429,6 +471,76 @@ async function answer(request, handler) {
   return { ok: true, messages: interaction.messages };
 }
 
+// the emergency section's four moves. kill and restart only flip the saved switch the loops and handlers
+// check; rollback and deploy latest go to railway, and only a landed one changes what's saved, so a failed
+// try leaves the bot exactly as it was. deploy latest clears the kill before the swap, so the newest
+// version comes up running, and marks the rollback done in the same save
+async function emergencyAction(op) {
+  const at = Math.floor(Date.now() / 1000);
+  if (op === 'kill') { state.emergency = { ...state.emergency, killed: true, at }; flushSave(); return { ok: true, killed: true }; }
+  if (op === 'restart') { state.emergency = { ...state.emergency, killed: false, at }; flushSave(); return { ok: true, killed: false }; }
+  if (op === 'rollback') {
+    const deploymentId = await rollbackDeployment();
+    state.emergency = { ...state.emergency, awaiting: 'rollback', at };
+    flushSave();
+    return { ok: true, deploymentId };
+  }
+  if (op === 'deploy') {
+    const deploymentId = await deployLatest();
+    state.emergency = { killed: false, awaiting: null, at };
+    flushSave();
+    return { ok: true, deploymentId };
+  }
+  return { error: `unknown emergency op ${op}` };
+}
+
+// only the authenticated dashboard can preview a batch. the browser never supplies player records
+const previews = new Map();
+async function previewTracking(id, { source, tournament }) {
+  const guild = client?.guilds.cache.get(id);
+  if (!guild) return { error: 'Wait for the bot to connect to this server.' };
+  let profiles, total, name;
+  if (source === 'server') {
+    profiles = await serverAccounts(guild);
+    total = guild.memberCount;
+    name = guild.name;
+  } else if (source === 'tournament') {
+    const slug = tournamentSlug(String(tournament ?? '').trim());
+    if (!/^[\w-]+$/.test(slug)) return { error: 'Paste a start.gg tournament link or slug.' };
+    const found = await startgg.getRegistration(slug);
+    if (!found) return { error: 'Tournament not found on start.gg.' };
+    const participants = await startgg.getParticipants(found.id);
+    if (startgg.attendeesHidden(found, participants)) return { error: 'The tournament has hidden its registration list.' };
+    const ids = participants.map((player) => player.userId).filter(Boolean).map(String);
+    profiles = await startgg.getProfiles([...new Set(ids)]);
+    total = participants.length;
+    name = found.name;
+  } else return { error: 'Pick a tournament or this server.' };
+
+  const matched = profiles.filter(([, player]) => player?.userId && player.playerId && player.slug && player.tag);
+  const players = matched.filter(([userId]) => !state.players[userId]);
+  const token = crypto.randomUUID();
+  previews.set(id, { token, players });
+  setTimeout(() => {
+    if (previews.get(id)?.token === token) previews.delete(id);
+  }, 5 * 60 * 1000).unref();
+  return { token, name, total, matched: matched.length, adding: players.length, tags: players.slice(0, 10).map(([, player]) => player.tag) };
+}
+
+function trackPlayers(id, token) {
+  const preview = previews.get(id);
+  if (!preview || preview.token !== token) return { error: 'Preview the players again before adding them.' };
+  previews.delete(id);
+  let added = 0;
+  for (const [userId, player] of preview.players) {
+    if (state.players[userId]) continue;
+    state.players[userId] = newTracked(player);
+    added++;
+  }
+  if (added) save();
+  return { added };
+}
+
 // every write the page can do: the bot's own commands and buttons, plus running a background check now.
 // whoever has the master key is the owner
 export async function masterAction(guildId, action, params = {}) {
@@ -436,6 +548,12 @@ export async function masterAction(guildId, action, params = {}) {
   // writes fail closed: a typo must not make a junk server, and __proto__ must not reach the store
   if (current != null && !masterServers().some(({ id }) => id === current)) return { error: 'unknown server' };
   return withGuild(current, () => {
+    if (action === 'emergency') return emergencyAction(params.op).catch((err) => ({ error: err.message }));
+    // a killed bot runs nothing from here either, except the way back in the emergency section
+    if (state.emergency?.killed) return { error: 'The bot is stopped. Restart it or deploy latest from the Emergency section.' };
+    if (action === 'apply-preset') return applyPreset(current, params.preset);
+    if (action === 'preview-tracking') return previewTracking(current, params);
+    if (action === 'track-players') return trackPlayers(current, params.token);
     if (action === 'check') return checkAction(params.name);
     if (action === 'button') {
       if (typeof params.customId !== 'string' || !params.customId) return { error: 'pick a button' };
@@ -460,13 +578,13 @@ async function checkAction(name) {
 
 // the page's one script. its hash goes in the content security policy, so no other script can run on the page,
 // even one slipped into its html
-const PAGE_SCRIPT = `(${masterScript})(document, window);`;
+const PAGE_SCRIPT = `(${masterScript})(document, window);`.replaceAll('\r\n', '\n');
 const SCRIPT_HASH = crypto.createHash('sha256').update(PAGE_SCRIPT).digest('base64');
 
 // tiny single-page UI. no build step, no deps: password in, Bearer out, like sam.ai/admin. the script is
 // masterScript from master-page.js, put in with toString so the test runs the same code
 export const MASTER_PAGE = `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f6f8"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1115">
 <title>SamaTracker control panel</title>
 <link rel="icon" type="image/png" href="https://static.clubs.nfl.com/image/upload/c_fill,g_face,w_64,h_64/f_png/bills/rupi1nytycprinqanj2l.png">
 <meta name="robots" content="noindex,nofollow">
@@ -499,18 +617,17 @@ header{position:sticky;top:0;z-index:2;background:var(--panel);border-bottom:1px
 #nav .covers{font-size:13px;color:var(--mute);margin:10px 10px 4px}
 .tag{display:inline-block;font-size:11px;font-weight:600;padding:0 5px;border:1px solid var(--warn);color:var(--warn);border-radius:2px;vertical-align:1px}
 #view{padding:24px 32px 64px;max-width:1000px;min-width:0}
-#answers{padding:20px 24px 64px;border-top:1px solid var(--line);grid-column:2}
-@media (min-width:1300px){#layout{grid-template-columns:250px minmax(0,1fr) 420px}#answers{grid-column:3;position:sticky;top:var(--head);max-height:calc(100vh - var(--head));overflow:auto;border-top:0;border-left:1px solid var(--line);background:var(--panel)}}
-@media (max-width:800px){#layout{grid-template-columns:minmax(0,1fr)}#nav{position:static;min-height:0;max-height:45vh;border-right:0;border-bottom:1px solid var(--line)}#view{padding:20px 16px 40px}#answers{grid-column:1;padding:20px 16px 40px}.bar{padding:10px 16px}}
+#out{scroll-margin-top:calc(var(--head) + 8px)}
+@media (max-width:800px){#layout{grid-template-columns:minmax(0,1fr)}#nav{position:static;min-height:0;max-height:45vh;border-right:0;border-bottom:1px solid var(--line)}#view{padding:20px 16px 40px}.bar{padding:10px 16px}}
 h2{font-size:20px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
-#answers h2{font-size:16px}
 section{border-top:1px solid var(--line);padding-top:22px;margin-top:30px}
 .about,.lead{margin:0 0 12px;max-width:70ch}
 .lead{font-size:16px}
 .about{color:var(--mute)}
 .posts{color:var(--warn);font-weight:600}
 dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;margin:12px 0}
-dt{color:var(--mute)}dd{margin:0}dd small,td small{display:block;color:var(--mute);font-size:13px}
+summary{cursor:pointer;color:var(--accent);font-weight:600}details[open]>summary{margin-bottom:10px}
+dt{color:var(--mute)}dd{margin:0;overflow-wrap:anywhere}dd small,td small{display:block;color:var(--mute);font-size:13px}
 .warn{color:var(--warn);font-weight:600}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th{font-weight:600;color:var(--mute);font-size:13px}
@@ -521,7 +638,7 @@ td,th{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;text-align:left
 .field{display:flex;flex-direction:column;gap:4px;min-width:0}
 .field em{font-style:normal;font-size:12px;color:var(--warn);margin-left:4px}
 .field small{color:var(--mute);font-size:13px}
-input,select,button{max-width:100%;font:inherit;font-size:14px;color:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:2px;background:var(--panel)}
+input,select,button{max-width:100%;touch-action:manipulation;font:inherit;font-size:14px;color:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:2px;background:var(--panel)}
 input::placeholder{color:var(--mute)}
 input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 button,a.button{cursor:pointer}
@@ -529,7 +646,13 @@ a.button{display:inline-block;padding:7px 10px;border:1px solid var(--line);bord
 button:hover{border-color:var(--accent)}
 button:disabled{opacity:.5;cursor:default}
 .primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.skip{position:absolute;left:-9999px;top:0;z-index:5;background:var(--panel);color:var(--text);padding:8px 12px;border:1px solid var(--line);border-radius:2px}
+.skip:focus{left:8px;top:8px}
+#savebar{position:sticky;bottom:0;z-index:2;display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--panel);border-top:1px solid var(--line);padding:10px 20px calc(10px + env(safe-area-inset-bottom))}
+#savecount{color:var(--warn);font-weight:600}
 .danger{color:var(--bad)}
+.confirm{border:1px solid var(--bad);border-radius:2px;padding:12px 16px;margin:10px 0;max-width:720px;background:var(--panel)}
+.confirm p{margin:0 0 10px}
 .pill{display:inline-block;min-width:34px;text-align:center;border-radius:2px;padding:1px 6px;font-size:12px;font-weight:600;margin-right:6px}
 .pill.on{color:var(--on);background:var(--on-bg)}.pill.off{color:var(--off);background:var(--off-bg)}
 .flip{display:inline-block;position:relative;vertical-align:middle;min-width:48px;min-height:44px}
@@ -544,7 +667,7 @@ button:disabled{opacity:.5;cursor:default}
 .flip input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.flip span,.flip span::after{transition:none}}
 .mute{color:var(--mute)}
-.reply{border:1px solid var(--line);border-radius:2px;padding:10px 12px;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg)}
+.reply{border:1px solid var(--line);border-radius:2px;padding:10px 12px;margin:10px 0;max-width:720px;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel)}
 .who{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-bottom:6px;white-space:normal}
 .where{color:var(--mute)}.where.posted{color:var(--warn);font-weight:600}
 .card{border:1px solid var(--accent);border-radius:2px;padding:8px 10px;margin:8px 0;background:var(--panel)}
@@ -557,18 +680,18 @@ small.tiny{color:var(--mute)}
 @media (max-width:800px){.menu{display:inline-block}#nav{display:none;max-height:none}#layout.menu-open #nav{display:block}}
 @media (max-width:640px){.brand span{display:none}.server{order:1;width:100%}#guild{flex:1;min-width:0}.bar{gap:8px;padding:8px 14px}td:empty{display:none}td:first-child{font-weight:600}td:first-child::before{display:none!important}dl{grid-template-columns:minmax(0,1fr);gap:2px 0}dt{margin-top:10px}
 .scroll{overflow:visible}table,tbody,tr,td{display:block;width:100%}tr.head{display:none}tr{border-bottom:1px solid var(--line);padding:10px 0}
-td{border:0;padding:3px 0}td[data-label]::before{content:attr(data-label);display:block;font-size:12px;font-weight:600;color:var(--mute)}#view{padding:16px 14px 32px}#answers{padding:16px 14px 32px}}
+td{border:0;padding:3px 0}td[data-label]::before{content:attr(data-label);display:block;font-size:12px;font-weight:600;color:var(--mute)}#view{padding:16px 14px 32px}}
 </style>
-</head><body>
+</head><body><a class="skip" href="#view">Skip to content</a>
 <header><div class="bar"><button id="menu" class="menu" aria-expanded="false" aria-controls="nav" hidden>Commands</button><div class="brand">Sama-tracker <span>control panel</span></div>
 <label id="server" class="server" hidden><span>Server</span> <select id="guild" aria-label="Server"></select></label>
-<div id="signin" class="signin"><input id="pw" type="password" autocomplete="current-password" placeholder="Master password" aria-label="Master password"><button id="load" class="primary">Open</button></div>
+<div id="signin" class="signin"><input id="pw" type="password" autocomplete="current-password" placeholder="Master password…" aria-label="Master password"><button id="load" class="primary">Open</button></div>
 <button id="lock" hidden>Log out</button></div></header>
 <p id="msg" role="status" aria-live="polite"></p>
 <div id="intro" class="intro"><h1>Manage SamaTracker</h1>
 <p>Enter the master password to run commands as the bot owner. Changes apply to the selected Discord server.</p></div>
-<div id="layout" hidden><nav id="nav" aria-label="Commands"></nav><main id="view"></main>
-<aside id="answers" aria-label="Answers"><h2>Answers</h2><div id="out"></div></aside></div>
+<div id="layout" hidden><nav id="nav" aria-label="Commands"></nav><main id="view"><div id="out"></div></main></div>
+<div id="savebar" hidden><span id="savecount" role="status"></span><button id="saveall" class="primary">Retry save</button></div>
 <datalist id="people"></datalist>
 <script>${PAGE_SCRIPT}</script></body></html>`;
 

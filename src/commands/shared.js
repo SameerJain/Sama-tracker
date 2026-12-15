@@ -9,7 +9,8 @@ import { state, save } from '../store.js';
 import { ApiError } from '../errors.js';
 import { findAccount, linkedElsewhere } from '../accounts.js';
 import { t, count, listOf, language } from '../i18n.js';
-import { MEMBER_H2H, MEMBER_SCOUT } from './definitions.js';
+import { COMMAND_GROUPS, MEMBER_H2H, MEMBER_SCOUT, groupOf } from './definitions.js';
+import { commandsOn } from '../message-settings.js';
 import { buttonPlayer, keptPromises } from './history.js';
 
 // a slow lookup's reply says how far along start.gg is once there's at least this long left, or this long
@@ -29,7 +30,7 @@ const PICTURE_SECONDS = 10;
 const RECENT_PICKS = 5;
 const RECENT_PICKERS = 500;
 
-// everyone a lookup can be about, keyed by start.gg user id: tracked players, then whoever ran /link
+// everyone a lookup can be about, keyed by start.gg user id: tracked players, then other profiles with Discord connected
 // for themselves. linked people never get anything posted
 function pickable() {
   const linked = Object.values(state.links).filter((link) => !state.players[link.userId]);
@@ -72,7 +73,7 @@ function nameMatches(name, typed, { start = false } = {}) {
   return start ? have.startsWith(want) : have.includes(want);
 }
 
-// from /link, or the tracked player whose start.gg has this discord connected, in this server and then any other
+// the start.gg profile with this discord connected, in this server and then any other
 function linkedPlayer(discordId) {
   const linked = state.links[discordId];
   if (linked) return state.players[linked.userId] ?? linked;
@@ -83,8 +84,7 @@ function linkedPlayer(discordId) {
   return elsewhere ? state.players[elsewhere.userId] ?? elsewhere : undefined;
 }
 
-// whether a tracked or linked player is whoever ran the command: their /link, or the discord on their start.gg.
-// both were checked against start.gg, so nobody can pass as someone else
+// whether a tracked or linked player is whoever ran the command: the discord on their start.gg.
 function isSelf(interaction, player) {
   if (!player || player === 'all') return false;
   if (player.discordId === interaction.user.id) return true;
@@ -397,7 +397,7 @@ function didYouMean(records, typed, name = 'tag', describe = (record) => record[
 }
 
 // a tracked player picked in player:, or whoever ran it when it's left out. undefined when it's nobody tracked,
-// like someone who only used /link, and replyNotTracked says why
+// like someone only known from a profile lookup, and replyNotTracked says why
 function readTracked(interaction) {
   const player = readPlayer(interaction, 'player', { trackedOnly: true });
   return player && state.players[player.userId] ? player : undefined;
@@ -411,9 +411,9 @@ function replyNotTracked(interaction) {
 // left out with no start.gg linked, or someone picked who isn't on the list
 function replyNoPlayer(interaction, name = 'player', { trackedOnly = false } = {}) {
   const typed = interaction.options.getString(name);
-  let content = t('Only tracked or linked players can be picked. `/player-track add` them, or they can `/link` their own start.gg.');
+  let content = t('Only tracked or linked players can be picked. Connect Discord on start.gg.');
   if (trackedOnly) content = t('Only tracked players can be picked here. `/player-track list` shows who\'s tracked.');
-  if (typed === null) content = t('Pick a player, or `/link` your start.gg so leaving it out looks you up.');
+  if (typed === null) content = t('Pick a player, or connect Discord on start.gg and look up your profile with `/profile player:`.');
   const near = didYouMean(Object.values(trackedOnly ? state.players : pickable()), typed);
   if (near) {
     const code = typed.replaceAll('`', '');
@@ -447,13 +447,11 @@ async function typedPlayer(input) {
 }
 
 // the player behind a typed link or ID, for handlers that deferred first. null and a reply when
-// start.gg has nobody for it. own is just for the wording, "use your profile link" instead of their
-async function findPlayer(interaction, input, own = false) {
+// start.gg has nobody for it.
+async function findPlayer(interaction, input) {
   const { shown, player } = await typedPlayer(input);
   if (!player) {
-    const content = own
-      ? t`Couldn't find a start.gg player for \`${shown}\`. Use your profile link, like start.gg/user/f64a83c8.`
-      : t`Couldn't find a start.gg player for \`${shown}\`. Use their profile link, like start.gg/user/f64a83c8.`;
+    const content = t`Couldn't find a start.gg player for \`${shown}\`. Use their profile link, like start.gg/user/f64a83c8.`;
     await interaction.editReply({ content, allowedMentions: { parse: [] } });
   }
   return player;
@@ -491,9 +489,8 @@ async function statPlayer(interaction, name = 'player', { ephemeral = false } = 
       return null;
     }
     if (!interaction.deferred) await defer();
-    const account = await findAccount(user.id);
-    const player = account && await startgg.getPlayer(account.slug);
-    if (!player) await replyEphemeralAfterDefer(interaction, t('No start.gg found for that member. Use `/player-track add` with their profile link, or ask them to `/link` it first.'));
+    const player = await findAccount(user.id);
+    if (!player) await replyEphemeralAfterDefer(interaction, t('No start.gg found for that member. Paste their profile link or ask them to connect Discord on start.gg.'));
     return player;
   }
   const picked = readPlayer(interaction, name);
@@ -523,8 +520,16 @@ async function replyEphemeralAfterDefer(interaction, content) {
 // a boolean option, false when left out
 const flag = (interaction, name) => interaction.options.getBoolean(name) ?? false;
 
+// a command whose group /t-o feature-select turned off in this server says so privately. the switches are for discord,
+// so the owner can still manage everything from /master
+function turnedOff(interaction, name) {
+  const group = interaction.master ? null : groupOf(name);
+  if (!group || commandsOn(group)) return null;
+  return t`That's turned off in this server (**${t(COMMAND_GROUPS[group].label)}**). A TO can turn it back on with \`/t-o feature-select\`.`;
+}
+
 export {
-  pickable, readChoice, readPlayer, readTracked, linkedPlayer, isSelf, lookup, nameMatches, didYouMean, recentPicks, rememberPick,
+  turnedOff, pickable, readChoice, readPlayer, readTracked, linkedPlayer, isSelf, lookup, nameMatches, didYouMean, recentPicks, rememberPick,
   findPlayer, fetchPlayer, statPlayer, looksLikeProfile, notAPlayer, playerBySlug, flag, parseSince,
   sendEmbeds, withCountdown, replyEphemeral, replyEphemeralAfterDefer, replyInParts, replyNoPlayer, replyNotTracked, failureMessage,
   reportButton, fullReport, h2hButton, buttonRow, readButton, commandLabel, roughly, LATE_SECONDS, t, count, listOf, language,

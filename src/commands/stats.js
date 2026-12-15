@@ -29,7 +29,7 @@ const DOUBLES_SETS = 30;
 const PROGRESS_DAYS = 30;
 const TREND_PERIODS = 6;
 
-const NOT_LINKED = '/scout needs to know who you are on start.gg. Connect your Discord on your start.gg profile, then `/link` it.';
+const NOT_LINKED = '/scout needs to know who you are on start.gg. Connect Discord on start.gg, then look up your profile with `/profile player:`.';
 
 // the melee option's filter, the same for sets, standings, events and character sets
 const onlyMelee = (melee) => (list) => (melee ? list.filter(startgg.isMelee) : list);
@@ -120,7 +120,7 @@ async function pair(interaction) {
   const a = readPlayer(interaction);
   // left out with no start.gg linked, there's no player to look up
   if (!a && interaction.options.getString('player') === null) {
-    await replyEphemeral(interaction, t('Pick a player by name, a start.gg link or ID, or `/link` your start.gg so leaving it out looks you up.'));
+    await replyEphemeral(interaction, t('Pick a player by name, a start.gg link or ID, or connect Discord on start.gg and look up your profile with `/profile player:`.'));
     return null;
   }
   // a name that isn't on either list gets the closest one straight away, before any wait
@@ -138,19 +138,12 @@ async function pair(interaction) {
   let second = b;
   if (!second) {
     if (opponentUser) {
-      const known = linkedPlayer(opponentUser.id);
-      if (known) {
-        second = known;
-        rememberPick(interaction.user.id, second.userId);
-      } else {
-        const account = await findAccount(opponentUser.id);
-        second = account && await startgg.getPlayer(account.slug);
-        if (!second) {
-          await replyEphemeralAfterDefer(interaction, t('No start.gg found for that member. Use `/player-track add` with their profile link, or ask them to `/link` it first.'));
-          return null;
-        }
-        rememberPick(interaction.user.id, second.userId);
+      second = linkedPlayer(opponentUser.id) ?? await findAccount(opponentUser.id);
+      if (!second) {
+        await replyEphemeralAfterDefer(interaction, t('No start.gg found for that member. Paste their profile link or ask them to connect Discord on start.gg.'));
+        return null;
       }
+      rememberPick(interaction.user.id, second.userId);
     } else {
       second = await fetchPlayer(interaction, opponentInput);
       if (!second) return null;
@@ -219,18 +212,11 @@ async function scout(interaction) {
   }
   let opponent = null;
   if (pickedUser) {
-    const known = linkedPlayer(pickedUser.id);
-    if (known) {
-      opponent = known;
-      rememberPick(interaction.user.id, opponent.userId);
-    } else {
-      const account = await findAccount(pickedUser.id);
-      opponent = account && await startgg.getPlayer(account.slug);
-      if (!opponent) {
-        return interaction.editReply({ content: t('No start.gg found for that member. Use `/player-track add` with their profile link, or ask them to `/link` it first.'), allowedMentions: { parse: [] } });
-      }
-      rememberPick(interaction.user.id, opponent.userId);
+    opponent = linkedPlayer(pickedUser.id) ?? await findAccount(pickedUser.id);
+    if (!opponent) {
+      return interaction.editReply({ content: t('No start.gg found for that member. Paste their profile link or ask them to connect Discord on start.gg.'), allowedMentions: { parse: [] } });
     }
+    rememberPick(interaction.user.id, opponent.userId);
   } else {
     if (input === null) return interaction.editReply({ content: t('Pick an opponent by name, a start.gg link or ID, or a server member with `user:`.') , allowedMentions: { parse: [] } });
     // a tracked or linked pick from autocomplete, otherwise a start.gg link or ID
@@ -516,10 +502,7 @@ async function memberPlayer(interaction, { defer }) {
     return null;
   }
   await defer();
-  const known = linkedPlayer(target.id);
-  // findAccount checks start.gg still has their discord connected, but has no player id
-  const account = known ? null : await findAccount(target.id);
-  const player = known ?? (account && await startgg.getPlayer(account.slug));
+  const player = linkedPlayer(target.id) ?? await findAccount(target.id);
   if (player) {
     rememberPick(interaction.user.id, player.userId);
     return player;
@@ -527,7 +510,7 @@ async function memberPlayer(interaction, { defer }) {
   const name = escapeMarkdown(interaction.targetMember?.displayName ?? target.displayName);
   // a name can spell out a role mention, so mentions are off
   await interaction.editReply({
-    content: t`Couldn't find a start.gg with ${name}'s Discord connected.\n-# Ask them to run \`/link\` with their start.gg link once, or to register for a tournament the bot checks. start.gg can't be searched by Discord`,
+    content: t`Couldn't find a start.gg with ${name}'s Discord connected.\n-# Ask them to connect Discord on start.gg and look up their profile with \`/profile player:\`. start.gg can't be searched by Discord`,
     allowedMentions: { parse: [] },
   });
   return null;
@@ -536,7 +519,7 @@ async function memberPlayer(interaction, { defer }) {
 // Apps > H2H with me, the same as /h2h with them as the opponent
 async function memberHeadToHead(interaction) {
   const player = linkedPlayer(interaction.user.id);
-  if (!player) return replyEphemeral(interaction, t('Run `/link` with your start.gg first, so the bot knows which one is yours.'));
+  if (!player) return replyEphemeral(interaction, t('Connect Discord on start.gg, then look up your profile with `/profile player:`.'));
   const opponent = await memberPlayer(interaction, { defer: () => interaction.deferReply() });
   if (!opponent) return;
   if (opponent.userId === player.userId) return interaction.editReply(t('That\'s your own start.gg.'));

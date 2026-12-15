@@ -2,45 +2,44 @@ import { hostname } from 'node:os';
 import { ApplicationIntegrationType, HTTPError, InteractionContextType, MessageFlags, RESTJSONErrorCodes } from 'discord.js';
 import * as startgg from '../startgg.js';
 import * as embeds from '../embeds/index.js';
-import { forGuild, guildLocal, isMultiGuild, postsChannelId, state } from '../store.js';
+import { inGuildContext, isMultiGuild, postsChannelId, state } from '../store.js';
 import { deployedAt, health } from '../tracker.js';
 import { funCommands, post } from '../fun/index.js';
 import { verifiedCaller } from '../accounts.js';
 import { askSamAi, SAM_AI } from '../samai.js';
 import { listAdd, listRemove, listSettings, listShow } from './list.js';
-import { trackAdd, trackRemove, trackCleanup, link, unlink, profile, upcoming, recent, run } from './players.js';
+import { trackAdd, trackRemove, trackCleanup, profile, upcoming, recent, run } from './players.js';
 import {
   progress, scout, headToHead, stats, doubles, characters, predict, memberHeadToHead, memberScout, reports, NOT_LINKED,
 } from './stats.js';
 import { bracket, streamLink, registered, regWarn, tournamentChoices } from './registration.js';
 import { tournamentAdd, tournamentRemove, tournamentEvent, tournamentList } from './tournaments.js';
-// opt-out off: tournamentPosts, for /t-o tournament posts
 import { toAdd, toSet, toRemove, toList, toSetMatchmaking, toSetReminders } from './to.js';
-import { configureSettings, configureSchedule, configureChannels, commandGroups, timezoneChoices, socialsAdd, socialsRemove, notify } from './settings.js';
-// opt-out off: trackPosts, for /player-track posts
+import { configureSettings, configureSchedule, timezoneChoices } from './settings.js';
+import { configureChannels } from './channels.js';
+import { commandGroups } from './features.js';
+import { socialsAdd, socialsRemove } from './socials.js';
+import { notify } from './notify.js';
 import { slippiAdd, slippiRemove, slippiRank, slippiLeaderboard, slippiChoices } from './slippi.js';
 import { matchmakingRole, matchmakingSearch, matchmakingChannel } from './matchmaking.js';
 import {
   pickable, sendEmbeds, readButton, parseSince, playerBySlug, replyEphemeral, replyEphemeralAfterDefer, recentPicks, nameMatches, failureMessage, flag,
-  looksLikeProfile, t,
+  looksLikeProfile, t, turnedOff,
 } from './shared.js';
 import { handleChoice, isChoice } from './confirm.js';
 import { askSmash } from '../ask.js';
 import { logAskHistory } from '../ask-history.js';
 import { split } from '../embeds/shared.js';
 
-import { ANYWHERE, COMMAND_GROUPS, MEMBER_H2H, MEMBER_SCOUT, commands, groupOf } from './definitions.js';
-import { commandsOn, messageEnabled, messageSettings } from '../message-settings.js';
+import { ANYWHERE, COMMAND_GROUPS, MEMBER_H2H, MEMBER_SCOUT, availableCommands, commands } from './definitions.js';
+import { messageEnabled, messageSettings } from '../message-settings.js';
 import { commandsFor, language } from '../i18n.js';
 
-export { commands } from './definitions.js';
-
-// Guild registration uses the same saved switches as the handlers.
-export const registeredCommands = () => commandsFor(commands.filter((command) => commandsOn(groupOf(command.name))), language());
+export { commands, registeredCommands } from './definitions.js';
 
 export function anywhereCommands() {
-  const bills = commandsFor(commands.filter((command) => command.name === ANYWHERE), 'en');
-  return bills.map((command) => ({
+  const teams = commands.filter((command) => ANYWHERE.includes(command.name));
+  return commandsFor(teams, 'en').map((command) => ({
     ...command,
     integration_types: [ApplicationIntegrationType.GuildInstall, ApplicationIntegrationType.UserInstall],
     contexts: [InteractionContextType.BotDM, InteractionContextType.PrivateChannel],
@@ -53,11 +52,11 @@ export async function clearLeftoverCommands(managers) {
 }
 
 // these change what gets posted, so only tracked players can be picked. the rest are lookups, where linked people can be too
-const TRACKED_ONLY = ['player-track remove', 'player-track posts', 'get-roles', 't-o saved-list add', 't-o saved-list remove'];
+const TRACKED_ONLY = ['player-track remove', 'player-track posts', 'notification-settings', 't-o saved-list add', 't-o saved-list remove'];
 // all means everyone tracked
-const TAKES_ALL = ['upcoming', 'recent', 'player-track posts', 'get-roles'];
+const TAKES_ALL = ['tracked-upcoming', 'recent', 'player-track posts', 'notification-settings'];
 // the stat commands, whose player boxes also take a start.gg profile link or ID for anyone, tracked or not
-const TAKES_LINK = ['stats', 'doubles', 'characters', 'progress', 'run', 'recent', 'upcoming', 'h2h', 'predict', 'scout'];
+const TAKES_LINK = ['profile', 'stats', 'doubles', 'characters', 'progress', 'run', 'recent', 'tracked-upcoming', 'h2h', 'predict', 'scout'];
 // a tournament link, or one the bot already knows. new is the ones /t-o tournament add can still track, tracked the ones it does,
 // event is every tracked one plus the upcoming ones for /t-o tournament event
 const TAKES_TOURNAMENT = { 't-o tournament add': 'new', 't-o tournament remove': 'tracked', 't-o tournament posts': 'tracked', 't-o tournament event': 'event', 'who-registered': 'known', 'registration-warn': 'known' };
@@ -72,15 +71,13 @@ function commandName(interaction) {
 // multi-server builds run each interaction inside its server's state, see store.js. single-server builds,
 // DMs and the test fakes, which have no guildId, read the root
 function inGuild(interaction, run) {
-  const id = isMultiGuild() && interaction.guildId;
-  if (!id) return run();
-  forGuild(id);
-  return guildLocal.run(id, run);
+  return inGuildContext(isMultiGuild() && interaction.guildId, run);
 }
 
 const handlers = new Map([
   ['help', (interaction) => sendEmbeds(interaction, embeds.help(flag(interaction, 'verbose')))],
   ['t-o auto-posts', configureSettings],
+  ['t-o standings', configureSettings],
   ['t-o schedule', configureSchedule],
   ['t-o channels', configureChannels],
   ['t-o feature-select', commandGroups],
@@ -95,7 +92,6 @@ const handlers = new Map([
   ['player-track add', trackAdd],
   ['player-track remove', trackRemove],
   ['player-track list', trackList],
-  // opt-out off: ['player-track posts', trackPosts],
   ['t-o cleanup', trackCleanup],
   ['t-o role add', toAdd],
   ['t-o role set', toSet],
@@ -103,14 +99,12 @@ const handlers = new Map([
   ['t-o role set-reminders', toSetReminders],
   ['t-o role remove', toRemove],
   ['t-o role list', toList],
-  ['get-roles', notify],
+  ['notification-settings', notify],
   ['matchmaking role', matchmakingRole],
   ['matchmaking search', matchmakingSearch],
   ['matchmaking channel', matchmakingChannel],
-  ['link', link],
-  ['unlink', unlink],
   ['profile', profile],
-  ['upcoming', upcoming],
+  ['tracked-upcoming', upcoming],
   ['recent', recent],
   ['run', run],
   ['progress', progress],
@@ -128,10 +122,9 @@ const handlers = new Map([
   ['ask-me', askMe],
   ['t-o tournament add', tournamentAdd],
   ['t-o tournament remove', tournamentRemove],
-  // opt-out off: ['t-o tournament posts', tournamentPosts],
   ['t-o tournament event', tournamentEvent],
   ['t-o tournament list', tournamentList],
-  ['bracket', bracket],
+  ['bracket-path', bracket],
   ['stream_link', streamLink],
   ['who-registered', registered],
   ['registration-warn', regWarn],
@@ -144,13 +137,15 @@ const handlers = new Map([
 
 // /scout, /run and Scout them always answer privately, whatever /t-o feature-select stat_replies says
 const ALWAYS_PRIVATE = new Set(['scout', 'run', MEMBER_SCOUT]);
+// the /master kill switch's answer everywhere but the page itself
+const STOPPED = 'The bot is stopped by its owner from the emergency section of `/master`.';
 const STAT_COMMANDS = new Set(COMMAND_GROUPS.stats.commands);
 
 // every public reply stays in the posts channel or its threads, or the stats channel when /t-o channels sets one.
 // settings stay reachable for setup, matchmaking has its own channel choice, and /t-o saved-list only ever answers privately
 function wrongChannel(interaction, name = interaction.commandName) {
-  if ([ANYWHERE, 'matchmaking'].includes(interaction.commandName)) return null;
-  if (interaction.commandName === 't-o' && (['t-o auto-posts', 't-o schedule', 't-o channels', 't-o feature-select'].includes(commandName(interaction)) || commandName(interaction).startsWith('t-o saved-list '))) return null;
+  if (ANYWHERE.includes(interaction.commandName) || interaction.commandName === 'matchmaking') return null;
+  if (interaction.commandName === 't-o' && (['t-o auto-posts', 't-o standings', 't-o schedule', 't-o channels', 't-o feature-select'].includes(commandName(interaction)) || commandName(interaction).startsWith('t-o saved-list '))) return null;
   const statsId = STAT_COMMANDS.has(name) ? state.channels?.stats ?? null : null;
   const channelId = statsId || postsChannelId();
   // partial interactions in tests have no channel; real server interactions always do
@@ -185,18 +180,12 @@ function isPrivateStat(interaction) {
   return mode === 'private' || (mode === 'both' && Boolean(interaction.options?.getBoolean?.('private')));
 }
 
-// a command whose group /t-o feature-select turned off in this server says so privately, by its top-level name
-function turnedOff(name) {
-  const group = groupOf(name);
-  if (!group || commandsOn(group)) return null;
-  return t`That's turned off in this server (**${t(COMMAND_GROUPS[group].label)}**). A TO can turn it back on with \`/t-o feature-select\`.`;
-}
-
 export async function handleCommand(interaction) {
-  // /go-bills in a DM, a group chat or a server the bot isn't in has no server to go by, so it just posts
-  if (interaction.commandName === ANYWHERE && !interaction.guild) return handlers.get(ANYWHERE)(interaction);
+  if (state.emergency?.killed && !interaction.master) return replyEphemeral(interaction, t(STOPPED));
+  // A team command in a DM, a group chat or a server the bot isn't in has no server to go by, so it just posts
+  if (ANYWHERE.includes(interaction.commandName) && !interaction.guild) return handlers.get(interaction.commandName)(interaction);
   return inGuild(interaction, () => {
-    const off = turnedOff(interaction.commandName);
+    const off = turnedOff(interaction, commandName(interaction));
     if (off) return replyEphemeral(interaction, off);
     const elsewhere = wrongChannel(interaction);
     if (elsewhere) return replyEphemeral(interaction, elsewhere);
@@ -351,11 +340,12 @@ export function handleButton(interaction) {
 }
 
 async function pressButton(interaction) {
+  if (state.emergency?.killed && !interaction.master) return replyEphemeral(interaction, t(STOPPED));
   // Are you sure and Undo answer by changing the message they're on, see confirm.js
   if (isChoice(interaction.customId)) return handleChoice(interaction);
   const { action, command } = readButton(interaction.customId);
   // a report button from before its group was turned off
-  const off = turnedOff(command);
+  const off = turnedOff(interaction, command);
   if (off) return replyEphemeral(interaction, off);
   const sourcePrivate = Boolean(interaction.message?.flags?.has(MessageFlags.Ephemeral));
   const statPrivate = STAT_COMMANDS.has(command) && messageSettings().statReplies === 'private';
@@ -432,10 +422,11 @@ export function handleAutocomplete(interaction) {
 }
 
 async function autocomplete(interaction) {
-  if (turnedOff(interaction.commandName)) return interaction.respond([]);
+  const name = commandName(interaction);
+  if (state.emergency?.killed && !interaction.master) return interaction.respond([]);
+  if (turnedOff(interaction, name)) return interaction.respond([]);
   const focused = interaction.options.getFocused();
   const typed = focused.toLowerCase();
-  const name = commandName(interaction);
   const choices = [];
 
   if (Object.hasOwn(TAKES_TOURNAMENT, name)) return interaction.respond(tournamentChoices(focused, { only: TAKES_TOURNAMENT[name] }));
@@ -454,7 +445,7 @@ async function autocomplete(interaction) {
 
   const trackedOnly = TRACKED_ONLY.includes(name);
   if (TAKES_ALL.includes(name) && 'all'.startsWith(typed)) choices.push({ name: 'all', value: 'all' });
-  // tracked players, then people who linked themselves. only 25 fit, so tags that start with what's typed go
+  // tracked players, then other players with Discord connected. only 25 fit, so tags that start with what's typed go
   // first, and among those whoever this person picked lately. with nothing typed yet that's the whole list
   const people = trackedOnly ? Object.values(state.players) : Object.values(pickable()).sort((a, b) => !state.players[a.userId] - !state.players[b.userId]);
   const recent = recentPicks(interaction.user.id);
@@ -502,6 +493,7 @@ function status(interaction) {
     queued: startgg.queueLength(),
     startggDownSince: startgg.startggDownSince(),
     billsOn: messageEnabled('bills'),
+    sabresOn: messageEnabled('sabres'),
   };
   return interaction.reply({ embeds: [embeds.status(info)], allowedMentions: { parse: [] } });
 }

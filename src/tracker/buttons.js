@@ -1,13 +1,15 @@
 import * as startgg from '../startgg.js';
 import { t } from '../i18n.js';
 import { state, save } from '../store.js';
+import { commandsOn } from '../message-settings.js';
 import { buttonRow, h2hButton } from '../commands/shared.js';
 import { currentChannel, secondsNow, editPost, BUTTON_KEPT_HOURS, HOUR } from './shared.js';
 
 // a Head to head button under a match call or stream alert, about the first tracked player in it, or fallback, the
-// linked player a match call is for. finished sets don't get one. it answers only whoever pressed it, so the
+// linked player a match call is for. finished sets don't get one, and neither does a server with stat lookups off. it answers only whoever pressed it, so the
 // channel doesn't fill up with reports
 export function h2hRow(set, fallback) {
+  if (!commandsOn('stats')) return [];
   const player = Object.values(state.players).find((each) => set.sides.some((side) => side.playerIds.includes(each.playerId))) ?? fallback;
   return player ? buttonRow(h2hButton(set, player, { label: t('Head to head'), action: 'private' })) : [];
 }

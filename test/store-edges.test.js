@@ -139,6 +139,23 @@ test('a broken state file falls back to the backup, and only quits when both are
   const neither = startWith({ 'state.json': '{oops', 'state.json.bak': '{oops' });
   assert.equal(neither.status, 1);
   assert.match(neither.stderr, /fix or delete it/);
+  // a missing or wrong-shaped main file falls back to the backup too, not to empty defaults
+  const missing = startWith({ 'state.json.bak': '{"players":{"c":3}}' });
+  assert.equal(missing.status, 0);
+  assert.match(missing.stdout, /"c":3/);
+  assert.match(missing.stderr, /trying .*\.bak/);
+  const wrongRoot = startWith({ 'state.json': '[]', 'state.json.bak': '{"players":{"d":4}}' });
+  assert.equal(wrongRoot.status, 0);
+  assert.match(wrongRoot.stdout, /"d":4/);
+  // no files at all is a genuinely new install, and an unreadable one with no usable backup quits
+  const fresh = startWith({});
+  assert.equal(fresh.status, 0);
+  assert.match(fresh.stdout, /^\{\}/);
+  const wrongRootAlone = startWith({ 'state.json': '[]' });
+  assert.equal(wrongRootAlone.status, 1);
+  assert.match(wrongRootAlone.stderr, /fix or delete it/);
+  const badBackup = startWith({ 'state.json': '{oops', 'state.json.bak': '[]' });
+  assert.equal(badBackup.status, 1);
 });
 
 test('a key with the wrong shape falls back to its default, whatever kind of default it has', () => {

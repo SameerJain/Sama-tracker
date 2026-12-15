@@ -2,7 +2,7 @@ import { escapeMarkdown } from 'discord.js';
 import * as startgg from '../startgg.js';
 import { postsChannelId, state, save } from '../store.js';
 import { ensureDiscordEvent } from '../discord-events.js';
-import { TOURNAMENT_POSTS, messageEnabled, postsOn } from '../message-settings.js';
+import { messageEnabled, postsOn } from '../message-settings.js';
 import {
   MAX_REMINDER_HOURS, MAX_REMINDERS, REG_REMINDER_HOURS, RUNS_LATE_HOURS, checkRegReminders, checkTournaments, endTime, missingThreadPermissions, nextRegReminder, regDeadline,
   reminderSchedule, secondsNow, trackTournament,
@@ -53,23 +53,6 @@ function trackedPick(interaction) {
     ?? lookup(Object.fromEntries(tracked.map((tournament) => [String(tournament.id), tournament])), value, 'name');
 }
 
-// opt-out off: postsText, a tracked tournament's own settings on one line, for /t-o tournament add and posts
-// // what a tracked tournament posts, on one line. a kind following /t-o auto-posts reads on (default) or off (default),
-// // and one with its own setting says so when that's why it differs. a custom reminder schedule shows with reg reminders
-// function postsText(tournament) {
-//   const { posts, schedule } = tournament.tracked;
-//   const lines = TOURNAMENT_POSTS.map((kind) => {
-//     const on = postsOn(kind, tournament);
-//     let word;
-//     if (posts?.[kind] === undefined) word = on ? t('on (default)') : t('off (default)');
-//     else if (on === messageEnabled(kind)) word = on ? t('on') : t('off');
-//     else word = on ? t('on (default is off)') : t('off (default is on)');
-//     if (kind === 'registration' && on && schedule) return t`**${POSTS[kind]()}:** ${word} · reminders ${shortSchedule(schedule)}`;
-//     return t`**${POSTS[kind]()}:** ${word}`;
-//   });
-//   return [lines.join(t(' · ')), t('-# default follows /t-o auto-posts, which every tournament without its own setting goes by')].join('\n');
-// }
-
 // every set, stream alert, match call and next opponent goes in its thread, so say when that can't happen yet
 function threadWarning(interaction) {
   // the posts channel, not wherever this ran. a multi-server build with no channel in /t-o auto-posts yet has none
@@ -116,7 +99,7 @@ function trackLines(interaction, found, registration, schedule, now = secondsNow
   else if (firstAt <= now) lines.push(t`Registration ends <t:${deadline}:R>, sending the last call now.`);
   else {
     const when = listOf(hours.slice(next).map(inWords));
-    lines.push(t`Everyone with \`/get-roles registration\` on gets pinged ${when} before registration ends, starting <t:${firstAt}:R>.`);
+    lines.push(t`Everyone with \`/notification-settings registration\` on gets pinged ${when} before registration ends, starting <t:${firstAt}:R>.`);
   }
   const warning = threadWarning(interaction);
   if (warning) lines.push(warning);
@@ -170,6 +153,7 @@ function tournamentRemove(interaction) {
 
 confirmable('untrack_tournament', {
   command: '/t-o tournament remove',
+  authorize: (press) => isTO(press),
   run: (id) => {
     const tournament = state.tournaments[id];
     if (!tournament?.tracked) return { content: t('It isn\'t tracked anymore.') };
@@ -195,60 +179,6 @@ confirmable('untrack_tournament', {
   },
   tooLate: () => t('Too late to undo. `/t-o tournament add` it again.'),
 });
-
-// opt-out off: /t-o tournament posts, one tracked tournament's own settings
-// // with no switches it says what's on. a kind that goes from off to on starts from now, the way a newly tracked
-// // tournament does, so nothing missed goes out late. that counts a kind going back to default when the server has
-// // it on. a new schedule starts from its next one still to come the same way, and schedule default goes back to
-// // the usual four
-// function tournamentPosts(interaction) {
-//   if (!isTO(interaction)) return notTO(interaction, t('change what tournaments post'));
-//   const tournament = trackedPick(interaction);
-//   if (!tournament) return replyEphemeral(interaction, t('That tournament isn\'t tracked. `/t-o tournament add` it first.'));
-//   const rawSchedule = interaction.options.getString('schedule');
-//   const resetting = rawSchedule?.trim().toLowerCase() === 'default';
-//   const schedule = resetting ? null : parseSchedule(rawSchedule);
-//   if (schedule?.error) return replyEphemeral(interaction, schedule.error);
-//   const changes = {};
-//   for (const kind of TOURNAMENT_POSTS) {
-//     const value = interaction.options.getString(kind);
-//     if (value) changes[kind] = value;
-//   }
-//   const name = escapeMarkdown(tournament.name);
-//   if (!Object.keys(changes).length && !schedule && !resetting) return replyEphemeral(interaction, t`**${name}**\n${postsText(tournament)}`);
-//
-//   const { tracked } = tournament;
-//   const before = Object.fromEntries(Object.keys(changes).map((kind) => [kind, postsOn(kind, tournament)]));
-//   tracked.posts ??= {};
-//   tracked.onAt ??= {};
-//   for (const [kind, value] of Object.entries(changes)) {
-//     if (value === 'default') delete tracked.posts[kind];
-//     else tracked.posts[kind] = value === 'on';
-//   }
-//   const now = secondsNow();
-//   for (const kind of Object.keys(changes)) {
-//     // reminders start again from the next one still to come below. a time would also hold back the last call,
-//     // which goes out right away when it's already due
-//     if (kind === 'registration') delete tracked.onAt.registration;
-//     else if (!before[kind] && postsOn(kind, tournament)) tracked.onAt[kind] = now;
-//     // already on keeps what it skipped before, and an override on needs a time either way
-//     else if (changes[kind] === 'on') tracked.onAt[kind] ??= state.messages.enabledAt?.[kind] ?? 0;
-//   }
-//   if (changes.sets && !before.sets && postsOn('sets', tournament)) tournament.lastCheck = now;
-//   if ((changes.registration && !before.registration && postsOn('registration', tournament)) || schedule || resetting) {
-//     tournament.reminder ??= {};
-//     delete tournament.reminder.next;
-//   }
-//   if (schedule) tracked.schedule = schedule;
-//   else if (resetting) delete tracked.schedule;
-//   save();
-//   const lines = [t`**${name}**`, postsText(tournament)];
-//   if (schedule) {
-//     const when = listOf(schedule.map(inWords));
-//     lines.push(t`-# Reg reminders go out ${when} before registration ends, starting from the next one still to come`);
-//   } else if (resetting) lines.push(t('-# Reg reminders are back to the usual 7 days, 3 days, 1 day and 6 hours before registration ends'));
-//   return interaction.reply({ content: lines.join('\n'), allowedMentions: { parse: [] } });
-// }
 
 // one line about the discord event, made or found. errors go in the reply the same way
 async function eventLines(interaction, found) {

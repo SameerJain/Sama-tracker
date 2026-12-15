@@ -84,9 +84,13 @@ test('/help is one short card by default, and verbose lists every command', () =
 
   const previous = state.messages;
   assert.doesNotMatch(embeds.help(true).map((card) => card.data.description).join('\n'), /\*\*Bills finals\.\*\*/);
-  state.messages = { ...previous, bills: true, events: true };
+  state.messages = { ...previous, bills: true, sabres: true, events: true, weekly_results: true, saved_results: true };
   const cards = embeds.help(true);
+  state.messages = { ...previous, saved_weekly: true };
+  const saved = embeds.help(true).map((card) => card.data.description).join('\n');
   state.messages = previous;
+  assert.match(saved, /\*\*Weekly standings for the saved list\.\*\*/);
+  assert.doesNotMatch(saved, /\*\*Weekly standings for tracked players|\*\*Saved list tournament standings/);
   assert.equal(cards[0].data.title, 'Sama-tracker');
   assert.ok(cards.length > 1);
   for (const [i, card] of cards.entries()) {
@@ -96,7 +100,8 @@ test('/help is one short card by default, and verbose lists every command', () =
     assert.ok(card.data.description.endsWith(`\n${page}`));
   }
   const text = cards.map(card => card.data.description).join('\n');
-  for (const title of ['Set results', 'Stream alerts', 'Match calls', 'Tournament starting', 'Crew placements', 'Top 8s', 'Registration reminders', 'Slippi ranks', 'Bills finals', 'Weekly recap', 'Bot updates', 'Discord events']) {
+  assert.doesNotMatch(text, /\*\*Weekly standings for the saved list/);
+  for (const title of ['Set results', 'Stream alerts', 'Match calls', 'Tournament starting', 'Tracked player placements', 'Saved list tournament standings', 'Top 8s', 'Registration reminders', 'Slippi ranks', 'Bills finals', 'Sabres finals', 'Weekly recap', 'Weekly standings for tracked players', 'Bot updates', 'Discord events']) {
     assert.match(text, new RegExp(`\\*\\*${title}\\.\\*\\*`));
   }
   for (const { name, type } of commands) {
@@ -227,42 +232,6 @@ test('the last call waits until 6 hours before registration closes', async () =>
   state.tournaments = {};
 });
 
-// opt-out off: every tournament uses the usual reminder times for now, with no schedule: of its own
-// test('a custom reminder schedule sends that many reminders at those times', async () => {
-//   const now = Math.floor(Date.now() / 1000);
-//   state.messages = {};
-//   state.regPings = ['fan'];
-//   state.tournaments = { 1: { id: 1, name: 'Local', slug: 'tournament/local', startAt: now + 10 * 86400, entries: [], tracked: { ...tracked, schedule: [48, 6] }, reminder: {} } };
-//   let closesAt = now + 50 * 3600;
-//   mockApi(({ query }) => {
-//     if (query.includes('participants(')) return { tournament: { participants: { pageInfo: { totalPages: 1 }, nodes: [] } } };
-//     return { tournament: { id: 1, name: 'Local', slug: 'tournament/local', startAt: now + 10 * 86400, endAt: now + 10 * 86400 + 3600, registrationClosesAt: closesAt, isRegistrationOpen: true, images: [], events: [] } };
-//   });
-//   const sent = [];
-//   const channel = { send: async (payload) => sent.push(payload) };
-//
-//   // 50 hours out is past the 48 hour one, so nothing yet
-//   await tracker.postRegReminders(channel);
-//   assert.equal(sent.length, 0);
-//   assert.equal(state.tournaments[1].reminder.next, 0);
-//   assert.equal(tracker.nextRegReminder(closesAt, [48, 6]), 0);
-//
-//   // the first one goes out as a plain reminder, not the last call
-//   closesAt = now + 47 * 3600;
-//   await tracker.postRegReminders(channel);
-//   assert.equal(sent.length, 1);
-//   assert.equal(sent[0].content, '<@fan> registration reminder');
-//   assert.equal(state.tournaments[1].reminder.next, 1);
-//
-//   // the last entry in a custom schedule is the last call
-//   closesAt = now + 5 * 3600;
-//   await tracker.postRegReminders(channel);
-//   assert.equal(sent.length, 2);
-//   assert.equal(sent[1].content, '<@fan> last call');
-//   assert.equal(state.tournaments[1].reminder.next, 2);
-//   state.regPings = [];
-//   state.tournaments = {};
-// });
 
 test('reg reminders ping the Reg Reminders role instead of each person, even when registered', async () => {
   const now = Math.floor(Date.now() / 1000);

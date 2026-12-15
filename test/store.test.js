@@ -28,9 +28,33 @@ test('wrong-typed keys fall back, good ones stay', async () => {
   assert.equal(cleaned.futureKey, 1);
 });
 
+test('only a profile still connected to its saved Discord ID survives a restart', () => {
+  const links = { current: { discordId: 'current' }, changed: { discordId: 'other' }, disconnected: {} };
+  const saved = cleanState({ links: { ...links }, guilds: { second: { links: { ...links } } } });
+  assert.deepEqual(saved.links, { current: links.current });
+  assert.deepEqual(saved.guilds.second.links, saved.links);
+});
+
 test('missing keys fill in without sharing references', async () => {
   const first = cleanState({});
   const second = cleanState({});
   first.players[7] = { tag: 'Leak' };
   assert.deepEqual(second.players, {});
+});
+
+test('a server that had every command group off gets the newer groups off too, once', async () => {
+  const firstGroups = ['fun', 'bills', 'samai', 'ask', 'data', 'socials', 'matchmaking', 'slippi', 'stats', 'tournaments'];
+  const { COMMAND_GROUPS } = await import('../src/commands/definitions.js');
+  const all = Object.keys(COMMAND_GROUPS).sort();
+  const saved = cleanState({ messages: { commandsOff: firstGroups }, guilds: {
+    lean: { messages: { commandsOff: firstGroups } }, some: { messages: { commandsOff: firstGroups.slice(1) } }, all: { messages: {} },
+  } });
+  const off = (from, id) => from.guilds[id].messages.commandsOff;
+  assert.deepEqual([...saved.messages.commandsOff].sort(), all);
+  assert.deepEqual([...off(saved, 'lean')].sort(), all);
+  assert.deepEqual(off(saved, 'some'), firstGroups.slice(1));
+  assert.equal(off(saved, 'all'), undefined);
+  // a TO who turns a newer one back on keeps it on through a restart
+  saved.guilds.lean.messages.commandsOff = firstGroups;
+  assert.deepEqual(off(cleanState(JSON.parse(JSON.stringify(saved))), 'lean'), firstGroups);
 });

@@ -1,33 +1,36 @@
 import { state } from './store.js';
 import { DEFAULT_RECAP_SCHEDULE, DEFAULT_UPCOMING_SCHEDULE } from './reports.js';
 
-// every /t-o auto-posts switch, in the order it lists them. tournament means /t-o tournament posts can change it for
-// one tracked tournament, which then follows this switch until it does. discord events show in the server's event
-// list, so a server asks for them, and bills is a buffalo thing
-// opt-out off: every tournament follows these switches for now, with no setting of its own. `tournament: true` on a
-// switch let /t-o tournament posts change it for one tracked tournament; put them back on the six commented below to
-// bring that back, along with /t-o tournament posts in definitions.js and commands/tournaments.js
+// /t-o standings adds separate posts without changing the saved-list filters.
+export const STANDINGS = {
+  saved_results: { label: 'Saved list tournament standings', about: 'One post per tournament with saved players’ placements across all events', startsOff: true },
+  weekly_results: { label: 'Weekly standings for tracked players', about: 'Rank all tracked players by weekly singles set wins', startsOff: true },
+  saved_weekly: { label: 'Weekly standings for the saved list', about: 'Rank saved players by weekly singles set wins', startsOff: true },
+};
+
+// opt-out off: every tournament follows these switches for now. To restore /t-o tournament posts, put
+// tournament: true back on the six switches below and restore the subcommand in definitions.js and commands/tournaments.js.
 export const SWITCHES = {
   sets: { label: 'Set results', about: 'Every finished set at a tracked tournament, and tracked players\' sets anywhere' /* opt-out off: , tournament: true */ },
-  streams: { label: 'Stream alerts', about: 'A set going on stream, pinging its players who turned on /get-roles streams' /* opt-out off: , tournament: true */ },
-  calls: { label: 'Match calls', about: 'A set called to a station, pinging its players who turned on /get-roles calls' /* opt-out off: , tournament: true */ },
+  streams: { label: 'Stream alerts', about: 'A set going on stream, pinging its players who turned on /notification-settings streams' /* opt-out off: , tournament: true */ },
+  calls: { label: 'Match calls', about: 'A set called to a station, pinging its players who turned on /notification-settings calls' /* opt-out off: , tournament: true */ },
   next: { label: 'Next opponents', about: 'Who each player faces next, once both are known' /* opt-out off: , tournament: true */ },
   starting: { label: 'Tournament starting', about: 'An hour before a tournament starts, who\'s playing in it' },
-  placements: { label: 'Crew placements', about: 'Where the crew placed, once the tournament is over' },
+  placements: { label: 'Tracked player placements', about: 'How tracked players placed at the end of a tournament' },
   top8: { label: 'Top 8s', about: 'Each event\'s full top 8 at a tracked tournament' /* opt-out off: , tournament: true */ },
   registration: { label: 'Registration reminders', about: 'Reminders before registration closes, plus the 1-hour DMs' /* opt-out off: , tournament: true */ },
   events: { label: 'Discord events', about: 'A Discord event in the server for each tracked tournament', startsOff: true },
   slippi: { label: 'Slippi ranks', about: 'Slippi rank changes and the season wrap-up' },
-  recap: { label: 'Weekly recap', about: 'The crew\'s week in one post, once a week' },
-  upcoming: { label: 'Upcoming this week', about: 'The crew\'s tournaments in the week ahead, once a week' },
+  recap: { label: 'Weekly recap', about: 'Weekly singles records and placements for tracked players' },
+  upcoming: { label: 'Upcoming this week', about: 'Tournaments tracked players entered for the coming week' },
   bills: { label: 'Bills finals', about: 'The Bills final score after each game', startsOff: true },
+  sabres: { label: 'Sabres finals', about: 'The Sabres final score after each game', startsOff: true },
   updates: { label: 'Bot updates', about: 'A post when a new version of the bot goes live' },
+  ...STANDINGS,
 };
 export const MESSAGE_TYPES = Object.fromEntries(Object.entries(SWITCHES).map(([type, { label }]) => [type, label]));
 // what each one posts, in a line, so the switches read as different things
 export const SWITCH_ABOUT = Object.fromEntries(Object.entries(SWITCHES).map(([type, { about }]) => [type, about]));
-// the kinds a tracked tournament can override, in the order /t-o tournament posts lists them
-export const TOURNAMENT_POSTS = Object.keys(SWITCHES).filter((type) => SWITCHES[type].tournament);
 // where set results, stream alerts, match calls and next opponents go, named the way /t-o auto-posts lists them
 export const THREAD_MODES = { off: 'Off, post in the channel', tournament: 'One thread per tournament', event: 'One thread per event' };
 export const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -40,20 +43,16 @@ export function messageEnabled(type, dueAt) {
   return dueAt == null || dueAt >= (messages.enabledAt?.[type] ?? 0);
 }
 
-// whether a post of this kind goes out, for a tracked tournament when one is given. its own override beats the
-// server switch either way, and one turned on skips what came due before then, the way the server switch does
+// whether a post of this kind goes out for a tournament. every tournament follows the server switches now
+// (per-tournament overrides were retired), so a saved tracked.posts/onAt is left unread; the tournament
+// argument stays for callers that still have one at hand
 export function postsOn(type, tournament = null, dueAt) {
-  const tracked = tournament?.tracked;
-  // only the kinds a tournament can change, none for now. a setting saved before that is left alone
-  const override = TOURNAMENT_POSTS.includes(type) ? tracked?.posts?.[type] : undefined;
-  if (override === false) return false;
-  if (override === true) return dueAt == null || dueAt >= (tracked.onAt?.[type] ?? 0);
   return messageEnabled(type, dueAt);
 }
 
 // how long a discord event runs when start.gg has no end time, per server. 5 hours is the
 // middle of a weekly, and each server tunes its own with /t-o auto-posts event_length
-export const DEFAULT_EVENT_LENGTH_HOURS = 5;
+const DEFAULT_EVENT_LENGTH_HOURS = 5;
 export const MIN_EVENT_LENGTH_HOURS = 2;
 export const MAX_EVENT_LENGTH_HOURS = 12;
 // a major or regional with no end time still gets a full day, however short the server tuned
@@ -74,7 +73,7 @@ export const STARTING_LISTS = {
 };
 // past this many people the post is skipped, so a big bracket isn't dumped in the channel. /t-o auto-posts
 // starting_max changes it. the post needs 3 people anyway, so that's the least it can be
-export const DEFAULT_STARTING_MAX = 32;
+const DEFAULT_STARTING_MAX = 32;
 export const MIN_STARTING_MAX = 3;
 export const MAX_STARTING_MAX = 100;
 
@@ -87,9 +86,9 @@ export const STAT_REPLY_MODES = {
 
 // optional separate channels set by /t-o channels. any area left unset falls back to the main posts channel
 export const CHANNEL_AREAS = {
-  tournaments: { label: 'Tournament feed', about: 'Set results, stream alerts, match calls, next opponents, Tournament starting, placements, top 8s and threads' },
+  tournaments: { label: 'Tournament feed', about: 'Sets, streams, calls, next opponents, tournament starts, placements, saved standings, top 8s and threads' },
   updates: { label: 'Bot updates', about: 'New bot versions and back-online posts' },
-  posts: { label: 'Other automatic posts', about: 'Registration reminders, Slippi ranks, weekly recap, Upcoming this week and Bills finals' },
+  posts: { label: 'Other automatic posts', about: 'Registration reminders, Slippi, weekly recap and standings, Upcoming this week, Bills and Sabres finals' },
   stats: { label: 'Stat lookups', about: 'Stat lookup commands and their buttons only work here' },
 };
 
@@ -108,16 +107,23 @@ export function messageSettings() {
   };
 }
 
-// /t-o auto-posts auto_track and auto_track_players: tournaments the crew enters get tracked on their own when the name has
+// /t-o auto-posts auto_track and auto_track_players: tournaments tracked players enter get tracked on their own when the name has
 // one of these words, or this many tracked players register. 0 players is off. the limits keep the setting short
 export const MAX_AUTO_TRACK_NAMES = 10;
 export const MAX_AUTO_TRACK_NAME_LENGTH = 40;
 export const MAX_AUTO_TRACK_PLAYERS = 20;
 
 // whether a command group is on in this server. /t-o feature-select turns them off, by its key in COMMAND_GROUPS
-export const commandsOn = (group) => !messageSettings().commandsOff.includes(group);
+// The two one-hour DMs and the role ping all go through registration reminders.
+export const NOTIFICATION_POSTS = {
+  calls: 'calls', next: 'next', streams: 'streams', registration: 'registration',
+  dm_registration: 'registration', dm_start: 'registration',
+};
+export const activeNotifications = () => Object.keys(NOTIFICATION_POSTS).filter((key) => messageEnabled(NOTIFICATION_POSTS[key]));
+export const commandsOn = (group) => !messageSettings().commandsOff.includes(group)
+  && (group !== 'pings' || activeNotifications().length > 0);
 
-// the role /get-roles registration hands out and reg reminders ping, so one ping reaches everyone
+// the role /notification-settings registration hands out and reg reminders ping, so one ping reaches everyone
 // who opted in instead of naming each of them
 export const REG_ROLE = 'Reg Reminders';
 
@@ -128,7 +134,7 @@ export const setResultColors = () => messageSettings().setColors === true;
 
 // what /t-o saved-list can narrow to the players on it, in the order it lists them. colors is set_colors' green and red,
 // which then only go by how someone on the list did
-export const LIST_POSTS = { streams: 'Stream alerts', sets: 'Set results', placements: 'Crew placements', recap: 'Weekly recap', upcoming: 'Upcoming this week', colors: 'Set result colors' };
+export const LIST_POSTS = { streams: 'Stream alerts', sets: 'Set results', placements: 'Tracked player placements', recap: 'Weekly recap', upcoming: 'Upcoming this week', colors: 'Set result colors' };
 
 // the saved list: a TO-picked part of the tracked players, for a big server where everyone tracked is too many
 export function savedList() {
@@ -139,13 +145,13 @@ export function savedList() {
 // whether this kind of post only covers the players on the list
 export const listOnly = (kind) => savedList().posts.includes(kind);
 
-// the tracked players a kind of post covers, keyed by user id like state.players: everyone tracked, or only
-// those on the list when it's set to that
-export function playersFor(kind) {
-  if (!listOnly(kind)) return state.players;
+// Ignore saved IDs once the player stops being tracked.
+export function savedPlayers() {
   const ids = new Set(savedList().userIds.map(String));
   return Object.fromEntries(Object.entries(state.players).filter(([userId]) => ids.has(userId)));
 }
+
+export const playersFor = (kind) => listOnly(kind) ? savedPlayers() : state.players;
 
 // whether a set counts for a kind of post: always, or with someone from the list in it when it's set to that
 export function setCounts(kind, set) {

@@ -36,7 +36,7 @@ test('a value can land anywhere in the spanish, and a line with no spanish stays
   assert.equal(t`${'Crew'}'s progress`, 'Progreso de Crew');
   assert.equal(t('not a line the bot has'), 'not a line the bot has');
   // a value that looks like a placeholder goes in as it is
-  assert.equal(t`Linked to ${'{1}'}`, 'Vinculado a {1}');
+  assert.equal(t`Stopped tracking ${'{1}'}.`, 'Dejé de seguir a {1}.');
 });
 
 test('a context tells two spanish lines apart and never shows in english', () => {
@@ -145,8 +145,8 @@ test('/help reads in spanish, short and full, within discord\'s card limit', () 
   const full = help(true);
   assert.ok(full.every((card) => card.data.description.length <= 4096));
   assert.match(full[0].data.description, /^-# Página 1\/\d/);
-  assert.ok(full.some((card) => /\*\*Vincularte\*\*/.test(card.data.description)));
-  assert.ok(full.every((card) => !/\*\*Linking yourself\*\*|\*\*Player stats\*\*/.test(card.data.description)));
+  assert.ok(full.some((card) => /hide_inactive:True` oculta/.test(card.data.description)));
+  assert.ok(full.every((card) => !/\/(?:un)?link\b|\*\*Player stats\*\*/.test(card.data.description)));
 });
 
 test('only the languages servers use get fun posts made ahead', () => {
@@ -169,12 +169,12 @@ test('only the languages servers use get fun posts made ahead', () => {
 });
 
 test('an Undo pressed too late answers in the language at the press, not the one at startup', async () => {
-  // players.js registers the unlink kind when it loads
+  // players.js registers the untrack kind when it loads
   const { handleChoice } = await import('../src/commands/confirm.js');
   await import('../src/commands/players.js');
   let reply;
   const press = {
-    customId: 'undo:unlink:x:me', user: { id: 'me' },
+    customId: 'undo:untrack:x:me', user: { id: 'me' },
     update: async () => {},
     followUp: async (result) => { reply = result; },
   };

@@ -32,7 +32,7 @@ test('registers run, scout, and progress with their required inputs', () => {
   assert.equal(commands.find(c => c.name === 'scout').options[0].autocomplete, true);
 });
 
-test('scout tells a tracked player saved without their discord to /link, without checking everyone tracked', async () => {
+test('scout tells a tracked player saved without their discord to connect Discord on start.gg, without checking everyone tracked', async () => {
   state.players = Object.fromEntries(Array.from({ length: 60 }, (_, i) => [i + 1, { ...crewPlayer, userId: i + 1, playerId: 100 + i }]));
   mockApi(() => assert.fail('nobody is saved with this discord, so there is nothing to check'));
   const replies = [];
@@ -41,14 +41,14 @@ test('scout tells a tracked player saved without their discord to /link, without
     options: { getSubcommand: () => null, getString: () => 'target' },
     deferReply: async () => {}, editReply: async r => replies.push(r),
   });
-  assert.match(replies.at(-1), /\/link/);
+  assert.match(replies.at(-1), /Connect Discord on start\.gg/);
 });
 
 test('scout refuses untracked Discord callers before fetching an opponent', async () => {
   state.players = { 1: { ...crewPlayer, discordId: 'outsider' } };
   mockApi(({ query }) => {
     assert.match(query, /authorizations/);
-    return { u1: { player: { gamerTag: 'Active' }, authorizations: [{ externalId: 'allowed' }] } };
+    return { u1: { id: 1, slug: 'user/active', player: { id: 10, gamerTag: 'Active' }, authorizations: [{ externalId: 'allowed' }] } };
   });
   const replies = [];
   await handleCommand({
@@ -56,7 +56,7 @@ test('scout refuses untracked Discord callers before fetching an opponent', asyn
     options: { getSubcommand: () => null, getString: (name) => (name === 'opponent' ? 'target' : null) },
     deferReply: async () => {}, editReply: async r => replies.push(r),
   });
-  assert.match(replies.at(-1), /\/link/);
+  assert.match(replies.at(-1), /Connect Discord on start\.gg/);
 });
 
 test('tracked callers can scout an untracked opponent without adding them', async () => {
@@ -65,7 +65,7 @@ test('tracked callers can scout an untracked opponent without adding them', asyn
   const set = node('scout-meeting', 150);
   mockApi(({ query }) => {
     if (query.includes('user(slug:')) return { user: { id: 2, slug: 'user/target', player: { id: 99, gamerTag: 'Target' } } };
-    if (query.includes('authorizations')) return { u1: { player: { gamerTag: 'Active' }, authorizations: [{ externalId: 'allowed' }] } };
+    if (query.includes('authorizations')) return { u1: { id: 1, slug: 'user/active', player: { id: 10, gamerTag: 'Active' }, authorizations: [{ externalId: 'allowed' }] } };
     return { player: { sets: { pageInfo: { totalPages: 1 }, nodes: [{ ...set,
       games: [{ winnerId: 10, selections: [{ entrant: { id: 99 }, character: { name: 'Fox' } }] }],
     }] } } };
@@ -87,7 +87,7 @@ test('scout takes a tracked player pick, with no start.gg link lookup', async ()
   const set = node('scout-pick', 150);
   mockApi(({ query }) => {
     if (query.includes('user(slug:')) return assert.fail('a list pick needs no link lookup');
-    if (query.includes('authorizations')) return { u1: { player: { gamerTag: 'Active' }, authorizations: [{ externalId: 'allowed' }] } };
+    if (query.includes('authorizations')) return { u1: { id: 1, slug: 'user/active', player: { id: 10, gamerTag: 'Active' }, authorizations: [{ externalId: 'allowed' }] } };
     return { player: { sets: { pageInfo: { totalPages: 1 }, nodes: [{ ...set,
       games: [{ winnerId: 10, selections: [{ entrant: { id: 99 }, character: { name: 'Fox' } }] }],
     }] } } };
@@ -108,7 +108,7 @@ test('Scout them from the Apps menu shows their characters like /scout does', as
   state.players = { 1: { ...crewPlayer, discordId: 'allowed' }, 2: { userId: 2, playerId: 99, tag: 'Target', slug: 'user/target', discordId: 'target-discord' } };
   const set = node('scout-menu', 150);
   mockApi(({ query }) => {
-    if (query.includes('authorizations')) return { u1: { player: { gamerTag: 'Active' }, authorizations: [{ externalId: 'allowed' }] } };
+    if (query.includes('authorizations')) return { u1: { id: 1, slug: 'user/active', player: { id: 10, gamerTag: 'Active' }, authorizations: [{ externalId: 'allowed' }] } };
     return { player: { sets: { pageInfo: { totalPages: 1 }, nodes: [{ ...set,
       games: [{ winnerId: 10, selections: [{ entrant: { id: 99 }, character: { name: 'Fox' } }] }],
     }] } } };
@@ -194,7 +194,7 @@ test('scout verbose covers their history, habits, matchups, stages and your odds
   // their lifetime numbers, including how they do against the crew
   assert.equal(cards[0].author.name, 'Scouting');
   assert.equal(cards[0].title, 'Target');
-  assert.match(text, /Vs the crew: \*\*Crew\*\* 1-1/);
+  assert.match(text, /Vs tracked players: \*\*Crew\*\* 1-1/);
 
   assert.match(text, /Form and tendencies\n### Recent form\n\*\*Ultimate:\*\* 2-2 \(50%\) · last 4 sets · none in the last 90 days/);
   assert.ok(text.includes([
@@ -288,7 +288,7 @@ test('scout verbose goes through their whole history and every event, and stays 
   const eventsFor = new Set();
   mockApi(({ query, variables }) => {
     if (query.includes('user(slug:')) return { user: { id: 2, slug: 'user/deep', player: { id: 98, gamerTag: 'Deep' } } };
-    if (query.includes('authorizations')) return { u1: { player: { gamerTag: 'Active' }, authorizations: [{ externalId: 'allowed' }] } };
+    if (query.includes('authorizations')) return { u1: { id: 1, slug: 'user/active', player: { id: 11, gamerTag: 'Active' }, authorizations: [{ externalId: 'allowed' }] } };
     if (query.includes('events(query:')) {
       eventsFor.add(variables.id);
       return { user: { events: { pageInfo: { totalPages: 1 }, nodes: [{ ...event, state: 'COMPLETED', userEntrant: { initialSeedNum: 3, isDisqualified: false, standing: { placement: 2 } } }] } } };

@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { mockApi } from './fixtures.js';
 
-// next opponent cards: a set with both players known that hasn't started, for /get-roles next and tracked tournaments
+// next opponent cards: a set with both players known that hasn't started, for /notification-settings next and tracked tournaments
 const directory = mkdtempSync(join(tmpdir(), 'sama-next-'));
 process.env.STATE_DIR = directory;
 // the fun posts would call Claude on import
@@ -20,7 +20,7 @@ after(() => { globalThis.fetch = originalFetch; rmSync(directory, { recursive: t
 
 const now = Math.floor(Date.now() / 1000);
 const DAY = 86400;
-// a tracked tournament going on now, and one nobody tracks that a /get-roles next person is in
+// a tracked tournament going on now, and one nobody tracks that a /notification-settings next person is in
 const weekly = { name: 'Weekly', slug: 'tournament/weekly', isOnline: false, images: [], startAt: now - 3600, endAt: now + 3600 };
 const elsewhere = { name: 'Elsewhere', slug: 'tournament/elsewhere', isOnline: false, images: [], startAt: now - 3600, endAt: now + 3600 };
 const trackedWeekly = (posts = {}) => ({
@@ -120,7 +120,7 @@ beforeEach(() => {
   });
 });
 
-test('a /get-roles next person gets their first opponent with a ping, at an untracked tournament', async () => {
+test('a /notification-settings next person gets their first opponent with a ping, at an untracked tournament', async () => {
   // linked, so known without being tracked
   state.links = { d10: { userId: 1, playerId: 10, tag: 'Active', slug: 'user/active', discordId: 'd10' } };
   state.nextPings = ['d10'];
@@ -156,7 +156,7 @@ test('a tracked tournament posts everyone\'s next opponent but leaves round 1 ou
   const channel = fakeChannel();
   await run(channel);
 
-  // nobody has /get-roles next on, so only the event gets asked about
+  // nobody has /notification-settings next on, so only the event gets asked about
   assert.deepEqual(asked, ['e70']);
   // nobody tracked in it, so the sides keep start.gg's order
   assert.deepEqual(titles(channel), ['Next opponent · Rival vs Opponent']);
@@ -169,7 +169,7 @@ test('a tracked tournament posts everyone\'s next opponent but leaves round 1 ou
   assert.deepEqual(state.buttons.map(({ setId, channelId }) => [setId, channelId]), [['602', 'thread-7']]);
 });
 
-test('round 1 at a tracked tournament still posts for someone with /get-roles next on', async () => {
+test('round 1 at a tracked tournament still posts for someone with /notification-settings next on', async () => {
   state.tournaments = trackedWeekly();
   state.players = { 1: { userId: 1, playerId: 10, tag: 'Active', slug: 'user/active', discordId: 'd10' } };
   state.nextPings = ['d10'];
@@ -222,34 +222,6 @@ test('a round-robin player gets their soonest set only, and the next once they p
   assert.deepEqual(pooled.sent.slice(1).map((each) => each.content), ['<@d10> Next opponent', undefined]);
 });
 
-// opt-out off: every tournament follows /t-o auto-posts for now. next off there is in the test below and the one before
-// test('next off for a tournament posts nothing there, pings included', async () => {
-//   state.tournaments = trackedWeekly({ next: false });
-//   state.links = { d10: { userId: 1, playerId: 10, tag: 'Active', slug: 'user/active', discordId: 'd10' } };
-//   state.nextPings = ['d10'];
-//   serve({ next: { 10: [unplayed('641', [10, 99])] }, events: { 70: [unplayed('641', [10, 99]), unplayed('642', [20, 30])] } });
-//   const channel = fakeChannel();
-//   await run(channel);
-//   // off for the tournament, so its event isn't read either
-//   assert.deepEqual(asked, ['p10']);
-//   assert.equal(channel.sent.length, 0);
-//   // off isn't consumed, so a set still unplayed when it comes back on posts then
-//   assert.deepEqual(state.nextPosted, []);
-//   delete state.tournaments[7].tracked.posts.next;
-//   await run(channel);
-//   assert.deepEqual(titles(channel), ['Next opponent · Active vs Opponent', 'Next opponent · Rival vs Third']);
-//
-//   // the server switch is the default, untracked tournaments included
-//   Object.assign(state, { nextPosted: [], nextPosts: [], tournaments: {}, messages: { next: false } });
-//   api.next[10] = [unplayed('643', [10, 99], { tournament: elsewhere })];
-//   await run(channel);
-//   assert.equal(channel.sent.length, 2);
-//   assert.deepEqual(state.nextPosted, []);
-//   state.messages = {};
-//   await run(channel);
-//   assert.equal(channel.sent.length, 3);
-//   assert.deepEqual(state.nextPosted, ['643:10:99']);
-// });
 
 test('the same check twice posts once', async () => {
   state.tournaments = trackedWeekly();
@@ -330,7 +302,7 @@ test('doubles pings all four with no Head to head button', async () => {
   assert.equal(channel.sent.length, 1);
 });
 
-test('turning /get-roles next on catches a card already posted, pinging just them', async () => {
+test('turning /notification-settings next on catches a card already posted, pinging just them', async () => {
   state.tournaments = trackedWeekly();
   state.links = {
     d10: { userId: 1, playerId: 10, tag: 'Active', slug: 'user/active', discordId: 'd10' },
@@ -500,7 +472,7 @@ test('a set that empties and fills again with the same players posts once', asyn
   assert.equal(channel.sent.length, 1);
 });
 
-test('no request goes out when nobody has /get-roles next on and no tracked tournament is live with next on', async () => {
+test('no request goes out when nobody has /notification-settings next on and no tracked tournament is live with next on', async () => {
   // no tracked tournament going on, one already over, and a ping with no start.gg to go by
   state.tournaments = {
     8: { id: 8, name: 'Old', slug: 'tournament/old', startAt: now - 3 * DAY, endAt: now - 3 * DAY + 3600, tracked: { by: 'manual', at: 0, posts: {} } },
@@ -512,7 +484,7 @@ test('no request goes out when nobody has /get-roles next on and no tracked tour
   assert.deepEqual(asked, []);
   assert.equal(channel.sent.length, 0);
 
-  // next off server-wide, so a /get-roles next person's sets could only post where a live tracked tournament turned it on
+  // next off server-wide, so a /notification-settings next person's sets could only post where a live tracked tournament turned it on
   state.links = { d10: { userId: 1, playerId: 10, tag: 'Active', slug: 'user/active', discordId: 'd10' } };
   Object.assign(state, { nextPings: ['d10'], messages: { next: false } });
   await run(channel);

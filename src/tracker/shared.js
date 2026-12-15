@@ -3,7 +3,7 @@ import { RESTJSONErrorCodes } from 'discord.js';
 import * as startgg from '../startgg.js';
 import * as embeds from '../embeds/index.js';
 import { state } from '../store.js';
-import { messageEnabled, postsOn, TOURNAMENT_POSTS } from '../message-settings.js';
+import { messageEnabled, postsOn } from '../message-settings.js';
 
 // tuned for one server, where start.gg's 80 requests a minute have room to spare: sets, stream alerts, match calls
 // and next opponents every 30 seconds, tournaments, reminders, top 8s and placements every 5 minutes. commands
@@ -48,12 +48,11 @@ export const DM_LOOKAHEAD_HOURS = 2;
 export const RUNS_LATE_HOURS = 6;
 // slippi ranks only change after ranked sets, and its API isn't public, so it gets asked less than start.gg
 export const SLIPPI_CHECK_MINUTES = 10;
-// one or two games a week, so daily is plenty except near kickoff, when a
-// final can land any minute over about 4 hours
-export const BILLS_BASELINE_HOURS = 24;
-export const BILLS_GAMEDAY_MINUTES = 5;
-export const BILLS_PREGAME_HOURS = 1;
-export const BILLS_POSTGAME_HOURS = 8;
+// Bills and Sabres share a daily poll outside game windows.
+export const SPORTS_BASELINE_HOURS = 24;
+export const SPORTS_GAMEDAY_MINUTES = 5;
+export const SPORTS_PREGAME_HOURS = 1;
+export const SPORTS_POSTGAME_HOURS = 8;
 // players with no connect code on start.gg get looked at again this often, in case they play a netplay tournament since
 export const SLIPPI_SEARCH_DAYS = 7;
 export const SLIPPI_SKIPPED_KEPT = 1000;
@@ -96,7 +95,7 @@ export function secondsNow() {
 // for /sama-status
 export const health = {
   startedAt: secondsNow(), downSince: null, skippedBefore: null, setCheck: null, setError: null, tournamentCheck: null, slippiCheck: null, slippiError: null, threadError: null,
-  billsCheck: null, billsError: null,
+  billsCheck: null, billsError: null, sabresCheck: null, sabresError: null,
 };
 
 // the posts channel. a single-server build sets it once at startup. multi-server checks all run at once,
@@ -154,12 +153,17 @@ export function queued(check) {
   let last = Promise.resolve();
   let waiting = false;
   return () => {
-    if (waiting) return;
+    if (waiting) return last;
     waiting = true;
     last = last.then(() => {
       waiting = false;
+      // the /master kill switch: checked when the run starts, so a kill mid-wait still stops it
+      if (state.emergency?.killed) return;
       return startgg.inBackground(check);
     }).catch(console.error);
+    // whoever kicked a check off (the master view's buttons) can await the run that covers it instead
+    // of being told it finished while it was only queued
+    return last;
   };
 }
 
@@ -168,7 +172,7 @@ export function queued(check) {
 export async function post(list, type, dueAt, postChannel = currentChannel(), tournament = null) {
   const sent = [];
   // a tournament's own override counts for the kinds it has one of
-  const on = () => (TOURNAMENT_POSTS.includes(type) ? postsOn(type, tournament, dueAt) : messageEnabled(type, dueAt));
+  const on = () => !state.emergency?.killed && postsOn(type, tournament, dueAt);
   for (const batch of embeds.messages(list)) {
     // roll calls and placements name people but never ping them
     if (on()) sent.push(await postChannel.send({ embeds: batch, allowedMentions: { parse: [] } }));

@@ -2,49 +2,75 @@ import * as startgg from '../startgg.js';
 import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
 import { periodSummary, weeklyPeriod } from '../reports.js';
-import { messageEnabled, messageSettings, playersFor } from '../message-settings.js';
+import { messageEnabled, messageSettings, playersFor, savedList, savedPlayers } from '../message-settings.js';
+import { t } from '../i18n.js';
 import { currentChannel, secondsNow } from './shared.js';
+
+// All three weekly posts use the same set and placement lookups, even when their audiences overlap.
+async function weeklyRows(players, period) {
+  const rows = [];
+  const played = await startgg.getActivePlayers(players.map((player) => player.playerId), period.since);
+  for (const player of players) {
+    if (!played.has(player.playerId)) continue;
+    const sets = await startgg.getPeriodHistory(player.playerId, period.since, period.until);
+    const summary = periodSummary(player, sets, [], period.since, period.until);
+    if (!summary.played.length) continue;
+    // Include finishes for events that began before this week but had sets in it.
+    const events = await startgg.getEventHistory(player.userId);
+    const playedEvents = new Set(summary.played.map(({ set }) => set.event.slug));
+    summary.finishes = events.filter(({ event, dq }) => !dq && playedEvents.has(event.slug));
+    rows.push({ player, summary });
+  }
+  return rows.sort((a, b) => a.player.tag.localeCompare(b.player.tag));
+}
 
 export async function postWeeklyRecap(postChannel = currentChannel(), now = secondsNow()) {
   const period = weeklyPeriod(now, messageSettings());
-  // turning it back on or changing the schedule waits for the next recap instead of sending an overdue one
-  const canPost = () => messageEnabled('recap', period.until) && period.until > (messageSettings().recapChangedAt ?? 0);
-  if (!period || !canPost() || (state.weeklyRecap?.until === period.until && state.weeklyRecap.done)) return;
-  // built once and saved, so a restart partway through sends the rest instead of starting over
-  if (state.weeklyRecap?.until !== period.until) {
-    const crew = [];
-    // everyone tracked, or only the saved list when /t-o saved-list narrows the recap to it
-    const players = Object.values(playersFor('recap'));
-    // most of a big tracked list didn't play that week, and one request rules out 50 of them
-    const played = await startgg.getActivePlayers(players.map((player) => player.playerId), period.since);
-    for (const player of players) {
-      if (!played.has(player.playerId)) continue;
-      const sets = await startgg.getPeriodHistory(player.playerId, period.since, period.until);
-      const summary = periodSummary(player, sets, [], period.since, period.until);
-      // only people with a set that wasn't a DQ
-      if (!summary.played.length) continue;
-      // placements from events they played in this week, including ones that started the week before
-      const events = await startgg.getEventHistory(player.userId);
-      const playedEvents = new Set(summary.played.map(({ set }) => set.event.slug));
-      summary.finishes = events.filter(({ event, dq }) => !dq && playedEvents.has(event.slug));
-      // removed while this was running
-      if (state.players[player.userId]) crew.push({ player, summary });
+  if (!period) return;
+  const { until } = period;
+  const canPost = (type) => messageEnabled(type, until) && until > (messageSettings().recapChangedAt ?? 0);
+  const pending = [
+    { type: 'recap', key: 'weeklyRecap', players: () => playersFor('recap'), cards: embeds.weeklyRecap },
+    { type: 'weekly_results', key: 'weeklyResults', players: () => state.players, cards: (rows) => embeds.weeklyStandings(rows, period, t('Tracked players')) },
+    { type: 'saved_weekly', key: 'savedWeekly', players: savedPlayers, cards: (rows) => embeds.weeklyStandings(rows, period, savedList().name || t('Saved list')) },
+  ].filter(({ type, key }) => canPost(type) && !(state[key]?.until === until && state[key].done));
+
+  const fresh = pending.filter(({ key }) => state[key]?.until !== until);
+  if (fresh.length) {
+    const players = Object.assign({}, ...fresh.map((job) => job.players()));
+    const rows = await weeklyRows(Object.values(players), period);
+    for (const { type, key, players, cards } of fresh) {
+      if (!canPost(type)) continue;
+      const current = players();
+      const included = rows.filter(({ player }) => current[player.userId]);
+      const batches = included.length ? embeds.messages(cards(included, period)) : [];
+      state[key] = { until, sent: 0, done: false, batches: batches.map((batch) => batch.map((embed) => embed.toJSON())) };
     }
-    crew.sort((a, b) => a.player.tag.localeCompare(b.player.tag));
-    if (!canPost()) return;
-    const batches = crew.length ? embeds.messages(embeds.weeklyRecap(crew, period)) : [];
-    state.weeklyRecap = { until: period.until, sent: 0, done: false, batches: batches.map((batch) => batch.map((embed) => embed.toJSON())) };
     save();
   }
-  for (let i = state.weeklyRecap.sent; i < state.weeklyRecap.batches.length; i++) {
-    if (!canPost()) return;
-    await postChannel.send({ embeds: state.weeklyRecap.batches[i], allowedMentions: { parse: [] } });
-    state.weeklyRecap.sent = i + 1;
-    save();
+
+  // Save progress separately so a retry never resends a completed card or message batch.
+  let failure;
+  for (const { type, key } of pending) {
+    const progress = state[key];
+    if (!canPost(type) || progress?.until !== until) continue;
+    while (progress.sent < progress.batches.length && canPost(type)) {
+      try {
+        await postChannel.send({ embeds: progress.batches[progress.sent], allowedMentions: { parse: [] } });
+      } catch (err) {
+        failure ??= err;
+        break;
+      }
+      progress.sent++;
+      save();
+    }
+    if (progress.sent === progress.batches.length) {
+      progress.done = true;
+      delete progress.batches;
+      save();
+    }
   }
-  state.weeklyRecap.done = true;
-  delete state.weeklyRecap.batches;
-  save();
+  if (failure) throw failure;
 }
 
 // Upcoming this week, on its own day and time: tracked tournaments and the ones tracked players are in that start

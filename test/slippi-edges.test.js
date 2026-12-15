@@ -15,7 +15,7 @@ const startgg = await import('../src/startgg.js');
 startgg.setRequestGap(0);
 const { postRankChanges, findSlippiCodes, health } = await import('../src/tracker.js');
 const { postSeasonWrapUp } = await import('../src/tracker/slippi.js');
-const { slippiAdd, slippiRank, slippiChoices } = await import('../src/commands/slippi.js');
+const { slippiAdd, slippiRank, slippiChoices, slippiLeaderboard } = await import('../src/commands/slippi.js');
 const originalFetch = globalThis.fetch;
 after(() => { globalThis.fetch = originalFetch; rmSync(directory, { recursive: true, force: true }); });
 
@@ -60,7 +60,7 @@ function command({ id = 'me', values = {}, to = false, picked = null } = {}) {
   const interaction = {
     user: { id }, guild: null, deferred: false, replied: false,
     memberPermissions: { has: () => to },
-    options: { getString: (name) => values[name] ?? null, getUser: () => picked, getMember: () => null },
+    options: { getBoolean: (name) => values[name] ?? null, getString: (name) => values[name] ?? null, getUser: () => picked, getMember: () => null },
     reply: async (body) => { said.push(body); interaction.replied = true; },
     deferReply: async () => { interaction.deferred = true; },
     deleteReply: async () => {},
@@ -82,7 +82,7 @@ beforeEach(() => {
 test('/slippi add with no code says what it needs, for yourself and for someone else', async () => {
   const self = command();
   await slippiAdd(self.interaction);
-  assert.match(reading(self.said), /Add a connect code.*\/link/);
+  assert.match(reading(self.said), /Add a connect code.*connect Discord on start\.gg/);
 
   const other = command({ to: true, picked: { id: 'them', displayName: 'Them' } });
   await slippiAdd(other.interaction);
@@ -182,4 +182,26 @@ test('a season nobody on the watchlist finished gets marked, with no card', asyn
   await postSeasonWrapUp(new Map([['gone', { seasons: [season] }]]), { send: async (message) => { sent.push(message); } }, now());
   assert.deepEqual(sent, []);
   assert.deepEqual(state.slippiWrapped, ['Season 5']);
+});
+
+test('hide_inactive keeps pending players with one ranked set and never changes the watchlist', async () => {
+  const show = async (hide_inactive) => {
+    const { interaction, said } = command({ values: { hide_inactive } });
+    await slippiLeaderboard(interaction);
+    const { embeds: [card], files: [badge] } = said[0];
+    assert.equal(card.data.thumbnail.url, `attachment://${badge.name}`);
+    return card.data;
+  };
+  state.slippi = {
+    idle: { name: 'Idle', code: 'IDLE#1', rank: 'Unranked', updates: 0, wins: 0, losses: 0 },
+    active: { name: 'Playing', code: 'PLAY#1', rank: 'Pending', updates: 1, wins: 0, losses: 1 },
+  };
+  const card = await show(true);
+  assert.match(card.title, /leaderboard · 1/);
+  assert.match(card.description, /Playing.*0-1/);
+  assert.doesNotMatch(card.description, /Idle/);
+  assert.match((await show()).description, /Idle/);
+  delete state.slippi.active;
+  assert.match((await show(true)).description, /Nobody on the watchlist has played/);
+  assert.match((await show(false)).description, /Idle/);
 });

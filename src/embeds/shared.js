@@ -13,16 +13,16 @@ export { count, ordinal, t, listOf } from '../i18n.js';
 // paints set results with, so no other tournament or reminder card uses them or anything close: a match call in red
 // read as a loss. slippi and the games keep their own colors, which their cards' badges and art make plain
 export const colors = {
-  // outcomes: set results and the Bills final. clash is two tracked players meeting, and /h2h, /predict and
+  // outcomes: set results and Buffalo game finals. clash is two tracked players meeting, and /h2h, /predict and
   // /scout's matchup card, which are the same two players facing off
   win: 0x22c55e,
   loss: 0xef4444,
   clash: 0xf59e0b,
   setDefault: 0x0891b2, // set results with colors off, or when nobody tracked played
   reset: 0x6b7280, // a result the TO took back
-  // lookups, plus tournament info before it starts: Tournament starting posts, /who-registered, /upcoming
+  // lookups, plus tournament info before it starts: Tournament starting posts, /who-registered, /tracked-upcoming
   brand: 0x5b21b6,
-  // during a tournament: match calls, /run, and /bracket, /stream_link and /upcoming once it's started. stream
+  // during a tournament: match calls, /run, and /bracket-path, /stream_link and /tracked-upcoming once it's started. stream
   // alerts keep twitch's purple next to it
   live: 0xc026d3,
   stream: 0x9146ff,
@@ -42,6 +42,7 @@ export const colors = {
   brawl: 0x92400e, // dark bronze, so it never reads as the results yellow
   pplus: 0x14b8a6,
   bills: 0x00338d,
+  sabres: 0x003087,
   samai: 0x0b4a6b, // sam.ai's own navy, for /samai
 };
 

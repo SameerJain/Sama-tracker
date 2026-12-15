@@ -128,7 +128,7 @@ function connectCodes(...sides) {
     .join(' · ');
 }
 
-// a set with both players known that hasn't started, for /get-roles next and tracked tournaments. the tracked side
+// a set with both players known that hasn't started, for /notification-settings next and tracked tournaments. the tracked side
 // goes first, otherwise start.gg's order. start.gg fills startAt from the round's schedule, so a time already
 // gone by is the pool's start and gets left out
 export function nextOpponent(set, players, now = Math.floor(Date.now() / 1000)) {
@@ -366,10 +366,24 @@ function registeredByEvent(entries, members) {
   return lines;
 }
 
+const byPlacement = (a, b) => (a.placement ?? Infinity) - (b.placement ?? Infinity);
+
+// One saved-list post across all brackets, even when regular placements are off.
+export function savedResults(tournament, players, name) {
+  const lines = [];
+  for (const entries of groupByEvent(tournament, players)) {
+    if (lines.length) lines.push('');
+    lines.push(`**${escapeMarkdown(eventTitle(entries[0]))}**`, ...entries.sort(byPlacement).map(placementText));
+  }
+  if (!lines.length) return [];
+  const label = t`Standings · ${name || t('Saved list')}`;
+  return withLines(tournamentEmbed(colors.results, label, tournament), lines);
+}
+
 // one embed per event, best placement first. notable upset wins saved while sets posted go under the placements
 export function results(tournament, players) {
   return groupByEvent(tournament, players).flatMap((entries) => {
-    entries.sort((a, b) => (a.placement ?? Infinity) - (b.placement ?? Infinity));
+    entries.sort(byPlacement);
     const lines = entries.map(placementText);
     const upsets = (tournament.notableUpsets ?? []).filter((upset) => upset.eventSlug === entries[0].eventSlug)
       .sort((a, b) => b.factor - a.factor).slice(0, 3).map((upset) => upsetText(upset, players));
@@ -444,8 +458,8 @@ export function upcoming(tournaments, players, who, { minimum = 0 } = {}) {
   if (!tournaments.length) {
     const everyone = who === 'everyone';
     let description = everyone ? t('Nobody is registered for anything yet.') : t`${escapeMarkdown(who)} isn't registered for anything yet.`;
-    if (minimum > 1 && everyone) description = t`No upcoming tournament has ${minimum} or more of the crew registered yet.`;
-    if (minimum > 1 && !everyone) description = t`${escapeMarkdown(who)} has no upcoming tournament with ${minimum} or more of the crew registered yet.`;
+    if (minimum > 1 && everyone) description = t`No upcoming tournament has ${minimum} or more tracked players registered yet.`;
+    if (minimum > 1 && !everyone) description = t`${escapeMarkdown(who)} has no upcoming tournament with ${minimum} or more tracked players registered yet.`;
     return [baseEmbed(colors.brand).setTitle(t`Upcoming · ${escapeMarkdown(who)}`).setDescription(description)];
   }
 
@@ -470,7 +484,7 @@ function upcomingCard(tournament, players, label, color) {
     // what will post from it, which is the difference people miss: a tracked tournament posts every set
     tournament.tracked ? t('**Posts:** every set, it\'s tracked') : t('**Posts:** only tracked players\' sets, it isn\'t tracked'),
     // a tracked tournament shows before anyone from the crew signs up
-    eventsByUser.size ? t('**Players:**') : t('Nobody from the crew registered yet.'),
+    eventsByUser.size ? t('**Players:**') : t('No tracked players have registered yet.'),
   ];
   for (const [userId, events] of eventsByUser) {
     lines.push(`${playerLink(players[userId])}: ${events.map(escapeMarkdown).join(', ')}`);

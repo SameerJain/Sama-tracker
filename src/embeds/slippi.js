@@ -4,7 +4,7 @@ import { FOOTER, baseEmbed, colors, withLines, winLoss, ordinal, count, percent,
 
 const SLIPPI_FOOTER = `${FOOTER} · Slippi`;
 // the leaderboard stops here, the rest just get counted
-export const LEADERBOARD_SHOWN = 50;
+const LEADERBOARD_SHOWN = 50;
 const SEASONS_SHOWN = 3;
 // on the melee card of /characters
 const RANKED_CHARACTERS_SHOWN = 5;
@@ -70,9 +70,10 @@ export function leaderboardOrder(entries) {
 
 // the leader's rank badge goes on top, the slippi logo when there's nobody. each line has their most played
 // character, since there's one picture a card
-export function slippiLeaderboard(entries, players) {
+export function slippiLeaderboard(entries, players, inactive = false) {
   const all = leaderboardOrder(entries);
   const embed = baseEmbed(colors.slippi, SLIPPI_FOOTER).setTitle(t`Slippi leaderboard · ${all.length}`);
+  if (inactive) return [embed.setThumbnail(`attachment://${LOGO.name}`).setDescription(t('Nobody on the watchlist has played a ranked set this season.'))];
   if (!all.length) {
     return [embed.setThumbnail(`attachment://${LOGO.name}`).setDescription(t('Nobody on the watchlist yet. `/slippi add` a connect code, or wait for the daily search to find tracked players\' codes on start.gg.'))];
   }

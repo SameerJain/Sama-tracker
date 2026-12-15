@@ -9,6 +9,7 @@ const directory = mkdtempSync(join(tmpdir(), 'sama-ask-'));
 process.env.STATE_DIR = directory;
 delete process.env.ANTHROPIC_API_KEY;
 const { askSmash } = await import('../src/ask.js');
+const { HELPER_MODEL } = await import('../src/fun/generated.js');
 const { setRequestGap } = await import('../src/startgg.js');
 setRequestGap(0);
 after(() => rmSync(directory, { recursive: true, force: true }));
@@ -48,6 +49,8 @@ test('AI follows read-only tool requests without tacking a sources list onto eve
   assert.equal(lookedUp, 'user/deadbeef');
   assert.equal(answer, 'Here are the recorded results.', 'citation blocks join into one sentence, with no Sources list added');
   assert.match(requests[1].messages.at(-1).content[0].content, /setWins/);
+  assert.equal(HELPER_MODEL, 'claude-haiku-5-5', 'the helper stays on haiku while fun posts moved to sonnet');
+  assert.ok(requests.every((request) => request.model === HELPER_MODEL), 'every helper request, validator included, uses haiku');
   assert.equal(requests[0].tools[0].max_uses, 5);
   assert.deepEqual(requests.find((r) => r.system.startsWith('Check whether')).thinking, { type: 'disabled' }, 'between_tools is sonnet 5.5 only and 400s on haiku');
   assert.equal(requests[0].tools[0].allowed_domains, undefined, 'web search can reach any public page');
@@ -169,6 +172,40 @@ test('video questions can read transcripts rather than treating a title as evide
   } });
   assert.deepEqual(input, { video: 'aaaaaaaaaaa', from: 8 });
   assert.match(answer, /&t=8s/);
+});
+
+test('an oversized tool result keeps whole records and says what was left out', async () => {
+  let sent;
+  let stage = 0;
+  const client = { messages: { create: async (request) => {
+    if (request.system.startsWith('Check whether')) return { content: [{ type: 'text', text: 'YES' }] };
+    if (stage++ === 0) return { content: [{ type: 'tool_use', name: 'startgg_player', id: 'big', input: { profile: 'user/deadbeef' } }] };
+    sent = request.messages.at(-1).content[0].content;
+    return { content: [{ type: 'text', text: 'A useful answer.' }] };
+  } } };
+  await askSmash('How often did Big attend?', { client, lookup: async () => ({ tag: 'Big', history: Array.from({ length: 2000 }, (_, i) => ({ set: i, note: 'x'.repeat(40) })) }) });
+  assert.ok(sent.length <= 30000);
+  const parsed = JSON.parse(sent);
+  assert.equal(parsed.truncated, true);
+  assert.equal(parsed.tag, 'Big');
+  assert.ok(parsed.history.length > 100 && parsed.history.length < 2000);
+  assert.equal(typeof parsed.history.at(-1).set, 'number');
+
+  // no list to shrink (one huge field) and a plain string both still come back as whole, bounded JSON
+  const round = async (result) => {
+    sent = undefined;
+    stage = 0;
+    await askSmash('How often did Big attend?', { client, lookup: async () => result });
+    return JSON.parse(sent);
+  };
+  const preview = await round({ blob: 'x'.repeat(40000) });
+  assert.equal(preview.truncated, true);
+  assert.ok(sent.length <= 30000);
+  const blobbed = await round('y'.repeat(40000));
+  assert.ok(sent.length <= 30000 && blobbed.endsWith('[truncated]'));
+  const wrapped = await round(Array.from({ length: 2000 }, (_, i) => ({ set: i, note: 'x'.repeat(40) })));
+  assert.equal(wrapped.truncated, true);
+  assert.ok(wrapped.results.length > 100 && wrapped.results.length < 2000);
 });
 
 test('context stays within one persons channel, is bounded, and keeps only plain exchanges', async () => {

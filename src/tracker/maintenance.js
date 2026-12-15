@@ -3,14 +3,14 @@ import * as startgg from '../startgg.js';
 import * as embeds from '../embeds/index.js';
 import { t } from '../i18n.js';
 import {
-  forGuild, guildId, guildIds, guildLocal, isMultiGuild, migrateLegacyToGuild, postsChannelId, readHeartbeat, writeHeartbeat, state, save,
+  forGuild, guildId, guildIds, guildLocal, inGuildContext, isMultiGuild, migrateLegacyToGuild, postsChannelId, readHeartbeat, writeHeartbeat, state, save,
 } from '../store.js';
 import { syncDiscordEvents } from '../discord-events.js';
 import { messageEnabled } from '../message-settings.js';
 import { checkMatchmakingExpiry } from '../commands/matchmaking.js';
 import {
   currentChannel, inChannel, setChannel, secondsNow, health, queued, OUTAGE_MINUTES, HEARTBEAT_SECONDS, SET_CHECK_SECONDS, TOURNAMENT_CHECK_MINUTES,
-  PROFILE_CHECK_HOURS, SLIPPI_CHECK_MINUTES, PRUNE_CHECK_DAYS, PRUNE_AFTER_DAYS, EVENT_SYNC_MINUTES, BILLS_BASELINE_HOURS, CATCH_UP_HOURS,
+  PROFILE_CHECK_HOURS, SLIPPI_CHECK_MINUTES, PRUNE_CHECK_DAYS, PRUNE_AFTER_DAYS, EVENT_SYNC_MINUTES, SPORTS_BASELINE_HOURS, CATCH_UP_HOURS,
   POSTING_PERMISSIONS, HOUR, DAY,
 } from './shared.js';
 import { updateTournaments } from './tournaments.js';
@@ -25,7 +25,7 @@ import { clearFinishedButtons } from './buttons.js';
 import { postRegReminders, postDmReminders } from './reminders.js';
 import { postWeeklyRecap, postWeeklyUpcoming } from './recap.js';
 import { findSlippiCodes, postRankChanges } from './slippi.js';
-import { postBillsResults } from './bills.js';
+import { postGameResults } from './sports.js';
 
 // railway gives each deploy an id but no time, so the first start under a new id is when it went live.
 // railway restarting the same deploy keeps that time. the commit message goes with it for the bot
@@ -56,6 +56,7 @@ export function lastOutage(now = secondsNow()) {
 // multi-server ones post in every server's
 const noticesSending = new Set();
 export async function postStartNotice({ deploy = null, outage = null }, postChannel = null) {
+  if (state.emergency?.killed) return;
   if (!deploy && !outage) return;
   const send = async (target, where = '') => {
     const key = guildId() ?? 'single';
@@ -108,9 +109,9 @@ export function updatePresence(client, downSince = startgg.startggDownSince()) {
   }
 }
 
-// every repeating check and the bills timer, so a shutdown stops them all instead of leaving them running
+// every repeating check and the sports timer, so a shutdown stops them all instead of leaving them running
 const intervals = [];
-let billsTimeout = null;
+let sportsTimeout = null;
 let stopping = false;
 
 // the heartbeat and the status, for both kinds of start. the outage gets read before the first heartbeat
@@ -199,7 +200,7 @@ export function eachGuild(fn) {
       const postChannel = await guildChannel(id);
       if (!postChannel) continue;
       try {
-        await guildLocal.run(id, () => inChannel(postChannel, () => fn(id, postChannel)));
+        await inGuildContext(id, () => inChannel(postChannel, () => fn(id, postChannel)));
       } catch (err) {
         console.error(`background check failed in ${id}:`, err.message);
       }
@@ -222,7 +223,7 @@ function runInArea(area, fn) {
 export function stopTracking() {
   stopping = true;
   for (const id of intervals.splice(0)) clearInterval(id);
-  if (billsTimeout) clearTimeout(billsTimeout);
+  if (sportsTimeout) clearTimeout(sportsTimeout);
   channelCache.clear();
   areaCache.clear();
 }
@@ -255,7 +256,7 @@ function noteDowntime(oldest, outage, now) {
   if (outage) health.downSince = outage.from;
 }
 
-// every check once now, in this order, then every so many seconds. the bills have their own loop below
+// every check once now, in this order, then every so many seconds. sports have their own loop below
 function startChecks() {
   const checks = [
     [checkTournaments, TOURNAMENT_CHECK_MINUTES * 60],
@@ -272,7 +273,7 @@ function startChecks() {
     [checkMatchmaking, 60],
   ];
   for (const [check] of checks) check();
-  loopBills();
+  loopSports();
   intervals.push(...checks.map(([check, seconds]) => setInterval(check, seconds * 1000)));
 }
 
@@ -376,13 +377,17 @@ export function newTracked(player) {
   return { ...player, lastCheck: secondsNow(), trackedAt: secondsNow(), streamAlerts: false, setResults: false };
 }
 
-// picks up tag, avatar and connected discord changes for tracked and /link people, 20 a request
+// picks up tag, avatar and connected discord changes for tracked and connected profiles, 20 a request
 async function updateProfiles() {
   const records = [...Object.values(state.players), ...Object.values(state.links)];
   try {
     const latest = new Map(await startgg.getProfiles([...new Set(records.map((record) => String(record.userId)))]));
     for (const record of records) {
       const profile = latest.get(String(record.userId));
+      if (state.links[record.discordId] === record && profile?.discordId !== record.discordId) {
+        delete state.links[record.discordId];
+        continue;
+      }
       if (!profile) continue;
       record.tag = profile.tag;
       record.image = profile.image;
@@ -444,31 +449,52 @@ const checkSlippiCodes = queued(() => runScoped(() => findSlippiCodes()));
 const checkSlippiRanks = queued(() => runInArea('posts', () => postRankChanges()));
 const checkPrune = queued(() => runScoped(() => pruneInactive()));
 const checkDiscordEvents = queued(() => runScoped(() => syncDiscordEvents(currentChannel()?.guild)));
-// discord only, no start.gg, but queued keeps one run at a time like the rest
-const checkMatchmaking = queued(() => runScoped(() => checkMatchmakingExpiry(currentChannel()?.guild)));
-
-// /t-o auto-posts bills:True looks right away, so a final from the last few hours goes out now instead of at the
-// next daily check. only once the loop is running, which tests and a stopping bot skip
-export function checkBillsNow() {
-  if (billsTimeout && !stopping) loopBills();
+// timed roles expire on the guild alone: a server with no usable post channel is skipped by eachGuild,
+// and its roles would wait forever. gone servers are skipped the same way eachGuild skips them
+function eachGuildOnly(fn) {
+  return (async () => {
+    const saved = new Set(guildIds());
+    const ids = new Set([...saved, ...(botClient?.guilds?.cache.keys() ?? [])]);
+    const gone = botClient?.guilds?.cache?.size ? (id) => saved.has(id) && !botClient.guilds.cache.has(id) : () => false;
+    for (const id of ids) {
+      if (gone(id)) continue;
+      try { await inGuildContext(id, () => fn(id)); } catch (err) { console.error(`background check failed in ${id}:`, err.message); }
+    }
+  })();
 }
 
-// Bills runs on its own loop since game day polls tighter than the baseline. each server's results say when
-// to look next, and the soonest wins. stopping skips the next round, so a shutdown doesn't leave a timer running
-let billsRunning = false;
-async function loopBills() {
-  let delay = BILLS_BASELINE_HOURS * HOUR * 1000;
-  if (!billsRunning) {
-    billsRunning = true;
+// discord only, no start.gg, but queued keeps one run at a time like the rest
+export const checkMatchmaking = queued(() => isMultiGuild()
+  ? eachGuildOnly((id) => checkMatchmakingExpiry(botClient?.guilds.cache.get(id)))
+  : checkMatchmakingExpiry(currentChannel()?.guild));
+
+// Enabling a team looks right away, so a final from the last few hours goes out now instead of at the
+// next daily check. only once the loop is running, which tests and a stopping bot skip
+export function checkSportsNow() {
+  if (sportsTimeout && !stopping) loopSports();
+}
+
+// The soonest game sets the next check. Only teams enabled in at least one server cost a request.
+let sportsRunning = false;
+async function loopSports() {
+  let delay = SPORTS_BASELINE_HOURS * HOUR * 1000;
+  if (!sportsRunning) {
+    sportsRunning = true;
     try {
       const delays = [];
-      await runInArea('posts', async () => delays.push(await postBillsResults()));
+      const schedules = {};
+      // the kill switch stops this pass too, and the loop below still schedules the next one
+      if (!state.emergency?.killed) await runInArea('posts', async () => {
+        for (const team of ['bills', 'sabres']) {
+          if (messageEnabled(team)) delays.push(await postGameResults(team, currentChannel(), schedules));
+        }
+      });
       if (delays.length) delay = Math.min(...delays);
     } finally {
-      billsRunning = false;
+      sportsRunning = false;
     }
   }
   if (stopping) return;
-  if (billsTimeout) clearTimeout(billsTimeout);
-  billsTimeout = setTimeout(loopBills, delay);
+  if (sportsTimeout) clearTimeout(sportsTimeout);
+  sportsTimeout = setTimeout(loopSports, delay);
 }

@@ -271,30 +271,6 @@ export function characters(player, usage, { game, file, note, searched = 0 } = {
   return embed.setDescription(lines.join('\n'));
 }
 
-// the commands where a blank player falls back to whoever ran it
-const LOOKUP_COMMANDS = ['/stats', '/recent', '/upcoming', '/run', '/progress', '/characters', '/h2h', '/predict'];
-
-// /link worked. says everything it opened up, and what linking doesn't do
-export function linked(player, previous) {
-  const lines = [
-    t('**Leave the player blank to look yourself up**'),
-    LOOKUP_COMMANDS.map((name) => `\`${name}\``).join(' '),
-    t('**`/scout`** any opponent, with your record and odds against them'),
-    t('**Player list:** you\'re in it, marked linked, so anyone can pick you in those lookups'),
-    t('**`/profile`** finds your start.gg from your Discord'),
-    '',
-    t('**Not tracked:** nothing about you gets posted and you\'re not in `/player-track list`. That\'s what `/player-track add` is for.'),
-  ];
-  if (previous) lines.push(t`-# Replaced your link to ${escapeMarkdown(previous.tag)}`);
-  lines.push(t('-# `/unlink` to undo'));
-  const embed = baseEmbed(colors.brand)
-    .setTitle(t`Linked to ${escapeMarkdown(player.tag)}`)
-    .setURL(startggUrl(player.slug))
-    .setDescription(lines.join('\n'));
-  if (player.image) embed.setThumbnail(player.image);
-  return embed;
-}
-
 // /profile. who they are here on top, their start.gg under it. a list pick has no discord avatar
 export function profile(account, member) {
   const url = startggUrl(account.slug);

@@ -2,7 +2,7 @@ import * as startgg from '../startgg.js';
 import * as embeds from '../embeds/index.js';
 import { t } from '../i18n.js';
 import { state, save } from '../store.js';
-import { BIG_EVENT_ATTENDEES, listOnly, messageEnabled, messageSettings, playersFor, postsOn } from '../message-settings.js';
+import { BIG_EVENT_ATTENDEES, listOnly, messageEnabled, messageSettings, playersFor, postsOn, savedList, savedPlayers } from '../message-settings.js';
 import { rememberAccounts, serverMembers } from '../accounts.js';
 import { cantMakeEvents, ensureDiscordEvent } from '../discord-events.js';
 import {
@@ -56,7 +56,7 @@ export async function refreshCrew(tournament, guild = currentChannel()?.guild) {
     }
     tournament.crew = crew;
   } catch (err) {
-    console.error(`finding the crew at ${named(tournament)} failed:`, err.message);
+    console.error(`finding players at ${named(tournament)} failed:`, err.message);
   }
 }
 
@@ -245,10 +245,22 @@ function placementCards(tournament, entries) {
   return embeds.results({ ...tournament, entries, notableUpsets }, players);
 }
 
-// the placements, unless results are switched off. the messages that went out, to edit if they were projected
+function savedCards(tournament, entries) {
+  return embeds.savedResults({ ...tournament, entries }, savedPlayers(), savedList().name);
+}
+
+// Keep the first send across retries if the other post fails.
 async function postPlacements(tournament, entries, dueAt, postChannel) {
-  if (!messageEnabled('placements', dueAt)) return [];
-  return post(placementCards(tournament, entries), 'placements', dueAt, postChannel);
+  if (messageEnabled('saved_results', dueAt) && !tournament.savedResultRefs) {
+    tournament.savedResultRefs = postRefs(await post(savedCards(tournament, entries), 'saved_results', dueAt, postChannel));
+    save();
+  }
+  const results = messageEnabled('placements', dueAt)
+    ? await post(placementCards(tournament, entries), 'placements', dueAt, postChannel) : [];
+  const saved = tournament.savedResultRefs ?? [];
+  delete tournament.savedResultRefs;
+  tournament.resultsPosted = true;
+  return entries.every(placed) ? { results: [], saved: [] } : { results: postRefs(results), saved };
 }
 
 // a top 8 discord fails on gets marked for verifyTopEight to retry hourly. the messages that went out
@@ -281,8 +293,6 @@ export async function postResults(tournament, postChannel = currentChannel()) {
 
   // events that never started have nothing to wait for or show
   const entries = tournament.entries.filter((entry) => entry.started);
-  // anyone still in when the TO stopped reporting only has a projected placement
-  const allIn = entries.every(placed);
 
   const dueAt = overAt(tournament) + RESULTS_WAIT_HOURS * HOUR;
   // fetched before anything posts, so a start.gg error retries both next hour instead of repeating placements.
@@ -296,9 +306,7 @@ export async function postResults(tournament, postChannel = currentChannel()) {
       console.error(`top 8 for ${named(tournament)} failed, posting placements without it:`, err.message);
     }
   }
-  const results = await postPlacements(tournament, entries, dueAt, postChannel);
-  // marked before the top 8 goes, so discord failing on it can't post the placements again
-  tournament.resultsPosted = true;
+  const placements = await postPlacements(tournament, entries, dueAt, postChannel);
   let topEight = [];
   if (!tournament.top8Posted && events.length) {
     topEight = await sendTopEight(tournament, events, dueAt, postChannel, now);
@@ -310,10 +318,10 @@ export async function postResults(tournament, postChannel = currentChannel()) {
   // a top 8 with nothing reported yet saves with nothing to edit, so the final still goes out
   const projected = {
     at: now,
-    results: allIn ? [] : postRefs(results),
+    ...placements,
     top8: events.every((event) => event.done) ? [] : postRefs(topEight),
   };
-  if (projected.results.length || projected.top8.length || !tournament.top8Posted) tournament.projected = projected;
+  if (projected.results.length || projected.saved.length || projected.top8.length || !tournament.top8Posted) tournament.projected = projected;
 }
 
 // posts results and the top 8 together as soon as every event is finished.
@@ -352,14 +360,12 @@ async function postFinishedResults(tournament, postChannel, now, topEightOn) {
   }
 
   const entries = tournament.entries.filter((entry) => entry.started);
-  const results = await postPlacements(tournament, entries, now, postChannel);
-  tournament.resultsPosted = true;
+  const placements = await postPlacements(tournament, entries, now, postChannel);
   // switched off counts as posted, so turning it back on doesn't replay it
   if (withTopEight) await sendTopEight(tournament, events, now, postChannel, now);
   else tournament.top8Posted = true;
 
-  const projectedResults = entries.every(placed) ? [] : postRefs(results);
-  if (projectedResults.length || !tournament.top8Posted) tournament.projected = { at: now, results: projectedResults, top8: [] };
+  if (placements.results.length || placements.saved.length || !tournament.top8Posted) tournament.projected = { at: now, ...placements, top8: [] };
   return true;
 }
 
@@ -423,14 +429,16 @@ export async function correctPlacements(tournament, postChannel = currentChannel
   if (now - (projected.checkedAt ?? projected.at) < HOUR) return;
   projected.checkedAt = now;
 
-  if (projected.results.length) {
+  if (projected.results.length || projected.saved?.length) {
     const latest = await startgg.getTournament(tournament.id, crewIds(tournament));
     const entries = latest?.entries.filter((entry) => entry.started) ?? [];
     if (entries.length && entries.every(placed)) {
       tournament.entries = latest.entries;
-      const final = placementCards(tournament, entries);
-      await editPosts(postChannel, projected.results, final, 'placements', t('Final placements, the ones above were projected'), tournament);
-      projected.results = [];
+      for (const [key, kind, cards] of [['results', 'placements', placementCards], ['saved', 'saved_results', savedCards]]) {
+        if (!projected[key]?.length) continue;
+        await editPosts(postChannel, projected[key], cards(tournament, entries), kind, t('Final placements, the ones above were projected'), tournament);
+        projected[key] = [];
+      }
     }
   }
   if (projected.top8.length) {
@@ -448,7 +456,7 @@ export async function correctPlacements(tournament, postChannel = currentChannel
       tournament.top8Posted = true;
     }
   }
-  if (!projected.results.length && !projected.top8.length && tournament.top8Posted) delete tournament.projected;
+  if (!projected.results.length && !projected.saved?.length && !projected.top8.length && tournament.top8Posted) delete tournament.projected;
 }
 
 // the final version goes over the projected one. one that no longer splits into the same number of

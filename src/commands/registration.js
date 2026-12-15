@@ -7,7 +7,7 @@ import { rememberAccounts, serverMembers } from '../accounts.js';
 import { replyEphemeral, replyEphemeralAfterDefer, sendEmbeds, flag, t, listOf } from './shared.js';
 import { isTO } from './to.js';
 
-// /bracket shows a tournament this long before it starts
+// /bracket-path shows a tournament this long before it starts
 const BRACKET_MINUTES_BEFORE = 30;
 
 // /registration-warn pings someone once per tournament in this long
@@ -116,7 +116,7 @@ async function streamLink(interaction) {
   return sendEmbeds(interaction, shown.flatMap((tournament) => embeds.streamLinks(tournament, streams.get(String(tournament.id)))));
 }
 
-// like /upcoming for one tournament, but anyone in the server instead of the tracked list
+// like /tracked-upcoming for one tournament, but anyone in the server instead of the tracked list
 async function registered(interaction) {
   const input = interaction.options.getString('tournament', true).trim();
 

@@ -4,7 +4,7 @@ import * as slippi from '../slippi.js';
 import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
 import { slippiEntry } from '../tracker.js';
-import { didYouMean, linkedPlayer, replyEphemeral, replyEphemeralAfterDefer, sendEmbeds, t } from './shared.js';
+import { didYouMean, flag, linkedPlayer, replyEphemeral, replyEphemeralAfterDefer, sendEmbeds, t } from './shared.js';
 import { isTO, notTO } from './to.js';
 import { confirmable, undoRow } from './confirm.js';
 
@@ -81,7 +81,7 @@ async function slippiAdd(interaction) {
   const elsewhere = !typed && !player && ownEntry(owner.id, { everywhere: true });
   if (!typed && !player && !elsewhere) {
     return replyEphemeral(interaction, self
-      ? t('Add a connect code, like `/slippi add code:ABCD#123`. Left out, it looks for yours on your start.gg, so `/link` that first.')
+      ? t('Add a connect code, like `/slippi add code:ABCD#123`. To find yours automatically, connect Discord on start.gg.')
       : t`${who} isn't tracked or linked, so there's no start.gg to find a code on. Add theirs with \`code:\`.`);
   }
   const theirs = typed && owner && ownEntry(owner.id);
@@ -215,8 +215,11 @@ async function slippiRank(interaction) {
 
 // the leader's rank badge goes with it, or the slippi logo when the watchlist is empty
 function slippiLeaderboard(interaction) {
-  const [leader] = embeds.leaderboardOrder(state.slippi);
-  return sendEmbeds(interaction, embeds.slippiLeaderboard(state.slippi, state.players), [], [leader ? slippi.rankImage(leader.rank) : slippi.LOGO]);
+  const entries = flag(interaction, 'hide_inactive')
+    ? Object.values(state.slippi).filter((entry) => entry.updates > 0)
+    : state.slippi;
+  const [leader] = embeds.leaderboardOrder(entries);
+  return sendEmbeds(interaction, embeds.slippiLeaderboard(entries, state.players, !leader && Object.keys(state.slippi).length > 0), [], [leader ? slippi.rankImage(leader.rank) : slippi.LOGO]);
 }
 
 // for the melee reports: the slippi profile of someone on the watchlist, tied to their start.gg. anyone else

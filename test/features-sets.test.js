@@ -120,7 +120,7 @@ test('set result cards put the winner on the left with a W and the loser on the 
   assert.doesNotMatch(card('d', [10, 'Active', 2], [99, 'Opponent', 17], false, [-1, 0]).description, /Major upset/);
 });
 
-test('set_colors paints set result cards green for a win, red for a loss, gold for crew vs crew, blue otherwise', async () => {
+test('set_colors paints set result cards green for a win, red for a loss, gold when two tracked players meet, blue otherwise', async () => {
   const { colors } = await import('../src/embeds/shared.js');
   const players = { 1: { userId: 1, playerId: 10, tag: 'Active', slug: 'user/active' } };
   const card = (id, me, them, won, score, list = players) => {
@@ -221,76 +221,8 @@ const setsCommand = (values) => {
   return handleCommand(interaction).then(() => interaction.replied);
 };
 
-// opt-out off: every tracked player's set results post for now, with no /player-track posts to turn them off
-// test('set results off keeps a player out of the set check and /player-track posts sets:on doesn\'t dump the backlog', async () => {
-//   const now = Math.floor(Date.now() / 1000);
-//   const sent = [];
-//   const channel = { send: async payload => sent.push(payload) };
-//   state.messages = {};
-//   state.players = {
-//     1: { ...crewPlayer, lastCheck: now - 120, setResults: false },
-//     // saved before set results started off, so no field still means on
-//     2: { userId: 2, playerId: 20, tag: 'Rival', slug: 'user/rival', lastCheck: now - 120 },
-//   };
-//   state.posted = [];
-//   state.dqs = [];
-//   const nodes = { p10: [{ ...node('while-off', now - 60), state: 3 }], p20: [{ ...node('shown-set', now - 60, 20), state: 3 }] };
-//   const asked = mockSetCheck(nodes);
-//
-//   await tracker.postNewSets(channel);
-//   assert.deepEqual(asked, [['p20']]);
-//   assert.ok(sent.every(({ embeds: [card] }) => card.data.author === undefined));
-//   assert.match(sent[0].embeds[0].data.title, /^Set result · /);
-//   // the set's over, so no head to head button
-//   assert.equal(sent[0].components, undefined);
-//
-//   assert.equal((await setsCommand({ player: '1', sets: 'on' })).content, 'Set results on for Active.');
-//   assert.ok(state.players[1].setResultsOnAt >= now);
-//
-//   // the set from while they were off is in the fetch window now, but it stays out
-//   await tracker.postNewSets(channel);
-//   assert.deepEqual(asked.at(-1), ['p10', 'p20']);
-//   assert.equal(sent.length, 1);
-//   assert.ok(state.posted.includes('while-off'));
-//
-//   nodes.p10.push({ ...node('after-on', state.players[1].setResultsOnAt), state: 3 });
-//   await tracker.postNewSets(channel);
-//   assert.ok(sent.every(({ embeds: [card] }) => card.data.author === undefined));
-//   assert.deepEqual(sent.map(({ embeds: [card] }) => card.data.title.slice(0, 12)), ['Set result ·', 'Set result ·']);
-// });
 
-// opt-out off: every tracked player has set results on for now
-// test('the set check sends nothing to start.gg when nobody has set results on', async () => {
-//   const now = Math.floor(Date.now() / 1000);
-//   state.players = { 1: { ...crewPlayer, lastCheck: now - 120, setResults: false } };
-//   globalThis.fetch = async () => assert.fail('nobody to ask about');
-//   await tracker.postNewSets({ send: async () => assert.fail('nothing to post') });
-//   // still counts as a check, so a restart doesn't think the bot was down
-//   assert.equal(tracker.health.setError, null);
-//   assert.ok(state.players[1].lastCheck >= now);
-// });
 
-// opt-out off: /player-track posts is off for now
-// test('/player-track posts sets:on only marks when results came on for players switching from off', async () => {
-//   state.players = {
-//     1: { ...crewPlayer, setResults: false },
-//     2: { userId: 2, playerId: 20, tag: 'On', slug: 'user/on', setResults: true, setResultsOnAt: 5 },
-//     3: { userId: 3, playerId: 30, tag: 'Old', slug: 'user/old' },
-//   };
-//   const now = Math.floor(Date.now() / 1000);
-//   assert.equal((await setsCommand({ player: 'all', sets: 'on' })).content, 'Set results on for everyone.');
-//   assert.ok(state.players[1].setResultsOnAt >= now);
-//   // already on, so sets they finished before this still count
-//   assert.equal(state.players[2].setResultsOnAt, 5);
-//   assert.equal(state.players[3].setResultsOnAt, undefined);
-//   assert.ok(Object.values(state.players).every(player => player.setResults === true));
-//
-//   // everyone at once asks first, confirm.test.js presses the buttons
-//   assert.match((await setsCommand({ player: 'all', sets: 'off' })).content, /^Turn set results off for all 3 tracked players\?/);
-//   assert.equal(state.players[1].setResults, true);
-//   assert.equal((await setsCommand({ player: '1', sets: 'off' })).content, 'Set results off for Active.');
-//   assert.equal(state.players[1].setResults, false);
-// });
 
 test('re-enabling between polls skips what came due before it, except streams and calls, which are about now', async () => {
   const now = Math.floor(Date.now() / 1000);
@@ -396,7 +328,7 @@ test('a set put on stream by mistake and taken back before the confirm look is n
   assert.equal(asked, 1);
 });
 
-test('stream alerts ping only whoever is playing with /get-roles streams on', async () => {
+test('stream alerts ping only whoever is playing with /notification-settings streams on', async () => {
   const now = Math.floor(Date.now() / 1000);
   const sent = [];
   const channel = { send: async payload => sent.push(payload) };
@@ -415,7 +347,7 @@ test('stream alerts ping only whoever is playing with /get-roles streams on', as
 
   const replies = [];
   const fromInteraction = (id, ping) => ({ user: { id }, options: { getString: (name) => (name === 'streams' ? ping : null), getUser: () => null }, reply: async (result) => replies.push(result) });
-  const { notify } = await import('../src/commands/settings.js');
+  const { notify } = await import('../src/commands/notify.js');
   // nobody to look up, so it stays off
   await notify(fromInteraction('fan', 'on'));
   assert.match(replies.at(-1).content, /Stream alert pings need your start\.gg/);
@@ -494,50 +426,6 @@ test('opting into match calls mid-tournament catches a call already posted for t
   assert.deepEqual(sent[1].allowedMentions, { users: ['crew-discord'] });
 });
 
-// opt-out off: every tracked player's stream alerts post for now, with no /player-track posts to turn them off
-// test('stream alerts start off, keeping a new player out of the stream check and their tournament\'s queues', async () => {
-//   const now = Math.floor(Date.now() / 1000);
-//   const sent = [];
-//   const channel = { send: async payload => sent.push(payload) };
-//   state.messages = {};
-//   state.players = {
-//     1: tracker.newTracked(crewPlayer),
-//     // saved before stream alerts started off, so no field still means on
-//     2: { userId: 2, playerId: 20, tag: 'Rival', slug: 'user/rival' },
-//   };
-//   state.streamed = [];
-//   // only the new player is in it, so its stream queue isn't worth a request
-//   state.tournaments = { 1: { id: 1, name: 'Local', startAt: now - 3600, endAt: now + 3600, entries: [{ userId: 1 }] } };
-//   const live = (id, playerId) => ({ ...node(id, null, playerId), state: 2, updatedAt: now - 60, stream: { streamName: 'local', streamSource: 'TWITCH' } });
-//   const nodes = { p10: [live('new-on-stream', 10)], p20: [live('rival-on-stream', 20)] };
-//   const asked = [];
-//   mockApi(({ query }) => {
-//     if (query.includes('streamQueue')) {
-//       asked.push('queue');
-//       return { tournament: { streamQueue: [] } };
-//     }
-//     const aliases = [...query.matchAll(/(p\d+): player\(/g)].map(([, alias]) => alias);
-//     asked.push(...aliases);
-//     return Object.fromEntries(aliases.map(alias => [alias, { sets: { nodes: nodes[alias] } }]));
-//   });
-//   await tracker.postStreamAlerts(channel, 0);
-//   // asked twice, the second to confirm it's still on stream
-//   assert.deepEqual(asked, ['p20', 'p20']);
-//   assert.equal(sent.length, 1);
-//
-//   const interaction = {
-//     // a TO, since it's someone else's
-//     commandName: 'player-track', user: { id: 'someone' }, memberPermissions: { has: () => true },
-//     options: { getSubcommand: () => 'posts', getString: name => ({ player: '1', stream: 'on' })[name] ?? null },
-//     reply: async r => { interaction.replied = r; },
-//   };
-//   await handleCommand(interaction);
-//   assert.equal(interaction.replied.content, 'Stream alerts on for Active.');
-//   // a set on stream right now is still worth announcing, so there's no cutoff like set results have
-//   await tracker.postStreamAlerts(channel, 0);
-//   assert.deepEqual(asked.slice(2).toSorted(), ['p10', 'p10', 'p20', 'p20', 'queue', 'queue']);
-//   assert.equal(sent.length, 2);
-// });
 
 test('match call pings only go to people who turned them on, and the server switch still mutes them', async () => {
   const now = Math.floor(Date.now() / 1000);
