@@ -897,16 +897,47 @@ test('go-sabres cycles Sabres photos and official GIFs without using the Bills q
     ].join(',') };
     return { ok: true, arrayBuffer: async () => new Uint8Array([1, 2, 3]).buffer };
   };
-  // two photos to one gif a round, with the arena photos in the pool too
+  // two photos to one gif a round. a player photo with no "Sabres" in its file name is in the pool too,
+  // and so are the arena and star player categories
   const posts = [];
   for (let i = 0; i < 3; i++) posts.push(sabres.format(await sabres.takePost()));
   const [photo, , gif] = [posts[0], posts[1], posts[2]];
   assert.equal(photo.embeds[0].data.title, 'GO SABRES! 🏒');
-  assert.match(photo.embeds[0].data.footer.text, /Sabres Goal/);
+  assert.match(photo.embeds[0].data.footer.text, /Don Marshall/);
   assert.equal(photo.embeds[0].data.image.url, 'attachment://sabres.jpg');
   assert.equal(gif.embeds[0].data.url, 'https://giphy.com/gifs/right');
   assert.equal(gif.embeds[0].data.image.url, 'attachment://sabres.gif');
   assert.ok(asked.includes('Category:KeyBank Center'));
+  assert.ok(asked.includes('Category:Rasmus Dahlin'));
   assert.equal(state.billsMeta.lastImage, 'football.jpg');
   assert.equal(state.funQueue.bills, undefined);
 });
+
+test('sabres gifs leave out the swipe-up frame templates', async () => {
+  const module = await import('../src/fun/sports.js?swipe-up-pool');
+  globalThis.fetch = async (url) => {
+    assert.equal(url, 'https://giphy.com/buffalosabres');
+    return { ok: true, text: async () => [
+      String.raw`\"id\":\"frame1\",\"title\":\"Swipe Up Royal Blue Sticker by Buffalo Sabres\",\"images\":{\"downsized\":{\"url\":\"https://media.giphy.com/media/frame1/giphy.gif\"}}`,
+      String.raw`\"id\":\"goal1\",\"title\":\"Goal Dancing Sticker by Buffalo Sabres\",\"images\":{\"downsized\":{\"url\":\"https://media.giphy.com/media/goal1/giphy.gif\"}}`,
+    ].join(',') };
+  };
+  assert.deepEqual(await module.gifPool({ name: 'Sabres' }), [
+    { name: 'Goal Dancing', image: 'https://media.giphy.com/media/goal1/giphy.gif', page: 'https://giphy.com/gifs/goal1', source: 'GIPHY' },
+  ]);
+});
+
+test('a queued swipe-up frame post is dropped on restart, not served', async (t) => {
+  t.mock.method(Math, 'random', () => 0);
+  state.sabresMeta = {};
+  state.funQueue.sabres = [{ title: 'HERE COME THE SABRES! 🏒', name: 'Swipe Up Royal Blue', image: 'https://media.giphy.com/media/frame1/giphy.gif', page: 'https://giphy.com/gifs/frame1', source: 'GIPHY' }];
+  globalThis.fetch = async (url) => {
+    if (String(url).includes('commons.wikimedia.org')) return json({ query: { pages: [{ title: 'File:Sabres Goal.jpg', imageinfo: [{ mime: 'image/jpeg', thumburl: 'https://images.example/goal.jpg', descriptionurl: 'https://commons.wikimedia.org/wiki/File:Goal.jpg' }] }] } });
+    if (url === 'https://giphy.com/buffalosabres') return { ok: true, text: async () => String.raw`\"id\":\"goal1\",\"title\":\"Goal Dancing Sticker by Buffalo Sabres\",\"images\":{\"downsized\":{\"url\":\"https://media.giphy.com/media/goal1/giphy.gif\"}}` };
+    return { ok: true, arrayBuffer: async () => new Uint8Array([71, 73, 70, 56]).buffer };
+  };
+  const { sabres } = await import('../src/fun/sports.js?swipe-up-saved');
+  const post = await sabres.takePost();
+  assert.equal(post.image, 'https://images.example/goal.jpg');
+});
+

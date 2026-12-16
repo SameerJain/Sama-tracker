@@ -20,6 +20,8 @@ const CATEGORIES = [
 // files in the categories that aren't Bills photos. the Damar Hamlin category holds a
 // Miss Black Michigan pageant photo from a charity event he attended, so it gets blocked
 const BLOCKED_FILES = new Set([`miss black michigan usa 2024 and chasing m's.jpg`]);
+// the swipe-up frames are empty templates: a border around nothing, wasting a gif slot on no action
+const BLOCKED_GIF = /swipe up royal blue/i;
 
 // a commons File: title, description url or saved file name, to the blocked file name when it matches
 function blockedFile(title) {
@@ -96,7 +98,7 @@ const BILLS = {
 };
 const SABRES = {
   name: 'Sabres', titles: SABRES_TITLES,
-  categories: ['Buffalo Sabres players', 'Buffalo Sabres', 'KeyBank Center'],
+  categories: ['Buffalo Sabres players', 'Buffalo Sabres', 'KeyBank Center', 'Rasmus Dahlin', 'Tage Thompson', 'Alex Tuch'],
   gifs: [['1bGhM9gFRG5Hl0VK3l', 'Sabres goal dance'], ['VGVIMHWyLgI5vOfOgp', 'Sabres hockey'], ['tnl8lhHVtQ8EVMashk', 'Sabres celebration']],
   description: 'Buffalo Sabres photos and official GIFs with a cheer',
 };
@@ -129,8 +131,8 @@ export async function imagePool(team = BILLS) {
 
   const images = pages.flatMap((page) => {
     const info = page.imageinfo?.[0];
-    // Commons also lists players pictured on their former teams.
-    if (blockedFile(page.title) || (team === SABRES && !/sabres|keybank/i.test(page.title))) return [];
+    // the categories are the filter: requiring "Sabres" in the file name kept only a handful of the player photos
+    if (blockedFile(page.title)) return [];
     if (!info?.mime?.startsWith('image/') || info.mime === 'image/svg+xml' || !info.thumburl) return [];
     return [{
       name: page.title.replace(/^File:/, '').replace(/\.[^.]+$/, '').replaceAll('_', ' '),
@@ -147,7 +149,7 @@ export async function gifPool(team = BILLS) {
   if (!res.ok) throw new Error(`GIPHY returned ${res.status}`);
   const html = await res.text();
   const gifs = [...html.matchAll(/\\"id\\":\\"([A-Za-z0-9]+)\\",\\"title\\":\\"([^"\\]+) (?:GIF|Sticker) by Buffalo (Bills|Sabres)\\",\\"images\\":.*?\\"downsized\\":\{\\"url\\":\\"([^"\\]+\.gif)\\"/gs)]
-    .filter((match) => match[3] === team.name)
+    .filter((match) => match[3] === team.name && !BLOCKED_GIF.test(match[2]))
     .map(([, id, name, , image]) => ({ name, image, page: `https://giphy.com/gifs/${id}`, source: 'GIPHY' }));
   if (!gifs.length) throw new Error(`GIPHY found no official ${team.name} GIFs`);
   return [...new Map(gifs.map((gif) => [gif.image, gif])).values()];
@@ -258,7 +260,7 @@ function teamCommand(team) {
     toSaved: ({ file, ...rest }) => rest,
     // the pools stay unloaded. a file that won't download again falls back to the url, the way a fresh post does
     fromSaved: ({ title, name, image, page, source }) => {
-      if (typeof title !== 'string' || typeof image !== 'string' || blockedFile(page ?? image)) return null;
+      if (typeof title !== 'string' || typeof image !== 'string' || blockedFile(page ?? image) || BLOCKED_GIF.test(name ?? '')) return null;
       const post = { title, name, image, page, source };
       return download(image).then((file) => ({ ...post, file }), () => ({ ...post, file: undefined }));
     },
