@@ -1,0 +1,570 @@
+{
+  "tournament": {
+    "id": 686490,
+    "name": "Pummel @ Pallet Town #6 SKITTERS BIRTHDAY BASH",
+    "slug": "tournament/pummel-pallet-town-6-skitters-birthday-bash",
+    "city": "Depew",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "6041 Transit Rd, Depew, NY 14043, USA",
+    "numAttendees": 20,
+    "startAt": 1724601600,
+    "endAt": 1724623200,
+    "isOnline": false,
+    "lat": 42.919735,
+    "lng": -78.6963696,
+    "owner": {
+      "id": 17322
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1171130,
+    "name": "Melee Doubles",
+    "slug": "tournament/pummel-pallet-town-6-skitters-birthday-bash/event/melee-doubles",
+    "numEntrants": 7,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Jboss / Squeegee",
+      "players": [
+        {
+          "id": 490956,
+          "tag": "Jboss",
+          "slug": "user/605ea1fe"
+        },
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "name": "ayeGiohh / SwebBy",
+      "players": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh",
+          "slug": "user/a93187a0"
+        },
+        {
+          "id": 3114476,
+          "tag": "SwebBy",
+          "slug": "user/302eca00"
+        }
+      ]
+    },
+    {
+      "name": "Adamant / Legion",
+      "players": [
+        {
+          "id": 180890,
+          "tag": "Legion",
+          "slug": "user/c31f47c4"
+        },
+        {
+          "id": 3443934,
+          "tag": "Adamant",
+          "slug": "user/ad831291"
+        }
+      ]
+    },
+    {
+      "name": "Ryan \"ArStar\" Allen / Matt",
+      "players": [
+        {
+          "id": 1760355,
+          "tag": "ArStar",
+          "slug": "user/a9b476c4"
+        },
+        {
+          "id": 3273892,
+          "tag": "Matt",
+          "slug": "user/9f4eb557"
+        }
+      ]
+    },
+    {
+      "name": "InsertURL / Salad",
+      "players": [
+        {
+          "id": 850400,
+          "tag": "Salad",
+          "slug": "user/aa006d01"
+        },
+        {
+          "id": 3312121,
+          "tag": "InsertURL",
+          "slug": "user/bb6534dc"
+        }
+      ]
+    },
+    {
+      "name": "Skitter / magnumgunn3r",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        },
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r",
+          "slug": "user/09da061a"
+        }
+      ]
+    },
+    {
+      "name": "AyeVee / MOOSE",
+      "players": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie",
+          "slug": "user/e3e3095f"
+        },
+        {
+          "id": 63992,
+          "tag": "MOOSE",
+          "slug": "user/fda325a3"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "AyeVee / MOOSE",
+      "players": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie",
+          "slug": "user/e3e3095f"
+        },
+        {
+          "id": 63992,
+          "tag": "MOOSE",
+          "slug": "user/fda325a3"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "ayeGiohh / SwebBy",
+      "players": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh",
+          "slug": "user/a93187a0"
+        },
+        {
+          "id": 3114476,
+          "tag": "SwebBy",
+          "slug": "user/302eca00"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Jboss / Squeegee",
+      "players": [
+        {
+          "id": 490956,
+          "tag": "Jboss",
+          "slug": "user/605ea1fe"
+        },
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Adamant / Legion",
+      "players": [
+        {
+          "id": 180890,
+          "tag": "Legion",
+          "slug": "user/c31f47c4"
+        },
+        {
+          "id": 3443934,
+          "tag": "Adamant",
+          "slug": "user/ad831291"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Ryan \"ArStar\" Allen / Matt",
+      "players": [
+        {
+          "id": 1760355,
+          "tag": "ArStar",
+          "slug": "user/a9b476c4"
+        },
+        {
+          "id": 3273892,
+          "tag": "Matt",
+          "slug": "user/9f4eb557"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Skitter / magnumgunn3r",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        },
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r",
+          "slug": "user/09da061a"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "InsertURL / Salad",
+      "players": [
+        {
+          "id": 850400,
+          "tag": "Salad",
+          "slug": "user/aa006d01"
+        },
+        {
+          "id": 3312121,
+          "tag": "InsertURL",
+          "slug": "user/bb6534dc"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "78831082",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        },
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        },
+        {
+          "id": 3114476,
+          "tag": "SwebBy"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "78831097",
+      "wPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        },
+        {
+          "id": 3114476,
+          "tag": "SwebBy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 490956,
+          "tag": "Jboss"
+        },
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "78831096",
+      "wPlayers": [
+        {
+          "id": 490956,
+          "tag": "Jboss"
+        },
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 180890,
+          "tag": "Legion"
+        },
+        {
+          "id": 3443934,
+          "tag": "Adamant"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "78831081",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        },
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        },
+        {
+          "id": 3114476,
+          "tag": "SwebBy"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "78831094",
+      "wPlayers": [
+        {
+          "id": 180890,
+          "tag": "Legion"
+        },
+        {
+          "id": 3443934,
+          "tag": "Adamant"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        },
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "78831095",
+      "wPlayers": [
+        {
+          "id": 490956,
+          "tag": "Jboss"
+        },
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1760355,
+          "tag": "ArStar"
+        },
+        {
+          "id": 3273892,
+          "tag": "Matt"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "78831093",
+      "wPlayers": [
+        {
+          "id": 490956,
+          "tag": "Jboss"
+        },
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 850400,
+          "tag": "Salad"
+        },
+        {
+          "id": 3312121,
+          "tag": "InsertURL"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "78831080",
+      "wPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        },
+        {
+          "id": 3114476,
+          "tag": "SwebBy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        },
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "78831078",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        },
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 850400,
+          "tag": "Salad"
+        },
+        {
+          "id": 3312121,
+          "tag": "InsertURL"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "78831079",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        },
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1760355,
+          "tag": "ArStar"
+        },
+        {
+          "id": 3273892,
+          "tag": "Matt"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "78831077",
+      "wPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        },
+        {
+          "id": 3114476,
+          "tag": "SwebBy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 490956,
+          "tag": "Jboss"
+        },
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "78831076",
+      "wPlayers": [
+        {
+          "id": 1760355,
+          "tag": "ArStar"
+        },
+        {
+          "id": 3273892,
+          "tag": "Matt"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 180890,
+          "tag": "Legion"
+        },
+        {
+          "id": 3443934,
+          "tag": "Adamant"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797395145771,
+  "source": "start.gg"
+}

@@ -1,0 +1,335 @@
+{
+  "tournament": {
+    "id": 703599,
+    "name": "BFGC Weekly 8/31/24",
+    "slug": "tournament/bfgc-weekly-8-31-24",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 24,
+    "startAt": 1725127200,
+    "endAt": 1725163140,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1204630,
+    "name": "Soul Calibur 2",
+    "slug": "tournament/bfgc-weekly-8-31-24/event/soul-calibur-2",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 5582,
+      "displayName": "SoulCalibur II"
+    }
+  },
+  "entrants": [
+    {
+      "name": "thewildvegetable",
+      "players": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable",
+          "slug": "user/bbb722c6"
+        }
+      ]
+    },
+    {
+      "name": "Greyheart",
+      "players": [
+        {
+          "id": 1283365,
+          "tag": "Greyheart",
+          "slug": "user/91041a2a"
+        }
+      ]
+    },
+    {
+      "name": "8PG | Blackstar",
+      "players": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar",
+          "slug": "user/843b9a62"
+        }
+      ]
+    },
+    {
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Dr. Shanks",
+      "players": [
+        {
+          "id": 3080920,
+          "tag": "Dr. Shanks",
+          "slug": "user/d2926866"
+        }
+      ]
+    },
+    {
+      "name": "BourgeoisieTag",
+      "players": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "BFGC | ATKofOpportunity",
+      "players": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity",
+          "slug": "user/17d4400c"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Menis Puncher",
+      "players": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher",
+          "slug": "user/0d9483c3"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 2,
+      "name": "8PG | Blackstar",
+      "players": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar",
+          "slug": "user/843b9a62"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "BourgeoisieTag",
+      "players": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "BFGC | Menis Puncher",
+      "players": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher",
+          "slug": "user/0d9483c3"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "thewildvegetable",
+      "players": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable",
+          "slug": "user/bbb722c6"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "BFGC | ATKofOpportunity",
+      "players": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity",
+          "slug": "user/17d4400c"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "BFGC | Dr. Shanks",
+      "players": [
+        {
+          "id": 3080920,
+          "tag": "Dr. Shanks",
+          "slug": "user/d2926866"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Greyheart",
+      "players": [
+        {
+          "id": 1283365,
+          "tag": "Greyheart",
+          "slug": "user/91041a2a"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "79092341",
+      "wPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "79092340",
+      "wPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79092339",
+      "wPlayers": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79092338",
+      "wPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1283365,
+          "tag": "Greyheart"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79092336",
+      "wPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "wScore": 1,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79092335",
+      "wPlayers": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "79092337",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3080920,
+          "tag": "Dr. Shanks"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797395145771,
+  "source": "start.gg"
+}

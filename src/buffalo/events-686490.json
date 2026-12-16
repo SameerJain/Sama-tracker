@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1171131,
+    "name": "Melee Amateur bracket",
+    "slug": "tournament/pummel-pallet-town-6-skitters-birthday-bash/event/melee-amateur-bracket",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  {
+    "id": 1171129,
+    "name": "Melee Singles",
+    "slug": "tournament/pummel-pallet-town-6-skitters-birthday-bash/event/melee-singles",
+    "numEntrants": 20,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  {
+    "id": 1171130,
+    "name": "Melee Doubles",
+    "slug": "tournament/pummel-pallet-town-6-skitters-birthday-bash/event/melee-doubles",
+    "numEntrants": 7,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1169615,
+    "name": "Street Fighter 6",
+    "slug": "tournament/shut-up-and-play/event/street-fighter-6",
+    "numEntrants": 51,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  },
+  {
+    "id": 1169613,
+    "name": "Tekken 8",
+    "slug": "tournament/shut-up-and-play/event/tekken-8",
+    "numEntrants": 50,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  {
+    "id": 1169618,
+    "name": "Guilty Gear Strive",
+    "slug": "tournament/shut-up-and-play/event/guilty-gear-strive",
+    "numEntrants": 39,
+    "videogame": {
+      "id": 33945,
+      "displayName": "Guilty Gear: Strive"
+    }
+  },
+  {
+    "id": 1169623,
+    "name": "Under Night In-Birth II",
+    "slug": "tournament/shut-up-and-play/event/under-night-in-birth-ii",
+    "numEntrants": 22,
+    "videogame": {
+      "id": 50203,
+      "displayName": "Under Night In-Birth II Sys:Celes"
+    }
+  },
+  {
+    "id": 1169624,
+    "name": "Granblue Fantasy Versus: Rising",
+    "slug": "tournament/shut-up-and-play/event/granblue-fantasy-versus-rising",
+    "numEntrants": 18,
+    "videogame": {
+      "id": 48548,
+      "displayName": "Granblue Fantasy Versus: Rising"
+    }
+  },
+  {
+    "id": 1169625,
+    "name": "King of Fighters 15",
+    "slug": "tournament/shut-up-and-play/event/king-of-fighters-15",
+    "numEntrants": 14,
+    "videogame": {
+      "id": 36963,
+      "displayName": "The King of Fighters XV"
+    }
+  },
+  {
+    "id": 1169614,
+    "name": "Tekken Ball",
+    "slug": "tournament/shut-up-and-play/event/tekken-ball",
+    "numEntrants": 12,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  {
+    "id": 1169619,
+    "name": "Guilty Gear Xrd REV2",
+    "slug": "tournament/shut-up-and-play/event/guilty-gear-xrd-rev2",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 36,
+      "displayName": "Guilty Gear Xrd REV2"
+    }
+  },
+  {
+    "id": 1174165,
+    "name": "Super Smash Bros. Ultimate Singles",
+    "slug": "tournament/shut-up-and-play/event/super-smash-bros-ultimate-singles",
+    "numEntrants": 46,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

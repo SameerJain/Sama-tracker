@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1216665,
+    "name": "Ultimate Singles",
+    "slug": "tournament/ub-smash-club-fall-opener-off-week/event/ultimate-singles",
+    "numEntrants": 32,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1216666,
+    "name": "Redemption Bracket",
+    "slug": "tournament/ub-smash-club-fall-opener-off-week/event/redemption-bracket",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

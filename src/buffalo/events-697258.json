@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1192119,
+    "name": "Street Fighter 6",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-75-ft-ultimate/event/street-fighter-6",
+    "numEntrants": 1,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  },
+  {
+    "id": 1192118,
+    "name": "Ultimate Singles",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-75-ft-ultimate/event/ultimate-singles",
+    "numEntrants": 21,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

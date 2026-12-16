@@ -1,0 +1,536 @@
+{
+  "tournament": {
+    "id": 706504,
+    "name": "BFGC Weekly 9/7/24",
+    "slug": "tournament/bfgc-weekly-9-7-24-1",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 17,
+    "startAt": 1725732000,
+    "endAt": 1725767940,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1210310,
+    "name": "Street Fighter 6",
+    "slug": "tournament/bfgc-weekly-9-7-24-1/event/street-fighter-6",
+    "numEntrants": 9,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  },
+  "entrants": [
+    {
+      "name": "BFGC | Nooneman",
+      "players": [
+        {
+          "id": 158071,
+          "tag": "Nooneman",
+          "slug": "user/56fb397b"
+        }
+      ]
+    },
+    {
+      "name": "Cheesenut",
+      "players": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut",
+          "slug": "user/ce6501b3"
+        }
+      ]
+    },
+    {
+      "name": "Kneecaps",
+      "players": [
+        {
+          "id": 4260336,
+          "tag": "Kneecaps",
+          "slug": "user/75fadb5e"
+        }
+      ]
+    },
+    {
+      "name": "ONi | MacsSama",
+      "players": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama",
+          "slug": "user/72df2444"
+        }
+      ]
+    },
+    {
+      "name": "BourgeoisieTag",
+      "players": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "8PG | Blackstar",
+      "players": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar",
+          "slug": "user/843b9a62"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Rebrand",
+      "players": [
+        {
+          "id": 3850380,
+          "tag": "Rebrand",
+          "slug": "user/3f73b5f3"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Doropipa",
+      "players": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa",
+          "slug": "user/328893f7"
+        }
+      ]
+    },
+    {
+      "name": "Blams",
+      "players": [
+        {
+          "id": 1374667,
+          "tag": "Blams",
+          "slug": "user/39e190c6"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "ONi | MacsSama",
+      "players": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama",
+          "slug": "user/72df2444"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "8PG | Blackstar",
+      "players": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar",
+          "slug": "user/843b9a62"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "BFGC | Doropipa",
+      "players": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa",
+          "slug": "user/328893f7"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "BFGC | Nooneman",
+      "players": [
+        {
+          "id": 158071,
+          "tag": "Nooneman",
+          "slug": "user/56fb397b"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Blams",
+      "players": [
+        {
+          "id": 1374667,
+          "tag": "Blams",
+          "slug": "user/39e190c6"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Kneecaps",
+      "players": [
+        {
+          "id": 4260336,
+          "tag": "Kneecaps",
+          "slug": "user/75fadb5e"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "BFGC | Rebrand",
+      "players": [
+        {
+          "id": 3850380,
+          "tag": "Rebrand",
+          "slug": "user/3f73b5f3"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "BourgeoisieTag",
+      "players": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Cheesenut",
+      "players": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut",
+          "slug": "user/ce6501b3"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "79439941",
+      "wPlayers": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79439940",
+      "wPlayers": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "79439971",
+      "wPlayers": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "79439970",
+      "wPlayers": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 158071,
+          "tag": "Nooneman"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79439968",
+      "wPlayers": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79439939",
+      "wPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79439966",
+      "wPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "79439937",
+      "wPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "79439969",
+      "wPlayers": [
+        {
+          "id": 158071,
+          "tag": "Nooneman"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4260336,
+          "tag": "Kneecaps"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79439962",
+      "wPlayers": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "79439938",
+      "wPlayers": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 158071,
+          "tag": "Nooneman"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "79439967",
+      "wPlayers": [
+        {
+          "id": 4260336,
+          "tag": "Kneecaps"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3850380,
+          "tag": "Rebrand"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "79439933",
+      "wPlayers": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4260336,
+          "tag": "Kneecaps"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79439934",
+      "wPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3850380,
+          "tag": "Rebrand"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79439935",
+      "wPlayers": [
+        {
+          "id": 158071,
+          "tag": "Nooneman"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79439926",
+      "wPlayers": [
+        {
+          "id": 4260336,
+          "tag": "Kneecaps"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79439936",
+      "wPlayers": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797395145771,
+  "source": "start.gg"
+}

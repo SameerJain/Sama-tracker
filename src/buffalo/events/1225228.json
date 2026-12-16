@@ -1,0 +1,365 @@
+{
+  "tournament": {
+    "id": 714125,
+    "name": "BFGC Weekly 9/28/24",
+    "slug": "tournament/bfgc-weekly-9-28-24",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 14,
+    "startAt": 1727546400,
+    "endAt": 1727582340,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1225228,
+    "name": "Tekken 8",
+    "slug": "tournament/bfgc-weekly-9-28-24/event/tekken-8",
+    "numEntrants": 6,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Ascendant",
+      "players": [
+        {
+          "id": 3498162,
+          "tag": "Ascendant",
+          "slug": "user/d08685d9"
+        }
+      ]
+    },
+    {
+      "name": "LEMS | Tain",
+      "players": [
+        {
+          "id": 3541914,
+          "tag": "Tain",
+          "slug": "user/007ad889"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Odaxelagnia Ringtone",
+      "players": [
+        {
+          "id": 182418,
+          "tag": "Odaxelagnia Ringtone",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "BourgeoisieTag",
+      "players": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "thewildvegetable",
+      "players": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable",
+          "slug": "user/bbb722c6"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | ATKofOpportunity",
+      "players": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity",
+          "slug": "user/17d4400c"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "LEMS | Tain",
+      "players": [
+        {
+          "id": 3541914,
+          "tag": "Tain",
+          "slug": "user/007ad889"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Ascendant",
+      "players": [
+        {
+          "id": 3498162,
+          "tag": "Ascendant",
+          "slug": "user/d08685d9"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "BFGC | Odaxelagnia Ringtone",
+      "players": [
+        {
+          "id": 182418,
+          "tag": "Odaxelagnia Ringtone",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "BFGC | ATKofOpportunity",
+      "players": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity",
+          "slug": "user/17d4400c"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "BourgeoisieTag",
+      "players": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "thewildvegetable",
+      "players": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable",
+          "slug": "user/bbb722c6"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "80353045",
+      "wPlayers": [
+        {
+          "id": 3541914,
+          "tag": "Tain"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3498162,
+          "tag": "Ascendant"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "80353044",
+      "wPlayers": [
+        {
+          "id": 3541914,
+          "tag": "Tain"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3498162,
+          "tag": "Ascendant"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "80353059",
+      "wPlayers": [
+        {
+          "id": 3541914,
+          "tag": "Tain"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 182418,
+          "tag": "Odaxelagnia Ringtone"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80353058",
+      "wPlayers": [
+        {
+          "id": 182418,
+          "tag": "Odaxelagnia Ringtone"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80353043",
+      "wPlayers": [
+        {
+          "id": 3498162,
+          "tag": "Ascendant"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3541914,
+          "tag": "Tain"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "80353056",
+      "wPlayers": [
+        {
+          "id": 182418,
+          "tag": "Odaxelagnia Ringtone"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80353057",
+      "wPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80353042",
+      "wPlayers": [
+        {
+          "id": 3498162,
+          "tag": "Ascendant"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 182418,
+          "tag": "Odaxelagnia Ringtone"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80353041",
+      "wPlayers": [
+        {
+          "id": 3541914,
+          "tag": "Tain"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80353038",
+      "wPlayers": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80353040",
+      "wPlayers": [
+        {
+          "id": 182418,
+          "tag": "Odaxelagnia Ringtone"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797395145771,
+  "source": "start.gg"
+}

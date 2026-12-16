@@ -1,0 +1,518 @@
+{
+  "tournament": {
+    "id": 714125,
+    "name": "BFGC Weekly 9/28/24",
+    "slug": "tournament/bfgc-weekly-9-28-24",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 14,
+    "startAt": 1727546400,
+    "endAt": 1727582340,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1225229,
+    "name": "Street Fighter 6",
+    "slug": "tournament/bfgc-weekly-9-28-24/event/street-fighter-6",
+    "numEntrants": 9,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  },
+  "entrants": [
+    {
+      "name": "BFGC | Tea N Tea",
+      "players": [
+        {
+          "id": 3717701,
+          "tag": "Tea N Tea",
+          "slug": "user/767d1f09"
+        }
+      ]
+    },
+    {
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "name": "716 | Zambo",
+      "players": [
+        {
+          "id": 181296,
+          "tag": "Zambo",
+          "slug": "user/8c2715a7"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Doropipa",
+      "players": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa",
+          "slug": "user/328893f7"
+        }
+      ]
+    },
+    {
+      "name": "BFGC ShadowYomi",
+      "players": [
+        {
+          "id": 1367341,
+          "tag": "BFGC ShadowYomi",
+          "slug": "user/3e616283"
+        }
+      ]
+    },
+    {
+      "name": "LoboLoco",
+      "players": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno",
+          "slug": "user/9b4c8f5c"
+        }
+      ]
+    },
+    {
+      "name": "Guzman",
+      "players": [
+        {
+          "id": 179609,
+          "tag": "Guzman",
+          "slug": "user/90610fbd"
+        }
+      ]
+    },
+    {
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "name": "BourgeoisieTag",
+      "players": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag",
+          "slug": null
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Guzman",
+      "players": [
+        {
+          "id": 179609,
+          "tag": "Guzman",
+          "slug": "user/90610fbd"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "BFGC | Doropipa",
+      "players": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa",
+          "slug": "user/328893f7"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "716 | Zambo",
+      "players": [
+        {
+          "id": 181296,
+          "tag": "Zambo",
+          "slug": "user/8c2715a7"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "LoboLoco",
+      "players": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno",
+          "slug": "user/9b4c8f5c"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "BourgeoisieTag",
+      "players": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "BFGC ShadowYomi",
+      "players": [
+        {
+          "id": 1367341,
+          "tag": "BFGC ShadowYomi",
+          "slug": "user/3e616283"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | Tea N Tea",
+      "players": [
+        {
+          "id": 3717701,
+          "tag": "Tea N Tea",
+          "slug": "user/767d1f09"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "80360963",
+      "wPlayers": [
+        {
+          "id": 179609,
+          "tag": "Guzman"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "80360994",
+      "wPlayers": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "80360962",
+      "wPlayers": [
+        {
+          "id": 179609,
+          "tag": "Guzman"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80360993",
+      "wPlayers": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 181296,
+          "tag": "Zambo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "80360991",
+      "wPlayers": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "80360992",
+      "wPlayers": [
+        {
+          "id": 181296,
+          "tag": "Zambo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "80360960",
+      "wPlayers": [
+        {
+          "id": 179609,
+          "tag": "Guzman"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "80360990",
+      "wPlayers": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1367341,
+          "tag": "BFGC ShadowYomi"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "80360989",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "80360961",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 181296,
+          "tag": "Zambo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80360956",
+      "wPlayers": [
+        {
+          "id": 179609,
+          "tag": "Guzman"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1367341,
+          "tag": "BFGC ShadowYomi"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80360985",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3717701,
+          "tag": "Tea N Tea"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80360949",
+      "wPlayers": [
+        {
+          "id": 1367341,
+          "tag": "BFGC ShadowYomi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3717701,
+          "tag": "Tea N Tea"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "80360958",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80360957",
+      "wPlayers": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4287616,
+          "tag": "Saul Bueno"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "80360959",
+      "wPlayers": [
+        {
+          "id": 181296,
+          "tag": "Zambo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797395145771,
+  "source": "start.gg"
+}

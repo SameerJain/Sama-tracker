@@ -1,0 +1,650 @@
+{
+  "tournament": {
+    "id": 715675,
+    "name": "Jank City (Buffalo SSBM Biweekly)",
+    "slug": "tournament/jank-city-buffalo-ssbm-biweekly",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "145 16th St, Buffalo, NY 14213, USA",
+    "numAttendees": 11,
+    "startAt": 1728687600,
+    "endAt": 1728705540,
+    "isOnline": false,
+    "lat": 42.9081603,
+    "lng": -78.8848496,
+    "owner": {
+      "id": 9288
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1228347,
+    "name": "Melee Singles",
+    "slug": "tournament/jank-city-buffalo-ssbm-biweekly/event/melee-singles",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "wrrf | ashley",
+      "players": [
+        {
+          "id": 2621270,
+          "tag": "Sapphic",
+          "slug": "user/faeadd1f"
+        }
+      ]
+    },
+    {
+      "name": "DJ Stryker",
+      "players": [
+        {
+          "id": 4366714,
+          "tag": "DJ Stryker",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Frogman",
+      "players": [
+        {
+          "id": 20375,
+          "tag": "be love now",
+          "slug": "user/2109826d"
+        }
+      ]
+    },
+    {
+      "name": "Ken2",
+      "players": [
+        {
+          "id": 2318509,
+          "tag": "Ken2",
+          "slug": "user/adef0c41"
+        }
+      ]
+    },
+    {
+      "name": "HotSauce",
+      "players": [
+        {
+          "id": 11847,
+          "tag": "HotSauce",
+          "slug": "user/0c3dcb0f"
+        }
+      ]
+    },
+    {
+      "name": "716 | Plum",
+      "players": [
+        {
+          "id": 2308594,
+          "tag": "Plum",
+          "slug": "user/6512a980"
+        }
+      ]
+    },
+    {
+      "name": "Samatron",
+      "players": [
+        {
+          "id": 1176894,
+          "tag": "Samatron",
+          "slug": "user/f64a83c8"
+        }
+      ]
+    },
+    {
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "name": "DASH | ayeGiohh",
+      "players": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh",
+          "slug": "user/a93187a0"
+        }
+      ]
+    },
+    {
+      "name": "Skitter",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    },
+    {
+      "name": "fLc | Jank",
+      "players": [
+        {
+          "id": 14579,
+          "tag": "Jank",
+          "slug": "user/85f4b8dd"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "DJ Stryker",
+      "players": [
+        {
+          "id": 4366714,
+          "tag": "DJ Stryker",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "DASH | ayeGiohh",
+      "players": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh",
+          "slug": "user/a93187a0"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "fLc | Jank",
+      "players": [
+        {
+          "id": 14579,
+          "tag": "Jank",
+          "slug": "user/85f4b8dd"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "HotSauce",
+      "players": [
+        {
+          "id": 11847,
+          "tag": "HotSauce",
+          "slug": "user/0c3dcb0f"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Frogman",
+      "players": [
+        {
+          "id": 20375,
+          "tag": "be love now",
+          "slug": "user/2109826d"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Skitter",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Ken2",
+      "players": [
+        {
+          "id": 2318509,
+          "tag": "Ken2",
+          "slug": "user/adef0c41"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "716 | Plum",
+      "players": [
+        {
+          "id": 2308594,
+          "tag": "Plum",
+          "slug": "user/6512a980"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "wrrf | ashley",
+      "players": [
+        {
+          "id": 2621270,
+          "tag": "Sapphic",
+          "slug": "user/faeadd1f"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Samatron",
+      "players": [
+        {
+          "id": 1176894,
+          "tag": "Samatron",
+          "slug": "user/f64a83c8"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "80853088",
+      "wPlayers": [
+        {
+          "id": 4366714,
+          "tag": "DJ Stryker"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80853087",
+      "wPlayers": [
+        {
+          "id": 4366714,
+          "tag": "DJ Stryker"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80853118",
+      "wPlayers": [
+        {
+          "id": 4366714,
+          "tag": "DJ Stryker"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80853117",
+      "wPlayers": [
+        {
+          "id": 4366714,
+          "tag": "DJ Stryker"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "80853116",
+      "wPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "80853086",
+      "wPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "80853115",
+      "wPlayers": [
+        {
+          "id": 4366714,
+          "tag": "DJ Stryker"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 20375,
+          "tag": "be love now"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "80853113",
+      "wPlayers": [
+        {
+          "id": 4366714,
+          "tag": "DJ Stryker"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2318509,
+          "tag": "Ken2"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "80853114",
+      "wPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "80853085",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80853084",
+      "wPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 20375,
+          "tag": "be love now"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80853112",
+      "wPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80853109",
+      "wPlayers": [
+        {
+          "id": 4366714,
+          "tag": "DJ Stryker"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2308594,
+          "tag": "Plum"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "80853111",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2621270,
+          "tag": "Sapphic"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80853082",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2318509,
+          "tag": "Ken2"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80853083",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4366714,
+          "tag": "DJ Stryker"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80853081",
+      "wPlayers": [
+        {
+          "id": 20375,
+          "tag": "be love now"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "80853080",
+      "wPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80853079",
+      "wPlayers": [
+        {
+          "id": 4366714,
+          "tag": "DJ Stryker"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1176894,
+          "tag": "Samatron"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "80853077",
+      "wPlayers": [
+        {
+          "id": 2318509,
+          "tag": "Ken2"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2621270,
+          "tag": "Sapphic"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "80853073",
+      "wPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2308594,
+          "tag": "Plum"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797395145771,
+  "source": "start.gg"
+}

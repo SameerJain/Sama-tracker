@@ -3,10 +3,20 @@
     "id": 701752,
     "name": "Monday Night SmashBall 77 ft. Ult and SF6",
     "slug": "tournament/monday-night-smashball-77-ft-ult-and-sf6",
-    "startAt": 1724709600,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 23,
+    "startAt": 1724709600,
+    "endAt": 1724724000,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 103566
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1200914,
@@ -24,7 +34,8 @@
       "players": [
         {
           "id": 4281169,
-          "tag": "Sirvonny"
+          "tag": "Sirvonny",
+          "slug": null
         }
       ]
     },
@@ -33,7 +44,8 @@
       "players": [
         {
           "id": 4281165,
-          "tag": "Mike"
+          "tag": "Mike",
+          "slug": null
         }
       ]
     },
@@ -42,7 +54,7 @@
       "players": [
         {
           "id": 4281156,
-          "tag": "Jacy",
+          "tag": "Wormy",
           "slug": "user/86175bcb"
         }
       ]
@@ -334,6 +346,171 @@
           "id": 177352,
           "tag": "ICYoyo",
           "slug": "user/b67aa2d5"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Scup | Dook",
+      "players": [
+        {
+          "id": 861679,
+          "tag": "Dook",
+          "slug": "user/c698b57f"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "King David",
+      "players": [
+        {
+          "id": 1075630,
+          "tag": "King David",
+          "slug": "user/f5213d7a"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "TTD | UpTilted",
+      "players": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted",
+          "slug": "user/e4fd7bcb"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Bishop",
+      "players": [
+        {
+          "id": 2530077,
+          "tag": "Bishop",
+          "slug": "user/d633150e"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "AFAS Comfy | Sovereign",
+      "players": [
+        {
+          "id": 599043,
+          "tag": "Sovereign",
+          "slug": "user/bf9fe465"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "C",
+      "players": [
+        {
+          "id": 2649169,
+          "tag": "C",
+          "slug": "user/6170c063"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "716 | Zambo",
+      "players": [
+        {
+          "id": 181296,
+          "tag": "Zambo",
+          "slug": "user/8c2715a7"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Grilled Cheese",
+      "players": [
+        {
+          "id": 4114317,
+          "tag": "Grilled Cheese",
+          "slug": "user/708077d5"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "locked in | Vital",
+      "players": [
+        {
+          "id": 3480773,
+          "tag": "vital",
+          "slug": "user/c33e0a31"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Fennel",
+      "players": [
+        {
+          "id": 2938799,
+          "tag": "Fennel",
+          "slug": "user/5a2bcfc8"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Wormy",
+      "players": [
+        {
+          "id": 4281156,
+          "tag": "Wormy",
+          "slug": "user/86175bcb"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "reverse",
+      "players": [
+        {
+          "id": 3563797,
+          "tag": "reverse",
+          "slug": "user/a4af1a55"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Sirvonny",
+      "players": [
+        {
+          "id": 4281169,
+          "tag": "Sirvonny",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "TTD | WoJo",
+      "players": [
+        {
+          "id": 2976929,
+          "tag": "WoJo",
+          "slug": "user/6c707720"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Mike",
+      "players": [
+        {
+          "id": 4281165,
+          "tag": "Mike",
+          "slug": null
         }
       ]
     }
@@ -800,7 +977,7 @@
       "lPlayers": [
         {
           "id": 4281156,
-          "tag": "Jacy"
+          "tag": "Wormy"
         }
       ],
       "wScore": 2,
@@ -1124,7 +1301,7 @@
       "lPlayers": [
         {
           "id": 4281156,
-          "tag": "Jacy"
+          "tag": "Wormy"
         }
       ],
       "wScore": 2,
@@ -1437,6 +1614,7 @@
       "setId": "78866970"
     }
   ],
-  "complete": false,
-  "source": "research_notes/monday-night-smashball"
+  "complete": true,
+  "fetchedAt": 1797395145771,
+  "source": "start.gg"
 }

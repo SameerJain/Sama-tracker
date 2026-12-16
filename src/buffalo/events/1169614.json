@@ -1,0 +1,689 @@
+{
+  "tournament": {
+    "id": 685697,
+    "name": "Shut Up And PLAY!",
+    "slug": "tournament/shut-up-and-play",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 170,
+    "startAt": 1726322400,
+    "endAt": 1726369200,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1169614,
+    "name": "Tekken Ball",
+    "slug": "tournament/shut-up-and-play/event/tekken-ball",
+    "numEntrants": 12,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Mattiniero",
+      "players": [
+        {
+          "id": 3374345,
+          "tag": "Mattiniero",
+          "slug": "user/13ba7ebf"
+        }
+      ]
+    },
+    {
+      "name": "Valei",
+      "players": [
+        {
+          "id": 176565,
+          "tag": "Valei",
+          "slug": "user/d41e5ac9"
+        }
+      ]
+    },
+    {
+      "name": "Army of Faye | Kengar Dongatron",
+      "players": [
+        {
+          "id": 1535877,
+          "tag": "Kengar Dongatron",
+          "slug": "user/1fb34e55"
+        }
+      ]
+    },
+    {
+      "name": "Violet Una",
+      "players": [
+        {
+          "id": 3903834,
+          "tag": "Violet Una",
+          "slug": "user/2b43d78c"
+        }
+      ]
+    },
+    {
+      "name": "TTT | NeoRussell",
+      "players": [
+        {
+          "id": 157384,
+          "tag": "Zatarra",
+          "slug": "user/9b943b23"
+        }
+      ]
+    },
+    {
+      "name": "jmbe",
+      "players": [
+        {
+          "id": 3306013,
+          "tag": "jmbe",
+          "slug": "user/c978006e"
+        }
+      ]
+    },
+    {
+      "name": "thewildvegetable",
+      "players": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable",
+          "slug": "user/bbb722c6"
+        }
+      ]
+    },
+    {
+      "name": "ItsDeeNB",
+      "players": [
+        {
+          "id": 55905,
+          "tag": "ItsDeeNB",
+          "slug": "user/84312262"
+        }
+      ]
+    },
+    {
+      "name": "AFAS | KangasKhanh",
+      "players": [
+        {
+          "id": 1354381,
+          "tag": "KangasKhanh",
+          "slug": "user/e6085f9b"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Bourgeois Tag",
+      "players": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "BFGC | ChaCha",
+      "players": [
+        {
+          "id": 152664,
+          "tag": "ChaCha",
+          "slug": "user/ae7dbbec"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | ATKofOpportunity",
+      "players": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity",
+          "slug": "user/17d4400c"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "BFGC | ChaCha",
+      "players": [
+        {
+          "id": 152664,
+          "tag": "ChaCha",
+          "slug": "user/ae7dbbec"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Army of Faye | Kengar Dongatron",
+      "players": [
+        {
+          "id": 1535877,
+          "tag": "Kengar Dongatron",
+          "slug": "user/1fb34e55"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "thewildvegetable",
+      "players": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable",
+          "slug": "user/bbb722c6"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "BFGC | ATKofOpportunity",
+      "players": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity",
+          "slug": "user/17d4400c"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Violet Una",
+      "players": [
+        {
+          "id": 3903834,
+          "tag": "Violet Una",
+          "slug": "user/2b43d78c"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Valei",
+      "players": [
+        {
+          "id": 176565,
+          "tag": "Valei",
+          "slug": "user/d41e5ac9"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "BFGC | Bourgeois Tag",
+      "players": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "TTT | NeoRussell",
+      "players": [
+        {
+          "id": 157384,
+          "tag": "Zatarra",
+          "slug": "user/9b943b23"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "ItsDeeNB",
+      "players": [
+        {
+          "id": 55905,
+          "tag": "ItsDeeNB",
+          "slug": "user/84312262"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "AFAS | KangasKhanh",
+      "players": [
+        {
+          "id": 1354381,
+          "tag": "KangasKhanh",
+          "slug": "user/e6085f9b"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Mattiniero",
+      "players": [
+        {
+          "id": 3374345,
+          "tag": "Mattiniero",
+          "slug": "user/13ba7ebf"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "jmbe",
+      "players": [
+        {
+          "id": 3306013,
+          "tag": "jmbe",
+          "slug": "user/c978006e"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "79740824",
+      "wPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1535877,
+          "tag": "Kengar Dongatron"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "79740855",
+      "wPlayers": [
+        {
+          "id": 1535877,
+          "tag": "Kengar Dongatron"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "79740823",
+      "wPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1535877,
+          "tag": "Kengar Dongatron"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79740854",
+      "wPlayers": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79740853",
+      "wPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3903834,
+          "tag": "Violet Una"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "79740852",
+      "wPlayers": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 176565,
+          "tag": "Valei"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79740822",
+      "wPlayers": [
+        {
+          "id": 1535877,
+          "tag": "Kengar Dongatron"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3903834,
+          "tag": "Violet Una"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79740821",
+      "wPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 176565,
+          "tag": "Valei"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79740850",
+      "wPlayers": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 157384,
+          "tag": "Zatarra"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79740847",
+      "wPlayers": [
+        {
+          "id": 157384,
+          "tag": "Zatarra"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3374345,
+          "tag": "Mattiniero"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "79740819",
+      "wPlayers": [
+        {
+          "id": 3903834,
+          "tag": "Violet Una"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 157384,
+          "tag": "Zatarra"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79740851",
+      "wPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "79740848",
+      "wPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1354381,
+          "tag": "KangasKhanh"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "79740846",
+      "wPlayers": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 55905,
+          "tag": "ItsDeeNB"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "79740820",
+      "wPlayers": [
+        {
+          "id": 1535877,
+          "tag": "Kengar Dongatron"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "79740818",
+      "wPlayers": [
+        {
+          "id": 176565,
+          "tag": "Valei"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1354381,
+          "tag": "KangasKhanh"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79740849",
+      "wPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3306013,
+          "tag": "jmbe"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "79740814",
+      "wPlayers": [
+        {
+          "id": 3903834,
+          "tag": "Violet Una"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79740817",
+      "wPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "79740816",
+      "wPlayers": [
+        {
+          "id": 1535877,
+          "tag": "Kengar Dongatron"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3306013,
+          "tag": "jmbe"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "79740812",
+      "wPlayers": [
+        {
+          "id": 1354381,
+          "tag": "KangasKhanh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3374345,
+          "tag": "Mattiniero"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "79740810",
+      "wPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 55905,
+          "tag": "ItsDeeNB"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797395145771,
+  "source": "start.gg"
+}

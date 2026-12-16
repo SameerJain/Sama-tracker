@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1238393,
+    "name": "Redemption Bracket",
+    "slug": "tournament/ub-smash-club-juan-s-stupid-rule/event/redemption-bracket",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1238400,
+    "name": "Juan's Stupid Rule",
+    "slug": "tournament/ub-smash-club-juan-s-stupid-rule/event/juan-s-stupid-rule",
+    "numEntrants": 20,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

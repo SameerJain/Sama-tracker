@@ -3,8 +3,20 @@
     "id": 709776,
     "name": "UB Smash Club Fall Opener (OFF WEEK)",
     "slug": "tournament/ub-smash-club-fall-opener-off-week",
+    "city": "Amherst",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "45 Lee Rd, Amherst, NY 14228, USA",
+    "numAttendees": 33,
     "startAt": 1726700400,
-    "isOnline": false
+    "endAt": 1726718340,
+    "isOnline": false,
+    "lat": 43.0003462,
+    "lng": -78.7850373,
+    "owner": {
+      "id": 629921
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1216666,
@@ -16,7 +28,108 @@
       "displayName": "Ultimate"
     }
   },
-  "entrants": [],
+  "entrants": [
+    {
+      "name": "Smelvin",
+      "players": [
+        {
+          "id": 2994432,
+          "tag": "Smelvin",
+          "slug": "user/808d0794"
+        }
+      ]
+    },
+    {
+      "name": "GrayGhost110",
+      "players": [
+        {
+          "id": 2427518,
+          "tag": "GrayGhost110",
+          "slug": "user/06142a01"
+        }
+      ]
+    },
+    {
+      "name": "Nette | Vital",
+      "players": [
+        {
+          "id": 3480773,
+          "tag": "vital",
+          "slug": "user/c33e0a31"
+        }
+      ]
+    },
+    {
+      "name": "Blams",
+      "players": [
+        {
+          "id": 1374667,
+          "tag": "Blams",
+          "slug": "user/39e190c6"
+        }
+      ]
+    },
+    {
+      "name": "Swiss",
+      "players": [
+        {
+          "id": 4291633,
+          "tag": "Swiss",
+          "slug": "user/02587cac"
+        }
+      ]
+    },
+    {
+      "name": "SCCS | Liam1283",
+      "players": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283",
+          "slug": "user/ab92e39c"
+        }
+      ]
+    },
+    {
+      "name": "Skybloom003",
+      "players": [
+        {
+          "id": 4324099,
+          "tag": "Skybloom003",
+          "slug": "user/71910ae5"
+        }
+      ]
+    },
+    {
+      "name": "QBrawl",
+      "players": [
+        {
+          "id": 2899697,
+          "tag": "QBrawl",
+          "slug": "user/333ccb37"
+        }
+      ]
+    },
+    {
+      "name": "winters",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "Pirate token",
+          "slug": "user/7564dbcc"
+        }
+      ]
+    },
+    {
+      "name": "MysticArts",
+      "players": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts",
+          "slug": "user/b77c4dd1"
+        }
+      ]
+    }
+  ],
   "standings": [
     {
       "placement": 1,
@@ -24,7 +137,7 @@
       "players": [
         {
           "id": 997342,
-          "tag": "winters",
+          "tag": "Pirate token",
           "slug": "user/7564dbcc"
         }
       ]
@@ -105,10 +218,558 @@
           "slug": "user/808d0794"
         }
       ]
+    },
+    {
+      "placement": 9,
+      "name": "GrayGhost110",
+      "players": [
+        {
+          "id": 2427518,
+          "tag": "GrayGhost110",
+          "slug": "user/06142a01"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Blams",
+      "players": [
+        {
+          "id": 1374667,
+          "tag": "Blams",
+          "slug": "user/39e190c6"
+        }
+      ]
     }
   ],
-  "sets": [],
-  "games": [],
-  "complete": false,
-  "source": "research_notes/ub-smash-royale"
+  "sets": [
+    {
+      "id": "79883814",
+      "wPlayers": [
+        {
+          "id": 997342,
+          "tag": "Pirate token"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79883812",
+      "wPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "79883813",
+      "wPlayers": [
+        {
+          "id": 997342,
+          "tag": "Pirate token"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2899697,
+          "tag": "QBrawl"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79883810",
+      "wPlayers": [
+        {
+          "id": 997342,
+          "tag": "Pirate token"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2994432,
+          "tag": "Smelvin"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79883808",
+      "wPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3480773,
+          "tag": "vital"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "79883805",
+      "wPlayers": [
+        {
+          "id": 2994432,
+          "tag": "Smelvin"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79883811",
+      "wPlayers": [
+        {
+          "id": 2899697,
+          "tag": "QBrawl"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4291633,
+          "tag": "Swiss"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79883801",
+      "wPlayers": [
+        {
+          "id": 3480773,
+          "tag": "vital"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2427518,
+          "tag": "GrayGhost110"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79883809",
+      "wPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4324099,
+          "tag": "Skybloom003"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Snake",
+      "lChar": "Pyra & Mythra",
+      "wEntrant": "17854962",
+      "lEntrant": "17854956",
+      "wPlayers": [
+        {
+          "id": 997342,
+          "tag": "Pirate token"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        }
+      ],
+      "setId": "79883814"
+    },
+    {
+      "wChar": "Snake",
+      "lChar": "Pyra & Mythra",
+      "wEntrant": "17854962",
+      "lEntrant": "17854956",
+      "wPlayers": [
+        {
+          "id": 997342,
+          "tag": "Pirate token"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        }
+      ],
+      "setId": "79883814"
+    },
+    {
+      "wChar": "Snake",
+      "lChar": "Pyra & Mythra",
+      "wEntrant": "17854962",
+      "lEntrant": "17854956",
+      "wPlayers": [
+        {
+          "id": 997342,
+          "tag": "Pirate token"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        }
+      ],
+      "setId": "79883814"
+    },
+    {
+      "wChar": "Bowser Jr.",
+      "lChar": "Joker",
+      "wEntrant": "17854976",
+      "lEntrant": "17854956",
+      "wPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        }
+      ],
+      "setId": "79883812"
+    },
+    {
+      "wChar": "Pyra & Mythra",
+      "lChar": "Bowser Jr.",
+      "wEntrant": "17854956",
+      "lEntrant": "17854976",
+      "wPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "setId": "79883812"
+    },
+    {
+      "wChar": "Pyra & Mythra",
+      "lChar": "Bowser Jr.",
+      "wEntrant": "17854956",
+      "lEntrant": "17854976",
+      "wPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "setId": "79883812"
+    },
+    {
+      "wChar": "Snake",
+      "lChar": "Wario",
+      "wEntrant": "17854962",
+      "lEntrant": "17855004",
+      "wPlayers": [
+        {
+          "id": 997342,
+          "tag": "Pirate token"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2994432,
+          "tag": "Smelvin"
+        }
+      ],
+      "setId": "79883810"
+    },
+    {
+      "wChar": "Snake",
+      "lChar": "Wario",
+      "wEntrant": "17854962",
+      "lEntrant": "17855004",
+      "wPlayers": [
+        {
+          "id": 997342,
+          "tag": "Pirate token"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2994432,
+          "tag": "Smelvin"
+        }
+      ],
+      "setId": "79883810"
+    },
+    {
+      "wChar": "Joker",
+      "lChar": "Terry",
+      "wEntrant": "17854956",
+      "lEntrant": "17854987",
+      "wPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3480773,
+          "tag": "vital"
+        }
+      ],
+      "setId": "79883808"
+    },
+    {
+      "wChar": "Terry",
+      "lChar": "Joker",
+      "wEntrant": "17854987",
+      "lEntrant": "17854956",
+      "wPlayers": [
+        {
+          "id": 3480773,
+          "tag": "vital"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        }
+      ],
+      "setId": "79883808"
+    },
+    {
+      "wChar": "Joker",
+      "lChar": "Terry",
+      "wEntrant": "17854956",
+      "lEntrant": "17854987",
+      "wPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3480773,
+          "tag": "vital"
+        }
+      ],
+      "setId": "79883808"
+    },
+    {
+      "wChar": "Wario",
+      "lChar": "Corrin",
+      "wEntrant": "17855004",
+      "lEntrant": "17854983",
+      "wPlayers": [
+        {
+          "id": 2994432,
+          "tag": "Smelvin"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "setId": "79883805"
+    },
+    {
+      "wChar": "Wario",
+      "lChar": "Corrin",
+      "wEntrant": "17855004",
+      "lEntrant": "17854983",
+      "wPlayers": [
+        {
+          "id": 2994432,
+          "tag": "Smelvin"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "setId": "79883805"
+    },
+    {
+      "wChar": "Incineroar",
+      "lChar": "Bowser",
+      "wEntrant": "17854968",
+      "lEntrant": "17854979",
+      "wPlayers": [
+        {
+          "id": 2899697,
+          "tag": "QBrawl"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4291633,
+          "tag": "Swiss"
+        }
+      ],
+      "setId": "79883811"
+    },
+    {
+      "wChar": "Robin",
+      "lChar": "Chrom",
+      "wEntrant": "17854968",
+      "lEntrant": "17854979",
+      "wPlayers": [
+        {
+          "id": 2899697,
+          "tag": "QBrawl"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4291633,
+          "tag": "Swiss"
+        }
+      ],
+      "setId": "79883811"
+    },
+    {
+      "wChar": "Terry",
+      "lChar": "Diddy Kong",
+      "wEntrant": "17854987",
+      "lEntrant": "17854989",
+      "wPlayers": [
+        {
+          "id": 3480773,
+          "tag": "vital"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2427518,
+          "tag": "GrayGhost110"
+        }
+      ],
+      "setId": "79883801"
+    },
+    {
+      "wChar": "Terry",
+      "lChar": "Yoshi",
+      "wEntrant": "17854987",
+      "lEntrant": "17854989",
+      "wPlayers": [
+        {
+          "id": 3480773,
+          "tag": "vital"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2427518,
+          "tag": "GrayGhost110"
+        }
+      ],
+      "setId": "79883801"
+    },
+    {
+      "wChar": "Bowser Jr.",
+      "lChar": "Greninja",
+      "wEntrant": "17854976",
+      "lEntrant": "17854972",
+      "wPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4324099,
+          "tag": "Skybloom003"
+        }
+      ],
+      "setId": "79883809"
+    },
+    {
+      "wChar": "Bowser Jr.",
+      "lChar": "Incineroar",
+      "wEntrant": "17854976",
+      "lEntrant": "17854972",
+      "wPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4324099,
+          "tag": "Skybloom003"
+        }
+      ],
+      "setId": "79883809"
+    }
+  ],
+  "complete": true,
+  "fetchedAt": 1797395145771,
+  "source": "start.gg"
 }

@@ -1,0 +1,575 @@
+{
+  "tournament": {
+    "id": 685697,
+    "name": "Shut Up And PLAY!",
+    "slug": "tournament/shut-up-and-play",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 170,
+    "startAt": 1726322400,
+    "endAt": 1726369200,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1169619,
+    "name": "Guilty Gear Xrd REV2",
+    "slug": "tournament/shut-up-and-play/event/guilty-gear-xrd-rev2",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 36,
+      "displayName": "Guilty Gear Xrd REV2"
+    }
+  },
+  "entrants": [
+    {
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "name": "Kuya_D",
+      "players": [
+        {
+          "id": 1533652,
+          "tag": "Kuya_D",
+          "slug": "user/afb02cdf"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | VirginityTheft",
+      "players": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue",
+          "slug": "user/aa0a2b57"
+        }
+      ]
+    },
+    {
+      "name": "Nepped Hazama",
+      "players": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama",
+          "slug": "user/405082de"
+        }
+      ]
+    },
+    {
+      "name": "Chachaman",
+      "players": [
+        {
+          "id": 152999,
+          "tag": "Chachaman",
+          "slug": "user/27d921e5"
+        }
+      ]
+    },
+    {
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Scromblo",
+      "players": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo",
+          "slug": "user/7a8528e7"
+        }
+      ]
+    },
+    {
+      "name": "DanYu",
+      "players": [
+        {
+          "id": 4079536,
+          "tag": "ConsultTheBones",
+          "slug": "user/e2dc8d8e"
+        }
+      ]
+    },
+    {
+      "name": "DizzyKoF",
+      "players": [
+        {
+          "id": 989344,
+          "tag": "DizzyKoF",
+          "slug": "user/f350ff70"
+        }
+      ]
+    },
+    {
+      "name": "AGN | The Spine",
+      "players": [
+        {
+          "id": 211431,
+          "tag": "The Spine",
+          "slug": "user/3558cd58"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Chachaman",
+      "players": [
+        {
+          "id": 152999,
+          "tag": "Chachaman",
+          "slug": "user/27d921e5"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "DizzyKoF",
+      "players": [
+        {
+          "id": 989344,
+          "tag": "DizzyKoF",
+          "slug": "user/f350ff70"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Kuya_D",
+      "players": [
+        {
+          "id": 1533652,
+          "tag": "Kuya_D",
+          "slug": "user/afb02cdf"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "BFGC | Scromblo",
+      "players": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo",
+          "slug": "user/7a8528e7"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "DanYu",
+      "players": [
+        {
+          "id": 4079536,
+          "tag": "ConsultTheBones",
+          "slug": "user/e2dc8d8e"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Nepped Hazama",
+      "players": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama",
+          "slug": "user/405082de"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "AGN | The Spine",
+      "players": [
+        {
+          "id": 211431,
+          "tag": "The Spine",
+          "slug": "user/3558cd58"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "BFGC | VirginityTheft",
+      "players": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue",
+          "slug": "user/aa0a2b57"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "79693127",
+      "wPlayers": [
+        {
+          "id": 152999,
+          "tag": "Chachaman"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 989344,
+          "tag": "DizzyKoF"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79693158",
+      "wPlayers": [
+        {
+          "id": 989344,
+          "tag": "DizzyKoF"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1533652,
+          "tag": "Kuya_D"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "79693157",
+      "wPlayers": [
+        {
+          "id": 989344,
+          "tag": "DizzyKoF"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "79693126",
+      "wPlayers": [
+        {
+          "id": 152999,
+          "tag": "Chachaman"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1533652,
+          "tag": "Kuya_D"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "79693156",
+      "wPlayers": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4079536,
+          "tag": "ConsultTheBones"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79693154",
+      "wPlayers": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79693155",
+      "wPlayers": [
+        {
+          "id": 989344,
+          "tag": "DizzyKoF"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79693153",
+      "wPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 211431,
+          "tag": "The Spine"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "79693149",
+      "wPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "79693125",
+      "wPlayers": [
+        {
+          "id": 1533652,
+          "tag": "Kuya_D"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4079536,
+          "tag": "ConsultTheBones"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "79693124",
+      "wPlayers": [
+        {
+          "id": 152999,
+          "tag": "Chachaman"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 989344,
+          "tag": "DizzyKoF"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79693120",
+      "wPlayers": [
+        {
+          "id": 152999,
+          "tag": "Chachaman"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79693151",
+      "wPlayers": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79693123",
+      "wPlayers": [
+        {
+          "id": 1533652,
+          "tag": "Kuya_D"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "79693121",
+      "wPlayers": [
+        {
+          "id": 989344,
+          "tag": "DizzyKoF"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "79693122",
+      "wPlayers": [
+        {
+          "id": 4079536,
+          "tag": "ConsultTheBones"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 211431,
+          "tag": "The Spine"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "79693113",
+      "wPlayers": [
+        {
+          "id": 3903561,
+          "tag": "James Granblue"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "79693117",
+      "wPlayers": [
+        {
+          "id": 4079536,
+          "tag": "ConsultTheBones"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797395145771,
+  "source": "start.gg"
+}

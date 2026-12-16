@@ -1,0 +1,803 @@
+{
+  "tournament": {
+    "id": 685697,
+    "name": "Shut Up And PLAY!",
+    "slug": "tournament/shut-up-and-play",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 170,
+    "startAt": 1726322400,
+    "endAt": 1726369200,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1169625,
+    "name": "King of Fighters 15",
+    "slug": "tournament/shut-up-and-play/event/king-of-fighters-15",
+    "numEntrants": 14,
+    "videogame": {
+      "id": 36963,
+      "displayName": "The King of Fighters XV"
+    }
+  },
+  "entrants": [
+    {
+      "name": "odabugs",
+      "players": [
+        {
+          "id": 1637369,
+          "tag": "odabugs",
+          "slug": "user/88d1632a"
+        }
+      ]
+    },
+    {
+      "name": "Wedge",
+      "players": [
+        {
+          "id": 538752,
+          "tag": "Wedge",
+          "slug": "user/b226a3de"
+        }
+      ]
+    },
+    {
+      "name": ".dave | BLAST_HARBOUR",
+      "players": [
+        {
+          "id": 1375731,
+          "tag": "BLAST_HARBOUR",
+          "slug": "user/1084e0ed"
+        }
+      ]
+    },
+    {
+      "name": "McMoney",
+      "players": [
+        {
+          "id": 155175,
+          "tag": "McMoney",
+          "slug": "user/ecccc1e7"
+        }
+      ]
+    },
+    {
+      "name": "DanYu",
+      "players": [
+        {
+          "id": 4079536,
+          "tag": "ConsultTheBones",
+          "slug": "user/e2dc8d8e"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Dr Shanks",
+      "players": [
+        {
+          "id": 3080920,
+          "tag": "Dr. Shanks",
+          "slug": "user/d2926866"
+        }
+      ]
+    },
+    {
+      "name": "S'22",
+      "players": [
+        {
+          "id": 1347890,
+          "tag": "S'22",
+          "slug": "user/3db41232"
+        }
+      ]
+    },
+    {
+      "name": "DizzyKoF",
+      "players": [
+        {
+          "id": 989344,
+          "tag": "DizzyKoF",
+          "slug": "user/f350ff70"
+        }
+      ]
+    },
+    {
+      "name": "Jaydiorno",
+      "players": [
+        {
+          "id": 1849015,
+          "tag": "Jaydiorno",
+          "slug": "user/11779286"
+        }
+      ]
+    },
+    {
+      "name": "Greyheart",
+      "players": [
+        {
+          "id": 1283365,
+          "tag": "Greyheart",
+          "slug": "user/91041a2a"
+        }
+      ]
+    },
+    {
+      "name": "Zero Discord",
+      "players": [
+        {
+          "id": 853778,
+          "tag": "Zero Discord",
+          "slug": "user/7afef724"
+        }
+      ]
+    },
+    {
+      "name": "RKG | Abbey Street",
+      "players": [
+        {
+          "id": 48361,
+          "tag": "Abbey Street",
+          "slug": "user/70cab062"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Bourgeois Tag",
+      "players": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "BFGC | ChaCha",
+      "players": [
+        {
+          "id": 152664,
+          "tag": "ChaCha",
+          "slug": "user/ae7dbbec"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "McMoney",
+      "players": [
+        {
+          "id": 155175,
+          "tag": "McMoney",
+          "slug": "user/ecccc1e7"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Greyheart",
+      "players": [
+        {
+          "id": 1283365,
+          "tag": "Greyheart",
+          "slug": "user/91041a2a"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Wedge",
+      "players": [
+        {
+          "id": 538752,
+          "tag": "Wedge",
+          "slug": "user/b226a3de"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": ".dave | BLAST_HARBOUR",
+      "players": [
+        {
+          "id": 1375731,
+          "tag": "BLAST_HARBOUR",
+          "slug": "user/1084e0ed"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Zero Discord",
+      "players": [
+        {
+          "id": 853778,
+          "tag": "Zero Discord",
+          "slug": "user/7afef724"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "DizzyKoF",
+      "players": [
+        {
+          "id": 989344,
+          "tag": "DizzyKoF",
+          "slug": "user/f350ff70"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Jaydiorno",
+      "players": [
+        {
+          "id": 1849015,
+          "tag": "Jaydiorno",
+          "slug": "user/11779286"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "RKG | Abbey Street",
+      "players": [
+        {
+          "id": 48361,
+          "tag": "Abbey Street",
+          "slug": "user/70cab062"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "S'22",
+      "players": [
+        {
+          "id": 1347890,
+          "tag": "S'22",
+          "slug": "user/3db41232"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | Bourgeois Tag",
+      "players": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | ChaCha",
+      "players": [
+        {
+          "id": 152664,
+          "tag": "ChaCha",
+          "slug": "user/ae7dbbec"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "odabugs",
+      "players": [
+        {
+          "id": 1637369,
+          "tag": "odabugs",
+          "slug": "user/88d1632a"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "DanYu",
+      "players": [
+        {
+          "id": 4079536,
+          "tag": "ConsultTheBones",
+          "slug": "user/e2dc8d8e"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "BFGC | Dr Shanks",
+      "players": [
+        {
+          "id": 3080920,
+          "tag": "Dr. Shanks",
+          "slug": "user/d2926866"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "79742186",
+      "wPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1283365,
+          "tag": "Greyheart"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79742217",
+      "wPlayers": [
+        {
+          "id": 1283365,
+          "tag": "Greyheart"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 538752,
+          "tag": "Wedge"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79742185",
+      "wPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1283365,
+          "tag": "Greyheart"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79742216",
+      "wPlayers": [
+        {
+          "id": 538752,
+          "tag": "Wedge"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1375731,
+          "tag": "BLAST_HARBOUR"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "79742215",
+      "wPlayers": [
+        {
+          "id": 1375731,
+          "tag": "BLAST_HARBOUR"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 853778,
+          "tag": "Zero Discord"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79742214",
+      "wPlayers": [
+        {
+          "id": 538752,
+          "tag": "Wedge"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 989344,
+          "tag": "DizzyKoF"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79742213",
+      "wPlayers": [
+        {
+          "id": 853778,
+          "tag": "Zero Discord"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1849015,
+          "tag": "Jaydiorno"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79742211",
+      "wPlayers": [
+        {
+          "id": 853778,
+          "tag": "Zero Discord"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1637369,
+          "tag": "odabugs"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79742183",
+      "wPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 538752,
+          "tag": "Wedge"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79742212",
+      "wPlayers": [
+        {
+          "id": 989344,
+          "tag": "DizzyKoF"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 48361,
+          "tag": "Abbey Street"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79742208",
+      "wPlayers": [
+        {
+          "id": 48361,
+          "tag": "Abbey Street"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1347890,
+          "tag": "S'22"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "79742207",
+      "wPlayers": [
+        {
+          "id": 1637369,
+          "tag": "odabugs"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3080920,
+          "tag": "Dr. Shanks"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79742210",
+      "wPlayers": [
+        {
+          "id": 1849015,
+          "tag": "Jaydiorno"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "79742209",
+      "wPlayers": [
+        {
+          "id": 989344,
+          "tag": "DizzyKoF"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79742184",
+      "wPlayers": [
+        {
+          "id": 1283365,
+          "tag": "Greyheart"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1375731,
+          "tag": "BLAST_HARBOUR"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79742205",
+      "wPlayers": [
+        {
+          "id": 989344,
+          "tag": "DizzyKoF"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4079536,
+          "tag": "ConsultTheBones"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79742180",
+      "wPlayers": [
+        {
+          "id": 538752,
+          "tag": "Wedge"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1849015,
+          "tag": "Jaydiorno"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79742182",
+      "wPlayers": [
+        {
+          "id": 1375731,
+          "tag": "BLAST_HARBOUR"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 48361,
+          "tag": "Abbey Street"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "79742179",
+      "wPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 853778,
+          "tag": "Zero Discord"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "79742181",
+      "wPlayers": [
+        {
+          "id": 1283365,
+          "tag": "Greyheart"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79742177",
+      "wPlayers": [
+        {
+          "id": 1375731,
+          "tag": "BLAST_HARBOUR"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1637369,
+          "tag": "odabugs"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79742178",
+      "wPlayers": [
+        {
+          "id": 48361,
+          "tag": "Abbey Street"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3080920,
+          "tag": "Dr. Shanks"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79742173",
+      "wPlayers": [
+        {
+          "id": 538752,
+          "tag": "Wedge"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 989344,
+          "tag": "DizzyKoF"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79742172",
+      "wPlayers": [
+        {
+          "id": 853778,
+          "tag": "Zero Discord"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1347890,
+          "tag": "S'22"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79742174",
+      "wPlayers": [
+        {
+          "id": 1849015,
+          "tag": "Jaydiorno"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4079536,
+          "tag": "ConsultTheBones"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79742176",
+      "wPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797395145771,
+  "source": "start.gg"
+}

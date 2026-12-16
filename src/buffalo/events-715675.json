@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1228347,
+    "name": "Melee Singles",
+    "slug": "tournament/jank-city-buffalo-ssbm-biweekly/event/melee-singles",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1231909,
+    "name": "Ultimate Singles",
+    "slug": "tournament/smash-royale-15-ub-smash-club/event/ultimate-singles",
+    "numEntrants": 30,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1231910,
+    "name": "Redemption Bracket",
+    "slug": "tournament/smash-royale-15-ub-smash-club/event/redemption-bracket",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

@@ -1,0 +1,632 @@
+{
+  "tournament": {
+    "id": 719049,
+    "name": "Peace Gaming's Sparking Evo",
+    "slug": "tournament/peace-gaming-s-sparking-evo",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "517 Main St, Buffalo, NY 14203, USA",
+    "numAttendees": 11,
+    "startAt": 1728687600,
+    "endAt": 1728702000,
+    "isOnline": false,
+    "lat": 42.8877804,
+    "lng": -78.8734973,
+    "owner": {
+      "id": 2279729
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1235251,
+    "name": "DragonBall : Sparking Zero",
+    "slug": "tournament/peace-gaming-s-sparking-evo/event/dragonball-sparking-zero",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 73208,
+      "displayName": "Dragon Ball: Sparking! Zero"
+    }
+  },
+  "entrants": [
+    {
+      "name": "BoyTitan",
+      "players": [
+        {
+          "id": 4366869,
+          "tag": "BoyTitan",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Drip",
+      "players": [
+        {
+          "id": 4366866,
+          "tag": "Drip",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "ImGod9",
+      "players": [
+        {
+          "id": 4366865,
+          "tag": "ImGod9",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Ppx | Honcho",
+      "players": [
+        {
+          "id": 4366864,
+          "tag": "Honcho",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Egosuke",
+      "players": [
+        {
+          "id": 4366861,
+          "tag": "Egosuke",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Heavyy",
+      "players": [
+        {
+          "id": 4366640,
+          "tag": "Heavyy",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Aki",
+      "players": [
+        {
+          "id": 4366601,
+          "tag": "Aki",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Zonny",
+      "players": [
+        {
+          "id": 4366600,
+          "tag": "Zonny",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "SHAK X",
+      "players": [
+        {
+          "id": 4366495,
+          "tag": "SHAK X",
+          "slug": "user/a765d335"
+        }
+      ]
+    },
+    {
+      "name": "8PG | Q-Kope",
+      "players": [
+        {
+          "id": 4366239,
+          "tag": "Q-Kope",
+          "slug": "user/29df2166"
+        }
+      ]
+    },
+    {
+      "name": "8PG | Blackstar",
+      "players": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar",
+          "slug": "user/843b9a62"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Ppx | Honcho",
+      "players": [
+        {
+          "id": 4366864,
+          "tag": "Honcho",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Heavyy",
+      "players": [
+        {
+          "id": 4366640,
+          "tag": "Heavyy",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "8PG | Q-Kope",
+      "players": [
+        {
+          "id": 4366239,
+          "tag": "Q-Kope",
+          "slug": "user/29df2166"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "SHAK X",
+      "players": [
+        {
+          "id": 4366495,
+          "tag": "SHAK X",
+          "slug": "user/a765d335"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "8PG | Blackstar",
+      "players": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar",
+          "slug": "user/843b9a62"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Aki",
+      "players": [
+        {
+          "id": 4366601,
+          "tag": "Aki",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Drip",
+      "players": [
+        {
+          "id": 4366866,
+          "tag": "Drip",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Zonny",
+      "players": [
+        {
+          "id": 4366600,
+          "tag": "Zonny",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "ImGod9",
+      "players": [
+        {
+          "id": 4366865,
+          "tag": "ImGod9",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Egosuke",
+      "players": [
+        {
+          "id": 4366861,
+          "tag": "Egosuke",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BoyTitan",
+      "players": [
+        {
+          "id": 4366869,
+          "tag": "BoyTitan",
+          "slug": null
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "80860951",
+      "wPlayers": [
+        {
+          "id": 4366864,
+          "tag": "Honcho"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4366640,
+          "tag": "Heavyy"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80860982",
+      "wPlayers": [
+        {
+          "id": 4366640,
+          "tag": "Heavyy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4366239,
+          "tag": "Q-Kope"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80860981",
+      "wPlayers": [
+        {
+          "id": 4366239,
+          "tag": "Q-Kope"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4366495,
+          "tag": "SHAK X"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "80860980",
+      "wPlayers": [
+        {
+          "id": 4366239,
+          "tag": "Q-Kope"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "80860979",
+      "wPlayers": [
+        {
+          "id": 4366495,
+          "tag": "SHAK X"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4366601,
+          "tag": "Aki"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "80860978",
+      "wPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4366600,
+          "tag": "Zonny"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "80860977",
+      "wPlayers": [
+        {
+          "id": 4366495,
+          "tag": "SHAK X"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4366866,
+          "tag": "Drip"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "80860976",
+      "wPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4366869,
+          "tag": "BoyTitan"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "80860975",
+      "wPlayers": [
+        {
+          "id": 4366600,
+          "tag": "Zonny"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4366861,
+          "tag": "Egosuke"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "80860973",
+      "wPlayers": [
+        {
+          "id": 4366495,
+          "tag": "SHAK X"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4366865,
+          "tag": "ImGod9"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "80860950",
+      "wPlayers": [
+        {
+          "id": 4366864,
+          "tag": "Honcho"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4366640,
+          "tag": "Heavyy"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80860949",
+      "wPlayers": [
+        {
+          "id": 4366640,
+          "tag": "Heavyy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4366239,
+          "tag": "Q-Kope"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80860948",
+      "wPlayers": [
+        {
+          "id": 4366864,
+          "tag": "Honcho"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4366601,
+          "tag": "Aki"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80860947",
+      "wPlayers": [
+        {
+          "id": 4366640,
+          "tag": "Heavyy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4366495,
+          "tag": "SHAK X"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "80860946",
+      "wPlayers": [
+        {
+          "id": 4366239,
+          "tag": "Q-Kope"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4366866,
+          "tag": "Drip"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "80860945",
+      "wPlayers": [
+        {
+          "id": 4366601,
+          "tag": "Aki"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4366600,
+          "tag": "Zonny"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80860944",
+      "wPlayers": [
+        {
+          "id": 4366864,
+          "tag": "Honcho"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "80860943",
+      "wPlayers": [
+        {
+          "id": 4366640,
+          "tag": "Heavyy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4366869,
+          "tag": "BoyTitan"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80860941",
+      "wPlayers": [
+        {
+          "id": 4366866,
+          "tag": "Drip"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4366861,
+          "tag": "Egosuke"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80860937",
+      "wPlayers": [
+        {
+          "id": 4366864,
+          "tag": "Honcho"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4366865,
+          "tag": "ImGod9"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797395145771,
+  "source": "start.gg"
+}

@@ -1,0 +1,1031 @@
+{
+  "tournament": {
+    "id": 685697,
+    "name": "Shut Up And PLAY!",
+    "slug": "tournament/shut-up-and-play",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 170,
+    "startAt": 1726322400,
+    "endAt": 1726369200,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1169624,
+    "name": "Granblue Fantasy Versus: Rising",
+    "slug": "tournament/shut-up-and-play/event/granblue-fantasy-versus-rising",
+    "numEntrants": 18,
+    "videogame": {
+      "id": 48548,
+      "displayName": "Granblue Fantasy Versus: Rising"
+    }
+  },
+  "entrants": [
+    {
+      "name": "AFAS Comfy | Sovereign",
+      "players": [
+        {
+          "id": 599043,
+          "tag": "Sovereign",
+          "slug": "user/bf9fe465"
+        }
+      ]
+    },
+    {
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "name": "SJS | Casper",
+      "players": [
+        {
+          "id": 705880,
+          "tag": "Casper",
+          "slug": "user/76c8017a"
+        }
+      ]
+    },
+    {
+      "name": "ninjason",
+      "players": [
+        {
+          "id": 211660,
+          "tag": "ninjason",
+          "slug": "user/9d3be49e"
+        }
+      ]
+    },
+    {
+      "name": "Blams",
+      "players": [
+        {
+          "id": 1374667,
+          "tag": "Blams",
+          "slug": "user/39e190c6"
+        }
+      ]
+    },
+    {
+      "name": "Zima",
+      "players": [
+        {
+          "id": 3011352,
+          "tag": "Zima",
+          "slug": "user/8a7dc355"
+        }
+      ]
+    },
+    {
+      "name": "Bfgc | SomeGuyNamedMay",
+      "players": [
+        {
+          "id": 3851185,
+          "tag": "SomeGuyNamedMay",
+          "slug": "user/2fe5e182"
+        }
+      ]
+    },
+    {
+      "name": "Akua",
+      "players": [
+        {
+          "id": 1623995,
+          "tag": "Akua",
+          "slug": "user/4d607357"
+        }
+      ]
+    },
+    {
+      "name": "SJSbunk | Pott8o",
+      "players": [
+        {
+          "id": 2290038,
+          "tag": "Pott8o",
+          "slug": "user/979fbc93"
+        }
+      ]
+    },
+    {
+      "name": "Just Mids | Hachiman",
+      "players": [
+        {
+          "id": 2647099,
+          "tag": "Hachiman",
+          "slug": "user/0e2b2fc9"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Scromblo",
+      "players": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo",
+          "slug": "user/7a8528e7"
+        }
+      ]
+    },
+    {
+      "name": "McCent",
+      "players": [
+        {
+          "id": 157391,
+          "tag": "McCent",
+          "slug": "user/b401e2d5"
+        }
+      ]
+    },
+    {
+      "name": "DanYu",
+      "players": [
+        {
+          "id": 4079536,
+          "tag": "ConsultTheBones",
+          "slug": "user/e2dc8d8e"
+        }
+      ]
+    },
+    {
+      "name": "Pineapples",
+      "players": [
+        {
+          "id": 965627,
+          "tag": "Pineapples",
+          "slug": "user/195815ce"
+        }
+      ]
+    },
+    {
+      "name": "StargazerMorv",
+      "players": [
+        {
+          "id": 3494478,
+          "tag": "InsomniacMorv",
+          "slug": "user/b2c2ce35"
+        }
+      ]
+    },
+    {
+      "name": "585Z | JoeIdaho",
+      "players": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho",
+          "slug": "user/92cb25b1"
+        }
+      ]
+    },
+    {
+      "name": "Nepped Hazama",
+      "players": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama",
+          "slug": "user/405082de"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | ATKofOpportunity",
+      "players": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity",
+          "slug": "user/17d4400c"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "AFAS Comfy | Sovereign",
+      "players": [
+        {
+          "id": 599043,
+          "tag": "Sovereign",
+          "slug": "user/bf9fe465"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Akua",
+      "players": [
+        {
+          "id": 1623995,
+          "tag": "Akua",
+          "slug": "user/4d607357"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Pineapples",
+      "players": [
+        {
+          "id": 965627,
+          "tag": "Pineapples",
+          "slug": "user/195815ce"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Just Mids | Hachiman",
+      "players": [
+        {
+          "id": 2647099,
+          "tag": "Hachiman",
+          "slug": "user/0e2b2fc9"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "McCent",
+      "players": [
+        {
+          "id": 157391,
+          "tag": "McCent",
+          "slug": "user/b401e2d5"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "SJSbunk | Pott8o",
+      "players": [
+        {
+          "id": 2290038,
+          "tag": "Pott8o",
+          "slug": "user/979fbc93"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Zima",
+      "players": [
+        {
+          "id": 3011352,
+          "tag": "Zima",
+          "slug": "user/8a7dc355"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "SJS | Casper",
+      "players": [
+        {
+          "id": 705880,
+          "tag": "Casper",
+          "slug": "user/76c8017a"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "ninjason",
+      "players": [
+        {
+          "id": 211660,
+          "tag": "ninjason",
+          "slug": "user/9d3be49e"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "585Z | JoeIdaho",
+      "players": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho",
+          "slug": "user/92cb25b1"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Nepped Hazama",
+      "players": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama",
+          "slug": "user/405082de"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "BFGC | Scromblo",
+      "players": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo",
+          "slug": "user/7a8528e7"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "DanYu",
+      "players": [
+        {
+          "id": 4079536,
+          "tag": "ConsultTheBones",
+          "slug": "user/e2dc8d8e"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Blams",
+      "players": [
+        {
+          "id": 1374667,
+          "tag": "Blams",
+          "slug": "user/39e190c6"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Bfgc | SomeGuyNamedMay",
+      "players": [
+        {
+          "id": 3851185,
+          "tag": "SomeGuyNamedMay",
+          "slug": "user/2fe5e182"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "BFGC | ATKofOpportunity",
+      "players": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity",
+          "slug": "user/17d4400c"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "StargazerMorv",
+      "players": [
+        {
+          "id": 3494478,
+          "tag": "InsomniacMorv",
+          "slug": "user/b2c2ce35"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "79729303",
+      "wPlayers": [
+        {
+          "id": 599043,
+          "tag": "Sovereign"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1623995,
+          "tag": "Akua"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79729366",
+      "wPlayers": [
+        {
+          "id": 1623995,
+          "tag": "Akua"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 965627,
+          "tag": "Pineapples"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "79729302",
+      "wPlayers": [
+        {
+          "id": 599043,
+          "tag": "Sovereign"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1623995,
+          "tag": "Akua"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "79729365",
+      "wPlayers": [
+        {
+          "id": 965627,
+          "tag": "Pineapples"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2647099,
+          "tag": "Hachiman"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79729364",
+      "wPlayers": [
+        {
+          "id": 965627,
+          "tag": "Pineapples"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2290038,
+          "tag": "Pott8o"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "79729363",
+      "wPlayers": [
+        {
+          "id": 2647099,
+          "tag": "Hachiman"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79729301",
+      "wPlayers": [
+        {
+          "id": 1623995,
+          "tag": "Akua"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79729362",
+      "wPlayers": [
+        {
+          "id": 2290038,
+          "tag": "Pott8o"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 705880,
+          "tag": "Casper"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79729361",
+      "wPlayers": [
+        {
+          "id": 2647099,
+          "tag": "Hachiman"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3011352,
+          "tag": "Zima"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79729359",
+      "wPlayers": [
+        {
+          "id": 705880,
+          "tag": "Casper"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79729360",
+      "wPlayers": [
+        {
+          "id": 2290038,
+          "tag": "Pott8o"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79729300",
+      "wPlayers": [
+        {
+          "id": 599043,
+          "tag": "Sovereign"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 965627,
+          "tag": "Pineapples"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "79729357",
+      "wPlayers": [
+        {
+          "id": 3011352,
+          "tag": "Zima"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "79729358",
+      "wPlayers": [
+        {
+          "id": 2647099,
+          "tag": "Hachiman"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 211660,
+          "tag": "ninjason"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79729354",
+      "wPlayers": [
+        {
+          "id": 2647099,
+          "tag": "Hachiman"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79729298",
+      "wPlayers": [
+        {
+          "id": 1623995,
+          "tag": "Akua"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79729299",
+      "wPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 705880,
+          "tag": "Casper"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79729356",
+      "wPlayers": [
+        {
+          "id": 2290038,
+          "tag": "Pott8o"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "79729353",
+      "wPlayers": [
+        {
+          "id": 3011352,
+          "tag": "Zima"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3851185,
+          "tag": "SomeGuyNamedMay"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79729297",
+      "wPlayers": [
+        {
+          "id": 965627,
+          "tag": "Pineapples"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79729296",
+      "wPlayers": [
+        {
+          "id": 599043,
+          "tag": "Sovereign"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 211660,
+          "tag": "ninjason"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79729355",
+      "wPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4079536,
+          "tag": "ConsultTheBones"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79729292",
+      "wPlayers": [
+        {
+          "id": 1623995,
+          "tag": "Akua"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2647099,
+          "tag": "Hachiman"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "79729345",
+      "wPlayers": [
+        {
+          "id": 3851185,
+          "tag": "SomeGuyNamedMay"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3494478,
+          "tag": "InsomniacMorv"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79729349",
+      "wPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79729288",
+      "wPlayers": [
+        {
+          "id": 599043,
+          "tag": "Sovereign"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2290038,
+          "tag": "Pott8o"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79729295",
+      "wPlayers": [
+        {
+          "id": 705880,
+          "tag": "Casper"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3494478,
+          "tag": "InsomniacMorv"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79729289",
+      "wPlayers": [
+        {
+          "id": 211660,
+          "tag": "ninjason"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "79729294",
+      "wPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3011352,
+          "tag": "Zima"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79729293",
+      "wPlayers": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79729290",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4079536,
+          "tag": "ConsultTheBones"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79729291",
+      "wPlayers": [
+        {
+          "id": 965627,
+          "tag": "Pineapples"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "79729273",
+      "wPlayers": [
+        {
+          "id": 2290038,
+          "tag": "Pott8o"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3851185,
+          "tag": "SomeGuyNamedMay"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "79729281",
+      "wPlayers": [
+        {
+          "id": 1623995,
+          "tag": "Akua"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797395145771,
+  "source": "start.gg"
+}

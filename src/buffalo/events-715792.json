@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1228552,
+    "name": "Tekken 8",
+    "slug": "tournament/bfgc-weekly-10-5-24/event/tekken-8",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  {
+    "id": 1230566,
+    "name": "Guilty Gear Strive",
+    "slug": "tournament/bfgc-weekly-10-5-24/event/guilty-gear-strive",
+    "numEntrants": 5,
+    "videogame": {
+      "id": 33945,
+      "displayName": "Guilty Gear: Strive"
+    }
+  },
+  {
+    "id": 1228558,
+    "name": "Uni 2",
+    "slug": "tournament/bfgc-weekly-10-5-24/event/uni-2",
+    "numEntrants": 2,
+    "videogame": {
+      "id": 50203,
+      "displayName": "Under Night In-Birth II Sys:Celes"
+    }
+  },
+  {
+    "id": 1228559,
+    "name": "Mortal Kombat 1",
+    "slug": "tournament/bfgc-weekly-10-5-24/event/mortal-kombat-1",
+    "numEntrants": 1,
+    "videogame": {
+      "id": 48599,
+      "displayName": "Mortal Kombat 1"
+    }
+  },
+  {
+    "id": 1228560,
+    "name": "KoF 15",
+    "slug": "tournament/bfgc-weekly-10-5-24/event/kof-15",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 36963,
+      "displayName": "The King of Fighters XV"
+    }
+  },
+  {
+    "id": 1228553,
+    "name": "Street Fighter 6",
+    "slug": "tournament/bfgc-weekly-10-5-24/event/street-fighter-6",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1200915,
+    "name": "Street Fighter 6",
+    "slug": "tournament/monday-night-smashball-77-ft-ult-and-sf6/event/street-fighter-6",
+    "numEntrants": 3,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  },
+  {
+    "id": 1200914,
+    "name": "Ultimate Singles",
+    "slug": "tournament/monday-night-smashball-77-ft-ult-and-sf6/event/ultimate-singles",
+    "numEntrants": 23,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

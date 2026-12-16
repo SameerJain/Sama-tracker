@@ -3,10 +3,20 @@
     "id": 699282,
     "name": "Monday Night SmashBall @ Heart of The Game 76 ft. Ult Melee and SF6",
     "slug": "tournament/monday-night-smashball-heart-of-the-game-76-ft-ult-1",
-    "startAt": 1724104800,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 16,
+    "startAt": 1724104800,
+    "endAt": 1724119200,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 103566
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1196052,
@@ -24,7 +34,8 @@
       "players": [
         {
           "id": 4266026,
-          "tag": "ZenChan"
+          "tag": "ZenChan",
+          "slug": null
         }
       ]
     },
@@ -103,7 +114,7 @@
       "players": [
         {
           "id": 1445490,
-          "tag": "Print Professor",
+          "tag": "15YearOldLilDrummerBoy",
           "slug": "user/3078c8fb"
         }
       ]
@@ -197,7 +208,7 @@
       "players": [
         {
           "id": 1445490,
-          "tag": "Print Professor",
+          "tag": "15YearOldLilDrummerBoy",
           "slug": "user/3078c8fb"
         }
       ]
@@ -267,6 +278,94 @@
           "slug": "user/c698b57f"
         }
       ]
+    },
+    {
+      "placement": 9,
+      "name": "Dinoboy",
+      "players": [
+        {
+          "id": 3980981,
+          "tag": "Dinoboy",
+          "slug": "user/c8a145d9"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Bishop",
+      "players": [
+        {
+          "id": 2530077,
+          "tag": "Bishop",
+          "slug": "user/d633150e"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "florp | Vital",
+      "players": [
+        {
+          "id": 3480773,
+          "tag": "vital",
+          "slug": "user/c33e0a31"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Grilled Cheese",
+      "players": [
+        {
+          "id": 4114317,
+          "tag": "Grilled Cheese",
+          "slug": "user/708077d5"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "716 | Zambo",
+      "players": [
+        {
+          "id": 181296,
+          "tag": "Zambo",
+          "slug": "user/8c2715a7"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Fennel",
+      "players": [
+        {
+          "id": 2938799,
+          "tag": "Fennel",
+          "slug": "user/5a2bcfc8"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "ZenChan",
+      "players": [
+        {
+          "id": 4266026,
+          "tag": "ZenChan",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "TTD | WoJo",
+      "players": [
+        {
+          "id": 2976929,
+          "tag": "WoJo",
+          "slug": "user/6c707720"
+        }
+      ]
     }
   ],
   "sets": [
@@ -281,7 +380,7 @@
       "lPlayers": [
         {
           "id": 1445490,
-          "tag": "Print Professor"
+          "tag": "15YearOldLilDrummerBoy"
         }
       ],
       "wScore": 3,
@@ -293,7 +392,7 @@
       "wPlayers": [
         {
           "id": 1445490,
-          "tag": "Print Professor"
+          "tag": "15YearOldLilDrummerBoy"
         }
       ],
       "lPlayers": [
@@ -311,7 +410,7 @@
       "wPlayers": [
         {
           "id": 1445490,
-          "tag": "Print Professor"
+          "tag": "15YearOldLilDrummerBoy"
         }
       ],
       "lPlayers": [
@@ -329,7 +428,7 @@
       "wPlayers": [
         {
           "id": 1445490,
-          "tag": "Print Professor"
+          "tag": "15YearOldLilDrummerBoy"
         }
       ],
       "lPlayers": [
@@ -461,7 +560,7 @@
       "lPlayers": [
         {
           "id": 1445490,
-          "tag": "Print Professor"
+          "tag": "15YearOldLilDrummerBoy"
         }
       ],
       "wScore": 3,
@@ -545,7 +644,7 @@
       "wPlayers": [
         {
           "id": 1445490,
-          "tag": "Print Professor"
+          "tag": "15YearOldLilDrummerBoy"
         }
       ],
       "lPlayers": [
@@ -779,7 +878,7 @@
       "wPlayers": [
         {
           "id": 1445490,
-          "tag": "Print Professor"
+          "tag": "15YearOldLilDrummerBoy"
         }
       ],
       "lPlayers": [
@@ -877,7 +976,7 @@
       "wPlayers": [
         {
           "id": 1445490,
-          "tag": "Print Professor"
+          "tag": "15YearOldLilDrummerBoy"
         }
       ],
       "lPlayers": [
@@ -896,7 +995,7 @@
       "wPlayers": [
         {
           "id": 1445490,
-          "tag": "Print Professor"
+          "tag": "15YearOldLilDrummerBoy"
         }
       ],
       "lPlayers": [
@@ -1098,6 +1197,7 @@
       "setId": "78579981"
     }
   ],
-  "complete": false,
-  "source": "research_notes/monday-night-smashball"
+  "complete": true,
+  "fetchedAt": 1797395145771,
+  "source": "start.gg"
 }

@@ -3,10 +3,20 @@
     "id": 717433,
     "name": "Monday Night Smashball 83 @ Heart of The Game ft. Ult, SF6",
     "slug": "tournament/monday-night-smashball-83-heart-of-the-game-ft-ult",
-    "startAt": 1728338400,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 19,
+    "startAt": 1728338400,
+    "endAt": 1728352800,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 103566
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1231933,
@@ -34,7 +44,8 @@
       "players": [
         {
           "id": 4359845,
-          "tag": "Mellow"
+          "tag": "Mellow",
+          "slug": null
         }
       ]
     },
@@ -53,7 +64,8 @@
       "players": [
         {
           "id": 4333904,
-          "tag": "earthwokker"
+          "tag": "earthwokker",
+          "slug": null
         }
       ]
     },
@@ -62,7 +74,8 @@
       "players": [
         {
           "id": 4359830,
-          "tag": "MMW"
+          "tag": "MMW",
+          "slug": null
         }
       ]
     },
@@ -71,7 +84,8 @@
       "players": [
         {
           "id": 4359829,
-          "tag": "Sirvonny"
+          "tag": "Sirvonny",
+          "slug": null
         }
       ]
     },
@@ -180,7 +194,7 @@
       "players": [
         {
           "id": 997342,
-          "tag": "winters",
+          "tag": "Pirate token",
           "slug": "user/7564dbcc"
         }
       ]
@@ -257,7 +271,7 @@
       "players": [
         {
           "id": 997342,
-          "tag": "winters",
+          "tag": "Pirate token",
           "slug": "user/7564dbcc"
         }
       ]
@@ -292,6 +306,127 @@
           "id": 2450682,
           "tag": "DG",
           "slug": "user/8f20fe51"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "TTD | WoJo",
+      "players": [
+        {
+          "id": 2976929,
+          "tag": "WoJo",
+          "slug": "user/6c707720"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Bishop",
+      "players": [
+        {
+          "id": 2530077,
+          "tag": "Bishop",
+          "slug": "user/d633150e"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "reverse",
+      "players": [
+        {
+          "id": 3563797,
+          "tag": "reverse",
+          "slug": "user/a4af1a55"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Grilled Cheese",
+      "players": [
+        {
+          "id": 4114317,
+          "tag": "Grilled Cheese",
+          "slug": "user/708077d5"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Sirvonny",
+      "players": [
+        {
+          "id": 4359829,
+          "tag": "Sirvonny",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "MMW",
+      "players": [
+        {
+          "id": 4359830,
+          "tag": "MMW",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "716 | Zambo",
+      "players": [
+        {
+          "id": 181296,
+          "tag": "Zambo",
+          "slug": "user/8c2715a7"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "earthwokker",
+      "players": [
+        {
+          "id": 4333904,
+          "tag": "earthwokker",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Wormy",
+      "players": [
+        {
+          "id": 4359792,
+          "tag": "Jacy",
+          "slug": "user/6da4d6f6"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Mellow",
+      "players": [
+        {
+          "id": 4359845,
+          "tag": "Mellow",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Dinoboy",
+      "players": [
+        {
+          "id": 3980981,
+          "tag": "Dinoboy",
+          "slug": "user/c8a145d9"
         }
       ]
     }
@@ -416,7 +551,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "wScore": 3,
@@ -470,7 +605,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "wScore": 3,
@@ -662,7 +797,7 @@
       "wPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "lPlayers": [
@@ -896,7 +1031,7 @@
       "wPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "lPlayers": [
@@ -965,6 +1100,7 @@
     }
   ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/monday-night-smashball"
+  "complete": true,
+  "fetchedAt": 1797395145771,
+  "source": "start.gg"
 }

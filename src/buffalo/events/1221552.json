@@ -3,10 +3,20 @@
     "id": 712269,
     "name": "Smash Royale #14 - UB Smash Club",
     "slug": "tournament/smash-royale-14-ub-smash-club",
-    "startAt": 1727236800,
     "city": "Amherst",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "45 Lee Rd, Amherst, NY 14228, USA",
+    "numAttendees": 42,
+    "startAt": 1727236800,
+    "endAt": 1727323140,
+    "isOnline": false,
+    "lat": 43.0003462,
+    "lng": -78.7850373,
+    "owner": {
+      "id": 629921
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1221552,
@@ -94,7 +104,7 @@
       "players": [
         {
           "id": 997342,
-          "tag": "winters",
+          "tag": "Pirate token",
           "slug": "user/7564dbcc"
         }
       ]
@@ -184,7 +194,8 @@
       "players": [
         {
           "id": 4337911,
-          "tag": "Mr Mudkip"
+          "tag": "Mr Mudkip",
+          "slug": null
         }
       ]
     },
@@ -525,6 +536,380 @@
           "id": 155979,
           "tag": "PolarChan",
           "slug": "user/8b77ad32"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Mosk",
+      "players": [
+        {
+          "id": 3353422,
+          "tag": "Tomodachi Wife",
+          "slug": "user/35bd4a6e"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "felix",
+      "players": [
+        {
+          "id": 1256236,
+          "tag": "felix",
+          "slug": "user/17eb61f6"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "yeehaw",
+      "players": [
+        {
+          "id": 2194631,
+          "tag": "yeehaw",
+          "slug": "user/7f7f1a0e"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Samatron",
+      "players": [
+        {
+          "id": 1176894,
+          "tag": "Samatron",
+          "slug": "user/f64a83c8"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "GrayGhost110",
+      "players": [
+        {
+          "id": 2427518,
+          "tag": "GrayGhost110",
+          "slug": "user/06142a01"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "jeremy",
+      "players": [
+        {
+          "id": 356588,
+          "tag": "jeremy",
+          "slug": "user/8a8a3c79"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "DNY | Shotglass",
+      "players": [
+        {
+          "id": 1406590,
+          "tag": "Shotglass",
+          "slug": "user/d92578fa"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Crisis87",
+      "players": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87",
+          "slug": "user/f51ce922"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "winters",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "Pirate token",
+          "slug": "user/7564dbcc"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "716 | Corey",
+      "players": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW",
+          "slug": "user/4c99d3df"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Weebson",
+      "players": [
+        {
+          "id": 2147303,
+          "tag": "Weebson",
+          "slug": "user/b0565231"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "PatoGrease",
+      "players": [
+        {
+          "id": 4291794,
+          "tag": "PatoGrease",
+          "slug": "user/b85d9a9c"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "PPB | Tone",
+      "players": [
+        {
+          "id": 1285997,
+          "tag": "Tone",
+          "slug": "user/4f0fe1f4"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "DG",
+      "players": [
+        {
+          "id": 2450682,
+          "tag": "DG",
+          "slug": "user/8f20fe51"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "TTD | UpTilted",
+      "players": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted",
+          "slug": "user/e4fd7bcb"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Winds",
+      "players": [
+        {
+          "id": 134119,
+          "tag": "Winds",
+          "slug": "user/f43193a4"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Xaneak",
+      "players": [
+        {
+          "id": 1924966,
+          "tag": "Xaneak",
+          "slug": "user/5215c62c"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Mr Mudkip",
+      "players": [
+        {
+          "id": 4337911,
+          "tag": "Mr Mudkip",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "DNY | Scrimblo",
+      "players": [
+        {
+          "id": 2348185,
+          "tag": "Drew",
+          "slug": "user/8fe5cb57"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "CZn | Double_AA",
+      "players": [
+        {
+          "id": 3216222,
+          "tag": "Orbular",
+          "slug": "user/7371261a"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "DNY | Mr. BIG BU$INES$",
+      "players": [
+        {
+          "id": 1082864,
+          "tag": "Mr. BIG BU$INES$",
+          "slug": "user/91d19ff4"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Teku",
+      "players": [
+        {
+          "id": 2979661,
+          "tag": "TingTong",
+          "slug": "user/25fa3c8a"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Dook",
+      "players": [
+        {
+          "id": 861679,
+          "tag": "Dook",
+          "slug": "user/c698b57f"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "onlinepetclub | Vital",
+      "players": [
+        {
+          "id": 3480773,
+          "tag": "vital",
+          "slug": "user/c33e0a31"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "cr1spy",
+      "players": [
+        {
+          "id": 4322558,
+          "tag": "cr1spy",
+          "slug": "user/a635f2a2"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "Vidiot",
+      "players": [
+        {
+          "id": 2724299,
+          "tag": "Vidiot",
+          "slug": "user/d63e694d"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "Smelvin",
+      "players": [
+        {
+          "id": 2994432,
+          "tag": "Smelvin",
+          "slug": "user/808d0794"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "Skybloom003",
+      "players": [
+        {
+          "id": 4324099,
+          "tag": "Skybloom003",
+          "slug": "user/71910ae5"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "UB | TheIronSpider",
+      "players": [
+        {
+          "id": 4291529,
+          "tag": "TheIronSpider",
+          "slug": "user/8fb2cde5"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "SCCS | Liam1283",
+      "players": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283",
+          "slug": "user/ab92e39c"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "Bjinmarolo",
+      "players": [
+        {
+          "id": 1750606,
+          "tag": "Bjinmarolo",
+          "slug": "user/679f11b0"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "coolBeans21",
+      "players": [
+        {
+          "id": 4337878,
+          "tag": "coolBeans21",
+          "slug": "user/51f7030d"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "Swiss",
+      "players": [
+        {
+          "id": 4291633,
+          "tag": "Swiss",
+          "slug": "user/02587cac"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "MysticArts",
+      "players": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts",
+          "slug": "user/b77c4dd1"
         }
       ]
     }
@@ -1045,7 +1430,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "wScore": 2,
@@ -1345,7 +1730,7 @@
       "wPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "lPlayers": [
@@ -1621,7 +2006,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "wScore": 2,
@@ -2668,7 +3053,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "setId": "80181182"
@@ -2687,7 +3072,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "setId": "80181182"
@@ -3308,7 +3693,7 @@
       "wPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "lPlayers": [
@@ -3333,7 +3718,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "setId": "80181053"
@@ -3352,7 +3737,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "setId": "80181053"
@@ -3681,6 +4066,7 @@
       "setId": "80181050"
     }
   ],
-  "complete": false,
-  "source": "research_notes/ub-smash-royale"
+  "complete": true,
+  "fetchedAt": 1797395145771,
+  "source": "start.gg"
 }

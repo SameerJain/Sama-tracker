@@ -1,0 +1,539 @@
+{
+  "tournament": {
+    "id": 711657,
+    "name": "BFGC Weekly 9/21/24",
+    "slug": "tournament/bfgc-weekly-9-21-24",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 22,
+    "startAt": 1726941600,
+    "endAt": 1726977540,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1220374,
+    "name": "Uni2",
+    "slug": "tournament/bfgc-weekly-9-21-24/event/uni2",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 50203,
+      "displayName": "Under Night In-Birth II Sys:Celes"
+    }
+  },
+  "entrants": [
+    {
+      "name": "McCent",
+      "players": [
+        {
+          "id": 157391,
+          "tag": "McCent",
+          "slug": "user/b401e2d5"
+        }
+      ]
+    },
+    {
+      "name": "Linguini Bros | GaryButternubs",
+      "players": [
+        {
+          "id": 1969295,
+          "tag": "GaryButternubs",
+          "slug": "user/d8e66c10"
+        }
+      ]
+    },
+    {
+      "name": "x.com | ChunkEMunkE",
+      "players": [
+        {
+          "id": 2419344,
+          "tag": "ChunkEMunkE",
+          "slug": "user/eecbd61a"
+        }
+      ]
+    },
+    {
+      "name": "BourgeoisieTag",
+      "players": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Scromblo",
+      "players": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo",
+          "slug": "user/7a8528e7"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Menis Puncher",
+      "players": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher",
+          "slug": "user/0d9483c3"
+        }
+      ]
+    },
+    {
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "name": "FluffyWish",
+      "players": [
+        {
+          "id": 2263349,
+          "tag": "FluffyWish",
+          "slug": "user/23fc9310"
+        }
+      ]
+    },
+    {
+      "name": "RIT FGC | Wish",
+      "players": [
+        {
+          "id": 1315528,
+          "tag": "Wish",
+          "slug": "user/18224464"
+        }
+      ]
+    },
+    {
+      "name": "Blams",
+      "players": [
+        {
+          "id": 1374667,
+          "tag": "Blams",
+          "slug": "user/39e190c6"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 2,
+      "name": "Linguini Bros | GaryButternubs",
+      "players": [
+        {
+          "id": 1969295,
+          "tag": "GaryButternubs",
+          "slug": "user/d8e66c10"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "RIT FGC | Wish",
+      "players": [
+        {
+          "id": 1315528,
+          "tag": "Wish",
+          "slug": "user/18224464"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "x.com | ChunkEMunkE",
+      "players": [
+        {
+          "id": 2419344,
+          "tag": "ChunkEMunkE",
+          "slug": "user/eecbd61a"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "BFGC | Scromblo",
+      "players": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo",
+          "slug": "user/7a8528e7"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Blams",
+      "players": [
+        {
+          "id": 1374667,
+          "tag": "Blams",
+          "slug": "user/39e190c6"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "FluffyWish",
+      "players": [
+        {
+          "id": 2263349,
+          "tag": "FluffyWish",
+          "slug": "user/23fc9310"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "McCent",
+      "players": [
+        {
+          "id": 157391,
+          "tag": "McCent",
+          "slug": "user/b401e2d5"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | Menis Puncher",
+      "players": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher",
+          "slug": "user/0d9483c3"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BourgeoisieTag",
+      "players": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag",
+          "slug": null
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "80036423",
+      "wPlayers": [
+        {
+          "id": 1315528,
+          "tag": "Wish"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "80036392",
+      "wPlayers": [
+        {
+          "id": 1969295,
+          "tag": "GaryButternubs"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2419344,
+          "tag": "ChunkEMunkE"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80036422",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "80036421",
+      "wPlayers": [
+        {
+          "id": 1315528,
+          "tag": "Wish"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "80036420",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2263349,
+          "tag": "FluffyWish"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80036419",
+      "wPlayers": [
+        {
+          "id": 1315528,
+          "tag": "Wish"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "80036391",
+      "wPlayers": [
+        {
+          "id": 2419344,
+          "tag": "ChunkEMunkE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80036390",
+      "wPlayers": [
+        {
+          "id": 1969295,
+          "tag": "GaryButternubs"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80036388",
+      "wPlayers": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1315528,
+          "tag": "Wish"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "80036417",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "80036415",
+      "wPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "80036387",
+      "wPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80036386",
+      "wPlayers": [
+        {
+          "id": 1969295,
+          "tag": "GaryButternubs"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2263349,
+          "tag": "FluffyWish"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80036389",
+      "wPlayers": [
+        {
+          "id": 2419344,
+          "tag": "ChunkEMunkE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "80036383",
+      "wPlayers": [
+        {
+          "id": 1315528,
+          "tag": "Wish"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "80036379",
+      "wPlayers": [
+        {
+          "id": 2263349,
+          "tag": "FluffyWish"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797395145771,
+  "source": "start.gg"
+}
