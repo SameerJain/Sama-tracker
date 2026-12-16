@@ -27,7 +27,7 @@ Made by Samatron. See it running in [this Discord server](https://discord.gg/VuM
 
 ## Owner dashboard
 
-Set a long random `MASTER_KEY` (or `ADMIN_SECRET`) and open `/master` on the health port. Choose a server to run commands as the bot owner. On a phone, tap **Commands** to open the menu. **Log out** clears the password from this tab. Ten wrong attempts from one address block it for 15 minutes.
+Set a long random `MASTER_KEY` (or `ADMIN_SECRET`) and open `/master` on the health port. Choose a server to run commands as the bot owner. Each command page has two buttons: **Preview** runs it and shows the answer only on the page, while **Run in Discord** also posts public replies in the server's bot channel, as the Sama-tracker bot running as you. On a phone, tap **Commands** to open the menu. **Log out** clears the password from this tab. Ten wrong attempts from one address block it for 15 minutes.
 
 ### Server presets
 

@@ -513,7 +513,7 @@ test('the page loads the server, lists what it tracks and runs commands from its
   assert.match($('view').innerHTML, /@TO/);
   assert.match($('view').innerHTML, /<h2>Buffalo Smash<\/h2>/);
   // the sidebar lists every command by area, and says answers post on discord
-  assert.match($('nav').innerHTML, /All \d+ commands and subcommands\. Public replies go to #bot on Discord/);
+  assert.match($('nav').innerHTML, /All \d+ commands and subcommands\. Run in Discord posts public replies to #bot as the Sama-tracker bot, running as you\./);
   assert.match($('nav').innerHTML, /\/registration-warn<\/button>/);
   assert.match($('nav').innerHTML, /\/stats<\/button>/);
 
@@ -532,9 +532,11 @@ test('the page loads the server, lists what it tracks and runs commands from its
   assert.match($('opts').innerHTML, /Link to a picture in Discord/);
   $('nav').querySelector('[data-open="notification-settings"]').click();
   assert.match($('opts').innerHTML, /list="people"/);
-  // every command's page says its public answer goes to discord, with a copy here
+  // every command's page says its public answer goes to discord, with a copy here, and offers both buttons
   $('nav').querySelector('[data-open="registration-warn"]').click();
-  assert.match($('view').innerHTML, /Public replies go to #bot on Discord/);
+  assert.match($('view').innerHTML, /Run in Discord posts public replies to #bot as the Sama-tracker bot, running as you\. Preview and private replies stay on this page\./);
+  assert.equal($('run').textContent, 'Run /registration-warn in Discord');
+  assert.equal($('preview').textContent, 'Preview /registration-warn');
 
   // typing in an autocomplete box asks the bot
   $('nav').querySelector('[data-open="player-track remove"]').click();
@@ -555,6 +557,10 @@ test('the page loads the server, lists what it tracks and runs commands from its
   assert.deepEqual(sent.find((body) => body?.params?.name === 't-o auto-posts').params.values, { bills: true, event_length: 6, auto_track: 'MNSB' });
   assert.equal(state.messages.bills, true);
   assert.match($('out').innerHTML, /<b>Automatic posts<\/b>/);
+  // the preview button runs the same command without posting in discord
+  $('preview').onclick();
+  await until(() => $('msg').textContent === 'Previewed /t-o auto-posts. Nothing posted in Discord.');
+  assert.equal(sent.filter((body) => body?.params?.name === 't-o auto-posts').at(-1).params.discord, false);
   // right under the Run button, until another page opens
   assert.equal($('view').children.at(-1), $('out'));
 
@@ -906,6 +912,83 @@ test('a switch the bot turns down stays staged and says why', async () => {
   await until(() => /offline/.test($('msg').textContent));
   assert.equal(events().checked, true);
   assert.equal(Boolean(doc.scrolledTo), false);
+});
+
+test('a save that hits a transient 503 retries once and lands', async (t) => {
+  const before = state.messages;
+  t.after(() => { state.messages = before; });
+  state.messages = {};
+  const { $, win } = page();
+  await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
+  const realFetch = win.fetch;
+  let attempts = 0;
+  win.fetch = async (path, opts) => {
+    if (opts?.body && JSON.parse(opts.body).params?.name === 't-o auto-posts') {
+      attempts++;
+      if (attempts === 1) return { ok: false, status: 503, json: async () => ({}) };
+    }
+    return realFetch(path, opts);
+  };
+  const input = $('view').querySelector('[data-settings-switch="bills"]');
+  input.checked = !input.checked;
+  input.dispatch('change');
+  await until(() => /^Saved 1 change/.test($('msg').textContent));
+  assert.equal(attempts, 2);
+  assert.equal(state.messages.bills, input.checked);
+});
+
+test('a save that stays 502 after the retry stays on the retry bar', async (t) => {
+  const before = state.messages;
+  t.after(() => { state.messages = before; });
+  state.messages = {};
+  const { $, win } = page();
+  await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
+  let attempts = 0;
+  win.fetch = async (path, opts) => {
+    if (opts?.body && JSON.parse(opts.body).params?.name === 't-o auto-posts') {
+      attempts++;
+      return { ok: false, status: 502, json: async () => ({}) };
+    }
+    return { ok: false, status: 502, json: async () => ({}) };
+  };
+  const input = $('view').querySelector('[data-settings-switch="bills"]');
+  input.checked = !input.checked;
+  input.dispatch('change');
+  await until(() => /Couldn't save everything/.test($('msg').textContent));
+  assert.equal(attempts, 2);
+  assert.equal(state.messages.bills, undefined);
+  assert.equal($('savebar').hidden, false);
+  assert.match($('savecount').textContent, /error 502/);
+});
+
+test('snapshots reuse the deployments answer for a minute instead of asking railway every time', async (t) => {
+  const KEYS = ['RAILWAY_TOKEN', 'RAILWAY_SERVICE_ID', 'RAILWAY_ENVIRONMENT_ID', 'RAILWAY_PROJECT_ID'];
+  const savedEnv = Object.fromEntries(KEYS.map((key) => [key, process.env[key]]));
+  const realFetch = globalThis.fetch;
+  let calls = 0;
+  const fresh = await import('../src/master/dashboard.js?deployments-cache');
+  fresh.setMasterClient(client);
+  globalThis.fetch = async (url, options = {}) => {
+    if (!String(url).includes('backboard.railway.com')) return realFetch(url, options);
+    calls++;
+    return { ok: true, status: 200, json: async () => ({ data: { deployments: { edges: [{ node: { id: 'dep-1', status: 'ACTIVE', createdAt: '2026-12-15T00:00:00Z' } }] } } }) };
+  };
+  t.after(() => {
+    globalThis.fetch = realFetch;
+    for (const key of KEYS) savedEnv[key] === undefined ? delete process.env[key] : process.env[key] = savedEnv[key];
+  });
+  for (const key of KEYS) delete process.env[key];
+  Object.assign(process.env, { RAILWAY_TOKEN: 'project-token', RAILWAY_SERVICE_ID: 'service-1', RAILWAY_ENVIRONMENT_ID: 'env-1', RAILWAY_PROJECT_ID: 'project-1' });
+  const first = await fresh.masterSnapshotWithDeployments('guild-1');
+  const second = await fresh.masterSnapshotWithDeployments('guild-1');
+  assert.equal(calls, 1);
+  assert.deepEqual(second.deployments, first.deployments);
+  assert.equal(first.deployments[0].status, 'ACTIVE');
+  let now = Date.now();
+  t.mock.method(Date, 'now', () => now);
+  now += 61_000;
+  await fresh.masterSnapshotWithDeployments('guild-1');
+  assert.equal(calls, 2);
 });
 
 test('a post switched on with no bot channel says nothing will post yet', async (t) => {
@@ -1312,6 +1395,46 @@ test('a command run here posts its public answer in the bot channel, with a copy
     assert.equal(out.messages[0].posted, 'bot');
   } finally {
     delete channel.send;
+  }
+});
+
+test('a preview answers on the page only, and a post-only preview needs no bot channel', async () => {
+  const channel = guild.channels.cache.get(TEXT);
+  const posted = [];
+  channel.send = async (payload) => {
+    posted.push(payload);
+    const message = { edit: async () => message, delete: async () => {} };
+    return message;
+  };
+  try {
+    const out = await master.masterAction(undefined, 'command', { name: 'help', values: {}, discord: false });
+    assert.equal(out.error, undefined);
+    assert.ok(out.messages.length > 0);
+    assert.equal(posted.length, 0);
+    assert.ok(out.messages.every((reply) => !reply.posted));
+  } finally {
+    delete channel.send;
+  }
+  // the same command in discord mode refuses without a channel; a preview goes through
+  const { channelId } = state;
+  state.channelId = null;
+  const realFetch = globalThis.fetch;
+  fakeTournament.numAttendees = 0;
+  globalThis.fetch = async (url, opts) => {
+    if (typeof url === 'string' && url.includes('api.start.gg') && JSON.parse(opts.body).query.includes('participants(')) {
+      return { status: 200, ok: true, json: async () => ({ data: { tournament: { participants: { pageInfo: { totalPages: 1 }, nodes: [] } } } }) };
+    }
+    return realFetch(url, opts);
+  };
+  try {
+    const out = await master.masterAction(undefined, 'command', { name: 'registration-warn', values: { tournament: 'local', user: MEMBER }, discord: false });
+    assert.equal(out.error, undefined);
+    // warned already by an earlier test, so the handler answers instead of pinging; either way it ran
+    assert.match(out.messages[0].content, /warned/);
+  } finally {
+    state.channelId = channelId;
+    delete fakeTournament.numAttendees;
+    globalThis.fetch = realFetch;
   }
 });
 

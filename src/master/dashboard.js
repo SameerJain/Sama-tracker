@@ -196,11 +196,22 @@ export function masterSnapshot(guildId) {
   };
 }
 
-// the page's snapshot, with the emergency section's deployment status attached when railway answers
+// the page's snapshot, with the emergency section's deployment status attached when railway answers.
+// cached for a minute: the page re-snapshots after every save, and railway answering slowly made
+// every save sit on "Saving…" (and time out at the edge as a 502) here
+let deploymentsCache = null;
+let deploymentsAt = 0;
+let deploymentsFor = null;
 export async function masterSnapshotWithDeployments(guildId) {
   const snap = masterSnapshot(guildId);
-  const deployments = await latestDeployments();
-  return deployments ? { ...snap, deployments } : snap;
+  // keyed by whether a token is set, so setting one up takes effect now instead of a minute later
+  const tokenKey = Boolean(process.env.RAILWAY_TOKEN);
+  if (deploymentsFor !== tokenKey || Date.now() - deploymentsAt >= 60_000) {
+    deploymentsCache = await latestDeployments();
+    deploymentsAt = Date.now();
+    deploymentsFor = tokenKey;
+  }
+  return deploymentsCache ? { ...snap, deployments: deploymentsCache } : snap;
 }
 
 // someone the bot knows, by the start.gg tag the page lists them under or a server member's discord name,
@@ -319,19 +330,19 @@ async function shown(payload, into = {}) {
 
 // a stand-in for a discord interaction, so the page runs the bot's own handlers with their checks and wording.
 // master tells isTO to let the owner through
-async function standIn({ entry, values = {}, customId = null, focused = null }) {
+async function standIn({ entry, values = {}, customId = null, focused = null, discord = true }) {
   const guild = client?.guilds.cache.get(guildIdNow()) ?? null;
   const { read, members } = entry ? await readOptions(entry, values) : { read: {}, members: {} };
   const user = await owner();
   const member = guild && await guild.members.fetch(user.id).catch(() => null);
-  // a command run here runs on discord: its public answer goes out in the bot channel for real, the way
-  // running it there would show it, with a copy on the page. a channel that can't send yet, or none picked,
-  // leaves the answer on the page only, except the posts that only make sense in the channel
+  // run in discord: its public answer goes out in the bot channel for real, as the bot, the way running
+  // it there would show it, with a copy on the page. a preview (discord off) never posts, and leaves the
+  // interaction channel-less like a server with no bot channel picked
   const main = postsChannelId();
   const target = main && COMMAND_GROUPS.stats.commands.includes(entry?.name) ? state.channels?.stats ?? main : main;
   const picked = entry && target ? guild?.channels.cache.get(target) : undefined;
-  const postsIn = picked?.send ? picked : undefined;
-  if (entry && POSTS.has(entry.name) && !postsIn) throw new Error('This one posts in the bot channel, and this server hasn\'t picked one yet. Pick it with /t-o auto-posts channel first.');
+  const postsIn = discord && picked?.send ? picked : undefined;
+  if (discord && entry && POSTS.has(entry.name) && !postsIn) throw new Error('This one posts in the bot channel, and this server hasn\'t picked one yet. Pick it with /t-o auto-posts channel first.');
   const sent = new Map();
   const messages = [];
   let current = null;
@@ -545,7 +556,7 @@ export async function masterAction(guildId, action, params = {}) {
     if (action !== 'command' && action !== 'autocomplete') return { error: `unknown action ${action}` };
     const entry = COMMANDS.find(({ name }) => name === params.name);
     if (!entry) return { error: 'unknown command' };
-    if (action === 'command') return answer({ entry, values: params.values ?? {} }, handleCommand);
+    if (action === 'command') return answer({ entry, values: params.values ?? {}, discord: params.discord !== false }, handleCommand);
     const focused = { name: String(params.option ?? ''), value: String(params.value ?? '').slice(0, 100) };
     return answer({ entry, focused }, handleAutocomplete);
   });

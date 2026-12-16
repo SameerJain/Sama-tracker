@@ -141,10 +141,10 @@ export function masterScript(doc, win) {
 
   function postingNote() {
     if (snap.emergency?.killed) return 'The bot is stopped. Only /sama-status works, and its reply appears only on this page.';
-    if (!snap.channelId) return 'No bot channel is set. Replies stay on this page. Commands that need to post are unavailable.';
+    if (!snap.channelId) return 'No bot channel is set. Preview still works here, but post-only commands cannot run in Discord until one is picked.';
     const stats = snap.areaChannels?.stats;
     const destination = stats && snap.groups.stats.commands.includes(open) ? nameOf(snap.channels, stats) : channelName();
-    return `Public replies go to #${esc(destination)} on Discord and appear here too. Private replies stay on this page.`;
+    return `Run in Discord posts public replies to #${esc(destination)} as the Sama-tracker bot, running as you. Preview and private replies stay on this page.`;
   }
 
   // the sidebar: the overview, then every command in its group, so it's plain that nothing is missing
@@ -164,12 +164,14 @@ export function masterScript(doc, win) {
     nav();
     $('view').innerHTML = `<h2>/${esc(name)}</h2><p class="lead">${esc(command.description)}</p>`
       + `<p class="posts">${postingNote()}</p>`
-      + '<div id="opts"></div><div class="row"><button id="run" class="primary"></button></div>';
+      + '<div id="opts"></div><div class="row"><button id="preview"></button><button id="run" class="primary"></button></div>';
     out.innerHTML = '';
     $('view').append(out);
     const options = name === 'notification-settings' ? command.options.filter((option) => snap.notificationOptions.includes(option.name)) : command.options;
     $('opts').innerHTML = options.map((option) => field(option, values[option.name])).join('') || '<p class="mute">Nothing to fill in.</p>';
-    $('run').textContent = `Run /${name}`;
+    $('preview').textContent = `Preview /${name}`;
+    $('preview').onclick = () => run(name, readValues(), tell, false);
+    $('run').textContent = `Run /${name} in Discord`;
     $('run').onclick = () => run(name, readValues());
     $('opts').oninput = (event) => { if (event.target.getAttribute('list')?.startsWith('ac-')) suggest(event.target); };
   }
@@ -181,16 +183,16 @@ export function masterScript(doc, win) {
   }
 
   // a dropdown says what happened beside itself, so it runs with the top line only
-  async function run(name, values, update = tell) {
+  async function run(name, values, update = tell, discord = true) {
     update(`Running /${name}...`);
     try {
-      const { messages } = await act('command', { name, values });
+      const { messages } = await act('command', { name, values, discord });
       if (update === tell) {
         out.innerHTML = '';
         show(`/${name}`, messages);
       }
       const posted = messages.find((reply) => reply.posted)?.posted;
-      say(posted ? `Posted /${name} in #${posted}.` : `Ran /${name}.`);
+      say(posted ? `Posted /${name} in #${posted}.` : discord ? `Ran /${name}.` : `Previewed /${name}. Nothing posted in Discord.`);
       await load(false);
       return messages;
     } catch (err) {
@@ -515,8 +517,19 @@ export function masterScript(doc, win) {
       const standings = entry.type === 'settings' && commandOf('t-o standings').options.some((option) => option.name === entry.key);
       const name = entry.type === 'group' ? 't-o feature-select' : entry.type === 'list' ? 't-o saved-list settings' : standings ? 't-o standings' : 't-o auto-posts';
       const values = entry.type === 'group' ? { group: entry.key, on: entry.on } : entry.type === 'list' ? { [entry.key]: entry.on ? 'list' : 'everyone' } : { [entry.key]: entry.on };
+      // a 502/503/504 from the edge or a dropped connection can mean the save never arrived; setting
+      // the same switch again is harmless, so one retry before it lands on the Retry button
+      const send = async () => {
+        for (let attempt = 0; ; attempt++) {
+          try { return await act('command', { name, values }, guildId); } catch (err) {
+            const transient = /error 50[234]\b/.test(err.message) || err instanceof TypeError;
+            if (!transient || attempt) throw err;
+            await new Promise((resolve) => win.setTimeout(resolve, 500));
+          }
+        }
+      };
       try {
-        const { messages } = await act('command', { name, values }, guildId);
+        const { messages } = await send();
         done.push({ entry, messages });
         staged.delete(stagedId(entry));
       } catch (err) { failed = err; break; }
