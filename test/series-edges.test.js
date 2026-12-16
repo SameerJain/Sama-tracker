@@ -308,10 +308,9 @@ test('the page builder makes a whole page from a small series, map and all', (t)
   assert.match(html, /Biggest city/);
   // a next event with hostile text in its name
   assert.match(html, /Night &lt;3&gt;/);
-  // a TO with a link, and a hostile one with no link and no markup
-  assert.match(html, /<a href="https:\/\/www\.start\.gg\/user\/7564dbcc">winters<\/a>/);
-  assert.match(html, /&lt;b&gt;Hostile&lt;\/b&gt;/);
-  assert.doesNotMatch(html, /<b>Hostile<\/b>/);
+  // the bottom note is the same on every page, with no TO line
+  assert.match(html, /<p>Competitive History and Data Analysis from Start\.gg based off of specific tournament series<\/p>/);
+  assert.doesNotMatch(html, /The TOs? who ran these events/);
   // no score on any set, so the label goes by sets instead
   assert.match(html, /of sets include character data/);
   // the side bracket no group claims, in both forms

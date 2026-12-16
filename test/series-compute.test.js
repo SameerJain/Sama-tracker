@@ -875,7 +875,7 @@ test('the about card states the source without repeating biggest-event or winner
   for (const view of ['index.html', 'melee.html', 'one-offs.html']) {
     const card = await royaleCard(view, 'about');
     assert.ok(card, `about on ${view}`);
-    assert.match(card, /comes from start\.gg/i);
+    assert.match(card, /Competitive History and Data Analysis from Start\.gg based off of specific tournament series/);
   }
   assert.doesNotMatch(await royaleCard('index.html', 'about'), /Biggest event|Most tournament wins:/);
 });

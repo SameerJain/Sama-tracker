@@ -23,9 +23,6 @@ export const VIEWER = {
     allNote: 'Every tournament, with a link to its start.gg page. Click any header to sort.',
     meleeNote: 'Melee brackets hardly ever report characters on start.gg, so there\'s no character table here, just standings.',
     sidesNote: "Everything that isn't Ultimate or Melee singles. Street Fighter 6 and Rivals of Aether have their own pages.",
-    about: [
-      'Every number here comes from start.gg. This is Monday Night SmashBall, a Buffalo local at Heart of the Game, from #1 to today.',
-    ],
     viewAxes: {
       events: {
         label: 'Game',
@@ -169,10 +166,6 @@ events, standings, character games).
     meleePage: true,
     allNote: 'Every tournament in this view, with a link to its start.gg page. Click any header to sort.',
     viewHelp: 'Everything here is from start.gg. On weeks are the more legit tournaments, the regular competitive 1v1 ranked events, like today\'s Smash Royales. Off weeks are the fun events in between, with stuff like doubles, squad strike and randoms.',
-    about: [
-      'Every number on this page comes from start.gg. UB has been running Smash on and off since the original Smash 64 came out in 1999, long before start.gg existed, so this only covers the start.gg years and not the whole history of the club. It starts at UB Smash Ultimate Singles Fall 2019 #6 on 2019-10-30, the first UB event on start.gg.',
-      'New events get added every 2 days. If it has Royale in the name it\'s an on week, and if it\'s named like a club event it\'s an off week. Melee-only events go to Melee and any other UB event goes to Misc. Events. It doesn\'t matter who ran it.',
-    ],
     viewAxes: {
       events: {
         label: 'Events',
@@ -260,20 +253,11 @@ events, standings, character games).
       {
         file: 'one-offs.html', events: 'oneoffs',
         note: 'One-off tournaments other groups ran at UB, like SGA, UBCon and other student groups. They aren\'t on weeks or off weeks, and there are no attendance charts here.',
-        about: [
-          'Everything here comes from start.gg. This page has the saved casual Ultimate tournaments at UB.',
-          'The tournament tables cover SGA events, UBCon, Lambda Theta Phi, UB Esports Welcome Week and the joint student-group tournament. A bracket being listed doesn\'t mean it actually ran.',
-          'These casual tournaments don\'t count toward the competitive Ultimate or Melee views, and there are no attendance charts here.',
-        ],
         listNote: 'Every one-off, with a link to its start.gg page. Click any header to sort.',
       },
       {
         file: 'nasb.html', events: 'nasb',
         note: 'Only the Nickelodeon All-Star Brawl side brackets from UB club nights. Every number here counts just these, and none of them count toward Ultimate or Melee.',
-        about: [
-          'The Nickelodeon All-Star Brawl (NASB) side brackets from UB club nights on start.gg. They never count toward Ultimate or Melee stats.',
-          'A bracket being listed doesn\'t mean it actually ran, and entrant counts are sign-ups, not who showed up.',
-        ],
       },
     ],
     // the runs of numbered nights, in the order they get to claim one. the names of the 2021 to 2023 club nights don't

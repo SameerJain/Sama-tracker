@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, readd
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { hbars, barList, line, growthLine, academicStartYear } from './charts.mjs';
-import { overTime, numberedRuns, numberChart, runColor, movers, tosSentence } from './history.mjs';
+import { overTime, numberedRuns, numberChart, runColor, movers } from './history.mjs';
 import { pageTiles, LINK_PREVIEWS, previewPage, previewTags, savePreview } from './preview.mjs';
 import {
   winnersFromStandings, streaksFromStandings, attendanceRanking, charStats, mostUsedChars, validateSeries,
@@ -902,15 +902,12 @@ export function buildSite(slug, { root = ROOT, countOffweeks = true, offweeksOnl
   const switcher = seriesSwitcher(slug, allSeries);
   const cards = [];
   const add = (id, label, html) => cards.push({ id, label, html });
-  // the source, what this view includes and who ran it
+  // the source note at the bottom of every data page
   const organizers = readJson('organizers.json', {});
   const organizerProfiles = readJson('organizer-profiles.json', {});
   const toLink = (tag) => linked(organizerProfiles[tag], tag);
-  const tosLine = tosSentence(nasb ? nasb.played.map((r) => r.tournamentId) : countedNights.map((t) => t.id), organizers, toLink);
-  if (cfg.about) {
-    add('about', 'About', card('about', nasbOnly ? 'What is on this page' : 'Where the numbers come from',
-      [...(view?.about ?? cfg.about).map(esc), ...(tosLine ? [tosLine] : [])].map((p) => `<p>${p}</p>`).join('')));
-  }
+  add('about', 'About', card('about', 'Where the numbers come from',
+    '<p>Competitive History and Data Analysis from Start.gg based off of specific tournament series</p>'));
   if (nasbOnly) {
     add('nasb-stats', 'The numbers', nasbCard(nasb));
     add('misc-brackets', 'Brackets', miscCard(miscRows));

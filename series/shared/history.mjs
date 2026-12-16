@@ -4,17 +4,6 @@ import { dstr } from './compute.mjs';
 // a year's character shares only mean something with enough games reported. two picks a game
 const MIN_YEAR_PICKS = 100;
 
-// who ran these nights on start.gg, most events first. an owner is whoever made the tournament there, so a co-TO
-// without one doesn't show up
-export function tosSentence(nightIds, organizers, nameOf = (tag) => tag) {
-  const events = {};
-  for (const id of new Set(nightIds.map(String))) if (organizers[id]) events[organizers[id]] = (events[organizers[id]] ?? 0) + 1;
-  const names = Object.keys(events).sort((a, b) => events[b] - events[a] || a.localeCompare(b)).map(nameOf);
-  if (!names.length) return null;
-  if (names.length === 1) return `The TO who ran these events on start.gg is ${names[0]}.`;
-  return `The TOs who ran these events on start.gg are ${names.slice(0, -1).join(', ')} and ${names.at(-1)}.`;
-}
-
 const common = (list) => {
   const seen = {};
   for (const each of list) seen[each] = (seen[each] ?? 0) + 1;

@@ -277,7 +277,7 @@ test('the scripts on a page never read the address, so nothing in a shared link 
   assert.doesNotMatch(page, /location\.(search|hash|href)|document\.(URL|referrer)/);
 });
 
-test('MNSB opens like UB Smash, in its own colors, with its TOs linked', (t) => {
+test('MNSB opens like UB Smash, in its own colors, with the same bottom note', (t) => {
   if (!existsSync('monday-night-smashball/index.html') || !existsSync('ub-smash-royale/index.html')) return t.skip('not built here');
   const mnsb = readFileSync('monday-night-smashball/index.html', 'utf8');
   const ub = readFileSync('ub-smash-royale/index.html', 'utf8');
@@ -296,12 +296,10 @@ test('MNSB opens like UB Smash, in its own colors, with its TOs linked', (t) => 
   const colors = ['ultimate', 'melee', 'sf6', 'rivals'].map((view) => accent(mnsb, view));
   assert.equal(new Set(colors).size, 4);
 
-  for (const [folder, page] of [['monday-night-smashball', mnsb], ['ub-smash-royale', ub]]) {
-    const profiles = JSON.parse(readFileSync(`research_notes/${folder}/organizer-profiles.json`, 'utf8'));
+  for (const page of [mnsb, ub]) {
     const about = page.slice(page.indexOf('id="about"'));
-    const sentence = about.match(/The TOs? who ran these events[^\n]*?<\/p>/)[0];
-    const shown = Object.entries(profiles).filter(([tag, slug]) => slug && sentence.includes(`>${tag}</a>`));
-    assert.ok(shown.length > 0, folder);
-    for (const [tag, slug] of shown) assert.ok(sentence.includes(`<a href="https://www.start.gg/${slug}">${tag}</a>`), tag);
+    assert.match(about, /<p>Competitive History and Data Analysis from Start\.gg based off of specific tournament series<\/p>/);
+    assert.doesNotMatch(about, /Every number (?:here|on this page) comes from start\.gg/);
+    assert.doesNotMatch(about, /The TOs? who ran these events/);
   }
 });

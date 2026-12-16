@@ -4,7 +4,6 @@ import { mkdirSync, mkdtempSync, readdirSync, readFileSync, statSync, utimesSync
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { LINK_PREVIEWS, previewPage, previewTags, renderPreviews, savePreview } from '../series/shared/preview.mjs';
-import { tosSentence } from '../series/shared/history.mjs';
 import { backfillOrganizers } from '../series/backfill-organizers.mjs';
 
 const tempDir = () => mkdtempSync(path.join(tmpdir(), 'series-preview-test-'));
@@ -129,17 +128,6 @@ test('a picture that won\'t render never fails the build, and gets tried again n
   assert.equal(tries, 2);
   // a series nothing's been saved for does nothing
   assert.equal(renderPreviews('nobody', out, { dir, browsers: [browser], run }), 0);
-});
-
-test('the TOs sentence goes most events first and counts each night once', () => {
-  const organizers = { 1: 'A', 2: 'B', 3: 'B', 4: 'C', 5: null };
-  assert.equal(tosSentence([1, 2, 3, 3, 3, 4, 5, 6], organizers), 'The TOs who ran these events on start.gg are B, A and C.');
-  assert.equal(tosSentence([1, '1'], organizers), 'The TO who ran these events on start.gg is A.');
-  assert.equal(tosSentence([2, 1], organizers), 'The TOs who ran these events on start.gg are A and B.');
-  // a night with no known owner leaves the sentence out
-  assert.equal(tosSentence([5, 6], organizers), null);
-  // the page hands in the links, which still go most events first
-  assert.equal(tosSentence([1, 2, 3], organizers, (tag) => `<a>${tag}</a>`), 'The TOs who ran these events on start.gg are <a>B</a> and <a>A</a>.');
 });
 
 function organizerRoot(known = {}) {
