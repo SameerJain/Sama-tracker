@@ -1,0 +1,311 @@
+{
+  "tournament": {
+    "id": 674305,
+    "name": "DayBreak #5 Presented by Sunset Bay Restaurant",
+    "slug": "tournament/daybreak-5-presented-by-sunset-bay-restaurant",
+    "city": "Silver Creek",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "64 Buffalo St, Silver Creek, NY 14136, USA",
+    "numAttendees": 7,
+    "startAt": 1719158400,
+    "endAt": 1719176400,
+    "isOnline": false,
+    "lat": 42.5489089,
+    "lng": -79.1599617,
+    "owner": {
+      "id": 1493392
+    },
+    "county": "Chautauqua"
+  },
+  "event": {
+    "id": 1159682,
+    "name": "Cody's Crazy Combat Compilation",
+    "slug": "tournament/daybreak-5-presented-by-sunset-bay-restaurant/event/cody-s-crazy-combat-compilation",
+    "numEntrants": 6,
+    "videogame": {
+      "id": 287,
+      "displayName": "DRAGON BALL FighterZ"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Arekkusuu_",
+      "players": [
+        {
+          "id": 4136625,
+          "tag": "Shiftythecat",
+          "slug": "user/65faddb2"
+        }
+      ]
+    },
+    {
+      "name": "(Edited)",
+      "players": [
+        {
+          "id": 2460274,
+          "tag": "(Edited)",
+          "slug": "user/8aed9d17"
+        }
+      ]
+    },
+    {
+      "name": "Free Agent | Kontakt!",
+      "players": [
+        {
+          "id": 2967763,
+          "tag": "Kontakt!",
+          "slug": "user/74fd581a"
+        }
+      ]
+    },
+    {
+      "name": "Gai | Steverson",
+      "players": [
+        {
+          "id": 3654552,
+          "tag": "Steverson",
+          "slug": "user/d5ee98bb"
+        }
+      ]
+    },
+    {
+      "name": "SCCS | Liam1283",
+      "players": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283",
+          "slug": "user/ab92e39c"
+        }
+      ]
+    },
+    {
+      "name": "Watermelon | Vidiot",
+      "players": [
+        {
+          "id": 2724299,
+          "tag": "Vidiot",
+          "slug": "user/d63e694d"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 2,
+      "name": "Free Agent | Kontakt!",
+      "players": [
+        {
+          "id": 2967763,
+          "tag": "Kontakt!",
+          "slug": "user/74fd581a"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Gai | Steverson",
+      "players": [
+        {
+          "id": 3654552,
+          "tag": "Steverson",
+          "slug": "user/d5ee98bb"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "SCCS | Liam1283",
+      "players": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283",
+          "slug": "user/ab92e39c"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Arekkusuu_",
+      "players": [
+        {
+          "id": 4136625,
+          "tag": "Shiftythecat",
+          "slug": "user/65faddb2"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "(Edited)",
+      "players": [
+        {
+          "id": 2460274,
+          "tag": "(Edited)",
+          "slug": "user/8aed9d17"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Watermelon | Vidiot",
+      "players": [
+        {
+          "id": 2724299,
+          "tag": "Vidiot",
+          "slug": "user/d63e694d"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "76287426",
+      "wPlayers": [
+        {
+          "id": 2967763,
+          "tag": "Kontakt!"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3654552,
+          "tag": "Steverson"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "76287441",
+      "wPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4136625,
+          "tag": "Shiftythecat"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "76287439",
+      "wPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2460274,
+          "tag": "(Edited)"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "76287440",
+      "wPlayers": [
+        {
+          "id": 4136625,
+          "tag": "Shiftythecat"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2724299,
+          "tag": "Vidiot"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "76287425",
+      "wPlayers": [
+        {
+          "id": 3654552,
+          "tag": "Steverson"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2283224,
+          "tag": "Liam1283"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "76287424",
+      "wPlayers": [
+        {
+          "id": 2967763,
+          "tag": "Kontakt!"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2724299,
+          "tag": "Vidiot"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "76287423",
+      "wPlayers": [
+        {
+          "id": 3654552,
+          "tag": "Steverson"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4136625,
+          "tag": "Shiftythecat"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "76287421",
+      "wPlayers": [
+        {
+          "id": 2967763,
+          "tag": "Kontakt!"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2460274,
+          "tag": "(Edited)"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797449470388,
+  "source": "start.gg"
+}

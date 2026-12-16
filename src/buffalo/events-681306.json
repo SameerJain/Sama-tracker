@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1161121,
+    "name": "Tekken 8",
+    "slug": "tournament/bfgc-weeklies-06-22-2024/event/tekken-8",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  {
+    "id": 1162652,
+    "name": "Guilty Gear Xrd REV2",
+    "slug": "tournament/bfgc-weeklies-06-22-2024/event/guilty-gear-xrd-rev2",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 36,
+      "displayName": "Guilty Gear Xrd REV2"
+    }
+  },
+  {
+    "id": 1161122,
+    "name": "Street Fighter 6",
+    "slug": "tournament/bfgc-weeklies-06-22-2024/event/street-fighter-6",
+    "numEntrants": 17,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  }
+]

@@ -1,0 +1,650 @@
+{
+  "tournament": {
+    "id": 681306,
+    "name": "BFGC Weeklies 06/22/2024",
+    "slug": "tournament/bfgc-weeklies-06-22-2024",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 25,
+    "startAt": 1719079200,
+    "endAt": 1719108000,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1162652,
+    "name": "Guilty Gear Xrd REV2",
+    "slug": "tournament/bfgc-weeklies-06-22-2024/event/guilty-gear-xrd-rev2",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 36,
+      "displayName": "Guilty Gear Xrd REV2"
+    }
+  },
+  "entrants": [
+    {
+      "name": "BFGC | ZomB",
+      "players": [
+        {
+          "id": 182366,
+          "tag": "ZomB",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Scromblo",
+      "players": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo",
+          "slug": "user/7a8528e7"
+        }
+      ]
+    },
+    {
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | ChaCha",
+      "players": [
+        {
+          "id": 152664,
+          "tag": "ChaCha",
+          "slug": "user/ae7dbbec"
+        }
+      ]
+    },
+    {
+      "name": "FluffyWish",
+      "players": [
+        {
+          "id": 2263349,
+          "tag": "FluffyWish",
+          "slug": "user/23fc9310"
+        }
+      ]
+    },
+    {
+      "name": "Chungus Gaming | Virginity Theft",
+      "players": [
+        {
+          "id": 853202,
+          "tag": "Virginity Theft",
+          "slug": "user/b2372ba8"
+        }
+      ]
+    },
+    {
+      "name": "BourgeoisieTag",
+      "players": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Dr. Shanks",
+      "players": [
+        {
+          "id": 3080920,
+          "tag": "Dr. Shanks",
+          "slug": "user/d2926866"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | LegDay",
+      "players": [
+        {
+          "id": 3882764,
+          "tag": "BFGC LegDay",
+          "slug": "user/47af7bb0"
+        }
+      ]
+    },
+    {
+      "name": "DRK-ARTZ | Marq3Rinkashi",
+      "players": [
+        {
+          "id": 1919646,
+          "tag": "Marq3Rinkashi",
+          "slug": "user/d7eb9b94"
+        }
+      ]
+    },
+    {
+      "name": "QuebitheGod",
+      "players": [
+        {
+          "id": 1790933,
+          "tag": "QuebitheGod",
+          "slug": "user/25112f2b"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "BFGC | ZomB",
+      "players": [
+        {
+          "id": 182366,
+          "tag": "ZomB",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "BFGC | Scromblo",
+      "players": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo",
+          "slug": "user/7a8528e7"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "BFGC | ChaCha",
+      "players": [
+        {
+          "id": 152664,
+          "tag": "ChaCha",
+          "slug": "user/ae7dbbec"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "BFGC | Dr. Shanks",
+      "players": [
+        {
+          "id": 3080920,
+          "tag": "Dr. Shanks",
+          "slug": "user/d2926866"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "QuebitheGod",
+      "players": [
+        {
+          "id": 1790933,
+          "tag": "QuebitheGod",
+          "slug": "user/25112f2b"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Chungus Gaming | Virginity Theft",
+      "players": [
+        {
+          "id": 853202,
+          "tag": "Virginity Theft",
+          "slug": "user/b2372ba8"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "FluffyWish",
+      "players": [
+        {
+          "id": 2263349,
+          "tag": "FluffyWish",
+          "slug": "user/23fc9310"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | LegDay",
+      "players": [
+        {
+          "id": 3882764,
+          "tag": "BFGC LegDay",
+          "slug": "user/47af7bb0"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "DRK-ARTZ | Marq3Rinkashi",
+      "players": [
+        {
+          "id": 1919646,
+          "tag": "Marq3Rinkashi",
+          "slug": "user/d7eb9b94"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BourgeoisieTag",
+      "players": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag",
+          "slug": null
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "76250489",
+      "wPlayers": [
+        {
+          "id": 182366,
+          "tag": "ZomB"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "76250488",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 182366,
+          "tag": "ZomB"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "76250519",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "76250487",
+      "wPlayers": [
+        {
+          "id": 182366,
+          "tag": "ZomB"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "76250518",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "76250516",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1790933,
+          "tag": "QuebitheGod"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "76250514",
+      "wPlayers": [
+        {
+          "id": 1790933,
+          "tag": "QuebitheGod"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 853202,
+          "tag": "Virginity Theft"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "76250510",
+      "wPlayers": [
+        {
+          "id": 1790933,
+          "tag": "QuebitheGod"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3882764,
+          "tag": "BFGC LegDay"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "76250517",
+      "wPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3080920,
+          "tag": "Dr. Shanks"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "76250486",
+      "wPlayers": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "76250484",
+      "wPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1790933,
+          "tag": "QuebitheGod"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "76250515",
+      "wPlayers": [
+        {
+          "id": 3080920,
+          "tag": "Dr. Shanks"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2263349,
+          "tag": "FluffyWish"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "76250485",
+      "wPlayers": [
+        {
+          "id": 182366,
+          "tag": "ZomB"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "76250512",
+      "wPlayers": [
+        {
+          "id": 2263349,
+          "tag": "FluffyWish"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1919646,
+          "tag": "Marq3Rinkashi"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "76250483",
+      "wPlayers": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 853202,
+          "tag": "Virginity Theft"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "76250482",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2263349,
+          "tag": "FluffyWish"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "76250513",
+      "wPlayers": [
+        {
+          "id": 3080920,
+          "tag": "Dr. Shanks"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "76250478",
+      "wPlayers": [
+        {
+          "id": 853202,
+          "tag": "Virginity Theft"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1919646,
+          "tag": "Marq3Rinkashi"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "76250480",
+      "wPlayers": [
+        {
+          "id": 1790933,
+          "tag": "QuebitheGod"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "76250481",
+      "wPlayers": [
+        {
+          "id": 182366,
+          "tag": "ZomB"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3080920,
+          "tag": "Dr. Shanks"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "76250474",
+      "wPlayers": [
+        {
+          "id": 3080920,
+          "tag": "Dr. Shanks"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3882764,
+          "tag": "BFGC LegDay"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797449470388,
+  "source": "start.gg"
+}

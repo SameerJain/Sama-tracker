@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1162395,
+    "name": "Tekken 8",
+    "slug": "tournament/bfgc-weeklies-6-29-24/event/tekken-8",
+    "numEntrants": 16,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  {
+    "id": 1167380,
+    "name": "Guilty Gear Strive",
+    "slug": "tournament/bfgc-weeklies-6-29-24/event/guilty-gear-strive",
+    "numEntrants": 13,
+    "videogame": {
+      "id": 33945,
+      "displayName": "Guilty Gear: Strive"
+    }
+  },
+  {
+    "id": 1167381,
+    "name": "Street Fighter 6",
+    "slug": "tournament/bfgc-weeklies-6-29-24/event/street-fighter-6",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  }
+]

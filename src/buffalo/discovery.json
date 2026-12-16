@@ -1,5 +1,5 @@
 {
-  "at": 1797317417038,
+  "at": 1797449470388,
   "tournaments": [
     {
       "id": 2270,
@@ -4494,6 +4494,24 @@
       "numAttendees": 22,
       "startAt": 1796081400,
       "endAt": 1796101140,
+      "isOnline": false,
+      "lat": 42.8753518,
+      "lng": -78.79334709999999,
+      "owner": {
+        "id": 629994
+      }
+    },
+    {
+      "id": 982363,
+      "name": "Monday Night SmashBall 191 @ Heart Of The Game",
+      "slug": "tournament/monday-night-smashball-191-heart-of-the-game",
+      "city": "Buffalo",
+      "addrState": "NY",
+      "venueName": null,
+      "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+      "numAttendees": 21,
+      "startAt": 1797291000,
+      "endAt": 1797310740,
       "isOnline": false,
       "lat": 42.8753518,
       "lng": -78.79334709999999,

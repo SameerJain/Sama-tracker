@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1159682,
+    "name": "Cody's Crazy Combat Compilation",
+    "slug": "tournament/daybreak-5-presented-by-sunset-bay-restaurant/event/cody-s-crazy-combat-compilation",
+    "numEntrants": 6,
+    "videogame": {
+      "id": 287,
+      "displayName": "DRAGON BALL FighterZ"
+    }
+  },
+  {
+    "id": 1147971,
+    "name": "SSBU Singles",
+    "slug": "tournament/daybreak-5-presented-by-sunset-bay-restaurant/event/ssbu-singles",
+    "numEntrants": 6,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

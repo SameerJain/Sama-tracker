@@ -3,10 +3,20 @@
     "id": 982363,
     "name": "Monday Night SmashBall 191 @ Heart Of The Game",
     "slug": "tournament/monday-night-smashball-191-heart-of-the-game",
-    "startAt": 1797291000,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 21,
+    "startAt": 1797291000,
+    "endAt": 1797310740,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 629994
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1771611,
@@ -24,7 +34,8 @@
       "players": [
         {
           "id": 5723448,
-          "tag": "knox"
+          "tag": "knox",
+          "slug": null
         }
       ]
     },
@@ -53,7 +64,8 @@
       "players": [
         {
           "id": 5723434,
-          "tag": "Mufasa"
+          "tag": "Mufasa",
+          "slug": null
         }
       ]
     },
@@ -301,7 +313,8 @@
       "players": [
         {
           "id": 5723434,
-          "tag": "Mufasa"
+          "tag": "Mufasa",
+          "slug": null
         }
       ]
     },
@@ -313,6 +326,149 @@
           "id": 2530077,
           "tag": "Bishop",
           "slug": "user/d633150e"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "reverse",
+      "players": [
+        {
+          "id": 3563797,
+          "tag": "reverse",
+          "slug": "user/a4af1a55"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Humza",
+      "players": [
+        {
+          "id": 1493023,
+          "tag": "Humza",
+          "slug": "user/54015e1e"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Fal | DragonEmperorLuke",
+      "players": [
+        {
+          "id": 3512075,
+          "tag": "DragonEmperorLuke",
+          "slug": "user/4ba7aeaf"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Fal | ShockFire101",
+      "players": [
+        {
+          "id": 1997837,
+          "tag": "ShockFire101",
+          "slug": "user/c2a604e5"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Fal | Eliminate",
+      "players": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate",
+          "slug": "user/c6819c61"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "QBrawl",
+      "players": [
+        {
+          "id": 2899697,
+          "tag": "QBrawl",
+          "slug": "user/333ccb37"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Grilled Cheese",
+      "players": [
+        {
+          "id": 4114317,
+          "tag": "Grilled Cheese",
+          "slug": "user/708077d5"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Kyubi~",
+      "players": [
+        {
+          "id": 4947159,
+          "tag": "Kyubi~",
+          "slug": "user/b6eefb21"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "SC | King David",
+      "players": [
+        {
+          "id": 1075630,
+          "tag": "King David",
+          "slug": "user/f5213d7a"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Samatron",
+      "players": [
+        {
+          "id": 1176894,
+          "tag": "Samatron",
+          "slug": "user/f64a83c8"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "knox",
+      "players": [
+        {
+          "id": 5723448,
+          "tag": "knox",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Winds",
+      "players": [
+        {
+          "id": 134119,
+          "tag": "Winds",
+          "slug": "user/f43193a4"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "716 | Pirate token",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "Pirate token",
+          "slug": "user/7564dbcc"
         }
       ]
     }
@@ -1552,8 +1708,199 @@
         }
       ],
       "setId": "111226104"
+    },
+    {
+      "wChar": "Isabelle",
+      "lChar": "Palutena",
+      "wEntrant": "25555029",
+      "lEntrant": "25518340",
+      "wPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 177352,
+          "tag": "ICYoyo"
+        }
+      ],
+      "setId": "111226100"
+    },
+    {
+      "wChar": "Palutena",
+      "lChar": "Isabelle",
+      "wEntrant": "25518340",
+      "lEntrant": "25555029",
+      "wPlayers": [
+        {
+          "id": 177352,
+          "tag": "ICYoyo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "setId": "111226100"
+    },
+    {
+      "wChar": "Palutena",
+      "lChar": "Isabelle",
+      "wEntrant": "25518340",
+      "lEntrant": "25555029",
+      "wPlayers": [
+        {
+          "id": 177352,
+          "tag": "ICYoyo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 861679,
+          "tag": "Dook"
+        }
+      ],
+      "setId": "111226100"
+    },
+    {
+      "wChar": "Greninja",
+      "lChar": "Incineroar",
+      "wEntrant": "25527529",
+      "lEntrant": "25523090",
+      "wPlayers": [
+        {
+          "id": 3563797,
+          "tag": "reverse"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4114317,
+          "tag": "Grilled Cheese"
+        }
+      ],
+      "setId": "111226158"
+    },
+    {
+      "wChar": "Greninja",
+      "lChar": "Incineroar",
+      "wEntrant": "25527529",
+      "lEntrant": "25523090",
+      "wPlayers": [
+        {
+          "id": 3563797,
+          "tag": "reverse"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4114317,
+          "tag": "Grilled Cheese"
+        }
+      ],
+      "setId": "111226158"
+    },
+    {
+      "wChar": "Palutena",
+      "lChar": "Mario",
+      "wEntrant": "25518340",
+      "lEntrant": "25555543",
+      "wPlayers": [
+        {
+          "id": 177352,
+          "tag": "ICYoyo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5723448,
+          "tag": "knox"
+        }
+      ],
+      "setId": "111226094"
+    },
+    {
+      "wChar": "Palutena",
+      "lChar": "King K. Rool",
+      "wEntrant": "25518340",
+      "lEntrant": "25555543",
+      "wPlayers": [
+        {
+          "id": 177352,
+          "tag": "ICYoyo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 5723448,
+          "tag": "knox"
+        }
+      ],
+      "setId": "111226094"
+    },
+    {
+      "wChar": "Incineroar",
+      "lChar": "Cloud",
+      "wEntrant": "25523090",
+      "lEntrant": "25554394",
+      "wPlayers": [
+        {
+          "id": 4114317,
+          "tag": "Grilled Cheese"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1493023,
+          "tag": "Humza"
+        }
+      ],
+      "setId": "111226084"
+    },
+    {
+      "wChar": "Cloud",
+      "lChar": "Incineroar",
+      "wEntrant": "25554394",
+      "lEntrant": "25523090",
+      "wPlayers": [
+        {
+          "id": 1493023,
+          "tag": "Humza"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4114317,
+          "tag": "Grilled Cheese"
+        }
+      ],
+      "setId": "111226084"
+    },
+    {
+      "wChar": "Cloud",
+      "lChar": "Incineroar",
+      "wEntrant": "25554394",
+      "lEntrant": "25523090",
+      "wPlayers": [
+        {
+          "id": 1493023,
+          "tag": "Humza"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4114317,
+          "tag": "Grilled Cheese"
+        }
+      ],
+      "setId": "111226084"
     }
   ],
-  "complete": false,
-  "source": "research_notes/monday-night-smashball"
+  "complete": true,
+  "fetchedAt": 1797449470388,
+  "source": "start.gg"
 }

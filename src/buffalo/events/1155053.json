@@ -3,10 +3,20 @@
     "id": 678150,
     "name": "Monday Night Smashball 66 ft. Ult, Melee,SF6",
     "slug": "tournament/monday-night-smashball-66-ft-ult-melee-sf6",
-    "startAt": 1718056800,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 27,
+    "startAt": 1718056800,
+    "endAt": 1718071200,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 103566
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1155053,
@@ -217,6 +227,7 @@
     }
   ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/monday-night-smashball"
+  "complete": true,
+  "fetchedAt": 1797449470388,
+  "source": "start.gg"
 }

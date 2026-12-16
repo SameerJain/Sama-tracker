@@ -1,5 +1,24 @@
 [
   {
+    "id": 982363,
+    "name": "Monday Night SmashBall 191 @ Heart Of The Game",
+    "slug": "tournament/monday-night-smashball-191-heart-of-the-game",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 21,
+    "startAt": 1797291000,
+    "endAt": 1797310740,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 629994
+    },
+    "county": "Erie"
+  },
+  {
     "id": 983048,
     "name": "Buffalo Weekly 12/12/2026",
     "slug": "tournament/buffalo-weekly-12-12-2026",

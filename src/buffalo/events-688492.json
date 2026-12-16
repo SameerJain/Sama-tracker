@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1174967,
+    "name": "Street Fighter 6",
+    "slug": "tournament/bfgc-weeklies-7-13-24/event/street-fighter-6",
+    "numEntrants": 16,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  },
+  {
+    "id": 1174965,
+    "name": "Tekken 8",
+    "slug": "tournament/bfgc-weeklies-7-13-24/event/tekken-8",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  {
+    "id": 1174989,
+    "name": "Under Night In-Birth ll Sys:Celes",
+    "slug": "tournament/bfgc-weeklies-7-13-24/event/under-night-in-birth-ll-sys-celes",
+    "numEntrants": 7,
+    "videogame": {
+      "id": 50203,
+      "displayName": "Under Night In-Birth II Sys:Celes"
+    }
+  }
+]

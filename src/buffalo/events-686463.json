@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1171086,
+    "name": "Melee Singles",
+    "slug": "tournament/monday-night-smashball-69-0-1-0-you-will-not/event/melee-singles",
+    "numEntrants": 1,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  {
+    "id": 1171084,
+    "name": "Ultimate Singles",
+    "slug": "tournament/monday-night-smashball-69-0-1-0-you-will-not/event/ultimate-singles",
+    "numEntrants": 25,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1171085,
+    "name": "Street Fighter 6",
+    "slug": "tournament/monday-night-smashball-69-0-1-0-you-will-not/event/street-fighter-6",
+    "numEntrants": 7,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  }
+]
