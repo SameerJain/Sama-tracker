@@ -139,13 +139,21 @@ export function masterScript(doc, win) {
     return [key, type === BOOLEAN ? value === 'true' : NUMBERS.includes(type) ? Number(value) : value];
   }));
 
+  function postingNote() {
+    if (snap.emergency?.killed) return 'The bot is stopped. Only /sama-status works, and its reply appears only on this page.';
+    if (!snap.channelId) return 'No bot channel is set. Replies stay on this page. Commands that need to post are unavailable.';
+    const stats = snap.areaChannels?.stats;
+    const destination = stats && snap.groups.stats.commands.includes(open) ? nameOf(snap.channels, stats) : channelName();
+    return `Public replies go to #${esc(destination)} on Discord and appear here too. Private replies stay on this page.`;
+  }
+
   // the sidebar: the overview, then every command in its group, so it's plain that nothing is missing
   function nav() {
     const groups = new Map();
     for (const command of snap.commands) groups.set(command.area, [...(groups.get(command.area) ?? []), command]);
     const item = (name, text) => `<button class="item" data-open="${esc(name)}"${open === name ? ' aria-current="page"' : ''}>${text}</button>`;
     $('nav').innerHTML = item('', 'Overview')
-      + `<p class="covers">All ${snap.commands.length} commands and subcommands. Running one posts its public answer in #${esc(channelName())}, the way it would on Discord. Private answers stay on this page.</p>`
+      + `<p class="covers">All ${snap.commands.length} commands and subcommands. ${postingNote()}</p>`
       + [...groups].map(([area, list]) => `<h3>${esc(area)}</h3>${list.map((command) => item(command.name, `/${esc(command.name)}`)).join('')}`).join('');
   }
 
@@ -155,7 +163,7 @@ export function masterScript(doc, win) {
     open = name;
     nav();
     $('view').innerHTML = `<h2>/${esc(name)}</h2><p class="lead">${esc(command.description)}</p>`
-      + `<p class="posts">${snap.channelId ? `Runs on Discord: its public answer posts in #${esc(channelName())}, and a copy lands here. Private answers stay here.` : 'No bot channel is picked for this server, so its answer stays on this page instead of going to Discord.'}</p>`
+      + `<p class="posts">${postingNote()}</p>`
       + '<div id="opts"></div><div class="row"><button id="run" class="primary"></button></div>';
     out.innerHTML = '';
     $('view').append(out);

@@ -231,6 +231,7 @@ export default {
     '**start.gg:** no responde desde <t:{0}:R>. Los comandos que lo necesitan lo avisan enseguida hasta que vuelva',
   '**Last commit:** {0}': '**Último commit:** {0}',
   'Status: Active': 'Estado: Activo',
+  'Status: Stopped': 'Estado: Detenido',
   'Status: Down': 'Estado: Caído',
   'about {0}': 'unos {0}',
   '**Down:** <t:{0}:f> to <t:{1}:f>, {2}': '**Apagado:** de <t:{0}:f> a <t:{1}:f>, {2}',

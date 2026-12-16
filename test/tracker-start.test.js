@@ -199,6 +199,28 @@ test('a profile refresh start.gg won\'t answer is logged and keeps what\'s saved
   assert.equal(state.players[1].tag, 'Kept');
 });
 
+test('single-server startup expires a timed role even when the post channel no longer has a guild', async (t) => {
+  timers(t);
+  fresh();
+  startggAnswers();
+  process.env.GUILD_ID = 'single-guild';
+  t.after(() => { delete process.env.GUILD_ID; });
+  const held = new Set(['melee-role']);
+  const member = { roles: { cache: held, remove: async (role) => held.delete(role.id) } };
+  const guild = {
+    roles: { cache: new Map([['melee-role', { id: 'melee-role' }]]) },
+    members: { fetch: async () => new Map([['me', member]]) },
+  };
+  const channel = fakeChannel();
+  channel.client.guilds = { cache: new Map([['single-guild', guild]]) };
+  state.matchmaking = { melee: 'melee-role' };
+  state.matchmakingExpiry = { 'me:melee': now() - 10 };
+  tracker.startTracking(channel.client, channel);
+  await tracker.checkMatchmaking();
+  assert.equal(held.size, 0);
+  assert.deepEqual(state.matchmakingExpiry, {});
+});
+
 test('a status discord won\'t take is logged, and only a change gets sent', (t) => {
   const said = [];
   t.mock.method(console, 'error', (...line) => said.push(line.join(' ')));

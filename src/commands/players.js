@@ -66,6 +66,7 @@ function trackRemove(interaction) {
 
 confirmable('untrack', {
   command: '/player-track remove',
+  authorize: (press, id, player = state.players[id]) => isSelf(press, player) || isTO(press),
   run: (userId) => {
     const player = state.players[userId];
     if (!player) return { content: t('They aren\'t tracked anymore.') };

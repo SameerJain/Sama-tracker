@@ -64,6 +64,7 @@ function socialsRemove(interaction) {
 // back where it was in the list, so /socials reads the same as before
 confirmable('social', {
   command: '/t-o socials remove',
+  authorize: isTO,
   undo: ({ social, at }) => {
     if (state.socials.some((each) => each.url === social.url)) return t('That link is back in `/socials` already.');
     state.socials.splice(at, 0, social);

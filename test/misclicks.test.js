@@ -283,6 +283,13 @@ async function press(message, label, user = 'runner', guildId = null, { to = tru
 
 const labels = (message) => message.components.flatMap((row) => row.toJSON().components).map((button) => button.label);
 
+async function refusedWithoutTO(message, label = 'Undo') {
+  const { calls } = await press(message, label, 'runner', null, { to: false });
+  assert.deepEqual(calls.map(([kind]) => kind), ['reply'], 'leave the button on the original message');
+  assert.equal(calls[0][1].flags, MessageFlags.Ephemeral);
+  assert.match(calls[0][1].content, /not a TO anymore/);
+}
+
 test('/player-track remove asks first, only whoever ran it can answer, and Undo puts them back with their settings', async () => {
   const rival = { userId: 2, playerId: 20, tag: 'Rival', slug: 'user/rival', setResults: true, streamAlerts: false, callPings: true, lastCheck: now };
   state.players = { 2: rival };
@@ -308,11 +315,15 @@ test('/player-track remove asks first, only whoever ran it can answer, and Undo 
   assert.ok(state.players[2]);
 
   asked = await ask();
+  await refusedWithoutTO(asked, 'Stop tracking');
+  assert.equal(state.players[2], rival);
   const removed = (await press(asked, 'Stop tracking')).calls[0][1];
   assert.equal(removed.content, 'Stopped tracking Rival.');
   assert.deepEqual(labels(removed), ['Undo']);
   assert.equal(state.players[2], undefined);
 
+  await refusedWithoutTO(removed);
+  assert.equal(state.players[2], undefined);
   const undone = (await press(removed, 'Undo')).calls[0][1];
   assert.equal(undone.content, 'Tracking Rival again, with the same settings as before.');
   assert.deepEqual(state.players[2], rival);
@@ -323,6 +334,17 @@ test('/player-track remove asks first, only whoever ran it can answer, and Undo 
   assert.deepEqual(again.calls[0][1], { components: [] });
   assert.match(again.calls[1][1].content, /^Too late to undo\./);
   assert.equal(again.calls[1][1].flags, MessageFlags.Ephemeral);
+});
+
+test('a player without the TO role can confirm and undo their own removal', async () => {
+  state.players = { 1: crew };
+  const run = command('player-track', { subcommand: 'remove', user: crew.discordId });
+  run.memberPermissions.has = () => false;
+  await handleCommand(run);
+  const removed = await press(run.calls[0][1], 'Stop tracking', crew.discordId, null, { to: false });
+  assert.equal(state.players[1], undefined);
+  await press(removed.calls[0][1], 'Undo', crew.discordId, null, { to: false });
+  assert.equal(state.players[1], crew);
 });
 
 test('Undo comes off after a minute, and pressing it then puts nothing back', async (t) => {
@@ -362,12 +384,15 @@ test('/slippi remove has an Undo that brings back their rank history and lets th
   assert.equal(stranger.calls[0][1].content, 'Only whoever ran `/slippi remove` can press this.');
   assert.equal(state.slippi['fan-uid'], undefined);
 
-  assert.equal((await press(reply, 'Undo')).calls[0][1].content, 'Put FAN (FAN#1) back on the Slippi watchlist, with the same rank history as before.');
+  assert.equal((await press(reply, 'Undo', 'runner', null, { to: false })).calls[0][1].content, 'Put FAN (FAN#1) back on the Slippi watchlist, with the same rank history as before.');
   assert.deepEqual(state.slippi['fan-uid'], entry);
   assert.deepEqual(state.slippiSkipped, []);
 
-  // added back some other way in the minute, so Undo leaves that one alone
+  state.slippi['fan-uid'] = { ...entry, discordId: 'someone-else' };
   reply = await remove();
+  await refusedWithoutTO(reply);
+  assert.equal(state.slippi['fan-uid'], undefined);
+  // added back some other way in the minute, so Undo leaves that one alone
   const readded = { ...entry, rank: 'Silver 1' };
   state.slippi['fan-uid'] = readded;
   assert.equal((await press(reply, 'Undo')).calls[0][1].content, 'FAN is already back on the Slippi watchlist.');
@@ -386,6 +411,8 @@ test('/t-o socials remove has an Undo that puts a link back where it was, once',
   assert.deepEqual(labels(reply), ['Undo']);
   assert.ok(reply.components[0].toJSON().components[0].custom_id.length <= 100);
   assert.deepEqual(state.socials.map((each) => each.name), ['Twitch', 'X']);
+  await refusedWithoutTO(reply);
+  assert.equal(state.socials.length, 2);
 
   assert.equal((await press(reply, 'Undo')).calls[0][1].content, `Put ${long} back under Site.`);
   assert.deepEqual(state.socials.map((each) => each.name), ['Twitch', 'Site', 'X']);
@@ -598,9 +625,7 @@ test('/t-o cleanup untracks players whose start.gg discord is not in the server,
   assert.equal(removed.content, 'Untracked 1 player.');
   assert.deepEqual(Object.keys(state.players).sort(), ['1', '3']);
   // revoked between removing and undoing: the undo is refused and its record kept for when they're a TO again
-  const refusedUndo = await press(removed, 'Undo', 'runner', null, { to: false });
-  assert.deepEqual(refusedUndo.calls.map(([kind]) => kind), ['update', 'followUp']);
-  assert.match(refusedUndo.calls[1][1].content, /not a TO anymore/);
+  await refusedWithoutTO(removed);
   assert.equal(state.players[2], undefined);
   assert.equal((await press(removed, 'Undo')).calls[0][1].content, 'Tracking 1 player again, with the same settings as before.');
   assert.equal(state.players[2].discordId, 'away-discord');
@@ -684,12 +709,11 @@ test('a confirm pressed twice at once in two servers runs once per server', asyn
     update: async () => { await gate; return 'updated'; },
     reply: async (result) => result,
   });
-  const untilRuns = async (n) => { for (let i = 0; i < 200 && runs < n; i++) await new Promise(setImmediate); };
   const first = pressAs('g1');
-  await untilRuns(1);
+  assert.equal(runs, 1);
   // the same press in another server is a different lock, so it runs too instead of hearing one press is enough
   const second = pressAs('g2');
-  await untilRuns(2);
+  assert.equal(runs, 2);
   release();
   assert.equal(await first, 'updated');
   assert.equal(await second, 'updated');
@@ -704,7 +728,7 @@ test('a confirm pressed twice at once in two servers runs once per server', asyn
     update: async () => { await gateSame; return 'updated'; },
     reply: async (result) => result,
   });
-  await untilRuns(1);
+  assert.equal(runs, 1);
   const two = await handleChoice({
     customId: 'confirm:server-lock-kind:target:runner', guildId: 'g1', user: { id: 'runner' },
     update: async () => 'updated',

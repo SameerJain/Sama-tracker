@@ -48,6 +48,8 @@ export default {
   'Only whoever ran `{0}` can press this.': 'Solo quien usó `{0}` puede presionar esto.',
   'You\'re not a TO anymore, so this change won\'t go through. Run the command again if you get it back.':
     'Ya no eres TO, así que este cambio no se aplicará. Ejecuta el comando de nuevo si recuperas el rol.',
+  'You\'re not a TO anymore. If you get the role back before the minute is up, press Undo again.':
+    'Ya no eres TO. Si recuperas el rol antes de que pase el minuto, vuelve a pulsar Deshacer.',
   'Already on it, one press is enough.': 'Ya estoy en eso, con presionar una vez basta.',
   // turns.js
   'You have {0} commands going already. Try again once one is done.': 'Ya tienes {0} comandos en curso. Vuelve a intentarlo cuando termine uno.',

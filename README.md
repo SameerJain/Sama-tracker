@@ -48,11 +48,15 @@ Switches save in the order you flip them. If the bot rejects a change, use **Ret
 
 ### Emergency controls
 
-**Kill the bot** stops commands and automatic posts on **every server**. Press **Confirm kill** to stop the bot or **Cancel** to keep it running. The dashboard stays available so you can press **Restart the bot**.
+**Kill the bot** stops Discord commands and automatic posts on **every server**. Press **Confirm kill** to stop the bot or **Cancel** to keep it running. While stopped, the dashboard still lets you run `/sama-status`. Its **Status: Stopped** card stays on the page. Press **Restart the bot** to resume.
 
-**Roll back version** also asks for confirmation. After a rollback, **Deploy latest** looks up the latest commit on GitHub. **Restart service** redeploys the current version as-is, for a wedged process with sound code. The section also lists the newest deployments and their statuses when Railway answers. These deployment controls require a Railway project token in `RAILWAY_TOKEN`. For private repositories, deploy through Railway or push to the connected branch. Kill and restart work without a Railway token. While killed, `/sama-status` shows a **Stopped** line when run from the dashboard.
+**Roll back version** asks for confirmation and picks the most recent eligible deployment before the running one. If the running deployment is missing from Railway's last 10, use Railway to roll back. **Deploy latest** brings you back to the latest GitHub commit after a rollback. **Restart service** redeploys the current version and leaves the kill switch alone.
 
-The dashboard uses Discord's command handlers, autocomplete, confirmations and Undo. A command's reply shows right under the button you pressed, with any **Are you sure** or **Undo** button in it, and goes away when you open another page or run something else. Running a command here runs it on Discord: its public answer posts in the server's bot channel, with a copy on the page, and a private answer stays on the page the way it would only show the runner in Discord. With no bot channel picked, answers stay on the page, except posts like `/registration-warn` and the fun commands, which say to pick one first. For `/samai image:`, use a link to a picture already in Discord.
+Deployment controls and recent deployment statuses require a Railway project token in `RAILWAY_TOKEN`. For private repositories, deploy through Railway or push to the connected branch. **Kill the bot** and **Restart the bot** work without a token.
+
+The dashboard uses Discord's command handlers and autocomplete. Replies and any confirmation or **Undo** buttons appear under the button you pressed. They disappear when you open another page or run another command.
+
+Public replies also go to the server's bot channel. Stat lookups use the separate stats channel if you set one with `/t-o channels`. Private replies stay on the page. Without a bot channel, replies stay on the page and commands that need to post, such as `/registration-warn` and the fun commands, ask you to pick one first. For `/samai image:`, use a link to a picture already in Discord.
 
 Under **Force a post**, each automatic post has its own **Force last** button, on the web view only. It sends the last post of that kind again right away in the channel it normally goes to: the latest set result, stream alert, match call or next opponent dropped from the saved lists, the last Tournament starting, placements, saved-list standings or top 8, the next registration reminder without using up its schedule, the missing Discord events, the last Slippi peak rank, the most recent week's recap or standings, the tournaments coming up before the next scheduled Upcoming post, the latest Bills or Sabres final, or the current bot update card. No switch, schedule or sent marker holds a force back, and forcing doesn't stop the next scheduled post, except the weekly posts, which mark their week sent. When there's nothing to repost yet, the button says so and nothing goes out.
 
@@ -114,6 +118,8 @@ Player pickers start with the last 5 people you picked. Once you type, names tha
 Anyone can track and untrack themselves. The bot checks the Discord account connected on start.gg. Only TOs can do it for someone else. Players with no reported sets in 6 months come off the track list on their own.
 
 `/player-track remove`, `/notification-settings player:all`, `/t-o cleanup`, `/t-o tournament remove` and a `/t-o auto-posts` or `/t-o standings` command that turns off two or more posts ask "Are you sure?" with buttons first, unless there'd be nothing to change. Only whoever ran the command can press them.
+
+The bot checks your permissions again when you confirm a change or press **Undo**. If you lose the TO role, you can still undo your own player or Slippi removal. For changes that require a TO, you can try **Undo** again if you get the role back within the original minute.
 
 #### Saved list
 
@@ -297,7 +303,7 @@ Connect Discord on start.gg so the bot recognizes your registration and skips yo
 | `/t-o standings` | [Automatic standings](#automatic-standings) for tournaments and the week. Anyone can check the switches privately. Only TOs can change them. |
 | `/t-o schedule` | Day, time and timezone for the weekly recap and standings (`day`, `time`), Upcoming this week (`upcoming_day`, `upcoming_time`, `timezone`) and when registration reminders go out (`reg_reminders`). Replies are private and work anywhere; only TOs can change them. |
 | `/t-o channels` | Route the tournament feed (`tournaments:`), bot updates and back-online notices (`updates:`), other automatic posts (`posts:`) or stat lookups (`stats:`) to separate channels. `same:` puts one area or all of them back in the main posts channel. Any area left unset uses the main posts channel, and a deleted or locked channel falls back there. Replies are private and work anywhere; only TOs can change them. |
-| `/sama-status` | **Status: Active**, or **Down** while start.gg isn't answering. Uptime, when the latest version was deployed with its **Last commit**, the last start.gg, Slippi, Bills and Sabres checks and which team posts are off, how many players and tournaments are tracked, requests waiting on start.gg, and why a post last missed its thread. A copy run on another computer also shows that computer's name. |
+| `/sama-status` | **Active** while running, **Down** while start.gg isn't answering, or **Stopped** on the owner dashboard after a kill. Shows uptime, deployment time and **Last commit**, the last start.gg, Slippi, Bills and Sabres checks, which team posts are off, player and tournament counts, requests waiting on start.gg, and why a post last missed its thread. A copy run on another computer also shows that computer's name. |
 | `/profile` | Look up a start.gg profile. Pick a member with `user:`, enter a name, profile link or ID with `player:`, or leave both blank for yourself. |
 | `/data` | Links to both series data pages: the [Monday Night SmashBall data page](https://monday-night-smashball.vercel.app) and the [University at Buffalo Smash history and data page](https://ub-smash.vercel.app), with every tournament's attendance, winners, who came to the most nights, counting Ultimate and Melee, and characters. |
 | `/socials` | Saved streams and social links. |

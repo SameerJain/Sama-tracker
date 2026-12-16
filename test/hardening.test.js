@@ -97,8 +97,8 @@ test('a confirm pressed twice at once runs once, and a colon in the target stays
     reply: async (result) => result,
   });
   const firstPress = press('confirm:hardening-kind:a:b:c:runner');
-  // let the first press take the lock before the double lands
-  await new Promise(setImmediate);
+  // the first press takes the lock before waiting for the message update
+  assert.equal(runs, 1);
   const second = await press('confirm:hardening-kind:a:b:c:runner');
   release();
   const first = await firstPress;

@@ -318,7 +318,7 @@ async function shown(payload, into = {}) {
 }
 
 // a stand-in for a discord interaction, so the page runs the bot's own handlers with their checks and wording.
-// what they reply collects in messages instead of going to discord. master tells isTO to let the owner through
+// master tells isTO to let the owner through
 async function standIn({ entry, values = {}, customId = null, focused = null }) {
   const guild = client?.guilds.cache.get(guildIdNow()) ?? null;
   const { read, members } = entry ? await readOptions(entry, values) : { read: {}, members: {} };
@@ -327,7 +327,9 @@ async function standIn({ entry, values = {}, customId = null, focused = null }) 
   // a command run here runs on discord: its public answer goes out in the bot channel for real, the way
   // running it there would show it, with a copy on the page. a channel that can't send yet, or none picked,
   // leaves the answer on the page only, except the posts that only make sense in the channel
-  const picked = entry ? guild?.channels.cache.get(postsChannelId() ?? '') : undefined;
+  const main = postsChannelId();
+  const target = main && COMMAND_GROUPS.stats.commands.includes(entry?.name) ? state.channels?.stats ?? main : main;
+  const picked = entry && target ? guild?.channels.cache.get(target) : undefined;
   const postsIn = picked?.send ? picked : undefined;
   if (entry && POSTS.has(entry.name) && !postsIn) throw new Error('This one posts in the bot channel, and this server hasn\'t picked one yet. Pick it with /t-o auto-posts channel first.');
   const sent = new Map();
@@ -343,7 +345,7 @@ async function standIn({ entry, values = {}, customId = null, focused = null }) 
   };
   // private replies stay on the page, like they'd only show to whoever ran it
   const post = async (into, payload) => {
-    if (!postsIn || into.private) return;
+    if (!postsIn || into.private || state.emergency?.killed) return;
     const old = sent.get(into);
     sent.set(into, await (old ? old.edit(payload) : postsIn.send(payload)));
     into.posted = postsIn.name;
@@ -528,8 +530,9 @@ export async function masterAction(guildId, action, params = {}) {
       return { error: 'Refresh the dashboard and confirm this action.' };
     }
     if (action === 'emergency') return emergencyAction(params.op).catch((err) => ({ error: err.message }));
-    // a killed bot runs nothing from here either, except the way back in the emergency section
-    if (state.emergency?.killed) return { error: 'The bot is stopped. Restart it or deploy latest from the Emergency section.' };
+    if (state.emergency?.killed && !(action === 'command' && params.name === 'sama-status')) {
+      return { error: 'The bot is stopped. Restart it or deploy latest from the Emergency section.' };
+    }
     if (action === 'apply-preset') return applyPreset(current, params.preset);
     if (action === 'preview-tracking') return previewTracking(current, params);
     if (action === 'track-players') return trackPlayers(current, params.token);

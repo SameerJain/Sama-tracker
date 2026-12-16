@@ -166,6 +166,7 @@ function takeOff(interaction, entry) {
 
 confirmable('slippi_remove', {
   command: '/slippi remove',
+  authorize: (press, _uid, entry) => ownsEntry(press, entry) || isTO(press),
   undo: (entry) => {
     if (state.slippi[entry.uid]) return t`${escapeMarkdown(entry.name)} is already back on the Slippi watchlist.`;
     state.slippi[entry.uid] = entry;

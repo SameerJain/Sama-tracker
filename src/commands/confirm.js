@@ -11,8 +11,8 @@ const UNDO_SECONDS = 60;
 //   command: the command, for telling anyone else who presses it, and for its /t-o feature-select group
 //   run(target, press): makes the change, returning { content } and undo, what was removed, when it can be put back.
 //     press is the button interaction, for anything that needs its server
-//   authorize(press): when it returns false the confirm is turned down instead of run. TO-only kinds
-//     recheck here, since the role can be taken away between the question and the press
+//   authorize(press, target, record): recheck permission at the press. Undo has the removed record
+//     because it no longer appears in the list
 //   cancel(target): the reply when they press Cancel
 //   undo(record, discordId): puts record back, returning the reply
 //   tooLate(): the reply when Undo is pressed after the minute
@@ -82,7 +82,7 @@ async function handleChoice(interaction) {
   if (choice === 'confirm') {
     const off = turnedOff(interaction, spec.command.slice(1));
     if (off) return replyEphemeral(interaction, off);
-    if (spec.authorize && !spec.authorize(interaction)) return replyEphemeral(interaction, t('You\'re not a TO anymore, so this change won\'t go through. Run the command again if you get it back.'));
+    if (spec.authorize && !spec.authorize(interaction, target)) return replyEphemeral(interaction, t('You\'re not a TO anymore, so this change won\'t go through. Run the command again if you get it back.'));
     const key = scopedKey(interaction, interaction.customId);
     if (confirming.has(key)) return replyEphemeral(interaction, t('Already on it, one press is enough.'));
     confirming.add(key);
@@ -103,11 +103,8 @@ async function handleChoice(interaction) {
     await interaction.update({ components: [] });
     return interaction.followUp({ content: spec.tooLate(), flags: MessageFlags.Ephemeral, allowedMentions: { parse: [] } });
   }
-  // undoing is putting a change back, so a TO-only kind checks authority here too. a refused undo keeps
-  // its record until the minute is up, in case the role comes back
-  if (spec.authorize && !spec.authorize(interaction)) {
-    await interaction.update({ components: [] });
-    return interaction.followUp({ content: t('You\'re not a TO anymore, so this change won\'t go through. Run the command again if you get it back.'), flags: MessageFlags.Ephemeral, allowedMentions: { parse: [] } });
+  if (spec.authorize && !spec.authorize(interaction, target, kept.record)) {
+    return replyEphemeral(interaction, t('You\'re not a TO anymore. If you get the role back before the minute is up, press Undo again.'));
   }
   removed.delete(key);
   return interaction.update({ content: spec.undo(kept.record, discordId), components: [], allowedMentions: { parse: [] } });

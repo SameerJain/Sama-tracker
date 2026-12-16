@@ -16,6 +16,7 @@ async function graphql(query, variables, env = process.env) {
   const { token } = config(env);
   const res = await fetch(ENDPOINT, {
     method: 'POST',
+    redirect: 'error',
     headers: { 'content-type': 'application/json', 'project-access-token': token },
     body: JSON.stringify({ query, variables }),
     signal: AbortSignal.timeout(30_000),
@@ -33,9 +34,12 @@ export async function rollbackDeployment(env = process.env) {
     deployments(input: $input, first: $first) { edges { node { id status createdAt canRollback } } }
   }`, { input: { projectId, serviceId, environmentId }, first: 10 }, env);
   const deployments = (data?.deployments?.edges ?? []).map(({ node }) => node);
-  const target = deployments.find((each) => each.id !== env.RAILWAY_DEPLOYMENT_ID && each.canRollback);
+  const current = deployments.findIndex((each) => each.id === env.RAILWAY_DEPLOYMENT_ID);
+  if (current === -1) throw new Error('Railway did not list the current deployment. Roll back from Railway instead.');
+  const target = deployments.slice(current + 1).find((each) => each.canRollback);
   if (!target) throw new Error('No previous deployment to roll back to.');
-  await graphql('mutation deploymentRollback($id: String!) { deploymentRollback(id: $id) { id } }', { id: target.id }, env);
+  const result = await graphql('mutation deploymentRollback($id: String!) { deploymentRollback(id: $id) { id } }', { id: target.id }, env);
+  if (!result?.deploymentRollback?.id) throw new Error('Railway did not confirm the rollback.');
   return target.id;
 }
 
@@ -58,7 +62,8 @@ async function latestCommitSha(env = process.env) {
 // the escape hatch when the process itself is wedged but the code is fine
 export async function restartService(env = process.env) {
   const { serviceId, environmentId } = config(env);
-  await graphql('mutation serviceInstanceRedeploy($serviceId: String!, $environmentId: String!) { serviceInstanceRedeploy(serviceId: $serviceId, environmentId: $environmentId) }', { serviceId, environmentId }, env);
+  const result = await graphql('mutation serviceInstanceRedeploy($serviceId: String!, $environmentId: String!) { serviceInstanceRedeploy(serviceId: $serviceId, environmentId: $environmentId) }', { serviceId, environmentId }, env);
+  if (!result?.serviceInstanceRedeploy) throw new Error('Railway did not confirm the restart.');
   return true;
 }
 
@@ -80,6 +85,7 @@ export async function deployLatest(env = process.env) {
   const { serviceId, environmentId } = config(env);
   const commitSha = await latestCommitSha(env);
   const data = await graphql('mutation serviceInstanceDeployV2($serviceId: String!, $environmentId: String!, $commitSha: String) { serviceInstanceDeployV2(serviceId: $serviceId, environmentId: $environmentId, commitSha: $commitSha) }', { serviceId, environmentId, commitSha }, env);
-  const deployed = data?.serviceInstanceDeployV2;
-  return typeof deployed === 'string' ? deployed : deployed?.id ?? null;
+  const id = data?.serviceInstanceDeployV2;
+  if (typeof id !== 'string' || !id) throw new Error('Railway did not confirm the deployment.');
+  return id;
 }

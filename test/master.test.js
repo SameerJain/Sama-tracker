@@ -513,7 +513,7 @@ test('the page loads the server, lists what it tracks and runs commands from its
   assert.match($('view').innerHTML, /@TO/);
   assert.match($('view').innerHTML, /<h2>Buffalo Smash<\/h2>/);
   // the sidebar lists every command by area, and says answers post on discord
-  assert.match($('nav').innerHTML, /All \d+ commands and subcommands\. Running one posts its public answer in #bot/);
+  assert.match($('nav').innerHTML, /All \d+ commands and subcommands\. Public replies go to #bot on Discord/);
   assert.match($('nav').innerHTML, /\/registration-warn<\/button>/);
   assert.match($('nav').innerHTML, /\/stats<\/button>/);
 
@@ -534,7 +534,7 @@ test('the page loads the server, lists what it tracks and runs commands from its
   assert.match($('opts').innerHTML, /list="people"/);
   // every command's page says its public answer goes to discord, with a copy here
   $('nav').querySelector('[data-open="registration-warn"]').click();
-  assert.match($('view').innerHTML, /Runs on Discord: its public answer posts in #bot/);
+  assert.match($('view').innerHTML, /Public replies go to #bot on Discord/);
 
   // typing in an autocomplete box asks the bot
   $('nav').querySelector('[data-open="player-track remove"]').click();
@@ -657,6 +657,25 @@ test('TOs are added, removed and re-roled from the overview, with every group of
   assert.ok(!state.toRole.members.includes(MEMBER), 'and forgot them');
 });
 
+test('while stopped only the dashboard can run /sama-status and it stays on the page', async (t) => {
+  const before = state.emergency;
+  const channel = guild.channels.cache.get(TEXT);
+  const sent = [];
+  channel.send = async (payload) => sent.push(payload);
+  t.after(() => { state.emergency = before; delete channel.send; });
+  state.emergency = { killed: true, awaiting: null };
+  const status = await command('sama-status', {});
+  assert.equal(status.error, undefined);
+  assert.equal(status.messages[0].embeds[0].title, 'Status: Stopped');
+  assert.match(text(status), /Stopped:.*killed the bot/);
+  assert.match((await master.masterAction(guild.id, 'force', { type: 'updates', name: 'sama-status' })).error, /stopped/);
+  assert.deepEqual(sent, []);
+  const { $ } = page();
+  await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
+  $('nav').querySelector('[data-open="sama-status"]').click();
+  assert.match($('view').innerHTML, /only on this page/);
+});
+
 test('the emergency section kills, rolls back with a confirm, then deploys latest', async (t) => {
   const KEYS = ['RAILWAY_TOKEN', 'RAILWAY_SERVICE_ID', 'RAILWAY_ENVIRONMENT_ID', 'RAILWAY_PROJECT_ID', 'RAILWAY_DEPLOYMENT_ID', 'RAILWAY_GIT_REPO_OWNER', 'RAILWAY_GIT_REPO_NAME'];
   const savedEnv = Object.fromEntries(KEYS.map((key) => [key, process.env[key]]));
@@ -697,6 +716,7 @@ test('the emergency section kills, rolls back with a confirm, then deploys lates
   const press = (op) => $('view').querySelector(`[data-emergency="${op}"]`).click();
 
   assert.match((await master.masterAction(guild.id, 'emergency', { op: 'kill' })).error, /confirm/);
+  assert.match((await master.masterAction(guild.id, 'emergency', { op: 'rollback', confirmed: 'true' })).error, /confirm/);
   press('kill-open');
   assert.match($('view').innerHTML, /Kill the bot on every server/);
   press('cancel');
@@ -1293,6 +1313,34 @@ test('a command run here posts its public answer in the bot channel, with a copy
   } finally {
     delete channel.send;
   }
+});
+
+test('a dashboard stat lookup uses the configured stats channel and keeps private results off Discord', async (t) => {
+  const main = guild.channels.cache.get(TEXT);
+  const stats = channel('106', 'reports', 0);
+  const before = { channels: state.channels, messages: state.messages };
+  const posted = [];
+  main.send = async () => posted.push('main');
+  stats.send = async () => posted.push('reports');
+  guild.channels.cache.set(stats.id, stats);
+  state.channels = { stats: stats.id };
+  state.messages = { ...state.messages, statReplies: 'both' };
+  t.after(() => {
+    Object.assign(state, before);
+    guild.channels.cache.delete(stats.id);
+    delete main.send;
+  });
+  const out = await command('profile', { player: '1' });
+  assert.match(text(out), /Crew/);
+  assert.equal(out.messages[0].posted, 'reports');
+  const hidden = await command('profile', { player: '1', private: true });
+  assert.match(text(hidden), /Crew/);
+  assert.ok(hidden.messages[0].private);
+  assert.deepEqual(posted, ['reports']);
+  const { $ } = page();
+  await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
+  $('nav').querySelector('[data-open="profile"]').click();
+  assert.match($('view').innerHTML, /#reports/);
 });
 
 test('a go-bills or go-sabres run here posts its picture in the bot channel, at its real type on the page', async (t) => {

@@ -350,43 +350,6 @@ test('matchmaking expiry runs for a server with no post channel', async () => {
   assert.deepEqual(forGuild('g-expiry').matchmakingExpiry, {});
 });
 
-test('matchmaking expiry in a single-server build runs even with no post channel', async () => {
-  const now = Math.floor(Date.now() / 1000);
-  const held = new Set(['melee-role']);
-  const member = {
-    roles: {
-      cache: { has: (id) => held.has(id) },
-      remove: async (role) => held.delete(role.id),
-      add: async (role) => held.add(role.id),
-    },
-  };
-  const guild = {
-    id: 'single-guild',
-    roles: { cache: new Collection([['melee-role', { id: 'melee-role', name: 'Melee Matchmaking' }]]) },
-    members: { fetch: async ({ user: ids }) => new Map(ids.filter((id) => id === 'me-discord').map((id) => [id, member])) },
-  };
-  const saved = { multi: process.env.MULTI_GUILD, guildId: process.env.GUILD_ID, channel: process.env.CHANNEL_ID, channelId: state.channelId };
-  process.env.MULTI_GUILD = 'false';
-  process.env.GUILD_ID = 'single-guild';
-  delete process.env.CHANNEL_ID;
-  try {
-    state.channelId = null;
-    state.matchmaking = { melee: 'melee-role' };
-    state.matchmakingExpiry = { 'me-discord:melee': now - 10 };
-    tracker.setBotClient({ guilds: { cache: new Map([['single-guild', guild]]) }, channels: { fetch: async () => null } });
-    await tracker.checkMatchmaking();
-    assert.equal(held.has('melee-role'), false);
-    assert.deepEqual(state.matchmakingExpiry, {});
-  } finally {
-    if (saved.multi === undefined) delete process.env.MULTI_GUILD; else process.env.MULTI_GUILD = saved.multi;
-    if (saved.guildId === undefined) delete process.env.GUILD_ID; else process.env.GUILD_ID = saved.guildId;
-    if (saved.channel !== undefined) process.env.CHANNEL_ID = saved.channel;
-    state.channelId = saved.channelId;
-    state.matchmaking = {};
-    state.matchmakingExpiry = {};
-  }
-});
-
 test('only the migrated server claims saved reg reminders in a multi-server build', async () => {
   process.env.GUILD_ID = 'home';
   try {

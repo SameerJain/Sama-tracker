@@ -168,8 +168,8 @@ export function status(info) {
   if (info.queued) lines.push(t`**Waiting on start.gg:** ${count(info.queued, 'request')}`);
   if (info.startggDownSince) lines.push(t`**start.gg:** not answering since <t:${info.startggDownSince}:R>. Commands that need it say so right away until it's back`);
 
-  // down while start.gg isn't answering, the same as the bot's presence
-  return baseEmbed(colors.system).setTitle(info.startggDownSince ? t('Status: Down') : t('Status: Active')).setThumbnail(info.avatar).setDescription(lines.join('\n'));
+  const title = info.killed ? t('Status: Stopped') : info.startggDownSince ? t('Status: Down') : t('Status: Active');
+  return baseEmbed(colors.system).setTitle(title).setThumbnail(info.avatar).setDescription(lines.join('\n'));
 }
 
 // how long the bot was off, in words

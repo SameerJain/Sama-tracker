@@ -35,7 +35,7 @@ beforeEach(() => {
   ];
   globalThis.fetch = async (url, options = {}) => {
     const body = options.body ? JSON.parse(options.body) : null;
-    calls.push({ url: String(url), body });
+    calls.push({ url: String(url), body, redirect: options.redirect, headers: options.headers });
     const ok = (data) => ({ ok: true, status: 200, json: async () => ({ data }) });
     if (String(url).includes('api.github.com')) {
       if (mode === 'github-missing') return { ok: false, status: 404, json: async () => ({}) };
@@ -46,6 +46,7 @@ beforeEach(() => {
     if (mode === 'graphql-error') return { ok: true, status: 200, json: async () => ({ errors: [{ message: 'bad token' }] }) };
     if (mode === 'status') return { ok: false, status: 500, json: async () => ({}) };
     if (mode === 'network') throw new Error('socket hang up');
+    if (mode === 'refused' && body.query.startsWith('mutation')) return ok({ serviceInstanceDeployV2: null, serviceInstanceRedeploy: false, deploymentRollback: null });
     if (body.query.includes('deploymentRollback')) return ok({ deploymentRollback: { id: body.variables.id } });
     if (body.query.includes('serviceInstanceRedeploy')) return ok({ serviceInstanceRedeploy: true });
     if (body.query.includes('serviceInstanceDeployV2')) return ok({ serviceInstanceDeployV2: 'dep-new' });
@@ -57,9 +58,23 @@ after(() => { globalThis.fetch = originalFetch; });
 const sent = (needle) => calls.find((each) => each.body?.query?.includes(needle));
 
 test('rollback picks the newest deployment before this one that can roll back', async () => {
+  deployments.unshift({ id: 'dep-newer', canRollback: true, createdAt: '2026-12-16T00:00:00Z' });
   assert.equal(await rollbackDeployment(), 'dep-prev');
   assert.deepEqual(sent('deploymentRollback').body.variables, { id: 'dep-prev' });
   assert.deepEqual(sent('deployments').body.variables, { input: { projectId: 'project-1', serviceId: 'service-1', environmentId: 'env-1' }, first: 10 });
+});
+
+test('rollback makes no change if the running deployment is missing from the list', async () => {
+  deployments.shift();
+  await assert.rejects(rollbackDeployment(), /current deployment/);
+  assert.ok(!sent('deploymentRollback'));
+});
+
+test('a refused Railway operation never counts as a successful deployment', async () => {
+  mode = 'refused';
+  for (const action of [rollbackDeployment, deployLatest, restartService]) {
+    await assert.rejects(action(), /Railway/);
+  }
 });
 
 test('rollback with nowhere to go says so', async () => {
@@ -79,6 +94,11 @@ test('deploy latest sends the branch head commit from github', async () => {
   process.env.RAILWAY_GIT_REPO_OWNER = 'SameerJain';
   process.env.RAILWAY_GIT_REPO_NAME = 'Sama-tracker';
   assert.equal(await deployLatest(), 'dep-new');
+  const deploy = sent('serviceInstanceDeployV2');
+  assert.equal(deploy.url, 'https://backboard.railway.com/graphql/v2');
+  assert.equal(deploy.headers['project-access-token'], 'project-token');
+  assert.equal(deploy.redirect, 'error');
+  assert.ok(calls.filter((call) => call.url.startsWith('https://api.github.com/')).every((call) => !call.headers['project-access-token']));
   assert.deepEqual(sent('serviceInstanceDeployV2').body.variables, { serviceId: 'service-1', environmentId: 'env-1', commitSha: 'abc123' });
 });
 

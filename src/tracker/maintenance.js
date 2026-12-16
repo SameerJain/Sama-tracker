@@ -281,10 +281,10 @@ function startChecks() {
 // each server's channel from /t-o auto-posts channel:
 export function startTracking(client, singleChannel = null) {
   stopping = false;
+  botClient = client;
   const now = secondsNow();
   const checked = [];
   if (isMultiGuild()) {
-    botClient = client;
     // old single-server installs keep their track list: the root becomes that server's entry
     if (process.env.GUILD_ID) migrateLegacyToGuild(process.env.GUILD_ID, process.env.CHANNEL_ID);
     for (const guild of client?.guilds.cache.values() ?? []) forGuild(guild.id);
