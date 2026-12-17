@@ -82,8 +82,8 @@ follows Slippi ranked. Plain JS ESM, Node 22.9+, no build/TS/linter. Deps:
 
 ## Definition of done (user-visible change)
 
-1. Code in `src/`. 2. User text: `definitions.js` + `help()` in
-`embeds/system.js` + reply strings. 3. README rows + any quoted numbers.
+1. Code in `src/`. 2. User text: `definitions.js`, which
+`/help` reads too, + reply strings. 3. README rows + any quoted numbers.
 4. Tests covering every added line. 5. `npm test` green and
 `definitions.js` within Discord limits (names ≤32, descriptions ≤100,
 25 options/level, required before optional — `test/definitions.test.js`

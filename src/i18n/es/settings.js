@@ -70,6 +70,7 @@ export default {
   'Bills finals':
     'Finales de los Bills',
   'Bot updates': 'Actualizaciones del bot',
+  'Archive refresh updates': 'Actualizaciones del archivo',
   // THREAD_MODES, same as the /t-o auto-posts choices
   'Off, post in the channel': 'Apagado, se publica en el canal',
   'One thread per tournament': 'Un hilo por torneo',
@@ -224,8 +225,8 @@ export default {
   '-# Every tracked tournament follows these. `auto_track` and `auto_track_players` track tournaments on their own, never ones with 128+ entrants.': '-# Todos los torneos seguidos siguen estos ajustes. `auto_track` y `auto_track_players` siguen torneos solos, nunca los de 128 o más inscritos.',
   'Weekly recap': 'Resumen semanal',
   'Every finished set at a tracked tournament, and tracked players\' sets anywhere': 'Cada set terminado en un torneo seguido, y los sets de jugadores seguidos en cualquier torneo',
-  'A set going on stream, pinging its players who turned on /notification-settings streams': 'Un set que sale en stream, con ping a sus jugadores que activaron /notification-settings streams',
-  'A set called to a station, pinging its players who turned on /notification-settings calls': 'Un set llamado a una estación, con ping a sus jugadores que activaron /notification-settings calls',
+  'A set going on stream, pinging its players who turned on stream pings': 'Un set que sale en stream, con ping a sus jugadores que activaron ese aviso',
+  'A set called to a station, pinging its players who turned on call pings': 'Un set llamado a una estación, con ping a sus jugadores que activaron ese aviso',
   'Who each player faces next, once both are known': 'Contra quién juega cada jugador después, cuando se sabe',
   'An hour before a tournament starts, who\'s playing in it': 'Una hora antes de que empiece un torneo, quién juega',
   'How tracked players placed at the end of a tournament': 'Cómo quedaron los jugadores seguidos al final del torneo',
@@ -238,4 +239,5 @@ export default {
   'The Sabres final score after each game': 'El marcador final de los Sabres después de cada partido',
   'The Bills final score after each game': 'El marcador final de los Bills después de cada partido',
   'A post when a new version of the bot goes live': 'Un post cuando sale una nueva versión del bot',
+  'A bot update when only the Buffalo tournament data refreshed': 'Un aviso del bot cuando solo cambian los datos de torneos de Buffalo',
 };

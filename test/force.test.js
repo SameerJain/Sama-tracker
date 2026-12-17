@@ -194,7 +194,7 @@ test('force with nothing saved says so for every kind, and an unknown kind never
   reset();
   state.players = {};
   espnFinals = false;
-  for (const type of ['sets', 'streams', 'calls', 'next', 'starting', 'placements', 'saved_results', 'top8', 'registration', 'events', 'slippi', 'recap', 'weekly_results', 'saved_weekly', 'upcoming', 'bills', 'sabres', 'updates']) {
+  for (const type of ['sets', 'streams', 'calls', 'next', 'starting', 'placements', 'saved_results', 'top8', 'registration', 'events', 'slippi', 'recap', 'weekly_results', 'saved_weekly', 'upcoming', 'bills', 'sabres', 'updates', 'archive_updates']) {
     assert.match((await force(type)).error, /Nothing to repost/, type);
   }
   assert.equal(sent.length, 0);
@@ -382,6 +382,6 @@ test('force bills and sabres repost the latest final, marks it sent, and survive
 test('force updates reposts the deploy card', async () => {
   reset();
   state.deploy = { id: 'dep1', at: nowSec, message: 'A change' };
-  assert.equal((await force('updates')).sent, 1);
-  assert.ok(sent[0].embeds.length);
+  for (const type of ['updates', 'archive_updates']) assert.equal((await force(type)).sent, 1);
+  assert.ok(sent.every((post) => post.embeds.length));
 });

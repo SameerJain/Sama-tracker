@@ -8,7 +8,7 @@ import { serverAccounts } from '../accounts.js';
 import { tournamentSlug } from '../commands/registration.js';
 import * as startgg from '../startgg.js';
 import { areaChannel, checkDmReminders, checkRegReminders, checkTournaments, newTracked } from '../tracker.js';
-import { COMMAND_GROUPS, commands, notificationOption } from '../commands/definitions.js';
+import { COMMAND_GROUPS, commandList, commands, notificationOption } from '../commands/definitions.js';
 import { applySettings, refreshCommands } from '../commands/settings.js';
 import { handleAutocomplete, handleButton, handleCommand } from '../commands/index.js';
 import { inTurn } from '../commands/turns.js';
@@ -19,6 +19,8 @@ import { forcePost } from './force.js';
 // the logged in discord client, for server names, channels, roles and members. index.js hands it over once live
 let client = null;
 export const setMasterClient = (value) => { client = value; };
+// the bot's own discord picture, for the sign-in page. nothing until it's logged in
+export const botAvatar = () => client?.user?.displayAvatarURL({ extension: 'png', size: 256 }) ?? null;
 
 const FUN = Object.values(funCommands).map((fun) => fun.name);
 // these only make sense as a post in the channel: a ping for someone, or a fun post taken off its made-ahead queue.
@@ -55,7 +57,7 @@ const FEATURES = [
   { label: 'Upcoming this week', posts: ['upcoming'] },
   { label: 'Bills', group: 'bills', posts: ['bills'] },
   { label: 'Sabres', group: 'sabres', posts: ['sabres'] },
-  { label: 'Bot status and updates', group: 'status', posts: ['updates'] },
+  { label: 'Bot status and updates', group: 'status', posts: ['updates', 'archive_updates'] },
 ];
 
 // Presets change the tournament feed and its commands, leaving personal choices and other features alone.
@@ -87,35 +89,7 @@ async function applyPreset(id, key) {
   return { registered: await refreshCommands(guild) };
 }
 
-// how the page groups the commands, by how their names start. a new command left out of here shows under Other,
-// which the test fails on
-const AREAS = [
-  ['Setup', ['t-o auto-posts', 't-o standings', 't-o schedule', 't-o channels', 't-o feature-select', 't-o role', 't-o cleanup', 'sama-status', 'help', 'data', 'socials', 't-o socials']],
-  ['Players', ['player-track', 't-o saved-list', 'notification-settings']],
-  ['Tournaments', ['t-o tournament', 'tracked-upcoming', 'bracket-path', 'stream_link', 'who-registered', 'registration-warn']],
-  ['Stats', ['profile', 'stats', 'recent', 'run', 'progress', 'h2h', 'predict', 'scout', 'doubles', 'characters']],
-  ['Slippi', ['slippi']],
-  ['Matchmaking', ['matchmaking']],
-  ['Smash helper', ['ask-me']],
-  ['Fun', ['samai', 'view_pfp', ...FUN]],
-];
-const areaOf = (name) => AREAS.find(([, starts]) => starts.some((start) => name === start || name.startsWith(`${start} `)))?.[0] ?? 'Other';
-
-// every slash command and subcommand as one entry, named "t-o tournament add" like commandName in commands/index.js,
-// in the page's groups. the Apps menu ones are /h2h and /scout on a member, which the page has as they are
-function runnable() {
-  const flat = [];
-  const walk = (path, item) => {
-    const subs = (item.options ?? []).filter((option) => option.type === Option.Subcommand || option.type === Option.SubcommandGroup);
-    if (subs.length) for (const sub of subs) walk([...path, sub.name], sub);
-    else flat.push({ name: path.join(' '), path, description: item.description, options: item.options ?? [] });
-  };
-  for (const command of commands.filter((each) => !each.type)) walk([command.name], command);
-  const order = [...AREAS.map(([area]) => area), 'Other'];
-  return flat.map((entry) => ({ ...entry, area: areaOf(entry.name) }))
-    .sort((a, b) => order.indexOf(a.area) - order.indexOf(b.area));
-}
-const COMMANDS = runnable();
+const COMMANDS = commandList();
 // what the page says it covers: every slash command, and the Apps menu ones it has as /h2h and /scout
 const COVERS = { slash: commands.filter((each) => !each.type).length, menus: commands.filter((each) => each.type).map((each) => each.name) };
 
@@ -564,6 +538,7 @@ export async function masterAction(guildId, action, params = {}) {
 
 // the post kinds that go out in the tournament feed channel, against the other automatic posts channel
 const TOURNAMENT_POSTS = new Set(['sets', 'streams', 'calls', 'next', 'starting', 'placements', 'top8', 'saved_results']);
+const UPDATE_POSTS = new Set(['updates', 'archive_updates']);
 
 // a Force button: the last automatic post of a kind, sent again now. web view only, like the page itself
 async function forceAction(type) {
@@ -574,7 +549,7 @@ async function forceAction(type) {
   if (type !== 'events') {
     const main = guild.channels.cache.get(postsChannelId() ?? '');
     if (!main?.send) return { error: 'This server hasn\'t picked a bot channel yet. Pick one under Channels first.' };
-    channel = await areaChannel(type === 'updates' ? 'updates' : TOURNAMENT_POSTS.has(type) ? 'tournaments' : 'posts', main);
+    channel = await areaChannel(UPDATE_POSTS.has(type) ? 'updates' : TOURNAMENT_POSTS.has(type) ? 'tournaments' : 'posts', main);
   }
   try {
     return { ok: true, type, sent: await forcePost(type, guild, channel) };

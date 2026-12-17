@@ -1,6 +1,6 @@
 import { escapeMarkdown, embedLength } from 'discord.js';
 import { RANKS, LOGO, rankOf, rankImage, profileUrl } from '../slippi.js';
-import { FOOTER, baseEmbed, colors, withLines, winLoss, ordinal, count, percent, playerLink, bold, t, listOf } from './shared.js';
+import { FOOTER, baseEmbed, colors, withLines, winLoss, ordinal, count, percent, playerLink, bold, t } from './shared.js';
 
 const SLIPPI_FOOTER = `${FOOTER} · Slippi`;
 // the leaderboard stops here, the rest just get counted

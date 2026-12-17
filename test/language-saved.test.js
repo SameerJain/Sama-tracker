@@ -36,10 +36,10 @@ test('the language a TO picks is saved, so the next deploy starts in it and regi
   state.messages = { ...state.messages, sets: false, language: 'es' };
   const after = startAgain();
   assert.equal(after.language, 'es');
-  assert.match(after.help, /^Lista corta/);
+  assert.match(after.help, /^Qué hace cada comando/);
 
   state.messages = { ...state.messages, language: 'en' };
   const back = startAgain();
   assert.equal(back.language, 'en');
-  assert.match(back.help, /^Short command list/);
+  assert.match(back.help, /^What each command does/);
 });

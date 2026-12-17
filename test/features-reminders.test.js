@@ -11,6 +11,8 @@ process.env.STATE_DIR = directory;
 delete process.env.ANTHROPIC_API_KEY;
 const { state, flushSave } = await import('../src/store.js');
 const { commands, handleCommand } = await import('../src/commands/index.js');
+const { commandList } = await import('../src/commands/definitions.js');
+const { help } = await import('../src/commands/help.js');
 const embeds = await import('../src/embeds/index.js');
 const tracker = await import('../src/tracker.js');
 const startgg = await import('../src/startgg.js');
@@ -73,41 +75,43 @@ test('/sama-status shows when the latest version was deployed, and a local run s
   assert.doesNotMatch(lines({}).join('\n'), /github\.com/);
 });
 
-test('/help is one short card by default, and verbose lists every command', () => {
-  const [short, ...shortRest] = embeds.help();
-  assert.equal(short.data.title, 'Sama-tracker');
-  assert.deepEqual(shortRest, []);
-  assert.ok(short.data.description.length < 4096);
-  assert.match(short.data.description, /`\/help verbose:True`/);
-  assert.match(short.data.description, /`\/player-track add`/);
-  assert.doesNotMatch(short.data.description, /Page \d+\//);
+test('/help gives every command one short line, and verbose adds the TO ones, options and automatic posts', () => {
+  const read = (full) => help(full).map((card) => card.data.description).join('\n');
+  const short = help();
+  assert.deepEqual(short.map((card) => card.data.title), ['Sama-tracker']);
+  assert.match(read(false), /-# `\/help verbose:True` adds the TO commands/);
+  assert.doesNotMatch(read(false), /\/t-o (?!auto-posts)/);
+
+  const named = commandList();
+  assert.deepEqual(named.filter(({ area }) => area === 'Other'), [], 'add a new command to AREAS in definitions.js');
+  const lines = read(true).split('\n');
+  for (const { name } of named) {
+    const [line, ...again] = lines.filter((each) => each.startsWith(`**/${name}** `));
+    assert.ok(line && !again.length, `${name} has one line`);
+    assert.ok(line.length <= 120 && !line.includes('. '), `${name} is one short sentence: ${line}`);
+  }
+  // it took 6 messages once. everything on still has to fit in 2
+  assert.equal(embeds.messages(short).length, 1);
 
   const previous = state.messages;
-  assert.doesNotMatch(embeds.help(true).map((card) => card.data.description).join('\n'), /\*\*Bills finals\.\*\*/);
+  assert.doesNotMatch(read(true), /\*\*Bills finals\*\*/);
   state.messages = { ...previous, bills: true, sabres: true, events: true, weekly_results: true, saved_results: true };
-  const cards = embeds.help(true);
+  const cards = help(true);
   state.messages = { ...previous, saved_weekly: true };
-  const saved = embeds.help(true).map((card) => card.data.description).join('\n');
+  const saved = read(true);
   state.messages = previous;
-  assert.match(saved, /\*\*Weekly standings for the saved list\.\*\*/);
+  assert.match(saved, /\*\*Weekly standings for the saved list\*\*/);
   assert.doesNotMatch(saved, /\*\*Weekly standings for tracked players|\*\*Saved list tournament standings/);
   assert.equal(cards[0].data.title, 'Sama-tracker');
-  assert.ok(cards.length > 1);
-  for (const [i, card] of cards.entries()) {
-    const page = `-# Page ${i + 1}/${cards.length}`;
-    assert.ok(card.data.description.length <= 4096);
-    assert.ok(card.data.description.startsWith(`${page}\n**`));
-    assert.ok(card.data.description.endsWith(`\n${page}`));
-  }
+  assert.ok(cards.every((card) => card.data.description.length <= 4096));
+  assert.ok(embeds.messages(cards).length <= 2);
   const text = cards.map(card => card.data.description).join('\n');
   assert.doesNotMatch(text, /\*\*Weekly standings for the saved list/);
   for (const title of ['Set results', 'Stream alerts', 'Match calls', 'Tournament starting', 'Tracked player placements', 'Saved list tournament standings', 'Top 8s', 'Registration reminders', 'Slippi ranks', 'Bills finals', 'Sabres finals', 'Weekly recap', 'Weekly standings for tracked players', 'Bot updates', 'Discord events']) {
-    assert.match(text, new RegExp(`\\*\\*${title}\\.\\*\\*`));
+    assert.match(text, new RegExp(`\\*\\*${title}\\*\\*`));
   }
-  for (const { name, type } of commands) {
-    // the Apps menu ones on a member go by their menu name, not a slash
-    assert.match(text, type === 2 ? new RegExp(`\\*\\*${name}\\*\\*`) : new RegExp(`\`/${name}[\` ]`), name);
-  }
+  // the Apps menu ones on a member go by their menu name, not a slash
+  for (const { name } of commands.filter((command) => command.type)) assert.ok(text.includes(`**${name}**`), name);
 });
 
 test('sections past discord\'s 4096 carry on in another card, cut only between sections', () => {

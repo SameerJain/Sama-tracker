@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -11,6 +11,7 @@ process.env.STATE_DIR = directory;
 delete process.env.ANTHROPIC_API_KEY;
 const { writeHeartbeat, readHeartbeat, state } = await import('../src/store.js');
 const tracker = await import('../src/tracker.js');
+const { ARCHIVE_COMMIT } = await import('../src/tracker/maintenance.js');
 const embeds = await import('../src/embeds/index.js');
 after(() => rmSync(directory, { recursive: true, force: true }));
 
@@ -84,6 +85,26 @@ test('/t-o auto-posts updates:False skips the bot update card, keeps the back on
   assert.equal(later.sent.length, 0);
   await tracker.postStartNotice({ deploy: { id: 'd12', at: now, message: 'Loud' } }, later);
   assert.equal(later.sent[0].embeds[0].data.title, 'Bot updated');
+});
+
+test('an archive refresh deploys without a bot update post until /t-o auto-posts archive_updates:True', async (t) => {
+  const previous = state.messages;
+  t.after(() => { state.messages = previous; });
+  // the switch goes by the commit message, so the two have to match
+  assert.ok(readFileSync('.github/workflows/buffalo.yml', 'utf8').includes(`git commit -m "${ARCHIVE_COMMIT}"`));
+  const refresh = (id) => ({ id, at: now, message: ARCHIVE_COMMIT });
+  const titles = async (notice) => {
+    const posts = channel();
+    await tracker.postStartNotice(notice, posts);
+    return posts.sent.map((post) => post.embeds[0].data.title);
+  };
+  assert.deepEqual(await titles({ deploy: refresh('a1') }), []);
+  assert.deepEqual(await titles({ deploy: refresh('a2'), outage: { from: now - 5 * HOUR, to: now } }), ['Back online']);
+  state.messages = { ...previous, archive_updates: true };
+  assert.deepEqual(await titles({ deploy: refresh('a2') }), [], 'one skipped while it was off stays skipped');
+  assert.deepEqual(await titles({ deploy: refresh('a3') }), ['Bot updated']);
+  state.messages = { ...previous, updates: false, archive_updates: true };
+  assert.deepEqual(await titles({ deploy: refresh('a4') }), []);
 });
 
 test('the bot\'s discord status says when start.gg is down, and changes only when that does', () => {

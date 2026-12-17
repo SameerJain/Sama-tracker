@@ -106,7 +106,8 @@ test('a press that fails puts the report back the way it was and tells only whoe
   assert.deepEqual(run.calls.map(([kind]) => kind), ['update', 'edit', 'edit', 'followUp']);
   assert.ok(run.calls[1][1].components[0].components[0].disabled);
   const [, restored] = run.calls[2];
-  assert.deepEqual([restored.content, restored.embeds, restored.components], [null, run.message.embeds, run.message.components]);
+  // the cards never changed, and sending them again would cut the uploaded picture loose from them
+  assert.deepEqual(restored, { content: null, components: run.message.components, allowedMentions: { parse: [] } });
   const [, told] = run.calls[3];
   assert.equal(told.flags, MessageFlags.Ephemeral);
   assert.equal(told.content, 'Couldn\'t find a start.gg account for that player. Run `/h2h` again.');

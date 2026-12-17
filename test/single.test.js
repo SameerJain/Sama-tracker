@@ -12,7 +12,7 @@ delete process.env.ANTHROPIC_API_KEY;
 const { isMultiGuild, state } = await import('../src/store.js');
 const { COMMAND_GROUPS, commands, groupOf } = await import('../src/commands/definitions.js');
 const { registeredCommands, anywhereCommands } = await import('../src/commands/index.js');
-const { help } = await import('../src/embeds/system.js');
+const { help } = await import('../src/commands/help.js');
 const { MESSAGE_TYPES } = await import('../src/message-settings.js');
 after(() => rmSync(directory, { recursive: true, force: true }));
 
@@ -24,7 +24,7 @@ test('single-server builds can pick one channel and read the root', async () => 
   assert.ok(commands.every((command) => command.contexts === undefined));
   assert.ok(registeredCommands().some((command) => command.name === 'go-bills'));
   assert.deepEqual(anywhereCommands().map((command) => [command.name, command.contexts]), [['go-bills', [1, 2]], ['go-sabres', [1, 2]]]);
-  assert.match(JSON.stringify(help(false)), /\/t-o auto-posts channel:/);
+  assert.match(JSON.stringify(help(false)), /\*\*\/t-o auto-posts\*\*/);
 });
 
 
@@ -54,17 +54,15 @@ test('off groups are omitted from registration and both help views until enabled
       for (const name of ['stats', 'slippi', 'matchmaking', 'view_pfp', 'data', 'socials', 'samai', 'go-bills', 'go-sabres', 'tracked-upcoming']) {
         assert.equal(names.includes(name), !off, name);
         for (const verbose of [false, true]) {
-          assert.equal(JSON.stringify(help(verbose)).includes(`\`/${name}`), !off, `${name} in help (verbose: ${verbose})`);
+          assert.equal(JSON.stringify(help(verbose)).includes(`**/${name}`), !off, `${name} in help (verbose: ${verbose})`);
         }
       }
       assert.ok(names.includes('help'));
-      assert.equal(JSON.stringify(help(true)).includes('**Set results.**'), !off);
-      // the short card's run-on lines keep whatever is on, and a section with nothing on drops out whole
-      const short = help(false)[0].data.description;
-      assert.equal(short.includes('`/slippi leaderboard` netplay ranks · `/matchmaking role game:` get game pings'), !off);
-      assert.match(short, /`\/t-o auto-posts` what posts here · `\/sama-status`/);
-      assert.doesNotMatch(short, /^-# ?$/m);
-      assert.equal(JSON.stringify(help(true)).includes('Posted here for tournaments'), !off);
+      const text = help(true).map((card) => card.data.description).join('\n');
+      assert.equal(text.includes('**Set results**'), !off);
+      // a section with nothing on drops out whole
+      for (const area of ['Slippi', 'Matchmaking', 'Fun', 'Options on stat commands']) assert.equal(text.includes(`### ${area}\n`), !off, area);
+      assert.match(text, /### Automatic posts\n[^]*\*\*Back online\*\*/);
     }
   } finally {
     state.messages = previous;

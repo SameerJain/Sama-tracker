@@ -326,8 +326,9 @@ async function withCountdown(interaction, doing, work, preview) {
     // with a preview there's something to look at, so it goes up for a shorter wait
     if (!waiting || seconds < (preview ? WAIT_PREVIEW_SECONDS : WAIT_SHOWN_SECONDS)) return;
     const content = t`**${doing}** · ${sent} of ${sent + waiting} start.gg requests done, about ${roughly(seconds)} left\n-# start.gg allows 80 requests a minute, so the first look takes a while. Asking again in the next few hours is quick`;
-    // mentions off so a gamertag in the preview can't ping while it loads
-    const payload = preview && !previewed
+    // mentions off so a gamertag in the preview can't ping while it loads. a Full report press is already on the
+    // quick answer, and new cards would leave its uploaded picture behind, which discord then shows full size
+    const payload = preview && !previewed && !swapsReport(interaction)
       ? { content, embeds: embeds.messages(preview)[0], allowedMentions: { parse: [] } }
       : { content, allowedMentions: { parse: [] } };
     previewed ||= Boolean(preview);

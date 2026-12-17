@@ -4,7 +4,6 @@
 import { createHash } from 'node:crypto';
 import { writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { API_URL } from '../../src/slippi/shared.js';
 import { ANALYTICS_PATH, TRUSTED } from './page.mjs';
 import { OUTSIDE } from './player-map.mjs';
 

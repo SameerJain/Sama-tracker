@@ -197,8 +197,8 @@ const SCHEDULE_OPTIONS = [
 
 const commands = [
   {
-    name: 'help', description: 'Short command list, verbose:True for the full one with details',
-    options: [verboseOption('Every command with the details, instead of the short list')],
+    name: 'help', description: 'What each command does. verbose:True adds the TO commands, options and automatic posts',
+    options: [verboseOption('Adds the TO commands, options and automatic posts')],
   },
   { name: 'data', description: 'The MNSB and UB Smash data pages' },
   { name: 'socials', description: 'Streams and social links saved for this server' },
@@ -279,7 +279,7 @@ const commands = [
           {
             type: Option.Subcommand,
             name: 'add',
-            description: 'Track a tournament: sets, streams, calls, next opponents, top 8s and reminders, per /t-o auto-posts',
+            description: 'Track a tournament. Posts its sets, streams, calls, next opponents and top 8s, per /t-o auto-posts',
             options: [
               { type: Option.String, name: 'tournament', description: UPCOMING_TOURNAMENT, required: true, autocomplete: true },
               switchOption('add_event', 'Also make a Discord event from it. Off unless you turn it on'),
@@ -297,7 +297,7 @@ const commands = [
             description: 'Make a Discord event without tracking it. Time, end time, cover and streams from start.gg',
             options: [{ type: Option.String, name: 'tournament', description: KNOWN_TOURNAMENT, required: true, autocomplete: true }],
           },
-          { type: Option.Subcommand, name: 'list', description: 'Every tracked tournament: when, where, what it has off and its next reminder' },
+          { type: Option.Subcommand, name: 'list', description: 'Every tracked tournament. When, where, what it has off and its next reminder' },
         ],
       },
       {
@@ -309,7 +309,7 @@ const commands = [
       {
         type: Option.Subcommand,
         name: 'auto-posts',
-        description: 'What posts on its own: each kind on or off, threads, auto-track, posts channel, language. TOs only',
+        description: 'Pick what posts on its own. Also threads, auto-track, posts channel and language. TOs only',
         options: SETTINGS_OPTIONS,
       },
       {
@@ -343,7 +343,7 @@ const commands = [
       {
         type: Option.Subcommand,
         name: 'channels',
-        description: 'Send the tournament feed, updates, other posts or stat commands to separate channels. TOs only',
+        description: 'Split the tournament feed, updates, other posts and stats across channels. TOs only',
         options: [
           {
             type: Option.Channel, name: 'tournaments', description: 'Tournament feed including live sets, threads, placements, saved list standings and top 8s',
@@ -592,12 +592,12 @@ const commands = [
       },
     ],
   },
-  { name: 'sama-status', description: 'Uptime, when the latest version was deployed, and the last start.gg and Slippi checks' },
-  { name: 'bracket-path', description: 'Bracket links for tracked tournaments, 30 min before start to 6 hours after the end' },
-  { name: 'stream_link', description: 'Stream links for tournaments that are tracked or have tracked players, live or starting soon' },
+  { name: 'sama-status', description: 'Uptime, latest version and the last start.gg and Slippi checks' },
+  { name: 'bracket-path', description: 'Bracket links for tracked tournaments. From 30 min before the start to 6 hours after the end' },
+  { name: 'stream_link', description: 'Stream links for tournaments live or starting soon. Tracked ones, or with tracked players' },
   {
     name: 'who-registered',
-    description: 'Who in this server is registered for a tournament, going by the Discord on their start.gg',
+    description: 'Who in this server is registered for a tournament. Goes by the Discord on their start.gg',
     options: [
       { type: Option.String, name: 'tournament', description: KNOWN_TOURNAMENT, required: true, autocomplete: true },
       { type: Option.Boolean, name: 'by_event', description: 'Each event with who\'s in it, instead of each person with their events' },
@@ -624,7 +624,7 @@ const commands = [
   },
   {
     name: 'ask-me',
-    description: 'Ask the Smash helper: players, upcoming events, matchups, Buffalo stats or how to use the bot',
+    description: 'Ask about players, matchups, Buffalo stats or how to use the bot',
     options: [
       { type: Option.String, name: 'prompt', description: 'What to ask, like how often did Tea attend or how do I beat Snake', required: true, max_length: 2000 },
     ],
@@ -635,4 +635,33 @@ const commands = [
   { type: ApplicationCommandType.User, name: MEMBER_SCOUT },
 ];
 
-export { commands, ANYWHERE, PICKABLE_GAMES, MEMBER_H2H, MEMBER_SCOUT, MATCHMAKING, ALL_GAMES, COMMAND_GROUPS, availableCommands, groupOf, registeredCommands };
+// how /help and the dashboard group the commands, by how their names start. a new command left out of here shows
+// under Other, which a test fails on
+const AREAS = [
+  ['Setup', ['help', 't-o auto-posts', 't-o standings', 't-o schedule', 't-o channels', 't-o feature-select', 't-o role', 't-o cleanup', 'sama-status', 'data', 'socials', 't-o socials']],
+  ['Players', ['player-track', 't-o saved-list', 'notification-settings']],
+  ['Tournaments', ['t-o tournament', 'tracked-upcoming', 'bracket-path', 'stream_link', 'who-registered', 'registration-warn']],
+  ['Stats', ['profile', 'stats', 'recent', 'run', 'progress', 'h2h', 'predict', 'scout', 'doubles', 'characters']],
+  ['Slippi', ['slippi']],
+  ['Matchmaking', ['matchmaking']],
+  ['Smash helper', ['ask-me']],
+  ['Fun', ['samai', 'view_pfp', ...Object.keys(funCommands)]],
+];
+const areaOf = (name) => AREAS.find(([, starts]) => starts.some((start) => name === start || name.startsWith(`${start} `)))?.[0] ?? 'Other';
+
+// every slash command and subcommand as one entry, named "t-o tournament add" like commandName in commands/index.js,
+// in the order of those groups. the Apps menu ones are /h2h and /scout on a member, so they're left out
+function commandList(list = commands) {
+  const flat = [];
+  const walk = (path, item) => {
+    const subs = (item.options ?? []).filter((option) => option.type === Option.Subcommand || option.type === Option.SubcommandGroup);
+    if (subs.length) for (const sub of subs) walk([...path, sub.name], sub);
+    else flat.push({ name: path.join(' '), path, description: item.description, options: item.options ?? [] });
+  };
+  for (const command of list.filter((each) => !each.type)) walk([command.name], command);
+  const order = [...AREAS.map(([area]) => area), 'Other'];
+  return flat.map((entry) => ({ ...entry, area: areaOf(entry.name) }))
+    .sort((a, b) => order.indexOf(a.area) - order.indexOf(b.area));
+}
+
+export { AREAS, commandList, commands, ANYWHERE, PICKABLE_GAMES, MEMBER_H2H, MEMBER_SCOUT, MATCHMAKING, ALL_GAMES, COMMAND_GROUPS, availableCommands, groupOf, registeredCommands };

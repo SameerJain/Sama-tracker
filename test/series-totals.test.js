@@ -3,7 +3,6 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { loadSeriesPlayers } from '../series/shared/player-data.mjs';
 import { peopleSums, totalsOf, wholeSeries } from '../series/shared/totals.mjs';
 
 const dayOf = (ts) => new Date(ts * 1000).toISOString().slice(0, 10);

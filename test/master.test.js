@@ -122,6 +122,9 @@ test('before discord is up, a command still runs, as a stand-in owner with no se
   const out = await command('help', {});
   assert.equal(out.ok, true);
   assert.match(text(out), /\/help verbose:True/);
+  const res = mockRes();
+  await master.handleMaster(mockReq({ url: '/master' }), res);
+  assert.doesNotMatch(res.body, /bot-avatar|<img src=/, 'no picture to show yet');
 });
 
 test('the snapshot names the server and offers its text channels, its roles and every command the page can run', () => {
@@ -399,6 +402,8 @@ test('the master handler serves the page and gates the api', async () => {
   assert.equal(res.code, 200);
   assert.match(res.headers['content-type'], /text\/html/);
   assert.ok(res.body.includes(`(${masterScript})(document, window)`.replaceAll('\r\n', '\n')));
+  // the sign-in page shows whatever picture the bot has on discord right now
+  assert.match(res.body, /<div id="intro" class="intro"><img src="https:\/\/cdn\.example\/avatar\.png" alt="" width="96" height="96"><h1>/);
   // replies show under what was pressed, so there's no Answers column
   assert.doesNotMatch(res.body, /Answers|id="answers"/);
   assert.match(res.headers['content-security-policy'], /img-src https: data:; connect-src 'self'/);
@@ -1249,7 +1254,7 @@ test('replies show discord\'s markdown, cards, pictures and buttons, and errors 
   answers.push({
     ok: true,
     messages: [
-      { content: `**Bold** \`code\` [start.gg](https://start.gg) <t:0:R> <#${TEXT}> <#9> <@&${TO_ROLE}> <@${MEMBER}> <@!5>\n-# small <script>` },
+      { content: `**Bold** \`code\` [start.gg](https://start.gg) <t:0:R> <#${TEXT}> <#9> <@&${TO_ROLE}> <@${MEMBER}> <@!5>\n### Head\n-# small <script>` },
       {
         embeds: [
           { title: 'Card', url: 'https://start.gg/t', color: 0xff0000, author: { name: 'Author' }, description: 'Desc', fields: [{ name: 'F', value: 'V' }], thumbnail: { url: 'attachment://a.png' }, image: { url: 'https://img/b.png' }, footer: { text: 'Foot' } },
@@ -1265,7 +1270,7 @@ test('replies show discord\'s markdown, cards, pictures and buttons, and errors 
   const out = $('out').innerHTML;
   assert.match(out, /<b>Bold<\/b> <code>code<\/code> <a href="https:\/\/start.gg" target="_blank" rel="noopener noreferrer">start.gg<\/a>/);
   assert.match(out, /#bot #9 @TO @Crew @5/);
-  assert.match(out, /<small class="tiny">small &lt;script&gt;<\/small>/);
+  assert.match(out, /<b>Head<\/b>\n<small class="tiny">small &lt;script&gt;<\/small>/);
   assert.match(out, /border-color:#ff0000/);
   assert.match(out, /<img class="thumb" src="data:image\/png;base64,AA=="/);
   assert.match(out, /<img class="big" src="https:\/\/img\/b.png"/);

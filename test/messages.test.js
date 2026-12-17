@@ -37,7 +37,7 @@ test('server settings live on /t-o auto-posts and weekly schedules on /t-o sched
   const sched = to.options.find(o => o.name === 'schedule');
   assert.ok(command.options.length <= 25, `auto-posts has ${command.options.length} options`);
   assert.deepEqual(command.options.filter(o => o.type === 5).map(o => o.name),
-    ['sets', 'streams', 'calls', 'next', 'starting', 'placements', 'top8', 'registration', 'events', 'slippi', 'recap', 'upcoming', 'bills', 'sabres', 'updates', 'set_colors']);
+    ['sets', 'streams', 'calls', 'next', 'starting', 'placements', 'top8', 'registration', 'events', 'slippi', 'recap', 'upcoming', 'bills', 'sabres', 'updates', 'archive_updates', 'set_colors']);
   assert.ok(['language', 'channel'].every(name => command.options.some(o => o.name === name)));
   assert.deepEqual(sched.options.map(o => o.name), ['day', 'time', 'upcoming_day', 'upcoming_time', 'timezone', 'reg_reminders']);
   assert.equal(sched.options.find(o => o.name === 'timezone').autocomplete, true);

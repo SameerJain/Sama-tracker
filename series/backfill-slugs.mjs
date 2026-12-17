@@ -1,7 +1,7 @@
 // usage: node --env-file=.env series/backfill-slugs.mjs [--plan]
 import { readFileSync, readdirSync, writeFileSync, renameSync } from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import { loadPlayerAliases } from './shared/players.mjs';
 import { asScript } from './shared/script.mjs';
 

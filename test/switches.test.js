@@ -301,7 +301,7 @@ test('every tournament follows /t-o auto-posts, even one with its own setting sa
   const { commands } = await import('../src/commands/definitions.js');
   const to = commands.find((command) => command.name === 't-o');
   const describe = (name) => to.options.find((option) => option.name === 'auto-posts').options.find((option) => option.name === name).description;
-  assert.equal(describe('streams'), 'A set going on stream, pinging its players who turned on /notification-settings streams');
+  assert.equal(describe('streams'), 'A set going on stream, pinging its players who turned on stream pings');
   // each switch says what it posts, so set results and placements don't read as the same thing
   assert.equal(describe('sets'), 'Every finished set at a tracked tournament, and tracked players\' sets anywhere');
   assert.equal(describe('placements'), 'How tracked players placed at the end of a tournament');

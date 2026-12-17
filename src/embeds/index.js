@@ -7,7 +7,7 @@ export { stats, progress, weeklyRecap, weeklyStandings, weeklyUpcoming, lifetime
 export { doubles, doublesReport } from './doubles.js';
 export { scout, scoutReport } from './scouting.js';
 export { headToHead, prediction, characters, profile, added } from './players.js';
-export { trackedList, tournamentList, toList, dataPages, socials, status, deployUpdate, backOnline, matchmaking, fun, funImage, samAi, help } from './system.js';
+export { trackedList, tournamentList, toList, dataPages, socials, status, deployUpdate, backOnline, matchmaking, fun, funImage, samAi } from './system.js';
 export {
   slippiRank, slippiLeaderboard, leaderboardOrder, rankChange, seasonWrapUp, withSlippi, withRankedCharacters, slippiMatchup,
 } from './slippi.js';

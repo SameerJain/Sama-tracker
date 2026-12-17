@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { masterScript } from './master/client.js';
-import { masterAction, masterSnapshot, masterSnapshotWithDeployments } from './master/dashboard.js';
+import { botAvatar, masterAction, masterSnapshot, masterSnapshotWithDeployments } from './master/dashboard.js';
 
 export { masterAction, masterSnapshot, masterSnapshotWithDeployments };
 export { masterServers, setMasterClient } from './master/dashboard.js';
@@ -76,7 +76,9 @@ export async function handleMaster(req, res) {
   const apiHeaders = { 'content-type': 'application/json', 'x-content-type-options': 'nosniff', 'cache-control': 'no-store' };
   if (req.method === 'GET' && path === '/master') {
     res.writeHead(200, pageHeaders);
-    res.end(MASTER_PAGE);
+    // asked for each time, so a new picture on discord shows here on the next load
+    const avatar = botAvatar();
+    res.end(MASTER_PAGE.replace('<!-- bot-avatar -->', () => (avatar ? `<img src="${avatar}" alt="" width="96" height="96">` : '')));
     return true;
   }
   if (path === '/api/master/snapshot' || path === '/api/master/action') {

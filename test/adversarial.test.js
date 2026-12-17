@@ -3,7 +3,6 @@ import test, { after } from 'node:test';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { MessageFlags } from 'discord.js';
 
 // adversarial + security regression: every case here is a way the bot used to
 // ping, crash or leak. each one pins the fix, not the mock.

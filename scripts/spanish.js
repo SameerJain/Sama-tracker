@@ -185,7 +185,7 @@ export function check(es, nouns, dynamic = []) {
 // names, the /t-o settings labels, discord's permission names, the fun commands' lines and the Bills and Sabres post titles.
 // the multi-server commands, which have everything the single-server ones do
 export async function dynamicKeys() {
-  const { commands } = await import('../src/commands/definitions.js');
+  const { AREAS, commands } = await import('../src/commands/definitions.js');
   const { CHANNEL_AREAS, MESSAGE_TYPES, STAT_REPLY_MODES, THREAD_MODES, WEEKDAYS } = await import('../src/message-settings.js');
   const { POSTING_PERMISSIONS, THREAD_PERMISSIONS } = await import('../src/tracker/shared.js');
   const { funCommands } = await import('../src/fun/index.js');
@@ -198,7 +198,7 @@ export async function dynamicKeys() {
   };
   commands.forEach(walk);
   return [...new Set([
-    ...keys, ...Object.values(MESSAGE_TYPES), ...Object.values(THREAD_MODES), ...Object.values(STAT_REPLY_MODES),
+    ...keys, ...AREAS.map(([area]) => area), ...Object.values(MESSAGE_TYPES), ...Object.values(THREAD_MODES), ...Object.values(STAT_REPLY_MODES),
     ...Object.values(CHANNEL_AREAS).flatMap(({ label, about }) => [label, about]), ...WEEKDAYS,
     ...Object.values(POSTING_PERMISSIONS), ...Object.values(THREAD_PERMISSIONS),
     ...Object.values(funCommands).map((fun) => fun.line), ...TITLES, ...SABRES_TITLES,

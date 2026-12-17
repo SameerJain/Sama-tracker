@@ -10,8 +10,8 @@ export const STANDINGS = {
 
 export const SWITCHES = {
   sets: { label: 'Set results', about: 'Every finished set at a tracked tournament, and tracked players\' sets anywhere' },
-  streams: { label: 'Stream alerts', about: 'A set going on stream, pinging its players who turned on /notification-settings streams' },
-  calls: { label: 'Match calls', about: 'A set called to a station, pinging its players who turned on /notification-settings calls' },
+  streams: { label: 'Stream alerts', about: 'A set going on stream, pinging its players who turned on stream pings' },
+  calls: { label: 'Match calls', about: 'A set called to a station, pinging its players who turned on call pings' },
   next: { label: 'Next opponents', about: 'Who each player faces next, once both are known' },
   starting: { label: 'Tournament starting', about: 'An hour before a tournament starts, who\'s playing in it' },
   placements: { label: 'Tracked player placements', about: 'How tracked players placed at the end of a tournament' },
@@ -24,6 +24,7 @@ export const SWITCHES = {
   bills: { label: 'Bills finals', about: 'The Bills final score after each game', startsOff: true },
   sabres: { label: 'Sabres finals', about: 'The Sabres final score after each game', startsOff: true },
   updates: { label: 'Bot updates', about: 'A post when a new version of the bot goes live' },
+  archive_updates: { label: 'Archive refresh updates', about: 'A bot update when only the Buffalo tournament data refreshed', startsOff: true },
   ...STANDINGS,
 };
 export const MESSAGE_TYPES = Object.fromEntries(Object.entries(SWITCHES).map(([type, { label }]) => [type, label]));

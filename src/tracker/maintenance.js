@@ -39,6 +39,9 @@ export function recordDeploy(env = process.env) {
   return state.deploy;
 }
 
+// what the Buffalo archive workflow calls its commits. it deploys like any push, with nothing new in the bot
+export const ARCHIVE_COMMIT = 'Refresh Buffalo tournament archive';
+
 // when the running version went live. a local run has none, so it never shows railway's
 export function deployedAt(env = process.env) {
   return env.RAILWAY_DEPLOYMENT_ID && state.deploy?.id === env.RAILWAY_DEPLOYMENT_ID ? state.deploy.at : null;
@@ -62,8 +65,8 @@ export async function postStartNotice({ deploy = null, outage = null }, postChan
     const key = guildId() ?? 'single';
     const fresh = deploy && state.deployNotice?.id !== deploy.id;
     // /t-o auto-posts updates off: no bot update card, though an outage still gets its back online one. marked
-    // seen, so turning it back on doesn't post this version late
-    const update = fresh && messageEnabled('updates');
+    // seen, so turning it back on doesn't post this version late. archive refreshes need their own switch on too
+    const update = fresh && messageEnabled('updates') && (deploy.message !== ARCHIVE_COMMIT || messageEnabled('archive_updates'));
     if (fresh && !update) {
       state.deployNotice = { id: deploy.id };
       save();

@@ -322,7 +322,8 @@ export async function forcePost(type, guild, channel) {
     case 'upcoming': return forceUpcoming(channel);
     case 'bills': return forceFinal('bills', channel);
     case 'sabres': return forceFinal('sabres', channel);
-    case 'updates': return forceUpdate(channel);
+    case 'updates':
+    case 'archive_updates': return forceUpdate(channel);
     default: throw new Error(`unknown post ${type}`);
   }
 }

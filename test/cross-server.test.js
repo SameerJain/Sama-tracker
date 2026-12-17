@@ -11,7 +11,7 @@ const directory = mkdtempSync(join(tmpdir(), 'sama-cross-'));
 process.env.STATE_DIR = directory;
 process.env.MULTI_GUILD = 'true';
 delete process.env.ANTHROPIC_API_KEY;
-const { state, guildLocal, forGuild } = await import('../src/store.js');
+const { guildLocal, forGuild } = await import('../src/store.js');
 const { verifiedCaller, findAccount, forgetParticipants } = await import('../src/accounts.js');
 const { linkedPlayer } = await import('../src/commands/shared.js');
 const startgg = await import('../src/startgg.js');

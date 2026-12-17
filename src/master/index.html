@@ -23,6 +23,7 @@ header{position:sticky;top:0;z-index:2;background:var(--panel);border-bottom:1px
 .intro{max-width:680px;margin:48px auto;padding:0 20px}
 .intro h1{font-size:26px;line-height:1.25;margin:0 0 14px;letter-spacing:-.01em}
 .intro p{margin:0 0 12px}
+.intro img{display:block;margin:0 0 20px;border-radius:50%}
 #layout{display:grid;grid-template-columns:250px minmax(0,1fr);align-items:start}
 #nav{position:sticky;top:var(--head);max-height:calc(100vh - var(--head));overflow:auto;background:var(--side);border-right:1px solid var(--line);padding:14px 10px 40px;min-height:calc(100vh - var(--head))}
 #nav h3{font-size:12px;font-weight:600;color:var(--mute);margin:16px 10px 4px}
@@ -104,7 +105,7 @@ td{border:0;padding:3px 0}td[data-label]::before{content:attr(data-label);displa
 <div id="signin" class="signin"><input id="pw" type="password" autocomplete="current-password" placeholder="Master password…" aria-label="Master password"><button id="load" class="primary">Open</button></div>
 <button id="lock" hidden>Log out</button></div></header>
 <p id="msg" role="status" aria-live="polite"></p>
-<div id="intro" class="intro"><h1>Manage SamaTracker</h1>
+<div id="intro" class="intro"><!-- bot-avatar --><h1>Manage SamaTracker</h1>
 <p>Enter the master password to run commands as the bot owner. Changes apply to the selected Discord server.</p></div>
 <div id="layout" hidden><nav id="nav" aria-label="Commands"></nav><main id="view"><div id="out"></div></main></div>
 <div id="savebar" hidden><span id="savecount" role="status"></span><button id="saveall" class="primary">Retry save</button></div>

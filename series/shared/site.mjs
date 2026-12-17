@@ -9,7 +9,7 @@ import { pageTiles, LINK_PREVIEWS, previewPage, previewTags, savePreview } from 
 import {
   winnersFromStandings, streaksFromStandings, attendanceRanking, charStats, mostUsedChars, validateSeries,
   attendanceHistogram, attendanceFlow, returnRates, matchupMatrix, cumulativePlayers, crossSeries,
-  seasonality, ROSTERS, ULTIMATE_ROSTER, wilson, charUsers, headToHead, headToHeadSets, hasTop8, top8Rates, top8Trend,
+  seasonality, ROSTERS, wilson, charUsers, headToHead, headToHeadSets, hasTop8, top8Rates, top8Trend,
   periodRetention, retentionLists, favourites, winSpread, attendanceNights, entrantIds, standingId, firstTournamentWins, characterCoverage, isDoubles, monthOf, yearOf,
 } from './compute.mjs';
 import { count, ordinal, tiedNames, topOf, topWithTies } from '../../src/format.js';

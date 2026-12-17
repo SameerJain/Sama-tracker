@@ -76,6 +76,7 @@ export function masterScript(doc, win) {
       .replace(/&lt;#(\d+)&gt;/g, (_, id) => `#${esc(nameOf(snap.channels, id))}`)
       .replace(/&lt;@&amp;(\d+)&gt;/g, (_, id) => `@${esc(nameOf(snap.roles, id))}`)
       .replace(/&lt;@!?(\d+)&gt;/g, (_, id) => `@${esc(people.get(id) ?? id)}`)
+      .replace(/^### (.*)$/gm, '<b>$1</b>')
       .replace(/^-# (.*)$/gm, '<small class="tiny">$1</small>');
   }
 

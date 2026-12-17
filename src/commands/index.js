@@ -31,9 +31,10 @@ import { askSmash } from '../ask.js';
 import { logAskHistory } from '../ask-history.js';
 import { split } from '../embeds/shared.js';
 
-import { ANYWHERE, COMMAND_GROUPS, MEMBER_H2H, MEMBER_SCOUT, availableCommands, commands } from './definitions.js';
+import { help } from './help.js';
+import { ANYWHERE, COMMAND_GROUPS, MEMBER_H2H, MEMBER_SCOUT, commands } from './definitions.js';
 import { messageEnabled, messageSettings } from '../message-settings.js';
-import { commandsFor, language } from '../i18n.js';
+import { commandsFor } from '../i18n.js';
 
 export { commands, registeredCommands } from './definitions.js';
 
@@ -75,7 +76,7 @@ function inGuild(interaction, run) {
 }
 
 const handlers = new Map([
-  ['help', (interaction) => sendEmbeds(interaction, embeds.help(flag(interaction, 'verbose')))],
+  ['help', (interaction) => sendEmbeds(interaction, help(flag(interaction, 'verbose')))],
   ['t-o auto-posts', configureSettings],
   ['t-o standings', configureSettings],
   ['t-o schedule', configureSchedule],
@@ -413,7 +414,8 @@ function disabled(message) {
 export async function buttonFailed(interaction, content) {
   if (readButton(interaction.customId).action !== 'more' || !interaction.deferred) return replyEphemeralAfterDefer(interaction, content);
   const { message } = interaction;
-  await interaction.editReply({ content: message.content || null, embeds: message.embeds, components: message.components, allowedMentions: { parse: [] } });
+  // the cards are still the short report's. sent again they'd lose their uploaded picture, see withCountdown
+  await interaction.editReply({ content: message.content || null, components: message.components, allowedMentions: { parse: [] } });
   return interaction.followUp({ content, flags: MessageFlags.Ephemeral });
 }
 

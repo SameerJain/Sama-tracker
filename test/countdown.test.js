@@ -14,6 +14,8 @@ mock.timers.enable({ apis: ['setTimeout', 'Date'], now: Date.now() });
 const { state } = await import('../src/store.js');
 const { handleCommand } = await import('../src/commands/index.js');
 const startgg = await import('../src/startgg.js');
+const { withCountdown } = await import('../src/commands/shared.js');
+const embeds = await import('../src/embeds/index.js');
 const originalFetch = globalThis.fetch;
 after(() => { mock.timers.reset(); globalThis.fetch = originalFetch; rmSync(directory, { recursive: true, force: true }); });
 
@@ -113,4 +115,15 @@ test('a second /scout verbose soon after is all cached, so it answers without a 
   assert.deepEqual(asked, []);
   assert.equal(edits.length, 1);
   assert.equal(edits[0].content, null);
+});
+
+test('a Full report press only edits text while it loads, so the picture uploaded with the short report stays on its card', async () => {
+  globalThis.fetch = async () => ({ ok: true, json: async () => ({ data: { currentUser: { id: 1 } } }) });
+  const edits = [];
+  const button = { customId: 'more:stats:crew:::::', isButton: () => true, editReply: async (edit) => edits.push(edit) };
+  const quick = [embeds.added({ userId: 1, playerId: 10, tag: 'Me', slug: 'user/me' })];
+  await settle(startgg.asCommand(() => withCountdown(button, 'Full report on its way', Promise.all(Array.from({ length: 30 }, () => startgg.checkToken())), quick)));
+  assert.match(edits[0].content, COUNTDOWN);
+  // cards sent without their files leave the upload with no card, and discord shows it full size underneath
+  for (const edit of edits) assert.ok(!('embeds' in edit));
 });

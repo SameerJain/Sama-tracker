@@ -13,7 +13,7 @@ const { state } = await import('../src/store.js');
 const { commandsFor, count, language, languagesInUse, listOf, ordinal, permissionList, t } = await import('../src/i18n.js');
 const { commands } = await import('../src/commands/definitions.js');
 const { handleCommand } = await import('../src/commands/index.js');
-const { help } = await import('../src/embeds/system.js');
+const { help } = await import('../src/commands/help.js');
 after(() => rmSync(directory, { recursive: true, force: true }));
 beforeEach(() => {
   state.messages = {};
@@ -88,13 +88,13 @@ test('the spanish commands fit discord, keep their names and leave the definitio
   const spanish = commandsFor(commands, 'es');
   assert.deepEqual(spanish.map((command) => command.name), commands.map((command) => command.name));
   const help = spanish.find((command) => command.name === 'help');
-  assert.match(help.description, /Lista corta/);
+  assert.match(help.description, /^Qué hace cada comando/);
   assert.equal(help.description_localizations['es-419'], help.description);
   assert.equal(commands.find((command) => command.name === 'help').description_localizations, undefined);
   // english keeps english descriptions, with spanish only for spanish discord clients
   const english = commandsFor(commands, 'en').find((command) => command.name === 'help');
-  assert.match(english.description, /^Short command list/);
-  assert.match(english.description_localizations['es-ES'], /Lista corta/);
+  assert.match(english.description, /^What each command does/);
+  assert.match(english.description_localizations['es-ES'], /^Qué hace cada comando/);
   const apps = commandsFor(commands, 'en').filter((command) => !command.description);
   assert.deepEqual(apps.map((command) => command.name_localizations['es-ES']), ['H2H conmigo', 'Estudiar rival']);
 });
@@ -124,10 +124,10 @@ test('switching the language answers in it and registers the commands in it, sin
   assert.match(reply.content, /^\*\*Publicaciones automáticas\*\*/);
   assert.match(reply.content, /\*\*Idioma:\*\* Español/);
   assert.equal(registered.length, 1);
-  assert.match(registered[0].find((command) => command.name === 'help').description, /Lista corta/);
+  assert.match(registered[0].find((command) => command.name === 'help').description, /^Qué hace cada comando/);
 
   await switchLanguage('en', guild);
-  assert.match(registered[1].find((command) => command.name === 'help').description, /^Short command list/);
+  assert.match(registered[1].find((command) => command.name === 'help').description, /^What each command does/);
 });
 
 test('a registration that fails after the switch only gets logged, since the language already saved', async (t) => {
@@ -141,12 +141,14 @@ test('a registration that fails after the switch only gets logged, since the lan
 
 test('/help reads in spanish, short and full, within discord\'s card limit', () => {
   state.messages = { language: 'es' };
-  assert.match(help(false)[0].data.description, /^\*\*Empieza aquí\*\*/);
-  const full = help(true);
-  assert.ok(full.every((card) => card.data.description.length <= 4096));
-  assert.match(full[0].data.description, /^-# Página 1\/\d/);
-  assert.ok(full.some((card) => /hide_inactive:True` oculta/.test(card.data.description)));
-  assert.ok(full.every((card) => !/\/(?:un)?link\b|\*\*Player stats\*\*/.test(card.data.description)));
+  const read = (full) => help(full).map((card) => card.data.description).join('\n');
+  assert.match(read(false), /^### Configuración\n\*\*\/help\*\* Qué hace cada comando\n/);
+  assert.ok(help(true).every((card) => card.data.description.length <= 4096));
+  // each line stops after the spanish's own first sentence, and the picker's jokes get a plain line
+  assert.match(read(true), /\*\*\/t-o cleanup\*\* Deja de seguir a quien no tenga su Discord de start\.gg aquí\n/);
+  assert.match(read(true), /\*\*\/melee\*\* Un purista de Melee/);
+  assert.match(read(true), /\*\*De vuelta en línea\*\*/);
+  assert.doesNotMatch(read(true), /### (?:Setup|Players|Tournaments|Stats|Fun|Options|Automatic)/);
 });
 
 test('only the languages servers use get fun posts made ahead', () => {
