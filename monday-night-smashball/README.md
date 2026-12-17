@@ -10,7 +10,7 @@ Charts are static SVGs in `images/`, raw numbers in `data/` (JSON + CSV).
   `index.html` has Ultimate results, with the whole night in its events, players, attendance and sets total.
   `melee.html` is Melee brackets only.
 - Largest Attendance: Monday Night SmashBall 100 $100 POT BONUS @ Heart Of The Game, 58 attendees, 2025-02-03.
-- Ultimate only: 189 Ultimate Singles events, 8,426 sets, 4,790 games with
+- Ultimate only: 189 Ultimate Singles events, 8,426 sets, 4,800 games with
   reported characters, 86 distinct characters. Plus Melee brackets from 54 events, with their own page.
 - Winners merged by start.gg player id across alias/sponsor changes. Singles and doubles wins
   stay separate; each partner gets credit for a doubles win.
