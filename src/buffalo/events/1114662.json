@@ -3,10 +3,20 @@
     "id": 656868,
     "name": "Smash Royale #11 - UB Smash Club",
     "slug": "tournament/smash-royale-11-ub-smash-club",
-    "startAt": 1712790000,
     "city": "Amherst",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "45 Lee Rd, Amherst, NY 14228, USA",
+    "numAttendees": 35,
+    "startAt": 1712790000,
+    "endAt": 1712804400,
+    "isOnline": false,
+    "lat": 43.0003462,
+    "lng": -78.7850373,
+    "owner": {
+      "id": 625623
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1114662,
@@ -54,7 +64,7 @@
       "players": [
         {
           "id": 2343948,
-          "tag": "Budokai",
+          "tag": "GokusBigLeftToe",
           "slug": "user/afeb907e"
         }
       ]
@@ -74,7 +84,8 @@
       "players": [
         {
           "id": 4783618,
-          "tag": "bad at tha game :3"
+          "tag": "bad at tha game :3",
+          "slug": null
         }
       ]
     },
@@ -153,7 +164,7 @@
       "players": [
         {
           "id": 997342,
-          "tag": "winters",
+          "tag": "Pirate token",
           "slug": "user/7564dbcc"
         }
       ]
@@ -445,6 +456,292 @@
           "id": 1176894,
           "tag": "Samatron",
           "slug": "user/f64a83c8"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Fuzzi",
+      "players": [
+        {
+          "id": 1482148,
+          "tag": "Fuzzi",
+          "slug": "user/a78fb5cf"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "PPB | Tone",
+      "players": [
+        {
+          "id": 1285997,
+          "tag": "Tone",
+          "slug": "user/4f0fe1f4"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "MBS | Drip",
+      "players": [
+        {
+          "id": 1210907,
+          "tag": "Drip",
+          "slug": "user/10e50fec"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Dagel",
+      "players": [
+        {
+          "id": 179750,
+          "tag": "Dagel",
+          "slug": "user/a8a237c3"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Jummy",
+      "players": [
+        {
+          "id": 2463256,
+          "tag": "StummyTroubles",
+          "slug": "user/a2b9be93"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "DG",
+      "players": [
+        {
+          "id": 2450682,
+          "tag": "DG",
+          "slug": "user/8f20fe51"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "felix",
+      "players": [
+        {
+          "id": 1256236,
+          "tag": "felix",
+          "slug": "user/17eb61f6"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "King David",
+      "players": [
+        {
+          "id": 1075630,
+          "tag": "King David",
+          "slug": "user/f5213d7a"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Barça | Pau Cubarsí fan club",
+      "players": [
+        {
+          "id": 2191110,
+          "tag": "captinricard",
+          "slug": "user/aed08833"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Playmaker",
+      "players": [
+        {
+          "id": 2025333,
+          "tag": "Playmaker",
+          "slug": "user/ed019b4e"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "TTD | UpTilted",
+      "players": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted",
+          "slug": "user/e4fd7bcb"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "DNY | Scrimblo",
+      "players": [
+        {
+          "id": 2348185,
+          "tag": "Drew",
+          "slug": "user/8fe5cb57"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "winters",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "Pirate token",
+          "slug": "user/7564dbcc"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Budokai",
+      "players": [
+        {
+          "id": 2343948,
+          "tag": "GokusBigLeftToe",
+          "slug": "user/afeb907e"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "QBrawl",
+      "players": [
+        {
+          "id": 2899697,
+          "tag": "QBrawl",
+          "slug": "user/333ccb37"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Crisis87",
+      "players": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87",
+          "slug": "user/f51ce922"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "TTD | WoJo",
+      "players": [
+        {
+          "id": 2976929,
+          "tag": "WoJo",
+          "slug": "user/6c707720"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "BBW | Broot",
+      "players": [
+        {
+          "id": 2621867,
+          "tag": "Broot",
+          "slug": "user/9d13a542"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "GrayGhost110",
+      "players": [
+        {
+          "id": 2427518,
+          "tag": "GrayGhost110",
+          "slug": "user/06142a01"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "MysticArts",
+      "players": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts",
+          "slug": "user/b77c4dd1"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "A Fly",
+      "players": [
+        {
+          "id": 1831044,
+          "tag": "A Fly",
+          "slug": "user/8ef079de"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "crosstheblock",
+      "players": [
+        {
+          "id": 3019507,
+          "tag": "crosstheblock",
+          "slug": "user/6fd0b779"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "bad at tha game :3",
+      "players": [
+        {
+          "id": 4783618,
+          "tag": "bad at tha game :3",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Smelvin",
+      "players": [
+        {
+          "id": 2994432,
+          "tag": "Smelvin",
+          "slug": "user/808d0794"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "astra",
+      "players": [
+        {
+          "id": 2994579,
+          "tag": "astra",
+          "slug": "user/017ae864"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "C",
+      "players": [
+        {
+          "id": 2649169,
+          "tag": "C",
+          "slug": "user/6170c063"
         }
       ]
     }
@@ -929,7 +1226,7 @@
       "lPlayers": [
         {
           "id": 2343948,
-          "tag": "Budokai"
+          "tag": "GokusBigLeftToe"
         }
       ],
       "wScore": 2,
@@ -1031,7 +1328,7 @@
       "wPlayers": [
         {
           "id": 2343948,
-          "tag": "Budokai"
+          "tag": "GokusBigLeftToe"
         }
       ],
       "lPlayers": [
@@ -1055,7 +1352,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "wScore": 2,
@@ -1271,7 +1568,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "wScore": 2,
@@ -1415,7 +1712,7 @@
       "lPlayers": [
         {
           "id": 2343948,
-          "tag": "Budokai"
+          "tag": "GokusBigLeftToe"
         }
       ],
       "wScore": 2,
@@ -1481,7 +1778,7 @@
       "wPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "lPlayers": [
@@ -2514,6 +2811,7 @@
       "setId": "73193036"
     }
   ],
-  "complete": false,
-  "source": "research_notes/ub-smash-royale"
+  "complete": true,
+  "fetchedAt": 1797522804948,
+  "source": "start.gg"
 }

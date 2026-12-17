@@ -1,0 +1,404 @@
+{
+  "tournament": {
+    "id": 660541,
+    "name": "Pummel @ Pallet Town #5",
+    "slug": "tournament/pummel-pallet-town-5",
+    "city": "Depew",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "6041 Transit Rd, Depew, NY 14043, USA",
+    "numAttendees": 7,
+    "startAt": 1714924800,
+    "endAt": 1714942800,
+    "isOnline": false,
+    "lat": 42.919735,
+    "lng": -78.6963696,
+    "owner": {
+      "id": 17322
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1121933,
+    "name": "Melee Singles",
+    "slug": "tournament/pummel-pallet-town-5/event/melee-singles",
+    "numEntrants": 7,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "CORNCOBTV | Legion",
+      "players": [
+        {
+          "id": 180890,
+          "tag": "Legion",
+          "slug": "user/c31f47c4"
+        }
+      ]
+    },
+    {
+      "name": "IBMA | ayeMerks",
+      "players": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks",
+          "slug": "user/8d6a2ea4"
+        }
+      ]
+    },
+    {
+      "name": "GarboZarbo",
+      "players": [
+        {
+          "id": 3861523,
+          "tag": "GarboZarbo",
+          "slug": "user/66bad21b"
+        }
+      ]
+    },
+    {
+      "name": "Skordio",
+      "players": [
+        {
+          "id": 1083623,
+          "tag": "Skordio",
+          "slug": "user/6e634315"
+        }
+      ]
+    },
+    {
+      "name": "BING",
+      "players": [
+        {
+          "id": 47727,
+          "tag": "BING",
+          "slug": "user/c875a8c3"
+        }
+      ]
+    },
+    {
+      "name": "AyeVee",
+      "players": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie",
+          "slug": "user/e3e3095f"
+        }
+      ]
+    },
+    {
+      "name": "Skitter",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "BING",
+      "players": [
+        {
+          "id": 47727,
+          "tag": "BING",
+          "slug": "user/c875a8c3"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "CORNCOBTV | Legion",
+      "players": [
+        {
+          "id": 180890,
+          "tag": "Legion",
+          "slug": "user/c31f47c4"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "AyeVee",
+      "players": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie",
+          "slug": "user/e3e3095f"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Skitter",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Skordio",
+      "players": [
+        {
+          "id": 1083623,
+          "tag": "Skordio",
+          "slug": "user/6e634315"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "GarboZarbo",
+      "players": [
+        {
+          "id": 3861523,
+          "tag": "GarboZarbo",
+          "slug": "user/66bad21b"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "IBMA | ayeMerks",
+      "players": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks",
+          "slug": "user/8d6a2ea4"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "74355864",
+      "wPlayers": [
+        {
+          "id": 47727,
+          "tag": "BING"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "74355879",
+      "wPlayers": [
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "74355878",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "74355877",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3861523,
+          "tag": "GarboZarbo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "74355863",
+      "wPlayers": [
+        {
+          "id": 47727,
+          "tag": "BING"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "74355861",
+      "wPlayers": [
+        {
+          "id": 47727,
+          "tag": "BING"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "74355876",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1083623,
+          "tag": "Skordio"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "74355858",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1083623,
+          "tag": "Skordio"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "74355862",
+      "wPlayers": [
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "74355875",
+      "wPlayers": [
+        {
+          "id": 3861523,
+          "tag": "GarboZarbo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "74355860",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3861523,
+          "tag": "GarboZarbo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "74355859",
+      "wPlayers": [
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797522804948,
+  "source": "start.gg"
+}

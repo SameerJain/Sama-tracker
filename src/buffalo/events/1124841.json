@@ -3,10 +3,20 @@
     "id": 662099,
     "name": "Monday Night Smashball @ Heart of The Game 58",
     "slug": "tournament/monday-night-smashball-heart-of-the-game-58",
-    "startAt": 1713823200,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 24,
+    "startAt": 1713823200,
+    "endAt": 1713837600,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 103566
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1124841,
@@ -388,6 +398,7 @@
     }
   ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/monday-night-smashball"
+  "complete": true,
+  "fetchedAt": 1797522804948,
+  "source": "start.gg"
 }

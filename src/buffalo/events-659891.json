@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1120716,
+    "name": "Smash Ultimate Singles",
+    "slug": "tournament/daybreak-4/event/smash-ultimate-singles",
+    "numEntrants": 19,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1120959,
+    "name": "Smash Ultimate Squad Strike",
+    "slug": "tournament/daybreak-4/event/smash-ultimate-squad-strike",
+    "numEntrants": 13,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

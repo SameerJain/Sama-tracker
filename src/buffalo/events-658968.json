@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1118876,
+    "name": "Something Else. What Could It Be?",
+    "slug": "tournament/bfgc-weeklies-4-13-24-1/event/something-else-what-could-it-be",
+    "numEntrants": 2,
+    "videogame": {
+      "id": 33599,
+      "displayName": "Mystery Game"
+    }
+  },
+  {
+    "id": 1118841,
+    "name": "Street Fighter 6",
+    "slug": "tournament/bfgc-weeklies-4-13-24-1/event/street-fighter-6",
+    "numEntrants": 3,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  },
+  {
+    "id": 1118839,
+    "name": "Tekken 8",
+    "slug": "tournament/bfgc-weeklies-4-13-24-1/event/tekken-8",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  }
+]

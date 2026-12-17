@@ -1,0 +1,265 @@
+{
+  "tournament": {
+    "id": 661153,
+    "name": "UB Smash Club - Farewell Corey & James",
+    "slug": "tournament/ub-smash-club-farewell-corey-james",
+    "city": "Amherst",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "45 Lee Rd, Amherst, NY 14228, USA",
+    "numAttendees": 54,
+    "startAt": 1714604400,
+    "endAt": 1714622280,
+    "isOnline": false,
+    "lat": 43.0003462,
+    "lng": -78.7850373,
+    "owner": {
+      "id": 625623
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1131542,
+    "name": "Battle of the Departing TOs",
+    "slug": "tournament/ub-smash-club-farewell-corey-james/event/battle-of-the-departing-tos",
+    "numEntrants": 2,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Team Drip",
+      "players": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD",
+          "slug": "user/1744b404"
+        },
+        {
+          "id": 1210907,
+          "tag": "Drip",
+          "slug": "user/10e50fec"
+        },
+        {
+          "id": 1788561,
+          "tag": "~NEOS~",
+          "slug": "user/4bd65fd9"
+        },
+        {
+          "id": 2276114,
+          "tag": "Sauce",
+          "slug": "user/813de782"
+        },
+        {
+          "id": 2842804,
+          "tag": "Redsaw",
+          "slug": "user/542550f2"
+        }
+      ]
+    },
+    {
+      "name": "Team Corey",
+      "players": [
+        {
+          "id": 271875,
+          "tag": "Fresh",
+          "slug": "user/149f52aa"
+        },
+        {
+          "id": 404287,
+          "tag": "Phaethon",
+          "slug": "user/1cfec5ee"
+        },
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW",
+          "slug": "user/4c99d3df"
+        },
+        {
+          "id": 1214510,
+          "tag": "UpTilted",
+          "slug": "user/e4fd7bcb"
+        },
+        {
+          "id": 3907470,
+          "tag": "CoreyIsHot",
+          "slug": "user/9ebd1027"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Team Corey",
+      "players": [
+        {
+          "id": 271875,
+          "tag": "Fresh",
+          "slug": "user/149f52aa"
+        },
+        {
+          "id": 404287,
+          "tag": "Phaethon",
+          "slug": "user/1cfec5ee"
+        },
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW",
+          "slug": "user/4c99d3df"
+        },
+        {
+          "id": 1214510,
+          "tag": "UpTilted",
+          "slug": "user/e4fd7bcb"
+        },
+        {
+          "id": 3907470,
+          "tag": "CoreyIsHot",
+          "slug": "user/9ebd1027"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Team Drip",
+      "players": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD",
+          "slug": "user/1744b404"
+        },
+        {
+          "id": 1210907,
+          "tag": "Drip",
+          "slug": "user/10e50fec"
+        },
+        {
+          "id": 1788561,
+          "tag": "~NEOS~",
+          "slug": "user/4bd65fd9"
+        },
+        {
+          "id": 2276114,
+          "tag": "Sauce",
+          "slug": "user/813de782"
+        },
+        {
+          "id": 2842804,
+          "tag": "Redsaw",
+          "slug": "user/542550f2"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "74158296",
+      "wPlayers": [
+        {
+          "id": 271875,
+          "tag": "Fresh"
+        },
+        {
+          "id": 404287,
+          "tag": "Phaethon"
+        },
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        },
+        {
+          "id": 1214510,
+          "tag": "UpTilted"
+        },
+        {
+          "id": 3907470,
+          "tag": "CoreyIsHot"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD"
+        },
+        {
+          "id": 1210907,
+          "tag": "Drip"
+        },
+        {
+          "id": 1788561,
+          "tag": "~NEOS~"
+        },
+        {
+          "id": 2276114,
+          "tag": "Sauce"
+        },
+        {
+          "id": 2842804,
+          "tag": "Redsaw"
+        }
+      ],
+      "wScore": 1,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Olimar",
+      "lChar": "Pac-Man",
+      "wEntrant": "16496144",
+      "lEntrant": "16496178",
+      "wPlayers": [
+        {
+          "id": 271875,
+          "tag": "Fresh"
+        },
+        {
+          "id": 404287,
+          "tag": "Phaethon"
+        },
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        },
+        {
+          "id": 1214510,
+          "tag": "UpTilted"
+        },
+        {
+          "id": 3907470,
+          "tag": "CoreyIsHot"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD"
+        },
+        {
+          "id": 1210907,
+          "tag": "Drip"
+        },
+        {
+          "id": 1788561,
+          "tag": "~NEOS~"
+        },
+        {
+          "id": 2276114,
+          "tag": "Sauce"
+        },
+        {
+          "id": 2842804,
+          "tag": "Redsaw"
+        }
+      ],
+      "setId": "74158296"
+    }
+  ],
+  "complete": true,
+  "fetchedAt": 1797522804948,
+  "source": "start.gg"
+}

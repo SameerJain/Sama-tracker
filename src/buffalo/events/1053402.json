@@ -1,0 +1,593 @@
+{
+  "tournament": {
+    "id": 625920,
+    "name": "DayBreak #3",
+    "slug": "tournament/daybreak-3",
+    "city": "Silver Creek",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "64 Buffalo St, Silver Creek, NY 14136, USA",
+    "numAttendees": 10,
+    "startAt": 1713110400,
+    "endAt": 1713139200,
+    "isOnline": false,
+    "lat": 42.54892479999999,
+    "lng": -79.15994599999999,
+    "owner": {
+      "id": 1493392
+    },
+    "county": "Chautauqua"
+  },
+  "event": {
+    "id": 1053402,
+    "name": "Ultimate Singles",
+    "slug": "tournament/daybreak-3/event/ultimate-singles",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Antslayer01",
+      "players": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01",
+          "slug": "user/0135683f"
+        }
+      ]
+    },
+    {
+      "name": "Go team | RODAWG",
+      "players": [
+        {
+          "id": 4005862,
+          "tag": "RODAWG",
+          "slug": "user/9860c875"
+        }
+      ]
+    },
+    {
+      "name": "Nuh uh | Kok331",
+      "players": [
+        {
+          "id": 3655465,
+          "tag": "Kok331",
+          "slug": "user/9eb5ce7b"
+        }
+      ]
+    },
+    {
+      "name": "Gai | Steverson",
+      "players": [
+        {
+          "id": 3654552,
+          "tag": "Steverson",
+          "slug": "user/d5ee98bb"
+        }
+      ]
+    },
+    {
+      "name": "Watermelon | Vidiot",
+      "players": [
+        {
+          "id": 2724299,
+          "tag": "Vidiot",
+          "slug": "user/d63e694d"
+        }
+      ]
+    },
+    {
+      "name": "Uhh | Boo",
+      "players": [
+        {
+          "id": 3997759,
+          "tag": "Boo",
+          "slug": "user/62f49491"
+        }
+      ]
+    },
+    {
+      "name": "Lord | Waddledee2",
+      "players": [
+        {
+          "id": 3980728,
+          "tag": "Waddledee2",
+          "slug": "user/a2f90710"
+        }
+      ]
+    },
+    {
+      "name": "Level-5 | Splatstar01",
+      "players": [
+        {
+          "id": 3656307,
+          "tag": "Splatstar01",
+          "slug": "user/315e9152"
+        }
+      ]
+    },
+    {
+      "name": "Mr. | TonyTwoFists",
+      "players": [
+        {
+          "id": 3970044,
+          "tag": "Responsible Adult",
+          "slug": "user/dcfa6646"
+        }
+      ]
+    },
+    {
+      "name": "SCCS | Celetiel",
+      "players": [
+        {
+          "id": 3394455,
+          "tag": "Cel",
+          "slug": "user/fbaeb9b6"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Watermelon | Vidiot",
+      "players": [
+        {
+          "id": 2724299,
+          "tag": "Vidiot",
+          "slug": "user/d63e694d"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Go team | RODAWG",
+      "players": [
+        {
+          "id": 4005862,
+          "tag": "RODAWG",
+          "slug": "user/9860c875"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Gai | Steverson",
+      "players": [
+        {
+          "id": 3654552,
+          "tag": "Steverson",
+          "slug": "user/d5ee98bb"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Level-5 | Splatstar01",
+      "players": [
+        {
+          "id": 3656307,
+          "tag": "Splatstar01",
+          "slug": "user/315e9152"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "SCCS | Celetiel",
+      "players": [
+        {
+          "id": 3394455,
+          "tag": "Cel",
+          "slug": "user/fbaeb9b6"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Lord | Waddledee2",
+      "players": [
+        {
+          "id": 3980728,
+          "tag": "Waddledee2",
+          "slug": "user/a2f90710"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Mr. | TonyTwoFists",
+      "players": [
+        {
+          "id": 3970044,
+          "tag": "Responsible Adult",
+          "slug": "user/dcfa6646"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Antslayer01",
+      "players": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01",
+          "slug": "user/0135683f"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Nuh uh | Kok331",
+      "players": [
+        {
+          "id": 3655465,
+          "tag": "Kok331",
+          "slug": "user/9eb5ce7b"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Uhh | Boo",
+      "players": [
+        {
+          "id": 3997759,
+          "tag": "Boo",
+          "slug": "user/62f49491"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "73392805",
+      "wPlayers": [
+        {
+          "id": 2724299,
+          "tag": "Vidiot"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4005862,
+          "tag": "RODAWG"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73392804",
+      "wPlayers": [
+        {
+          "id": 4005862,
+          "tag": "RODAWG"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2724299,
+          "tag": "Vidiot"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "73392835",
+      "wPlayers": [
+        {
+          "id": 4005862,
+          "tag": "RODAWG"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3654552,
+          "tag": "Steverson"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "73392834",
+      "wPlayers": [
+        {
+          "id": 3654552,
+          "tag": "Steverson"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3656307,
+          "tag": "Splatstar01"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73392833",
+      "wPlayers": [
+        {
+          "id": 3654552,
+          "tag": "Steverson"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3394455,
+          "tag": "Cel"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73392832",
+      "wPlayers": [
+        {
+          "id": 3656307,
+          "tag": "Splatstar01"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3980728,
+          "tag": "Waddledee2"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73392831",
+      "wPlayers": [
+        {
+          "id": 3394455,
+          "tag": "Cel"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73392803",
+      "wPlayers": [
+        {
+          "id": 2724299,
+          "tag": "Vidiot"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4005862,
+          "tag": "RODAWG"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73392830",
+      "wPlayers": [
+        {
+          "id": 3656307,
+          "tag": "Splatstar01"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3970044,
+          "tag": "Responsible Adult"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73392802",
+      "wPlayers": [
+        {
+          "id": 2724299,
+          "tag": "Vidiot"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3654552,
+          "tag": "Steverson"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73392828",
+      "wPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3997759,
+          "tag": "Boo"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73392826",
+      "wPlayers": [
+        {
+          "id": 3656307,
+          "tag": "Splatstar01"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3655465,
+          "tag": "Kok331"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73392801",
+      "wPlayers": [
+        {
+          "id": 4005862,
+          "tag": "RODAWG"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3980728,
+          "tag": "Waddledee2"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73392799",
+      "wPlayers": [
+        {
+          "id": 3654552,
+          "tag": "Steverson"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3970044,
+          "tag": "Responsible Adult"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73392798",
+      "wPlayers": [
+        {
+          "id": 3980728,
+          "tag": "Waddledee2"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3997759,
+          "tag": "Boo"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "73392794",
+      "wPlayers": [
+        {
+          "id": 3654552,
+          "tag": "Steverson"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3686579,
+          "tag": "Antslayer01"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73392797",
+      "wPlayers": [
+        {
+          "id": 4005862,
+          "tag": "RODAWG"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3394455,
+          "tag": "Cel"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73392790",
+      "wPlayers": [
+        {
+          "id": 4005862,
+          "tag": "RODAWG"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3655465,
+          "tag": "Kok331"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73392800",
+      "wPlayers": [
+        {
+          "id": 2724299,
+          "tag": "Vidiot"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3656307,
+          "tag": "Splatstar01"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797522804948,
+  "source": "start.gg"
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1106780,
+    "name": "DayBreak Draft Crew Battle",
+    "slug": "tournament/daybreak-3/event/daybreak-draft-crew-battle",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1053402,
+    "name": "Ultimate Singles",
+    "slug": "tournament/daybreak-3/event/ultimate-singles",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

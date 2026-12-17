@@ -3,10 +3,20 @@
     "id": 656868,
     "name": "Smash Royale #11 - UB Smash Club",
     "slug": "tournament/smash-royale-11-ub-smash-club",
-    "startAt": 1712790000,
     "city": "Amherst",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "45 Lee Rd, Amherst, NY 14228, USA",
+    "numAttendees": 35,
+    "startAt": 1712790000,
+    "endAt": 1712804400,
+    "isOnline": false,
+    "lat": 43.0003462,
+    "lng": -78.7850373,
+    "owner": {
+      "id": 625623
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1114663,
@@ -34,7 +44,8 @@
       "players": [
         {
           "id": 3999612,
-          "tag": "Wecht"
+          "tag": "Wecht",
+          "slug": null
         }
       ]
     },
@@ -103,7 +114,8 @@
       "players": [
         {
           "id": 4783618,
-          "tag": "bad at tha game :3"
+          "tag": "bad at tha game :3",
+          "slug": null
         }
       ]
     },
@@ -246,10 +258,642 @@
           "slug": "user/8fe5cb57"
         }
       ]
+    },
+    {
+      "placement": 9,
+      "name": "Smelvin",
+      "players": [
+        {
+          "id": 2994432,
+          "tag": "Smelvin",
+          "slug": "user/808d0794"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "MysticArts",
+      "players": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts",
+          "slug": "user/b77c4dd1"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "TTD | WoJo",
+      "players": [
+        {
+          "id": 2976929,
+          "tag": "WoJo",
+          "slug": "user/6c707720"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Jummy",
+      "players": [
+        {
+          "id": 2463256,
+          "tag": "StummyTroubles",
+          "slug": "user/a2b9be93"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "bad at tha game :3",
+      "players": [
+        {
+          "id": 4783618,
+          "tag": "bad at tha game :3",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Wecht",
+      "players": [
+        {
+          "id": 3999612,
+          "tag": "Wecht",
+          "slug": null
+        }
+      ]
     }
   ],
-  "sets": [],
-  "games": [],
-  "complete": false,
-  "source": "research_notes/ub-smash-royale"
+  "sets": [
+    {
+      "id": "73204081",
+      "wPlayers": [
+        {
+          "id": 2191110,
+          "tag": "captinricard"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2450682,
+          "tag": "DG"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "73204112",
+      "wPlayers": [
+        {
+          "id": 2450682,
+          "tag": "DG"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73204111",
+      "wPlayers": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2025333,
+          "tag": "Playmaker"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73204109",
+      "wPlayers": [
+        {
+          "id": 2025333,
+          "tag": "Playmaker"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2427518,
+          "tag": "GrayGhost110"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73204110",
+      "wPlayers": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "73204107",
+      "wPlayers": [
+        {
+          "id": 2427518,
+          "tag": "GrayGhost110"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2348185,
+          "tag": "Drew"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "73204108",
+      "wPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2649169,
+          "tag": "C"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "73204080",
+      "wPlayers": [
+        {
+          "id": 2191110,
+          "tag": "captinricard"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2450682,
+          "tag": "DG"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "73204105",
+      "wPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73204104",
+      "wPlayers": [
+        {
+          "id": 2427518,
+          "tag": "GrayGhost110"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2976929,
+          "tag": "WoJo"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "73204103",
+      "wPlayers": [
+        {
+          "id": 2348185,
+          "tag": "Drew"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2994432,
+          "tag": "Smelvin"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73204078",
+      "wPlayers": [
+        {
+          "id": 2191110,
+          "tag": "captinricard"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2025333,
+          "tag": "Playmaker"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73204106",
+      "wPlayers": [
+        {
+          "id": 2649169,
+          "tag": "C"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2463256,
+          "tag": "StummyTroubles"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73204079",
+      "wPlayers": [
+        {
+          "id": 2450682,
+          "tag": "DG"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73204100",
+      "wPlayers": [
+        {
+          "id": 2427518,
+          "tag": "GrayGhost110"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4783618,
+          "tag": "bad at tha game :3"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73204077",
+      "wPlayers": [
+        {
+          "id": 2450682,
+          "tag": "DG"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2348185,
+          "tag": "Drew"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73204102",
+      "wPlayers": [
+        {
+          "id": 2463256,
+          "tag": "StummyTroubles"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3999612,
+          "tag": "Wecht"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73204075",
+      "wPlayers": [
+        {
+          "id": 2025333,
+          "tag": "Playmaker"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73204076",
+      "wPlayers": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2976929,
+          "tag": "WoJo"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73204074",
+      "wPlayers": [
+        {
+          "id": 2191110,
+          "tag": "captinricard"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2649169,
+          "tag": "C"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73204068",
+      "wPlayers": [
+        {
+          "id": 1256236,
+          "tag": "felix"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2427518,
+          "tag": "GrayGhost110"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "73204073",
+      "wPlayers": [
+        {
+          "id": 2348185,
+          "tag": "Drew"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2463256,
+          "tag": "StummyTroubles"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73204071",
+      "wPlayers": [
+        {
+          "id": 2976929,
+          "tag": "WoJo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "73204067",
+      "wPlayers": [
+        {
+          "id": 2649169,
+          "tag": "C"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2994432,
+          "tag": "Smelvin"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73204069",
+      "wPlayers": [
+        {
+          "id": 2025333,
+          "tag": "Playmaker"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4783618,
+          "tag": "bad at tha game :3"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73204072",
+      "wPlayers": [
+        {
+          "id": 2450682,
+          "tag": "DG"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3999612,
+          "tag": "Wecht"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [
+    {
+      "wChar": "Ganondorf",
+      "lChar": "Ike",
+      "wEntrant": "16271919",
+      "lEntrant": "16271789",
+      "wPlayers": [
+        {
+          "id": 2450682,
+          "tag": "DG"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2191110,
+          "tag": "captinricard"
+        }
+      ],
+      "setId": "73204081"
+    },
+    {
+      "wChar": "Chrom",
+      "lChar": "Ganondorf",
+      "wEntrant": "16271789",
+      "lEntrant": "16271919",
+      "wPlayers": [
+        {
+          "id": 2191110,
+          "tag": "captinricard"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2450682,
+          "tag": "DG"
+        }
+      ],
+      "setId": "73204081"
+    },
+    {
+      "wChar": "Ganondorf",
+      "lChar": "Donkey Kong",
+      "wEntrant": "16271919",
+      "lEntrant": "16271789",
+      "wPlayers": [
+        {
+          "id": 2450682,
+          "tag": "DG"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2191110,
+          "tag": "captinricard"
+        }
+      ],
+      "setId": "73204081"
+    },
+    {
+      "wChar": "Joker",
+      "lChar": "Ganondorf",
+      "wEntrant": "16271789",
+      "lEntrant": "16271919",
+      "wPlayers": [
+        {
+          "id": 2191110,
+          "tag": "captinricard"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2450682,
+          "tag": "DG"
+        }
+      ],
+      "setId": "73204081"
+    },
+    {
+      "wChar": "Joker",
+      "lChar": "Ganondorf",
+      "wEntrant": "16271789",
+      "lEntrant": "16271919",
+      "wPlayers": [
+        {
+          "id": 2191110,
+          "tag": "captinricard"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2450682,
+          "tag": "DG"
+        }
+      ],
+      "setId": "73204081"
+    }
+  ],
+  "complete": true,
+  "fetchedAt": 1797522804948,
+  "source": "start.gg"
 }

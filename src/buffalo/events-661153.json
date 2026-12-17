@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1128619,
+    "name": "Ultimate Doubles",
+    "slug": "tournament/ub-smash-club-farewell-corey-james/event/ultimate-doubles",
+    "numEntrants": 13,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1123036,
+    "name": "Redemption Bracket",
+    "slug": "tournament/ub-smash-club-farewell-corey-james/event/redemption-bracket",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1123035,
+    "name": "Ultimate Singles",
+    "slug": "tournament/ub-smash-club-farewell-corey-james/event/ultimate-singles",
+    "numEntrants": 51,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1131542,
+    "name": "Battle of the Departing TOs",
+    "slug": "tournament/ub-smash-club-farewell-corey-james/event/battle-of-the-departing-tos",
+    "numEntrants": 2,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

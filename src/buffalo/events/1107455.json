@@ -1,0 +1,1031 @@
+{
+  "tournament": {
+    "id": 653193,
+    "name": "Grant Street City Showdown 4",
+    "slug": "tournament/grant-street-city-showdown-4",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "271 Grant St, Buffalo, NY 14213, USA",
+    "numAttendees": 74,
+    "startAt": 1714233600,
+    "endAt": 1714262400,
+    "isOnline": false,
+    "lat": 42.9213612,
+    "lng": -78.8899663,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1107455,
+    "name": "Street Fighter 6",
+    "slug": "tournament/grant-street-city-showdown-4/event/street-fighter-6",
+    "numEntrants": 18,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  },
+  "entrants": [
+    {
+      "name": "PG | Devilish_Dio",
+      "players": [
+        {
+          "id": 3786915,
+          "tag": "Devilish_Dio",
+          "slug": "user/cf8e2187"
+        }
+      ]
+    },
+    {
+      "name": "Quazimojoe",
+      "players": [
+        {
+          "id": 545129,
+          "tag": "Quazimojoe",
+          "slug": "user/9202bd98"
+        }
+      ]
+    },
+    {
+      "name": "ONi/AGN | MacsSama",
+      "players": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama",
+          "slug": "user/72df2444"
+        }
+      ]
+    },
+    {
+      "name": "Submarine",
+      "players": [
+        {
+          "id": 3244895,
+          "tag": "Submarine",
+          "slug": "user/8755c9f5"
+        }
+      ]
+    },
+    {
+      "name": "PG | Blackstar",
+      "players": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar",
+          "slug": "user/843b9a62"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Brando",
+      "players": [
+        {
+          "id": 1336928,
+          "tag": "Brando",
+          "slug": "user/dacd10c0"
+        }
+      ]
+    },
+    {
+      "name": "Cheezy T",
+      "players": [
+        {
+          "id": 436174,
+          "tag": "Cheezy T",
+          "slug": "user/7a9efdc4"
+        }
+      ]
+    },
+    {
+      "name": "UnbuffBane",
+      "players": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane",
+          "slug": "user/aa8893c1"
+        }
+      ]
+    },
+    {
+      "name": "Cheesenut",
+      "players": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut",
+          "slug": "user/ce6501b3"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Bourgeois Tag",
+      "players": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "TTT | NeoRussell",
+      "players": [
+        {
+          "id": 157384,
+          "tag": "Zatarra",
+          "slug": "user/9b943b23"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Doropipa",
+      "players": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa",
+          "slug": "user/328893f7"
+        }
+      ]
+    },
+    {
+      "name": "Station",
+      "players": [
+        {
+          "id": 154526,
+          "tag": "Station",
+          "slug": "user/58482d8f"
+        }
+      ]
+    },
+    {
+      "name": "JAYFOS",
+      "players": [
+        {
+          "id": 835778,
+          "tag": "JAYFOS",
+          "slug": "user/05bb6e3f"
+        }
+      ]
+    },
+    {
+      "name": "Toxic | LeagueOfLegends",
+      "players": [
+        {
+          "id": 3649811,
+          "tag": "Yamcha",
+          "slug": "user/78a731c0"
+        }
+      ]
+    },
+    {
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "name": "RKG | Abbey Street",
+      "players": [
+        {
+          "id": 48361,
+          "tag": "Abbey Street",
+          "slug": "user/70cab062"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Tea N Tea",
+      "players": [
+        {
+          "id": 3717701,
+          "tag": "Tea N Tea",
+          "slug": "user/767d1f09"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "ONi/AGN | MacsSama",
+      "players": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama",
+          "slug": "user/72df2444"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Station",
+      "players": [
+        {
+          "id": 154526,
+          "tag": "Station",
+          "slug": "user/58482d8f"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Cheezy T",
+      "players": [
+        {
+          "id": 436174,
+          "tag": "Cheezy T",
+          "slug": "user/7a9efdc4"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "PG | Blackstar",
+      "players": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar",
+          "slug": "user/843b9a62"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Toxic | LeagueOfLegends",
+      "players": [
+        {
+          "id": 3649811,
+          "tag": "Yamcha",
+          "slug": "user/78a731c0"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "JAYFOS",
+      "players": [
+        {
+          "id": 835778,
+          "tag": "JAYFOS",
+          "slug": "user/05bb6e3f"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "TTT | NeoRussell",
+      "players": [
+        {
+          "id": 157384,
+          "tag": "Zatarra",
+          "slug": "user/9b943b23"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Quazimojoe",
+      "players": [
+        {
+          "id": 545129,
+          "tag": "Quazimojoe",
+          "slug": "user/9202bd98"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | Brando",
+      "players": [
+        {
+          "id": 1336928,
+          "tag": "Brando",
+          "slug": "user/dacd10c0"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | Doropipa",
+      "players": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa",
+          "slug": "user/328893f7"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "UnbuffBane",
+      "players": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane",
+          "slug": "user/aa8893c1"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "BFGC | Bourgeois Tag",
+      "players": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Submarine",
+      "players": [
+        {
+          "id": 3244895,
+          "tag": "Submarine",
+          "slug": "user/8755c9f5"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "PG | Devilish_Dio",
+      "players": [
+        {
+          "id": 3786915,
+          "tag": "Devilish_Dio",
+          "slug": "user/cf8e2187"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "RKG | Abbey Street",
+      "players": [
+        {
+          "id": 48361,
+          "tag": "Abbey Street",
+          "slug": "user/70cab062"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "BFGC | Tea N Tea",
+      "players": [
+        {
+          "id": 3717701,
+          "tag": "Tea N Tea",
+          "slug": "user/767d1f09"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Cheesenut",
+      "players": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut",
+          "slug": "user/ce6501b3"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "74008776",
+      "wPlayers": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "74008862",
+      "wPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 436174,
+          "tag": "Cheezy T"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "74008861",
+      "wPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "74008775",
+      "wPlayers": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 436174,
+          "tag": "Cheezy T"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "74008860",
+      "wPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 835778,
+          "tag": "JAYFOS"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "74008859",
+      "wPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3649811,
+          "tag": "Yamcha"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "74008858",
+      "wPlayers": [
+        {
+          "id": 835778,
+          "tag": "JAYFOS"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 157384,
+          "tag": "Zatarra"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "74008857",
+      "wPlayers": [
+        {
+          "id": 3649811,
+          "tag": "Yamcha"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 545129,
+          "tag": "Quazimojoe"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "74008773",
+      "wPlayers": [
+        {
+          "id": 436174,
+          "tag": "Cheezy T"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "74008774",
+      "wPlayers": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "74008854",
+      "wPlayers": [
+        {
+          "id": 3649811,
+          "tag": "Yamcha"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "74008852",
+      "wPlayers": [
+        {
+          "id": 545129,
+          "tag": "Quazimojoe"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "74008855",
+      "wPlayers": [
+        {
+          "id": 157384,
+          "tag": "Zatarra"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "74008856",
+      "wPlayers": [
+        {
+          "id": 835778,
+          "tag": "JAYFOS"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1336928,
+          "tag": "Brando"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "74008850",
+      "wPlayers": [
+        {
+          "id": 1336928,
+          "tag": "Brando"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "74008772",
+      "wPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "74008770",
+      "wPlayers": [
+        {
+          "id": 436174,
+          "tag": "Cheezy T"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 545129,
+          "tag": "Quazimojoe"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "74008848",
+      "wPlayers": [
+        {
+          "id": 157384,
+          "tag": "Zatarra"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3244895,
+          "tag": "Submarine"
+        }
+      ],
+      "wScore": 4,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "74008771",
+      "wPlayers": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 835778,
+          "tag": "JAYFOS"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "74008763",
+      "wPlayers": [
+        {
+          "id": 545129,
+          "tag": "Quazimojoe"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 157384,
+          "tag": "Zatarra"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "74008843",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 48361,
+          "tag": "Abbey Street"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "74008846",
+      "wPlayers": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3786915,
+          "tag": "Devilish_Dio"
+        }
+      ],
+      "wScore": 1,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "74008767",
+      "wPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "74008827",
+      "wPlayers": [
+        {
+          "id": 48361,
+          "tag": "Abbey Street"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3717701,
+          "tag": "Tea N Tea"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "74008835",
+      "wPlayers": [
+        {
+          "id": 3244895,
+          "tag": "Submarine"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "74008769",
+      "wPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3649811,
+          "tag": "Yamcha"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "74008768",
+      "wPlayers": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 48361,
+          "tag": "Abbey Street"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "74008761",
+      "wPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1336928,
+          "tag": "Brando"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "74008765",
+      "wPlayers": [
+        {
+          "id": 1527029,
+          "tag": "MacsSama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3786915,
+          "tag": "Devilish_Dio"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "74008764",
+      "wPlayers": [
+        {
+          "id": 436174,
+          "tag": "Cheezy T"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "74008766",
+      "wPlayers": [
+        {
+          "id": 835778,
+          "tag": "JAYFOS"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "74008754",
+      "wPlayers": [
+        {
+          "id": 3786915,
+          "tag": "Devilish_Dio"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3244895,
+          "tag": "Submarine"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "74008762",
+      "wPlayers": [
+        {
+          "id": 3649811,
+          "tag": "Yamcha"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "74008746",
+      "wPlayers": [
+        {
+          "id": 1336928,
+          "tag": "Brando"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3717701,
+          "tag": "Tea N Tea"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797522804948,
+  "source": "start.gg"
+}

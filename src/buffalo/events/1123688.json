@@ -3,10 +3,20 @@
     "id": 661512,
     "name": "Smash Royale #12 - UB Smash Club",
     "slug": "tournament/smash-royale-12-ub-smash-club",
-    "startAt": 1713999600,
     "city": "Amherst",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "45 Lee Rd, Amherst, NY 14228, USA",
+    "numAttendees": 62,
+    "startAt": 1713999600,
+    "endAt": 1714014000,
+    "isOnline": false,
+    "lat": 43.0003462,
+    "lng": -78.7850373,
+    "owner": {
+      "id": 625623
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1123688,
@@ -34,7 +44,8 @@
       "players": [
         {
           "id": 4029538,
-          "tag": "Runsted"
+          "tag": "Runsted",
+          "slug": null
         }
       ]
     },
@@ -43,7 +54,8 @@
       "players": [
         {
           "id": 4029556,
-          "tag": "Gubby"
+          "tag": "Gubby",
+          "slug": null
         }
       ]
     },
@@ -52,7 +64,8 @@
       "players": [
         {
           "id": 4029558,
-          "tag": "Coolbeans21"
+          "tag": "Coolbeans21",
+          "slug": null
         }
       ]
     },
@@ -91,7 +104,8 @@
       "players": [
         {
           "id": 4029532,
-          "tag": "Dylan"
+          "tag": "Dylan",
+          "slug": null
         }
       ]
     },
@@ -110,7 +124,8 @@
       "players": [
         {
           "id": 4029557,
-          "tag": "Orla"
+          "tag": "Orla",
+          "slug": null
         }
       ]
     },
@@ -169,7 +184,8 @@
       "players": [
         {
           "id": 4029543,
-          "tag": "Divine"
+          "tag": "Divine",
+          "slug": null
         }
       ]
     },
@@ -178,7 +194,8 @@
       "players": [
         {
           "id": 4029555,
-          "tag": "Theno"
+          "tag": "Theno",
+          "slug": null
         }
       ]
     },
@@ -187,7 +204,8 @@
       "players": [
         {
           "id": 4029528,
-          "tag": "Guy"
+          "tag": "Guy",
+          "slug": null
         }
       ]
     }
@@ -265,7 +283,8 @@
       "players": [
         {
           "id": 4029538,
-          "tag": "Runsted"
+          "tag": "Runsted",
+          "slug": null
         }
       ]
     },
@@ -279,10 +298,428 @@
           "slug": "user/333ccb37"
         }
       ]
+    },
+    {
+      "placement": 9,
+      "name": "Guy",
+      "players": [
+        {
+          "id": 4029528,
+          "tag": "Guy",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Orla",
+      "players": [
+        {
+          "id": 4029557,
+          "tag": "Orla",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Amb",
+      "players": [
+        {
+          "id": 4027871,
+          "tag": "Amb",
+          "slug": "user/3f6d47fa"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Sol | Vital",
+      "players": [
+        {
+          "id": 3480773,
+          "tag": "vital",
+          "slug": "user/c33e0a31"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Theno",
+      "players": [
+        {
+          "id": 4029555,
+          "tag": "Theno",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "MysticArts",
+      "players": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts",
+          "slug": "user/b77c4dd1"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Divine",
+      "players": [
+        {
+          "id": 4029543,
+          "tag": "Divine",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Dylan",
+      "players": [
+        {
+          "id": 4029532,
+          "tag": "Dylan",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Gubby",
+      "players": [
+        {
+          "id": 4029556,
+          "tag": "Gubby",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Coolbeans21",
+      "players": [
+        {
+          "id": 4029558,
+          "tag": "Coolbeans21",
+          "slug": null
+        }
+      ]
     }
   ],
-  "sets": [],
+  "sets": [
+    {
+      "id": "73801458",
+      "wPlayers": [
+        {
+          "id": 1803603,
+          "tag": "BlxckGnarly"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "73801457",
+      "wPlayers": [
+        {
+          "id": 1803603,
+          "tag": "BlxckGnarly"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2431415,
+          "tag": "RenzZlax"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73801455",
+      "wPlayers": [
+        {
+          "id": 1803603,
+          "tag": "BlxckGnarly"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2427518,
+          "tag": "GrayGhost110"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "73801456",
+      "wPlayers": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2649169,
+          "tag": "C"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73801454",
+      "wPlayers": [
+        {
+          "id": 2431415,
+          "tag": "RenzZlax"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2899697,
+          "tag": "QBrawl"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73801452",
+      "wPlayers": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4029538,
+          "tag": "Runsted"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "73801453",
+      "wPlayers": [
+        {
+          "id": 2649169,
+          "tag": "C"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2994432,
+          "tag": "Smelvin"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73801451",
+      "wPlayers": [
+        {
+          "id": 1803603,
+          "tag": "BlxckGnarly"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4029532,
+          "tag": "Dylan"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73801448",
+      "wPlayers": [
+        {
+          "id": 2899697,
+          "tag": "QBrawl"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4029555,
+          "tag": "Theno"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73801444",
+      "wPlayers": [
+        {
+          "id": 4029538,
+          "tag": "Runsted"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4029528,
+          "tag": "Guy"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73801446",
+      "wPlayers": [
+        {
+          "id": 2649169,
+          "tag": "C"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4027871,
+          "tag": "Amb"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73801447",
+      "wPlayers": [
+        {
+          "id": 2994432,
+          "tag": "Smelvin"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3480773,
+          "tag": "vital"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73801429",
+      "wPlayers": [
+        {
+          "id": 4029538,
+          "tag": "Runsted"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4029556,
+          "tag": "Gubby"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73801437",
+      "wPlayers": [
+        {
+          "id": 2899697,
+          "tag": "QBrawl"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4029558,
+          "tag": "Coolbeans21"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "73801445",
+      "wPlayers": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4029557,
+          "tag": "Orla"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73801450",
+      "wPlayers": [
+        {
+          "id": 2427518,
+          "tag": "GrayGhost110"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4029543,
+          "tag": "Divine"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73801449",
+      "wPlayers": [
+        {
+          "id": 2431415,
+          "tag": "RenzZlax"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/ub-smash-royale"
+  "complete": true,
+  "fetchedAt": 1797522804948,
+  "source": "start.gg"
 }

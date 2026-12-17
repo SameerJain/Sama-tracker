@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1121935,
+    "name": "Melee Amateur bracket",
+    "slug": "tournament/pummel-pallet-town-5/event/melee-amateur-bracket",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  {
+    "id": 1121934,
+    "name": "Melee Doubles",
+    "slug": "tournament/pummel-pallet-town-5/event/melee-doubles",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  {
+    "id": 1121933,
+    "name": "Melee Singles",
+    "slug": "tournament/pummel-pallet-town-5/event/melee-singles",
+    "numEntrants": 7,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  }
+]

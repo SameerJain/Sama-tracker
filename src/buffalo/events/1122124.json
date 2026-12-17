@@ -3,8 +3,20 @@
     "id": 660638,
     "name": "UB Playing Melee #22",
     "slug": "tournament/ub-playing-melee-22",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "45 Lee Rd, Buffalo, NY 14228, USA",
+    "numAttendees": 13,
     "startAt": 1713999600,
-    "isOnline": false
+    "endAt": 1714010400,
+    "isOnline": false,
+    "lat": 43.0004893,
+    "lng": -78.78497829999999,
+    "owner": {
+      "id": 903755
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1122124,
@@ -42,7 +54,8 @@
       "players": [
         {
           "id": 4029828,
-          "tag": "Jank"
+          "tag": "Jank",
+          "slug": null
         }
       ]
     },
@@ -233,6 +246,61 @@
           "id": 2621867,
           "tag": "Broot",
           "slug": "user/9d13a542"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Samatron",
+      "players": [
+        {
+          "id": 1176894,
+          "tag": "Samatron",
+          "slug": "user/f64a83c8"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "IBMA | ayeMerks",
+      "players": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks",
+          "slug": "user/8d6a2ea4"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "fLc | Jank",
+      "players": [
+        {
+          "id": 4029828,
+          "tag": "Jank",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "bufu",
+      "players": [
+        {
+          "id": 1278911,
+          "tag": "bufu",
+          "slug": "user/c5eb14bf"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Gutman",
+      "players": [
+        {
+          "id": 2696527,
+          "tag": "Gutman",
+          "slug": "user/dae09d76"
         }
       ]
     }
@@ -977,6 +1045,7 @@
       "setId": "73795163"
     }
   ],
-  "complete": false,
-  "source": "research_notes/ub-smash-royale"
+  "complete": true,
+  "fetchedAt": 1797522804948,
+  "source": "start.gg"
 }

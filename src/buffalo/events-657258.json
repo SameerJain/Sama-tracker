@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1115514,
+    "name": "Street",
+    "slug": "tournament/monday-night-smashball-lights-out/event/street",
+    "numEntrants": 1,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  },
+  {
+    "id": 1115513,
+    "name": "Ultimate Singles",
+    "slug": "tournament/monday-night-smashball-lights-out/event/ultimate-singles",
+    "numEntrants": 14,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

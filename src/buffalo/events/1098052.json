@@ -1,0 +1,236 @@
+{
+  "tournament": {
+    "id": 648400,
+    "name": "Pummel @ Pallet Town #4",
+    "slug": "tournament/pummel-pallet-town-4",
+    "city": "Depew",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "6041 Transit Rd, Depew, NY 14043, USA",
+    "numAttendees": 14,
+    "startAt": 1713110100,
+    "endAt": 1713132000,
+    "isOnline": false,
+    "lat": 42.919735,
+    "lng": -78.6963696,
+    "owner": {
+      "id": 17322
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1098052,
+    "name": "Melee Amateur bracket",
+    "slug": "tournament/pummel-pallet-town-4/event/melee-amateur-bracket",
+    "numEntrants": 5,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "name": "trashyboi",
+      "players": [
+        {
+          "id": 4007158,
+          "tag": "trashyboi",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "GarboZarbo",
+      "players": [
+        {
+          "id": 3861523,
+          "tag": "GarboZarbo",
+          "slug": "user/66bad21b"
+        }
+      ]
+    },
+    {
+      "name": "Already Nutted",
+      "players": [
+        {
+          "id": 4007362,
+          "tag": "Already Nutted",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Empty",
+      "players": [
+        {
+          "id": 426689,
+          "tag": "Empty",
+          "slug": "user/01a7fb59"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 2,
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "GarboZarbo",
+      "players": [
+        {
+          "id": 3861523,
+          "tag": "GarboZarbo",
+          "slug": "user/66bad21b"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Empty",
+      "players": [
+        {
+          "id": 426689,
+          "tag": "Empty",
+          "slug": "user/01a7fb59"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Already Nutted",
+      "players": [
+        {
+          "id": 4007362,
+          "tag": "Already Nutted",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "trashyboi",
+      "players": [
+        {
+          "id": 4007158,
+          "tag": "trashyboi",
+          "slug": null
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "73402626",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3861523,
+          "tag": "GarboZarbo"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "73402624",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 426689,
+          "tag": "Empty"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "73402639",
+      "wPlayers": [
+        {
+          "id": 4007362,
+          "tag": "Already Nutted"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4007158,
+          "tag": "trashyboi"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73402621",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4007158,
+          "tag": "trashyboi"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "73402625",
+      "wPlayers": [
+        {
+          "id": 3861523,
+          "tag": "GarboZarbo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4007362,
+          "tag": "Already Nutted"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797522804948,
+  "source": "start.gg"
+}

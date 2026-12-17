@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1107444,
+    "name": "Tekken Ball",
+    "slug": "tournament/grant-street-city-showdown-4/event/tekken-ball",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  {
+    "id": 1107450,
+    "name": "Smash Ultimate",
+    "slug": "tournament/grant-street-city-showdown-4/event/smash-ultimate",
+    "numEntrants": 12,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1107451,
+    "name": "Tekken 8",
+    "slug": "tournament/grant-street-city-showdown-4/event/tekken-8",
+    "numEntrants": 49,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  {
+    "id": 1107453,
+    "name": "UNI2",
+    "slug": "tournament/grant-street-city-showdown-4/event/uni2",
+    "numEntrants": 7,
+    "videogame": {
+      "id": 50203,
+      "displayName": "Under Night In-Birth II Sys:Celes"
+    }
+  },
+  {
+    "id": 1107455,
+    "name": "Street Fighter 6",
+    "slug": "tournament/grant-street-city-showdown-4/event/street-fighter-6",
+    "numEntrants": 18,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  }
+]
