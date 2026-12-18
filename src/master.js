@@ -2,13 +2,13 @@ import crypto from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { masterScript } from './master/client.js';
 import { botAvatar, masterAction, masterSnapshot, masterSnapshotWithDeployments } from './master/dashboard.js';
+import { masterKey } from './message-settings.js';
 
-export { masterAction, masterSnapshot, masterSnapshotWithDeployments };
+export { masterAction, masterKey, masterSnapshot, masterSnapshotWithDeployments };
 export { masterServers, setMasterClient } from './master/dashboard.js';
 
 // closed master web view. same pattern as sam.ai's admin page: one password kept in the env,
 // sent as Authorization: Bearer, checked on every API call. the page itself holds no data.
-export const masterKey = (env = process.env) => env.MASTER_KEY ?? env.ADMIN_SECRET ?? '';
 
 // wrong passwords per caller, so the public port can't be used to guess MASTER_KEY. railway's edge sets x-real-ip
 // to the caller's address and replaces any copy they send. 10 misses in 15 minutes locks that address out until

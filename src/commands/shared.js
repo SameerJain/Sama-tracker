@@ -10,7 +10,7 @@ import { ApiError } from '../errors.js';
 import { findAccount, linkedElsewhere } from '../accounts.js';
 import { t, count, listOf, language } from '../i18n.js';
 import { COMMAND_GROUPS, MEMBER_H2H, MEMBER_SCOUT, groupOf } from './definitions.js';
-import { commandsOn } from '../message-settings.js';
+import { commandsOn, withSetup } from '../message-settings.js';
 import { buttonPlayer, keptPromises } from './history.js';
 
 // a slow lookup's reply says how far along start.gg is once there's at least this long left, or this long
@@ -526,7 +526,7 @@ const flag = (interaction, name) => interaction.options.getBoolean(name) ?? fals
 function turnedOff(interaction, name) {
   const group = interaction.master ? null : groupOf(name);
   if (!group || commandsOn(group)) return null;
-  return t`That's turned off in this server (**${t(COMMAND_GROUPS[group].label)}**). A TO can turn it back on with \`/t-o feature-select\`.`;
+  return withSetup(t`That's turned off in this server (**${t(COMMAND_GROUPS[group].label)}**).`, t('A TO can turn it back on with `/t-o feature-select`.'));
 }
 
 export {

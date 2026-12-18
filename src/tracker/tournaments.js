@@ -25,7 +25,8 @@ export async function makeTournamentEvents(guild = currentChannel()?.guild) {
     try {
       // the description wants the close time and the events, which the saved tournament doesn't have
       const found = await startgg.getRegistrationById(tournament.id);
-      if (!found || !(found.startAt > secondsNow())) continue;
+      // a TO can stop tracking it while start.gg answers
+      if (!tournament.tracked || !found || !(found.startAt > secondsNow())) continue;
       const { error } = await ensureDiscordEvent(found, guild);
       if (error) console.error(`discord event for ${named(tournament)}: ${error}`);
     } catch (err) {

@@ -6,22 +6,21 @@ import { messageEnabled, messageSettings, playersFor, savedList, savedPlayers } 
 import { t } from '../i18n.js';
 import { currentChannel, secondsNow } from './shared.js';
 
-// All three weekly posts use the same set and placement lookups, even when their audiences overlap.
-async function weeklyRows(players, period) {
-  const rows = [];
-  const played = await startgg.getActivePlayers(players.map((player) => player.playerId), period.since);
-  for (const player of players) {
-    if (!played.has(player.playerId)) continue;
+// All three weekly posts use the same set and placement lookups, even when their audiences overlap. Everyone's go in
+// start.gg's line at once, since one player at a time took minutes.
+export async function weeklyRows(players, period) {
+  const active = await startgg.getActivePlayers(players.map((player) => player.playerId), period.since);
+  const rows = await Promise.all(players.filter((player) => active.has(player.playerId)).map(async (player) => {
     const sets = await startgg.getPeriodHistory(player.playerId, period.since, period.until);
     const summary = periodSummary(player, sets, [], period.since, period.until);
-    if (!summary.played.length) continue;
+    if (!summary.played.length) return null;
     // Include finishes for events that began before this week but had sets in it.
-    const events = await startgg.getEventHistory(player.userId);
+    const events = await startgg.getEventHistory(player.userId, { recent: true });
     const playedEvents = new Set(summary.played.map(({ set }) => set.event.slug));
     summary.finishes = events.filter(({ event, dq }) => !dq && playedEvents.has(event.slug));
-    rows.push({ player, summary });
-  }
-  return rows.sort((a, b) => a.player.tag.localeCompare(b.player.tag));
+    return { player, summary };
+  }));
+  return rows.filter(Boolean).sort((a, b) => a.player.tag.localeCompare(b.player.tag));
 }
 
 export async function postWeeklyRecap(postChannel = currentChannel(), now = secondsNow()) {

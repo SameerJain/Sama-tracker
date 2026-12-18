@@ -33,7 +33,7 @@ import { split } from '../embeds/shared.js';
 
 import { help } from './help.js';
 import { ANYWHERE, COMMAND_GROUPS, MEMBER_H2H, MEMBER_SCOUT, commands } from './definitions.js';
-import { messageEnabled, messageSettings } from '../message-settings.js';
+import { messageEnabled, messageSettings, withSetup } from '../message-settings.js';
 import { commandsFor } from '../i18n.js';
 
 export { commands, registeredCommands } from './definitions.js';
@@ -153,10 +153,10 @@ function wrongChannel(interaction, name = interaction.commandName) {
   if (!interaction.channelId) return null;
   const parent = interaction.channel?.isThread?.() ? interaction.channel.parentId : null;
   if (channelId && (interaction.channelId === channelId || parent === channelId)) return null;
-  if (statsId) return t`Use stat commands in <#${statsId}>. A TO picks that channel with \`/t-o channels\`.`;
+  if (statsId) return withSetup(t`Use stat commands in <#${statsId}>.`, t('A TO picks that channel with `/t-o channels`.'));
   return channelId
-    ? t`Use the bot in <#${channelId}>. A TO picks the channel with \`/t-o auto-posts channel:\`.`
-    : t('A TO needs to pick the bot channel with `/t-o auto-posts channel:` first.');
+    ? withSetup(t`Use the bot in <#${channelId}>.`, t('A TO picks the channel with `/t-o auto-posts channel:`.'))
+    : withSetup(t('This server has no bot channel yet.'), t('A TO picks it with `/t-o auto-posts channel:`.'));
 }
 
 const withEphemeral = (payload) => ({ ...payload, flags: MessageFlags.Ephemeral });

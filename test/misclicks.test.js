@@ -266,12 +266,12 @@ function command(commandName, { group = null, subcommand = null, values = {}, us
 let commandsRun = 0;
 
 // pressing a button on the message something answered with
-async function press(message, label, user = 'runner', guildId = null, { to = true } = {}) {
+async function press(message, label, user = 'runner', guildId = null, { to = true, guild = null } = {}) {
   const button = message.components.flatMap((row) => row.toJSON().components).find((each) => each.label === label);
   assert.ok(button, `no ${label} button`);
   const calls = [];
   const click = {
-    calls, customId: button.custom_id, user: { id: user }, guildId, isButton: () => true, memberPermissions: { has: () => to },
+    calls, customId: button.custom_id, user: { id: user }, guildId, guild, isButton: () => true, memberPermissions: { has: () => to },
     reply: async (result) => calls.push(['reply', result]),
     update: async (result) => calls.push(['update', result]),
     editReply: async (result) => calls.push(['edit', result]),
@@ -515,6 +515,79 @@ test('/tournament remove asks first, Undo puts it back, and auto-track leaves a 
   assert.deepEqual(state.tournaments[6].tracked, switches);
   assert.deepEqual(state.tournaments[6].reminder, { next: 1 });
   assert.equal(state.tournaments[6].autoSkip, undefined);
+});
+
+// a server with one discord event in it, 60 for tournament 6. edit can be made to fail
+function eventServer(event, edit = async (each, changes) => Object.assign(each, changes)) {
+  const store = new Map(event ? [[event.id, event]] : []);
+  return {
+    id: 'guild-1', members: { me: { permissions: { has: () => true } } },
+    scheduledEvents: {
+      fetch: async () => store, edit,
+      create: async (options) => ({ id: '61', url: 'https://discord.com/events/guild-1/61', ...options }),
+    },
+  };
+}
+
+// stops tracking tournament 6, whose discord event is saved as saved, and gives the question and the press
+async function stopWithEvent(guild, saved = { eventId: '60', startAt: now + 86400, endAt: now + 90000 }) {
+  state.tournaments = { 6: { id: 6, slug: 'tournament/soon', name: 'Soon', startAt: now + 86400, entries: [], userIds: [], tracked: { by: 'manual', at: now, posts: {} } } };
+  state.discordEvents = { 6: saved };
+  const remove = command('t-o', { group: 'tournament', subcommand: 'remove', values: { tournament: 'soon' } });
+  await handleCommand(remove);
+  return { question: remove.calls[0][1], stopped: await press(remove.calls[0][1], 'Stop tracking', 'runner', null, { guild }) };
+}
+
+test('stopping a tournament cancels its Discord event, and Undo makes it again', async () => {
+  const event = { id: '60', status: 1 };
+  const guild = eventServer(event);
+  const { question, stopped } = await stopWithEvent(guild);
+  assert.equal(question.content, 'Stop tracking Soon? Everything it posts stops, and its Discord event gets cancelled.');
+  assert.deepEqual(stopped.calls.map(([kind, { content }]) => [kind, content]), [
+    ['update', 'Stopped tracking Soon.'], ['edit', 'Stopped tracking Soon and cancelled its Discord event.'],
+  ]);
+  assert.equal(event.status, 4);
+  // forgotten, so tracking it again can make another
+  assert.equal(state.discordEvents[6], undefined);
+
+  const found = { id: 6, name: 'Soon', slug: 'tournament/soon', startAt: now + 86400, endAt: now + 90000, events: [], images: [] };
+  let tournament = found;
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async () => ({ ok: true, json: async () => ({ data: { tournament } }) });
+  try {
+    const undone = await press(stopped.calls[0][1], 'Undo', 'runner', null, { guild });
+    assert.equal(undone.calls[0][1].content, 'Tracking Soon again, with the same settings as before.');
+    assert.equal(undone.calls[1][1].content, `Tracking Soon again, with the same settings as before.\nMade a Discord event for Soon on <t:${now + 86400}:F>: https://discord.com/events/guild-1/61`);
+    assert.equal(state.discordEvents[6].eventId, '61');
+
+    // deleted on start.gg since, so there's nothing to make one from
+    tournament = null;
+    const again = await stopWithEvent(eventServer({ id: '60', status: 1 }));
+    assert.deepEqual((await press(again.stopped.calls[0][1], 'Undo', 'runner', null, { guild })).calls.map(([kind]) => kind), ['update']);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test('stopping a tournament ends an event that is going, skips one a mod took down, and says when Discord refuses', async (t) => {
+  const going = { id: '60', status: 2 };
+  await stopWithEvent(eventServer(going));
+  assert.equal(going.status, 3, 'discord ends a live event instead of cancelling it');
+
+  const gone = await stopWithEvent(eventServer(null));
+  assert.deepEqual(gone.stopped.calls.map(([, { content }]) => content), ['Stopped tracking Soon.']);
+  assert.ok(state.discordEvents[6], 'a deleted one stays remembered, so it isn\'t made again');
+
+  const over = await stopWithEvent(eventServer({ id: '60', status: 1 }), { eventId: '60', startAt: now - 90000, endAt: now - 80000 });
+  assert.equal(over.question.content, 'Stop tracking Soon? Everything it posts stops.');
+  assert.deepEqual(over.stopped.calls.map(([kind]) => kind), ['update']);
+
+  const errors = t.mock.method(console, 'error', () => {});
+  const refused = await stopWithEvent(eventServer({ id: '60', status: 1 }, async () => { throw new Error('Missing Permissions'); }));
+  assert.equal(refused.stopped.calls[1][1].content, 'Stopped tracking Soon, but I couldn\'t cancel its Discord event. Check that I have Manage Events, or cancel it in Discord.');
+  assert.ok(state.discordEvents[6], 'still followed, since it is still up');
+  assert.equal(errors.mock.callCount(), 1);
+  state.discordEvents = {};
 });
 
 test('/notification-settings player:all asks first and changes every tracked player with Discord', async () => {

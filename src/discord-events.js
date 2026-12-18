@@ -160,6 +160,27 @@ export async function ensureDiscordEvent(found, guild) {
   return { url: eventUrl(guild, created), isNew: true };
 }
 
+// still up in discord as far as the bot knows. one saved before end times were kept goes by the server's usual length
+const stillUp = (saved, now) => !saved.gone && (saved.endAt ?? saved.startAt + messageSettings().eventLength * HOUR) > now;
+
+export const hasDiscordEvent = (id) => Boolean(state.discordEvents[id]) && stillUp(state.discordEvents[id], secondsNow());
+
+// discord only lets one that's going be ended, not cancelled
+const cancelEvent = (guild, event) => guild.scheduledEvents.edit(event, {
+  status: event.status === GuildScheduledEventStatus.Active ? GuildScheduledEventStatus.Completed : GuildScheduledEventStatus.Canceled,
+});
+
+// for a tournament a TO stopped tracking. false when a mod already took its event down. a cancelled one is
+// forgotten, so tracking the tournament again can make another
+export async function cancelDiscordEvent(id, guild) {
+  const event = (await guild.scheduledEvents.fetch()).get(state.discordEvents[id].eventId);
+  if (!event) return false;
+  await cancelEvent(guild, event);
+  delete state.discordEvents[id];
+  save();
+  return true;
+}
+
 // the discord events the bot made keep up with start.gg until they start: a new time, end time, cover, name,
 // venue, close time, streams or event list gets edited in, and a tournament deleted or unpublished on start.gg cancels
 // its event. once it's going, until it ends, only the description and place, so a stream a TO adds mid-tournament
@@ -173,9 +194,7 @@ export async function syncDiscordEvents(guild, now = secondsNow()) {
       changed = true;
     }
   }
-  // one saved before end times were kept goes by the server's usual length
-  const due = Object.entries(state.discordEvents)
-    .filter(([, saved]) => !saved.gone && (saved.endAt ?? saved.startAt + messageSettings().eventLength * HOUR) > now);
+  const due = Object.entries(state.discordEvents).filter(([, saved]) => stillUp(saved, now));
   if (due.length && !cantMakeEvents(guild)) {
     // a failed list keeps the prunes above but leaves the syncs for next time
     let events;
@@ -198,7 +217,7 @@ export async function syncDiscordEvents(guild, now = secondsNow()) {
         }
         const found = await getRegistrationById(id);
         if (!found) {
-          await guild.scheduledEvents.edit(event, { status: GuildScheduledEventStatus.Canceled });
+          await cancelEvent(guild, event);
           saved.gone = true;
           changed = true;
           continue;

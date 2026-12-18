@@ -2,32 +2,13 @@ import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
 import { t } from '../i18n.js';
 import { postQueue } from './queue.js';
+import { BILLS_PHOTOS, SABRES_PHOTOS } from './photos.js';
 
-const API = 'https://commons.wikimedia.org/w/api.php';
+const NHL_ROSTER = 'https://api-web.nhle.com/v1/roster/BUF/current';
 // wikimedia asks for a descriptive user agent, and a bare name reads as a generic scraper from a hosting ip
 const USER_AGENT = 'Sama-tracker/1.0 (Buffalo Smash Discord bot)';
-// selected player galleries add photos without pulling in every former Bill's other teams
-const CATEGORIES = [
-  'Bills Mafia', 'Buffalo Bills players', 'Buffalo Bills', 'Highmark Stadium (Orchard Park, New York)', 'New Highmark Stadium', 'Billy Buffalo',
-  'Buffalo Bills coaches', 'War Memorial Stadium (Buffalo, New York)',
-  'Josh Allen in 2018', 'Josh Allen in 2019', 'Josh Allen in 2021', 'Josh Allen in 2025',
-  'James Cook (running back)', 'Terrel Bernard', 'Christian Benford', 'Dawson Knox', 'Greg Rousseau',
-  'Dalton Kincaid', 'Khalil Shakir', 'Keon Coleman', 'Ed Oliver',
-  'Dion Dawkins', 'Matt Milano', 'Taron Johnson',
-  'Jim Kelly', 'Thurman Thomas', 'Andre Reed', 'Bruce Smith (defensive end)',
-  'Marv Levy', 'Sean McDermott', 'Damar Hamlin', 'Tyler Bass',
-];
-// files in the categories that aren't Bills photos. the Damar Hamlin category holds a
-// Miss Black Michigan pageant photo from a charity event he attended, so it gets blocked
-const BLOCKED_FILES = new Set([`miss black michigan usa 2024 and chasing m's.jpg`]);
 // the swipe-up frames are empty templates: a border around nothing, wasting a gif slot on no action
 const BLOCKED_GIF = /swipe up royal blue/i;
-
-// a commons File: title, description url or saved file name, to the blocked file name when it matches
-function blockedFile(title) {
-  const file = String(title).split('/').pop().replaceAll('_', ' ').toLowerCase().replaceAll('’', "'");
-  return BLOCKED_FILES.has(file.startsWith('file:') ? file.slice(5) : file);
-}
 
 // a small fallback if the official Bills channel is down
 const FALLBACK_GIFS = [
@@ -93,55 +74,46 @@ export const SABRES_TITLES = [
 ];
 
 const BILLS = {
-  name: 'Bills', titles: TITLES, categories: CATEGORIES, gifs: FALLBACK_GIFS,
-  description: 'Live pro-Bills photos and official GIFs with a message',
+  name: 'Bills', titles: TITLES, photos: BILLS_PHOTOS, gifs: FALLBACK_GIFS,
+  description: 'Buffalo Bills photos and official GIFs with a message',
 };
 const SABRES = {
   name: 'Sabres', titles: SABRES_TITLES,
-  categories: ['Buffalo Sabres players', 'Buffalo Sabres', 'KeyBank Center', 'Rasmus Dahlin', 'Tage Thompson', 'Alex Tuch'],
+  photos: SABRES_PHOTOS, live: rosterPhotos,
   gifs: [['1bGhM9gFRG5Hl0VK3l', 'Sabres goal dance'], ['VGVIMHWyLgI5vOfOgp', 'Sabres hockey'], ['tnl8lhHVtQ8EVMashk', 'Sabres celebration']],
   description: 'Buffalo Sabres photos and official GIFs with a cheer',
 };
 
-export async function imagePool(team = BILLS) {
-  const pages = [];
-  // one category at a time to avoid a burst of requests on the first post. the timeout is per category,
-  // so slow early ones don't starve the later ones and leave the pool to gifs alone
-  for (const category of team.categories) {
-    const signal = AbortSignal.timeout(30_000);
-    let next = {};
-    try {
-      while (next) {
-        const params = new URLSearchParams({
-          action: 'query', format: 'json', formatversion: '2', generator: 'categorymembers',
-          gcmtitle: `Category:${category}`, gcmtype: 'file', gcmlimit: '500',
-          prop: 'imageinfo', iiprop: 'url|mime', iiurlwidth: '1600', ...next,
-        });
-        const res = await fetch(`${API}?${params}`, { headers: { 'User-Agent': USER_AGENT }, signal });
-        if (!res.ok) throw new Error(`Wikimedia Commons returned ${res.status}`);
-        const data = await res.json();
-        if (data.error) throw new Error(data.error.info);
-        pages.push(...(data.query?.pages ?? []));
-        next = data.continue;
-      }
-    } catch (err) {
-      console.error(`${team.name} category ${category} failed:`, err.message);
-    }
-  }
+const commonsPhoto = (file) => ({
+  name: file.replace(/\.[^.]+$/, ''),
+  image: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=1280`,
+  page: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replaceAll(' ', '_'))}`,
+});
 
-  const images = pages.flatMap((page) => {
-    const info = page.imageinfo?.[0];
-    // the categories are the filter: requiring "Sabres" in the file name kept only a handful of the player photos
-    if (blockedFile(page.title)) return [];
-    if (!info?.mime?.startsWith('image/') || info.mime === 'image/svg+xml' || !info.thumburl) return [];
-    return [{
-      name: page.title.replace(/^File:/, '').replace(/\.[^.]+$/, '').replaceAll('_', ' '),
-      image: info.thumburl,
-      page: info.descriptionurl,
-    }];
-  });
-  if (!images.length) throw new Error(`Wikimedia Commons found no ${team.name} images`);
-  return [...new Map(images.map((image) => [image.page, image])).values()];
+// the NHL's action shot of everyone on the Sabres today, so a trade takes the player's photo with it
+async function rosterPhotos() {
+  const signal = AbortSignal.timeout(30_000);
+  const res = await fetch(NHL_ROSTER, { headers: { 'User-Agent': USER_AGENT }, signal });
+  if (!res.ok) throw new Error(`the NHL returned ${res.status}`);
+  const { forwards, defensemen, goalies } = await res.json();
+  const photos = await Promise.all([...forwards, ...defensemen, ...goalies].map(async ({ id, firstName, lastName }) => {
+    const image = `https://assets.nhle.com/mugs/actionshots/1296x729/${id}.jpg`;
+    const shot = await fetch(image, { method: 'HEAD', redirect: 'manual', signal });
+    return { name: `${firstName.default} ${lastName.default}`, image, page: `https://www.nhl.com/player/${id}`, source: 'NHL.com', tag: shot.ok && shot.headers.get('etag') };
+  }));
+  // someone with no photo yet gets a redirect, or the same empty arena as everyone else without one
+  const uses = Map.groupBy(photos, ({ tag }) => tag);
+  return photos.filter(({ tag }) => tag && uses.get(tag).length === 1).map(({ tag, ...photo }) => photo);
+}
+
+export async function imagePool(team = BILLS) {
+  const photos = team.photos.map(commonsPhoto);
+  try {
+    if (team.live) photos.push(...await team.live());
+  } catch (err) {
+    console.error(`${team.name} live photos failed:`, err.message);
+  }
+  return photos;
 }
 
 export async function gifPool(team = BILLS) {
@@ -155,21 +127,12 @@ export async function gifPool(team = BILLS) {
   return [...new Map(gifs.map((gif) => [gif.image, gif])).values()];
 }
 
-// each pool gets used up before it repeats, with no repeat across the refill either
+// each pool gets used up before it loads again, with no repeat across the reload either
 function cycle(load) {
-  let all;
   let unseen = [];
   let last;
   return async () => {
-    all ??= load();
-    let pool;
-    try {
-      pool = await all;
-    } catch (err) {
-      all = null;
-      throw err;
-    }
-    if (!unseen.length) unseen = [...pool];
+    if (!unseen.length) unseen = await load();
     const choices = unseen.length > 1 ? unseen.filter(({ image }) => image !== last) : unseen;
     const picked = choices[Math.floor(Math.random() * choices.length)];
     unseen.splice(unseen.indexOf(picked), 1);
@@ -223,15 +186,8 @@ function teamCommand(team) {
   async function runPost() {
     // two photos to one gif per round, so the messages are mostly still pictures
     if (!kinds.length) kinds = [0, 0, 1];
-    let kind = kinds.splice(Math.floor(Math.random() * kinds.length), 1)[0];
-    let picked;
-    try {
-      picked = await pools[kind]();
-    } catch (err) {
-      console.error(`${key} media failed:`, err.message);
-      kind = 1 - kind;
-      picked = await pools[kind]();
-    }
+    const kind = kinds.splice(Math.floor(Math.random() * kinds.length), 1)[0];
+    let picked = await pools[kind]();
     if (picked.image === lastImage) picked = await pools[kind]();
     lastImage = picked.image;
     saveMeta();
@@ -259,8 +215,10 @@ function teamCommand(team) {
     make: makePost,
     toSaved: ({ file, ...rest }) => rest,
     // the pools stay unloaded. a file that won't download again falls back to the url, the way a fresh post does
+    // only a gif or a listed photo comes back, since a saved roster photo can be of someone traded since
     fromSaved: ({ title, name, image, page, source }) => {
-      if (typeof title !== 'string' || typeof image !== 'string' || blockedFile(page ?? image) || BLOCKED_GIF.test(name ?? '')) return null;
+      const allowed = source === 'GIPHY' ? !BLOCKED_GIF.test(name ?? '') : team.photos.some((file) => commonsPhoto(file).image === image);
+      if (typeof title !== 'string' || typeof image !== 'string' || !allowed) return null;
       const post = { title, name, image, page, source };
       return download(image).then((file) => ({ ...post, file }), () => ({ ...post, file: undefined }));
     },

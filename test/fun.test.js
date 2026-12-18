@@ -11,6 +11,7 @@ delete process.env.ANTHROPIC_API_KEY;
 const { articleExcerpt, categoryPages, excerpt, patchNotes } = await import('../src/fun/smashwiki.js');
 const { addCommunity, searchVideos } = await import('../src/fun/youtube.js');
 const { imagePool } = await import('../src/fun/sports.js');
+const { BILLS_PHOTOS, SABRES_PHOTOS } = await import('../src/fun/photos.js');
 const { MODEL, SCENARIOS, funMessage, makeFun, pickStyle } = await import('../src/fun/generated.js');
 const { postQueue } = await import('../src/fun/queue.js');
 const { state } = await import('../src/store.js');
@@ -142,36 +143,34 @@ test('youtube adds top viewer reactions without treating them as video facts', a
   assert.deepEqual(video.community, ['The crowd pop here was unreal.', 'This set changed how people saw the matchup.']);
 });
 
-test('bills images come from the fan, player, team, stadium and mascot Commons categories', async () => {
-  const asked = [];
-  const agents = [];
-  globalThis.fetch = async (url, { headers } = {}) => {
-    agents.push(headers?.['User-Agent']);
-    const params = new URL(url).searchParams;
-    asked.push(params.get('gcmtitle'));
-    return json({ query: { pages: [
-      { title: 'File:Bills fan.jpg', imageinfo: [{ mime: 'image/jpeg', thumburl: 'https://images.example/fan.jpg', descriptionurl: 'https://commons.wikimedia.org/wiki/File:Bills_fan.jpg' }] },
-      { title: 'File:Bills logo.svg', imageinfo: [{ mime: 'image/svg+xml', thumburl: 'https://images.example/logo.png', descriptionurl: 'https://commons.wikimedia.org/wiki/File:Bills_logo.svg' }] },
-    ] } });
-  };
-  assert.deepEqual(await imagePool(), [{
-    name: 'Bills fan', image: 'https://images.example/fan.jpg', page: 'https://commons.wikimedia.org/wiki/File:Bills_fan.jpg',
-  }]);
-  for (const category of ['Bills Mafia', 'Buffalo Bills players', 'Buffalo Bills', 'Highmark Stadium (Orchard Park, New York)', 'New Highmark Stadium', 'Billy Buffalo', 'Buffalo Bills coaches', 'War Memorial Stadium (Buffalo, New York)', 'Josh Allen in 2021', 'Josh Allen in 2025', 'James Cook (running back)', 'Terrel Bernard', 'Dalton Kincaid', 'Khalil Shakir', 'Keon Coleman', 'Ed Oliver', 'Dion Dawkins', 'Matt Milano', 'Greg Rousseau', 'Christian Benford', 'Taron Johnson', 'Jim Kelly', 'Thurman Thomas', 'Andre Reed', 'Bruce Smith (defensive end)', 'Marv Levy', 'Sean McDermott', 'Damar Hamlin', 'Tyler Bass']) {
-    assert.ok(asked.includes(`Category:${category}`), category);
+test('every Commons photo is one from the checked list, linked by its file name', async () => {
+  globalThis.fetch = async (url) => assert.fail(`the list needs no request, asked ${url}`);
+  const photos = await imagePool();
+  assert.equal(photos.length, BILLS_PHOTOS.length);
+  const fans = photos[BILLS_PHOTOS.indexOf('NFL2021 - Washington Football Team at. Buffalo Bills 6 (51530858275).jpg')];
+  assert.deepEqual(fans, {
+    name: 'NFL2021 - Washington Football Team at. Buffalo Bills 6 (51530858275)',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/NFL2021%20-%20Washington%20Football%20Team%20at.%20Buffalo%20Bills%206%20(51530858275).jpg?width=1280',
+    page: 'https://commons.wikimedia.org/wiki/File:NFL2021_-_Washington_Football_Team_at._Buffalo_Bills_6_(51530858275).jpg',
+  });
+  for (const list of [BILLS_PHOTOS, SABRES_PHOTOS]) {
+    assert.equal(new Set(list).size, list.length, 'a photo listed twice comes up twice as often');
+    assert.ok(list.every((file) => /\.(jpe?g|png)$/i.test(file)), 'discord shows these types');
   }
-  assert.ok(agents.length && agents.every((agent) => agent === 'Sama-tracker/1.0 (Buffalo Smash Discord bot)'));
 });
 
-test('bills leaves out a pageant photo from a charity event in the Damar Hamlin category', async () => {
-  globalThis.fetch = async () => json({ query: { pages: [
-    { title: 'File:Miss Black Michigan USA 2024 and Chasing M’s.jpg', imageinfo: [{ mime: 'image/jpeg', thumburl: 'https://images.example/pageant.jpg', descriptionurl: 'https://commons.wikimedia.org/wiki/File:Miss_Black_Michigan_USA_2024_and_Chasing_M%E2%80%99s.jpg' }] },
-    { title: 'File:Damar Hamlin tackle.jpg', imageinfo: [{ mime: 'image/jpeg', thumburl: 'https://images.example/tackle.jpg', descriptionurl: 'https://commons.wikimedia.org/wiki/File:Damar_Hamlin_tackle.jpg' }] },
-  ] } });
-  assert.deepEqual(await imagePool(), [{
-    name: 'Damar Hamlin tackle', image: 'https://images.example/tackle.jpg', page: 'https://commons.wikimedia.org/wiki/File:Damar_Hamlin_tackle.jpg',
-  }]);
-});
+// the NHL's roster, with a shot for each id in tags. null is the redirect someone without a photo gets
+function fakeRoster(url, options, tags) {
+  if (url === 'https://api-web.nhle.com/v1/roster/BUF/current') {
+    const player = (id) => ({ id, firstName: { default: 'Player' }, lastName: { default: String(id) } });
+    const [one, ...rest] = Object.keys(tags).map(Number).map(player);
+    return json({ forwards: [one], defensemen: rest, goalies: [] });
+  }
+  const id = String(url).match(/^https:\/\/assets\.nhle\.com\/mugs\/actionshots\/1296x729\/(\d+)\.jpg$/)?.[1];
+  if (!id || options?.method !== 'HEAD') return null;
+  assert.equal(options.redirect, 'manual');
+  return { ok: tags[id] !== null, headers: new Headers(tags[id] ? { etag: tags[id] } : {}) };
+}
 
 test('bills gifs come live from the official Buffalo Bills GIPHY channel', async () => {
   const module = await import('../src/fun/sports.js?live-giphy-pool');
@@ -193,71 +192,12 @@ test('bills gifs come live from the official Buffalo Bills GIPHY channel', async
   ]);
 });
 
-test('bills follows both thumbnail and category continuation without duplicating files', async () => {
-  const image = (title, name) => ({ title: `File:${title}.jpg`, imageinfo: [{ mime: 'image/jpeg', thumburl: `https://images.example/${name}.jpg`, descriptionurl: `https://commons.wikimedia.org/wiki/File:${title}.jpg` }] });
-  globalThis.fetch = async (url) => {
-    const params = new URL(url).searchParams;
-    if (params.get('gcmtitle') !== 'Category:Bills Mafia') return json({ query: { pages: [] } });
-    if (params.get('gcmcontinue')) {
-      assert.equal(params.get('continue'), 'gcmcontinue||');
-      assert.equal(params.get('iicontinue'), null);
-      return json({ query: { pages: [image('Third', 'third')] } });
-    }
-    if (params.get('iicontinue')) {
-      assert.equal(params.get('continue'), '||');
-      return json({ query: { pages: [image('First', 'first'), image('Second', 'second')] }, continue: { continue: 'gcmcontinue||', gcmcontinue: 'more-files' } });
-    }
-    return json({ query: { pages: [image('First', 'first'), { title: 'File:Second.jpg' }] }, continue: { continue: '||', iicontinue: 'more-thumbnails' } });
-  };
-  assert.deepEqual((await imagePool()).map(({ name }) => name), ['First', 'Second', 'Third']);
-});
-
-test('bills keeps the available photos if one Commons category fails', async () => {
-  console.error = () => {};
-  try {
-    globalThis.fetch = async (url) => {
-      if (new URL(url).searchParams.get('gcmtitle') === 'Category:Bills Mafia') return json({}, false);
-      return json({ query: { pages: [{ title: 'File:Team.jpg', imageinfo: [{ mime: 'image/jpeg', thumburl: 'https://images.example/team.jpg', descriptionurl: 'https://commons.wikimedia.org/wiki/File:Team.jpg' }] }] } });
-    };
-    assert.equal((await imagePool())[0].name, 'Team');
-  } finally {
-    console.error = originalError;
-  }
-});
-
-test('a photo category that times out does not stop the later ones', async (t) => {
-  const signals = [];
-  t.mock.method(AbortSignal, 'timeout', () => {
-    const controller = new AbortController();
-    signals.push(controller);
-    return controller.signal;
-  });
-  let requests = 0;
-  console.error = () => {};
-  try {
-    globalThis.fetch = async (url) => {
-      requests++;
-      if (new URL(url).searchParams.get('gcmtitle') === 'Category:Bills Mafia') {
-        signals.at(-1).abort();
-        throw new Error('timed out');
-      }
-      return json({ query: { pages: [{ title: 'File:Team.jpg', imageinfo: [{ mime: 'image/jpeg', thumburl: 'https://images.example/team.jpg', descriptionurl: 'https://commons.wikimedia.org/wiki/File:Team.jpg' }] }] } });
-    };
-    assert.equal((await imagePool())[0].name, 'Team');
-    assert.ok(requests > 1);
-  } finally {
-    console.error = originalError;
-  }
-});
-
 test('bills uploads the image instead of hotlinking it', async (t) => {
   t.mock.method(Math, 'random', () => 0);
   const { bills } = await import('../src/fun/sports.js?upload');
   globalThis.fetch = async (url) => {
-    if (String(url).includes('commons.wikimedia.org')) return json({ query: { pages: [
-      { title: 'File:Bills fan.jpg', imageinfo: [{ mime: 'image/jpeg', thumburl: 'https://images.example/fan.jpg', descriptionurl: 'https://commons.wikimedia.org/wiki/File:Bills_fan.jpg' }] },
-    ] } });
-    return { ok: true, arrayBuffer: async () => new ArrayBuffer(4) };
+    if (String(url).startsWith('https://commons.wikimedia.org/wiki/Special:FilePath/')) return { ok: true, arrayBuffer: async () => new ArrayBuffer(4) };
+    throw new Error(`no fake for ${url}`);
   };
   const post = await bills.takePost();
   assert.ok(Buffer.isBuffer(post.file.attachment));
@@ -273,14 +213,12 @@ test('bills falls back to the image url when the download fails', async (t) => {
   const { bills } = await import('../src/fun/sports.js?download-failure');
   console.error = () => {};
   try {
-    globalThis.fetch = async (url) => {
-      if (String(url).includes('commons.wikimedia.org')) return json({ query: { pages: [{ title: 'File:Fan.jpg', imageinfo: [{ mime: 'image/jpeg', thumburl: 'https://images.example/fan.jpg', descriptionurl: 'https://commons.wikimedia.org/wiki/File:Fan.jpg' }] }] } });
-      throw new Error('nope');
-    };
+    globalThis.fetch = async () => { throw new Error('nope'); };
     const post = await bills.takePost();
     assert.equal(post.file, undefined);
     const reply = bills.format(post);
-    assert.equal(reply.embeds[0].data.image.url, 'https://images.example/fan.jpg');
+    assert.equal(reply.embeds[0].data.image.url, post.image);
+    assert.match(post.image, /^https:\/\/commons\.wikimedia\.org\/wiki\/Special:FilePath\//);
     assert.deepEqual(reply.files, []);
   } finally {
     console.error = originalError;
@@ -291,7 +229,6 @@ test('bills rotates live photos and official Bills gifs, using each pool before 
   t.mock.method(Math, 'random', () => 0);
   const { bills } = await import('../src/fun/sports.js?rotation');
   globalThis.fetch = async (url) => {
-    if (String(url).includes('commons.wikimedia.org')) return json({ query: { pages: ['one', 'two', 'three'].map((name) => ({ title: `File:${name}.jpg`, imageinfo: [{ mime: 'image/jpeg', thumburl: `https://images.example/${name}.jpg`, descriptionurl: `https://commons.wikimedia.org/wiki/File:${name}.jpg` }] })) } });
     if (url === 'https://giphy.com/buffalobills') return { ok: true, text: async () => Array.from({ length: 20 }, (_, i) => String.raw`\"id\":\"liveGif${i}\",\"title\":\"Bills Celebration ${i} GIF by Buffalo Bills\",\"images\":{\"downsized\":{\"url\":\"https://media.giphy.com/media/liveGif${i}/giphy.gif\"}}`).join(',') };
     return { ok: true, arrayBuffer: async () => new Uint8Array([71, 73, 70, 56]).buffer };
   };
@@ -302,8 +239,7 @@ test('bills rotates live photos and official Bills gifs, using each pool before 
     assert.match(posts[i].page, i % 3 === 2 ? /^https:\/\/giphy\.com\// : /^https:\/\/commons\.wikimedia\.org\//, `post ${i}`);
   }
   const photos = posts.filter((_, i) => i % 3 !== 2);
-  assert.equal(new Set(photos.slice(0, 3).map(({ image }) => image)).size, 3);
-  assert.notEqual(photos[3].image, photos[2].image);
+  assert.equal(new Set(photos.map(({ image }) => image)).size, 26);
   const gifs = posts.filter((_, i) => i % 3 === 2);
   assert.equal(new Set(gifs.map(({ image }) => image)).size, 13);
   assert.ok(gifs.every(({ image }) => !image.includes('P50teGDm254KLd1xMK')));
@@ -314,62 +250,37 @@ test('bills rotates live photos and official Bills gifs, using each pool before 
   assert.equal(reply.files[0].attachment.toString(), 'GIF8');
 });
 
-test('bills never sends the same image twice in a row', async (t) => {
-  t.mock.method(Math, 'random', () => 0);
-  const { bills } = await import('../src/fun/sports.js?consecutive-repeat');
+test('bills starts over once every gif has been used, without sending one twice in a row', async (t) => {
+  t.mock.method(Math, 'random', () => 0.99);
+  const { bills } = await import('../src/fun/sports.js?reload');
+  let loads = 0;
   globalThis.fetch = async (url) => {
-    if (String(url).includes('commons.wikimedia.org')) return json({ query: { pages: [{
-      title: 'File:Duplicate.jpg',
-      imageinfo: [{ mime: 'image/jpeg', thumburl: 'https://media.giphy.com/media/sameImage/giphy.gif', descriptionurl: 'https://commons.wikimedia.org/wiki/File:Duplicate.jpg' }],
-    }, {
-      title: 'File:Unique.jpg',
-      imageinfo: [{ mime: 'image/jpeg', thumburl: 'https://images.example/unique.jpg', descriptionurl: 'https://commons.wikimedia.org/wiki/File:Unique.jpg' }],
-    }] } });
-    if (url === 'https://giphy.com/buffalobills') return { ok: true, text: async () => [
-      String.raw`\"id\":\"sameImage\",\"title\":\"Bills Celebration GIF by Buffalo Bills\",\"images\":{\"downsized\":{\"url\":\"https://media.giphy.com/media/sameImage/giphy.gif\"}}`,
-      String.raw`\"id\":\"otherImage\",\"title\":\"Josh Allen GIF by Buffalo Bills\",\"images\":{\"downsized\":{\"url\":\"https://media.giphy.com/media/otherImage/giphy.gif\"}}`,
-    ].join(',') };
-    return { ok: true, arrayBuffer: async () => new ArrayBuffer(4) };
+    if (url !== 'https://giphy.com/buffalobills') return { ok: true, arrayBuffer: async () => new ArrayBuffer(4) };
+    loads++;
+    return { ok: true, text: async () => ['one', 'two'].map((id) => String.raw`\"id\":\"${id}\",\"title\":\"Bills GIF by Buffalo Bills\",\"images\":{\"downsized\":{\"url\":\"https://media.giphy.com/media/${id}/giphy.gif\"}}`).join(',') };
   };
-  const first = await bills.takePost();
-  const second = await bills.takePost();
-  assert.notEqual(first.image, second.image);
+  const posts = [];
+  for (let i = 0; i < 15; i++) posts.push(await bills.takePost());
+  const gifs = posts.filter(({ source }) => source === 'GIPHY').map(({ image }) => image);
+  assert.equal(gifs.length, 5);
+  assert.ok(loads >= 3, 'a used up pool loads again');
+  assert.ok(gifs.every((image, at) => image !== gifs[at - 1]));
 });
 
-test('bills still posts official gifs when Commons is down, then retries the photos', async (t) => {
+test('bills doesn\'t repeat the last image from before a restart', async (t) => {
   t.mock.method(Math, 'random', () => 0);
-  const { bills } = await import('../src/fun/sports.js?commons-failure');
-  let down = true;
-  console.error = () => {};
-  try {
-    globalThis.fetch = async (url) => {
-      if (String(url).includes('commons.wikimedia.org')) {
-        if (down) return json({}, false);
-        return json({ query: { pages: [{ title: 'File:Back.jpg', imageinfo: [{ mime: 'image/jpeg', thumburl: 'https://images.example/back.jpg', descriptionurl: 'https://commons.wikimedia.org/wiki/File:Back.jpg' }] }] } });
-      }
-      if (url === 'https://giphy.com/buffalobills') return { ok: true, text: async () => String.raw`\"id\":\"liveBills1\",\"title\":\"Go Bills GIF by Buffalo Bills\",\"images\":{\"downsized\":{\"url\":\"https://media.giphy.com/media/liveBills1/giphy.gif\"}}` };
-      return { ok: true, arrayBuffer: async () => new ArrayBuffer(4) };
-    };
-    assert.match((await bills.takePost()).page, /^https:\/\/giphy\.com\//);
-    down = false;
-    const posts = [];
-    for (let i = 0; i < 3; i++) posts.push(await bills.takePost());
-    assert.ok(posts.some(({ image }) => image === 'https://images.example/back.jpg'));
-  } finally {
-    console.error = originalError;
-  }
+  const [first, second] = await imagePool();
+  state.billsMeta = { lastImage: first.image, kinds: [] };
+  globalThis.fetch = async () => ({ ok: true, text: async () => '', arrayBuffer: async () => new ArrayBuffer(4) });
+  const { bills } = await import('../src/fun/sports.js?restart-repeat');
+  assert.equal((await bills.takePost()).image, second.image);
 });
 
 test('bills keeps posts queued so bursts reply right away', async (t) => {
   t.mock.method(Math, 'random', () => 0);
   const { bills } = await import('../src/fun/sports.js?queued');
-  let commons = 0;
   let giphy = 0;
   globalThis.fetch = async (url) => {
-    if (String(url).includes('commons.wikimedia.org')) {
-      commons++;
-      return json({ query: { pages: ['one', 'two', 'three'].map((name) => ({ title: `File:${name}.jpg`, imageinfo: [{ mime: 'image/jpeg', thumburl: `https://images.example/${name}.jpg`, descriptionurl: `https://commons.wikimedia.org/wiki/File:${name}.jpg` }] })) } });
-    }
     if (url === 'https://giphy.com/buffalobills') {
       giphy++;
       return { ok: true, text: async () => Array.from({ length: 20 }, (_, i) => String.raw`\"id\":\"liveGif${i}\",\"title\":\"Bills Celebration ${i} GIF by Buffalo Bills\",\"images\":{\"downsized\":{\"url\":\"https://media.giphy.com/media/liveGif${i}/giphy.gif\"}}`).join(',') };
@@ -378,26 +289,16 @@ test('bills keeps posts queued so bursts reply right away', async (t) => {
   };
   const first = await bills.takePost();
   assert.ok(first.title);
-  const loaded = { commons, giphy };
-  assert.ok(loaded.commons > 0, 'the first post loads the photo pool');
   const second = await bills.takePost();
   assert.ok(second.title);
   assert.notEqual(second.image, first.image);
-  // the second post was already queued in the backend: the photo pool stays loaded, and the gif pool loads at most once for the queued posts
-  assert.equal(commons, loaded.commons);
+  // the gif pool loads at most once for the queued posts
   assert.ok(giphy <= 1);
 });
 
 test('bills starts filling its queue before the first command', async (t) => {
   t.mock.method(Math, 'random', () => 0);
-  let commons = 0;
   globalThis.fetch = async (url) => {
-    if (String(url).includes('commons.wikimedia.org')) {
-      commons++;
-      return json({ query: { pages: [{
-        title: 'File:Ready.jpg', imageinfo: [{ mime: 'image/jpeg', thumburl: 'https://images.example/ready.jpg', descriptionurl: 'https://commons.wikimedia.org/wiki/File:Ready.jpg' }],
-      }] } });
-    }
     if (url === 'https://giphy.com/buffalobills') return { ok: true, text: async () => String.raw`\"id\":\"readyGif\",\"title\":\"Bills Ready GIF by Buffalo Bills\",\"images\":{\"downsized\":{\"url\":\"https://media.giphy.com/media/readyGif/giphy.gif\"}}` };
     return { ok: true, arrayBuffer: async () => new ArrayBuffer(4) };
   };
@@ -405,8 +306,6 @@ test('bills starts filling its queue before the first command', async (t) => {
   const { bills } = await import('../src/fun/sports.js?startup-prefetch');
   bills.warmPosts();
   await untilSaved('bills', 5);
-
-  assert.ok(commons > 0, 'the Bills media pool starts loading at startup');
 });
 
 test('the message lists the game\'s points, then the video and article as more of them', () => {
@@ -841,9 +740,6 @@ test('posts left in a language nobody reads anymore get rewritten on the next st
 test('queued bills posts survive a restart without reloading the pools', async (t) => {
   t.mock.method(Math, 'random', () => 0);
   globalThis.fetch = async (url) => {
-    if (String(url).includes('commons.wikimedia.org')) {
-      return json({ query: { pages: ['one', 'two', 'three'].map((name) => ({ title: `File:${name}.jpg`, imageinfo: [{ mime: 'image/jpeg', thumburl: `https://images.example/${name}.jpg`, descriptionurl: `https://commons.wikimedia.org/wiki/File:${name}.jpg` }] })) } });
-    }
     if (url === 'https://giphy.com/buffalobills') {
       return { ok: true, text: async () => Array.from({ length: 20 }, (_, i) => String.raw`\"id\":\"liveGif${i}\",\"title\":\"Bills Celebration ${i} GIF by Buffalo Bills\",\"images\":{\"downsized\":{\"url\":\"https://media.giphy.com/media/liveGif${i}/giphy.gif\"}}`).join(',') };
     }
@@ -854,6 +750,7 @@ test('queued bills posts survive a restart without reloading the pools', async (
   assert.ok(first.title);
   await untilSaved('bills', 1);
   const saved = state.funQueue.bills.map((each) => each.image);
+  const ids = state.funQueue.bills.map(({ id }) => id);
   assert.ok(saved.length >= 1);
 
   // a fresh module, as after a redeploy, serves the saved posts with the pools down.
@@ -871,46 +768,53 @@ test('queued bills posts survive a restart without reloading the pools', async (
   assert.deepEqual(served.map((post) => post.image), saved);
   assert.ok(served.every((post) => Buffer.isBuffer(post.file.attachment)));
   // taking them consumes the saved queue, and the rotation spot is kept
-  assert.deepEqual(state.funQueue.bills ?? [], []);
+  assert.ok(state.funQueue.bills.every(({ id }) => !ids.includes(id)));
   assert.equal(typeof state.billsMeta?.lastImage, 'string');
   // no repeat across the restart
   assert.notEqual(served[0]?.image, first.image);
 });
 
-test('go-sabres cycles Sabres photos and official GIFs without using the Bills queue', async (t) => {
-  t.mock.method(Math, 'random', () => 0);
+test('go-sabres posts checked photos, whoever is on the Sabres today and official GIFs, without the Bills queue', async (t) => {
+  t.mock.method(Math, 'random', () => 0.99);
   state.sabresMeta = {};
   state.billsMeta = { lastImage: 'football.jpg' };
   const { sabres } = await import('../src/fun/sports.js?hockey');
-  const asked = [];
-  globalThis.fetch = async (url) => {
-    if (url.includes('commons.wikimedia.org')) {
-      const category = new URL(url).searchParams.get('gcmtitle');
-      asked.push(category);
-      if (category === 'Category:KeyBank Center') return json({ query: { pages: [{ title: 'File:KeyBank Center interior.jpg', imageinfo: [{ mime: 'image/jpeg', thumburl: 'https://images.example/arena.jpg', descriptionurl: 'https://commons.wikimedia.org/wiki/File:KeyBank_Center_interior.jpg' }] }] } });
-      if (category !== 'Category:Buffalo Sabres players') return json({ query: { pages: [] } });
-      return json({ query: { pages: [{ title: 'File:1963 Topps Don Marshall.jpg', imageinfo: [{ mime: 'image/jpeg', thumburl: 'https://images.example/wrong.jpg', descriptionurl: 'https://example.com/wrong' }] }, { title: 'File:Sabres Goal.jpg', imageinfo: [{ mime: 'image/jpeg', thumburl: 'https://images.example/goal.jpg', descriptionurl: 'https://commons.wikimedia.org/wiki/File:Goal.jpg' }] }] } });
-    }
+  globalThis.fetch = async (url, options) => {
+    // 2 and 3 have the empty arena the NHL gives anyone without a photo, and 4 gets its redirect
+    const roster = fakeRoster(url, options, { 1: 'a', 2: 'arena', 3: 'arena', 4: null, 5: 'b' });
+    if (roster) return roster;
     if (url === 'https://giphy.com/buffalosabres') return { ok: true, text: async () => [
       String.raw`\"id\":\"wrong\",\"title\":\"Celebration GIF by Buffalo Bills\",\"images\":{\"downsized\":{\"url\":\"https://media.giphy.com/media/wrong/giphy.gif\"}}`,
       String.raw`\"id\":\"right\",\"title\":\"Goal GIF by Buffalo Sabres\",\"images\":{\"downsized\":{\"url\":\"https://media.giphy.com/media/right/giphy.gif\"}}`,
     ].join(',') };
     return { ok: true, arrayBuffer: async () => new Uint8Array([1, 2, 3]).buffer };
   };
-  // two photos to one gif a round. a player photo with no "Sabres" in its file name is in the pool too,
-  // and so are the arena and star player categories
+  // the roster goes after the checked photos, so picking from the end starts with it
   const posts = [];
-  for (let i = 0; i < 3; i++) posts.push(sabres.format(await sabres.takePost()));
-  const [photo, , gif] = [posts[0], posts[1], posts[2]];
-  assert.equal(photo.embeds[0].data.title, 'GO SABRES! 🏒');
-  assert.match(photo.embeds[0].data.footer.text, /Don Marshall/);
-  assert.equal(photo.embeds[0].data.image.url, 'attachment://sabres.jpg');
-  assert.equal(gif.embeds[0].data.url, 'https://giphy.com/gifs/right');
-  assert.equal(gif.embeds[0].data.image.url, 'attachment://sabres.gif');
-  assert.ok(asked.includes('Category:KeyBank Center'));
-  assert.ok(asked.includes('Category:Rasmus Dahlin'));
+  for (let i = 0; i < 5; i++) posts.push(await sabres.takePost());
+  const [gif, newest, other, , checked] = posts;
+  assert.equal(gif.page, 'https://giphy.com/gifs/right');
+  assert.deepEqual([newest, other].map(({ name, page }) => [name, page]), [['Player 5', 'https://www.nhl.com/player/5'], ['Player 1', 'https://www.nhl.com/player/1']]);
+  assert.ok(SABRES_PHOTOS.some((file) => file.startsWith(checked.name)));
+  const card = sabres.format(newest);
+  assert.equal(card.embeds[0].data.title, 'HERE COME THE SABRES! 🏒');
+  assert.match(card.embeds[0].data.footer.text, /Player 5 · NHL\.com$/);
+  assert.equal(card.embeds[0].data.image.url, 'attachment://sabres.jpg');
+  assert.equal(sabres.format(gif).embeds[0].data.image.url, 'attachment://sabres.gif');
   assert.equal(state.billsMeta.lastImage, 'football.jpg');
   assert.equal(state.funQueue.bills, undefined);
+});
+
+test('go-sabres keeps to its checked photos while the NHL is down', async (t) => {
+  t.mock.method(Math, 'random', () => 0);
+  state.sabresMeta = {};
+  const errors = [];
+  t.mock.method(console, 'error', (...said) => errors.push(said.join(' ')));
+  globalThis.fetch = async (url) => (String(url).includes('nhle.com') ? json({}, false) : { ok: true, text: async () => '', arrayBuffer: async () => new ArrayBuffer(4) });
+  const { sabres } = await import('../src/fun/sports.js?nhl-down');
+  assert.ok(SABRES_PHOTOS.some((file) => file.startsWith('Lalime')));
+  assert.equal((await sabres.takePost()).name, SABRES_PHOTOS[0].replace('.jpg', ''));
+  assert.ok(errors.includes('Sabres live photos failed: the NHL returned 500'));
 });
 
 test('sabres gifs leave out the swipe-up frame templates', async () => {
@@ -927,17 +831,22 @@ test('sabres gifs leave out the swipe-up frame templates', async () => {
   ]);
 });
 
-test('a queued swipe-up frame post is dropped on restart, not served', async (t) => {
+test('saved posts with a picture that isn\'t allowed anymore are dropped on restart, not served', async (t) => {
   t.mock.method(Math, 'random', () => 0);
   state.sabresMeta = {};
-  state.funQueue.sabres = [{ title: 'HERE COME THE SABRES! 🏒', name: 'Swipe Up Royal Blue', image: 'https://media.giphy.com/media/frame1/giphy.gif', page: 'https://giphy.com/gifs/frame1', source: 'GIPHY' }];
-  globalThis.fetch = async (url) => {
-    if (String(url).includes('commons.wikimedia.org')) return json({ query: { pages: [{ title: 'File:Sabres Goal.jpg', imageinfo: [{ mime: 'image/jpeg', thumburl: 'https://images.example/goal.jpg', descriptionurl: 'https://commons.wikimedia.org/wiki/File:Goal.jpg' }] }] } });
-    if (url === 'https://giphy.com/buffalosabres') return { ok: true, text: async () => String.raw`\"id\":\"goal1\",\"title\":\"Goal Dancing Sticker by Buffalo Sabres\",\"images\":{\"downsized\":{\"url\":\"https://media.giphy.com/media/goal1/giphy.gif\"}}` };
-    return { ok: true, arrayBuffer: async () => new Uint8Array([71, 73, 70, 56]).buffer };
-  };
-  const { sabres } = await import('../src/fun/sports.js?swipe-up-saved');
-  const post = await sabres.takePost();
-  assert.equal(post.image, 'https://images.example/goal.jpg');
+  const [lalime] = await imagePool({ name: 'Sabres', photos: SABRES_PHOTOS });
+  const title = 'HERE COME THE SABRES! 🏒';
+  state.funQueue.sabres = [
+    { id: 1, title, name: 'Swipe Up Royal Blue', image: 'https://media.giphy.com/media/frame1/giphy.gif', page: 'https://giphy.com/gifs/frame1', source: 'GIPHY' },
+    // what /go-sabres used to find in whole categories, and someone traded since it was saved
+    { id: 2, title, name: 'Buffalo Canalside flooding', image: 'https://upload.wikimedia.org/flood.jpg', page: 'https://commons.wikimedia.org/wiki/File:Flood.jpg' },
+    { id: 3, title, name: 'Alex Tuch', image: 'https://assets.nhle.com/mugs/actionshots/1296x729/8477949.jpg', page: 'https://www.nhl.com/player/8477949', source: 'NHL.com' },
+    { id: 4, title, name: 'Goal Dancing', image: 'https://media.giphy.com/media/goal1/giphy.gif', page: 'https://giphy.com/gifs/goal1', source: 'GIPHY' },
+    { id: 5, title, ...lalime },
+  ];
+  globalThis.fetch = async () => ({ ok: true, arrayBuffer: async () => new Uint8Array([71, 73, 70, 56]).buffer });
+  const { sabres } = await import('../src/fun/sports.js?saved-pictures');
+  assert.deepEqual(state.funQueue.sabres.map(({ id }) => id), [4, 5]);
+  assert.equal((await sabres.takePost()).name, 'Goal Dancing');
+  assert.equal((await sabres.takePost()).name, lalime.name);
 });
-

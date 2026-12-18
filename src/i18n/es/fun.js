@@ -14,7 +14,7 @@ export default {
   'BLUE AND GOLD! 💙💛': '¡AZUL Y ORO! 💙💛',
   'HERE COME THE SABRES! 🏒': '¡AHÍ VIENEN LOS SABRES! 🏒',
   'GO BILLS! 🦬🔥': '¡VAMOS BILLS! 🦬🔥',
-  'Live pro-Bills photos and official GIFs with a message': 'Fotos de los Bills en vivo y GIFs oficiales, con un mensaje',
+  'Buffalo Bills photos and official GIFs with a message': 'Fotos y GIFs oficiales de los Buffalo Bills, con un mensaje',
   'BILLS MAFIA! ❤️💙': '¡BILLS MAFIA! ❤️💙',
   'LET\'S GO BUFFALO! 🦬': '¡VAMOS BUFFALO! 🦬',
   'BILLS BY A BILLION! 🔥': '¡BILLS POR UN MILLÓN! 🔥',

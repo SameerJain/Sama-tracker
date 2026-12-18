@@ -143,7 +143,6 @@ test('the snapshot names the server and offers its text channels, its roles and 
   assert.equal(snap.commands.find((entry) => entry.name === 'view_pfp').area, 'Fun');
   for (const name of ['registration-warn', 'matchmaking search', 'go-bills', 'go-sabres', 'melee', 'stats']) assert.ok(names.includes(name), name);
   // the Apps menu ones ride along as /h2h and /scout
-  assert.deepEqual(snap.covers.menus, ['H2H with me', 'Scout them']);
   // a copy, so the page can't change the live state
   snap.pings.calls.push('nobody');
   assert.deepEqual(state.callPings, []);
@@ -249,6 +248,36 @@ test('autocomplete answers with the bot\'s own choices', async () => {
   out = await master.masterAction(null, 'autocomplete', { name: 't-o schedule', option: 'timezone', value: 'New_Y' });
   assert.ok(out.choices.some((choice) => choice.value === 'America/New_York'));
   assert.equal((await master.masterAction(null, 'autocomplete', { name: 'nope' })).error, 'unknown command');
+  // every box that suggests things answers while it's still empty, required ones too
+  const boxes = master.masterSnapshot().commands.flatMap(({ name, options }) => options.filter((option) => option.autocomplete).map((option) => [name, option.name]));
+  assert.ok(boxes.length > 10);
+  for (const [name, option] of boxes) {
+    out = await master.masterAction(null, 'autocomplete', { name, option, value: '' });
+    assert.ok(Array.isArray(out.choices), `${name} ${option}: ${out.error}`);
+  }
+});
+
+test('Run in Discord respects the Features switches, and Run here still works', async () => {
+  const before = state.messages;
+  state.messages = { ...before, commandsOff: ['tournament_tracking'] };
+  try {
+    const refused = await master.masterAction(null, 'command', { name: 't-o tournament list' });
+    assert.deepEqual(refused, { error: '/t-o tournament list is turned off in this server. Turn it on under Features to run it in Discord.' });
+    const here = await master.masterAction(null, 'command', { name: 't-o tournament list', discord: false });
+    assert.equal(here.ok, true);
+    const { off } = master.masterSnapshot();
+    assert.ok(off.includes('t-o tournament remove'));
+    assert.ok(!off.includes('help') && !off.includes('t-o auto-posts'));
+
+    // the page doesn't offer the button, and says where the switch is
+    const { $ } = page();
+    await until(() => /^Opened /.test($('msg').textContent));
+    $('nav').querySelector('[data-open="t-o tournament remove"]').click();
+    assert.match($('view').innerHTML, /Turned off in this server, so it can't run in Discord\. Turn it on under Features on the Overview page\./);
+    assert.match($('view').innerHTML, /<button id="here">Run here<\/button><button id="run" class="primary" hidden>/);
+  } finally {
+    state.messages = before;
+  }
 });
 
 test('a handler that throws gets the same line discord would show', async (t) => {
@@ -478,6 +507,9 @@ function page({ storage = fakeStorage({ master_pw: 'test-key' }) } = {}) {
     sessionStorage: storage,
     setTimeout: (fn) => { fn(); return 1; },
     clearTimeout: () => {},
+    ticks: [],
+    setInterval: (fn) => win.ticks.push(fn),
+    clearInterval: (id) => { win.ticks[id - 1] = null; },
     fetch: async (path, { method = 'GET', headers = {}, body = null } = {}) => {
       sent.push(body && JSON.parse(body));
       if (body && answers.length) return { ok: true, status: 200, json: async () => answers.shift() };
@@ -502,12 +534,13 @@ test('the page loads the server, lists what it tracks and runs commands from its
   const { $, sent } = page();
   await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
   assert.match($('view').innerHTML, /Slippi watchlist \(1\)[\s\S]*CREW#1[\s\S]*Gold 2/);
-  find($('view'), 'button', 'Active players only').click();
-  await until(() => $('out').innerHTML.includes('Nobody on the watchlist has played'));
-  assert.ok(sent.some((request) => request?.params?.values?.hide_inactive === true));
+  // an overview button answers on the page and never posts in discord
+  find($('view'), 'button', 'Show the leaderboard').click();
+  await until(() => $('out').innerHTML.includes('Slippi leaderboard'));
+  assert.equal(sent.at(-2).params.discord, false);
   delete state.slippi['slippi-uid'];
   assert.match($('guild').innerHTML, /<option value="guild-1" selected>Buffalo Smash<\/option>/);
-  assert.match($('people').innerHTML, new RegExp(`<option value="${MEMBER}">Crew</option>`));
+  assert.match($('people').innerHTML, /<option value="Crew"><\/option>/);
   assert.match($('view').innerHTML, /Tracked players \(1\)/);
   assert.match($('view').innerHTML, /Tracked tournaments \(1\)/);
   assert.match($('view').innerHTML, /<td data-label="Tracked">By a TO<\/td>/);
@@ -517,8 +550,7 @@ test('the page loads the server, lists what it tracks and runs commands from its
   assert.match($('view').innerHTML, /#bot/);
   assert.match($('view').innerHTML, /@TO/);
   assert.match($('view').innerHTML, /<h2>Buffalo Smash<\/h2>/);
-  // the sidebar lists every command by area, and says answers post on discord
-  assert.match($('nav').innerHTML, /All \d+ commands and subcommands\. Run in Discord posts public replies to #bot as the Sama-tracker bot, running as you\./);
+  // the sidebar lists every command by area
   assert.match($('nav').innerHTML, /\/registration-warn<\/button>/);
   assert.match($('nav').innerHTML, /\/stats<\/button>/);
 
@@ -537,18 +569,32 @@ test('the page loads the server, lists what it tracks and runs commands from its
   assert.match($('opts').innerHTML, /Link to a picture in Discord/);
   $('nav').querySelector('[data-open="notification-settings"]').click();
   assert.match($('opts').innerHTML, /list="people"/);
-  // every command's page says its public answer goes to discord, with a copy here, and offers both buttons
+  // a page says where each button's answer goes. one that pings people only runs in discord
+  assert.match($('view').innerHTML, /<b>Run here<\/b> shows the answer only on this page\. <b>Run in Discord<\/b> also posts it in #bot, unless the answer is private\./);
+  assert.match($('view').innerHTML, /<button id="here">Run here<\/button><button id="run" class="primary">Run in Discord<\/button>/);
   $('nav').querySelector('[data-open="registration-warn"]').click();
-  assert.match($('view').innerHTML, /Run in Discord posts public replies to #bot as the Sama-tracker bot, running as you\. Preview and private replies stay on this page\./);
-  assert.equal($('run').textContent, 'Run /registration-warn in Discord');
-  assert.equal($('preview').textContent, 'Preview /registration-warn');
+  assert.match($('view').innerHTML, /This one pings people, so it only runs in Discord\./);
+  assert.match($('view').innerHTML, /<button id="here" hidden>/);
 
-  // typing in an autocomplete box asks the bot
+  // an autocomplete box has no hint, offers names before anything's typed and narrows them as it is
   $('nav').querySelector('[data-open="player-track remove"]').click();
+  assert.doesNotMatch($('opts').innerHTML, /placeholder/);
+  await until(() => $('ac-player').innerHTML === '<option value="Crew"></option>');
   const player = $('opts').querySelector('[data-opt="player"]');
+  player.value = 'zz';
+  player.dispatch('input');
+  await until(() => $('ac-player').innerHTML.includes('Nobody tracked matches'));
   player.value = 'cr';
   player.dispatch('input');
   await until(() => $('ac-player').innerHTML.includes('Crew'));
+  // picking a name asks nothing more, and sends the id it stands for
+  const asked = sent.length;
+  player.value = 'Crew';
+  player.dispatch('input');
+  assert.equal(sent.length, asked);
+  $('here').onclick();
+  await until(() => $('msg').textContent === 'Ran /player-track remove.');
+  assert.deepEqual(sent[asked].params, { name: 'player-track remove', values: { player: '1' }, discord: false });
 
   // run reads each box as its type and skips the empty ones
   $('nav').querySelector('[data-open="t-o auto-posts"]').click();
@@ -562,9 +608,11 @@ test('the page loads the server, lists what it tracks and runs commands from its
   assert.deepEqual(sent.find((body) => body?.params?.name === 't-o auto-posts').params.values, { bills: true, event_length: 6, auto_track: 'MNSB' });
   assert.equal(state.messages.bills, true);
   assert.match($('out').innerHTML, /<b>Automatic posts<\/b>/);
-  // the preview button runs the same command without posting in discord
-  $('preview').onclick();
-  await until(() => $('msg').textContent === 'Previewed /t-o auto-posts. Nothing posted in Discord.');
+  // Run here runs the same command without posting in discord
+  assert.equal(sent.filter((body) => body?.params?.name === 't-o auto-posts').at(-1).params.discord, true);
+  $('msg').textContent = '';
+  $('here').onclick();
+  await until(() => $('msg').textContent === 'Ran /t-o auto-posts.');
   assert.equal(sent.filter((body) => body?.params?.name === 't-o auto-posts').at(-1).params.discord, false);
   // right under the Run button, until another page opens
   assert.equal($('view').children.at(-1), $('out'));
@@ -653,7 +701,7 @@ test('TOs are added, removed and re-roled from the overview, with every group of
   find($('view'), 'button', 'Add a TO').click();
   assert.match($('view').innerHTML, /<h2>\/t-o role add<\/h2>/);
   $('opts').querySelector('[data-opt="user"]').value = MEMBER;
-  $('run').onclick();
+  $('here').onclick();
   await until(() => $('msg').textContent === 'Ran /t-o role add.');
   assert.ok(memberRoles.has(TO_ROLE), 'add handed out the role');
   assert.ok(state.toRole.members.includes(MEMBER), 'and remembered them');
@@ -720,9 +768,9 @@ test('the emergency section kills, rolls back with a confirm, then deploys lates
   const { $, win } = page();
   await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
   assert.match((await master.masterAction(master.masterSnapshot().current, 'emergency', { op: 'bogus' })).error, /unknown emergency op bogus/);
-  assert.match($('view').innerHTML, /<h2>Emergency<\/h2>[\s\S]*Kill the bot[\s\S]*Roll back version/);
+  assert.match($('view').innerHTML, /<h2>Emergency<\/h2>[\s\S]*>Kill the bot<[\s\S]*>Roll back<[\s\S]*>Restart the bot</);
   assert.ok($('view').querySelector('[data-emergency="restart-service"]'), 'restart service sits beside rollback');
-  assert.match($('view').innerHTML, /ACTIVE/, 'the deployments line shows the last deploy status');
+  assert.match($('view').innerHTML, /<dt>Last deploy<\/dt><dd>[^<]* \(active\)/);
   assert.ok(!$('view').querySelector('[data-emergency="deploy"]'), 'no deploy latest until a rollback is under way');
   const press = (op) => $('view').querySelector(`[data-emergency="${op}"]`).click();
 
@@ -755,7 +803,7 @@ test('the emergency section kills, rolls back with a confirm, then deploys lates
   await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
 
   press('rollback-open');
-  assert.match($('view').innerHTML, /Roll back to the previous version\?/);
+  assert.match($('view').innerHTML, /Roll back to the version before this one\?/);
   assert.equal(railCalls.filter((each) => each.query.includes('mutation')).length, 0, 'no mutation sent before confirming (the deployments read is fine)');
   press('cancel');
   assert.ok(!$('view').querySelector('[data-emergency="rollback-confirm"]'), 'cancel closes the confirm');
@@ -764,7 +812,7 @@ test('the emergency section kills, rolls back with a confirm, then deploys lates
   await until(() => railCalls.some((each) => each.query.includes('deploymentRollback')) && state.emergency.awaiting === 'rollback');
   assert.deepEqual(railCalls.find((each) => each.query.includes('deploymentRollback')).variables, { id: 'dep-prev' });
   await until(() => $('view').querySelector('[data-emergency="deploy"]'));
-  assert.match($('view').innerHTML, /Rolling back\. Deploy latest below/);
+  assert.match($('view').innerHTML, /Rolled back\. Deploy latest returns/);
 
   press('deploy');
   await until(() => railCalls.some((each) => each.query.includes('serviceInstanceDeployV2')) && state.emergency.awaiting === null);
@@ -892,9 +940,7 @@ test('flipping every group off reaches the Discord command list and help right a
   for (let i = 0; i < 600 && set.mock.calls.length < groups.length; i++) await new Promise((resolve) => setTimeout(resolve, 5));
   assert.equal(set.mock.calls.length, groups.length);
   assert.deepEqual(state.messages.commandsOff, groups);
-  const names = set.mock.calls.at(-1).arguments[0].map((command) => command.name);
-  for (const name of ['64', 'samai', 'socials', 'matchmaking', 'ask-me', 'player-track', 'notification-settings', 'stats', 'slippi']) assert.ok(!names.includes(name), name);
-  assert.ok(names.includes('help') && names.includes('t-o'), 'setup stays so groups can come back on');
+  assert.deepEqual(set.mock.calls.at(-1).arguments[0].map((command) => command.name), ['help'], 'the page itself turns them back on');
   assert.doesNotMatch(text(await command('help', {})), /player-track|notification-settings|matchmaking/);
   assert.equal(Boolean(doc.scrolledTo), false);
 });
@@ -1105,11 +1151,10 @@ test('command groups flip as switches that run /t-o feature-select, and the over
   const set = t.mock.method(guild.commands, 'set');
   const { $ } = page();
   await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
-  assert.match($('view').innerHTML, /<dt>Tournament starting<\/dt><dd>Server members who entered, skipped past 32 people/);
-  assert.match($('view').innerHTML, /command groups on · \d+ of \d+ automatic posts on/);
+  assert.match($('view').innerHTML, /<dt>Tournament starting<\/dt><dd>Server members who entered<small>[^<]*over 32 people/);
   assert.match($('view').innerHTML, /<dt>Registration reminders<\/dt><dd>Usual \(7 days, 3 days, 1 day, 6 hours\)/);
   // one row per feature, in the usual order, with its commands and posts together
-  assert.match($('view').innerHTML, /<h2>Features<\/h2>[\s\S]*Meme posts[\s\S]*<code>\/64<\/code>[\s\S]*sam\.ai[\s\S]*Data pages[\s\S]*<code>\/data<\/code>[\s\S]*Socials[\s\S]*Slippi ranked[\s\S]*data-group-switch="slippi"[\s\S]*data-settings-switch="slippi"[\s\S]*Discord events[\s\S]*No commands[\s\S]*Stat lookups[\s\S]*H2H with me[\s\S]*Set results[\s\S]*Tournament lookups[\s\S]*<code>\/registration-warn<\/code>/);
+  assert.match($('view').innerHTML, /<h2>Features<\/h2>[\s\S]*Meme posts[\s\S]*<code>\/64<\/code>[\s\S]*sam\.ai[\s\S]*Data pages[\s\S]*<code>\/data<\/code>[\s\S]*Socials[\s\S]*Slippi ranked[\s\S]*data-group-switch="slippi"[\s\S]*data-settings-switch="slippi"[\s\S]*Discord events[\s\S]*Stat lookups[\s\S]*H2H with me[\s\S]*Set results[\s\S]*Tournament lookups[\s\S]*<code>\/registration-warn<\/code>/);
   const fun = $('view').querySelector('[data-group-switch="fun"]');
   assert.equal(fun.getAttribute('aria-label'), 'Fun commands');
   assert.equal(fun.checked, true);
@@ -1237,7 +1282,7 @@ test('the overview names every server in a multi-server build', async () => {
     assert.equal($('msg').textContent, 'Opened Rochester.');
     // staged switches belong to the server they were flipped in
     assert.equal($('savebar').hidden, true);
-    assert.match($('view').innerHTML, /<dt>Servers<\/dt><dd>[^<]*Buffalo Smash[^<]*Rochester/);
+    assert.match($('guild').innerHTML, />Buffalo Smash<[\s\S]*>Rochester</);
   } finally {
     client.guilds.cache.delete('g2');
     delete state.guilds.g2;
@@ -1281,7 +1326,7 @@ test('replies show discord\'s markdown, cards, pictures and buttons, and errors 
   // a reply with nothing to say still shows, and a press that swaps its message in place keeps the title
   answers.push({ ok: true, messages: [] });
   $('run').onclick();
-  await until(() => $('out').innerHTML.includes('Done. The bot had nothing to say back.'));
+  await until(() => $('out').innerHTML.includes('Done.'));
   // the fake document doesn't write child changes back into its parent's html, so this keeps the element itself
   const swapIn = (title) => {
     $('out').innerHTML = `<div class="reply" data-reply="x"><div class="who"><b>${title}</b></div><button data-press="confirm:x">Go</button></div>`;
@@ -1484,7 +1529,6 @@ test('a go-bills or go-sabres run here posts its picture in the bot channel, at 
   const realFetch = globalThis.fetch;
   globalThis.fetch = async (url) => {
     const text = String(url);
-    if (text.includes('commons.wikimedia.org')) return { ok: true, json: async () => ({ query: { pages: ['One', 'Two', 'Three'].map((name) => ({ title: `File:Sabres ${name}.jpg`, imageinfo: [{ mime: 'image/jpeg', thumburl: `https://images.example/${name}.jpg`, descriptionurl: `https://commons.wikimedia.org/wiki/File:Sabres_${name}.jpg` }] })) } }) };
     if (text === 'https://giphy.com/buffalobills') return { ok: true, text: async () => String.raw`\"id\":\"gif1\",\"title\":\"Bills Celebration GIF by Buffalo Bills\",\"images\":{\"downsized\":{\"url\":\"https://media.giphy.com/media/gif1/giphy.gif\"}}` };
     if (text === 'https://giphy.com/buffalosabres') return { ok: true, text: async () => String.raw`\"id\":\"sgif1\",\"title\":\"Sabres Goal GIF by Buffalo Sabres\",\"images\":{\"downsized\":{\"url\":\"https://media.giphy.com/media/sgif1/giphy.gif\"}}` };
     if (text.endsWith('.gif')) return { ok: true, arrayBuffer: async () => new Uint8Array([71, 73, 70, 56]).buffer };
@@ -1515,21 +1559,43 @@ test('a go-bills or go-sabres run here posts its picture in the bot channel, at 
   }
 });
 
-test('the Force buttons are on the overview, one per automatic post, and send through the force action', async () => {
+test('Force a post offers every automatic post and sends the picked one', async () => {
   const { $, answers, sent, win } = page();
   await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
   assert.match($('view').innerHTML, /Force a post/);
-  const buttons = $('view').querySelectorAll('[data-force]');
-  assert.equal(buttons.length, Object.keys(master.masterSnapshot().switches).length);
+  assert.equal($('view').querySelector('[id="force-type"]').children.length, Object.keys(master.masterSnapshot().switches).length);
+  $('force-type').value = 'sets';
   answers.push({ ok: true, type: 'sets', sent: 1 });
-  buttons[0].click();
-  await until(() => $('msg').textContent === 'Sent the last Set results in its channel.');
+  find($('view'), 'button', 'Post now').click();
+  await until(() => $('msg').textContent === 'Posted Set results in its channel.');
   assert.deepEqual(sent.find((body) => body?.action === 'force')?.params, { type: 'sets' });
+  assert.deepEqual(win.ticks, [null], 'it stops asking once it is out');
+
+  // a slow one says how far along it is, and a late answer can't replace the result
+  const realFetch = win.fetch;
+  let finish;
+  win.fetch = async (path, options) => {
+    const { action } = JSON.parse(options?.body ?? '{}');
+    const reply = (data) => ({ ok: true, status: 200, json: async () => data });
+    if (action === 'force') return new Promise((resolve) => { finish = () => resolve(reply({ ok: true, sent: 1 })); });
+    if (action === 'force-progress') return reply({ ok: true, sent: 14, waiting: 13 });
+    return realFetch(path, options);
+  };
+  $('force-type').value = 'weekly_results';
+  find($('view'), 'button', 'Post now').click();
+  const tick = win.ticks.at(-1);
+  await tick();
+  assert.equal($('msg').textContent, 'Posting Weekly standings for tracked players... 14 of 27 start.gg lookups.');
+  finish();
+  await until(() => $('msg').textContent === 'Posted Weekly standings for tracked players in its channel.');
+  await tick();
+  assert.equal($('msg').textContent, 'Posted Weekly standings for tracked players in its channel.');
+  win.fetch = realFetch;
 
   // a failed send says why instead of pretending it went out
   const pageFetch = win.fetch;
   win.fetch = async () => { throw new Error('offline'); };
-  $('view').querySelectorAll('[data-force]')[0].click();
+  find($('view'), 'button', 'Post now').click();
   await until(() => /offline/.test($('msg').textContent));
   win.fetch = pageFetch;
   $('load').click();
@@ -1744,14 +1810,12 @@ test('a post switch refreshes notification options and help without redeploying 
   assert.match(text(await command('help', {})), /notification-settings/);
 });
 
-test('the overview counts watched posts without sending their contents or bracket entries', (t) => {
+test('the overview never gets watched posts or bracket entries', (t) => {
   const { tournaments, resultPosts } = state;
   t.after(() => Object.assign(state, { tournaments, resultPosts }));
   state.tournaments = { 8: { id: 8, name: 'Local', entries: [{ tag: 'Private entry' }] } };
-  const before = master.masterSnapshot().watching;
   state.resultPosts = [...resultPosts, { messageId: 'internal-id' }];
   const snapshot = master.masterSnapshot();
-  assert.equal(snapshot.watching, before + 1);
   assert.equal(snapshot.tournaments[0].name, 'Local');
   assert.doesNotMatch(JSON.stringify(snapshot), /Private entry|internal-id/);
 });

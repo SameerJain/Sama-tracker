@@ -1,7 +1,7 @@
 import { escapeMarkdown } from 'discord.js';
 import * as startgg from '../startgg.js';
 import { postsChannelId, state, save } from '../store.js';
-import { ensureDiscordEvent } from '../discord-events.js';
+import { cancelDiscordEvent, ensureDiscordEvent, hasDiscordEvent } from '../discord-events.js';
 import { messageEnabled } from '../message-settings.js';
 import {
   regReminderSchedule, RUNS_LATE_HOURS, checkRegReminders, checkTournaments, endTime, missingThreadPermissions, nextRegReminder, regDeadline,
@@ -108,14 +108,40 @@ function tournamentRemove(interaction) {
   const tournament = trackedPick(interaction);
   if (!tournament) return replyEphemeral(interaction, t('That tournament isn\'t tracked. `/player-track list` shows the ones that are.'));
   const name = escapeMarkdown(tournament.name);
-  const question = t`Stop tracking ${name}? Everything it posts stops.`;
+  const question = hasDiscordEvent(tournament.id)
+    ? t`Stop tracking ${name}? Everything it posts stops, and its Discord event gets cancelled.`
+    : t`Stop tracking ${name}? Everything it posts stops.`;
   return askFirst(interaction, 'untrack_tournament', tournament.id, question, t('Stop tracking'));
+}
+
+// the reply says how it went, since one that couldn't be cancelled is still up for everyone to see
+async function cancelItsEvent(press, tournament, kept) {
+  const name = escapeMarkdown(tournament.name);
+  let content;
+  try {
+    kept.hadEvent = await cancelDiscordEvent(tournament.id, press.guild);
+    if (!kept.hadEvent) return;
+    content = t`[tournament] Stopped tracking ${name} and cancelled its Discord event.`;
+  } catch (err) {
+    console.error(`cancelling the discord event for ${tournament.name} failed:`, err.message);
+    content = t`[tournament] Stopped tracking ${name}, but I couldn't cancel its Discord event. Check that I have Manage Events, or cancel it in Discord.`;
+  }
+  await press.editReply({ content, allowedMentions: { parse: [] } });
+}
+
+// discord can't bring a cancelled event back, so Undo makes a new one
+async function remakeItsEvent(press, id, content) {
+  const found = await startgg.getRegistrationById(id);
+  if (!found) return;
+  const lines = [content, ...await eventLines(press, found)];
+  save();
+  await press.editReply({ content: lines.join('\n'), allowedMentions: { parse: [] } });
 }
 
 confirmable('untrack_tournament', {
   command: '/t-o tournament remove',
   authorize: (press) => isTO(press),
-  run: (id) => {
+  run: (id, press) => {
     const tournament = state.tournaments[id];
     if (!tournament?.tracked) return { content: t('It isn\'t tracked anymore.') };
     const kept = { id: tournament.id, tracked: tournament.tracked, reminder: tournament.reminder, crew: tournament.crew };
@@ -125,10 +151,13 @@ confirmable('untrack_tournament', {
     // auto-track leaves it alone from now on, until a TO tracks it again
     tournament.autoSkip = true;
     save();
-    return { content: t`[tournament] Stopped tracking ${escapeMarkdown(tournament.name)}.`, undo: kept };
+    return {
+      content: t`[tournament] Stopped tracking ${escapeMarkdown(tournament.name)}.`, undo: kept,
+      afterUpdate: hasDiscordEvent(id) ? () => cancelItsEvent(press, tournament, kept) : null,
+    };
   },
   cancel: (id) => (state.tournaments[id]?.tracked ? t`[tournament] Still tracking ${escapeMarkdown(state.tournaments[id].name)}.` : t('It isn\'t tracked anymore.')),
-  undo: (kept) => {
+  undo: (kept, discordId, press) => {
     const tournament = state.tournaments[kept.id];
     // its placements went out and it got cleared in the minute since, which the next check would redo anyway
     if (!tournament) return t('Too late to undo, it\'s over. `/t-o tournament add` it again.');
@@ -136,7 +165,8 @@ confirmable('untrack_tournament', {
     Object.assign(tournament, { tracked: kept.tracked, reminder: kept.reminder, crew: kept.crew });
     delete tournament.autoSkip;
     save();
-    return t`[tournament] Tracking ${escapeMarkdown(tournament.name)} again, with the same settings as before.`;
+    const content = t`[tournament] Tracking ${escapeMarkdown(tournament.name)} again, with the same settings as before.`;
+    return { content, afterUpdate: kept.hadEvent ? () => remakeItsEvent(press, kept.id, content) : null };
   },
   tooLate: () => t('Too late to undo. `/t-o tournament add` it again.'),
 });

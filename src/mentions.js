@@ -1,6 +1,6 @@
 // only direct mentions in a served guild reach the read-only helper.
 import { inGuildContext, isMultiGuild, state } from './store.js';
-import { commandsOn } from './message-settings.js';
+import { commandsOn, withSetup } from './message-settings.js';
 import { askSmash } from './ask.js';
 import { logAskHistory } from './ask-history.js';
 import { split } from './embeds/shared.js';
@@ -20,7 +20,7 @@ export async function handleMention(message, client) {
   };
   const run = async () => {
     if (state.emergency?.killed) return message.reply(payload(t('The bot is stopped by its owner from the emergency section of `/master`.')));
-    if (!commandsOn('ask')) return message.reply(payload(t('The Smash helper is off in this server. A TO can turn it back on with `/t-o feature-select`.')));
+    if (!commandsOn('ask')) return message.reply(payload(withSetup(t('The Smash helper is off in this server.'), t('A TO can turn it back on with `/t-o feature-select`.'))));
     const key = `${message.guildId}:${message.author.id}`;
     const q = String(message.content ?? '').replace(/<@!?\d+>/g, '').trim();
     if (!q) return message.reply(payload(t('Ask me with your question after the ping, like "@Sama-tracker how often did Tea attend"')));

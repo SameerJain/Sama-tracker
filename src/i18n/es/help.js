@@ -12,6 +12,7 @@ export default {
   'A love letter to Smash 4': 'Una carta de amor a Smash 4',
   'An Ultimate player who hates Ultimate': 'Un jugador de Ultimate que odia Ultimate',
   'A Project+ player who wants you on netplay': 'Un jugador de Project+ que te quiere en netplay',
+  '-# `/help verbose:True` adds the options and automatic posts': '-# `/help verbose:True` agrega las opciones y las publicaciones automáticas',
   '-# `/help verbose:True` adds the TO commands, options and automatic posts': '-# `/help verbose:True` agrega los comandos de TO, las opciones y las publicaciones automáticas',
   'Options on stat commands': 'Opciones de los comandos de estadísticas',
   '**verbose:True** The longer report': '**verbose:True** El reporte más largo',

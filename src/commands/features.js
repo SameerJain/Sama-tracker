@@ -28,6 +28,8 @@ async function commandGroups(interaction) {
   if (on !== null && !Object.hasOwn(COMMAND_GROUPS, group ?? '')) return replyEphemeral(interaction, t('Pick a `group` to turn on or off.'));
   if (statReplies !== null && !Object.hasOwn(STAT_REPLY_MODES, statReplies)) return replyEphemeral(interaction, t('Pick both, private or public for stat answers.'));
   if (!isTO(interaction)) return notTO(interaction, t('turn commands on or off'));
+  // off, there'd be nothing left in discord to turn it back on with
+  if (on !== null && group === 'setup' && !interaction.master) return replyEphemeral(interaction, t('Only the bot\'s owner can switch the setup commands, from `/master`.'));
   const changed = [];
   const next = { ...state.messages };
   if (on !== null) {

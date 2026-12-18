@@ -195,7 +195,7 @@ test('force with nothing saved says so for every kind, and an unknown kind never
   state.players = {};
   espnFinals = false;
   for (const type of ['sets', 'streams', 'calls', 'next', 'starting', 'placements', 'saved_results', 'top8', 'registration', 'events', 'slippi', 'recap', 'weekly_results', 'saved_weekly', 'upcoming', 'bills', 'sabres', 'updates', 'archive_updates']) {
-    assert.match((await force(type)).error, /Nothing to repost/, type);
+    assert.match((await force(type)).error, /Nothing to post\. \S/, type);
   }
   assert.equal(sent.length, 0);
   await assert.rejects(forcePost('nope', guild, channel), /unknown post nope/);
@@ -215,7 +215,7 @@ test('force sets reposts the latest finished set, and says so when there is none
   assert.match(titles()[0], /Set result/);
   assert.deepEqual(state.posted, []);
   liveSetNodes = [];
-  assert.match((await force('sets')).error, /Nothing to repost/);
+  assert.match((await force('sets')).error, /Nothing to post\. \S/);
 });
 
 test('force streams, calls and next repost their last card with its pings', async () => {
@@ -225,7 +225,7 @@ test('force streams, calls and next repost their last card with its pings', asyn
   assert.equal((await force('streams')).sent, 1);
   assert.match(sent[0].content, new RegExp(`<@${MEMBER}>`));
   state.streamed = ['999'];
-  assert.match((await force('streams')).error, /Nothing to repost/);
+  assert.match((await force('streams')).error, /Nothing to post\. \S/);
 
   reset();
   state.callPosts = [{ setId: '102', discordIds: [MEMBER], text: "You're up - Station 3" }];
@@ -238,15 +238,65 @@ test('force streams, calls and next repost their last card with its pings', asyn
   assert.match(sent[0].content, new RegExp(`<@${MEMBER}>`));
   reset();
   state.called = ['999'];
-  assert.match((await force('calls')).error, /Nothing to repost/);
+  state.callPings = [MEMBER];
+  assert.equal((await force('calls')).sent, 1);
+  assert.equal(sent[0].content, undefined, 'a set that is over pings nobody');
 
   reset();
   state.nextPosts = [{ setId: '103', discordIds: [MEMBER] }];
   assert.equal((await force('next')).sent, 1);
   assert.match(sent[0].content, /Next opponent/);
   reset();
-  state.nextPosts = [{ setId: '999', discordIds: [] }];
-  assert.match((await force('next')).error, /Nothing to repost/);
+  // its card isn't followed anymore, but the pairing is still remembered
+  state.nextPosted = ['103:10:20'];
+  assert.equal((await force('next')).sent, 1);
+  assert.match(titles()[0], /Next opponent/);
+});
+
+test('force has something to send for a post that has always been off', async () => {
+  reset();
+  state.messages = Object.fromEntries(Object.keys(master.masterSnapshot().switches).map((type) => [type, false]));
+  // nothing this week, so it looks further back
+  const old = { ...node('202', nowSec - 30 * 86400), state: 3, stream: { streamName: 'Twitch', streamSource: 'TWITCH' } };
+  const windows = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => {
+    const since = JSON.parse(opts?.body ?? '{}').variables?.filters?.updatedAfter;
+    if (since) {
+      windows.push(Math.round((nowSec - since) / 86400));
+      liveSetNodes = since < nowSec - 30 * 86400 ? [old, { ...old, id: '203', completedAt: nowSec - 40 * 86400, stream: null }] : [];
+    }
+    return realFetch(url, opts);
+  };
+  state.callPings = [MEMBER];
+  state.streamPings = [MEMBER];
+  try {
+    for (const type of ['sets', 'streams', 'calls', 'next']) assert.equal((await force(type)).sent, 1, type);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+  assert.deepEqual(windows.slice(0, 2), [7, 90]);
+  assert.deepEqual(titles().map((title) => title.split(' · ')[0].replace(/^Set result.*/, 'Set result')), ['Set result', 'Stream alert', 'Match call', 'Next opponent']);
+  assert.ok(sent.every(({ content }) => !content?.includes('<@')), 'nobody gets pinged about an old set');
+
+  state.tournaments = { 7: { ...finished, resultsPosted: false } };
+  assert.equal((await force('starting')).sent, 1);
+  state.slippi = { u1: { uid: 'u1', name: 'Crew', code: 'CREW#1', rank: 'Gold 2', peak: 'Platinum 1', rating: 1600, wins: 10, losses: 5, updates: 15, checkedAt: nowSec, characters: [], seasons: [] } };
+  assert.equal((await force('slippi')).sent, 1);
+  // one a player entered that nobody tracks
+  state.tournaments = { 7: { ...upcomingTracked, tracked: null, reminder: null } };
+  assert.equal((await force('registration')).sent, 1);
+});
+
+test('pressing force again while it is still looking waits on the same post, and the page can ask how far it is', async () => {
+  reset();
+  assert.deepEqual(await master.masterAction('guild-1', 'force-progress', { type: 'sets' }), { ok: true });
+  const both = [force('sets'), force('sets')];
+  await new Promise((resolve) => setImmediate(resolve));
+  const { sent: asked, waiting } = await master.masterAction('guild-1', 'force-progress', { type: 'sets' });
+  assert.equal(asked + waiting, 1);
+  assert.deepEqual((await Promise.all(both)).map((each) => each.sent), [1, 1]);
+  assert.equal(sent.length, 1);
 });
 
 test('force starting, placements, saved standings and the top 8 repost the last tournament', async () => {
@@ -265,13 +315,13 @@ test('force starting, placements, saved standings and the top 8 repost the last 
   assert.equal((await force('saved_results')).sent, 1);
   assert.match(sent.at(-1).embeds[0].data.description, /Active/);
   state.savedList = { name: 'Crew list', userIds: [], posts: [] };
-  assert.match((await force('saved_results')).error, /Nothing to repost/);
+  assert.match((await force('saved_results')).error, /Nothing to post\. \S/);
   assert.equal((await force('top8')).sent, 1);
   assert.match(titles().at(-1), /Top 8/);
   assert.match(sent.at(-1).embeds[0].data.description, /Winner/);
   state.tournaments = { 7: { ...finished, events: [], entries: [{ ...entry, eventId: null }] } };
   sent.length = 0;
-  assert.match((await force('top8')).error, /Nothing to repost/);
+  assert.match((await force('top8')).error, /Nothing to post\. \S/);
 });
 
 test('force registration sends the next reminder the way the scheduled one would, without advancing it', async () => {
@@ -297,7 +347,7 @@ test('force registration sends the next reminder the way the scheduled one would
   reset();
   state.tournaments = { 7: upcomingTracked };
   registration.isRegistrationOpen = false;
-  assert.match((await force('registration')).error, /Nothing to repost/);
+  assert.match((await force('registration')).error, /Nothing to post\. \S/);
 });
 
 test('force events makes the missing Discord events, logs the ones it cannot, and refuses without permission', async () => {

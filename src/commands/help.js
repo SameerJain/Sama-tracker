@@ -51,6 +51,6 @@ function postLines() {
 export function help(full = false) {
   const sections = commandSections(full);
   if (full) sections.push(...(commandsOn('stats') ? [optionLines()] : []), postLines());
-  else sections.push([t('-# `/help verbose:True` adds the TO commands, options and automatic posts')]);
+  else sections.push([availableCommands().some(({ name }) => name === 't-o') ? t('-# `/help verbose:True` adds the TO commands, options and automatic posts') : t('-# `/help verbose:True` adds the options and automatic posts')]);
   return withSections(baseEmbed(colors.brand).setTitle(t('Sama-tracker')), sections);
 }

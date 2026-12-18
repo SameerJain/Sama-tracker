@@ -225,6 +225,24 @@ test('/t-o feature-select turns a group of commands off and on, and anyone can l
   assert.match(note.content, /^Saved, but Discord didn't take the new command list/);
 });
 
+test('only the web page switches the setup commands, and with them off no message sends anyone to one', async (t) => {
+  t.after(() => { delete process.env.MASTER_KEY; });
+  process.env.MASTER_KEY = 'test-key';
+  state.messages = {};
+  const flip = (on, options) => run('t-o', to, { subcommand: 'feature-select', values: { group: 'setup', on }, ...options });
+  assert.match(said(await flip(false)), /Only the bot's owner can switch the setup commands, from `\/master`/);
+  assert.equal(state.messages.commandsOff, undefined);
+  assert.match(said(await flip(false, { master: true })), /^Turned off \*\*TO setup\*\*/);
+
+  state.messages.commandsOff.push('fun');
+  assert.equal(said(await run('melee', to)), "That's turned off in this server (**Fun commands**).");
+  assert.match(said(await run('t-o', to, { subcommand: 'auto-posts' })), /turned off in this server \(\*\*TO setup\*\*\)\.$/);
+  // with no web page they're the only way to change anything, so the switch counts for nothing
+  delete process.env.MASTER_KEY;
+  assert.match(said(await run('melee', to)), /A TO can turn it back on with `\/t-o feature-select`/);
+  assert.doesNotMatch(said(await run('t-o', to, { subcommand: 'auto-posts' })), /turned off in this server/);
+});
+
 test('a killed bot answers commands with stopped, except from /master, whose status card says so', async (t) => {
   const before = state.emergency;
   t.after(() => { state.emergency = before; });

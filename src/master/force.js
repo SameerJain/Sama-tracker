@@ -5,7 +5,7 @@ import * as slippi from '../slippi.js';
 import { state, save } from '../store.js';
 import { t } from '../i18n.js';
 import { listOnly, messageSettings, playersFor, resultColors, savedList, savedPlayers } from '../message-settings.js';
-import { periodSummary, weeklyPeriod } from '../reports.js';
+import { weeklyPeriod } from '../reports.js';
 import { rememberAccounts } from '../accounts.js';
 import { linkedPlayer } from '../commands/shared.js';
 import { findRegRole } from '../commands/to.js';
@@ -13,15 +13,17 @@ import { cantMakeEvents, ensureDiscordEvent, syncDiscordEvents } from '../discor
 import {
   CATCH_UP_HOURS, crewOf, eventsOf, mentions, mentionable, regDeadline, regReminderSchedule, secondsNow, sendPinging,
 } from '../tracker/shared.js';
+import { weeklyRows } from '../tracker/recap.js';
 import { tournamentPosts } from '../tracker/threads.js';
 import { h2hRow, rememberButton } from '../tracker/buttons.js';
 
 // the web view's Force buttons: send the last automatic post of a kind again, now, in the channel it
 // normally goes to. the kind's switch, schedule and sent markers don't hold it back, and reposting
 // doesn't consume them either, except the weekly posts, which mark their week sent like the scheduled
-// run would. nothing to repost is an error the page shows, and nothing goes out
+// run would. a kind that never went out here, like one that's always been off, uses the latest set or tournament
+// it could have posted. with none of those either, the page shows why and nothing goes out
 
-const nothing = (what) => new Error(`Nothing to repost for ${what} yet.`);
+const nothing = (why) => new Error(`Nothing to post. ${why}`);
 
 async function sendBatches(channel, cards) {
   const batches = embeds.messages(cards);
@@ -53,23 +55,30 @@ function peopleIn(discordIds) {
   return people;
 }
 
-async function forceSet(channel) {
+// the latest finished set any tracked player was in, looking further back only when there's nothing newer
+async function lastSet(fits = () => true) {
   const playerIds = Object.values(state.players).map((player) => player.playerId);
-  if (!playerIds.length) throw nothing('set results');
-  const sets = await startgg.getSets(playerIds, { since: secondsNow() - 7 * 86400, perPage: 40 });
-  const set = sets.filter((each) => each.state === 3 && each.completedAt).sort((a, b) => b.completedAt - a.completedAt)[0];
-  if (!set) throw nothing('set results');
+  for (const days of playerIds.length ? [7, 90, 365] : []) {
+    const sets = await startgg.getSets(playerIds, { since: secondsNow() - days * 86400, perPage: 40 });
+    const [set] = sets.filter((each) => each.completedAt && fits(each)).sort((a, b) => b.completedAt - a.completedAt);
+    if (set) return set;
+  }
+  throw nothing('No tracked player has a set like that in the last year.');
+}
+
+async function forceSet(channel) {
+  const set = await lastSet();
   await tournamentPosts(set, channel).send({ embeds: embeds.withImage([embeds.setResult(set, state.players, resultColors())]) });
   return 1;
 }
 
 async function forceStream(channel) {
   const id = state.streamed.at(-1);
-  if (id == null) throw nothing('stream alerts');
-  const set = await setById(id);
-  if (!set) throw nothing('stream alerts');
+  const saved = id != null && await setById(id);
+  const set = saved || await lastSet((each) => each.stream);
   const components = h2hRow(set);
-  const sent = await sendPinging(tournamentPosts(set, channel), () => true, pingIds(set, state.streamPings), t('on stream'), embeds.onStream(set, state.players), components);
+  const ids = saved ? pingIds(set, state.streamPings) : [];
+  const sent = await sendPinging(tournamentPosts(set, channel), () => true, ids, t('on stream'), embeds.onStream(set, state.players), components);
   rememberButton(sent, set, components);
   return 1;
 }
@@ -77,10 +86,9 @@ async function forceStream(channel) {
 async function forceCall(channel) {
   const watched = state.callPosts.at(-1);
   const id = watched?.setId ?? state.called.at(-1);
-  if (id == null) throw nothing('match calls');
-  const set = await setById(id);
-  if (!set) throw nothing('match calls');
-  const ids = (watched?.discordIds?.length ? watched.discordIds : pingIds(set, state.callPings)).filter(mentionable);
+  const saved = id != null && await setById(id);
+  const set = saved || await lastSet();
+  const ids = saved ? (watched?.discordIds?.length ? watched.discordIds : pingIds(set, state.callPings)).filter(mentionable) : [];
   const text = set.station ? t`You're up - Station ${set.station}` : t('You\'re up');
   const components = h2hRow(set);
   const sent = await tournamentPosts(set, channel).send({
@@ -94,11 +102,11 @@ async function forceCall(channel) {
 }
 
 async function forceNext(channel) {
+  // the cards are only followed for an hour. after that the pairing's key still starts with its set
   const watched = state.nextPosts.at(-1);
-  if (!watched) throw nothing('next opponents');
-  const set = await setById(watched.setId);
-  if (!set) throw nothing('next opponents');
-  const ids = (watched.discordIds ?? []).filter(mentionable);
+  const id = watched?.setId ?? state.nextPosted.at(-1)?.split(':')[0];
+  const set = (id && await setById(id)) || await lastSet();
+  const ids = (watched?.discordIds ?? []).filter(mentionable);
   const components = h2hRow(set);
   const sent = await sendPinging(tournamentPosts(set, channel), () => true, ids, t('Next opponent'), embeds.nextOpponent(set, peopleIn(ids)), components);
   rememberButton(sent, set, components);
@@ -107,9 +115,9 @@ async function forceNext(channel) {
 
 async function forceStarting(channel) {
   const tournament = Object.values(state.tournaments)
-    .filter((each) => each.rollCallPosted)
-    .sort((a, b) => (b.startAt ?? 0) - (a.startAt ?? 0))[0];
-  if (!tournament) throw nothing('Tournament starting');
+    .filter((each) => each.rollCallPosted || (each.startAt <= secondsNow() && each.entries?.length))
+    .sort((a, b) => b.startAt - a.startAt)[0];
+  if (!tournament) throw nothing('No tournament your players entered has started yet.');
   return sendBatches(channel, embeds.rollCall({ ...tournament, entries: tournament.entries ?? [] }, crewOf(tournament), []));
 }
 
@@ -118,7 +126,7 @@ function finishedTournament() {
   const tournament = Object.values(state.tournaments)
     .filter((each) => each.resultsPosted)
     .sort((a, b) => (b.endAt ?? b.startAt ?? 0) - (a.endAt ?? a.startAt ?? 0))[0];
-  if (!tournament) throw nothing('placements');
+  if (!tournament) throw nothing('No tournament your players entered has finished yet.');
   return tournament;
 }
 
@@ -138,7 +146,7 @@ async function forcePlacements(channel) {
 async function forceSavedResults(channel) {
   const tournament = finishedTournament();
   const players = savedPlayers();
-  if (!Object.keys(players).length) throw nothing('saved list standings');
+  if (!Object.keys(players).length) throw nothing('The saved list is empty. Add players to it first.');
   return sendBatches(channel, embeds.savedResults({ ...tournament, entries: finishedEntries(tournament) }, players, savedList().name));
 }
 
@@ -147,21 +155,28 @@ async function forceTopEight(channel) {
   const scope = [...new Map(eventsOf(tournament).filter((entry) => entry.started && entry.eventId).map((entry) => [entry.eventId, entry])).values()];
   const standings = scope.length ? await startgg.getTopEight(scope.map((entry) => entry.eventId)) : new Map();
   const events = scope.filter((entry) => standings.has(entry.eventId)).map((entry) => ({ ...entry, ...standings.get(entry.eventId) }));
-  if (!events.length) throw nothing('top 8s');
+  if (!events.length) throw nothing('start.gg has no standings for the last tournament.');
   return sendBatches(channel, embeds.topEight(tournament, events));
 }
 
 // the next registration reminder, without advancing the schedule it counts by
 async function forceRegistration(channel) {
   const now = secondsNow();
-  const tournament = Object.values(state.tournaments)
-    .filter((each) => each.tracked && each.reminder && each.startAt > now)
-    .sort((a, b) => regDeadline(a) - regDeadline(b))[0];
-  if (!tournament) throw nothing('registration reminders');
-  const latest = await startgg.getRegistration(tournament.slug);
-  if (!latest?.isRegistrationOpen || regDeadline(latest) <= now) throw nothing('registration reminders');
+  // tracked ones first, then any your players entered
+  const coming = Object.values(state.tournaments).filter((each) => each.startAt > now)
+    .sort((a, b) => !a.tracked - !b.tracked || regDeadline(a) - regDeadline(b));
+  let tournament;
+  let latest;
+  for (const each of coming) {
+    const found = await startgg.getRegistration(each.slug);
+    if (!found?.isRegistrationOpen || regDeadline(found) <= now) continue;
+    tournament = each;
+    latest = found;
+    break;
+  }
+  if (!latest) throw nothing('No tournament coming up has registration open.');
   const deadline = regDeadline(latest);
-  const lastCall = (tournament.reminder.next ?? 0) >= regReminderSchedule().length - 1;
+  const lastCall = (tournament.reminder?.next ?? 0) >= regReminderSchedule().length - 1;
   const text = lastCall ? t('last call') : t('registration reminder');
   const card = embeds.regReminder(latest, deadline, lastCall);
   const role = channel?.guild && findRegRole(channel.guild);
@@ -193,36 +208,20 @@ async function forceEvents(guild) {
   }
   await syncDiscordEvents(guild);
   save();
-  if (!made) throw nothing('Discord events');
+  if (!made) throw nothing('No tracked tournament coming up is missing its Discord event.');
   return made;
 }
 
 async function forceSlippi(channel) {
   const abovePending = (rank) => slippi.RANKS.indexOf(rank) > slippi.RANKS.indexOf('Pending');
+  // someone at their peak first, since that's what the post is for
   const entry = Object.values(state.slippi)
-    .filter((each) => each.rank === each.peak && abovePending(each.rank))
-    .sort((a, b) => (b.checkedAt ?? 0) - (a.checkedAt ?? 0))[0];
-  if (!entry) throw nothing('Slippi ranks');
+    .filter((each) => abovePending(each.rank))
+    .sort((a, b) => (b.rank === b.peak) - (a.rank === a.peak) || (b.checkedAt ?? 0) - (a.checkedAt ?? 0))[0];
+  if (!entry) throw nothing('Nobody on the Slippi watchlist is ranked this season.');
   const before = { ...entry, rank: 'Pending', rating: null };
   await channel.send({ embeds: [embeds.rankChange(entry, before, state.players)], files: [slippi.rankImage(entry.rank)], allowedMentions: { parse: [] } });
   return 1;
-}
-
-// the same rows the scheduled weekly posts build, for whoever the post covers
-async function weeklyRows(players, period) {
-  const rows = [];
-  const played = await startgg.getActivePlayers(players.map((player) => player.playerId), period.since);
-  for (const player of players) {
-    if (!played.has(player.playerId)) continue;
-    const sets = await startgg.getPeriodHistory(player.playerId, period.since, period.until);
-    const summary = periodSummary(player, sets, [], period.since, period.until);
-    if (!summary.played.length) continue;
-    const events = await startgg.getEventHistory(player.userId);
-    const playedEvents = new Set(summary.played.map(({ set }) => set.event.slug));
-    summary.finishes = events.filter(({ event, dq }) => !dq && playedEvents.has(event.slug));
-    rows.push({ player, summary });
-  }
-  return rows.sort((a, b) => a.player.tag.localeCompare(b.player.tag));
 }
 
 // the week that ended most recently. weeklyPeriod only answers within a day of the boundary it ends
@@ -252,7 +251,7 @@ async function forceWeekly(type, channel) {
   const [key, playersOf, cards] = WEEKLY[type];
   const period = lastPeriod(messageSettings());
   const rows = await weeklyRows(Object.values(playersOf()), period);
-  if (!rows.length) throw nothing('the weekly posts');
+  if (!rows.length) throw nothing('Nobody this covers played a singles set last week.');
   const sent = await sendBatches(channel, cards(rows, period));
   state[key] = { until: period.until, sent, done: true };
   save();
@@ -270,7 +269,7 @@ async function forceUpcoming(channel) {
     const going = [...new Set((tournament.entries ?? []).map((entry) => entry.userId))].filter((id) => players[id]);
     if (going.length) upcoming.push({ tournament, players: going.map((id) => players[id]) });
   }
-  if (!upcoming.length) throw nothing('Upcoming this week');
+  if (!upcoming.length) throw nothing('None of your players are registered for anything this week.');
   upcoming.sort((a, b) => a.tournament.startAt - b.tournament.startAt);
   const sent = await sendBatches(channel, embeds.weeklyUpcoming(upcoming, { next }));
   state.weeklyUpcoming = { until: next - 7 * 86400 };
@@ -282,7 +281,7 @@ async function forceUpcoming(channel) {
 async function forceFinal(team, channel) {
   const { finals } = await espn.getScheduleState(team);
   const game = finals.at(-1);
-  if (!game) throw nothing(`${team} finals`);
+  if (!game) throw nothing('ESPN has no final score for them this season.');
   let details;
   try {
     details = await espn.getDetails(team, game.id);
@@ -298,7 +297,7 @@ async function forceFinal(team, channel) {
 }
 
 async function forceUpdate(channel) {
-  if (!state.deploy?.id) throw nothing('bot updates');
+  if (!state.deploy?.id) throw nothing('This version of the bot wasn\'t deployed by Railway.');
   await channel.send({ embeds: embeds.withImage([embeds.deployUpdate(state.deploy, null, CATCH_UP_HOURS)]), allowedMentions: { parse: [] } });
   return 1;
 }

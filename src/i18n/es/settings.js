@@ -14,7 +14,6 @@ export default {
   'Standings · {0}': 'Clasificación · {0}',
   'Weekly standings · {0}': 'Clasificación semanal · {0}',
   'Tracked players': 'Jugadores seguidos',
-  'Singles sets by wins, then fewest losses. DQs excluded.': 'Sets individuales por victorias y luego por menos derrotas. Se excluyen los DQ.',
   // turning off several at once asks first
   'Turn off {0}? They stay off until a TO turns them back on, and what comes due meanwhile is skipped.':
     '¿Apagar {0}? Siguen apagados hasta que un TO los vuelva a encender, y lo que toque mientras tanto se salta.',
@@ -118,7 +117,8 @@ export default {
   'Put {0} back under {1}.': 'Volví a poner {0} en {1}.',
   'Too late to undo. `/t-o socials add` it again.': 'Ya es tarde para deshacer. Agrégalo otra vez con `/t-o socials add`.',
   'on for {0}': 'activado para {0}',
-  'Those notifications are off in this server. A TO can enable them in `/t-o auto-posts`.': 'Esos avisos están desactivados en este servidor. Un TO puede activarlos en `/t-o auto-posts`.',
+  'Those notifications are off in this server.': 'Esos avisos están desactivados en este servidor.',
+  'A TO can enable them in `/t-o auto-posts`.': 'Un TO puede activarlos en `/t-o auto-posts`.',
   // notifyText
   '**Your pings**': '**Tus pings**',
   '**{0}\'s pings**': '**Pings de {0}**',

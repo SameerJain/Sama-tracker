@@ -30,8 +30,6 @@ header{position:sticky;top:0;z-index:2;background:var(--panel);border-bottom:1px
 #nav .item{display:block;width:100%;text-align:left;border:0;background:none;padding:5px 10px;border-radius:2px;color:var(--text);font-size:14px}
 #nav .item:hover{background:var(--line)}
 #nav .item[aria-current]{background:var(--accent-soft);color:var(--accent);font-weight:600}
-#nav .covers{font-size:13px;color:var(--mute);margin:10px 10px 4px}
-.tag{display:inline-block;font-size:11px;font-weight:600;padding:0 5px;border:1px solid var(--warn);color:var(--warn);border-radius:2px;vertical-align:1px}
 #view{padding:24px 32px 64px;max-width:1000px;min-width:0}
 #out{scroll-margin-top:calc(var(--head) + 8px)}
 @media (max-width:800px){#layout{grid-template-columns:minmax(0,1fr)}#nav{position:static;min-height:0;max-height:45vh;border-right:0;border-bottom:1px solid var(--line)}#view{padding:20px 16px 40px}.bar{padding:10px 16px}}
@@ -64,14 +62,11 @@ button:disabled{opacity:.5;cursor:default}
 .primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
 .skip{position:absolute;left:-9999px;top:0;z-index:5;background:var(--panel);color:var(--text);padding:8px 12px;border:1px solid var(--line);border-radius:2px}
 .skip:focus{left:8px;top:8px}
-.dashsum{font-weight:600;color:var(--accent);margin:0 0 12px}
 #savebar{position:sticky;bottom:0;z-index:2;display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--panel);border-top:1px solid var(--line);padding:10px 20px calc(10px + env(safe-area-inset-bottom))}
 #savecount{color:var(--warn);font-weight:600}
 .danger{color:var(--bad)}
 .confirm{border:1px solid var(--bad);border-radius:2px;padding:12px 16px;margin:10px 0;max-width:720px;background:var(--panel)}
 .confirm p{margin:0 0 10px}
-.pill{display:inline-block;min-width:34px;text-align:center;border-radius:2px;padding:1px 6px;font-size:12px;font-weight:600;margin-right:6px}
-.pill.on{color:var(--on);background:var(--on-bg)}.pill.off{color:var(--off);background:var(--off-bg)}
 .flip{display:inline-block;position:relative;vertical-align:middle;min-width:48px;min-height:44px}
 .flip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .flip span{display:block;width:44px;height:26px;margin:9px 2px;border-radius:13px;background:var(--off-bg);border:1px solid var(--line);position:relative;transition:background .15s}
@@ -106,7 +101,7 @@ td{border:0;padding:3px 0}td[data-label]::before{content:attr(data-label);displa
 <button id="lock" hidden>Log out</button></div></header>
 <p id="msg" role="status" aria-live="polite"></p>
 <div id="intro" class="intro"><!-- bot-avatar --><h1>Manage SamaTracker</h1>
-<p>Enter the master password to run commands as the bot owner. Changes apply to the selected Discord server.</p></div>
+<p>Enter the master password to change the bot's settings and run its commands.</p></div>
 <div id="layout" hidden><nav id="nav" aria-label="Commands"></nav><main id="view"><div id="out"></div></main></div>
 <div id="savebar" hidden><span id="savecount" role="status"></span><button id="saveall" class="primary">Retry save</button></div>
 <datalist id="people"></datalist>

@@ -8,12 +8,14 @@ import { join } from 'node:path';
 const directory = mkdtempSync(join(tmpdir(), 'sama-single-'));
 process.env.STATE_DIR = directory;
 delete process.env.MULTI_GUILD;
+delete process.env.MASTER_KEY;
+delete process.env.ADMIN_SECRET;
 delete process.env.ANTHROPIC_API_KEY;
 const { isMultiGuild, state } = await import('../src/store.js');
 const { COMMAND_GROUPS, commands, groupOf } = await import('../src/commands/definitions.js');
 const { registeredCommands, anywhereCommands } = await import('../src/commands/index.js');
 const { help } = await import('../src/commands/help.js');
-const { MESSAGE_TYPES } = await import('../src/message-settings.js');
+const { MESSAGE_TYPES, messageEnabled } = await import('../src/message-settings.js');
 after(() => rmSync(directory, { recursive: true, force: true }));
 
 test('single-server builds can pick one channel and read the root', async () => {
@@ -85,21 +87,26 @@ const SETUP = [
   't-o auto-posts', 't-o standings', 't-o schedule', 't-o feature-select', 't-o channels',
 ];
 
-test('with every switch off, only /help and /t-o setup are left', () => {
+test('with every switch off only /help is left, and /t-o setup too when there is no web page to change things on', (t) => {
+  t.after(() => { delete process.env.MASTER_KEY; });
   const previous = state.messages;
   try {
     state.messages = { commandsOff: Object.keys(COMMAND_GROUPS) };
     assert.deepEqual(registeredNames().sort(), [...SETUP].sort());
+    process.env.MASTER_KEY = 'test-key';
+    assert.deepEqual(registeredNames(), ['help']);
+    for (const verbose of [false, true]) assert.doesNotMatch(JSON.stringify(help(verbose)), /\/t-o|TO commands/);
     state.messages = {};
-    const all = registeredNames();
-    // so everything else has a switch, and one nobody gave a group to fails here
-    assert.deepEqual(all.filter((name) => !groupOf(name)).sort(), [...SETUP].sort());
+    // everything else has a switch, and a command nobody gave a group to fails here
+    assert.deepEqual(registeredNames().filter((name) => !groupOf(name)), ['help']);
   } finally {
     state.messages = previous;
   }
 });
 
-test('each switch takes its own commands out of Discord and out of both help views, and nothing else', () => {
+test('each switch takes its own commands out of Discord and out of both help views, and nothing else', (t) => {
+  process.env.MASTER_KEY = 'test-key';
+  t.after(() => { delete process.env.MASTER_KEY; });
   const previous = state.messages;
   const posts = Object.fromEntries(Object.keys(MESSAGE_TYPES).map((type) => [type, true]));
   try {
@@ -109,10 +116,30 @@ test('each switch takes its own commands out of Discord and out of both help vie
       state.messages = { ...posts, commandsOff: [group] };
       assert.deepEqual(registeredNames(), all.filter((name) => groupOf(name) !== group), group);
       for (const verbose of [false, true]) {
-        const text = help(verbose).map((card) => card.data.description).join('\n');
+        // the one /t-o role command that's on the matchmaking switch
+        let text = help(verbose).map((card) => card.data.description).join('\n');
+        if (group === 'setup') text = text.replaceAll('/t-o role set-matchmaking', '');
         const named = COMMAND_GROUPS[group].commands.filter((name) => new RegExp(`${name.includes(' ') && !name.startsWith('t-o ') ? '' : '/'}${name}(?![\\w-])`).test(text));
         assert.deepEqual(named, [], `${group} is off, but /help verbose:${verbose} still names it`);
       }
+    }
+  } finally {
+    state.messages = previous;
+  }
+});
+
+test('/go-bills and /go-sabres and the two automatic final scores are four separate switches', () => {
+  const previous = state.messages;
+  const teams = ['bills', 'sabres'];
+  try {
+    for (const on of ['/bills', '/sabres', 'bills', 'sabres', null]) {
+      state.messages = {
+        commandsOff: teams.filter((team) => `/${team}` !== on),
+        ...Object.fromEntries(teams.map((team) => [team, team === on])),
+      };
+      const names = registeredNames();
+      assert.deepEqual(teams.filter((team) => names.includes(`go-${team}`)).map((team) => `/${team}`), on?.startsWith('/') ? [on] : [], `${on} command`);
+      assert.deepEqual(teams.filter((team) => messageEnabled(team)), teams.includes(on) ? [on] : [], `${on} results`);
     }
   } finally {
     state.messages = previous;

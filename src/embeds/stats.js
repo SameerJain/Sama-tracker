@@ -213,7 +213,7 @@ export function weeklyStandings(rows, { since, until }, name) {
     return { player, wins, losses: summary.played.length - wins, best };
   });
   records.sort((a, b) => b.wins - a.wins || a.losses - b.losses || a.player.tag.localeCompare(b.player.tag));
-  const lines = [t`${`<t:${since}:d>`} to ${`<t:${until}:d>`}`, t('Singles sets by wins, then fewest losses. DQs excluded.'), ''];
+  const lines = [t`${`<t:${since}:d>`} to ${`<t:${until}:d>`}`, ''];
   for (const { player, wins, losses, best } of records) {
     lines.push(`${playerLink(player)} · **${winLoss(wins, losses)}**${best ? ` · ${placementLine(best)}` : ''}`);
   }

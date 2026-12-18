@@ -415,10 +415,12 @@ const EVENT_HISTORY_QUERY = `
   }
 `;
 
-// every finished singles event they entered, newest first. an event is ~7 objects, so 120 a page
-export async function getEventHistory(userId) {
-  const getPage = pagesOf(EVENT_HISTORY_QUERY, { id: userId }, (data) => data.user?.events);
-  const pages = await allPages((page) => fitPage(getPage, page, 120));
+// every finished singles event they entered, newest first. an event is ~7 objects, so 120 a page. start.gg lists
+// the newest first too, so recent:true reads one page, plenty for what someone played this week
+export async function getEventHistory(userId, { recent = false } = {}) {
+  const ask = pagesOf(EVENT_HISTORY_QUERY, { id: userId }, (data) => data.user?.events);
+  const getPage = (page) => fitPage(ask, page, 120);
+  const pages = recent ? [await getPage(1)] : await allPages(getPage);
 
   const events = [];
   for (const { userEntrant: entrant, state, ...event } of pages.flatMap((page) => page.nodes)) {

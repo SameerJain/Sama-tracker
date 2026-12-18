@@ -8,11 +8,11 @@ import { serverAccounts } from '../accounts.js';
 import { tournamentSlug } from '../commands/registration.js';
 import * as startgg from '../startgg.js';
 import { areaChannel, checkDmReminders, checkRegReminders, checkTournaments, newTracked } from '../tracker.js';
-import { COMMAND_GROUPS, commandList, commands, notificationOption } from '../commands/definitions.js';
+import { COMMAND_GROUPS, commandList, notificationOption } from '../commands/definitions.js';
 import { applySettings, refreshCommands } from '../commands/settings.js';
 import { handleAutocomplete, handleButton, handleCommand } from '../commands/index.js';
 import { inTurn } from '../commands/turns.js';
-import { failureMessage } from '../commands/shared.js';
+import { failureMessage, turnedOff } from '../commands/shared.js';
 import { funCommands } from '../fun/index.js';
 import { forcePost } from './force.js';
 
@@ -55,9 +55,12 @@ const FEATURES = [
   { label: 'Standings', posts: ['saved_results', 'weekly_results', 'saved_weekly'] },
   { label: 'Weekly recap for tracked players', posts: ['recap'] },
   { label: 'Upcoming this week', posts: ['upcoming'] },
-  { label: 'Bills', group: 'bills', posts: ['bills'] },
-  { label: 'Sabres', group: 'sabres', posts: ['sabres'] },
+  { label: 'Bills fan posts', group: 'bills' },
+  { label: 'Sabres fan posts', group: 'sabres' },
+  { label: 'Bills game results', posts: ['bills'] },
+  { label: 'Sabres game results', posts: ['sabres'] },
   { label: 'Bot status and updates', group: 'status', posts: ['updates', 'archive_updates'] },
+  { label: 'TO setup', group: 'setup' },
 ];
 
 // Presets change the tournament feed and its commands, leaving personal choices and other features alone.
@@ -90,9 +93,7 @@ async function applyPreset(id, key) {
 }
 
 const COMMANDS = commandList();
-// what the page says it covers: every slash command, and the Apps menu ones it has as /h2h and /scout
-const COVERS = { slash: commands.filter((each) => !each.type).length, menus: commands.filter((each) => each.type).map((each) => each.name) };
-
+const isOff = (name) => Boolean(turnedOff({}, name));
 // read-only snapshot of one server. inside the guild so the state proxy reads that server's copy.
 // structuredClone so the page can't hold (or change) the live objects
 function readSnapshot() {
@@ -100,6 +101,7 @@ function readSnapshot() {
     channelId: postsChannelId(),
     areaChannels: state.channels,
     settings: messageSettings(),
+    off: COMMANDS.map(({ name }) => name).filter(isOff),
     notificationOptions: COMMANDS.find((entry) => entry.name === 'notification-settings').options.filter(({ name }) => notificationOption(name)).map(({ name }) => name),
     players: state.players,
     links: state.links,
@@ -118,11 +120,9 @@ function readSnapshot() {
     toRole: state.toRole,
     emergency: state.emergency,
     socials: state.socials,
-    threadCount: Object.keys(state.threads).length,
     discordEvents: state.discordEvents,
     matchmaking: state.matchmaking,
     matchmakingChannels: state.matchmakingChannels,
-    watching: state.buttons.length + state.nextPosts.length + state.resultPosts.length + state.callPosts.length,
     askHistory: state.askHistory.filter((entry) => entry?.kind === 'ask-me' || entry?.kind === 'mention'),
     deploy: state.deploy,
   });
@@ -161,7 +161,7 @@ export function masterSnapshot(guildId) {
   const current = knownGuild(guildId);
   const data = inGuildContext(current, readSnapshot);
   return {
-    servers: masterServers(), current, multi: isMultiGuild(), commands: COMMANDS, covers: COVERS,
+    servers: masterServers(), current, multi: isMultiGuild(), commands: COMMANDS,
     switches: MESSAGE_TYPES, threadModes: THREAD_MODES, startingLists: STARTING_LISTS, statReplyModes: STAT_REPLY_MODES, regReminderLabels: REG_REMINDER_LABELS, channelAreas: CHANNEL_AREAS,
     groups: COMMAND_GROUPS, presets: PRESETS, features: FEATURES, about: SWITCH_ABOUT, listPosts: LIST_POSTS,
     botId: client?.user?.id, memberCount: client?.guilds.cache.get(current)?.memberCount,
@@ -306,7 +306,8 @@ async function shown(payload, into = {}) {
 // master tells isTO to let the owner through
 async function standIn({ entry, values = {}, customId = null, focused = null, discord = true }) {
   const guild = client?.guilds.cache.get(guildIdNow()) ?? null;
-  const { read, members } = entry ? await readOptions(entry, values) : { read: {}, members: {} };
+  // a box being filled in asks for its choices before the required ones are
+  const { read, members } = entry && !focused ? await readOptions(entry, values) : { read: {}, members: {} };
   const user = await owner();
   const member = guild && await guild.members.fetch(user.id).catch(() => null);
   // run in discord: its public answer goes out in the bot channel for real, as the bot, the way running
@@ -516,12 +517,13 @@ export async function masterAction(guildId, action, params = {}) {
     }
     if (action === 'emergency') return emergencyAction(params.op).catch((err) => ({ error: err.message }));
     if (state.emergency?.killed && !(action === 'command' && params.name === 'sama-status')) {
-      return { error: 'The bot is stopped. Restart it or deploy latest from the Emergency section.' };
+      return { error: 'The bot is stopped. Turn it back on in the Emergency section.' };
     }
     if (action === 'apply-preset') return applyPreset(current, params.preset);
     if (action === 'preview-tracking') return previewTracking(current, params);
     if (action === 'track-players') return trackPlayers(current, params.token);
     if (action === 'force') return forceAction(params.type);
+    if (action === 'force-progress') return forceProgress(params.type);
     if (action === 'check') return checkAction(params.name);
     if (action === 'button') {
       if (typeof params.customId !== 'string' || !params.customId) return { error: 'pick a button' };
@@ -530,9 +532,14 @@ export async function masterAction(guildId, action, params = {}) {
     if (action !== 'command' && action !== 'autocomplete') return { error: `unknown action ${action}` };
     const entry = COMMANDS.find(({ name }) => name === params.name);
     if (!entry) return { error: 'unknown command' };
-    if (action === 'command') return answer({ entry, values: params.values ?? {}, discord: params.discord !== false }, handleCommand);
+    if (action === 'command') {
+      const discord = params.discord !== false;
+      // what it posts would have buttons discord turns down, and the switch says no
+      if (discord && isOff(entry.name)) return { error: `/${entry.name} is turned off in this server. Turn it on under Features to run it in Discord.` };
+      return answer({ entry, values: params.values ?? {}, discord }, handleCommand);
+    }
     const focused = { name: String(params.option ?? ''), value: String(params.value ?? '').slice(0, 100) };
-    return answer({ entry, focused }, handleAutocomplete);
+    return answer({ entry, focused, discord: false }, handleAutocomplete);
   });
 }
 
@@ -540,7 +547,14 @@ export async function masterAction(guildId, action, params = {}) {
 const TOURNAMENT_POSTS = new Set(['sets', 'streams', 'calls', 'next', 'starting', 'placements', 'top8', 'saved_results']);
 const UPDATE_POSTS = new Set(['updates', 'archive_updates']);
 
-// a Force button: the last automatic post of a kind, sent again now. web view only, like the page itself
+// the Force posts being made now, so the page can say how far along one is and pressing it again doesn't post twice
+const forcing = new Map();
+function forceProgress(type) {
+  return { ok: true, ...forcing.get(`${guildIdNow()} ${type}`)?.progress() };
+}
+
+// a Force button: the last automatic post of a kind, sent again now. web view only, like the page itself. it asks
+// start.gg the way a command does, since someone's waiting, instead of behind every background check
 async function forceAction(type) {
   if (!Object.hasOwn(MESSAGE_TYPES, type)) return { error: `unknown post ${type}` };
   const guild = client?.guilds.cache.get(guildIdNow()) ?? null;
@@ -551,10 +565,16 @@ async function forceAction(type) {
     if (!main?.send) return { error: 'This server hasn\'t picked a bot channel yet. Pick one under Channels first.' };
     channel = await areaChannel(UPDATE_POSTS.has(type) ? 'updates' : TOURNAMENT_POSTS.has(type) ? 'tournaments' : 'posts', main);
   }
+  const key = `${guildIdNow()} ${type}`;
+  if (!forcing.has(key)) {
+    startgg.asCommand(() => forcing.set(key, { progress: startgg.commandProgress(), job: forcePost(type, guild, channel) }), undefined, guild.id);
+  }
   try {
-    return { ok: true, type, sent: await forcePost(type, guild, channel) };
+    return { ok: true, type, sent: await forcing.get(key).job };
   } catch (err) {
     return { error: err.message };
+  } finally {
+    forcing.delete(key);
   }
 }
 

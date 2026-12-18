@@ -88,7 +88,7 @@ export const isMultiGuild = () => process.env.MULTI_GUILD === 'true';
 // funQueue are the prefetched fun and team posts still waiting, keyed by command name, so a restart serves them
 // instead of throwing away paid-for Claude posts. each is saved without its image bytes, which get downloaded again.
 // billsMeta and sabresMeta each hold { lastImage, kinds }, so the team no-repeat and even photo/gif rotation survive a restart too.
-// newGroupsSet means newGroupsOff below already ran on this file, so it never runs twice.
+// newGroupsSet and setupGroupSet mean newGroupsOff and setupOff below already ran on this file, so they never run twice.
 // emergency is the /master kill switch: { killed, awaiting, at }. killed stops every loop and command
 // (the page itself still answers, so it can be rolled back, deployed latest, or restarted from there).
 // awaiting is 'rollback' after a rollback until deploy latest clears it, so that button survives a restart.
@@ -117,10 +117,10 @@ const emptyGuild = {
 // read their guild's copy through the state proxy below. deploy is one per bot. the fun queues and the sports
 // rotation are one per bot too: posts get made ahead at startup, outside any server, so a per-server copy
 // would save them where no command reads them. dmsSent is one per bot since a DM goes to the person, not a server
-const GLOBAL_KEYS = new Set(['deploy', 'guilds', 'funQueue', 'billsMeta', 'sabresMeta', 'dmsSent', 'newGroupsSet', 'emergency']);
+const GLOBAL_KEYS = new Set(['deploy', 'guilds', 'funQueue', 'billsMeta', 'sabresMeta', 'dmsSent', 'newGroupsSet', 'setupGroupSet', 'emergency']);
 const empty = {
   ...structuredClone(emptyGuild),
-  deploy: null, guilds: {}, funQueue: {}, billsMeta: {}, sabresMeta: {}, dmsSent: [], newGroupsSet: true,
+  deploy: null, guilds: {}, funQueue: {}, billsMeta: {}, sabresMeta: {}, dmsSent: [], newGroupsSet: true, setupGroupSet: true,
   emergency: { killed: false, awaiting: null, at: null },
 };
 
@@ -174,6 +174,12 @@ function newGroupsOff(messages) {
   if (Array.isArray(off) && FIRST_GROUPS.every((group) => off.includes(group))) messages.commandsOff = [...new Set([...off, ...NEW_GROUPS])];
 }
 
+// the /t-o setup commands got theirs on 2026-12-17, and a server with everything else off didn't want those in the way either
+function setupOff(messages) {
+  const off = messages.commandsOff;
+  if (Array.isArray(off) && [...FIRST_GROUPS, ...NEW_GROUPS].every((group) => off.includes(group))) messages.commandsOff = [...new Set([...off, 'setup'])];
+}
+
 export function cleanState(parsed) {
   const out = withDefaults(parsed, empty);
   for (const [id, guild] of Object.entries(out.guilds)) {
@@ -183,6 +189,7 @@ export function cleanState(parsed) {
   }
   for (const server of [out, ...Object.values(out.guilds)]) {
     if (!parsed?.newGroupsSet) newGroupsOff(server.messages);
+    if (!parsed?.setupGroupSet) setupOff(server.messages);
     for (const key of RETIRED_KEYS) delete server[key];
     delete server.messages.commandChannels;
     renameSwitches(server.messages);

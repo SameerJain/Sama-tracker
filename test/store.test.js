@@ -58,3 +58,18 @@ test('a server that had every command group off gets the newer groups off too, o
   saved.guilds.lean.messages.commandsOff = firstGroups;
   assert.deepEqual(off(cleanState(JSON.parse(JSON.stringify(saved))), 'lean'), firstGroups);
 });
+
+test('a server with everything off when the setup commands got a switch has them off too, once', async () => {
+  const { COMMAND_GROUPS } = await import('../src/commands/definitions.js');
+  const older = Object.keys(COMMAND_GROUPS).filter((group) => group !== 'setup');
+  const saved = cleanState({ newGroupsSet: true, guilds: {
+    lean: { messages: { commandsOff: older } }, some: { messages: { commandsOff: older.slice(1) } }, all: { messages: {} },
+  } });
+  const off = (from, id) => from.guilds[id].messages.commandsOff;
+  assert.deepEqual(off(saved, 'lean'), [...older, 'setup']);
+  assert.deepEqual(off(saved, 'some'), older.slice(1));
+  assert.equal(off(saved, 'all'), undefined);
+  // the owner turning them back on keeps them through a restart
+  saved.guilds.lean.messages.commandsOff = older;
+  assert.deepEqual(off(cleanState(JSON.parse(JSON.stringify(saved))), 'lean'), older);
+});

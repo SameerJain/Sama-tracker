@@ -1,6 +1,6 @@
 import { MessageFlags, escapeMarkdown } from 'discord.js';
 import { state, save } from '../store.js';
-import { REG_ROLE, activeNotifications, messageEnabled } from '../message-settings.js';
+import { REG_ROLE, activeNotifications, messageEnabled, withSetup } from '../message-settings.js';
 import { count } from '../embeds/shared.js';
 import { listOf, t } from '../i18n.js';
 import { linkedPlayer, readTracked, replyEphemeral, replyNotTracked } from './shared.js';
@@ -68,7 +68,7 @@ const PINGS = {
   },
 };
 
-const UNAVAILABLE = 'Those notifications are off in this server. A TO can enable them in `/t-o auto-posts`.';
+const unavailable = () => withSetup(t('Those notifications are off in this server.'), t('A TO can enable them in `/t-o auto-posts`.'));
 
 // where someone's pings are at, plus their posts if they're tracked. name is whose when
 // it isn't whoever ran it, already escaped
@@ -188,7 +188,7 @@ function decodeNotifyChanges(target) {
 
 // bulk only adds or removes the tracked discord ids, so someone outside the track list keeps theirs
 function applyNotifyBulk(changes) {
-  if (Object.keys(changes).some((ping) => !activeNotifications().includes(ping))) return { content: t(UNAVAILABLE) };
+  if (Object.keys(changes).some((ping) => !activeNotifications().includes(ping))) return { content: unavailable() };
   const eligible = eligibleNotify();
   const ids = new Set(eligible.map((player) => player.discordId));
   for (const [ping, on] of Object.entries(changes)) {
@@ -274,11 +274,11 @@ function notify(interaction) {
 
   const all = interaction.options.getString('all');
   const active = activeNotifications();
-  if (!active.length) return replyEphemeral(interaction, t(UNAVAILABLE));
+  if (!active.length) return replyEphemeral(interaction, unavailable());
   const changes = {};
   for (const ping of PING_ORDER) {
     const value = interaction.options.getString(ping);
-    if (value && !active.includes(ping)) return replyEphemeral(interaction, t(UNAVAILABLE));
+    if (value && !active.includes(ping)) return replyEphemeral(interaction, unavailable());
     if (active.includes(ping) && (value ?? all)) changes[ping] = (value ?? all) === 'on';
   }
   if (player === null) return notifyMember(interaction, picked, changes);

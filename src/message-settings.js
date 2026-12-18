@@ -72,7 +72,7 @@ export const MAX_STARTING_MAX = 100;
 
 // who sees stat lookup replies, set by /t-o feature-select stat_replies. /scout and /run stay private in every mode
 export const STAT_REPLY_MODES = {
-  both: 'Public, unless the runner asks for private',
+  both: 'Public, unless they ask for private',
   private: 'Always private',
   public: 'Always public',
 };
@@ -100,9 +100,13 @@ export const CHANNEL_AREAS = {
 
 const DEFAULT_SWITCHES = Object.fromEntries(Object.entries(SWITCHES).map(([type, { startsOff }]) => [type, !startsOff]));
 
+// the password for the owner's web page, /master. none means there is no page
+export const masterKey = (env = process.env) => env.MASTER_KEY ?? env.ADMIN_SECRET ?? '';
+
+// without the page, the setup commands are the only way to change anything, so they're always on
 function disabledCommands() {
   const { commandsOff } = state.messages;
-  return Array.isArray(commandsOff) ? commandsOff : [];
+  return Array.isArray(commandsOff) ? commandsOff.filter((group) => group !== 'setup' || masterKey()) : [];
 }
 
 export function messageSettings() {
@@ -134,6 +138,8 @@ export const NOTIFICATION_POSTS = {
 export const activeNotifications = () => Object.keys(NOTIFICATION_POSTS).filter((key) => messageEnabled(NOTIFICATION_POSTS[key]));
 export const commandsOn = (group) => !disabledCommands().includes(group)
   && (group !== 'pings' || activeNotifications().length > 0);
+// adds how a TO changes something, unless the command for it is off in discord too
+export const withSetup = (line, how) => (commandsOn('setup') ? `${line} ${how}` : line);
 
 // the role /notification-settings registration hands out and reg reminders ping, so one ping reaches everyone
 // who opted in instead of naming each of them

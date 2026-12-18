@@ -10,11 +10,12 @@ const UNDO_SECONDS = 60;
 // the only one who can press it. each kind is set up with confirmable by the module whose command it is:
 //   command: the command, for telling anyone else who presses it, and for its /t-o feature-select group
 //   run(target, press): makes the change, returning { content } and undo, what was removed, when it can be put back.
-//     press is the button interaction, for anything that needs its server
+//     press is the button interaction, for anything that needs its server. run and undo can also return
+//     { content, afterUpdate }, for work that's too slow to do before the reply
 //   authorize(press, target, record): recheck permission at the press. Undo has the removed record
 //     because it no longer appears in the list
 //   cancel(target): the reply when they press Cancel
-//   undo(record, discordId): puts record back, returning the reply
+//   undo(record, discordId, press): puts record back, returning the reply
 //   tooLate(): the reply when Undo is pressed after the minute
 // each returns its text already in the server's language, worked out at the press, not at import
 const kinds = new Map();
@@ -107,7 +108,10 @@ async function handleChoice(interaction) {
     return replyEphemeral(interaction, t('You\'re not a TO anymore. If you get the role back before the minute is up, press Undo again.'));
   }
   removed.delete(key);
-  return interaction.update({ content: spec.undo(kept.record, discordId), components: [], allowedMentions: { parse: [] } });
+  const undone = spec.undo(kept.record, discordId, interaction);
+  const result = await interaction.update({ content: undone.content ?? undone, components: [], allowedMentions: { parse: [] } });
+  await undone.afterUpdate?.();
+  return result;
 }
 
 export { confirmable, isChoice, askFirst, undoRow, handleChoice };

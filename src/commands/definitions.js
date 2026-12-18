@@ -52,12 +52,12 @@ const MEMBER_SCOUT = 'Scout them';
 const ANYWHERE = ['go-bills', 'go-sabres'];
 
 // groups of commands a server can turn off with /t-o feature-select, so a big server can run a lean bot and a small one
-// everything. a name covers the subcommands under it, so one part of /t-o can have a switch. only /help and the /t-o
-// setup commands are in no group, since a TO needs those to turn the rest back on
+// everything. a name covers the subcommands under it, so one part of /t-o can have a switch. only /help is in no
+// group. setup is the owner's to switch, from /master, since nobody in discord could turn it back on
 const COMMAND_GROUPS = {
   fun: { label: 'Fun commands', commands: [...Object.keys(funCommands).filter((name) => !ANYWHERE.includes(name)), 'view_pfp'] },
-  bills: { label: 'Bills', commands: ['go-bills'] },
-  sabres: { label: 'Sabres', commands: ['go-sabres'] },
+  bills: { label: 'Bills fan posts', commands: ['go-bills'] },
+  sabres: { label: 'Sabres fan posts', commands: ['go-sabres'] },
   samai: { label: 'sam.ai', commands: ['samai'] },
   ask: { label: 'Smash helper', commands: ['ask-me'] },
   data: { label: 'Data pages', commands: ['data'] },
@@ -71,6 +71,7 @@ const COMMAND_GROUPS = {
   tournament_tracking: { label: 'Tournament tracking', commands: ['t-o tournament'] },
   pings: { label: 'Pings', commands: ['notification-settings'] },
   status: { label: 'Bot status', commands: ['sama-status'] },
+  setup: { label: 'TO setup', commands: ['t-o auto-posts', 't-o standings', 't-o schedule', 't-o channels', 't-o feature-select', 't-o role'] },
 };
 
 // A group can cover an entire command, a subcommand group or one subcommand.
@@ -99,16 +100,23 @@ export function notificationOption(name) {
   return name === 'user' || active.includes(name);
 }
 
-// the commands this server has on, without the subcommands that are off
+const isSub = ({ type }) => type === Option.Subcommand || type === Option.SubcommandGroup;
+
+// the commands this server has on, without the subcommands that are off. each subcommand goes by its own switch, and a
+// command whose subcommands are all off goes too
 const availableCommands = (list = commands, path = '') => list
-  .filter(({ name }) => commandsOn(groupOf(path + name)))
+  .filter(({ name, options }) => options?.some(isSub) || commandsOn(groupOf(path + name)))
   .filter(({ name }) => {
     if (name === 'private') return messageSettings().statReplies === 'both';
     if (path === 'notification-settings ') return notificationOption(name);
     if (path === 't-o auto-posts ' && Object.hasOwn(POST_DEPENDENCIES, name)) return POST_DEPENDENCIES[name].some((post) => messageEnabled(post));
     return true;
   })
-  .map((item) => (item.options ? { ...item, options: availableCommands(item.options, `${path}${item.name} `) } : item));
+  .flatMap((item) => {
+    if (!item.options) return [item];
+    const options = availableCommands(item.options, `${path}${item.name} `);
+    return !options.length && item.options.some(isSub) ? [] : [{ ...item, options }];
+  });
 
 // guild registration uses the same saved switches as the handlers, in this server's language
 const registeredCommands = () => commandsFor(availableCommands(), language());
@@ -288,7 +296,7 @@ const commands = [
           {
             type: Option.Subcommand,
             name: 'remove',
-            description: 'Stop tracking a tournament. Asks first, then Undo puts it back for a minute',
+            description: 'Stop tracking a tournament and cancel its Discord event. Asks first, then has Undo for a minute',
             options: [{ type: Option.String, name: 'tournament', description: TRACKED_TOURNAMENT, required: true, autocomplete: true }],
           },
           {
@@ -654,7 +662,7 @@ const areaOf = (name) => AREAS.find(([, starts]) => starts.some((start) => name 
 function commandList(list = commands) {
   const flat = [];
   const walk = (path, item) => {
-    const subs = (item.options ?? []).filter((option) => option.type === Option.Subcommand || option.type === Option.SubcommandGroup);
+    const subs = (item.options ?? []).filter(isSub);
     if (subs.length) for (const sub of subs) walk([...path, sub.name], sub);
     else flat.push({ name: path.join(' '), path, description: item.description, options: item.options ?? [] });
   };
