@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1107000,
+    "name": "Melee Singles + Extra Stage",
+    "slug": "tournament/ub-playing-melee-20/event/melee-singles-extra-stage",
+    "numEntrants": 5,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  }
+]

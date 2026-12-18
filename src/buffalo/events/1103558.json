@@ -3,10 +3,20 @@
     "id": 651199,
     "name": "Monday Night Smashball @ Heart of The Game 54 ft Ult,Melee,SF6",
     "slug": "tournament/monday-night-smashball-heart-of-the-game-54-ft-ult",
-    "startAt": 1711404000,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 33,
+    "startAt": 1711404000,
+    "endAt": 1711418400,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 103566
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1103558,
@@ -34,7 +44,8 @@
       "players": [
         {
           "id": 3899540,
-          "tag": "Dino Boy"
+          "tag": "Dino Boy",
+          "slug": null
         }
       ]
     },
@@ -43,7 +54,8 @@
       "players": [
         {
           "id": 3967036,
-          "tag": "Troy"
+          "tag": "Troy",
+          "slug": null
         }
       ]
     },
@@ -232,7 +244,7 @@
       "players": [
         {
           "id": 997342,
-          "tag": "winters",
+          "tag": "Pirate token",
           "slug": "user/7564dbcc"
         }
       ]
@@ -344,6 +356,182 @@
           "id": 1214510,
           "tag": "UpTilted",
           "slug": "user/e4fd7bcb"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Playmaker",
+      "players": [
+        {
+          "id": 2025333,
+          "tag": "Playmaker",
+          "slug": "user/ed019b4e"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "winters",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "Pirate token",
+          "slug": "user/7564dbcc"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "ICYoyo",
+      "players": [
+        {
+          "id": 177352,
+          "tag": "ICYoyo",
+          "slug": "user/b67aa2d5"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "TTD | SWISH",
+      "players": [
+        {
+          "id": 148134,
+          "tag": "SWISH",
+          "slug": "user/b325655c"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "C",
+      "players": [
+        {
+          "id": 2649169,
+          "tag": "C",
+          "slug": "user/6170c063"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Sol | Vital",
+      "players": [
+        {
+          "id": 3480773,
+          "tag": "vital",
+          "slug": "user/c33e0a31"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "King Bishop",
+      "players": [
+        {
+          "id": 2530077,
+          "tag": "Bishop",
+          "slug": "user/d633150e"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "716 | Dawn Gone",
+      "players": [
+        {
+          "id": 536703,
+          "tag": "Dawn Gone",
+          "slug": "user/a8723744"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Samatron",
+      "players": [
+        {
+          "id": 1176894,
+          "tag": "Samatron",
+          "slug": "user/f64a83c8"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Dino Boy",
+      "players": [
+        {
+          "id": 3899540,
+          "tag": "Dino Boy",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Crisis87",
+      "players": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87",
+          "slug": "user/f51ce922"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "The Haven | skywalker",
+      "players": [
+        {
+          "id": 612904,
+          "tag": "Elenbe",
+          "slug": "user/e0ea1ac4"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "TTD | WoJo",
+      "players": [
+        {
+          "id": 2976929,
+          "tag": "WoJo",
+          "slug": "user/6c707720"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Troy",
+      "players": [
+        {
+          "id": 3967036,
+          "tag": "Troy",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "reverse",
+      "players": [
+        {
+          "id": 3563797,
+          "tag": "reverse",
+          "slug": "user/a4af1a55"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "716 | Zambo",
+      "players": [
+        {
+          "id": 181296,
+          "tag": "Zambo",
+          "slug": "user/8c2715a7"
         }
       ]
     }
@@ -612,7 +800,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "wScore": 2,
@@ -846,7 +1034,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "wScore": 2,
@@ -948,7 +1136,7 @@
       "wPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "lPlayers": [
@@ -1211,7 +1399,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "setId": "72545374"
@@ -1230,7 +1418,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "setId": "72545374"
@@ -1249,7 +1437,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "setId": "72545314"
@@ -1268,7 +1456,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "setId": "72545314"
@@ -1281,7 +1469,7 @@
       "wPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "lPlayers": [
@@ -1300,7 +1488,7 @@
       "wPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "lPlayers": [
@@ -1388,6 +1576,7 @@
       "setId": "72545300"
     }
   ],
-  "complete": false,
-  "source": "research_notes/monday-night-smashball"
+  "complete": true,
+  "fetchedAt": 1797609083003,
+  "source": "start.gg"
 }

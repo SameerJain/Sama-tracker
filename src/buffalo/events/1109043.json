@@ -3,10 +3,20 @@
     "id": 654080,
     "name": "Monday Night SmashBall @ Heart of The Game 55",
     "slug": "tournament/monday-night-smashball-heart-of-the-game-55",
-    "startAt": 1712008800,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 25,
+    "startAt": 1712008800,
+    "endAt": 1712023200,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 103566
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1109043,
@@ -24,7 +34,8 @@
       "players": [
         {
           "id": 3980881,
-          "tag": "DinoBoy"
+          "tag": "DinoBoy",
+          "slug": null
         }
       ]
     },
@@ -53,7 +64,8 @@
       "players": [
         {
           "id": 3980864,
-          "tag": "xau/usd"
+          "tag": "xau/usd",
+          "slug": null
         }
       ]
     },
@@ -82,7 +94,8 @@
       "players": [
         {
           "id": 3980855,
-          "tag": "Flowmar Billiams"
+          "tag": "Flowmar Billiams",
+          "slug": null
         }
       ]
     },
@@ -91,7 +104,8 @@
       "players": [
         {
           "id": 3980854,
-          "tag": "Master_Creator14"
+          "tag": "Master_Creator14",
+          "slug": null
         }
       ]
     },
@@ -285,7 +299,8 @@
       "players": [
         {
           "id": 3980864,
-          "tag": "xau/usd"
+          "tag": "xau/usd",
+          "slug": null
         }
       ]
     },
@@ -339,7 +354,184 @@
       "players": [
         {
           "id": 3980854,
-          "tag": "Master_Creator14"
+          "tag": "Master_Creator14",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Greensaw",
+      "players": [
+        {
+          "id": 3980352,
+          "tag": "Greensaw",
+          "slug": "user/3c3b2449"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "C",
+      "players": [
+        {
+          "id": 2649169,
+          "tag": "C",
+          "slug": "user/6170c063"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "716 | Flowmar Billiams",
+      "players": [
+        {
+          "id": 3980855,
+          "tag": "Flowmar Billiams",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Summers",
+      "players": [
+        {
+          "id": 3980290,
+          "tag": "Summers",
+          "slug": "user/ade54d6e"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "reverse",
+      "players": [
+        {
+          "id": 3563797,
+          "tag": "reverse",
+          "slug": "user/a4af1a55"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Samatron",
+      "players": [
+        {
+          "id": 1176894,
+          "tag": "Samatron",
+          "slug": "user/f64a83c8"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Sol | Vital",
+      "players": [
+        {
+          "id": 3480773,
+          "tag": "vital",
+          "slug": "user/c33e0a31"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Fal | ShockFire101",
+      "players": [
+        {
+          "id": 1997837,
+          "tag": "ShockFire101",
+          "slug": "user/c2a604e5"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Rinn",
+      "players": [
+        {
+          "id": 1640882,
+          "tag": "Rinn",
+          "slug": "user/194ea684"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "DinoBoy",
+      "players": [
+        {
+          "id": 3980881,
+          "tag": "DinoBoy",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "TTD | WoJo",
+      "players": [
+        {
+          "id": 2976929,
+          "tag": "WoJo",
+          "slug": "user/6c707720"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Fal | EliminateGames",
+      "players": [
+        {
+          "id": 2676871,
+          "tag": "Eliminate",
+          "slug": "user/c6819c61"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "PPB | Tone",
+      "players": [
+        {
+          "id": 1285997,
+          "tag": "Tone",
+          "slug": "user/4f0fe1f4"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "716 | Dawn Gone",
+      "players": [
+        {
+          "id": 536703,
+          "tag": "Dawn Gone",
+          "slug": "user/a8723744"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "LookUp",
+      "players": [
+        {
+          "id": 3980868,
+          "tag": "LookUp",
+          "slug": "user/60067199"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "TTD | UpTilted",
+      "players": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted",
+          "slug": "user/e4fd7bcb"
         }
       ]
     }
@@ -1270,6 +1462,7 @@
       "setId": "72830445"
     }
   ],
-  "complete": false,
-  "source": "research_notes/monday-night-smashball"
+  "complete": true,
+  "fetchedAt": 1797609083003,
+  "source": "start.gg"
 }

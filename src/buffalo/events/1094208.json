@@ -1,0 +1,821 @@
+{
+  "tournament": {
+    "id": 646443,
+    "name": "BFGC Weeklies 3/9/24",
+    "slug": "tournament/bfgc-weeklies-3-9-24",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 37,
+    "startAt": 1710010800,
+    "endAt": 1710039600,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1094208,
+    "name": "Street Fighter 6",
+    "slug": "tournament/bfgc-weeklies-3-9-24/event/street-fighter-6",
+    "numEntrants": 14,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Station",
+      "players": [
+        {
+          "id": 154526,
+          "tag": "Station",
+          "slug": "user/58482d8f"
+        }
+      ]
+    },
+    {
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "name": "UnbuffBane",
+      "players": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane",
+          "slug": "user/aa8893c1"
+        }
+      ]
+    },
+    {
+      "name": "Quazimojoe",
+      "players": [
+        {
+          "id": 545129,
+          "tag": "Quazimojoe",
+          "slug": "user/9202bd98"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Doropipa",
+      "players": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa",
+          "slug": "user/328893f7"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Rebrand",
+      "players": [
+        {
+          "id": 3850380,
+          "tag": "Rebrand",
+          "slug": "user/3f73b5f3"
+        }
+      ]
+    },
+    {
+      "name": "Lunrein ROA",
+      "players": [
+        {
+          "id": 1673881,
+          "tag": "Lunrein",
+          "slug": "user/a063ba96"
+        }
+      ]
+    },
+    {
+      "name": "The Worst",
+      "players": [
+        {
+          "id": 245759,
+          "tag": "Lambda Λ",
+          "slug": "user/0a4ec04d"
+        }
+      ]
+    },
+    {
+      "name": "DelzonFire",
+      "players": [
+        {
+          "id": 203592,
+          "tag": "DelzonFire",
+          "slug": "user/c39770d0"
+        }
+      ]
+    },
+    {
+      "name": "Cheesenut",
+      "players": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut",
+          "slug": "user/ce6501b3"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Baig",
+      "players": [
+        {
+          "id": 3712797,
+          "tag": "Baig",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "BFGC | ChaCha",
+      "players": [
+        {
+          "id": 152664,
+          "tag": "ChaCha",
+          "slug": "user/ae7dbbec"
+        }
+      ]
+    },
+    {
+      "name": "Zima",
+      "players": [
+        {
+          "id": 3011352,
+          "tag": "Zima",
+          "slug": "user/8a7dc355"
+        }
+      ]
+    },
+    {
+      "name": "Bfgc | SomeGuyNamedMay",
+      "players": [
+        {
+          "id": 3851185,
+          "tag": "SomeGuyNamedMay",
+          "slug": "user/2fe5e182"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "DelzonFire",
+      "players": [
+        {
+          "id": 203592,
+          "tag": "DelzonFire",
+          "slug": "user/c39770d0"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Station",
+      "players": [
+        {
+          "id": 154526,
+          "tag": "Station",
+          "slug": "user/58482d8f"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "UnbuffBane",
+      "players": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane",
+          "slug": "user/aa8893c1"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "BFGC | Doropipa",
+      "players": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa",
+          "slug": "user/328893f7"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Quazimojoe",
+      "players": [
+        {
+          "id": 545129,
+          "tag": "Quazimojoe",
+          "slug": "user/9202bd98"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "The Worst",
+      "players": [
+        {
+          "id": 245759,
+          "tag": "Lambda Λ",
+          "slug": "user/0a4ec04d"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Zima",
+      "players": [
+        {
+          "id": 3011352,
+          "tag": "Zima",
+          "slug": "user/8a7dc355"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Lunrein ROA",
+      "players": [
+        {
+          "id": 1673881,
+          "tag": "Lunrein",
+          "slug": "user/a063ba96"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Cheesenut",
+      "players": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut",
+          "slug": "user/ce6501b3"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | Rebrand",
+      "players": [
+        {
+          "id": 3850380,
+          "tag": "Rebrand",
+          "slug": "user/3f73b5f3"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | Baig",
+      "players": [
+        {
+          "id": 3712797,
+          "tag": "Baig",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "BFGC | ChaCha",
+      "players": [
+        {
+          "id": 152664,
+          "tag": "ChaCha",
+          "slug": "user/ae7dbbec"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Bfgc | SomeGuyNamedMay",
+      "players": [
+        {
+          "id": 3851185,
+          "tag": "SomeGuyNamedMay",
+          "slug": "user/2fe5e182"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "71864653",
+      "wPlayers": [
+        {
+          "id": 203592,
+          "tag": "DelzonFire"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "71864652",
+      "wPlayers": [
+        {
+          "id": 203592,
+          "tag": "DelzonFire"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71864683",
+      "wPlayers": [
+        {
+          "id": 203592,
+          "tag": "DelzonFire"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "71864651",
+      "wPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71864682",
+      "wPlayers": [
+        {
+          "id": 203592,
+          "tag": "DelzonFire"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71864681",
+      "wPlayers": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71864679",
+      "wPlayers": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 245759,
+          "tag": "Lambda Λ"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "71864677",
+      "wPlayers": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3850380,
+          "tag": "Rebrand"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71864680",
+      "wPlayers": [
+        {
+          "id": 203592,
+          "tag": "DelzonFire"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 545129,
+          "tag": "Quazimojoe"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71864649",
+      "wPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 545129,
+          "tag": "Quazimojoe"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71864678",
+      "wPlayers": [
+        {
+          "id": 203592,
+          "tag": "DelzonFire"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3011352,
+          "tag": "Zima"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71864676",
+      "wPlayers": [
+        {
+          "id": 245759,
+          "tag": "Lambda Λ"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1673881,
+          "tag": "Lunrein"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71864650",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71864643",
+      "wPlayers": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3851185,
+          "tag": "SomeGuyNamedMay"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71864674",
+      "wPlayers": [
+        {
+          "id": 203592,
+          "tag": "DelzonFire"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3712797,
+          "tag": "Baig"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71864673",
+      "wPlayers": [
+        {
+          "id": 3850380,
+          "tag": "Rebrand"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3851185,
+          "tag": "SomeGuyNamedMay"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71864646",
+      "wPlayers": [
+        {
+          "id": 545129,
+          "tag": "Quazimojoe"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 245759,
+          "tag": "Lambda Λ"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71864648",
+      "wPlayers": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3712797,
+          "tag": "Baig"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71864675",
+      "wPlayers": [
+        {
+          "id": 3011352,
+          "tag": "Zima"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71864645",
+      "wPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71864671",
+      "wPlayers": [
+        {
+          "id": 3011352,
+          "tag": "Zima"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "wScore": 3,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "71864647",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71864639",
+      "wPlayers": [
+        {
+          "id": 545129,
+          "tag": "Quazimojoe"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3011352,
+          "tag": "Zima"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71864638",
+      "wPlayers": [
+        {
+          "id": 1511618,
+          "tag": "Doropipa"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 203592,
+          "tag": "DelzonFire"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71864644",
+      "wPlayers": [
+        {
+          "id": 3712797,
+          "tag": "Baig"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3850380,
+          "tag": "Rebrand"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71864642",
+      "wPlayers": [
+        {
+          "id": 3494555,
+          "tag": "Cheesenut"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1673881,
+          "tag": "Lunrein"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71864640",
+      "wPlayers": [
+        {
+          "id": 245759,
+          "tag": "Lambda Λ"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "wScore": 2,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797609083003,
+  "source": "start.gg"
+}

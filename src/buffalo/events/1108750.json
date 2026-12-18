@@ -3,8 +3,20 @@
     "id": 653902,
     "name": "UB Playing Melee #21",
     "slug": "tournament/ub-playing-melee-21",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "45 Lee Rd, Buffalo, NY 14228, USA",
+    "numAttendees": 10,
     "startAt": 1712185200,
-    "isOnline": false
+    "endAt": 1712192400,
+    "isOnline": false,
+    "lat": 43.0004893,
+    "lng": -78.78497829999999,
+    "owner": {
+      "id": 903755
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1108750,
@@ -22,7 +34,8 @@
       "players": [
         {
           "id": 3985296,
-          "tag": "Plum"
+          "tag": "Plum",
+          "slug": null
         }
       ]
     },
@@ -203,6 +216,28 @@
           "id": 2621867,
           "tag": "Broot",
           "slug": "user/9d13a542"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Plum",
+      "players": [
+        {
+          "id": 3985296,
+          "tag": "Plum",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "MBS | Drip",
+      "players": [
+        {
+          "id": 1210907,
+          "tag": "Drip",
+          "slug": "user/10e50fec"
         }
       ]
     }
@@ -915,6 +950,7 @@
       "setId": "72893239"
     }
   ],
-  "complete": false,
-  "source": "research_notes/ub-smash-royale"
+  "complete": true,
+  "fetchedAt": 1797609083003,
+  "source": "start.gg"
 }

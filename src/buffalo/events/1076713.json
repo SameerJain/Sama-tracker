@@ -1,0 +1,1658 @@
+{
+  "tournament": {
+    "id": 637626,
+    "name": "Pummel @ Pallet Town #3",
+    "slug": "tournament/pummel-pallet-town-3",
+    "city": "Depew",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "6041 Transit Rd, Depew, NY 14043, USA",
+    "numAttendees": 30,
+    "startAt": 1709485200,
+    "endAt": 1709506800,
+    "isOnline": false,
+    "lat": 42.919735,
+    "lng": -78.6963696,
+    "owner": {
+      "id": 17322
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1076713,
+    "name": "Melee Singles",
+    "slug": "tournament/pummel-pallet-town-3/event/melee-singles",
+    "numEntrants": 29,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "IBMA | Ethan",
+      "players": [
+        {
+          "id": 3923290,
+          "tag": "Ethan",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Grandpa | Jank",
+      "players": [
+        {
+          "id": 14579,
+          "tag": "Jank",
+          "slug": "user/85f4b8dd"
+        }
+      ]
+    },
+    {
+      "name": "iBDYM | Nicky :)",
+      "players": [
+        {
+          "id": 3277868,
+          "tag": "Nicky :)",
+          "slug": "user/1821a24f"
+        }
+      ]
+    },
+    {
+      "name": "IBMA | Matt",
+      "players": [
+        {
+          "id": 3273892,
+          "tag": "Matt",
+          "slug": "user/9f4eb557"
+        }
+      ]
+    },
+    {
+      "name": "Silo",
+      "players": [
+        {
+          "id": 11407,
+          "tag": "Silo",
+          "slug": "user/6518ad62"
+        }
+      ]
+    },
+    {
+      "name": "BING",
+      "players": [
+        {
+          "id": 47727,
+          "tag": "BING",
+          "slug": "user/c875a8c3"
+        }
+      ]
+    },
+    {
+      "name": "Zanya",
+      "players": [
+        {
+          "id": 266892,
+          "tag": "Zanya",
+          "slug": "user/99a355dd"
+        }
+      ]
+    },
+    {
+      "name": "monatonin",
+      "players": [
+        {
+          "id": 3043024,
+          "tag": "monatonin",
+          "slug": "user/88593c51"
+        }
+      ]
+    },
+    {
+      "name": "Venus",
+      "players": [
+        {
+          "id": 3120785,
+          "tag": "Venus",
+          "slug": "user/67ffc029"
+        }
+      ]
+    },
+    {
+      "name": "lumor",
+      "players": [
+        {
+          "id": 2264898,
+          "tag": "lumor",
+          "slug": "user/461ad093"
+        }
+      ]
+    },
+    {
+      "name": "GarboZarbo",
+      "players": [
+        {
+          "id": 3861523,
+          "tag": "GarboZarbo",
+          "slug": "user/66bad21b"
+        }
+      ]
+    },
+    {
+      "name": "zam",
+      "players": [
+        {
+          "id": 2362994,
+          "tag": "zam",
+          "slug": "user/7fa69063"
+        }
+      ]
+    },
+    {
+      "name": "Skitter",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    },
+    {
+      "name": "607 | HitchHikr",
+      "players": [
+        {
+          "id": 64672,
+          "tag": "Birdie",
+          "slug": "user/3bed08d8"
+        }
+      ]
+    },
+    {
+      "name": "Mia",
+      "players": [
+        {
+          "id": 3594293,
+          "tag": "Gialla",
+          "slug": "user/0870811f"
+        }
+      ]
+    },
+    {
+      "name": "RVL | toastly!",
+      "players": [
+        {
+          "id": 1437154,
+          "tag": "toastly!",
+          "slug": "user/796d99c6"
+        }
+      ]
+    },
+    {
+      "name": "Blooky",
+      "players": [
+        {
+          "id": 936252,
+          "tag": "Blooky",
+          "slug": "user/cc325bca"
+        }
+      ]
+    },
+    {
+      "name": "BRB | MM | PEACEPRIZE",
+      "players": [
+        {
+          "id": 1385888,
+          "tag": "PEACEPRIZE",
+          "slug": "user/4de5a445"
+        }
+      ]
+    },
+    {
+      "name": "Phos | Ryan \"ArStar\" Allen",
+      "players": [
+        {
+          "id": 1760355,
+          "tag": "ArStar",
+          "slug": "user/a9b476c4"
+        }
+      ]
+    },
+    {
+      "name": "FERN | Jboss",
+      "players": [
+        {
+          "id": 490956,
+          "tag": "Jboss",
+          "slug": "user/605ea1fe"
+        }
+      ]
+    },
+    {
+      "name": "NICK | PRIONBOIL",
+      "players": [
+        {
+          "id": 2929029,
+          "tag": "PRIONBOIL",
+          "slug": "user/a6e51cec"
+        }
+      ]
+    },
+    {
+      "name": "Adamant",
+      "players": [
+        {
+          "id": 3443934,
+          "tag": "Adamant",
+          "slug": "user/ad831291"
+        }
+      ]
+    },
+    {
+      "name": "SwebBy",
+      "players": [
+        {
+          "id": 3114476,
+          "tag": "SwebBy",
+          "slug": "user/302eca00"
+        }
+      ]
+    },
+    {
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "name": "ayeGiohh",
+      "players": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh",
+          "slug": "user/a93187a0"
+        }
+      ]
+    },
+    {
+      "name": "MOOSE",
+      "players": [
+        {
+          "id": 63992,
+          "tag": "MOOSE",
+          "slug": "user/fda325a3"
+        }
+      ]
+    },
+    {
+      "name": "Skordio",
+      "players": [
+        {
+          "id": 1083623,
+          "tag": "Skordio",
+          "slug": "user/6e634315"
+        }
+      ]
+    },
+    {
+      "name": "BFLO | Soulja",
+      "players": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS",
+          "slug": "user/99fd1616"
+        }
+      ]
+    },
+    {
+      "name": "AyeVee",
+      "players": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie",
+          "slug": "user/e3e3095f"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Zanya",
+      "players": [
+        {
+          "id": 266892,
+          "tag": "Zanya",
+          "slug": "user/99a355dd"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "BING",
+      "players": [
+        {
+          "id": 47727,
+          "tag": "BING",
+          "slug": "user/c875a8c3"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "MOOSE",
+      "players": [
+        {
+          "id": 63992,
+          "tag": "MOOSE",
+          "slug": "user/fda325a3"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "ayeGiohh",
+      "players": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh",
+          "slug": "user/a93187a0"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Grandpa | Jank",
+      "players": [
+        {
+          "id": 14579,
+          "tag": "Jank",
+          "slug": "user/85f4b8dd"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "SwebBy",
+      "players": [
+        {
+          "id": 3114476,
+          "tag": "SwebBy",
+          "slug": "user/302eca00"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "NICK | PRIONBOIL",
+      "players": [
+        {
+          "id": 2929029,
+          "tag": "PRIONBOIL",
+          "slug": "user/a6e51cec"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "lumor",
+      "players": [
+        {
+          "id": 2264898,
+          "tag": "lumor",
+          "slug": "user/461ad093"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Blooky",
+      "players": [
+        {
+          "id": 936252,
+          "tag": "Blooky",
+          "slug": "user/cc325bca"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "FERN | Jboss",
+      "players": [
+        {
+          "id": 490956,
+          "tag": "Jboss",
+          "slug": "user/605ea1fe"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "AyeVee",
+      "players": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie",
+          "slug": "user/e3e3095f"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Mia",
+      "players": [
+        {
+          "id": 3594293,
+          "tag": "Gialla",
+          "slug": "user/0870811f"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "607 | HitchHikr",
+      "players": [
+        {
+          "id": 64672,
+          "tag": "Birdie",
+          "slug": "user/3bed08d8"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "IBMA | Matt",
+      "players": [
+        {
+          "id": 3273892,
+          "tag": "Matt",
+          "slug": "user/9f4eb557"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Skitter",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Phos | Ryan \"ArStar\" Allen",
+      "players": [
+        {
+          "id": 1760355,
+          "tag": "ArStar",
+          "slug": "user/a9b476c4"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "zam",
+      "players": [
+        {
+          "id": 2362994,
+          "tag": "zam",
+          "slug": "user/7fa69063"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "iBDYM | Nicky :)",
+      "players": [
+        {
+          "id": 3277868,
+          "tag": "Nicky :)",
+          "slug": "user/1821a24f"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "monatonin",
+      "players": [
+        {
+          "id": 3043024,
+          "tag": "monatonin",
+          "slug": "user/88593c51"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Silo",
+      "players": [
+        {
+          "id": 11407,
+          "tag": "Silo",
+          "slug": "user/6518ad62"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "BFLO | Soulja",
+      "players": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS",
+          "slug": "user/99fd1616"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "IBMA | Ethan",
+      "players": [
+        {
+          "id": 3923290,
+          "tag": "Ethan",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Skordio",
+      "players": [
+        {
+          "id": 1083623,
+          "tag": "Skordio",
+          "slug": "user/6e634315"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "BRB | MM | PEACEPRIZE",
+      "players": [
+        {
+          "id": 1385888,
+          "tag": "PEACEPRIZE",
+          "slug": "user/4de5a445"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Adamant",
+      "players": [
+        {
+          "id": 3443934,
+          "tag": "Adamant",
+          "slug": "user/ad831291"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "RVL | toastly!",
+      "players": [
+        {
+          "id": 1437154,
+          "tag": "toastly!",
+          "slug": "user/796d99c6"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Venus",
+      "players": [
+        {
+          "id": 3120785,
+          "tag": "Venus",
+          "slug": "user/67ffc029"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "GarboZarbo",
+      "players": [
+        {
+          "id": 3861523,
+          "tag": "GarboZarbo",
+          "slug": "user/66bad21b"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "71601640",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 47727,
+          "tag": "BING"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "71601703",
+      "wPlayers": [
+        {
+          "id": 47727,
+          "tag": "BING"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71601702",
+      "wPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71601701",
+      "wPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3114476,
+          "tag": "SwebBy"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "71601700",
+      "wPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "71601639",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 47727,
+          "tag": "BING"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71601699",
+      "wPlayers": [
+        {
+          "id": 3114476,
+          "tag": "SwebBy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2264898,
+          "tag": "lumor"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "71601698",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2929029,
+          "tag": "PRIONBOIL"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71601637",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71601695",
+      "wPlayers": [
+        {
+          "id": 2929029,
+          "tag": "PRIONBOIL"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3594293,
+          "tag": "Gialla"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71601697",
+      "wPlayers": [
+        {
+          "id": 3114476,
+          "tag": "SwebBy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71601694",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 490956,
+          "tag": "Jboss"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71601693",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71601633",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3594293,
+          "tag": "Gialla"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71601690",
+      "wPlayers": [
+        {
+          "id": 490956,
+          "tag": "Jboss"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71601689",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1760355,
+          "tag": "ArStar"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71601696",
+      "wPlayers": [
+        {
+          "id": 2264898,
+          "tag": "lumor"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 936252,
+          "tag": "Blooky"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71601634",
+      "wPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71601692",
+      "wPlayers": [
+        {
+          "id": 936252,
+          "tag": "Blooky"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3273892,
+          "tag": "Matt"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71601691",
+      "wPlayers": [
+        {
+          "id": 2929029,
+          "tag": "PRIONBOIL"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 64672,
+          "tag": "Birdie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71601688",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3277868,
+          "tag": "Nicky :)"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71601638",
+      "wPlayers": [
+        {
+          "id": 47727,
+          "tag": "BING"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71601682",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2362994,
+          "tag": "zam"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71601626",
+      "wPlayers": [
+        {
+          "id": 3594293,
+          "tag": "Gialla"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71601683",
+      "wPlayers": [
+        {
+          "id": 490956,
+          "tag": "Jboss"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3043024,
+          "tag": "monatonin"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71601625",
+      "wPlayers": [
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1760355,
+          "tag": "ArStar"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71601687",
+      "wPlayers": [
+        {
+          "id": 936252,
+          "tag": "Blooky"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1083623,
+          "tag": "Skordio"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71601635",
+      "wPlayers": [
+        {
+          "id": 47727,
+          "tag": "BING"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3114476,
+          "tag": "SwebBy"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71601684",
+      "wPlayers": [
+        {
+          "id": 2929029,
+          "tag": "PRIONBOIL"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 11407,
+          "tag": "Silo"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71601686",
+      "wPlayers": [
+        {
+          "id": 3273892,
+          "tag": "Matt"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71601636",
+      "wPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2264898,
+          "tag": "lumor"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71601610",
+      "wPlayers": [
+        {
+          "id": 1760355,
+          "tag": "ArStar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2362994,
+          "tag": "zam"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71601675",
+      "wPlayers": [
+        {
+          "id": 3043024,
+          "tag": "monatonin"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1385888,
+          "tag": "PEACEPRIZE"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71601685",
+      "wPlayers": [
+        {
+          "id": 64672,
+          "tag": "Birdie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3923290,
+          "tag": "Ethan"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71601628",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71601681",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3861523,
+          "tag": "GarboZarbo"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71601630",
+      "wPlayers": [
+        {
+          "id": 3114476,
+          "tag": "SwebBy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2929029,
+          "tag": "PRIONBOIL"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71601627",
+      "wPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 936252,
+          "tag": "Blooky"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71601611",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3043024,
+          "tag": "monatonin"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71601679",
+      "wPlayers": [
+        {
+          "id": 1083623,
+          "tag": "Skordio"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3120785,
+          "tag": "Venus"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71601677",
+      "wPlayers": [
+        {
+          "id": 3923290,
+          "tag": "Ethan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1437154,
+          "tag": "toastly!"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71601631",
+      "wPlayers": [
+        {
+          "id": 519266,
+          "tag": "ayeGiohh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 490956,
+          "tag": "Jboss"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71601676",
+      "wPlayers": [
+        {
+          "id": 11407,
+          "tag": "Silo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3443934,
+          "tag": "Adamant"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71601619",
+      "wPlayers": [
+        {
+          "id": 3114476,
+          "tag": "SwebBy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3120785,
+          "tag": "Venus"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71601632",
+      "wPlayers": [
+        {
+          "id": 2264898,
+          "tag": "lumor"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71601622",
+      "wPlayers": [
+        {
+          "id": 490956,
+          "tag": "Jboss"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3277868,
+          "tag": "Nicky :)"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71601629",
+      "wPlayers": [
+        {
+          "id": 47727,
+          "tag": "BING"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 64672,
+          "tag": "Birdie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71601615",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1437154,
+          "tag": "toastly!"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71601624",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "71601623",
+      "wPlayers": [
+        {
+          "id": 2264898,
+          "tag": "lumor"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3861523,
+          "tag": "GarboZarbo"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71601613",
+      "wPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3443934,
+          "tag": "Adamant"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71601618",
+      "wPlayers": [
+        {
+          "id": 64672,
+          "tag": "Birdie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3273892,
+          "tag": "Matt"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71601620",
+      "wPlayers": [
+        {
+          "id": 2929029,
+          "tag": "PRIONBOIL"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1083623,
+          "tag": "Skordio"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71601612",
+      "wPlayers": [
+        {
+          "id": 3594293,
+          "tag": "Gialla"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1385888,
+          "tag": "PEACEPRIZE"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71601616",
+      "wPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3923290,
+          "tag": "Ethan"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71601614",
+      "wPlayers": [
+        {
+          "id": 936252,
+          "tag": "Blooky"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 11407,
+          "tag": "Silo"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797609083003,
+  "source": "start.gg"
+}

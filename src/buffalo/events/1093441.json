@@ -3,10 +3,20 @@
     "id": 646029,
     "name": "Monday Night SmashBall @ Heart of The Game 52 ft. Ultimate & Street fighter 6",
     "slug": "tournament/monday-night-smashball-heart-of-the-game-52-ft-ultimate",
-    "startAt": 1710194400,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 33,
+    "startAt": 1710194400,
+    "endAt": 1710208800,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 103566
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1093441,
@@ -24,7 +34,8 @@
       "players": [
         {
           "id": 3938182,
-          "tag": "heMAN"
+          "tag": "heMAN",
+          "slug": null
         }
       ]
     },
@@ -33,7 +44,8 @@
       "players": [
         {
           "id": 3938163,
-          "tag": "xau/usd"
+          "tag": "xau/usd",
+          "slug": null
         }
       ]
     },
@@ -52,7 +64,8 @@
       "players": [
         {
           "id": 3938158,
-          "tag": "DinoBoy"
+          "tag": "DinoBoy",
+          "slug": null
         }
       ]
     },
@@ -61,7 +74,8 @@
       "players": [
         {
           "id": 3938152,
-          "tag": "Chilli"
+          "tag": "Chilli",
+          "slug": null
         }
       ]
     },
@@ -70,7 +84,8 @@
       "players": [
         {
           "id": 3938150,
-          "tag": "PK Butter"
+          "tag": "PK Butter",
+          "slug": null
         }
       ]
     },
@@ -99,7 +114,7 @@
       "players": [
         {
           "id": 997342,
-          "tag": "winters",
+          "tag": "Pirate token",
           "slug": "user/7564dbcc"
         }
       ]
@@ -335,7 +350,8 @@
       "players": [
         {
           "id": 3938163,
-          "tag": "xau/usd"
+          "tag": "xau/usd",
+          "slug": null
         }
       ]
     },
@@ -380,6 +396,226 @@
           "id": 134119,
           "tag": "Winds",
           "slug": "user/f43193a4"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Dagel",
+      "players": [
+        {
+          "id": 179750,
+          "tag": "Dagel",
+          "slug": "user/a8a237c3"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "winters",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "Pirate token",
+          "slug": "user/7564dbcc"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "REV | Loftz",
+      "players": [
+        {
+          "id": 1770562,
+          "tag": "Loftz",
+          "slug": "user/0ff1019e"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "DG",
+      "players": [
+        {
+          "id": 2450682,
+          "tag": "DG",
+          "slug": "user/8f20fe51"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Crisis87",
+      "players": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87",
+          "slug": "user/f51ce922"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "benny",
+      "players": [
+        {
+          "id": 1990254,
+          "tag": "benny",
+          "slug": "user/30bffee3"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "boshikoopa",
+      "players": [
+        {
+          "id": 3277080,
+          "tag": "boshikoopa",
+          "slug": "user/7f5f04f8"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "716 | Zambo",
+      "players": [
+        {
+          "id": 181296,
+          "tag": "Zambo",
+          "slug": "user/8c2715a7"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Playmaker",
+      "players": [
+        {
+          "id": 2025333,
+          "tag": "Playmaker",
+          "slug": "user/ed019b4e"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "DNY | Mr. BIG BU$INES$",
+      "players": [
+        {
+          "id": 1082864,
+          "tag": "Mr. BIG BU$INES$",
+          "slug": "user/91d19ff4"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "King Bishop",
+      "players": [
+        {
+          "id": 2530077,
+          "tag": "Bishop",
+          "slug": "user/d633150e"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "C",
+      "players": [
+        {
+          "id": 2649169,
+          "tag": "C",
+          "slug": "user/6170c063"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "PK Butter",
+      "players": [
+        {
+          "id": 3938150,
+          "tag": "PK Butter",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "bad at tha game :3",
+      "players": [
+        {
+          "id": 3864386,
+          "tag": "MKUltra Instinct",
+          "slug": "user/64d0662e"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "reverse",
+      "players": [
+        {
+          "id": 3563797,
+          "tag": "reverse",
+          "slug": "user/a4af1a55"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "TTD | WoJo",
+      "players": [
+        {
+          "id": 2976929,
+          "tag": "WoJo",
+          "slug": "user/6c707720"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Chilli",
+      "players": [
+        {
+          "id": 3938152,
+          "tag": "Chilli",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "heMAN",
+      "players": [
+        {
+          "id": 3938182,
+          "tag": "heMAN",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Stoodpython",
+      "players": [
+        {
+          "id": 2069742,
+          "tag": "Stoodpython",
+          "slug": "user/d678e024"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "DinoBoy",
+      "players": [
+        {
+          "id": 3938158,
+          "tag": "DinoBoy",
+          "slug": null
         }
       ]
     }
@@ -576,7 +812,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "wScore": 2,
@@ -642,7 +878,7 @@
       "wPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "lPlayers": [
@@ -768,7 +1004,7 @@
       "wPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "lPlayers": [
@@ -900,7 +1136,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "wScore": 2,
@@ -1146,7 +1382,7 @@
       "wPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "lPlayers": [
@@ -1639,7 +1875,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "setId": "71926206"
@@ -1652,7 +1888,7 @@
       "wPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "lPlayers": [
@@ -1671,7 +1907,7 @@
       "wPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "lPlayers": [
@@ -1937,7 +2173,7 @@
       "wPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "lPlayers": [
@@ -1962,7 +2198,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "setId": "71926201"
@@ -1975,7 +2211,7 @@
       "wPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "lPlayers": [
@@ -2228,7 +2464,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "setId": "71926139"
@@ -2247,7 +2483,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "setId": "71926139"
@@ -2507,7 +2743,7 @@
       "wPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "lPlayers": [
@@ -2532,7 +2768,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "setId": "71926125"
@@ -2545,7 +2781,7 @@
       "wPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "lPlayers": [
@@ -2595,6 +2831,7 @@
       "setId": "71926132"
     }
   ],
-  "complete": false,
-  "source": "research_notes/monday-night-smashball"
+  "complete": true,
+  "fetchedAt": 1797609083003,
+  "source": "start.gg"
 }

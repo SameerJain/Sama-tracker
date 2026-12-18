@@ -1,0 +1,575 @@
+{
+  "tournament": {
+    "id": 643899,
+    "name": "Tekken 8 - Year of The Blerd",
+    "slug": "tournament/tekken-8-year-of-the-blerd",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "517 Main St, Buffalo, NY 14203, USA",
+    "numAttendees": 10,
+    "startAt": 1709431200,
+    "endAt": 1709441940,
+    "isOnline": false,
+    "lat": 42.8877804,
+    "lng": -78.8734973,
+    "owner": {
+      "id": 2279729
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1089075,
+    "name": "Tekken 8",
+    "slug": "tournament/tekken-8-year-of-the-blerd/event/tekken-8",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Brodie",
+      "players": [
+        {
+          "id": 3921859,
+          "tag": "Brodie",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Genisis",
+      "players": [
+        {
+          "id": 3921823,
+          "tag": "Genisis",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Montel",
+      "players": [
+        {
+          "id": 3921767,
+          "tag": "Montel",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "CSaint",
+      "players": [
+        {
+          "id": 3921756,
+          "tag": "CSaint",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Leo",
+      "players": [
+        {
+          "id": 3921754,
+          "tag": "Leo",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Dynamite Soul",
+      "players": [
+        {
+          "id": 3921752,
+          "tag": "Dynamite Soul",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Kenji",
+      "players": [
+        {
+          "id": 3921751,
+          "tag": "Kenji",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Dorien",
+      "players": [
+        {
+          "id": 3921750,
+          "tag": "Dorien",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "TKBK",
+      "players": [
+        {
+          "id": 3921749,
+          "tag": "TKBK",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "PG | Blackstar",
+      "players": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar",
+          "slug": "user/843b9a62"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "PG | Blackstar",
+      "players": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar",
+          "slug": "user/843b9a62"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "CSaint",
+      "players": [
+        {
+          "id": 3921756,
+          "tag": "CSaint",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Genisis",
+      "players": [
+        {
+          "id": 3921823,
+          "tag": "Genisis",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "TKBK",
+      "players": [
+        {
+          "id": 3921749,
+          "tag": "TKBK",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Kenji",
+      "players": [
+        {
+          "id": 3921751,
+          "tag": "Kenji",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Leo",
+      "players": [
+        {
+          "id": 3921754,
+          "tag": "Leo",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Brodie",
+      "players": [
+        {
+          "id": 3921859,
+          "tag": "Brodie",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Dorien",
+      "players": [
+        {
+          "id": 3921750,
+          "tag": "Dorien",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Montel",
+      "players": [
+        {
+          "id": 3921767,
+          "tag": "Montel",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Dynamite Soul",
+      "players": [
+        {
+          "id": 3921752,
+          "tag": "Dynamite Soul",
+          "slug": null
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "71578058",
+      "wPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3921756,
+          "tag": "CSaint"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "71578089",
+      "wPlayers": [
+        {
+          "id": 3921756,
+          "tag": "CSaint"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3921823,
+          "tag": "Genisis"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71578088",
+      "wPlayers": [
+        {
+          "id": 3921823,
+          "tag": "Genisis"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3921749,
+          "tag": "TKBK"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71578057",
+      "wPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3921756,
+          "tag": "CSaint"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71578087",
+      "wPlayers": [
+        {
+          "id": 3921823,
+          "tag": "Genisis"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3921754,
+          "tag": "Leo"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71578086",
+      "wPlayers": [
+        {
+          "id": 3921749,
+          "tag": "TKBK"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3921751,
+          "tag": "Kenji"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71578056",
+      "wPlayers": [
+        {
+          "id": 3921756,
+          "tag": "CSaint"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3921754,
+          "tag": "Leo"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71578055",
+      "wPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3921751,
+          "tag": "Kenji"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71578085",
+      "wPlayers": [
+        {
+          "id": 3921823,
+          "tag": "Genisis"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3921859,
+          "tag": "Brodie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71578084",
+      "wPlayers": [
+        {
+          "id": 3921749,
+          "tag": "TKBK"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3921750,
+          "tag": "Dorien"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71578080",
+      "wPlayers": [
+        {
+          "id": 3921750,
+          "tag": "Dorien"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3921767,
+          "tag": "Montel"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71578082",
+      "wPlayers": [
+        {
+          "id": 3921859,
+          "tag": "Brodie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3921752,
+          "tag": "Dynamite Soul"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71578054",
+      "wPlayers": [
+        {
+          "id": 3921754,
+          "tag": "Leo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3921750,
+          "tag": "Dorien"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71578053",
+      "wPlayers": [
+        {
+          "id": 3921756,
+          "tag": "CSaint"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3921749,
+          "tag": "TKBK"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71578052",
+      "wPlayers": [
+        {
+          "id": 3921751,
+          "tag": "Kenji"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3921752,
+          "tag": "Dynamite Soul"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71578051",
+      "wPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3921823,
+          "tag": "Genisis"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71578044",
+      "wPlayers": [
+        {
+          "id": 3921823,
+          "tag": "Genisis"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3921767,
+          "tag": "Montel"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71578048",
+      "wPlayers": [
+        {
+          "id": 3921756,
+          "tag": "CSaint"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3921859,
+          "tag": "Brodie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797609083003,
+  "source": "start.gg"
+}

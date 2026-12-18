@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1103776,
+    "name": "Windjammers 2",
+    "slug": "tournament/bfgc-weeklies-3-23-24/event/windjammers-2",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 21953,
+      "displayName": "Windjammers 2"
+    }
+  },
+  {
+    "id": 1103775,
+    "name": "Tekken 8",
+    "slug": "tournament/bfgc-weeklies-3-23-24/event/tekken-8",
+    "numEntrants": 16,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  }
+]

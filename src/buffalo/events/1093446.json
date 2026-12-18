@@ -3,10 +3,20 @@
     "id": 646029,
     "name": "Monday Night SmashBall @ Heart of The Game 52 ft. Ultimate & Street fighter 6",
     "slug": "tournament/monday-night-smashball-heart-of-the-game-52-ft-ultimate",
-    "startAt": 1710194400,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 33,
+    "startAt": 1710194400,
+    "endAt": 1710208800,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 103566
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1093446,
@@ -310,6 +320,7 @@
     }
   ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/monday-night-smashball"
+  "complete": true,
+  "fetchedAt": 1797609083003,
+  "source": "start.gg"
 }

@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1112818,
+    "name": "Tekken 8",
+    "slug": "tournament/bfgc-weeklies-4-6-24/event/tekken-8",
+    "numEntrants": 13,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  {
+    "id": 1112820,
+    "name": "UNI2",
+    "slug": "tournament/bfgc-weeklies-4-6-24/event/uni2",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 50203,
+      "displayName": "Under Night In-Birth II Sys:Celes"
+    }
+  }
+]
