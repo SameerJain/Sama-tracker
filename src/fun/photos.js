@@ -147,6 +147,12 @@ export const BILLS_PHOTOS = [
   'Tyler Bass (51528385837) (cropped).jpg',
   'https://static.www.nfl.com/q_auto%2Cf_auto%2Cdpr_2.0/league/api/clubs/logos/BUF',
   'https://cloud.thefantasyfootballers.com/images/web-profile-lg/headshots/fdnobg19801.png',
+  'https://13wham.com/resources/media2/16x9/2048/1320/0x192/90/a44d90ca-993f-41f4-9b2b-61de99dedd73-2860544123405618091.JPG',
+  'https://cf.cdn.uplynk.com/ause/slices/5f6/1020d6d1597347248f5d62c059a4c7e3/5f68a8c7dae74f178c2720a771dae642/poster_bf0c473c78fa4afdab3187aceaf98fd0.png',
+  'https://res.klook.com/images/fl_lossy.progressive%2Cq_65/c_fill%2Cw_1295%2Ch_971/w_80%2Cx_15%2Cy_15%2Cg_south_west%2Cl_Klook_water_br_trans_yhcmh3/activities/hazgx8am9usbf7z1tfx7/BuffaloBillsFootballGameatHighmarkStadium.jpg',
+  'https://s7d2.scene7.com/is/image/TWCNews/AP-Josh-Allen-Bills-05112023',
+  'https://media.pff.com/2021/11/USATSI_17208867_168395514_lowres.jpg?h=675&w=1200',
+  'https://i.ebayimg.com/images/g/kWcAAOSwXo1mAyN0/s-l1200.jpg',
 ];
 
 export const SABRES_PHOTOS = [
@@ -195,4 +201,10 @@ export const SABRES_PHOTOS = [
   'Washington Capitals vs. Buffalo Sabres (55684087083).jpg',
   'https://buffaloeverywhere.com/cdn/shop/collections/Photoroom_20251106_171713.jpg?v=1762468701',
   'https://media.d3.nhle.com/image/private/t_ratio16_9-size60-c_pad/prd/ebbgb200loawbzvcqp5t.jpg',
+  'https://media.d3.nhle.com/image/private/t_ratio16_9-size50/prd/tydpx21jfduyfpb6ez7g.jpg',
+  'https://media.d3.nhle.com/image/private/t_ratio1_1-size20/prd/j2zdzbi6pctkn7xmwf5v',
+  'https://media.d3.nhle.com/image/private/t_ratio1_1-size20/prd/swdzrrvkjhnkiptxwfxm',
+  'https://images.squarespace-cdn.com/content/v1/5bdfef0a697a98c05dd88ac0/044ef52f-7c32-493e-98f2-3cc6eaf05afc/1391299620.jpeg',
+  'https://a1.espncdn.com/combiner/i?img=%2Fphoto%2F2023%2F0318%2Fr1146582_1296x729_16-9.jpg',
+  'https://files.eliteprospects.com/layout/players/72-thompson%2C-tage-%2835%29--ep.jpg',
 ];
