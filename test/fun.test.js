@@ -33,6 +33,14 @@ beforeEach(async () => {
   if (state.billsMeta) for (const key of Object.keys(state.billsMeta)) delete state.billsMeta[key];
 });
 
+// a picture the way any site sends one. the text is for GIPHY's page, which has no gifs on it here
+const picture = (url) => {
+  const gif = String(url).endsWith('.gif');
+  return {
+    ok: true, headers: new Headers({ 'content-type': gif ? 'image/gif' : 'image/jpeg' }),
+    text: async () => '', arrayBuffer: async () => new TextEncoder().encode(gif ? 'GIF8' : 'JPEG').buffer,
+  };
+};
 const json = (data, ok = true) => ({ ok, status: ok ? 200 : 500, json: async () => data, arrayBuffer: async () => new ArrayBuffer(4) });
 const paragraph = (words) => `${words} ${'and then some more words about it '.repeat(4)}`.trim();
 
@@ -154,17 +162,46 @@ test('every Commons photo is one from the checked list, linked by its file name'
     page: 'https://commons.wikimedia.org/wiki/File:NFL2021_-_Washington_Football_Team_at._Buffalo_Bills_6_(51530858275).jpg',
   });
   for (const list of [BILLS_PHOTOS, SABRES_PHOTOS]) {
-    assert.equal(new Set(list).size, list.length, 'a photo listed twice comes up twice as often');
-    assert.ok(list.every((file) => file.startsWith('https://') || /\.(jpe?g|png)$/i.test(file)), 'discord shows these types');
+    const files = list.filter((photo) => typeof photo === 'string');
+    assert.ok(files.every((file) => /\.(jpe?g|png)$/i.test(file)), 'discord shows these types');
+    const images = (await imagePool({ photos: list })).map(({ image }) => image);
+    assert.equal(new Set(images).size, images.length, 'a photo listed twice comes up twice as often');
   }
 });
 
-test('direct photo URLs stay in the checked photo pool', async () => {
-  const image = 'https://example.com/bills-logo.png';
-  globalThis.fetch = async () => assert.fail('direct photo URLs need no request to build the pool');
-  assert.deepEqual(await imagePool({ name: 'Bills', photos: [image] }), [{
-    name: 'bills-logo', image, page: image,
-  }]);
+test('a photo from another site keeps its name and links and credits the page it came from', async () => {
+  const image = 'https://cdn.example.com/a1b2?width=1200';
+  const page = 'https://www.example.com/josh-allen';
+  assert.deepEqual(await imagePool({ photos: [['Josh Allen', image, page]] }), [{ name: 'Josh Allen', image, page, source: 'example.com' }]);
+  for (const list of [BILLS_PHOTOS, SABRES_PHOTOS]) {
+    const others = list.filter((photo) => Array.isArray(photo));
+    assert.ok(others.length > 0);
+    for (const [name, ...links] of others) {
+      assert.ok(name && !/https?:|\.\w{3,4}$/.test(name), `${name} isn't a name`);
+      assert.equal(links.length, 2, `${name} needs its photo and its page`);
+      assert.ok(links.every((link) => new URL(link).protocol === 'https:' && link.length <= 2048), `${name} has a link discord won't take`);
+    }
+  }
+});
+
+test('a photo that is gone gives its place to another, and one with no file type in its link still uploads', async (t) => {
+  t.mock.method(Math, 'random', () => 0);
+  const errors = [];
+  t.mock.method(console, 'error', (...said) => errors.push(said.join(' ')));
+  state.billsMeta = {};
+  const kept = BILLS_PHOTOS.splice(0);
+  t.after(() => BILLS_PHOTOS.splice(0, Infinity, ...kept));
+  const page = 'https://www.example.com/photos';
+  BILLS_PHOTOS.push(['Gone', 'https://cdn.example.com/gone.jpg', page], ['Logo', 'https://cdn.example.com/v2.0/logos/BUF', page]);
+  // a site that took a photo down often sends its home page instead of a 404
+  const sent = { 'https://cdn.example.com/gone.jpg': 'text/html; charset=utf-8', 'https://cdn.example.com/v2.0/logos/BUF': 'image/png' };
+  globalThis.fetch = async (url) => ({ ...picture(url), headers: new Headers({ 'content-type': sent[url] }) });
+  const { bills } = await import('../src/fun/sports.js?gone');
+  const post = await bills.takePost();
+  assert.equal(post.name, 'Logo');
+  assert.equal(post.file.name, 'bills.png');
+  assert.match(bills.format(post).embeds[0].data.footer.text, /Logo · example\.com$/);
+  assert.equal(errors[0], 'bills image download failed: Bills image came back as text/html; charset=utf-8');
 });
 
 // the NHL's roster, with a shot for each id in tags. null is the redirect someone without a photo gets
@@ -204,7 +241,7 @@ test('bills uploads the image instead of hotlinking it', async (t) => {
   t.mock.method(Math, 'random', () => 0);
   const { bills } = await import('../src/fun/sports.js?upload');
   globalThis.fetch = async (url) => {
-    if (String(url).startsWith('https://commons.wikimedia.org/wiki/Special:FilePath/')) return { ok: true, arrayBuffer: async () => new ArrayBuffer(4) };
+    if (String(url).startsWith('https://commons.wikimedia.org/wiki/Special:FilePath/')) return picture(url);
     throw new Error(`no fake for ${url}`);
   };
   const post = await bills.takePost();
@@ -238,7 +275,7 @@ test('bills rotates live photos and official Bills gifs, using each pool before 
   const { bills } = await import('../src/fun/sports.js?rotation');
   globalThis.fetch = async (url) => {
     if (url === 'https://giphy.com/buffalobills') return { ok: true, text: async () => Array.from({ length: 20 }, (_, i) => String.raw`\"id\":\"liveGif${i}\",\"title\":\"Bills Celebration ${i} GIF by Buffalo Bills\",\"images\":{\"downsized\":{\"url\":\"https://media.giphy.com/media/liveGif${i}/giphy.gif\"}}`).join(',') };
-    return { ok: true, arrayBuffer: async () => new Uint8Array([71, 73, 70, 56]).buffer };
+    return picture(url);
   };
   const posts = [];
   for (let i = 0; i < 39; i++) posts.push(await bills.takePost());
@@ -263,7 +300,7 @@ test('bills starts over once every gif has been used, without sending one twice 
   const { bills } = await import('../src/fun/sports.js?reload');
   let loads = 0;
   globalThis.fetch = async (url) => {
-    if (url !== 'https://giphy.com/buffalobills') return { ok: true, arrayBuffer: async () => new ArrayBuffer(4) };
+    if (url !== 'https://giphy.com/buffalobills') return picture(url);
     loads++;
     return { ok: true, text: async () => ['one', 'two'].map((id) => String.raw`\"id\":\"${id}\",\"title\":\"Bills GIF by Buffalo Bills\",\"images\":{\"downsized\":{\"url\":\"https://media.giphy.com/media/${id}/giphy.gif\"}}`).join(',') };
   };
@@ -279,7 +316,7 @@ test('bills doesn\'t repeat the last image from before a restart', async (t) => 
   t.mock.method(Math, 'random', () => 0);
   const [first, second] = await imagePool();
   state.billsMeta = { lastImage: first.image, kinds: [] };
-  globalThis.fetch = async () => ({ ok: true, text: async () => '', arrayBuffer: async () => new ArrayBuffer(4) });
+  globalThis.fetch = async (url) => picture(url);
   const { bills } = await import('../src/fun/sports.js?restart-repeat');
   assert.equal((await bills.takePost()).image, second.image);
 });
@@ -293,7 +330,7 @@ test('bills keeps posts queued so bursts reply right away', async (t) => {
       giphy++;
       return { ok: true, text: async () => Array.from({ length: 20 }, (_, i) => String.raw`\"id\":\"liveGif${i}\",\"title\":\"Bills Celebration ${i} GIF by Buffalo Bills\",\"images\":{\"downsized\":{\"url\":\"https://media.giphy.com/media/liveGif${i}/giphy.gif\"}}`).join(',') };
     }
-    return { ok: true, arrayBuffer: async () => new Uint8Array([71, 73, 70, 56]).buffer };
+    return picture(url);
   };
   const first = await bills.takePost();
   assert.ok(first.title);
@@ -308,7 +345,7 @@ test('bills starts filling its queue before the first command', async (t) => {
   t.mock.method(Math, 'random', () => 0);
   globalThis.fetch = async (url) => {
     if (url === 'https://giphy.com/buffalobills') return { ok: true, text: async () => String.raw`\"id\":\"readyGif\",\"title\":\"Bills Ready GIF by Buffalo Bills\",\"images\":{\"downsized\":{\"url\":\"https://media.giphy.com/media/readyGif/giphy.gif\"}}` };
-    return { ok: true, arrayBuffer: async () => new ArrayBuffer(4) };
+    return picture(url);
   };
 
   const { bills } = await import('../src/fun/sports.js?startup-prefetch');
@@ -751,7 +788,7 @@ test('queued bills posts survive a restart without reloading the pools', async (
     if (url === 'https://giphy.com/buffalobills') {
       return { ok: true, text: async () => Array.from({ length: 20 }, (_, i) => String.raw`\"id\":\"liveGif${i}\",\"title\":\"Bills Celebration ${i} GIF by Buffalo Bills\",\"images\":{\"downsized\":{\"url\":\"https://media.giphy.com/media/liveGif${i}/giphy.gif\"}}`).join(',') };
     }
-    return { ok: true, arrayBuffer: async () => new Uint8Array([71, 73, 70, 56]).buffer };
+    return picture(url);
   };
   const { bills: before } = await import('../src/fun/sports.js?queue-before');
   const first = await before.takePost();
@@ -763,7 +800,7 @@ test('queued bills posts survive a restart without reloading the pools', async (
 
   // a fresh module, as after a redeploy, serves the saved posts with the pools down.
   // only the image bytes download again, so the queued posts are not lost with the pools
-  globalThis.fetch = async () => ({ ok: true, arrayBuffer: async () => new Uint8Array([71, 73, 70, 56]).buffer });
+  globalThis.fetch = async (url) => picture(url);
   console.error = () => {};
   let served;
   try {
@@ -783,7 +820,7 @@ test('queued bills posts survive a restart without reloading the pools', async (
 });
 
 test('go-sabres posts checked photos, whoever is on the Sabres today and official GIFs, without the Bills queue', async (t) => {
-  t.mock.method(Math, 'random', () => 0.99);
+  t.mock.method(Math, 'random', () => 0.999);
   state.sabresMeta = {};
   state.billsMeta = { lastImage: 'football.jpg' };
   const { sabres } = await import('../src/fun/sports.js?hockey');
@@ -795,7 +832,7 @@ test('go-sabres posts checked photos, whoever is on the Sabres today and officia
       String.raw`\"id\":\"wrong\",\"title\":\"Celebration GIF by Buffalo Bills\",\"images\":{\"downsized\":{\"url\":\"https://media.giphy.com/media/wrong/giphy.gif\"}}`,
       String.raw`\"id\":\"right\",\"title\":\"Goal GIF by Buffalo Sabres\",\"images\":{\"downsized\":{\"url\":\"https://media.giphy.com/media/right/giphy.gif\"}}`,
     ].join(',') };
-    return { ok: true, arrayBuffer: async () => new Uint8Array([1, 2, 3]).buffer };
+    return picture(url);
   };
   // the roster goes after the checked photos, so picking from the end starts with it
   const posts = [];
@@ -803,7 +840,7 @@ test('go-sabres posts checked photos, whoever is on the Sabres today and officia
   const [gif, newest, other, , checked] = posts;
   assert.equal(gif.page, 'https://giphy.com/gifs/right');
   assert.deepEqual([newest, other].map(({ name, page }) => [name, page]), [['Player 5', 'https://www.nhl.com/player/5'], ['Player 1', 'https://www.nhl.com/player/1']]);
-  assert.ok(SABRES_PHOTOS.some((file) => file.startsWith(checked.name) || file === checked.image));
+  assert.ok(SABRES_PHOTOS.some((photo) => photo[1] === checked.image));
   const card = sabres.format(newest);
   assert.equal(card.embeds[0].data.title, 'HERE COME THE SABRES! 🏒');
   assert.match(card.embeds[0].data.footer.text, /Player 5 · NHL\.com$/);
@@ -818,9 +855,9 @@ test('go-sabres keeps to its checked photos while the NHL is down', async (t) =>
   state.sabresMeta = {};
   const errors = [];
   t.mock.method(console, 'error', (...said) => errors.push(said.join(' ')));
-  globalThis.fetch = async (url) => (String(url).includes('nhle.com') ? json({}, false) : { ok: true, text: async () => '', arrayBuffer: async () => new ArrayBuffer(4) });
+  globalThis.fetch = async (url) => (String(url).includes('nhle.com') ? json({}, false) : picture(url));
   const { sabres } = await import('../src/fun/sports.js?nhl-down');
-  assert.ok(SABRES_PHOTOS.some((file) => file.startsWith('Lalime')));
+  assert.equal(SABRES_PHOTOS[0], 'Lalime.jpg');
   assert.equal((await sabres.takePost()).name, SABRES_PHOTOS[0].replace('.jpg', ''));
   assert.ok(errors.includes('Sabres live photos failed: the NHL returned 500'));
 });
@@ -842,7 +879,9 @@ test('sabres gifs leave out the swipe-up frame templates', async () => {
 test('saved posts with a picture that isn\'t allowed anymore are dropped on restart, not served', async (t) => {
   t.mock.method(Math, 'random', () => 0);
   state.sabresMeta = {};
-  const [lalime] = await imagePool({ name: 'Sabres', photos: SABRES_PHOTOS });
+  const listed = await imagePool({ name: 'Sabres', photos: SABRES_PHOTOS });
+  const [lalime] = listed;
+  const web = listed.find(({ source }) => source === 'nhl.com');
   const title = 'HERE COME THE SABRES! 🏒';
   state.funQueue.sabres = [
     { id: 1, title, name: 'Swipe Up Royal Blue', image: 'https://media.giphy.com/media/frame1/giphy.gif', page: 'https://giphy.com/gifs/frame1', source: 'GIPHY' },
@@ -851,12 +890,13 @@ test('saved posts with a picture that isn\'t allowed anymore are dropped on rest
     { id: 3, title, name: 'Alex Tuch', image: 'https://assets.nhle.com/mugs/actionshots/1296x729/8477949.jpg', page: 'https://www.nhl.com/player/8477949', source: 'NHL.com' },
     { id: 4, title, name: 'Goal Dancing', image: 'https://media.giphy.com/media/goal1/giphy.gif', page: 'https://giphy.com/gifs/goal1', source: 'GIPHY' },
     { id: 5, title, ...lalime },
-    { id: 6, title, name: 'Photoroom_20251106_171713', image: SABRES_PHOTOS.find((photo) => photo.startsWith('https://buffaloeverywhere.com')), page: SABRES_PHOTOS.find((photo) => photo.startsWith('https://buffaloeverywhere.com')) },
+    { id: 6, title, ...web },
   ];
-  globalThis.fetch = async () => ({ ok: true, arrayBuffer: async () => new Uint8Array([71, 73, 70, 56]).buffer });
+  globalThis.fetch = async (url) => picture(url);
   const { sabres } = await import('../src/fun/sports.js?saved-pictures');
   assert.deepEqual(state.funQueue.sabres.map(({ id }) => id), [4, 5, 6]);
   assert.equal((await sabres.takePost()).name, 'Goal Dancing');
   assert.equal((await sabres.takePost()).name, lalime.name);
-  assert.equal((await sabres.takePost()).name, 'Photoroom_20251106_171713');
+  const { name, page, source } = await sabres.takePost();
+  assert.deepEqual({ name, page, source }, { name: web.name, page: web.page, source: 'nhl.com' });
 });

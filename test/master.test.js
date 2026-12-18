@@ -1550,8 +1550,8 @@ test('a go-bills or go-sabres run here posts its picture in the bot channel, at 
     const text = String(url);
     if (text === 'https://giphy.com/buffalobills') return { ok: true, text: async () => String.raw`\"id\":\"gif1\",\"title\":\"Bills Celebration GIF by Buffalo Bills\",\"images\":{\"downsized\":{\"url\":\"https://media.giphy.com/media/gif1/giphy.gif\"}}` };
     if (text === 'https://giphy.com/buffalosabres') return { ok: true, text: async () => String.raw`\"id\":\"sgif1\",\"title\":\"Sabres Goal GIF by Buffalo Sabres\",\"images\":{\"downsized\":{\"url\":\"https://media.giphy.com/media/sgif1/giphy.gif\"}}` };
-    if (text.endsWith('.gif')) return { ok: true, arrayBuffer: async () => new Uint8Array([71, 73, 70, 56]).buffer };
-    return { ok: true, arrayBuffer: async () => new Uint8Array([255, 216, 255, 224]).buffer };
+    if (text.endsWith('.gif')) return { ok: true, headers: new Headers({ 'content-type': 'image/gif' }), arrayBuffer: async () => new Uint8Array([71, 73, 70, 56]).buffer };
+    return { ok: true, headers: new Headers({ 'content-type': 'image/jpeg' }), arrayBuffer: async () => new Uint8Array([255, 216, 255, 224]).buffer };
   };
   try {
     const photo = await command('go-bills', {});

@@ -134,21 +134,14 @@ globalThis.fetch = async (url, options) => {
   lastFetch = Date.now();
   // a start.gg request is its query and variables, so the same one asked twice shows up twice
   fetched.push(String(url).includes('api.start.gg') ? `start.gg ${options.body}` : String(url));
-  if (String(url).includes('commons.wikimedia.org')) return {
-    ok: true,
-    json: async () => ({ query: { pages: [{
-      title: 'File:Bills Mafia.jpg',
-      imageinfo: [{ mime: 'image/jpeg', thumburl: 'https://images.example/bills.jpg', descriptionurl: 'https://commons.wikimedia.org/wiki/File:Bills_Mafia.jpg' }],
-    }] } }),
-  };
   if (String(url).includes('sam-ai-olive.vercel.app')) return { ok: true, status: 200, text: async () => 'lucina, i just press A\n' };
   if (String(url).includes('internal.slippi.gg')) {
     const { variables } = JSON.parse(options.body);
     const data = Object.fromEntries(Object.entries(variables).map(([name, value]) => [name.replace('v', 'u'), ['CREW#1', 'crew-uid'].includes(value) ? slippiUser : null]));
     return { ok: true, json: async () => ({ data }) };
   }
-  // character art
-  if (!String(url).includes('api.start.gg')) return { ok: true, arrayBuffer: async () => new ArrayBuffer(4) };
+  // character art and the Bills and Sabres photos
+  if (!String(url).includes('api.start.gg')) return { ok: true, headers: new Headers({ 'content-type': 'image/jpeg' }), arrayBuffer: async () => new ArrayBuffer(4) };
   const { query, variables } = JSON.parse(options.body);
   return { ok: true, json: async () => ({ data: respond(query, variables) }) };
 };
@@ -344,7 +337,7 @@ const runs = [
   ['stream_link', {}, /twitch\.tv\/localstream/],
   ['who-registered', { values: { tournament: 'start.gg/tournament/soon' } }, /Registered from this server · 1/],
   ['registration-warn', { values: { tournament: 'start.gg/tournament/soon', user: { id: 'someone', bot: false, displayName: 'Someone' } } }, /"content":"<@someone>"/],
-  ['sm4sh'], ['melee'], ['ult'], ['64'], ['brawl'], ['pplus'], ['go-bills', {}, /Wikimedia Commons|Imgflip|GIPHY/], ['go-sabres', {}, /Wikimedia Commons|GIPHY/], ['view_pfp', {}, /pfp\.png/],
+  ['sm4sh'], ['melee'], ['ult'], ['64'], ['brawl'], ['pplus'], ['go-bills', {}, /attachment:\/\/bills\.jpg/], ['go-sabres', {}, /attachment:\/\/sabres\.jpg/], ['view_pfp', {}, /pfp\.png/],
   ['samai', { values: { prompt: 'whats your main' } }, /> whats your main\\n\\nlucina, i just press A"/],
   ['samai', { values: { prompt: 'what do you think', image: { url: 'https://cdn.discordapp.com/pic.png', contentType: 'image/png' } } }, /what do you think[\s\S]*lucina[\s\S]*pic\.png/],
   ['samai', { values: { image: { url: 'https://cdn.discordapp.com/pic.png', contentType: 'image/png' } } }, /lucina[\s\S]*pic\.png/],

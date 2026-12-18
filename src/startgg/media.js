@@ -57,8 +57,9 @@ async function downloadArt(name, videogameId) {
   return { attachment: await download(res, 'start.gg'), name: `character-${videogameId}.${extension}` };
 }
 
-// discord goes by the file's extension, so it comes from what start.gg says it sent
+// discord goes by the file's extension, so it comes from what the site says it sent. undefined isn't a picture
 const PICTURE_TYPES = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/gif': 'gif', 'image/webp': 'webp' };
+export const pictureType = (res) => PICTURE_TYPES[res.headers.get('content-type')?.split(';')[0].trim()];
 
 export function isStartggImage(url) {
   try {
@@ -73,7 +74,7 @@ export function isStartggImage(url) {
 export async function getImage(url, name, timeout) {
   const res = await fetch(url, { signal: AbortSignal.timeout(timeout) });
   if (!res.ok) throw new ApiError('start.gg', `start.gg image returned ${res.status}`, res.status);
-  const extension = PICTURE_TYPES[res.headers.get('content-type')?.split(';')[0].trim()];
+  const extension = pictureType(res);
   if (!extension) throw new ApiError('start.gg', `start.gg image came back as ${res.headers.get('content-type')}`);
   return { attachment: await download(res, 'start.gg'), name: `${name}.${extension}` };
 }

@@ -134,5 +134,5 @@ test('/bills starts its rotation over from a corrupt save, and a save that fails
 });
 
 function fakeSitesForBills() {
-  globalThis.fetch = async () => ({ ok: true, status: 200, text: async () => '', arrayBuffer: async () => new ArrayBuffer(4) });
+  globalThis.fetch = async () => ({ ok: true, status: 200, headers: new Headers({ 'content-type': 'image/jpeg' }), text: async () => '', arrayBuffer: async () => new ArrayBuffer(4) });
 }

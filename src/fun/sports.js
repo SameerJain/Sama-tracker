@@ -3,6 +3,7 @@ import { state, save } from '../store.js';
 import { t } from '../i18n.js';
 import { postQueue } from './queue.js';
 import { BILLS_PHOTOS, SABRES_PHOTOS } from './photos.js';
+import { pictureType } from '../startgg/media.js';
 
 const NHL_ROSTER = 'https://api-web.nhle.com/v1/roster/BUF/current';
 // wikimedia asks for a descriptive user agent, and a bare name reads as a generic scraper from a hosting ip
@@ -84,15 +85,16 @@ const SABRES = {
   description: 'Buffalo Sabres photos and official GIFs with a cheer',
 };
 
-const commonsPhoto = (file) => {
-  if (file.startsWith('https://')) {
-    const name = decodeURIComponent(new URL(file).pathname.split('/').pop() || 'photo').replace(/\.[^.]+$/, '');
-    return { name, image: file, page: file };
+// a photo from outside Commons comes with its own name and page, and is credited to that page's site
+const listedPhoto = (photo) => {
+  if (Array.isArray(photo)) {
+    const [name, image, page] = photo;
+    return { name, image, page, source: new URL(page).hostname.replace('www.', '') };
   }
   return {
-    name: file.replace(/\.[^.]+$/, ''),
-    image: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=1280`,
-    page: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replaceAll(' ', '_'))}`,
+    name: photo.replace(/\.[^.]+$/, ''),
+    image: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(photo)}?width=1280`,
+    page: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(photo.replaceAll(' ', '_'))}`,
   };
 };
 
@@ -113,7 +115,7 @@ async function rosterPhotos() {
 }
 
 export async function imagePool(team = BILLS) {
-  const photos = team.photos.map(commonsPhoto);
+  const photos = team.photos.map(listedPhoto);
   try {
     if (team.live) photos.push(...await team.live());
   } catch (err) {
@@ -185,7 +187,9 @@ function teamCommand(team) {
   async function download(image) {
     const res = await fetch(image, { headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(30_000) });
     if (!res.ok) throw new Error(`${team.name} image returned ${res.status}`);
-    const extension = new URL(image).pathname.split('.').pop().toLowerCase();
+    const extension = pictureType(res);
+    // a site that took its photo down can send a page instead
+    if (!extension) throw new Error(`${team.name} image came back as ${res.headers.get('content-type')}`);
     return { attachment: Buffer.from(await res.arrayBuffer()), name: `${key}.${extension}` };
   }
 
@@ -193,16 +197,19 @@ function teamCommand(team) {
     // two photos to one gif per round, so the messages are mostly still pictures
     if (!kinds.length) kinds = [0, 0, 1];
     const kind = kinds.splice(Math.floor(Math.random() * kinds.length), 1)[0];
-    let picked = await pools[kind]();
-    if (picked.image === lastImage) picked = await pools[kind]();
-    lastImage = picked.image;
-    saveMeta();
-    // a failed download falls back to the url, which discord usually still loads
-    let file;
-    try {
-      file = await download(picked.image);
-    } catch (err) {
-      console.error(`${key} image download failed:`, err.message);
+    // one that won't download may be gone for good, so another takes its place.
+    // if that fails too it falls back to the url, which discord usually still loads
+    let picked, file;
+    for (let tries = 0; tries < 2 && !file; tries++) {
+      picked = await pools[kind]();
+      if (picked.image === lastImage) picked = await pools[kind]();
+      lastImage = picked.image;
+      saveMeta();
+      try {
+        file = await download(picked.image);
+      } catch (err) {
+        console.error(`${key} image download failed:`, err.message);
+      }
     }
     // saved in english and translated when it's shown, since a post gets made ahead for whichever server asks next
     return { ...picked, file, title: team.titles[Math.floor(Math.random() * team.titles.length)] };
@@ -223,7 +230,7 @@ function teamCommand(team) {
     // the pools stay unloaded. a file that won't download again falls back to the url, the way a fresh post does
     // only a gif or a listed photo comes back, since a saved roster photo can be of someone traded since
     fromSaved: ({ title, name, image, page, source }) => {
-      const allowed = source === 'GIPHY' ? !BLOCKED_GIF.test(name ?? '') : team.photos.some((file) => commonsPhoto(file).image === image);
+      const allowed = source === 'GIPHY' ? !BLOCKED_GIF.test(name ?? '') : team.photos.some((photo) => listedPhoto(photo).image === image);
       if (typeof title !== 'string' || typeof image !== 'string' || !allowed) return null;
       const post = { title, name, image, page, source };
       return download(image).then((file) => ({ ...post, file }), () => ({ ...post, file: undefined }));
