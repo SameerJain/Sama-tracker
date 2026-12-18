@@ -3,10 +3,6 @@ node_modules/
 data/
 todos.txt
 .vscode/
-.claude/
-.playwright-cli/
-AGENTS.md
-CLAUDE.md
 series/refresh.log
 series/refresh-state.json
 series/.previews/
@@ -14,9 +10,6 @@ series/.previews/
 research_notes/global-player-history.json
 research_notes/player-locations.json
 series/refresh.lock
-
-# graphify's local graph of the code
-graphify-out/
 
 # earlier discovery scratch data; the checked public archive lives in src/buffalo/.
 research_notes/buffalo-716/

@@ -1,6 +1,6 @@
 # SamaTracker maintenance guide
 
-Start with the [README](../README.md) for what the bot does. The [December 13 audit](../ARCHITECTURE_AUDIT.md) records the original failure cases.
+Start with the [README](../README.md) for what the bot does.
 
 ## Where to make changes
 
@@ -16,7 +16,7 @@ Start with the [README](../README.md) for what the bot does. The [December 13 au
 
 The dashboard sends a command to the same handler Discord uses. Keep credentials and the Discord client on the server. Send the browser only what it displays. The overview needs tournament summaries and the number of watched posts. It has no use for the full brackets or the message IDs.
 
-## What changed after the audit
+## Behavior to keep
 
 - **Recovery.** A missing, unreadable or wrongly shaped state file falls back to the backup. If neither existing file can be read, startup stops. To start fresh, move both files aside while the bot is stopped.
 - **Matchmaking.** A temporary channel failure leaves the chosen destination intact. Searches reserve their slot before sending. Expiry runs even without a post channel and checks for renewals during Discord requests.

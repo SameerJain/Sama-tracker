@@ -3,7 +3,7 @@ import test from 'node:test';
 import { globSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
-// mechanically enforceable rules moved out of AGENTS.md so CI catches violations automatically
+// house rules a reviewer would otherwise have to remember, checked here so CI catches a break
 const srcFiles = () => globSync('src/**/*.js').map((f) => f.replaceAll('\\', '/')).sort();
 const codeFiles = () => [...globSync('src/**/*.js'), ...globSync('series/**/*.mjs'), ...globSync('scripts/*.js')].map((f) => f.replaceAll('\\', '/')).sort();
 

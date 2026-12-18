@@ -8,7 +8,7 @@
 //   --force       -> deploy even though the build counts far fewer events than the live site
 //   --status      -> print what the last runs did and whether anything's failing
 // schedules are in series.json as { everyDays, tz }. a Windows task ticks this every few hours and each series runs on
-// the first tick once that many days have gone by, see "Series pages" in AGENTS.md. deploys upload the built folders
+// the first tick once that many days have gone by. deploys upload the built folders
 // straight to Vercel, so a new night reaches the pages with no commit or push
 import fs from 'node:fs';
 import path from 'node:path';
