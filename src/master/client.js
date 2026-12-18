@@ -178,8 +178,8 @@ export function masterScript(doc, win) {
     $('view').append(out);
     const options = name === 'notification-settings' ? command.options.filter((option) => snap.notificationOptions.includes(option.name)) : command.options;
     $('opts').innerHTML = options.map(field).join('') || '<p class="mute">Nothing to fill in.</p>';
-    $('here').onclick = () => run(name, readValues());
-    $('run').onclick = () => run(name, readValues(), tell, true);
+    $('here').onclick = () => once($('here'), () => run(name, readValues()));
+    $('run').onclick = () => once($('run'), () => run(name, readValues(), tell, true));
     const boxes = [...$('opts').querySelectorAll('input')].filter((input) => input.getAttribute('list')?.startsWith('ac-'));
     boxes.forEach(suggest);
     $('opts').oninput = ({ target }) => {
@@ -236,11 +236,10 @@ export function masterScript(doc, win) {
   }
 
   // Post now: the latest automatic post of the picked kind, sent in its channel
-  async function forcePost(button) {
+  async function forcePost() {
     const type = $('force-type').value;
     const label = snap.switches[type];
     tell(`Posting ${label}...`);
-    button.disabled = true;
     // the weekly ones look up every player, so this says how far along they are
     let busy = true;
     const timer = win.setInterval(async () => {
@@ -667,20 +666,35 @@ export function masterScript(doc, win) {
       + actions(`<button class="primary" data-apply-preset="${key}">Confirm ${esc(preset.name)}</button>`, '<button data-preset="cancel">Cancel</button>');
   }
 
-  async function clicked(event) {
+  // a button stays greyed out until what it started is done, so a double click can't run it twice
+  async function once(button, work) {
+    if (button.disabled) return;
+    button.disabled = true;
+    try {
+      return await work();
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  function clicked(event) {
     const button = event.target.closest('[data-open],[data-run],[data-check],[data-force],[data-preview],[data-track],[data-emergency],[data-preset],[data-apply-preset]');
     if (!button) return;
-    const { open: page, run: name, check, emergency, ...values } = button.dataset;
     if (button.hasAttribute('data-open')) {
       showMenu(false);
       win.scrollTo?.(0, 0);
-      return page ? openCommand(page) : openOverview();
+      return button.dataset.open ? openCommand(button.dataset.open) : openOverview();
     }
+    return once(button, () => use(button));
+  }
+
+  async function use(button) {
+    const { run: name, check, emergency, ...values } = button.dataset;
     const home = button.closest('section');
     spot = sections().indexOf(home);
     home.append(out);
     if (emergency) return emergencyOp(emergency);
-    if (button.hasAttribute('data-force')) return forcePost(button);
+    if (button.hasAttribute('data-force')) return forcePost();
     if (name) return run(name, typed(name, values));
     const { preview, track, preset, applyPreset } = button.dataset;
     if (preset || applyPreset) {
@@ -790,7 +804,7 @@ export function masterScript(doc, win) {
   };
   out.onclick = (event) => {
     const button = event.target.closest('[data-press]');
-    if (button) press(button);
+    if (button) once(button, () => press(button));
   };
   if (pw) load();
 }

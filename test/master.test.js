@@ -822,6 +822,25 @@ test('the emergency section kills, rolls back with a confirm, then deploys lates
   press('restart-service');
   await until(() => railCalls.some((each) => each.query.includes('serviceInstanceRedeploy')));
   assert.equal(state.emergency.killed, false, 'restart service leaves the kill switch alone');
+
+  // a second press while railway is on the first, from another tab say, is turned away so nothing deploys twice
+  const both = await Promise.all([1, 2].map(() => master.masterAction(guild.id, 'emergency', { op: 'restart-service' })));
+  assert.equal(both[0].ok, true);
+  assert.match(both[1].error, /Railway is still working on the last change/);
+  assert.equal((await master.masterAction(guild.id, 'emergency', { op: 'restart-service' })).ok, true, 'and the next one goes once that is done');
+});
+
+test('a double click runs a command once, and the button works again after', async () => {
+  const { $, sent } = page();
+  await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
+  find($('nav'), 'button', '/help').click();
+  const here = $('here');
+  here.onclick();
+  here.onclick();
+  assert.equal(here.disabled, true, 'greyed out while it runs');
+  await until(() => $('msg').textContent === 'Ran /help.');
+  assert.equal(sent.filter((body) => body?.action === 'command').length, 1);
+  assert.equal(here.disabled, false);
 });
 
 test('tournaments tracked players entered that nobody tracks get their own list, each with a Track it button', async () => {
@@ -1653,11 +1672,14 @@ test('dashboard previews a tournament, escapes tags and only adds new players on
   state.deploy = { id: 'deploy', message: 'Fixed <help>' };
   process.env.RAILWAY_PROJECT_ID = 'project-test';
   const entrants = [{ user: { id: 1 } }, { user: { id: 2 } }, { user: { id: 2 } }, {}, { user: { id: 3 } }];
+  let rosters = 0;
   t.mock.method(globalThis, 'fetch', async (url, opts) => {
     const { query, variables } = JSON.parse(opts.body);
     let data;
-    if (query.includes('participants(')) data = { tournament: { participants: { pageInfo: { totalPages: 1 }, nodes: entrants } } };
-    else if (query.includes('tournament(slug:')) data = { tournament: variables.slug === 'local' ? fakeTournament : null };
+    if (query.includes('participants(')) {
+      rosters++;
+      data = { tournament: { participants: { pageInfo: { totalPages: 1 }, nodes: entrants } } };
+    } else if (query.includes('tournament(slug:')) data = { tournament: ['local', 'local-2'].includes(variables.slug) ? fakeTournament : null };
     else {
       assert.match(query, /player \{ id gamerTag \}/);
       data = { u1: fakeUser, u2: { id: 2, slug: 'user/new', player: { id: 20, gamerTag: '<New>' } }, u3: null };
@@ -1684,8 +1706,11 @@ test('dashboard previews a tournament, escapes tags and only adds new players on
   assert.deepEqual(Object.keys(state.players), ['1', '2']);
   const confirm = sent.find((body) => body?.action === 'track-players');
   assert.match((await master.masterAction(guild.id, confirm.action, confirm.params)).error, /Preview/);
+  // pressing Preview again soon after reuses the first lookup, and still leaves out who's tracked now
+  assert.deepEqual(await preview({ source: 'tournament', tournament: 'local' }).then(({ matched, adding }) => [matched, adding]), [2, 0]);
+  assert.equal(rosters, 1);
   entrants.length = 0;
-  assert.match((await preview({ source: 'tournament', tournament: 'local' })).error, /hidden/);
+  assert.match((await preview({ source: 'tournament', tournament: 'local-2' })).error, /hidden/);
 });
 
 test('server import checks both memberships, isolates guilds and cannot overwrite later edits', async (t) => {
@@ -1746,16 +1771,20 @@ test('the web presets preview, cancel and then refresh this server’s commands 
   const set = t.mock.method(guild.commands, 'set');
   const { $, sent } = page();
   await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
-  const click = (attribute, value) => $('view').querySelector(`[data-${attribute}="${value}"]`).click();
+  // a browser runs each click on its own, after the last one's button is clickable again
+  const click = async (attribute, value) => {
+    $('view').querySelector(`[data-${attribute}="${value}"]`).click();
+    await null;
+  };
   assert.match((await master.masterAction(guild.id, 'apply-preset', { preset: 'big' })).error, /confirm/);
-  click('preset', 'big');
+  await click('preset', 'big');
   assert.match($('out').innerHTML, /Apply Big server to Buffalo Smash\?.*Player tracking.*Off.*Confirm Big server/);
-  click('preset', 'cancel');
+  await click('preset', 'cancel');
   assert.equal($('out').innerHTML, '');
   assert.equal(sent.filter((body) => body?.action === 'apply-preset').length, 0);
   const options = () => set.mock.calls.at(-1).arguments[0].find((cmd) => cmd.name === 'notification-settings')?.options.map((option) => option.name);
-  click('preset', 'big');
-  click('apply-preset', 'big');
+  await click('preset', 'big');
+  await click('apply-preset', 'big');
   await until(() => /Applied Big server/.test($('msg').textContent));
   assert.equal(set.mock.calls.length, 1);
   assert.deepEqual(options(), ['user', 'registration', 'dm_registration', 'dm_start', 'all']);
@@ -1766,10 +1795,10 @@ test('the web presets preview, cancel and then refresh this server’s commands 
   assert.equal(state.messages.recapTime, '17:45');
   assert.deepEqual(state.messages.commandsOff, ['fun', 'tracking', 'saved_list']);
   assert.doesNotMatch(text(await command('help', { verbose: true })), /\/player-track|\/t-o saved-list/);
-  click('preset', 'little');
+  await click('preset', 'little');
   assert.match($('out').innerHTML, /Apply Little server to Buffalo Smash\?.*Confirm Little server/);
   assert.equal(set.mock.calls.length, 1);
-  click('apply-preset', 'little');
+  await click('apply-preset', 'little');
   await until(() => /Applied Little server/.test($('msg').textContent));
   assert.equal(set.mock.calls.length, 2);
   assert.ok(options().includes('calls'));
@@ -1780,8 +1809,8 @@ test('the web presets preview, cancel and then refresh this server’s commands 
   assert.match(text(await command('help', {})), /player-track/);
   assert.match((await master.masterAction(guild.id, 'apply-preset', { preset: '__proto__', confirmed: true })).error, /preset/);
   set.mock.mockImplementation(async () => { throw Error('rejected'); });
-  click('preset', 'little');
-  click('apply-preset', 'little');
+  await click('preset', 'little');
+  await click('apply-preset', 'little');
   await until(() => /Discord rejected/.test($('msg').textContent));
 });
 

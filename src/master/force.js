@@ -14,6 +14,7 @@ import {
   CATCH_UP_HOURS, crewOf, eventsOf, mentions, mentionable, regDeadline, regReminderSchedule, secondsNow, sendPinging,
 } from '../tracker/shared.js';
 import { weeklyRows } from '../tracker/recap.js';
+import { keptPromises } from '../commands/history.js';
 import { tournamentPosts } from '../tracker/threads.js';
 import { h2hRow, rememberButton } from '../tracker/buttons.js';
 
@@ -247,10 +248,15 @@ const WEEKLY = {
   saved_weekly: ['savedWeekly', savedPlayers, (rows, period) => embeds.weeklyStandings(rows, period, savedList().name || t('Saved list'))],
 };
 
+// the weekly posts look up everyone they cover, so forcing one again, or another one of the three, reuses it for a while
+const weeklyLookups = keptPromises(10, 20);
+
 async function forceWeekly(type, channel) {
   const [key, playersOf, cards] = WEEKLY[type];
   const period = lastPeriod(messageSettings());
-  const rows = await weeklyRows(Object.values(playersOf()), period);
+  const players = Object.values(playersOf());
+  const ids = players.map((player) => player.userId).sort().join(',');
+  const rows = await weeklyLookups(`${period.until} ${ids}`, () => weeklyRows(players, period));
   if (!rows.length) throw nothing('Nobody this covers played a singles set last week.');
   const sent = await sendBatches(channel, cards(rows, period));
   state[key] = { until: period.until, sent, done: true };

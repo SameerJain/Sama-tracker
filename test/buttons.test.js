@@ -35,6 +35,7 @@ function press(button, { ephemeral = false, user = 'crew-discord', messageId = '
     editReply: async (result) => calls.push(['edit', result]),
     deleteReply: async () => calls.push(['delete']),
     followUp: async (result) => calls.push(['followUp', result]),
+    reply: async (result) => calls.push(['reply', result]),
   };
   return run;
 }
@@ -220,6 +221,27 @@ test('two Full report presses share one swap, the second just hears it\'s loadin
   assert.equal(second.calls[1][1].flags, MessageFlags.Ephemeral);
   assert.match(second.calls[1][1].content, /already working/);
   assert.equal(fetches, 5);
+});
+
+test('the same button pressed again before its answer is out says one press is enough, and others still get theirs', async () => {
+  const a = { userId: 401, playerId: 4010, tag: 'Eta', slug: 'user/eta' };
+  const b = { userId: 402, playerId: 4020, tag: 'Theta', slug: 'user/theta' };
+  state.players = { 401: a, 402: b };
+  state.links = {};
+  mockApi(({ query }) => {
+    if (query.includes('events(query:')) return { user: { events: { pageInfo: { totalPages: 1 }, nodes: [] } } };
+    return { player: { sets: { pageInfo: { totalPages: 1 }, nodes: [] } } };
+  });
+  const button = reportButton('Head to head', 'new', 'h2h', { player: a, opponent: b });
+  const [first, again, other] = ['u1', 'u1', 'u2'].map((user) => press(button, { user }));
+  await Promise.all([first, again, other].map(handleButton));
+  assert.deepEqual(again.calls.map(([kind]) => kind), ['reply']);
+  assert.equal(again.calls[0][1].content, 'Already on it, one press is enough.');
+  for (const run of [first, other]) assert.match(JSON.stringify(run.calls.findLast(([kind]) => kind === 'edit')?.[1].embeds), /"title":"Eta [^"]*Theta"/);
+  // once it's out, pressing it again runs it again
+  const later = press(button, { user: 'u1' });
+  await handleButton(later);
+  assert.match(JSON.stringify(later.calls.findLast(([kind]) => kind === 'edit')?.[1].embeds), /"title":"Eta [^"]*Theta"/);
 });
 
 test('the same Full report on two messages swaps twice, and one with no message just answers', async () => {

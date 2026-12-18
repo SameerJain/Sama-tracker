@@ -13,6 +13,7 @@ import { applySettings, refreshCommands } from '../commands/settings.js';
 import { handleAutocomplete, handleButton, handleCommand } from '../commands/index.js';
 import { inTurn } from '../commands/turns.js';
 import { failureMessage, turnedOff } from '../commands/shared.js';
+import { keptPromises } from '../commands/history.js';
 import { funCommands } from '../fun/index.js';
 import { forcePost } from './force.js';
 
@@ -431,6 +432,7 @@ async function answer(request, handler) {
 // check; rollback and deploy latest go to railway, and only a landed one changes what's saved, so a failed
 // try leaves the bot exactly as it was. deploy latest clears the kill before the swap, so the newest
 // version comes up running, and marks the rollback done in the same save
+let railwayBusy = false;
 async function emergencyAction(op) {
   const at = Math.floor(Date.now() / 1000);
   if (op === 'kill' || op === 'restart') {
@@ -439,6 +441,17 @@ async function emergencyAction(op) {
     flushSave();
     return { ok: true, killed };
   }
+  // railway gets one change at a time, so a double click or a second tab can't roll back or deploy twice
+  if (railwayBusy) return { error: 'Railway is still working on the last change. Try again in a minute.' };
+  railwayBusy = true;
+  try {
+    return await railwayAction(op, at);
+  } finally {
+    railwayBusy = false;
+  }
+}
+
+async function railwayAction(op, at) {
   if (op === 'rollback') {
     const deploymentId = await rollbackDeployment();
     state.emergency = { ...state.emergency, awaiting: 'rollback', at };
@@ -458,28 +471,29 @@ async function emergencyAction(op) {
   return { error: `unknown emergency op ${op}` };
 }
 
+// who a server or tournament has on start.gg. a big tournament is many requests, so pressing Preview again
+// within a couple of minutes, or from a second tab, reuses the first lookup
+const batchLookups = keptPromises(2, 20);
+async function lookupBatch(guild, source, slug) {
+  if (source === 'server') return { profiles: await serverAccounts(guild), total: guild.memberCount, name: guild.name };
+  const found = await startgg.getRegistration(slug);
+  if (!found) return { error: 'Tournament not found on start.gg.' };
+  const participants = await startgg.getParticipants(found.id);
+  if (startgg.attendeesHidden(found, participants)) return { error: 'The tournament has hidden its registration list.' };
+  const ids = participants.map((player) => player.userId).filter(Boolean).map(String);
+  return { profiles: await startgg.getProfiles([...new Set(ids)]), total: participants.length, name: found.name };
+}
+
 // only the authenticated dashboard can preview a batch. the browser never supplies player records
 const previews = new Map();
 async function previewTracking(id, { source, tournament }) {
   const guild = client?.guilds.cache.get(id);
   if (!guild) return { error: 'Wait for the bot to connect to this server.' };
-  let profiles, total, name;
-  if (source === 'server') {
-    profiles = await serverAccounts(guild);
-    total = guild.memberCount;
-    name = guild.name;
-  } else if (source === 'tournament') {
-    const slug = tournamentSlug(String(tournament ?? '').trim());
-    if (!/^[\w-]+$/.test(slug)) return { error: 'Paste a start.gg tournament link or slug.' };
-    const found = await startgg.getRegistration(slug);
-    if (!found) return { error: 'Tournament not found on start.gg.' };
-    const participants = await startgg.getParticipants(found.id);
-    if (startgg.attendeesHidden(found, participants)) return { error: 'The tournament has hidden its registration list.' };
-    const ids = participants.map((player) => player.userId).filter(Boolean).map(String);
-    profiles = await startgg.getProfiles([...new Set(ids)]);
-    total = participants.length;
-    name = found.name;
-  } else return { error: 'Pick a tournament or this server.' };
+  if (source !== 'server' && source !== 'tournament') return { error: 'Pick a tournament or this server.' };
+  const slug = source === 'tournament' ? tournamentSlug(String(tournament ?? '').trim()) : '';
+  if (source === 'tournament' && !/^[\w-]+$/.test(slug)) return { error: 'Paste a start.gg tournament link or slug.' };
+  const { profiles, total, name, error } = await batchLookups(`${id} ${source} ${slug}`, () => lookupBatch(guild, source, slug));
+  if (error) return { error };
 
   const matched = profiles.filter(([, player]) => player?.userId && player.playerId && player.slug && player.tag);
   const players = matched.filter(([userId]) => !state.players[userId]);

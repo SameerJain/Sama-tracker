@@ -30,6 +30,7 @@ const nowSec = Math.floor(Date.now() / 1000);
 let week;
 for (let back = 0; back <= 8 * 24 && !week; back++) week = weeklyPeriod(nowSec - back * 3600, {});
 const weeklyNode = { ...node('301', week.until - 3600), state: 3 };
+let weekLookups = 0;
 let liveSetNodes = [{ ...node('201', nowSec - 120), state: 3 }];
 const byId = {
   101: { ...node('101', nowSec - 60), state: 2, stream: { streamName: 'Twitch', streamSource: 'TWITCH' } },
@@ -74,7 +75,10 @@ function respond(query) {
     return out;
   }
   if (query.includes('tournament(slug:') || query.includes('tournament(id:')) return { tournament: registration };
-  if (query.includes('player(id: $id)') && query.includes('pageInfo')) return { player: { sets: { pageInfo: { totalPages: 1 }, nodes: [weeklyNode] } } };
+  if (query.includes('player(id: $id)') && query.includes('pageInfo')) {
+    weekLookups++;
+    return { player: { sets: { pageInfo: { totalPages: 1 }, nodes: [weeklyNode] } } };
+  }
   if (/p\d+: player/.test(query)) {
     const out = {};
     for (const [, id] of query.matchAll(/p(\d+): player/g)) out[`p${id}`] = { sets: { nodes: liveSetNodes } };
@@ -396,6 +400,7 @@ test('force slippi reposts the last peak rank change', async () => {
 
 test('force recap, the weekly standings and upcoming repost their week and mark it sent', async () => {
   reset();
+  weekLookups = 0;
   assert.equal((await force('recap')).sent, 1);
   assert.match(titles()[0], /Weekly recap/);
   assert.equal(state.weeklyRecap.until, week.until);
@@ -404,6 +409,7 @@ test('force recap, the weekly standings and upcoming repost their week and mark 
   assert.match(titles().at(-1), /Weekly standings · Tracked players/);
   assert.equal((await force('saved_weekly')).sent, 1);
   assert.match(titles().at(-1), /Weekly standings · Crew list/);
+  assert.equal(weekLookups, 1, 'the three cover the same player, so they share one lookup');
 
   reset();
   state.tournaments = { 9: { id: 9, name: 'Soon', slug: 'tournament/soon', startAt: nowSec + 300, endAt: nowSec + 3600, entries: [{ userId: 1 }] } };

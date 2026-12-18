@@ -429,12 +429,12 @@ test('command replies naming a player never ping, even for a tag like @everyone'
 });
 
 // a press of a button on the message a command answered with
-function press(message, label) {
+function press(message, label, user = 'crew-discord') {
   const button = message.components.flatMap((row) => row.toJSON().components).find((each) => each.label === label);
   assert.ok(button, `no ${label} button`);
   const calls = [];
   const run = {
-    customId: button.custom_id, calls, waitedOn: [], user: { id: 'crew-discord' },
+    customId: button.custom_id, calls, waitedOn: [], user: { id: user },
     message: { content: '', embeds: message.embeds, components: message.components, flags: { has: () => false } },
     isButton: () => true,
     deferUpdate: async () => { calls.push(['update']); run.deferred = true; },
@@ -559,7 +559,7 @@ test('a crowd pressing the same private Head to head button gets one start.gg lo
   const message = { embeds: [], components: buttonRow(h2hButton(set, state.players[1], { label: 'Head to head', action: 'private' })) };
   const before = fetched.length;
   // five people at once, each answered privately
-  const crowd = Array.from({ length: 5 }, () => press(message, 'Head to head'));
+  const crowd = Array.from({ length: 5 }, (_, i) => press(message, 'Head to head', `fan-${i}`));
   await Promise.all(crowd.map((each) => runningCommand.run(each, () => handleButton(each))));
   const asked = fetched.slice(before);
   assert.deepEqual(asked, [...new Set(asked)], 'the same start.gg request went out more than once');

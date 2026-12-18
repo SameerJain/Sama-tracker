@@ -200,6 +200,9 @@ export async function handleCommand(interaction) {
 // every other press runs its own report: a private answer only shows for whoever pressed it,
 // and a new one posts for them too. the history caches share the lookups underneath either way
 const inflightButtons = new Map();
+// those other presses by each person that haven't answered yet. pressing one again before then would only
+// post the same report twice
+const pressing = new Set();
 
 // pressing the same button twice greys it out for all first, so this is only the moment before that
 async function deferButton(interaction, action) {
@@ -361,7 +364,16 @@ async function pressButton(interaction) {
   };
   // only a Full report swaps the message it's on, so only that can be pressed twice before it's done
   const messageId = interaction.message?.id;
-  if (effective !== 'more' || !messageId) return press();
+  if (effective !== 'more' || !messageId) {
+    const mine = `${interaction.guildId} ${interaction.user.id} ${interaction.customId}`;
+    if (pressing.has(mine)) return replyEphemeral(interaction, t('Already on it, one press is enough.'));
+    pressing.add(mine);
+    try {
+      return await press();
+    } finally {
+      pressing.delete(mine);
+    }
+  }
   const key = `${interaction.customId} ${messageId}`;
   const running = inflightButtons.get(key);
   if (running) return sameReport(interaction, running, key);
