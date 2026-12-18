@@ -145,6 +145,8 @@ export const BILLS_PHOTOS = [
   'Sean McDermott 2019 (49019633667).jpg',
   'Washington Football Team at Buffalo Bills (26 September 2021) D50 1271 (51528385837).jpg',
   'Tyler Bass (51528385837) (cropped).jpg',
+  'https://static.www.nfl.com/q_auto%2Cf_auto%2Cdpr_2.0/league/api/clubs/logos/BUF',
+  'https://cloud.thefantasyfootballers.com/images/web-profile-lg/headshots/fdnobg19801.png',
 ];
 
 export const SABRES_PHOTOS = [
@@ -191,4 +193,6 @@ export const SABRES_PHOTOS = [
   'Buffalo Sabres at Seattle Kraken - October 25, 2022 - Jaden Schwartz and Rasmus Dahlin (52458398906).jpg',
   'Buffalo Sabres at Seattle Kraken - October 25, 2022 - Rasmus Dahlin, Jordan Eberle, Eric Comrie and Casey Fitzgerald (52458926673).jpg',
   'Washington Capitals vs. Buffalo Sabres (55684087083).jpg',
+  'https://buffaloeverywhere.com/cdn/shop/collections/Photoroom_20251106_171713.jpg?v=1762468701',
+  'https://media.d3.nhle.com/image/private/t_ratio16_9-size60-c_pad/prd/ebbgb200loawbzvcqp5t.jpg',
 ];

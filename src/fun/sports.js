@@ -84,11 +84,17 @@ const SABRES = {
   description: 'Buffalo Sabres photos and official GIFs with a cheer',
 };
 
-const commonsPhoto = (file) => ({
-  name: file.replace(/\.[^.]+$/, ''),
-  image: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=1280`,
-  page: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replaceAll(' ', '_'))}`,
-});
+const commonsPhoto = (file) => {
+  if (file.startsWith('https://')) {
+    const name = decodeURIComponent(new URL(file).pathname.split('/').pop() || 'photo').replace(/\.[^.]+$/, '');
+    return { name, image: file, page: file };
+  }
+  return {
+    name: file.replace(/\.[^.]+$/, ''),
+    image: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=1280`,
+    page: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replaceAll(' ', '_'))}`,
+  };
+};
 
 // the NHL's action shot of everyone on the Sabres today, so a trade takes the player's photo with it
 async function rosterPhotos() {

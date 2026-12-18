@@ -155,8 +155,16 @@ test('every Commons photo is one from the checked list, linked by its file name'
   });
   for (const list of [BILLS_PHOTOS, SABRES_PHOTOS]) {
     assert.equal(new Set(list).size, list.length, 'a photo listed twice comes up twice as often');
-    assert.ok(list.every((file) => /\.(jpe?g|png)$/i.test(file)), 'discord shows these types');
+    assert.ok(list.every((file) => file.startsWith('https://') || /\.(jpe?g|png)$/i.test(file)), 'discord shows these types');
   }
+});
+
+test('direct photo URLs stay in the checked photo pool', async () => {
+  const image = 'https://example.com/bills-logo.png';
+  globalThis.fetch = async () => assert.fail('direct photo URLs need no request to build the pool');
+  assert.deepEqual(await imagePool({ name: 'Bills', photos: [image] }), [{
+    name: 'bills-logo', image, page: image,
+  }]);
 });
 
 // the NHL's roster, with a shot for each id in tags. null is the redirect someone without a photo gets
@@ -795,7 +803,7 @@ test('go-sabres posts checked photos, whoever is on the Sabres today and officia
   const [gif, newest, other, , checked] = posts;
   assert.equal(gif.page, 'https://giphy.com/gifs/right');
   assert.deepEqual([newest, other].map(({ name, page }) => [name, page]), [['Player 5', 'https://www.nhl.com/player/5'], ['Player 1', 'https://www.nhl.com/player/1']]);
-  assert.ok(SABRES_PHOTOS.some((file) => file.startsWith(checked.name)));
+  assert.ok(SABRES_PHOTOS.some((file) => file.startsWith(checked.name) || file === checked.image));
   const card = sabres.format(newest);
   assert.equal(card.embeds[0].data.title, 'HERE COME THE SABRES! 🏒');
   assert.match(card.embeds[0].data.footer.text, /Player 5 · NHL\.com$/);
@@ -843,10 +851,12 @@ test('saved posts with a picture that isn\'t allowed anymore are dropped on rest
     { id: 3, title, name: 'Alex Tuch', image: 'https://assets.nhle.com/mugs/actionshots/1296x729/8477949.jpg', page: 'https://www.nhl.com/player/8477949', source: 'NHL.com' },
     { id: 4, title, name: 'Goal Dancing', image: 'https://media.giphy.com/media/goal1/giphy.gif', page: 'https://giphy.com/gifs/goal1', source: 'GIPHY' },
     { id: 5, title, ...lalime },
+    { id: 6, title, name: 'Photoroom_20251106_171713', image: SABRES_PHOTOS.find((photo) => photo.startsWith('https://buffaloeverywhere.com')), page: SABRES_PHOTOS.find((photo) => photo.startsWith('https://buffaloeverywhere.com')) },
   ];
   globalThis.fetch = async () => ({ ok: true, arrayBuffer: async () => new Uint8Array([71, 73, 70, 56]).buffer });
   const { sabres } = await import('../src/fun/sports.js?saved-pictures');
-  assert.deepEqual(state.funQueue.sabres.map(({ id }) => id), [4, 5]);
+  assert.deepEqual(state.funQueue.sabres.map(({ id }) => id), [4, 5, 6]);
   assert.equal((await sabres.takePost()).name, 'Goal Dancing');
   assert.equal((await sabres.takePost()).name, lalime.name);
+  assert.equal((await sabres.takePost()).name, 'Photoroom_20251106_171713');
 });
