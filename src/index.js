@@ -12,7 +12,8 @@ import { setFallbackImage } from './embeds/index.js';
 import { warmFunPosts } from './fun/index.js';
 import { setHealthReady, startHealth, stopHealth } from './health.js';
 import { setMasterClient } from './master.js';
-import { flushSave, forGuild, guildLocal, isMultiGuild, migrateLegacyToGuild, postsChannelId, save, state } from './store.js';
+import { closeHistory, openHistory } from './commands/history-store.js';
+import { flushSave, forGuild, guildLocal, isMultiGuild, migrateLegacyToGuild, postsChannelId, save, state, stateDir } from './store.js';
 
 // answered until the bot is logged in and tracking, so railway only switches
 // traffic to a new deploy once it can post. set in service settings as the healthcheck path
@@ -32,6 +33,7 @@ async function shutdown(signal, client) {
   } catch (err) {
     console.error(`couldn't save state on shutdown (${err.message})`);
   }
+  closeHistory();
   await stopHealth().catch((err) => console.error(`couldn't close the health server (${err.message})`));
   await client.destroy();
   process.exit(0);
@@ -126,6 +128,7 @@ function goLive(singleChannel) {
   warmFunPosts();
   process.once('SIGTERM', () => shutdown('SIGTERM', client).catch(console.error));
   process.once('SIGINT', () => shutdown('SIGINT', client).catch(console.error));
+  openHistory(stateDir);
   startTracking(client, singleChannel);
   setMasterClient(client);
   setHealthReady(true);

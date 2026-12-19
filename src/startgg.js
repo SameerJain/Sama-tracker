@@ -1,7 +1,7 @@
 // everything start.gg in one import. the lookups live in src/startgg/ by area, and every request goes through
 // the queue in queue.js
 export {
-  ULTIMATE, MELEE, startggUrl, setRequestGap, asCommand, inBackground, isBackground, queueLength, commandProgress, forgetMisses,
+  ULTIMATE, MELEE, startggUrl, setRequestGap, asCommand, inBackground, isBackground, myTurn, queueLength, commandProgress, forgetMisses,
   checkToken, badToken, startggDownSince, resetOutage, sharingAcrossServers, isSharing,
 } from './startgg/queue.js';
 export {

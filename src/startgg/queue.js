@@ -75,12 +75,8 @@ function lineUp(queue) {
   server.push(queue);
 }
 
-async function takeTurn() {
+function takeTurn() {
   const queue = fromCommand.getStore() ?? background;
-  if (queue.wait) {
-    queue.turn ??= Promise.resolve(queue.wait());
-    await queue.turn;
-  }
   return new Promise((resolve) => {
     if (queue !== background && !queue.length) lineUp(queue);
     queue.push(resolve);
@@ -165,20 +161,36 @@ const sharedPass = new AsyncLocalStorage();
 export const sharingAcrossServers = (fn) => sharedPass.run(new Map(), fn);
 export const isSharing = () => Boolean(sharedPass.getStore());
 
+// what commands are asking right now, so two asking the same thing at once share the answer
+const pending = new Map();
+
+// someone's next command waits here until their last one is done
+export async function myTurn() {
+  const queue = fromCommand.getStore();
+  if (!queue?.wait) return;
+  queue.turn ??= Promise.resolve(queue.wait());
+  await queue.turn;
+}
+
 // variables can be a function, which gets called once it's this request's turn. those are never shared, since
 // what they ask for isn't known until then
-export function query(text, variables, retries = 2) {
-  const shared = sharedPass.getStore();
+export async function query(text, variables, retries = 2) {
+  const queue = fromCommand.getStore();
+  // first, so a command ahead of this one can't join a request that's waiting for it to finish. only with a
+  // wait, since any other request has to be in line by the time this returns for queueLength to count it
+  if (queue?.wait) await myTurn();
+  const shared = sharedPass.getStore() ?? (queue && queue !== background ? pending : null);
   if (!shared || typeof variables === 'function') return ask(text, variables, retries);
-  const key = JSON.stringify([text, variables ?? null]);
+  const key = JSON.stringify([text, variables ?? null, retries]);
   let answer = shared.get(key);
   if (!answer) {
     answer = ask(text, variables, retries);
     shared.set(key, answer);
     // the next server asks again instead of getting the same failure
-    answer.catch(() => {
+    const forget = () => {
       if (shared.get(key) === answer) shared.delete(key);
-    });
+    };
+    answer.then(shared === pending ? forget : undefined, forget);
   }
   return answer.then((data) => structuredClone(data));
 }
@@ -298,7 +310,8 @@ async function lookupGroup(group, toQuery, variables) {
 }
 
 export async function checkToken() {
-  await query('{ currentUser { id } }');
+  // a function, so every check really asks instead of sharing
+  await query('{ currentUser { id } }', () => undefined);
 }
 
 // start.gg refusing the token itself, which never fixes itself. anything else, like a timeout or a 502, can

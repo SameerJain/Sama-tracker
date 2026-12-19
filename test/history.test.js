@@ -14,8 +14,17 @@ delete process.env.ANTHROPIC_API_KEY;
 mock.timers.enable({ apis: ['setTimeout', 'Date'], now: Date.now() });
 const { state } = await import('../src/store.js');
 const { handleCommand } = await import('../src/commands/index.js');
-const { setHistory, h2hHistory, statsHistory } = await import('../src/commands/history.js');
+const { setHistory, h2hHistory, statsHistory, warmHistory, eventHistory, characterHistory } = await import('../src/commands/history.js');
 const startgg = await import('../src/startgg.js');
+const { openHistory, closeHistory, readHistory, writeHistory } = await import('../src/commands/history-store.js');
+
+async function drain() {
+  while (startgg.queueLength()) {
+    mock.timers.tick(1000);
+    await new Promise((resolve) => setImmediate(resolve));
+  }
+}
+
 const originalFetch = globalThis.fetch;
 after(() => { mock.timers.reset(); globalThis.fetch = originalFetch; rmSync(directory, { recursive: true, force: true }); });
 
@@ -107,6 +116,7 @@ test('meetings between two players are asked for once, at the same time or for t
   // 10 minutes later it looks again
   mock.timers.tick(11 * 60 * 1000);
   await settle(h2hHistory(10, 5));
+  await drain();
   assert.deepEqual(sets(asked.slice(before), 10), [1, 2]);
 });
 
@@ -180,6 +190,9 @@ test('a first fetch that failed is not kept, so the next try asks again', async 
 test('after 10 minutes only their newest page gets asked for, and new sets show up', async () => {
   const asked = fakeStartgg({ 99: 60 }, { newest: (player) => (player === 99 ? 1 : 0) });
   mock.timers.tick(11 * 60 * 1000);
+  const cached = await command('scout', { opponent: 'start.gg/user/them' });
+  assert.doesNotMatch(JSON.stringify(cached.at(-1).embeds), /99-new/);
+  await drain();
   const replies = await command('scout', { opponent: 'start.gg/user/them' });
   assert.deepEqual(sets(asked, 99), [1]);
   assert.match(JSON.stringify(replies.at(-1).embeds.map((embed) => embed.toJSON())), /set\/99-new/);
@@ -216,6 +229,7 @@ test('short /stats lookups with the same filters share one fetch, at the same ti
   // 3 minutes later it looks again
   mock.timers.tick(4 * 60 * 1000);
   await settle(statsHistory(101, {}));
+  await drain();
   assert.equal(stats(101).length, 4);
 });
 
@@ -226,4 +240,149 @@ test('a failed /stats lookup is not kept, so the next try asks again', async () 
   const { sets } = await settle(statsHistory(102, {}));
   assert.deepEqual(asked.filter((each) => each.startsWith('stats 102 ')), ['stats 102  1', 'stats 102  1']);
   assert.deepEqual(sets.map((set) => set.id), ['102-stats-1']);
+});
+
+test('a restart reads SQLite without a request, but a different filter or expired copy needs a lookup', async () => {
+  const asked = fakeStartgg({ 301: 2 });
+  openHistory(directory);
+  try {
+    const first = await settle(setHistory(301));
+    closeHistory();
+    openHistory(directory);
+    const restarted = await import('../src/commands/history.js?restart');
+    assert.deepEqual(await restarted.setHistory(301), first);
+    assert.deepEqual(sets(asked, 301), [1, 2]);
+    await settle(restarted.setHistory(301, 100));
+    assert.deepEqual(sets(asked, 301), [1, 2, 1, 2]);
+    mock.timers.tick(31 * 60_000);
+    await settle(restarted.setHistory(301));
+    assert.equal(asked.length, 5);
+  } finally {
+    closeHistory();
+  }
+  openHistory(join(directory, 'history.sqlite'));
+  assert.deepEqual(await settle(setHistory(302)).then(list => list.map(set => set.id)), ['302-1']);
+});
+
+test('idle time refreshes a recurring player once, skips one-offs and stops after inactivity', async () => {
+  const asked = fakeStartgg({ 310: 2, 311: 1 });
+  await settle(setHistory(310));
+  await setHistory(310);
+  await settle(setHistory(311));
+  mock.timers.tick(9 * 60_000);
+  const busy = startgg.getSetHistory(312, 1);
+  assert.equal(warmHistory(), undefined);
+  await settle(busy);
+  await settle(warmHistory());
+  assert.equal(warmHistory(), undefined);
+  assert.deepEqual(sets(asked, 310), [1, 2, 1]);
+  assert.deepEqual(sets(asked, 311), [1]);
+  mock.timers.tick(31 * 60_000);
+  assert.equal(warmHistory(), undefined);
+});
+
+test('dated reports narrow requests and keep undated history separate', async () => {
+  const calls = [];
+  globalThis.fetch = async (_url, options) => {
+    const { query, variables } = JSON.parse(options.body);
+    const { page, filters } = variables;
+    calls.push(filters?.updatedAfter);
+    const events = { pageInfo: { totalPages: 6 }, nodes: [{ startAt: page === 1 ? 500 : 499 }] };
+    const sets = { pageInfo: { totalPages: 1 }, nodes: [] };
+    const data = query.includes('events(query:') ? { user: { events } } : { player: { sets } };
+    return { ok: true, json: async () => ({ data }) };
+  };
+  await settle(setHistory(320, 500));
+  await settle(characterHistory(320, 500));
+  await settle(h2hHistory(320, 321, 500));
+  await settle(statsHistory(320, { since: 500 }));
+  assert.deepEqual(calls, [499, 499, 499, 499]);
+  await settle(eventHistory(320, 500));
+  assert.equal(calls.length, 6);
+  await settle(setHistory(320));
+  assert.equal(calls.length, 7);
+  assert.equal(calls.at(-1), undefined);
+});
+
+test('a failed refresh keeps the old answer and a page of all new sets only fetches page one once', async () => {
+  fakeStartgg({ 330: 2 });
+  const original = await settle(setHistory(330));
+  mock.timers.tick(11 * 60_000);
+  const failed = fakeStartgg({}, { fail: () => true });
+  assert.deepEqual(await setHistory(330), original);
+  await drain();
+  assert.deepEqual(sets(failed, 330), [1]);
+
+  const asked = fakeStartgg({ 330: 2 });
+  const reply = globalThis.fetch;
+  globalThis.fetch = async (...args) => {
+    const response = await reply(...args);
+    const result = await response.json();
+    result.data.player.sets.nodes[0].id += '-changed';
+    return { ...response, json: async () => result };
+  };
+  const both = await Promise.all([setHistory(330), setHistory(330)]);
+  assert.deepEqual(both, [original, original]);
+  await drain();
+  assert.deepEqual((await setHistory(330)).map(set => set.id), ['330-1-changed', '330-2-changed']);
+  assert.deepEqual(sets(asked, 330), [1, 2]);
+});
+
+test('a copy from hours before a restart only costs its newest page', async () => {
+  const asked = fakeStartgg({ 340: 3 });
+  openHistory(directory);
+  try {
+    await settle(setHistory(340));
+    closeHistory();
+    mock.timers.tick(5 * 60 * 60_000);
+    openHistory(directory);
+    const restarted = await import('../src/commands/history.js?hours-later');
+    assert.equal((await settle(restarted.setHistory(340))).length, 3);
+    assert.deepEqual(sets(asked, 340), [1, 2, 3, 1]);
+  } finally {
+    closeHistory();
+  }
+});
+
+test('start.gg failing still answers from an old copy, until it is due a full read', async () => {
+  fakeStartgg({ 350: 2 });
+  const original = await settle(setHistory(350));
+  fakeStartgg({}, { fail: () => true });
+  mock.timers.tick(60 * 60_000);
+  assert.deepEqual(await settle(setHistory(350)), original);
+  mock.timers.tick(6 * 60 * 60_000);
+  await assert.rejects(settle(setHistory(350)), /HTTP 400/);
+});
+
+test('a command waiting its turn never holds up the one ahead of it', async () => {
+  fakeStartgg({ 360: 1 });
+  let finish;
+  const first = new Promise((resolve) => { finish = resolve; });
+  // the second command gets to the player before the one it's waiting behind does
+  const second = startgg.asCommand(() => setHistory(360), () => first);
+  let answered = false;
+  const ahead = startgg.asCommand(() => setHistory(360)).then(() => { answered = true; });
+  for (let i = 0; i < 10 && !answered; i++) {
+    mock.timers.tick(1000);
+    await new Promise((resolve) => setImmediate(resolve));
+  }
+  assert.ok(answered, 'the first command answered while the second waited');
+  finish();
+  await settle(Promise.all([ahead, second]));
+});
+
+test('saved history drops the oldest copies once it passes its size', () => {
+  openHistory(directory);
+  try {
+    const value = Buffer.alloc(40 * 1024 * 1024);
+    for (const key of ['a', 'b', 'c']) {
+      mock.timers.tick(1000);
+      writeHistory(key, { value, at: Date.now() });
+    }
+    assert.equal(readHistory('a'), undefined);
+    assert.equal(readHistory('b').value.length, value.length);
+    assert.equal(readHistory('c').value.length, value.length);
+  } finally {
+    closeHistory();
+  }
 });

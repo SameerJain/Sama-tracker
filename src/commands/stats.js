@@ -237,7 +237,7 @@ async function scoutReport(interaction, { player, opponent, verbose, melee, sinc
   const scope = scoped({ melee, since, venue });
   const ranked = slippiLookup([player, opponent], melee);
   const [mine, theirs, characters] = await withCountdown(interaction, t`Scouting ${escapeMarkdown(opponent.tag)}`, Promise.all([
-    setHistory(player.playerId), setHistory(opponent.playerId), characterHistory(opponent.playerId),
+    setHistory(player.playerId, since), setHistory(opponent.playerId, since), characterHistory(opponent.playerId, since),
   ]));
   const mySets = scope.sets(mine);
   const profiles = await ranked(allMelee(melee, theirs, characters));
@@ -248,8 +248,8 @@ async function scoutReport(interaction, { player, opponent, verbose, melee, sinc
   // more of them on top of the same pages, so the quick one shows while it loads. yours is only for
   // meeting them and the odds, so the usual amount is plenty
   const [deeper, characterSets, events, myEvents] = await withCountdown(interaction, t('Full report on its way'), Promise.all([
-    setHistories(opponent.playerId, SCOUT_PAGES), characterHistories(opponent.playerId, SCOUT_CHARACTER_PAGES), eventHistory(opponent.userId),
-    eventHistory(player.userId).catch(() => null),
+    setHistories(opponent.playerId, SCOUT_PAGES, since), characterHistories(opponent.playerId, SCOUT_CHARACTER_PAGES, since), eventHistory(opponent.userId, since),
+    eventHistory(player.userId, since).catch(() => null),
   ]), quick);
   const theirSets = scope.sets(deeper);
   const options = { game: melee ? 'Melee' : undefined, eventsA: myEvents && scope.events(myEvents), eventsB: scope.events(events) };
@@ -278,9 +278,9 @@ async function headToHeadReport(interaction, { player: a, opponent: b, verbose, 
   // meetings for the record, histories and events for one line of /predict odds
   const [sets, historyA, historyB, eventsA, eventsB] = await withCountdown(interaction, t`Finding ${escapeMarkdown(a.tag)} and ${escapeMarkdown(b.tag)}'s meetings and odds`,
     Promise.all([
-      h2hHistory(a.playerId, b.playerId),
-      setHistory(a.playerId), setHistory(b.playerId),
-      eventHistory(a.userId).catch(() => null), eventHistory(b.userId).catch(() => null),
+      h2hHistory(a.playerId, b.playerId, since),
+      setHistory(a.playerId, since), setHistory(b.playerId, since),
+      eventHistory(a.userId, since).catch(() => null), eventHistory(b.userId, since).catch(() => null),
     ]));
   const shown = scope.sets(sets);
   // every meeting in scope, so the odds go by the same record the card shows
@@ -321,7 +321,7 @@ async function statsReport(interaction, { player, verbose, melee, since, venue, 
   }
   // show the recent card while the lifetime report loads
   const [events, history] = await withCountdown(interaction, t('Lifetime report on its way'),
-    Promise.all([eventHistory(player.userId), lifetimeHistory(player.playerId)]), [recent]);
+    Promise.all([eventHistory(player.userId, since), lifetimeHistory(player.playerId, since)]), [recent]);
   const lifetime = embeds.lifetimeStats(player, scope.events(events), scope.sets(history), state.players, { melee, filters: scope.filters });
   return sendEmbeds(interaction, embeds.withSlippi(lifetime, [player], profiles));
 }
@@ -455,8 +455,8 @@ async function oddsFor(interaction, a, b, { melee, since, venue, doing }) {
   const ranked = slippiLookup([a, b], melee);
   const [historyA, historyB, meetings, eventsA, eventsB] = await withCountdown(interaction, doing,
     Promise.all([
-      setHistory(a.playerId), setHistory(b.playerId), h2hHistory(a.playerId, b.playerId).catch(() => []),
-      eventHistory(a.userId).catch(() => null), eventHistory(b.userId).catch(() => null),
+      setHistory(a.playerId, since), setHistory(b.playerId, since), h2hHistory(a.playerId, b.playerId, since).catch(() => []),
+      eventHistory(a.userId, since).catch(() => null), eventHistory(b.userId, since).catch(() => null),
     ]));
   // the no-odds wording looks at the other game in these too
   const scopedA = scope.anyGame(historyA);

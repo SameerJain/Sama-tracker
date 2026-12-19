@@ -7,6 +7,7 @@ import {
 } from '../store.js';
 import { syncDiscordEvents } from '../discord-events.js';
 import { messageEnabled } from '../message-settings.js';
+import { warmHistory } from '../commands/history.js';
 import { checkMatchmakingExpiry } from '../commands/matchmaking.js';
 import {
   currentChannel, inChannel, setChannel, secondsNow, health, queued, OUTAGE_MINUTES, HEARTBEAT_SECONDS, SET_CHECK_SECONDS, TOURNAMENT_CHECK_MINUTES,
@@ -274,6 +275,7 @@ function startChecks() {
     [checkPrune, PRUNE_CHECK_DAYS * DAY],
     [checkDiscordEvents, EVENT_SYNC_MINUTES * 60],
     [checkMatchmaking, 60],
+    [warmHistory, 60],
   ];
   for (const [check] of checks) check();
   loopSports();

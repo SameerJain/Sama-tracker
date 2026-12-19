@@ -131,3 +131,15 @@ test('commands take turns by server, so one busy server can\'t hold up another',
   assert.equal(order.filter((server) => server === 'busy').length, 20);
   assert.equal(startgg.queueLength(), 0);
 });
+
+test('separate commands share only matching in-flight requests and get independent answers', async () => {
+  let calls = 0;
+  globalThis.fetch = async () => ({ ok: true, json: async () => ({ data: { nested: [++calls] } }) });
+  const ask = (id) => startgg.asCommand(() => query('{ player }', { id }));
+  const [a, b] = await Promise.all([ask(1), ask(1), ask(2)]);
+  assert.equal(calls, 2);
+  a.nested.push(9);
+  assert.deepEqual(b.nested, [1]);
+  await ask(1);
+  assert.equal(calls, 3);
+});

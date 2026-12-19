@@ -204,8 +204,8 @@ export async function getSetHistory(playerId, page, { opponentId, ...filters } =
 }
 
 // every singles meeting, newest first, DQs left out. usually one opponent-filtered page is enough
-export async function getHeadToHead(playerId, opponentId) {
-  const pages = await allPages((page) => getSetHistory(playerId, page, { opponentId }));
+export async function getHeadToHead(playerId, opponentId, since) {
+  const pages = await allPages((page) => getSetHistory(playerId, page, { opponentId, ...dateFilter(since) }));
   const sets = pages.flatMap((page) => page.sets).filter((set) => set.sides.every((side) => side.playerIds.length === 1));
   const played = singles(sets, { playerId }).filter(({ them }) => them.playerIds.includes(opponentId));
   return [...new Map(played.map(({ set }) => [set.id, set])).values()].sort((a, b) => b.completedAt - a.completedAt);
@@ -417,10 +417,15 @@ const EVENT_HISTORY_QUERY = `
 
 // every finished singles event they entered, newest first. an event is ~7 objects, so 120 a page. start.gg lists
 // the newest first too, so recent:true reads one page, plenty for what someone played this week
-export async function getEventHistory(userId, { recent = false } = {}) {
+export async function getEventHistory(userId, { recent = false, since } = {}) {
   const ask = pagesOf(EVENT_HISTORY_QUERY, { id: userId }, (data) => data.user?.events);
   const getPage = (page) => fitPage(ask, page, 120);
-  const pages = recent ? [await getPage(1)] : await allPages(getPage);
+  const pages = recent || since ? [await getPage(1)] : await allPages(getPage);
+  if (since && !recent) {
+    while (pages.length < pages[0].totalPages && !pages.at(-1).nodes.some((event) => event.startAt != null && event.startAt < since)) {
+      pages.push(await getPage(pages.length + 1));
+    }
+  }
 
   const events = [];
   for (const { userEntrant: entrant, state, ...event } of pages.flatMap((page) => page.nodes)) {
@@ -432,8 +437,11 @@ export async function getEventHistory(userId, { recent = false } = {}) {
   return events.sort((a, b) => b.event.startAt - a.event.startAt);
 }
 
+// start.gg can only filter by when a set changed, and an old one can be edited today, so reports check completedAt too
+export const dateFilter = (since) => since ? { updatedAfter: since - 1 } : {};
+
 const STATS_QUERY = `
-  query ($id: ID!, $videogameId: ID, $page: Int!, $perPage: Int!, $standings: Boolean!) {
+  query ($id: ID!, $videogameId: ID, $page: Int!, $perPage: Int!, $standings: Boolean!, $filters: SetFilters) {
     player(id: $id) {
       recentStandings(limit: 15, videogameId: $videogameId) @include(if: $standings) {
         placement
@@ -444,7 +452,7 @@ const STATS_QUERY = `
           event { name slug numEntrants startAt videogame { id } tournament { name slug isOnline } }
         }
       }
-      sets(perPage: $perPage, page: $page, filters: { state: [3], entrantSize: [1] }) {
+      sets(perPage: $perPage, page: $page, filters: $filters) {
         pageInfo { totalPages }
         nodes {
           id
@@ -467,7 +475,7 @@ export async function getStats(playerId, { videogameId, since, venue } = {}) {
     && (!since || (set.completedAt ?? 0) >= since)
     && (!venue || (set.event.tournament?.isOnline ?? null) === (venue === 'online'));
   const getPage = (page) => fitPage(async (page, perPage) => {
-    const { player } = await query(STATS_QUERY, { id: playerId, videogameId, page, perPage, standings: page === 1 });
+    const { player } = await query(STATS_QUERY, { id: playerId, videogameId, page, perPage, standings: page === 1, filters: singlesFilters(since) });
     return { ...connectionPage(player?.sets), standings: player?.recentStandings };
   }, page, 30);
 
@@ -489,10 +497,12 @@ export async function getStats(playerId, { videogameId, since, venue } = {}) {
   return { standings, sets: matching.slice(0, 30) };
 }
 
+const singlesFilters = (since) => ({ state: [3], entrantSize: [1], ...dateFilter(since) });
+
 const CHARACTER_QUERY = `
-  query ($id: ID!, $page: Int!, $perPage: Int!) {
+  query ($id: ID!, $page: Int!, $perPage: Int!, $filters: SetFilters) {
     player(id: $id) {
-      sets(perPage: $perPage, page: $page, filters: { state: [3], entrantSize: [1] }) {
+      sets(perPage: $perPage, page: $page, filters: $filters) {
         pageInfo { totalPages }
         nodes {
           id
@@ -529,30 +539,31 @@ function noteDense(playerId, dense) {
 // for /characters and /scout. every game they reported a character for, newest set first, 40 sets a page.
 // the limit counts what comes back, and a bo5 with characters and stages is ~51 objects. most sets have
 // nothing reported so 40 usually fit. pages that go over split into 20, then 10 if needed
-export async function getCharacterSets(playerId, page, perPage = 40) {
+export async function getCharacterSets(playerId, page, perPage = 40, since) {
   let halved = false;
   const data = await query(CHARACTER_QUERY, () => {
     halved = perPage === 40 && Boolean(denseCharacters.get(playerId));
-    return halved ? { id: playerId, page: page * 2 - 1, perPage: 20 } : { id: playerId, page, perPage };
+    const args = halved ? { page: page * 2 - 1, perPage: 20 } : { page, perPage };
+    return { id: playerId, ...args, filters: singlesFilters(since) };
   }).catch((err) => {
     if (perPage <= 10 || !err.message.includes('complexity')) throw err;
   });
   if (halved) {
-    const first = data ? characterPage(data, playerId) : await splitCharacterPage(playerId, page * 2 - 1, 20);
-    const second = await getCharacterSets(playerId, page * 2, 20);
+    const first = data ? characterPage(data, playerId) : await splitCharacterPage(playerId, page * 2 - 1, 20, since);
+    const second = await getCharacterSets(playerId, page * 2, 20, since);
     noteDense(playerId, first.objects + second.objects > OBJECT_LIMIT);
     return { totalPages: Math.ceil(first.totalPages / 2), sets: [...first.sets, ...second.sets] };
   }
   if (!data) {
     if (perPage === 40) noteDense(playerId, true);
-    return splitCharacterPage(playerId, page, perPage);
+    return splitCharacterPage(playerId, page, perPage, since);
   }
   if (perPage === 40) noteDense(playerId, false);
   return characterPage(data, playerId);
 }
 
-async function splitCharacterPage(playerId, page, perPage) {
-  const halves = await Promise.all([getCharacterSets(playerId, page * 2 - 1, perPage / 2), getCharacterSets(playerId, page * 2, perPage / 2)]);
+async function splitCharacterPage(playerId, page, perPage, since) {
+  const halves = await Promise.all([getCharacterSets(playerId, page * 2 - 1, perPage / 2, since), getCharacterSets(playerId, page * 2, perPage / 2, since)]);
   return {
     totalPages: Math.ceil(halves[0].totalPages / 2),
     sets: halves.flatMap((half) => half.sets),

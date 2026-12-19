@@ -1,3 +1,6 @@
+import { KEEP_MS, readHistory, writeHistory } from './history-store.js';
+import { dateFilter } from '../startgg/sets.js';
+import { state } from '../store.js';
 import * as startgg from '../startgg.js';
 
 const HISTORY_PAGES = 15; // 40 sets a page
@@ -15,8 +18,8 @@ const DOUBLES_PAGES = 1;
 const MELEE_DOUBLES_PAGES = 10;
 const FULL_DOUBLES_PAGES = 20;
 const HISTORY_CACHE_MINUTES = 10;
-// after that only their newest page gets fetched, and everything again this often to pick up edits to old sets
-const HISTORY_REFRESH_HOURS = 6;
+// past this a report waits for start.gg instead of showing what's saved
+const MAX_AGE = 30 * 60_000;
 // pages of each kind of history kept, whoever was looked up longest ago goes first. a lifetime one is
 // ~5MB for someone with 2500 sets, so this is about 25 players' usual history and 5 lifetimes
 const HISTORY_CACHE_PAGES = 25 * HISTORY_PAGES + 5 * LIFETIME_PAGES;
@@ -24,49 +27,90 @@ const CHARACTER_CACHE_PAGES = 25 * CHARACTER_PAGES + 5 * LIFETIME_CHARACTER_PAGE
 // most people have far less doubles than singles, so this is room for about 10 full reports
 const DOUBLES_CACHE_PAGES = 10 * FULL_DOUBLES_PAGES;
 
-// a player's history of one kind, newest first, shared by every command that reads it. each asks for so many
-// pages: a deeper copy already here gets cut down to that, and a shallower one gets the rest added on, so
-// /scout verbose after /scout doesn't fetch the first pages twice. the promise is what's kept, so two lookups
-// at once share a fetch. keep is how many pages to hold, whoever was looked up longest ago goes first
-function historyCache(getPage, keep) {
-  const players = new Map();
+const caches = [];
 
-  // resolves to { sets, ends, totalPages }, ends being how many sets the first 1, 2, 3... pages came to
-  function lookup(playerId, pages) {
+// a lookup's latest answer, saved so it outlives a restart. a recent one goes out right away and gets refreshed
+// behind it. only start.gg's own data, so each report still applies its server's settings and language. a failed
+// lookup isn't kept, and past keep pages whoever was looked up longest ago goes first
+function reportCache(kind, keep, minutes = HISTORY_CACHE_MINUTES) {
+  const entries = new Map();
+  caches.push(entries);
+  return async (id, load, pages = 1) => {
+    const key = kind + ':' + id;
     const now = Date.now();
-    const cached = players.get(playerId);
-    const fresh = !cached || now - cached.fullAt > HISTORY_REFRESH_HOURS * 60 * 60 * 1000;
-    const stale = !fresh && now - cached.at > HISTORY_CACHE_MINUTES * 60 * 1000;
-    let base = fresh ? fetchPages(getPage, playerId, pages) : cached.known;
-    // if start.gg errors it keeps what it had
-    if (stale) base = base.then((history) => topUp(getPage, playerId, history).catch(() => history));
-    const known = base.then((history) => (history.ends.length < Math.min(pages, history.totalPages) ? extend(getPage, playerId, history, pages) : history));
-
-    const entry = {
-      at: fresh || stale ? now : cached.at,
-      fullAt: fresh ? now : cached.fullAt,
-      pages: Math.max(pages, fresh ? 0 : cached.pages),
-      known,
-    };
-    // more pages failing keeps the copy it was adding to, as long as that one came back fine
-    known.catch(() => base.then(() => !fresh, () => false).then((keepCached) => {
-      if (players.get(playerId) !== entry) return;
-      if (keepCached) players.set(playerId, cached);
-      else players.delete(playerId);
-    }));
-    // map order is least recently looked up first
-    players.delete(playerId);
-    players.set(playerId, entry);
-    let total = [...players.values()].reduce((sum, each) => sum + each.pages, 0);
-    for (const [id, each] of players) {
-      if (total <= keep || id === playerId) break;
-      players.delete(id);
+    const entry = entries.get(key) ?? { snapshot: readHistory(key), hits: 0, pages: 0 };
+    entry.hits = now - entry.last < MAX_AGE ? entry.hits + 1 : 1;
+    entry.last = now;
+    entry.pages = Math.max(entry.pages, pages, entry.snapshot?.pages ?? 0);
+    entries.delete(key);
+    entries.set(key, entry);
+    let total = [...entries.values()].reduce((sum, each) => sum + each.pages, 0);
+    for (const [old, each] of entries) {
+      if (total <= keep) break;
+      entries.delete(old);
       total -= each.pages;
     }
-    return known;
-  }
 
-  return (playerId, pages) => lookup(playerId, pages).then(({ sets, ends }) => sets.slice(0, ends[Math.min(pages, ends.length) - 1] ?? 0));
+    function refresh(depth) {
+      const previous = entry.snapshot;
+      const full = !previous || Date.now() - previous.fullAt >= KEEP_MS;
+      entry.pending = load(full ? null : previous, depth).then((value) => {
+        const at = Date.now();
+        entry.snapshot = { value, at, pages: depth, fullAt: full ? at : previous.fullAt };
+        if (entries.get(key) === entry) writeHistory(key, entry.snapshot);
+      }).finally(() => { entry.pending = null; });
+      return entry.pending;
+    }
+
+    entry.ttl = minutes * 60_000;
+    entry.warm = () => startgg.inBackground(() => refresh(entry.snapshot.pages)).catch(() => {});
+    // a short report can use its copy even while a longer one is loading more pages
+    const usable = () => entry.snapshot?.pages >= pages && Date.now() - entry.snapshot.at < MAX_AGE;
+    // before starting one, so a lookup others wait on never waits on their command
+    if (!usable()) await startgg.myTurn();
+    while (!usable()) {
+      try {
+        await (entry.pending ?? refresh(pages));
+      } catch (err) {
+        // if start.gg errors it answers with what it had
+        if (!(entry.snapshot?.pages >= pages) || Date.now() - entry.snapshot.fullAt >= KEEP_MS) throw err;
+        return entry.snapshot.value;
+      }
+    }
+    if (!entry.pending && Date.now() - entry.snapshot.at >= entry.ttl) entry.warm();
+    return entry.snapshot.value;
+  };
+}
+
+// refreshes one popular lookup just before it goes stale. this never counts as another hit
+export function warmHistory() {
+  if (state.emergency?.killed || startgg.queueLength() || startgg.startggDownSince()) return;
+  const now = Date.now();
+  let best;
+  for (const cache of caches) {
+    for (const entry of cache.values()) {
+      if (entry.hits < 2 || entry.pending || !entry.snapshot || now - entry.last >= MAX_AGE) continue;
+      if (now - entry.snapshot.at < entry.ttl - 60_000) continue;
+      if (!best || entry.hits > best.hits) best = entry;
+    }
+  }
+  return best?.warm();
+}
+
+function historyCache(kind, getPage, keep) {
+  const lookup = reportCache(kind, keep);
+  return async (playerId, pages, since) => {
+    const page = (id, number) => getPage(id, number, since);
+    const { sets, ends } = await lookup([playerId, since].join(':'), async (previous, depth) => {
+      if (!previous) return fetchPages(page, playerId, depth);
+      let history = previous.value;
+      if (Date.now() - previous.at >= (HISTORY_CACHE_MINUTES - 1) * 60_000) {
+        history = await topUp(page, playerId, history);
+      }
+      return history.ends.length < Math.min(depth, history.totalPages) ? extend(page, playerId, history, depth) : history;
+    }, pages);
+    return sets.slice(0, ends[Math.min(pages, ends.length) - 1] ?? 0);
+  };
 }
 
 // the first page says how many there are, then the rest get asked for all at once.
@@ -101,17 +145,24 @@ async function extend(getPage, playerId, history, pages) {
 // so everything it had gets fetched again
 async function topUp(getPage, playerId, history) {
   const first = await getPage(playerId, 1);
-  const ids = new Set(history.sets.map((set) => set.id));
-  const added = first.sets.filter((set) => !ids.has(set.id));
-  if (added.length && added.length === first.sets.length) return fetchPages(getPage, playerId, history.ends.length);
-  return { sets: [...added, ...history.sets], ends: history.ends.map((end) => end + added.length), totalPages: first.totalPages };
+  const latest = new Map(first.sets.map((set) => [set.id, set]));
+  const sets = history.sets.map((set) => {
+    const updated = latest.get(set.id);
+    latest.delete(set.id);
+    return updated ?? set;
+  });
+  const added = [...latest.values()];
+  if (added.length && added.length === first.sets.length) {
+    return extend(getPage, playerId, { ...first, ends: [first.sets.length] }, history.ends.length);
+  }
+  return { sets: [...added, ...sets], ends: history.ends.map((end) => end + added.length), totalPages: first.totalPages };
 }
 
-const setHistories = historyCache(startgg.getSetHistory, HISTORY_CACHE_PAGES);
-const characterHistories = historyCache(startgg.getCharacterSets, CHARACTER_CACHE_PAGES);
-const setHistory = (playerId) => setHistories(playerId, HISTORY_PAGES);
-const characterHistory = (playerId) => characterHistories(playerId, CHARACTER_PAGES);
-const lifetimeHistory = (playerId) => setHistories(playerId, LIFETIME_PAGES);
+const setHistories = historyCache('sets', (id, page, since) => startgg.getSetHistory(id, page, dateFilter(since)), HISTORY_CACHE_PAGES);
+const characterHistories = historyCache('characters', (id, page, since) => startgg.getCharacterSets(id, page, 40, since), CHARACTER_CACHE_PAGES);
+const setHistory = (playerId, since) => setHistories(playerId, HISTORY_PAGES, since);
+const characterHistory = (playerId, since) => characterHistories(playerId, CHARACTER_PAGES, since);
+const lifetimeHistory = (playerId, since) => setHistories(playerId, LIFETIME_PAGES, since);
 const lifetimeCharacterHistory = (playerId) => characterHistories(playerId, LIFETIME_CHARACTER_PAGES);
 
 // a lookup's promise kept under its key for a while, so repeat and concurrent lookups share one fetch.
@@ -138,20 +189,20 @@ function keptPromises(minutes, size) {
 
 // event histories are a few pages at most, so they're kept whole for as long as set histories go without a refresh
 const EVENT_CACHE_PLAYERS = 50;
-const eventLookups = keptPromises(HISTORY_CACHE_MINUTES, EVENT_CACHE_PLAYERS);
-const eventHistory = (userId) => eventLookups(userId, () => startgg.getEventHistory(userId));
+const eventLookups = reportCache('events', EVENT_CACHE_PLAYERS);
+const eventHistory = (userId, since) => eventLookups([userId, since].join(':'), () => startgg.getEventHistory(userId, { since }));
 
 // every meeting between two players, newest first. the short and full /h2h and /predict reports
 // all read the same meetings, so one lookup covers the command and its Full report button
 const H2H_CACHE_MINUTES = 10;
 const H2H_CACHE_PAIRS = 200;
-const meetingLookups = keptPromises(H2H_CACHE_MINUTES, H2H_CACHE_PAIRS);
-function h2hHistory(playerId, opponentId) {
+const meetingLookups = reportCache('meetings', H2H_CACHE_PAIRS);
+function h2hHistory(playerId, opponentId, since) {
   // numbers in, so the strict id checks in getHeadToHead can't miss on a string. NaN fails fast at start.gg
   const [a, b] = [Number(playerId), Number(opponentId)];
   // either order is the same meetings
-  const key = [a, b].sort((x, y) => x - y).join(':');
-  return meetingLookups(key, () => startgg.getHeadToHead(a, b));
+  const key = [a, b].sort((x, y) => x - y).concat(since).join(':');
+  return meetingLookups(key, () => startgg.getHeadToHead(a, b, since));
 }
 
 // a player a report button names, by profile slug or #playerId. a crowd pressing the same Head to head button,
@@ -164,13 +215,13 @@ const buttonPlayer = (slug) => buttonPlayers(slug, () => (slug.startsWith('#') ?
 // and a different since or venue is a different lookup
 const STATS_CACHE_MINUTES = 3;
 const STATS_CACHE_ENTRIES = 200;
-const statsLookups = keptPromises(STATS_CACHE_MINUTES, STATS_CACHE_ENTRIES);
+const statsLookups = reportCache('stats', STATS_CACHE_ENTRIES, STATS_CACHE_MINUTES);
 function statsHistory(playerId, { videogameId, since, venue } = {}) {
   const key = [String(playerId), videogameId ?? '', since ?? '', venue ?? ''].join(':');
   return statsLookups(key, () => startgg.getStats(playerId, { videogameId, since, venue }));
 }
 
-const doublesHistories = historyCache(startgg.getDoublesHistory, DOUBLES_CACHE_PAGES);
+const doublesHistories = historyCache('doubles', startgg.getDoublesHistory, DOUBLES_CACHE_PAGES);
 const doublesHistory = (playerId, { verbose = false, melee = false } = {}) => {
   if (verbose) return doublesHistories(playerId, FULL_DOUBLES_PAGES);
   return doublesHistories(playerId, melee ? MELEE_DOUBLES_PAGES : DOUBLES_PAGES);
