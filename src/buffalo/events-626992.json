@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1055397,
+    "name": "Ultimate singles",
+    "slug": "tournament/grant-street-city-showdown-3/event/ultimate-singles",
+    "numEntrants": 17,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1055414,
+    "name": "GranBlue VS Rising",
+    "slug": "tournament/grant-street-city-showdown-3/event/granblue-vs-rising",
+    "numEntrants": 13,
+    "videogame": {
+      "id": 48548,
+      "displayName": "Granblue Fantasy Versus: Rising"
+    }
+  },
+  {
+    "id": 1055393,
+    "name": "Street Fighter 6",
+    "slug": "tournament/grant-street-city-showdown-3/event/street-fighter-6",
+    "numEntrants": 19,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  },
+  {
+    "id": 1055415,
+    "name": "Tekken 8",
+    "slug": "tournament/grant-street-city-showdown-3/event/tekken-8",
+    "numEntrants": 36,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  {
+    "id": 1055417,
+    "name": "UNI2",
+    "slug": "tournament/grant-street-city-showdown-3/event/uni2",
+    "numEntrants": 13,
+    "videogame": {
+      "id": 50203,
+      "displayName": "Under Night In-Birth II Sys:Celes"
+    }
+  }
+]

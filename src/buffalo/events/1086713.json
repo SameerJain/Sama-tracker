@@ -1,0 +1,575 @@
+{
+  "tournament": {
+    "id": 642667,
+    "name": "BFGC Weeklies 3/2/24",
+    "slug": "tournament/bfgc-weeklies-3-2-24",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 34,
+    "startAt": 1709406000,
+    "endAt": 1709434800,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1086713,
+    "name": "Street Fighter 6",
+    "slug": "tournament/bfgc-weeklies-3-2-24/event/street-fighter-6",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Station",
+      "players": [
+        {
+          "id": 154526,
+          "tag": "Station",
+          "slug": "user/58482d8f"
+        }
+      ]
+    },
+    {
+      "name": "TTT | NeoRussell",
+      "players": [
+        {
+          "id": 157384,
+          "tag": "Zatarra",
+          "slug": "user/9b943b23"
+        }
+      ]
+    },
+    {
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "name": "UnbuffBane",
+      "players": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane",
+          "slug": "user/aa8893c1"
+        }
+      ]
+    },
+    {
+      "name": "QuebitheGod",
+      "players": [
+        {
+          "id": 1790933,
+          "tag": "QuebitheGod",
+          "slug": "user/25112f2b"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Rebrand",
+      "players": [
+        {
+          "id": 3850380,
+          "tag": "Rebrand",
+          "slug": "user/3f73b5f3"
+        }
+      ]
+    },
+    {
+      "name": "Old_g_r_e_g",
+      "players": [
+        {
+          "id": 869665,
+          "tag": "Old_g_r_e_g",
+          "slug": "user/dd011b22"
+        }
+      ]
+    },
+    {
+      "name": "Zima",
+      "players": [
+        {
+          "id": 4975283,
+          "tag": "Zima",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Nich",
+      "players": [
+        {
+          "id": 3518844,
+          "tag": "nich",
+          "slug": "user/cb36ed68"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Bourgeois Tag",
+      "players": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag",
+          "slug": null
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Station",
+      "players": [
+        {
+          "id": 154526,
+          "tag": "Station",
+          "slug": "user/58482d8f"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "TTT | NeoRussell",
+      "players": [
+        {
+          "id": 157384,
+          "tag": "Zatarra",
+          "slug": "user/9b943b23"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Nich",
+      "players": [
+        {
+          "id": 3518844,
+          "tag": "nich",
+          "slug": "user/cb36ed68"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "UnbuffBane",
+      "players": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane",
+          "slug": "user/aa8893c1"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Zima",
+      "players": [
+        {
+          "id": 4975283,
+          "tag": "Zima",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "BFGC | Bourgeois Tag",
+      "players": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "QuebitheGod",
+      "players": [
+        {
+          "id": 1790933,
+          "tag": "QuebitheGod",
+          "slug": "user/25112f2b"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Old_g_r_e_g",
+      "players": [
+        {
+          "id": 869665,
+          "tag": "Old_g_r_e_g",
+          "slug": "user/dd011b22"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | Rebrand",
+      "players": [
+        {
+          "id": 3850380,
+          "tag": "Rebrand",
+          "slug": "user/3f73b5f3"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "71571420",
+      "wPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 157384,
+          "tag": "Zatarra"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71571451",
+      "wPlayers": [
+        {
+          "id": 157384,
+          "tag": "Zatarra"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3518844,
+          "tag": "nich"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71571419",
+      "wPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 157384,
+          "tag": "Zatarra"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "71571450",
+      "wPlayers": [
+        {
+          "id": 3518844,
+          "tag": "nich"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71571449",
+      "wPlayers": [
+        {
+          "id": 3518844,
+          "tag": "nich"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71571448",
+      "wPlayers": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4975283,
+          "tag": "Zima"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71571447",
+      "wPlayers": [
+        {
+          "id": 3518844,
+          "tag": "nich"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1790933,
+          "tag": "QuebitheGod"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71571418",
+      "wPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "71571446",
+      "wPlayers": [
+        {
+          "id": 4975283,
+          "tag": "Zima"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71571417",
+      "wPlayers": [
+        {
+          "id": 157384,
+          "tag": "Zatarra"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71571444",
+      "wPlayers": [
+        {
+          "id": 1790933,
+          "tag": "QuebitheGod"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 869665,
+          "tag": "Old_g_r_e_g"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71571442",
+      "wPlayers": [
+        {
+          "id": 4975283,
+          "tag": "Zima"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3850380,
+          "tag": "Rebrand"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71571416",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3850380,
+          "tag": "Rebrand"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71571414",
+      "wPlayers": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1790933,
+          "tag": "QuebitheGod"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71571413",
+      "wPlayers": [
+        {
+          "id": 157384,
+          "tag": "Zatarra"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3518844,
+          "tag": "nich"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71571415",
+      "wPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71571406",
+      "wPlayers": [
+        {
+          "id": 3518844,
+          "tag": "nich"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4975283,
+          "tag": "Zima"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71571410",
+      "wPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 869665,
+          "tag": "Old_g_r_e_g"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797692662545,
+  "source": "start.gg"
+}

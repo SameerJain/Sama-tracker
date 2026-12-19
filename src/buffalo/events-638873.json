@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1079242,
+    "name": "Under Night In-Birth II",
+    "slug": "tournament/buffalo-fgc-weeklies-02-17-24/event/under-night-in-birth-ii",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 50203,
+      "displayName": "Under Night In-Birth II Sys:Celes"
+    }
+  },
+  {
+    "id": 1079243,
+    "name": "Tekken 8",
+    "slug": "tournament/buffalo-fgc-weeklies-02-17-24/event/tekken-8",
+    "numEntrants": 20,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  {
+    "id": 1079245,
+    "name": "Street Fighter 6",
+    "slug": "tournament/buffalo-fgc-weeklies-02-17-24/event/street-fighter-6",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  }
+]

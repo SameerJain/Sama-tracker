@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1086714,
+    "name": "Tekken Ball",
+    "slug": "tournament/bfgc-weeklies-3-2-24/event/tekken-ball",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  {
+    "id": 1086712,
+    "name": "Tekken 8",
+    "slug": "tournament/bfgc-weeklies-3-2-24/event/tekken-8",
+    "numEntrants": 24,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  {
+    "id": 1086713,
+    "name": "Street Fighter 6",
+    "slug": "tournament/bfgc-weeklies-3-2-24/event/street-fighter-6",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  }
+]

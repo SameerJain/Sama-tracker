@@ -3,10 +3,20 @@
     "id": 633784,
     "name": "Monday Night Smashball @ Heart of The Game 47",
     "slug": "tournament/monday-night-smashball-heart-of-the-game-47",
-    "startAt": 1707174000,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 30,
+    "startAt": 1707174000,
+    "endAt": 1707188400,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 103566
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1069121,
@@ -24,7 +34,8 @@
       "players": [
         {
           "id": 3871978,
-          "tag": "HydrogenBaby"
+          "tag": "HydrogenBaby",
+          "slug": null
         }
       ]
     },
@@ -87,7 +98,8 @@
       "players": [
         {
           "id": 3871978,
-          "tag": "HydrogenBaby"
+          "tag": "HydrogenBaby",
+          "slug": null
         }
       ]
     },
@@ -308,6 +320,7 @@
     }
   ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/monday-night-smashball"
+  "complete": true,
+  "fetchedAt": 1797692662545,
+  "source": "start.gg"
 }

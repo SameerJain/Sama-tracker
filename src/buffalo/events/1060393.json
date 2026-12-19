@@ -1,0 +1,679 @@
+{
+  "tournament": {
+    "id": 629476,
+    "name": "Pummel @ Pallet Town #2",
+    "slug": "tournament/pummel-pallet-town-2",
+    "city": "Depew",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "6041 Transit Rd, Depew, NY 14043, USA",
+    "numAttendees": 21,
+    "startAt": 1707066000,
+    "endAt": 1707094800,
+    "isOnline": false,
+    "lat": 42.919735,
+    "lng": -78.6963696,
+    "owner": {
+      "id": 17322
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1060393,
+    "name": "Melee Doubles",
+    "slug": "tournament/pummel-pallet-town-2/event/melee-doubles",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Adamant / GarboZarbo",
+      "players": [
+        {
+          "id": 3443934,
+          "tag": "Adamant",
+          "slug": "user/ad831291"
+        },
+        {
+          "id": 3861523,
+          "tag": "GarboZarbo",
+          "slug": "user/66bad21b"
+        }
+      ]
+    },
+    {
+      "name": "BING / Logarithm",
+      "players": [
+        {
+          "id": 47727,
+          "tag": "BING",
+          "slug": "user/c875a8c3"
+        },
+        {
+          "id": 3208968,
+          "tag": "Logarithm",
+          "slug": "user/ce80402a"
+        }
+      ]
+    },
+    {
+      "name": "SwebBy / Legion",
+      "players": [
+        {
+          "id": 3114476,
+          "tag": "SwebBy",
+          "slug": "user/302eca00"
+        },
+        {
+          "id": 4023795,
+          "tag": "Legion",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Soulja / Plum",
+      "players": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS",
+          "slug": "user/99fd1616"
+        },
+        {
+          "id": 2308594,
+          "tag": "Plum",
+          "slug": "user/6512a980"
+        }
+      ]
+    },
+    {
+      "name": "merrill / Matt",
+      "players": [
+        {
+          "id": 3273892,
+          "tag": "Matt",
+          "slug": "user/9f4eb557"
+        },
+        {
+          "id": 3615634,
+          "tag": "merrill",
+          "slug": "user/fe64a9dc"
+        }
+      ]
+    },
+    {
+      "name": "Silo / Ryan \"ArStar\" Allen",
+      "players": [
+        {
+          "id": 11407,
+          "tag": "Silo",
+          "slug": "user/6518ad62"
+        },
+        {
+          "id": 1760355,
+          "tag": "ArStar",
+          "slug": "user/a9b476c4"
+        }
+      ]
+    },
+    {
+      "name": "AyeVee / MOOSE",
+      "players": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie",
+          "slug": "user/e3e3095f"
+        },
+        {
+          "id": 63992,
+          "tag": "MOOSE",
+          "slug": "user/fda325a3"
+        }
+      ]
+    },
+    {
+      "name": "magnumgunn3r / Skitter",
+      "players": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r",
+          "slug": "user/09da061a"
+        },
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "SwebBy / Legion",
+      "players": [
+        {
+          "id": 3114476,
+          "tag": "SwebBy",
+          "slug": "user/302eca00"
+        },
+        {
+          "id": 4023795,
+          "tag": "Legion",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "AyeVee / MOOSE",
+      "players": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie",
+          "slug": "user/e3e3095f"
+        },
+        {
+          "id": 63992,
+          "tag": "MOOSE",
+          "slug": "user/fda325a3"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "BING / Logarithm",
+      "players": [
+        {
+          "id": 47727,
+          "tag": "BING",
+          "slug": "user/c875a8c3"
+        },
+        {
+          "id": 3208968,
+          "tag": "Logarithm",
+          "slug": "user/ce80402a"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Silo / Ryan \"ArStar\" Allen",
+      "players": [
+        {
+          "id": 11407,
+          "tag": "Silo",
+          "slug": "user/6518ad62"
+        },
+        {
+          "id": 1760355,
+          "tag": "ArStar",
+          "slug": "user/a9b476c4"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "magnumgunn3r / Skitter",
+      "players": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r",
+          "slug": "user/09da061a"
+        },
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Soulja / Plum",
+      "players": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS",
+          "slug": "user/99fd1616"
+        },
+        {
+          "id": 2308594,
+          "tag": "Plum",
+          "slug": "user/6512a980"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Adamant / GarboZarbo",
+      "players": [
+        {
+          "id": 3443934,
+          "tag": "Adamant",
+          "slug": "user/ad831291"
+        },
+        {
+          "id": 3861523,
+          "tag": "GarboZarbo",
+          "slug": "user/66bad21b"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "merrill / Matt",
+      "players": [
+        {
+          "id": 3273892,
+          "tag": "Matt",
+          "slug": "user/9f4eb557"
+        },
+        {
+          "id": 3615634,
+          "tag": "merrill",
+          "slug": "user/fe64a9dc"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "70389650",
+      "wPlayers": [
+        {
+          "id": 3114476,
+          "tag": "SwebBy"
+        },
+        {
+          "id": 4023795,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        },
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "70389649",
+      "wPlayers": [
+        {
+          "id": 3114476,
+          "tag": "SwebBy"
+        },
+        {
+          "id": 4023795,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        },
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "70389664",
+      "wPlayers": [
+        {
+          "id": 3114476,
+          "tag": "SwebBy"
+        },
+        {
+          "id": 4023795,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 47727,
+          "tag": "BING"
+        },
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "70389663",
+      "wPlayers": [
+        {
+          "id": 47727,
+          "tag": "BING"
+        },
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 11407,
+          "tag": "Silo"
+        },
+        {
+          "id": 1760355,
+          "tag": "ArStar"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "70389648",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        },
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3114476,
+          "tag": "SwebBy"
+        },
+        {
+          "id": 4023795,
+          "tag": "Legion"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "70389661",
+      "wPlayers": [
+        {
+          "id": 11407,
+          "tag": "Silo"
+        },
+        {
+          "id": 1760355,
+          "tag": "ArStar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        },
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "70389662",
+      "wPlayers": [
+        {
+          "id": 47727,
+          "tag": "BING"
+        },
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        },
+        {
+          "id": 2308594,
+          "tag": "Plum"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "70389660",
+      "wPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        },
+        {
+          "id": 2308594,
+          "tag": "Plum"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3273892,
+          "tag": "Matt"
+        },
+        {
+          "id": 3615634,
+          "tag": "merrill"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "70389647",
+      "wPlayers": [
+        {
+          "id": 3114476,
+          "tag": "SwebBy"
+        },
+        {
+          "id": 4023795,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        },
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "70389646",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        },
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 47727,
+          "tag": "BING"
+        },
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "70389659",
+      "wPlayers": [
+        {
+          "id": 11407,
+          "tag": "Silo"
+        },
+        {
+          "id": 1760355,
+          "tag": "ArStar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3443934,
+          "tag": "Adamant"
+        },
+        {
+          "id": 3861523,
+          "tag": "GarboZarbo"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "70389645",
+      "wPlayers": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        },
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        },
+        {
+          "id": 2308594,
+          "tag": "Plum"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "70389643",
+      "wPlayers": [
+        {
+          "id": 47727,
+          "tag": "BING"
+        },
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 11407,
+          "tag": "Silo"
+        },
+        {
+          "id": 1760355,
+          "tag": "ArStar"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "70389642",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        },
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3443934,
+          "tag": "Adamant"
+        },
+        {
+          "id": 3861523,
+          "tag": "GarboZarbo"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "70389644",
+      "wPlayers": [
+        {
+          "id": 3114476,
+          "tag": "SwebBy"
+        },
+        {
+          "id": 4023795,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3273892,
+          "tag": "Matt"
+        },
+        {
+          "id": 3615634,
+          "tag": "merrill"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797692662545,
+  "source": "start.gg"
+}

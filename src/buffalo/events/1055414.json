@@ -1,0 +1,746 @@
+{
+  "tournament": {
+    "id": 626992,
+    "name": "Grant Street City Showdown 3",
+    "slug": "tournament/grant-street-city-showdown-3",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "271 Grant St, Buffalo, NY 14213, USA",
+    "numAttendees": 71,
+    "startAt": 1708794000,
+    "endAt": 1708830000,
+    "isOnline": false,
+    "lat": 42.9213612,
+    "lng": -78.8899663,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1055414,
+    "name": "GranBlue VS Rising",
+    "slug": "tournament/grant-street-city-showdown-3/event/granblue-vs-rising",
+    "numEntrants": 13,
+    "videogame": {
+      "id": 48548,
+      "displayName": "Granblue Fantasy Versus: Rising"
+    }
+  },
+  "entrants": [
+    {
+      "name": "McCent",
+      "players": [
+        {
+          "id": 157391,
+          "tag": "McCent",
+          "slug": "user/b401e2d5"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | ChaCha",
+      "players": [
+        {
+          "id": 152664,
+          "tag": "ChaCha",
+          "slug": "user/ae7dbbec"
+        }
+      ]
+    },
+    {
+      "name": "Zima",
+      "players": [
+        {
+          "id": 3011352,
+          "tag": "Zima",
+          "slug": "user/8a7dc355"
+        }
+      ]
+    },
+    {
+      "name": "thewildvegetable",
+      "players": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable",
+          "slug": "user/bbb722c6"
+        }
+      ]
+    },
+    {
+      "name": "BourgeoisieTag",
+      "players": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "SomeGuyNamedMay",
+      "players": [
+        {
+          "id": 3851185,
+          "tag": "SomeGuyNamedMay",
+          "slug": "user/2fe5e182"
+        }
+      ]
+    },
+    {
+      "name": "Cheezy T",
+      "players": [
+        {
+          "id": 436174,
+          "tag": "Cheezy T",
+          "slug": "user/7a9efdc4"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Scromblo",
+      "players": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo",
+          "slug": "user/7a8528e7"
+        }
+      ]
+    },
+    {
+      "name": "PG | Blackstar",
+      "players": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar",
+          "slug": "user/843b9a62"
+        }
+      ]
+    },
+    {
+      "name": "McMoney",
+      "players": [
+        {
+          "id": 155175,
+          "tag": "McMoney",
+          "slug": "user/ecccc1e7"
+        }
+      ]
+    },
+    {
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | ATKofOpportunity",
+      "players": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity",
+          "slug": "user/17d4400c"
+        }
+      ]
+    },
+    {
+      "name": "Quazimojoe",
+      "players": [
+        {
+          "id": 545129,
+          "tag": "Quazimojoe",
+          "slug": "user/9202bd98"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "McCent",
+      "players": [
+        {
+          "id": 157391,
+          "tag": "McCent",
+          "slug": "user/b401e2d5"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Cheezy T",
+      "players": [
+        {
+          "id": 436174,
+          "tag": "Cheezy T",
+          "slug": "user/7a9efdc4"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "PG | Blackstar",
+      "players": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar",
+          "slug": "user/843b9a62"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "BFGC | Scromblo",
+      "players": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo",
+          "slug": "user/7a8528e7"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "SomeGuyNamedMay",
+      "players": [
+        {
+          "id": 3851185,
+          "tag": "SomeGuyNamedMay",
+          "slug": "user/2fe5e182"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "McMoney",
+      "players": [
+        {
+          "id": 155175,
+          "tag": "McMoney",
+          "slug": "user/ecccc1e7"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "BFGC | ATKofOpportunity",
+      "players": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity",
+          "slug": "user/17d4400c"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Quazimojoe",
+      "players": [
+        {
+          "id": 545129,
+          "tag": "Quazimojoe",
+          "slug": "user/9202bd98"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BourgeoisieTag",
+      "players": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "thewildvegetable",
+      "players": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable",
+          "slug": "user/bbb722c6"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Zima",
+      "players": [
+        {
+          "id": 3011352,
+          "tag": "Zima",
+          "slug": "user/8a7dc355"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "BFGC | ChaCha",
+      "players": [
+        {
+          "id": 152664,
+          "tag": "ChaCha",
+          "slug": "user/ae7dbbec"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "71230829",
+      "wPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 436174,
+          "tag": "Cheezy T"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71230844",
+      "wPlayers": [
+        {
+          "id": 436174,
+          "tag": "Cheezy T"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71230828",
+      "wPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71230843",
+      "wPlayers": [
+        {
+          "id": 436174,
+          "tag": "Cheezy T"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71230842",
+      "wPlayers": [
+        {
+          "id": 436174,
+          "tag": "Cheezy T"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71230841",
+      "wPlayers": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3851185,
+          "tag": "SomeGuyNamedMay"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71230827",
+      "wPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71230840",
+      "wPlayers": [
+        {
+          "id": 436174,
+          "tag": "Cheezy T"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 545129,
+          "tag": "Quazimojoe"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71230826",
+      "wPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71230839",
+      "wPlayers": [
+        {
+          "id": 3851185,
+          "tag": "SomeGuyNamedMay"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71220650",
+      "wPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71220651",
+      "wPlayers": [
+        {
+          "id": 3851185,
+          "tag": "SomeGuyNamedMay"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3011352,
+          "tag": "Zima"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71220620",
+      "wPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71220619",
+      "wPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3851185,
+          "tag": "SomeGuyNamedMay"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71220648",
+      "wPlayers": [
+        {
+          "id": 436174,
+          "tag": "Cheezy T"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71220622",
+      "wPlayers": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 436174,
+          "tag": "Cheezy T"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71220649",
+      "wPlayers": [
+        {
+          "id": 545129,
+          "tag": "Quazimojoe"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "71220621",
+      "wPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "71220645",
+      "wPlayers": [
+        {
+          "id": 545129,
+          "tag": "Quazimojoe"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "71220616",
+      "wPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71220613",
+      "wPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 545129,
+          "tag": "Quazimojoe"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71220618",
+      "wPlayers": [
+        {
+          "id": 436174,
+          "tag": "Cheezy T"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3011352,
+          "tag": "Zima"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71220612",
+      "wPlayers": [
+        {
+          "id": 3851185,
+          "tag": "SomeGuyNamedMay"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3393837,
+          "tag": "BourgeoisieTag"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71220614",
+      "wPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797692662545,
+  "source": "start.gg"
+}

@@ -1,0 +1,632 @@
+{
+  "tournament": {
+    "id": 642667,
+    "name": "BFGC Weeklies 3/2/24",
+    "slug": "tournament/bfgc-weeklies-3-2-24",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 34,
+    "startAt": 1709406000,
+    "endAt": 1709434800,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1086714,
+    "name": "Tekken Ball",
+    "slug": "tournament/bfgc-weeklies-3-2-24/event/tekken-ball",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  },
+  "entrants": [
+    {
+      "name": "BFGC | Themail",
+      "players": [
+        {
+          "id": 2066733,
+          "tag": "Themail",
+          "slug": "user/45848e30"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | ChaCha",
+      "players": [
+        {
+          "id": 152664,
+          "tag": "ChaCha",
+          "slug": "user/ae7dbbec"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Bourgeois Tag",
+      "players": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "thewildvegetable",
+      "players": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable",
+          "slug": "user/bbb722c6"
+        }
+      ]
+    },
+    {
+      "name": "Old_g_r_e_g",
+      "players": [
+        {
+          "id": 869665,
+          "tag": "Old_g_r_e_g",
+          "slug": "user/dd011b22"
+        }
+      ]
+    },
+    {
+      "name": "Zeronuff",
+      "players": [
+        {
+          "id": 2788820,
+          "tag": "Zeronuff",
+          "slug": "user/cb96ad07"
+        }
+      ]
+    },
+    {
+      "name": "BFGC ShadowYomi",
+      "players": [
+        {
+          "id": 1367341,
+          "tag": "BFGC ShadowYomi",
+          "slug": "user/3e616283"
+        }
+      ]
+    },
+    {
+      "name": "Blams",
+      "players": [
+        {
+          "id": 1374667,
+          "tag": "Blams",
+          "slug": "user/39e190c6"
+        }
+      ]
+    },
+    {
+      "name": "Bfgc | SomeGuyNamedMay",
+      "players": [
+        {
+          "id": 3851185,
+          "tag": "SomeGuyNamedMay",
+          "slug": "user/2fe5e182"
+        }
+      ]
+    },
+    {
+      "name": "Demi",
+      "players": [
+        {
+          "id": 1251159,
+          "tag": "Demi",
+          "slug": "user/b149695c"
+        }
+      ]
+    },
+    {
+      "name": "TTT | NeoRussell",
+      "players": [
+        {
+          "id": 157384,
+          "tag": "Zatarra",
+          "slug": "user/9b943b23"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "BFGC | ChaCha",
+      "players": [
+        {
+          "id": 152664,
+          "tag": "ChaCha",
+          "slug": "user/ae7dbbec"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "TTT | NeoRussell",
+      "players": [
+        {
+          "id": 157384,
+          "tag": "Zatarra",
+          "slug": "user/9b943b23"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Zeronuff",
+      "players": [
+        {
+          "id": 2788820,
+          "tag": "Zeronuff",
+          "slug": "user/cb96ad07"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Bfgc | SomeGuyNamedMay",
+      "players": [
+        {
+          "id": 3851185,
+          "tag": "SomeGuyNamedMay",
+          "slug": "user/2fe5e182"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "thewildvegetable",
+      "players": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable",
+          "slug": "user/bbb722c6"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "BFGC | Themail",
+      "players": [
+        {
+          "id": 2066733,
+          "tag": "Themail",
+          "slug": "user/45848e30"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "BFGC ShadowYomi",
+      "players": [
+        {
+          "id": 1367341,
+          "tag": "BFGC ShadowYomi",
+          "slug": "user/3e616283"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Blams",
+      "players": [
+        {
+          "id": 1374667,
+          "tag": "Blams",
+          "slug": "user/39e190c6"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Old_g_r_e_g",
+      "players": [
+        {
+          "id": 869665,
+          "tag": "Old_g_r_e_g",
+          "slug": "user/dd011b22"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Demi",
+      "players": [
+        {
+          "id": 1251159,
+          "tag": "Demi",
+          "slug": "user/b149695c"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | Bourgeois Tag",
+      "players": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag",
+          "slug": null
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "71559707",
+      "wPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 157384,
+          "tag": "Zatarra"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "71559738",
+      "wPlayers": [
+        {
+          "id": 157384,
+          "tag": "Zatarra"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2788820,
+          "tag": "Zeronuff"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "71559737",
+      "wPlayers": [
+        {
+          "id": 2788820,
+          "tag": "Zeronuff"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3851185,
+          "tag": "SomeGuyNamedMay"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71559736",
+      "wPlayers": [
+        {
+          "id": 3851185,
+          "tag": "SomeGuyNamedMay"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2066733,
+          "tag": "Themail"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71559706",
+      "wPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 157384,
+          "tag": "Zatarra"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71559734",
+      "wPlayers": [
+        {
+          "id": 3851185,
+          "tag": "SomeGuyNamedMay"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1367341,
+          "tag": "BFGC ShadowYomi"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71559735",
+      "wPlayers": [
+        {
+          "id": 2788820,
+          "tag": "Zeronuff"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71559731",
+      "wPlayers": [
+        {
+          "id": 3851185,
+          "tag": "SomeGuyNamedMay"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71559733",
+      "wPlayers": [
+        {
+          "id": 2788820,
+          "tag": "Zeronuff"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71559732",
+      "wPlayers": [
+        {
+          "id": 1367341,
+          "tag": "BFGC ShadowYomi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 869665,
+          "tag": "Old_g_r_e_g"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "71559705",
+      "wPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2066733,
+          "tag": "Themail"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71559704",
+      "wPlayers": [
+        {
+          "id": 157384,
+          "tag": "Zatarra"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71559700",
+      "wPlayers": [
+        {
+          "id": 157384,
+          "tag": "Zatarra"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1367341,
+          "tag": "BFGC ShadowYomi"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71559729",
+      "wPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1251159,
+          "tag": "Demi"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "71559693",
+      "wPlayers": [
+        {
+          "id": 1367341,
+          "tag": "BFGC ShadowYomi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71559703",
+      "wPlayers": [
+        {
+          "id": 2066733,
+          "tag": "Themail"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1251159,
+          "tag": "Demi"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "71559702",
+      "wPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2788820,
+          "tag": "Zeronuff"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71559699",
+      "wPlayers": [
+        {
+          "id": 1251159,
+          "tag": "Demi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 869665,
+          "tag": "Old_g_r_e_g"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "71559697",
+      "wPlayers": [
+        {
+          "id": 2788820,
+          "tag": "Zeronuff"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3851185,
+          "tag": "SomeGuyNamedMay"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71559701",
+      "wPlayers": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797692662545,
+  "source": "start.gg"
+}

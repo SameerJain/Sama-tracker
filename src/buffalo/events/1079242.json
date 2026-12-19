@@ -1,0 +1,575 @@
+{
+  "tournament": {
+    "id": 638873,
+    "name": "Buffalo FGC Weeklies 02/17/24",
+    "slug": "tournament/buffalo-fgc-weeklies-02-17-24",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 31,
+    "startAt": 1708196400,
+    "endAt": 1708225200,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1079242,
+    "name": "Under Night In-Birth II",
+    "slug": "tournament/buffalo-fgc-weeklies-02-17-24/event/under-night-in-birth-ii",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 50203,
+      "displayName": "Under Night In-Birth II Sys:Celes"
+    }
+  },
+  "entrants": [
+    {
+      "name": "BFGC | Scromblo",
+      "players": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo",
+          "slug": "user/7a8528e7"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | ZomB",
+      "players": [
+        {
+          "id": 182366,
+          "tag": "ZomB",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "GaryButternubs",
+      "players": [
+        {
+          "id": 1969295,
+          "tag": "GaryButternubs",
+          "slug": "user/d8e66c10"
+        }
+      ]
+    },
+    {
+      "name": "McCent",
+      "players": [
+        {
+          "id": 157391,
+          "tag": "McCent",
+          "slug": "user/b401e2d5"
+        }
+      ]
+    },
+    {
+      "name": "Blams",
+      "players": [
+        {
+          "id": 1374667,
+          "tag": "Blams",
+          "slug": "user/39e190c6"
+        }
+      ]
+    },
+    {
+      "name": "Greyheart",
+      "players": [
+        {
+          "id": 1283365,
+          "tag": "Greyheart",
+          "slug": "user/91041a2a"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Themail",
+      "players": [
+        {
+          "id": 2066733,
+          "tag": "Themail",
+          "slug": "user/45848e30"
+        }
+      ]
+    },
+    {
+      "name": "ChunkeMunke",
+      "players": [
+        {
+          "id": 2419344,
+          "tag": "ChunkEMunkE",
+          "slug": "user/eecbd61a"
+        }
+      ]
+    },
+    {
+      "name": "Chungus Gaming | Virginity Theft",
+      "players": [
+        {
+          "id": 853202,
+          "tag": "Virginity Theft",
+          "slug": "user/b2372ba8"
+        }
+      ]
+    },
+    {
+      "name": "585Z | JoeIdaho",
+      "players": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho",
+          "slug": "user/92cb25b1"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "GaryButternubs",
+      "players": [
+        {
+          "id": 1969295,
+          "tag": "GaryButternubs",
+          "slug": "user/d8e66c10"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "BFGC | ZomB",
+      "players": [
+        {
+          "id": 182366,
+          "tag": "ZomB",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "ChunkeMunke",
+      "players": [
+        {
+          "id": 2419344,
+          "tag": "ChunkEMunkE",
+          "slug": "user/eecbd61a"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Greyheart",
+      "players": [
+        {
+          "id": 1283365,
+          "tag": "Greyheart",
+          "slug": "user/91041a2a"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "BFGC | Scromblo",
+      "players": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo",
+          "slug": "user/7a8528e7"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Blams",
+      "players": [
+        {
+          "id": 1374667,
+          "tag": "Blams",
+          "slug": "user/39e190c6"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "585Z | JoeIdaho",
+      "players": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho",
+          "slug": "user/92cb25b1"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "McCent",
+      "players": [
+        {
+          "id": 157391,
+          "tag": "McCent",
+          "slug": "user/b401e2d5"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Chungus Gaming | Virginity Theft",
+      "players": [
+        {
+          "id": 853202,
+          "tag": "Virginity Theft",
+          "slug": "user/b2372ba8"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | Themail",
+      "players": [
+        {
+          "id": 2066733,
+          "tag": "Themail",
+          "slug": "user/45848e30"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "70946848",
+      "wPlayers": [
+        {
+          "id": 1969295,
+          "tag": "GaryButternubs"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 182366,
+          "tag": "ZomB"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "70946879",
+      "wPlayers": [
+        {
+          "id": 182366,
+          "tag": "ZomB"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2419344,
+          "tag": "ChunkEMunkE"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "70946847",
+      "wPlayers": [
+        {
+          "id": 1969295,
+          "tag": "GaryButternubs"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 182366,
+          "tag": "ZomB"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "70946878",
+      "wPlayers": [
+        {
+          "id": 2419344,
+          "tag": "ChunkEMunkE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1283365,
+          "tag": "Greyheart"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "70946877",
+      "wPlayers": [
+        {
+          "id": 2419344,
+          "tag": "ChunkEMunkE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "70946876",
+      "wPlayers": [
+        {
+          "id": 1283365,
+          "tag": "Greyheart"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "70946846",
+      "wPlayers": [
+        {
+          "id": 1969295,
+          "tag": "GaryButternubs"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "70946845",
+      "wPlayers": [
+        {
+          "id": 182366,
+          "tag": "ZomB"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1283365,
+          "tag": "Greyheart"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "70946875",
+      "wPlayers": [
+        {
+          "id": 2419344,
+          "tag": "ChunkEMunkE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "70946874",
+      "wPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "70946841",
+      "wPlayers": [
+        {
+          "id": 182366,
+          "tag": "ZomB"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2419344,
+          "tag": "ChunkEMunkE"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "70946870",
+      "wPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 853202,
+          "tag": "Virginity Theft"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "70946843",
+      "wPlayers": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "70946872",
+      "wPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2066733,
+          "tag": "Themail"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "70946842",
+      "wPlayers": [
+        {
+          "id": 1283365,
+          "tag": "Greyheart"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "70946834",
+      "wPlayers": [
+        {
+          "id": 2419344,
+          "tag": "ChunkEMunkE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 853202,
+          "tag": "Virginity Theft"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "70946844",
+      "wPlayers": [
+        {
+          "id": 1969295,
+          "tag": "GaryButternubs"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "70946838",
+      "wPlayers": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2066733,
+          "tag": "Themail"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797692662545,
+  "source": "start.gg"
+}

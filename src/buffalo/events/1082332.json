@@ -3,8 +3,20 @@
     "id": 640430,
     "name": "UB Playing Melee #17",
     "slug": "tournament/ub-playing-melee-17",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "45 Lee Rd, Buffalo, NY 14228, USA",
+    "numAttendees": 10,
     "startAt": 1708560000,
-    "isOnline": false
+    "endAt": 1708577940,
+    "isOnline": false,
+    "lat": 43.0004893,
+    "lng": -78.78497829999999,
+    "owner": {
+      "id": 1957244
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1082332,
@@ -204,6 +216,28 @@
           "id": 2621867,
           "tag": "Broot",
           "slug": "user/9d13a542"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "bufu",
+      "players": [
+        {
+          "id": 1278911,
+          "tag": "bufu",
+          "slug": "user/c5eb14bf"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "DJOheb",
+      "players": [
+        {
+          "id": 2266420,
+          "tag": "DJOheb",
+          "slug": "user/065fc9da"
         }
       ]
     }
@@ -1163,6 +1197,7 @@
       "setId": "71097790"
     }
   ],
-  "complete": false,
-  "source": "research_notes/ub-smash-royale"
+  "complete": true,
+  "fetchedAt": 1797692662545,
+  "source": "start.gg"
 }

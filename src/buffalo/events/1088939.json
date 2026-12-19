@@ -1,0 +1,1016 @@
+{
+  "tournament": {
+    "id": 643842,
+    "name": "VillaCon 2024",
+    "slug": "tournament/villacon-2024",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "240 Pine Ridge Rd, Buffalo, NY 14225, USA",
+    "numAttendees": 25,
+    "startAt": 1709402400,
+    "endAt": 1709416800,
+    "isOnline": false,
+    "lat": 42.9126017,
+    "lng": -78.79734880000001,
+    "owner": {
+      "id": 1664670
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1088939,
+    "name": "Ultimate Singles",
+    "slug": "tournament/villacon-2024/event/ultimate-singles",
+    "numEntrants": 25,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Kash Stratheran",
+      "players": [
+        {
+          "id": 3920813,
+          "tag": "Kash Stratheran",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Gavin Podsiadlo",
+      "players": [
+        {
+          "id": 3920776,
+          "tag": "Gavin Podsiadlo",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Arden Russell",
+      "players": [
+        {
+          "id": 3920772,
+          "tag": "Arden Russell",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Bernardo Mckirl",
+      "players": [
+        {
+          "id": 3920768,
+          "tag": "Bernardo Mckirl",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Johnathan Homer",
+      "players": [
+        {
+          "id": 3920767,
+          "tag": "Johnathan Homer",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Aria Tanner",
+      "players": [
+        {
+          "id": 3920746,
+          "tag": "Aria Tanner",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Micah Tanner",
+      "players": [
+        {
+          "id": 3920745,
+          "tag": "Micah Tanner",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Oliver Szafransk",
+      "players": [
+        {
+          "id": 3920742,
+          "tag": "Oliver Szafransk",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Morgan Legan",
+      "players": [
+        {
+          "id": 3920741,
+          "tag": "Morgan Legan",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Christoph Johnson",
+      "players": [
+        {
+          "id": 3920715,
+          "tag": "Christoph Johnson",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Timothy Homer",
+      "players": [
+        {
+          "id": 3920695,
+          "tag": "Timothy Homer",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Benjamin Homer",
+      "players": [
+        {
+          "id": 3920693,
+          "tag": "Benjamin Homer",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Michael Scrivens",
+      "players": [
+        {
+          "id": 3920661,
+          "tag": "Michael Scrivens",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Franklin Duan Jr",
+      "players": [
+        {
+          "id": 3920649,
+          "tag": "Franklin Duan Jr",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Blackstar Mack",
+      "players": [
+        {
+          "id": 3920647,
+          "tag": "Blackstar Mack",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Landen Frost",
+      "players": [
+        {
+          "id": 3920642,
+          "tag": "Landen Frost",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Jack Cappizzollo",
+      "players": [
+        {
+          "id": 3920639,
+          "tag": "Jack Cappizzollo",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Army of Faye | Kengar Dongatron",
+      "players": [
+        {
+          "id": 1535877,
+          "tag": "Kengar Dongatron",
+          "slug": "user/1fb34e55"
+        }
+      ]
+    },
+    {
+      "name": "Jacob Chimera",
+      "players": [
+        {
+          "id": 3920617,
+          "tag": "Jacob Chimera",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Ken Waiglein",
+      "players": [
+        {
+          "id": 3920615,
+          "tag": "Ken Waiglein",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Sam Speciale",
+      "players": [
+        {
+          "id": 3920614,
+          "tag": "Sam Speciale",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Jackson Watkins",
+      "players": [
+        {
+          "id": 3920608,
+          "tag": "Jackson Watkins",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Trevor Barren",
+      "players": [
+        {
+          "id": 3920591,
+          "tag": "Trevor Barren",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Julian Chapman",
+      "players": [
+        {
+          "id": 3920568,
+          "tag": "Julian Chapman",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Colin Ross",
+      "players": [
+        {
+          "id": 3920545,
+          "tag": "Colin Ross",
+          "slug": null
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Army of Faye | Kengar Dongatron",
+      "players": [
+        {
+          "id": 1535877,
+          "tag": "Kengar Dongatron",
+          "slug": "user/1fb34e55"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Michael Scrivens",
+      "players": [
+        {
+          "id": 3920661,
+          "tag": "Michael Scrivens",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Blackstar Mack",
+      "players": [
+        {
+          "id": 3920647,
+          "tag": "Blackstar Mack",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Sam Speciale",
+      "players": [
+        {
+          "id": 3920614,
+          "tag": "Sam Speciale",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Julian Chapman",
+      "players": [
+        {
+          "id": 3920568,
+          "tag": "Julian Chapman",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Gavin Podsiadlo",
+      "players": [
+        {
+          "id": 3920776,
+          "tag": "Gavin Podsiadlo",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Arden Russell",
+      "players": [
+        {
+          "id": 3920772,
+          "tag": "Arden Russell",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Ken Waiglein",
+      "players": [
+        {
+          "id": 3920615,
+          "tag": "Ken Waiglein",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Benjamin Homer",
+      "players": [
+        {
+          "id": 3920693,
+          "tag": "Benjamin Homer",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Christoph Johnson",
+      "players": [
+        {
+          "id": 3920715,
+          "tag": "Christoph Johnson",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Kash Stratheran",
+      "players": [
+        {
+          "id": 3920813,
+          "tag": "Kash Stratheran",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Jack Cappizzollo",
+      "players": [
+        {
+          "id": 3920639,
+          "tag": "Jack Cappizzollo",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Aria Tanner",
+      "players": [
+        {
+          "id": 3920746,
+          "tag": "Aria Tanner",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Franklin Duan Jr",
+      "players": [
+        {
+          "id": 3920649,
+          "tag": "Franklin Duan Jr",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Bernardo Mckirl",
+      "players": [
+        {
+          "id": 3920768,
+          "tag": "Bernardo Mckirl",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Oliver Szafransk",
+      "players": [
+        {
+          "id": 3920742,
+          "tag": "Oliver Szafransk",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Timothy Homer",
+      "players": [
+        {
+          "id": 3920695,
+          "tag": "Timothy Homer",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Colin Ross",
+      "players": [
+        {
+          "id": 3920545,
+          "tag": "Colin Ross",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Trevor Barren",
+      "players": [
+        {
+          "id": 3920591,
+          "tag": "Trevor Barren",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Micah Tanner",
+      "players": [
+        {
+          "id": 3920745,
+          "tag": "Micah Tanner",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Jacob Chimera",
+      "players": [
+        {
+          "id": 3920617,
+          "tag": "Jacob Chimera",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Morgan Legan",
+      "players": [
+        {
+          "id": 3920741,
+          "tag": "Morgan Legan",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Jackson Watkins",
+      "players": [
+        {
+          "id": 3920608,
+          "tag": "Jackson Watkins",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Landen Frost",
+      "players": [
+        {
+          "id": 3920642,
+          "tag": "Landen Frost",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Johnathan Homer",
+      "players": [
+        {
+          "id": 3920767,
+          "tag": "Johnathan Homer",
+          "slug": null
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "71536963",
+      "wPlayers": [
+        {
+          "id": 1535877,
+          "tag": "Kengar Dongatron"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3920661,
+          "tag": "Michael Scrivens"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71536964",
+      "wPlayers": [
+        {
+          "id": 3920647,
+          "tag": "Blackstar Mack"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3920614,
+          "tag": "Sam Speciale"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71536961",
+      "wPlayers": [
+        {
+          "id": 1535877,
+          "tag": "Kengar Dongatron"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3920614,
+          "tag": "Sam Speciale"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71536962",
+      "wPlayers": [
+        {
+          "id": 3920661,
+          "tag": "Michael Scrivens"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3920647,
+          "tag": "Blackstar Mack"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71536958",
+      "wPlayers": [
+        {
+          "id": 3920614,
+          "tag": "Sam Speciale"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3920568,
+          "tag": "Julian Chapman"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71536959",
+      "wPlayers": [
+        {
+          "id": 3920661,
+          "tag": "Michael Scrivens"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3920776,
+          "tag": "Gavin Podsiadlo"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71536951",
+      "wPlayers": [
+        {
+          "id": 3920568,
+          "tag": "Julian Chapman"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3920639,
+          "tag": "Jack Cappizzollo"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71536960",
+      "wPlayers": [
+        {
+          "id": 3920647,
+          "tag": "Blackstar Mack"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3920615,
+          "tag": "Ken Waiglein"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71536957",
+      "wPlayers": [
+        {
+          "id": 1535877,
+          "tag": "Kengar Dongatron"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3920772,
+          "tag": "Arden Russell"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71536953",
+      "wPlayers": [
+        {
+          "id": 3920661,
+          "tag": "Michael Scrivens"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3920649,
+          "tag": "Franklin Duan Jr"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71536956",
+      "wPlayers": [
+        {
+          "id": 3920615,
+          "tag": "Ken Waiglein"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3920693,
+          "tag": "Benjamin Homer"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71536952",
+      "wPlayers": [
+        {
+          "id": 3920614,
+          "tag": "Sam Speciale"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3920746,
+          "tag": "Aria Tanner"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71536954",
+      "wPlayers": [
+        {
+          "id": 3920776,
+          "tag": "Gavin Podsiadlo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3920768,
+          "tag": "Bernardo Mckirl"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71536950",
+      "wPlayers": [
+        {
+          "id": 3920772,
+          "tag": "Arden Russell"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3920813,
+          "tag": "Kash Stratheran"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71536949",
+      "wPlayers": [
+        {
+          "id": 1535877,
+          "tag": "Kengar Dongatron"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3920715,
+          "tag": "Christoph Johnson"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71536942",
+      "wPlayers": [
+        {
+          "id": 3920649,
+          "tag": "Franklin Duan Jr"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3920741,
+          "tag": "Morgan Legan"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71536944",
+      "wPlayers": [
+        {
+          "id": 3920768,
+          "tag": "Bernardo Mckirl"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3920608,
+          "tag": "Jackson Watkins"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "71536935",
+      "wPlayers": [
+        {
+          "id": 3920813,
+          "tag": "Kash Stratheran"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3920545,
+          "tag": "Colin Ross"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "71536955",
+      "wPlayers": [
+        {
+          "id": 3920647,
+          "tag": "Blackstar Mack"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3920742,
+          "tag": "Oliver Szafransk"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71536948",
+      "wPlayers": [
+        {
+          "id": 3920615,
+          "tag": "Ken Waiglein"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3920767,
+          "tag": "Johnathan Homer"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71536934",
+      "wPlayers": [
+        {
+          "id": 3920715,
+          "tag": "Christoph Johnson"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3920695,
+          "tag": "Timothy Homer"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71536946",
+      "wPlayers": [
+        {
+          "id": 3920742,
+          "tag": "Oliver Szafransk"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3920642,
+          "tag": "Landen Frost"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71536938",
+      "wPlayers": [
+        {
+          "id": 3920639,
+          "tag": "Jack Cappizzollo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3920745,
+          "tag": "Micah Tanner"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "71536940",
+      "wPlayers": [
+        {
+          "id": 3920746,
+          "tag": "Aria Tanner"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3920617,
+          "tag": "Jacob Chimera"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "71536936",
+      "wPlayers": [
+        {
+          "id": 3920772,
+          "tag": "Arden Russell"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3920591,
+          "tag": "Trevor Barren"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797692662545,
+  "source": "start.gg"
+}

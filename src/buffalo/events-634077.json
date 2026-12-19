@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1069670,
+    "name": "Granblue VS Rising",
+    "slug": "tournament/bfgc-weeklies-02-03-24/event/granblue-vs-rising",
+    "numEntrants": 14,
+    "videogame": {
+      "id": 48548,
+      "displayName": "Granblue Fantasy Versus: Rising"
+    }
+  },
+  {
+    "id": 1069673,
+    "name": "Tekken 8",
+    "slug": "tournament/bfgc-weeklies-02-03-24/event/tekken-8",
+    "numEntrants": 23,
+    "videogame": {
+      "id": 49783,
+      "displayName": "TEKKEN 8"
+    }
+  }
+]

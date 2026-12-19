@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-18T16:06:18.089Z",
+  "generatedAt": "2026-12-19T15:15:05.665Z",
   "totals": {
-    "tournaments": 515,
-    "events": 791,
-    "players": 2466,
-    "sets": 25354,
-    "games": 67663,
-    "completeEvents": 530
+    "tournaments": 522,
+    "events": 810,
+    "players": 2518,
+    "sets": 25899,
+    "games": 69028,
+    "completeEvents": 562
   },
   "players": [
     {
@@ -25,22 +25,22 @@
       "id": "155979",
       "tag": "PolarChan",
       "slug": "user/8b77ad32",
-      "setWins": 692,
-      "setLosses": 426,
-      "gameWins": 1873,
-      "gameLosses": 1455,
+      "setWins": 695,
+      "setLosses": 428,
+      "gameWins": 1881,
+      "gameLosses": 1461,
       "titles": 6,
       "best": 1,
-      "tournaments": 218
+      "tournaments": 219
     },
     {
       "id": "2530077",
       "tag": "Bishop",
       "slug": "user/d633150e",
       "setWins": 397,
-      "setLosses": 445,
+      "setLosses": 448,
       "gameWins": 1058,
-      "gameLosses": 1110,
+      "gameLosses": 1119,
       "titles": 1,
       "best": 1,
       "tournaments": 205
@@ -67,19 +67,19 @@
       "gameLosses": 1372,
       "titles": 30,
       "best": 1,
-      "tournaments": 203
+      "tournaments": 204
     },
     {
       "id": "148134",
       "tag": "SWISH",
       "slug": "user/b325655c",
-      "setWins": 496,
-      "setLosses": 376,
-      "gameWins": 1311,
-      "gameLosses": 1064,
+      "setWins": 499,
+      "setLosses": 378,
+      "gameWins": 1319,
+      "gameLosses": 1070,
       "titles": 1,
       "best": 1,
-      "tournaments": 184
+      "tournaments": 185
     },
     {
       "id": "1214510",
@@ -91,7 +91,7 @@
       "gameLosses": 965,
       "titles": 1,
       "best": 1,
-      "tournaments": 169
+      "tournaments": 170
     },
     {
       "id": "861679",
@@ -109,61 +109,61 @@
       "id": "2649169",
       "tag": "C",
       "slug": "user/6170c063",
-      "setWins": 198,
-      "setLosses": 339,
-      "gameWins": 518,
-      "gameLosses": 737,
+      "setWins": 202,
+      "setLosses": 341,
+      "gameWins": 527,
+      "gameLosses": 742,
       "titles": 0,
       "best": 2,
-      "tournaments": 161
+      "tournaments": 162
     },
     {
       "id": "2025333",
       "tag": "Playmaker",
       "slug": "user/ed019b4e",
-      "setWins": 362,
+      "setWins": 367,
       "setLosses": 320,
-      "gameWins": 911,
+      "gameWins": 921,
       "gameLosses": 826,
-      "titles": 3,
+      "titles": 4,
       "best": 1,
-      "tournaments": 149
+      "tournaments": 150
     },
     {
       "id": "3331431",
       "tag": "lucipawz",
       "slug": "user/46892a0d",
-      "setWins": 307,
-      "setLosses": 328,
-      "gameWins": 789,
-      "gameLosses": 858,
+      "setWins": 308,
+      "setLosses": 330,
+      "gameWins": 792,
+      "gameLosses": 863,
       "titles": 1,
       "best": 1,
-      "tournaments": 147
+      "tournaments": 148
     },
     {
       "id": "1285997",
       "tag": "Tone",
       "slug": "user/4f0fe1f4",
-      "setWins": 282,
-      "setLosses": 281,
-      "gameWins": 702,
-      "gameLosses": 699,
+      "setWins": 284,
+      "setLosses": 283,
+      "gameWins": 707,
+      "gameLosses": 704,
       "titles": 2,
       "best": 1,
-      "tournaments": 143
+      "tournaments": 144
     },
     {
       "id": "2450682",
       "tag": "DG",
       "slug": "user/8f20fe51",
-      "setWins": 339,
-      "setLosses": 301,
-      "gameWins": 885,
-      "gameLosses": 804,
+      "setWins": 340,
+      "setLosses": 303,
+      "gameWins": 888,
+      "gameLosses": 808,
       "titles": 1,
       "best": 1,
-      "tournaments": 141
+      "tournaments": 143
     },
     {
       "id": "177352",
@@ -182,12 +182,24 @@
       "tag": "MysticArts",
       "slug": "user/b77c4dd1",
       "setWins": 96,
-      "setLosses": 304,
-      "gameWins": 267,
-      "gameLosses": 664,
+      "setLosses": 305,
+      "gameWins": 268,
+      "gameLosses": 666,
       "titles": 0,
       "best": 2,
-      "tournaments": 125
+      "tournaments": 126
+    },
+    {
+      "id": "997249",
+      "tag": "MEGA CHAD",
+      "slug": "user/1744b404",
+      "setWins": 605,
+      "setLosses": 175,
+      "gameWins": 1638,
+      "gameLosses": 819,
+      "titles": 44,
+      "best": 1,
+      "tournaments": 123
     },
     {
       "id": "1075630",
@@ -214,18 +226,6 @@
       "tournaments": 122
     },
     {
-      "id": "997249",
-      "tag": "MEGA CHAD",
-      "slug": "user/1744b404",
-      "setWins": 600,
-      "setLosses": 173,
-      "gameWins": 1621,
-      "gameLosses": 813,
-      "titles": 44,
-      "best": 1,
-      "tournaments": 121
-    },
-    {
       "id": "179750",
       "tag": "Dagel",
       "slug": "user/a8a237c3",
@@ -235,31 +235,31 @@
       "gameLosses": 635,
       "titles": 0,
       "best": 2,
-      "tournaments": 121
+      "tournaments": 122
     },
     {
       "id": "1256236",
       "tag": "felix",
       "slug": "user/17eb61f6",
-      "setWins": 332,
-      "setLosses": 257,
-      "gameWins": 843,
-      "gameLosses": 714,
+      "setWins": 334,
+      "setLosses": 259,
+      "gameWins": 849,
+      "gameLosses": 718,
       "titles": 5,
       "best": 1,
-      "tournaments": 115
+      "tournaments": 116
     },
     {
       "id": "271875",
       "tag": "Fresh",
       "slug": "user/149f52aa",
-      "setWins": 492,
-      "setLosses": 169,
-      "gameWins": 1395,
-      "gameLosses": 697,
+      "setWins": 494,
+      "setLosses": 171,
+      "gameWins": 1401,
+      "gameLosses": 705,
       "titles": 31,
       "best": 1,
-      "tournaments": 110
+      "tournaments": 111
     },
     {
       "id": "2976929",
@@ -307,31 +307,31 @@
       "gameLosses": 579,
       "titles": 2,
       "best": 1,
-      "tournaments": 102
+      "tournaments": 103
     },
     {
       "id": "181296",
       "tag": "Zambo",
       "slug": "user/8c2715a7",
-      "setWins": 183,
-      "setLosses": 197,
-      "gameWins": 461,
-      "gameLosses": 479,
+      "setWins": 189,
+      "setLosses": 204,
+      "gameWins": 477,
+      "gameLosses": 496,
       "titles": 4,
       "best": 1,
-      "tournaments": 100
+      "tournaments": 102
     },
     {
       "id": "1176894",
       "tag": "Samatron",
       "slug": "user/f64a83c8",
       "setWins": 209,
-      "setLosses": 221,
-      "gameWins": 572,
-      "gameLosses": 605,
+      "setLosses": 223,
+      "gameWins": 574,
+      "gameLosses": 609,
       "titles": 0,
       "best": 1,
-      "tournaments": 97
+      "tournaments": 98
     },
     {
       "id": "3563797",
@@ -385,13 +385,13 @@
       "id": "2208017",
       "tag": "Crisis87",
       "slug": "user/f51ce922",
-      "setWins": 160,
-      "setLosses": 167,
-      "gameWins": 391,
-      "gameLosses": 427,
+      "setWins": 162,
+      "setLosses": 169,
+      "gameWins": 396,
+      "gameLosses": 433,
       "titles": 0,
       "best": 1,
-      "tournaments": 81
+      "tournaments": 83
     },
     {
       "id": "1423851",
@@ -446,12 +446,12 @@
       "tag": "vital",
       "slug": "user/c33e0a31",
       "setWins": 28,
-      "setLosses": 153,
+      "setLosses": 155,
       "gameWins": 85,
-      "gameLosses": 319,
+      "gameLosses": 323,
       "titles": 0,
       "best": 5,
-      "tournaments": 71
+      "tournaments": 72
     },
     {
       "id": "1256099",
@@ -466,6 +466,18 @@
       "tournaments": 67
     },
     {
+      "id": "13995",
+      "tag": "Skitter",
+      "slug": "user/e706a0d3",
+      "setWins": 156,
+      "setLosses": 118,
+      "gameWins": 473,
+      "gameLosses": 398,
+      "titles": 6,
+      "best": 1,
+      "tournaments": 66
+    },
+    {
       "id": "1512891",
       "tag": "TP",
       "slug": "user/2b7ea748",
@@ -473,18 +485,6 @@
       "setLosses": 121,
       "gameWins": 546,
       "gameLosses": 377,
-      "titles": 6,
-      "best": 1,
-      "tournaments": 65
-    },
-    {
-      "id": "13995",
-      "tag": "Skitter",
-      "slug": "user/e706a0d3",
-      "setWins": 152,
-      "setLosses": 114,
-      "gameWins": 463,
-      "gameLosses": 388,
       "titles": 6,
       "best": 1,
       "tournaments": 65
@@ -510,6 +510,18 @@
       "gameWins": 507,
       "gameLosses": 380,
       "titles": 2,
+      "best": 1,
+      "tournaments": 62
+    },
+    {
+      "id": "2842804",
+      "tag": "Redsaw",
+      "slug": "user/542550f2",
+      "setWins": 254,
+      "setLosses": 110,
+      "gameWins": 715,
+      "gameLosses": 416,
+      "titles": 9,
       "best": 1,
       "tournaments": 61
     },
@@ -538,18 +550,6 @@
       "tournaments": 61
     },
     {
-      "id": "2842804",
-      "tag": "Redsaw",
-      "slug": "user/542550f2",
-      "setWins": 251,
-      "setLosses": 108,
-      "gameWins": 708,
-      "gameLosses": 408,
-      "titles": 9,
-      "best": 1,
-      "tournaments": 59
-    },
-    {
       "id": "1062062",
       "tag": "MoonCake",
       "slug": "user/0a309bd8",
@@ -559,19 +559,19 @@
       "gameLosses": 297,
       "titles": 0,
       "best": 1,
-      "tournaments": 58
+      "tournaments": 59
     },
     {
       "id": "2308594",
       "tag": "Plum",
       "slug": "user/6512a980",
-      "setWins": 33,
-      "setLosses": 127,
-      "gameWins": 134,
-      "gameLosses": 341,
+      "setWins": 35,
+      "setLosses": 133,
+      "gameWins": 139,
+      "gameLosses": 354,
       "titles": 0,
       "best": 3,
-      "tournaments": 53
+      "tournaments": 54
     },
     {
       "id": "1082864",
@@ -634,6 +634,18 @@
       "tournaments": 50
     },
     {
+      "id": "216922",
+      "tag": "Shrek 2 on VHS",
+      "slug": "user/99fd1616",
+      "setWins": 126,
+      "setLosses": 94,
+      "gameWins": 404,
+      "gameLosses": 308,
+      "titles": 6,
+      "best": 1,
+      "tournaments": 50
+    },
+    {
       "id": "404287",
       "tag": "Phaethon",
       "slug": "user/1cfec5ee",
@@ -642,18 +654,6 @@
       "gameWins": 723,
       "gameLosses": 248,
       "titles": 36,
-      "best": 1,
-      "tournaments": 49
-    },
-    {
-      "id": "216922",
-      "tag": "Shrek 2 on VHS",
-      "slug": "user/99fd1616",
-      "setWins": 123,
-      "setLosses": 90,
-      "gameWins": 396,
-      "gameLosses": 298,
-      "titles": 6,
       "best": 1,
       "tournaments": 49
     },
@@ -685,10 +685,10 @@
       "id": "2899697",
       "tag": "QBrawl",
       "slug": "user/333ccb37",
-      "setWins": 48,
-      "setLosses": 110,
-      "gameWins": 125,
-      "gameLosses": 238,
+      "setWins": 51,
+      "setLosses": 112,
+      "gameWins": 131,
+      "gameLosses": 242,
       "titles": 0,
       "best": 3,
       "tournaments": 45
@@ -709,10 +709,10 @@
       "id": "2427518",
       "tag": "GrayGhost110",
       "slug": "user/06142a01",
-      "setWins": 49,
-      "setLosses": 92,
-      "gameWins": 113,
-      "gameLosses": 203,
+      "setWins": 52,
+      "setLosses": 94,
+      "gameWins": 119,
+      "gameLosses": 208,
       "titles": 0,
       "best": 3,
       "tournaments": 44
@@ -734,11 +734,23 @@
       "tag": "DJOheb",
       "slug": "user/065fc9da",
       "setWins": 1,
-      "setLosses": 79,
+      "setLosses": 81,
       "gameWins": 8,
-      "gameLosses": 163,
+      "gameLosses": 167,
       "titles": 0,
       "best": 5,
+      "tournaments": 43
+    },
+    {
+      "id": "1803603",
+      "tag": "BlxckGnarly",
+      "slug": "user/7d6ea875",
+      "setWins": 71,
+      "setLosses": 82,
+      "gameWins": 164,
+      "gameLosses": 185,
+      "titles": 1,
+      "best": 1,
       "tournaments": 42
     },
     {
@@ -754,14 +766,14 @@
       "tournaments": 41
     },
     {
-      "id": "1803603",
-      "tag": "BlxckGnarly",
-      "slug": "user/7d6ea875",
-      "setWins": 70,
-      "setLosses": 81,
-      "gameWins": 161,
-      "gameLosses": 183,
-      "titles": 1,
+      "id": "2229617",
+      "tag": "Menis Puncher",
+      "slug": "user/0d9483c3",
+      "setWins": 125,
+      "setLosses": 90,
+      "gameWins": 322,
+      "gameLosses": 260,
+      "titles": 4,
       "best": 1,
       "tournaments": 41
     },
@@ -782,24 +794,36 @@
       "tag": "Dawn Gone",
       "slug": "user/a8723744",
       "setWins": 25,
-      "setLosses": 81,
+      "setLosses": 83,
       "gameWins": 71,
-      "gameLosses": 169,
+      "gameLosses": 173,
       "titles": 0,
       "best": 7,
-      "tournaments": 40
+      "tournaments": 41
     },
     {
       "id": "585248",
       "tag": "magnumgunn3r",
       "slug": "user/09da061a",
-      "setWins": 99,
-      "setLosses": 69,
-      "gameWins": 288,
-      "gameLosses": 222,
+      "setWins": 101,
+      "setLosses": 73,
+      "gameWins": 294,
+      "gameLosses": 231,
       "titles": 5,
       "best": 1,
-      "tournaments": 39
+      "tournaments": 40
+    },
+    {
+      "id": "266892",
+      "tag": "Zanya",
+      "slug": "user/99a355dd",
+      "setWins": 131,
+      "setLosses": 18,
+      "gameWins": 368,
+      "gameLosses": 67,
+      "titles": 30,
+      "best": 1,
+      "tournaments": 38
     },
     {
       "id": "496484",
@@ -826,28 +850,16 @@
       "tournaments": 38
     },
     {
-      "id": "266892",
-      "tag": "Zanya",
-      "slug": "user/99a355dd",
-      "setWins": 126,
-      "setLosses": 16,
-      "gameWins": 353,
-      "gameLosses": 61,
-      "titles": 29,
-      "best": 1,
-      "tournaments": 37
-    },
-    {
-      "id": "2229617",
-      "tag": "Menis Puncher",
-      "slug": "user/0d9483c3",
-      "setWins": 105,
-      "setLosses": 80,
-      "gameWins": 275,
-      "gameLosses": 226,
-      "titles": 4,
-      "best": 1,
-      "tournaments": 37
+      "id": "2994432",
+      "tag": "Smelvin",
+      "slug": "user/808d0794",
+      "setWins": 21,
+      "setLosses": 88,
+      "gameWins": 64,
+      "gameLosses": 188,
+      "titles": 0,
+      "best": 5,
+      "tournaments": 38
     },
     {
       "id": "1493023",
@@ -874,18 +886,6 @@
       "tournaments": 37
     },
     {
-      "id": "2994432",
-      "tag": "Smelvin",
-      "slug": "user/808d0794",
-      "setWins": 19,
-      "setLosses": 86,
-      "gameWins": 60,
-      "gameLosses": 184,
-      "titles": 0,
-      "best": 5,
-      "tournaments": 37
-    },
-    {
       "id": "2343948",
       "tag": "Budokai",
       "slug": "user/afeb907e",
@@ -895,18 +895,54 @@
       "gameLosses": 173,
       "titles": 0,
       "best": 3,
-      "tournaments": 36
+      "tournaments": 37
     },
     {
       "id": "2938799",
       "tag": "Fennel",
       "slug": "user/5a2bcfc8",
-      "setWins": 8,
-      "setLosses": 72,
-      "gameWins": 19,
-      "gameLosses": 149,
+      "setWins": 9,
+      "setLosses": 74,
+      "gameWins": 21,
+      "gameLosses": 154,
       "titles": 0,
       "best": 9,
+      "tournaments": 37
+    },
+    {
+      "id": "2307497",
+      "tag": "ATKofOpportunity",
+      "slug": "user/17d4400c",
+      "setWins": 40,
+      "setLosses": 124,
+      "gameWins": 98,
+      "gameLosses": 286,
+      "titles": 0,
+      "best": 2,
+      "tournaments": 36
+    },
+    {
+      "id": "1149907",
+      "tag": "thewildvegetable",
+      "slug": "user/bbb722c6",
+      "setWins": 28,
+      "setLosses": 90,
+      "gameWins": 77,
+      "gameLosses": 190,
+      "titles": 0,
+      "best": 2,
+      "tournaments": 36
+    },
+    {
+      "id": "3494555",
+      "tag": "Cheesenut",
+      "slug": "user/ce6501b3",
+      "setWins": 22,
+      "setLosses": 83,
+      "gameWins": 66,
+      "gameLosses": 193,
+      "titles": 0,
+      "best": 2,
       "tournaments": 36
     },
     {
@@ -931,30 +967,6 @@
       "gameLosses": 200,
       "titles": 0,
       "best": 1,
-      "tournaments": 34
-    },
-    {
-      "id": "2307497",
-      "tag": "ATKofOpportunity",
-      "slug": "user/17d4400c",
-      "setWins": 36,
-      "setLosses": 116,
-      "gameWins": 90,
-      "gameLosses": 270,
-      "titles": 0,
-      "best": 2,
-      "tournaments": 34
-    },
-    {
-      "id": "3494555",
-      "tag": "Cheesenut",
-      "slug": "user/ce6501b3",
-      "setWins": 20,
-      "setLosses": 77,
-      "gameWins": 62,
-      "gameLosses": 180,
-      "titles": 0,
-      "best": 2,
       "tournaments": 34
     },
     {
@@ -994,16 +1006,28 @@
       "tournaments": 33
     },
     {
-      "id": "1149907",
-      "tag": "thewildvegetable",
-      "slug": "user/bbb722c6",
-      "setWins": 26,
-      "setLosses": 79,
-      "gameWins": 72,
-      "gameLosses": 167,
-      "titles": 0,
-      "best": 2,
-      "tournaments": 33
+      "id": "152664",
+      "tag": "ChaCha",
+      "slug": "user/ae7dbbec",
+      "setWins": 114,
+      "setLosses": 57,
+      "gameWins": 299,
+      "gameLosses": 170,
+      "titles": 11,
+      "best": 1,
+      "tournaments": 32
+    },
+    {
+      "id": "154587",
+      "tag": "MonkeyBizness",
+      "slug": "user/d7bf9798",
+      "setWins": 96,
+      "setLosses": 70,
+      "gameWins": 321,
+      "gameLosses": 253,
+      "titles": 5,
+      "best": 1,
+      "tournaments": 32
     },
     {
       "id": "1393083",
@@ -1045,10 +1069,10 @@
       "id": "2348185",
       "tag": "Drew",
       "slug": "user/8fe5cb57",
-      "setWins": 16,
-      "setLosses": 66,
-      "gameWins": 41,
-      "gameLosses": 140,
+      "setWins": 18,
+      "setLosses": 68,
+      "gameWins": 46,
+      "gameLosses": 146,
       "titles": 0,
       "best": 4,
       "tournaments": 31
@@ -1090,6 +1114,18 @@
       "tournaments": 30
     },
     {
+      "id": "2066733",
+      "tag": "Themail",
+      "slug": "user/45848e30",
+      "setWins": 40,
+      "setLosses": 53,
+      "gameWins": 100,
+      "gameLosses": 124,
+      "titles": 1,
+      "best": 1,
+      "tournaments": 30
+    },
+    {
       "id": "358345",
       "tag": "ZG",
       "slug": "user/15ab4bbf",
@@ -1098,18 +1134,6 @@
       "gameWins": 285,
       "gameLosses": 199,
       "titles": 2,
-      "best": 1,
-      "tournaments": 29
-    },
-    {
-      "id": "152664",
-      "tag": "ChaCha",
-      "slug": "user/ae7dbbec",
-      "setWins": 104,
-      "setLosses": 51,
-      "gameWins": 273,
-      "gameLosses": 155,
-      "titles": 10,
       "best": 1,
       "tournaments": 29
     },
@@ -1174,6 +1198,18 @@
       "tournaments": 28
     },
     {
+      "id": "3208968",
+      "tag": "Logarithm",
+      "slug": "user/ce80402a",
+      "setWins": 48,
+      "setLosses": 47,
+      "gameWins": 154,
+      "gameLosses": 149,
+      "titles": 2,
+      "best": 1,
+      "tournaments": 28
+    },
+    {
       "id": "180890",
       "tag": "Legion",
       "slug": "user/c31f47c4",
@@ -1198,51 +1234,15 @@
       "tournaments": 27
     },
     {
-      "id": "154587",
-      "tag": "MonkeyBizness",
-      "slug": "user/d7bf9798",
-      "setWins": 82,
-      "setLosses": 63,
-      "gameWins": 280,
-      "gameLosses": 226,
-      "titles": 3,
-      "best": 1,
-      "tournaments": 27
-    },
-    {
-      "id": "3208968",
-      "tag": "Logarithm",
-      "slug": "user/ce80402a",
-      "setWins": 40,
+      "id": "3850380",
+      "tag": "Rebrand",
+      "slug": "user/3f73b5f3",
+      "setWins": 102,
       "setLosses": 43,
-      "gameWins": 135,
-      "gameLosses": 138,
-      "titles": 1,
+      "gameWins": 269,
+      "gameLosses": 146,
+      "titles": 11,
       "best": 1,
-      "tournaments": 27
-    },
-    {
-      "id": "2066733",
-      "tag": "Themail",
-      "slug": "user/45848e30",
-      "setWins": 35,
-      "setLosses": 44,
-      "gameWins": 89,
-      "gameLosses": 104,
-      "titles": 1,
-      "best": 1,
-      "tournaments": 27
-    },
-    {
-      "id": "2621867",
-      "tag": "Broot",
-      "slug": "user/9d13a542",
-      "setWins": 22,
-      "setLosses": 57,
-      "gameWins": 86,
-      "gameLosses": 171,
-      "titles": 0,
-      "best": 2,
       "tournaments": 27
     },
     {
@@ -1255,19 +1255,19 @@
       "gameLosses": 164,
       "titles": 4,
       "best": 1,
-      "tournaments": 26
+      "tournaments": 27
     },
     {
-      "id": "134119",
-      "tag": "Winds",
-      "slug": "user/f43193a4",
-      "setWins": 59,
-      "setLosses": 43,
-      "gameWins": 154,
-      "gameLosses": 138,
+      "id": "2621867",
+      "tag": "Broot",
+      "slug": "user/9d13a542",
+      "setWins": 22,
+      "setLosses": 59,
+      "gameWins": 88,
+      "gameLosses": 175,
       "titles": 0,
-      "best": 3,
-      "tournaments": 26
+      "best": 2,
+      "tournaments": 27
     },
     {
       "id": "2994579",
@@ -1279,17 +1279,41 @@
       "gameLosses": 125,
       "titles": 0,
       "best": 2,
-      "tournaments": 26
+      "tournaments": 27
     },
     {
       "id": "14579",
       "tag": "Jank",
       "slug": "user/85f4b8dd",
-      "setWins": 96,
-      "setLosses": 39,
-      "gameWins": 302,
-      "gameLosses": 177,
+      "setWins": 99,
+      "setLosses": 41,
+      "gameWins": 310,
+      "gameLosses": 184,
       "titles": 7,
+      "best": 1,
+      "tournaments": 26
+    },
+    {
+      "id": "134119",
+      "tag": "Winds",
+      "slug": "user/f43193a4",
+      "setWins": 60,
+      "setLosses": 45,
+      "gameWins": 158,
+      "gameLosses": 144,
+      "titles": 0,
+      "best": 3,
+      "tournaments": 26
+    },
+    {
+      "id": "157391",
+      "tag": "McCent",
+      "slug": "user/b401e2d5",
+      "setWins": 50,
+      "setLosses": 52,
+      "gameWins": 120,
+      "gameLosses": 127,
+      "titles": 2,
       "best": 1,
       "tournaments": 25
     },
@@ -1297,12 +1321,24 @@
       "id": "3019507",
       "tag": "crosstheblock",
       "slug": "user/6fd0b779",
-      "setWins": 29,
+      "setWins": 32,
       "setLosses": 44,
-      "gameWins": 72,
-      "gameLosses": 97,
+      "gameWins": 78,
+      "gameLosses": 98,
       "titles": 0,
       "best": 1,
+      "tournaments": 25
+    },
+    {
+      "id": "213749",
+      "tag": "Bourgeois Tag",
+      "slug": null,
+      "setWins": 32,
+      "setLosses": 80,
+      "gameWins": 82,
+      "gameLosses": 183,
+      "titles": 0,
+      "best": 3,
       "tournaments": 25
     },
     {
@@ -1318,14 +1354,26 @@
       "tournaments": 24
     },
     {
-      "id": "3850380",
-      "tag": "Rebrand",
-      "slug": "user/3f73b5f3",
-      "setWins": 86,
-      "setLosses": 33,
-      "gameWins": 229,
-      "gameLosses": 116,
-      "titles": 10,
+      "id": "155175",
+      "tag": "McMoney",
+      "slug": "user/ecccc1e7",
+      "setWins": 63,
+      "setLosses": 40,
+      "gameWins": 162,
+      "gameLosses": 114,
+      "titles": 6,
+      "best": 1,
+      "tournaments": 24
+    },
+    {
+      "id": "1446066",
+      "tag": "Rek",
+      "slug": "user/e03e0a83",
+      "setWins": 47,
+      "setLosses": 47,
+      "gameWins": 154,
+      "gameLosses": 146,
+      "titles": 1,
       "best": 1,
       "tournaments": 24
     },
@@ -1378,18 +1426,6 @@
       "tournaments": 23
     },
     {
-      "id": "1446066",
-      "tag": "Rek",
-      "slug": "user/e03e0a83",
-      "setWins": 43,
-      "setLosses": 43,
-      "gameWins": 143,
-      "gameLosses": 136,
-      "titles": 1,
-      "best": 1,
-      "tournaments": 23
-    },
-    {
       "id": "4211294",
       "tag": "Knighter",
       "slug": "user/28aa0de7",
@@ -1426,18 +1462,6 @@
       "tournaments": 22
     },
     {
-      "id": "157391",
-      "tag": "McCent",
-      "slug": "user/b401e2d5",
-      "setWins": 41,
-      "setLosses": 46,
-      "gameWins": 98,
-      "gameLosses": 111,
-      "titles": 1,
-      "best": 1,
-      "tournaments": 22
-    },
-    {
       "id": "1010035",
       "tag": "DerkDurski",
       "slug": "user/a342158b",
@@ -1453,22 +1477,10 @@
       "id": "2431415",
       "tag": "RenzZlax",
       "slug": null,
-      "setWins": 34,
-      "setLosses": 47,
-      "gameWins": 83,
-      "gameLosses": 106,
-      "titles": 0,
-      "best": 3,
-      "tournaments": 22
-    },
-    {
-      "id": "213749",
-      "tag": "Bourgeois Tag",
-      "slug": null,
-      "setWins": 25,
-      "setLosses": 66,
-      "gameWins": 66,
-      "gameLosses": 152,
+      "setWins": 37,
+      "setLosses": 49,
+      "gameWins": 89,
+      "gameLosses": 112,
       "titles": 0,
       "best": 3,
       "tournaments": 22
@@ -1510,6 +1522,30 @@
       "tournaments": 21
     },
     {
+      "id": "63992",
+      "tag": "MOOSE",
+      "slug": "user/fda325a3",
+      "setWins": 101,
+      "setLosses": 37,
+      "gameWins": 320,
+      "gameLosses": 159,
+      "titles": 12,
+      "best": 1,
+      "tournaments": 21
+    },
+    {
+      "id": "3545305",
+      "tag": "Blackstar",
+      "slug": "user/843b9a62",
+      "setWins": 91,
+      "setLosses": 72,
+      "gameWins": 251,
+      "gameLosses": 215,
+      "titles": 2,
+      "best": 1,
+      "tournaments": 21
+    },
+    {
       "id": "2867178",
       "tag": "Bing Bong",
       "slug": "user/a2c86f04",
@@ -1522,38 +1558,50 @@
       "tournaments": 21
     },
     {
-      "id": "155175",
-      "tag": "McMoney",
-      "slug": "user/ecccc1e7",
-      "setWins": 56,
-      "setLosses": 32,
-      "gameWins": 145,
-      "gameLosses": 96,
-      "titles": 6,
+      "id": "26546",
+      "tag": "エイヴィ Avie",
+      "slug": "user/e3e3095f",
+      "setWins": 80,
+      "setLosses": 54,
+      "gameWins": 241,
+      "gameLosses": 186,
+      "titles": 2,
       "best": 1,
       "tournaments": 21
     },
     {
-      "id": "63992",
-      "tag": "MOOSE",
-      "slug": "user/fda325a3",
-      "setWins": 94,
-      "setLosses": 33,
-      "gameWins": 302,
-      "gameLosses": 144,
-      "titles": 12,
+      "id": "3541914",
+      "tag": "Tain",
+      "slug": "user/007ad889",
+      "setWins": 58,
+      "setLosses": 44,
+      "gameWins": 139,
+      "gameLosses": 110,
+      "titles": 2,
+      "best": 1,
+      "tournaments": 21
+    },
+    {
+      "id": "510318",
+      "tag": "DongleDingus",
+      "slug": "user/dd2e07c2",
+      "setWins": 60,
+      "setLosses": 36,
+      "gameWins": 150,
+      "gameLosses": 111,
+      "titles": 1,
       "best": 1,
       "tournaments": 20
     },
     {
-      "id": "26546",
-      "tag": "エイヴィ Avie",
-      "slug": "user/e3e3095f",
-      "setWins": 74,
-      "setLosses": 50,
-      "gameWins": 225,
-      "gameLosses": 173,
-      "titles": 2,
+      "id": "1482148",
+      "tag": "Fuzzi",
+      "slug": "user/a78fb5cf",
+      "setWins": 58,
+      "setLosses": 41,
+      "gameWins": 151,
+      "gameLosses": 122,
+      "titles": 1,
       "best": 1,
       "tournaments": 20
     },
@@ -1582,40 +1630,28 @@
       "tournaments": 20
     },
     {
-      "id": "3545305",
-      "tag": "Blackstar",
-      "slug": "user/843b9a62",
-      "setWins": 75,
-      "setLosses": 58,
-      "gameWins": 213,
-      "gameLosses": 176,
-      "titles": 2,
+      "id": "154526",
+      "tag": "Station",
+      "slug": "user/58482d8f",
+      "setWins": 83,
+      "setLosses": 20,
+      "gameWins": 250,
+      "gameLosses": 100,
+      "titles": 14,
       "best": 1,
       "tournaments": 19
     },
     {
-      "id": "1482148",
-      "tag": "Fuzzi",
-      "slug": "user/a78fb5cf",
-      "setWins": 58,
-      "setLosses": 41,
-      "gameWins": 151,
-      "gameLosses": 122,
+      "id": "1374667",
+      "tag": "Blams",
+      "slug": "user/39e190c6",
+      "setWins": 32,
+      "setLosses": 40,
+      "gameWins": 88,
+      "gameLosses": 101,
       "titles": 1,
       "best": 1,
       "tournaments": 19
-    },
-    {
-      "id": "3541914",
-      "tag": "Tain",
-      "slug": "user/007ad889",
-      "setWins": 48,
-      "setLosses": 38,
-      "gameWins": 117,
-      "gameLosses": 96,
-      "titles": 2,
-      "best": 1,
-      "tournaments": 18
     },
     {
       "id": "11847",
@@ -1627,6 +1663,18 @@
       "gameLosses": 111,
       "titles": 0,
       "best": 3,
+      "tournaments": 18
+    },
+    {
+      "id": "1527728",
+      "tag": "Migi",
+      "slug": "user/4841d25b",
+      "setWins": 18,
+      "setLosses": 33,
+      "gameWins": 43,
+      "gameLosses": 70,
+      "titles": 0,
+      "best": 4,
       "tournaments": 18
     },
     {
@@ -1646,9 +1694,9 @@
       "tag": "Shotglass",
       "slug": "user/d92578fa",
       "setWins": 58,
-      "setLosses": 47,
-      "gameWins": 154,
-      "gameLosses": 134,
+      "setLosses": 49,
+      "gameWins": 155,
+      "gameLosses": 138,
       "titles": 0,
       "best": 2,
       "tournaments": 17
@@ -1666,6 +1714,18 @@
       "tournaments": 17
     },
     {
+      "id": "2377672",
+      "tag": "Nepped Hazama",
+      "slug": "user/405082de",
+      "setWins": 43,
+      "setLosses": 51,
+      "gameWins": 131,
+      "gameLosses": 140,
+      "titles": 3,
+      "best": 1,
+      "tournaments": 17
+    },
+    {
       "id": "1645287",
       "tag": "Dionysian",
       "slug": "user/bd0b5e7b",
@@ -1678,16 +1738,16 @@
       "tournaments": 17
     },
     {
-      "id": "154526",
-      "tag": "Station",
-      "slug": "user/58482d8f",
-      "setWins": 69,
-      "setLosses": 19,
-      "gameWins": 209,
-      "gameLosses": 90,
-      "titles": 11,
-      "best": 1,
-      "tournaments": 16
+      "id": "241326",
+      "tag": "Ryikov",
+      "slug": "user/407d4b16",
+      "setWins": 23,
+      "setLosses": 34,
+      "gameWins": 57,
+      "gameLosses": 76,
+      "titles": 0,
+      "best": 3,
+      "tournaments": 17
     },
     {
       "id": "519266",
@@ -1702,27 +1762,15 @@
       "tournaments": 16
     },
     {
-      "id": "510318",
-      "tag": "DongleDingus",
-      "slug": "user/dd2e07c2",
-      "setWins": 48,
-      "setLosses": 28,
-      "gameWins": 120,
-      "gameLosses": 90,
-      "titles": 1,
-      "best": 1,
-      "tournaments": 16
-    },
-    {
-      "id": "2377672",
-      "tag": "Nepped Hazama",
-      "slug": "user/405082de",
+      "id": "176565",
+      "tag": "Valei",
+      "slug": "user/d41e5ac9",
       "setWins": 42,
-      "setLosses": 49,
-      "gameWins": 129,
-      "gameLosses": 136,
-      "titles": 3,
-      "best": 1,
+      "setLosses": 32,
+      "gameWins": 98,
+      "gameLosses": 82,
+      "titles": 0,
+      "best": 2,
       "tournaments": 16
     },
     {
@@ -1735,6 +1783,18 @@
       "gameLosses": 71,
       "titles": 0,
       "best": 4,
+      "tournaments": 16
+    },
+    {
+      "id": "1511618",
+      "tag": "Doropipa",
+      "slug": "user/328893f7",
+      "setWins": 40,
+      "setLosses": 30,
+      "gameWins": 124,
+      "gameLosses": 103,
+      "titles": 0,
+      "best": 2,
       "tournaments": 16
     },
     {
@@ -1774,40 +1834,16 @@
       "tournaments": 16
     },
     {
-      "id": "1374667",
-      "tag": "Blams",
-      "slug": "user/39e190c6",
-      "setWins": 27,
-      "setLosses": 34,
-      "gameWins": 78,
-      "gameLosses": 87,
-      "titles": 1,
+      "id": "47727",
+      "tag": "BING",
+      "slug": "user/c875a8c3",
+      "setWins": 89,
+      "setLosses": 19,
+      "gameWins": 266,
+      "gameLosses": 113,
+      "titles": 13,
       "best": 1,
-      "tournaments": 15
-    },
-    {
-      "id": "241326",
-      "tag": "Ryikov",
-      "slug": "user/407d4b16",
-      "setWins": 22,
-      "setLosses": 30,
-      "gameWins": 55,
-      "gameLosses": 68,
-      "titles": 0,
-      "best": 3,
-      "tournaments": 15
-    },
-    {
-      "id": "1527728",
-      "tag": "Migi",
-      "slug": "user/4841d25b",
-      "setWins": 14,
-      "setLosses": 27,
-      "gameWins": 33,
-      "gameLosses": 58,
-      "titles": 0,
-      "best": 4,
-      "tournaments": 15
+      "tournaments": 14
     },
     {
       "id": "67389",
@@ -1822,15 +1858,15 @@
       "tournaments": 14
     },
     {
-      "id": "1511618",
-      "tag": "Doropipa",
-      "slug": "user/328893f7",
-      "setWins": 37,
-      "setLosses": 26,
-      "gameWins": 116,
-      "gameLosses": 90,
+      "id": "725231",
+      "tag": "UnbuffBane",
+      "slug": "user/aa8893c1",
+      "setWins": 30,
+      "setLosses": 30,
+      "gameWins": 87,
+      "gameLosses": 88,
       "titles": 0,
-      "best": 2,
+      "best": 3,
       "tournaments": 14
     },
     {
@@ -1906,14 +1942,14 @@
       "tournaments": 14
     },
     {
-      "id": "47727",
-      "tag": "BING",
-      "slug": "user/c875a8c3",
-      "setWins": 82,
-      "setLosses": 15,
-      "gameWins": 248,
-      "gameLosses": 102,
-      "titles": 13,
+      "id": "3498162",
+      "tag": "Ascendant",
+      "slug": "user/d08685d9",
+      "setWins": 40,
+      "setLosses": 24,
+      "gameWins": 96,
+      "gameLosses": 66,
+      "titles": 1,
       "best": 1,
       "tournaments": 13
     },
@@ -1927,18 +1963,6 @@
       "gameLosses": 82,
       "titles": 1,
       "best": 1,
-      "tournaments": 13
-    },
-    {
-      "id": "176565",
-      "tag": "Valei",
-      "slug": "user/d41e5ac9",
-      "setWins": 35,
-      "setLosses": 26,
-      "gameWins": 79,
-      "gameLosses": 67,
-      "titles": 0,
-      "best": 2,
       "tournaments": 13
     },
     {
@@ -1963,6 +1987,18 @@
       "gameLosses": 66,
       "titles": 0,
       "best": 3,
+      "tournaments": 13
+    },
+    {
+      "id": "3882764",
+      "tag": "BFGC LegDay",
+      "slug": "user/47af7bb0",
+      "setWins": 6,
+      "setLosses": 35,
+      "gameWins": 16,
+      "gameLosses": 76,
+      "titles": 0,
+      "best": 5,
       "tournaments": 13
     },
     {
@@ -2005,24 +2041,36 @@
       "id": "2191110",
       "tag": "captinricard",
       "slug": "user/aed08833",
-      "setWins": 29,
-      "setLosses": 23,
-      "gameWins": 67,
-      "gameLosses": 64,
+      "setWins": 35,
+      "setLosses": 25,
+      "gameWins": 79,
+      "gameLosses": 73,
       "titles": 1,
       "best": 1,
       "tournaments": 12
     },
     {
-      "id": "725231",
-      "tag": "UnbuffBane",
-      "slug": "user/aa8893c1",
-      "setWins": 27,
+      "id": "2788820",
+      "tag": "Zeronuff",
+      "slug": "user/cb96ad07",
+      "setWins": 33,
       "setLosses": 24,
-      "gameWins": 80,
-      "gameLosses": 73,
+      "gameWins": 76,
+      "gameLosses": 59,
       "titles": 0,
       "best": 3,
+      "tournaments": 12
+    },
+    {
+      "id": "3802586",
+      "tag": "Scromblo",
+      "slug": "user/7a8528e7",
+      "setWins": 30,
+      "setLosses": 33,
+      "gameWins": 79,
+      "gameLosses": 89,
+      "titles": 1,
+      "best": 1,
       "tournaments": 12
     },
     {
@@ -2050,6 +2098,18 @@
       "tournaments": 12
     },
     {
+      "id": "3903561",
+      "tag": "James Granblue",
+      "slug": "user/aa0a2b57",
+      "setWins": 10,
+      "setLosses": 36,
+      "gameWins": 27,
+      "gameLosses": 78,
+      "titles": 0,
+      "best": 2,
+      "tournaments": 12
+    },
+    {
       "id": "1633853",
       "tag": "Strbr",
       "slug": "user/75a40bbf",
@@ -2074,18 +2134,6 @@
       "tournaments": 12
     },
     {
-      "id": "3882764",
-      "tag": "BFGC LegDay",
-      "slug": "user/47af7bb0",
-      "setWins": 5,
-      "setLosses": 31,
-      "gameWins": 14,
-      "gameLosses": 68,
-      "titles": 0,
-      "best": 5,
-      "tournaments": 12
-    },
-    {
       "id": "2982999",
       "tag": "GetPlucked",
       "slug": "user/4367a01b",
@@ -2094,18 +2142,6 @@
       "gameWins": 133,
       "gameLosses": 70,
       "titles": 4,
-      "best": 1,
-      "tournaments": 11
-    },
-    {
-      "id": "3498162",
-      "tag": "Ascendant",
-      "slug": "user/d08685d9",
-      "setWins": 34,
-      "setLosses": 20,
-      "gameWins": 83,
-      "gameLosses": 53,
-      "titles": 1,
       "best": 1,
       "tournaments": 11
     },
@@ -2153,18 +2189,6 @@
       "setLosses": 26,
       "gameWins": 63,
       "gameLosses": 67,
-      "titles": 0,
-      "best": 2,
-      "tournaments": 11
-    },
-    {
-      "id": "3903561",
-      "tag": "James Granblue",
-      "slug": "user/aa0a2b57",
-      "setWins": 10,
-      "setLosses": 34,
-      "gameWins": 27,
-      "gameLosses": 74,
       "titles": 0,
       "best": 2,
       "tournaments": 11
@@ -2302,6 +2326,18 @@
       "tournaments": 10
     },
     {
+      "id": "3046710",
+      "tag": "JoeIdaho",
+      "slug": "user/92cb25b1",
+      "setWins": 19,
+      "setLosses": 33,
+      "gameWins": 52,
+      "gameLosses": 80,
+      "titles": 0,
+      "best": 2,
+      "tournaments": 10
+    },
+    {
       "id": "1513480",
       "tag": "SaschaNova",
       "slug": "user/69ed40ac",
@@ -2322,7 +2358,7 @@
       "gameWins": 26,
       "gameLosses": 34,
       "titles": 0,
-      "best": null,
+      "best": 25,
       "tournaments": 10
     },
     {
@@ -2350,6 +2386,42 @@
       "tournaments": 10
     },
     {
+      "id": "3393837",
+      "tag": "BourgeoisieTag",
+      "slug": null,
+      "setWins": 10,
+      "setLosses": 39,
+      "gameWins": 29,
+      "gameLosses": 94,
+      "titles": 0,
+      "best": 3,
+      "tournaments": 10
+    },
+    {
+      "id": "853202",
+      "tag": "Virginity Theft",
+      "slug": "user/b2372ba8",
+      "setWins": 10,
+      "setLosses": 21,
+      "gameWins": 26,
+      "gameLosses": 47,
+      "titles": 0,
+      "best": 3,
+      "tournaments": 10
+    },
+    {
+      "id": "131157",
+      "tag": "Krabgod",
+      "slug": "user/d5316607",
+      "setWins": 9,
+      "setLosses": 18,
+      "gameWins": 20,
+      "gameLosses": 39,
+      "titles": 0,
+      "best": 9,
+      "tournaments": 10
+    },
+    {
       "id": "1720252",
       "tag": "Aqua",
       "slug": "user/bc48a152",
@@ -2362,6 +2434,18 @@
       "tournaments": 10
     },
     {
+      "id": "1673881",
+      "tag": "Lunrein",
+      "slug": "user/a063ba96",
+      "setWins": 3,
+      "setLosses": 24,
+      "gameWins": 11,
+      "gameLosses": 51,
+      "titles": 0,
+      "best": 5,
+      "tournaments": 10
+    },
+    {
       "id": "1385888",
       "tag": "PEACEPRIZE",
       "slug": "user/4de5a445",
@@ -2371,6 +2455,18 @@
       "gameLosses": 63,
       "titles": 0,
       "best": 5,
+      "tournaments": 10
+    },
+    {
+      "id": "4609624",
+      "tag": "Swicked | Billie Smooth",
+      "slug": "user/aaca1246",
+      "setWins": 2,
+      "setLosses": 28,
+      "gameWins": 7,
+      "gameLosses": 62,
+      "titles": 0,
+      "best": 6,
       "tournaments": 10
     },
     {
@@ -2425,10 +2521,10 @@
       "id": "2724299",
       "tag": "Vidiot",
       "slug": "user/d63e694d",
-      "setWins": 26,
-      "setLosses": 21,
-      "gameWins": 68,
-      "gameLosses": 55,
+      "setWins": 27,
+      "setLosses": 23,
+      "gameWins": 70,
+      "gameLosses": 60,
       "titles": 2,
       "best": 1,
       "tournaments": 9
@@ -2467,18 +2563,6 @@
       "gameLosses": 44,
       "titles": 0,
       "best": 7,
-      "tournaments": 9
-    },
-    {
-      "id": "3802586",
-      "tag": "Scromblo",
-      "slug": "user/7a8528e7",
-      "setWins": 19,
-      "setLosses": 26,
-      "gameWins": 51,
-      "gameLosses": 67,
-      "titles": 0,
-      "best": 2,
       "tournaments": 9
     },
     {
@@ -2530,30 +2614,6 @@
       "tournaments": 9
     },
     {
-      "id": "3393837",
-      "tag": "BourgeoisieTag",
-      "slug": null,
-      "setWins": 10,
-      "setLosses": 33,
-      "gameWins": 29,
-      "gameLosses": 82,
-      "titles": 0,
-      "best": 3,
-      "tournaments": 9
-    },
-    {
-      "id": "131157",
-      "tag": "Krabgod",
-      "slug": "user/d5316607",
-      "setWins": 9,
-      "setLosses": 16,
-      "gameWins": 20,
-      "gameLosses": 35,
-      "titles": 0,
-      "best": 9,
-      "tournaments": 9
-    },
-    {
       "id": "3080920",
       "tag": "Dr. Shanks",
       "slug": "user/d2926866",
@@ -2599,30 +2659,6 @@
       "gameLosses": 32,
       "titles": 0,
       "best": null,
-      "tournaments": 9
-    },
-    {
-      "id": "1673881",
-      "tag": "Lunrein",
-      "slug": "user/a063ba96",
-      "setWins": 2,
-      "setLosses": 22,
-      "gameWins": 9,
-      "gameLosses": 47,
-      "titles": 0,
-      "best": 5,
-      "tournaments": 9
-    },
-    {
-      "id": "4609624",
-      "tag": "Swicked | Billie Smooth",
-      "slug": "user/aaca1246",
-      "setWins": 2,
-      "setLosses": 24,
-      "gameWins": 7,
-      "gameLosses": 54,
-      "titles": 0,
-      "best": 6,
       "tournaments": 9
     },
     {
@@ -2698,6 +2734,30 @@
       "tournaments": 8
     },
     {
+      "id": "1283365",
+      "tag": "Greyheart",
+      "slug": "user/91041a2a",
+      "setWins": 23,
+      "setLosses": 15,
+      "gameWins": 61,
+      "gameLosses": 44,
+      "titles": 1,
+      "best": 1,
+      "tournaments": 8
+    },
+    {
+      "id": "182418",
+      "tag": "Odaxelagnia Ringtone",
+      "slug": null,
+      "setWins": 22,
+      "setLosses": 13,
+      "gameWins": 50,
+      "gameLosses": 33,
+      "titles": 1,
+      "best": 1,
+      "tournaments": 8
+    },
+    {
       "id": "3654410",
       "tag": "Equal",
       "slug": "user/a008bf79",
@@ -2705,18 +2765,6 @@
       "setLosses": 21,
       "gameWins": 51,
       "gameLosses": 63,
-      "titles": 0,
-      "best": 3,
-      "tournaments": 8
-    },
-    {
-      "id": "2788820",
-      "tag": "Zeronuff",
-      "slug": "user/cb96ad07",
-      "setWins": 18,
-      "setLosses": 14,
-      "gameWins": 41,
-      "gameLosses": 32,
       "titles": 0,
       "best": 3,
       "tournaments": 8
@@ -2794,18 +2842,6 @@
       "tournaments": 8
     },
     {
-      "id": "853202",
-      "tag": "Virginity Theft",
-      "slug": "user/b2372ba8",
-      "setWins": 7,
-      "setLosses": 17,
-      "gameWins": 19,
-      "gameLosses": 39,
-      "titles": 0,
-      "best": 3,
-      "tournaments": 8
-    },
-    {
       "id": "2194031",
       "tag": "Dorian <3",
       "slug": "user/c68ad0d6",
@@ -2851,6 +2887,18 @@
       "gameLosses": 65,
       "titles": 0,
       "best": null,
+      "tournaments": 8
+    },
+    {
+      "id": "3861523",
+      "tag": "GarboZarbo",
+      "slug": "user/66bad21b",
+      "setWins": 3,
+      "setLosses": 25,
+      "gameWins": 14,
+      "gameLosses": 61,
+      "titles": 0,
+      "best": 3,
       "tournaments": 8
     },
     {
@@ -2902,6 +2950,18 @@
       "tournaments": 7
     },
     {
+      "id": "182537",
+      "tag": "Joey Fury",
+      "slug": "user/5b8b8175",
+      "setWins": 40,
+      "setLosses": 4,
+      "gameWins": 93,
+      "gameLosses": 17,
+      "titles": 6,
+      "best": 1,
+      "tournaments": 7
+    },
+    {
       "id": "1770562",
       "tag": "Loftz",
       "slug": "user/0ff1019e",
@@ -2938,15 +2998,15 @@
       "tournaments": 7
     },
     {
-      "id": "3046710",
-      "tag": "JoeIdaho",
-      "slug": "user/92cb25b1",
-      "setWins": 14,
-      "setLosses": 26,
-      "gameWins": 42,
-      "gameLosses": 65,
+      "id": "3851242",
+      "tag": "Mylo",
+      "slug": null,
+      "setWins": 12,
+      "setLosses": 14,
+      "gameWins": 31,
+      "gameLosses": 32,
       "titles": 0,
-      "best": 2,
+      "best": 3,
       "tournaments": 7
     },
     {
@@ -3082,18 +3142,6 @@
       "tournaments": 7
     },
     {
-      "id": "3861523",
-      "tag": "GarboZarbo",
-      "slug": "user/66bad21b",
-      "setWins": 3,
-      "setLosses": 19,
-      "gameWins": 13,
-      "gameLosses": 49,
-      "titles": 0,
-      "best": 3,
-      "tournaments": 7
-    },
-    {
       "id": "5598918",
       "tag": "Drü",
       "slug": "user/4a074ede",
@@ -3178,6 +3226,18 @@
       "tournaments": 7
     },
     {
+      "id": "3114476",
+      "tag": "SwebBy",
+      "slug": "user/302eca00",
+      "setWins": 38,
+      "setLosses": 19,
+      "gameWins": 116,
+      "gameLosses": 63,
+      "titles": 3,
+      "best": 1,
+      "tournaments": 6
+    },
+    {
       "id": "1625942",
       "tag": "Shady",
       "slug": "user/e4c2dbaa",
@@ -3185,6 +3245,18 @@
       "setLosses": 12,
       "gameWins": 74,
       "gameLosses": 40,
+      "titles": 0,
+      "best": 2,
+      "tournaments": 6
+    },
+    {
+      "id": "436174",
+      "tag": "Cheezy T",
+      "slug": "user/7a9efdc4",
+      "setWins": 26,
+      "setLosses": 21,
+      "gameWins": 73,
+      "gameLosses": 62,
       "titles": 0,
       "best": 2,
       "tournaments": 6
@@ -3223,18 +3295,6 @@
       "gameLosses": 41,
       "titles": 0,
       "best": 2,
-      "tournaments": 6
-    },
-    {
-      "id": "1283365",
-      "tag": "Greyheart",
-      "slug": "user/91041a2a",
-      "setWins": 17,
-      "setLosses": 11,
-      "gameWins": 44,
-      "gameLosses": 33,
-      "titles": 1,
-      "best": 1,
       "tournaments": 6
     },
     {
@@ -3418,6 +3478,18 @@
       "tournaments": 6
     },
     {
+      "id": "2263349",
+      "tag": "FluffyWish",
+      "slug": "user/23fc9310",
+      "setWins": 5,
+      "setLosses": 12,
+      "gameWins": 13,
+      "gameLosses": 28,
+      "titles": 0,
+      "best": 3,
+      "tournaments": 6
+    },
+    {
       "id": "2394578",
       "tag": "Fuzz",
       "slug": "user/bf0518c8",
@@ -3439,6 +3511,18 @@
       "gameLosses": 52,
       "titles": 0,
       "best": null,
+      "tournaments": 6
+    },
+    {
+      "id": "378326",
+      "tag": "Bloodspoor",
+      "slug": "user/502e9d54",
+      "setWins": 4,
+      "setLosses": 10,
+      "gameWins": 12,
+      "gameLosses": 20,
+      "titles": 0,
+      "best": 9,
       "tournaments": 6
     },
     {
@@ -3562,26 +3646,26 @@
       "tournaments": 6
     },
     {
-      "id": "3114476",
-      "tag": "SwebBy",
-      "slug": "user/302eca00",
-      "setWins": 32,
-      "setLosses": 16,
-      "gameWins": 99,
-      "gameLosses": 55,
-      "titles": 2,
-      "best": 1,
+      "id": "157384",
+      "tag": "Zatarra",
+      "slug": "user/9b943b23",
+      "setWins": 35,
+      "setLosses": 23,
+      "gameWins": 92,
+      "gameLosses": 61,
+      "titles": 0,
+      "best": 2,
       "tournaments": 5
     },
     {
-      "id": "182537",
-      "tag": "Joey Fury",
-      "slug": "user/5b8b8175",
-      "setWins": 29,
-      "setLosses": 4,
-      "gameWins": 68,
-      "gameLosses": 14,
-      "titles": 4,
+      "id": "1535877",
+      "tag": "Kengar Dongatron",
+      "slug": "user/1fb34e55",
+      "setWins": 21,
+      "setLosses": 18,
+      "gameWins": 53,
+      "gameLosses": 47,
+      "titles": 1,
       "best": 1,
       "tournaments": 5
     },
@@ -3658,6 +3742,30 @@
       "tournaments": 5
     },
     {
+      "id": "545129",
+      "tag": "Quazimojoe",
+      "slug": "user/9202bd98",
+      "setWins": 15,
+      "setLosses": 20,
+      "gameWins": 40,
+      "gameLosses": 53,
+      "titles": 0,
+      "best": 5,
+      "tournaments": 5
+    },
+    {
+      "id": "11407",
+      "tag": "Silo",
+      "slug": "user/6518ad62",
+      "setWins": 15,
+      "setLosses": 18,
+      "gameWins": 37,
+      "gameLosses": 42,
+      "titles": 0,
+      "best": 3,
+      "tournaments": 5
+    },
+    {
       "id": "2390508",
       "tag": "Shelltore",
       "slug": "user/375ebb81",
@@ -3679,6 +3787,18 @@
       "gameLosses": 26,
       "titles": 2,
       "best": 1,
+      "tournaments": 5
+    },
+    {
+      "id": "3851185",
+      "tag": "SomeGuyNamedMay",
+      "slug": "user/2fe5e182",
+      "setWins": 14,
+      "setLosses": 20,
+      "gameWins": 35,
+      "gameLosses": 44,
+      "titles": 0,
+      "best": 3,
       "tournaments": 5
     },
     {
@@ -3778,18 +3898,6 @@
       "tournaments": 5
     },
     {
-      "id": "182418",
-      "tag": "Odaxelagnia Ringtone",
-      "slug": null,
-      "setWins": 12,
-      "setLosses": 10,
-      "gameWins": 28,
-      "gameLosses": 24,
-      "titles": 0,
-      "best": 2,
-      "tournaments": 5
-    },
-    {
       "id": "1256190",
       "tag": "Szadubi",
       "slug": "user/904ff5cb",
@@ -3811,6 +3919,18 @@
       "gameLosses": 30,
       "titles": 0,
       "best": 3,
+      "tournaments": 5
+    },
+    {
+      "id": "1336928",
+      "tag": "Brando",
+      "slug": "user/dacd10c0",
+      "setWins": 10,
+      "setLosses": 20,
+      "gameWins": 25,
+      "gameLosses": 46,
+      "titles": 0,
+      "best": 5,
       "tournaments": 5
     },
     {
@@ -3838,6 +3958,18 @@
       "tournaments": 5
     },
     {
+      "id": "1790933",
+      "tag": "QuebitheGod",
+      "slug": "user/25112f2b",
+      "setWins": 9,
+      "setLosses": 15,
+      "gameWins": 21,
+      "gameLosses": 36,
+      "titles": 0,
+      "best": 5,
+      "tournaments": 5
+    },
+    {
       "id": "158071",
       "tag": "Nooneman",
       "slug": "user/56fb397b",
@@ -3847,18 +3979,6 @@
       "gameLosses": 35,
       "titles": 0,
       "best": 4,
-      "tournaments": 5
-    },
-    {
-      "id": "3851242",
-      "tag": "Mylo",
-      "slug": null,
-      "setWins": 8,
-      "setLosses": 10,
-      "gameWins": 22,
-      "gameLosses": 22,
-      "titles": 0,
-      "best": 3,
       "tournaments": 5
     },
     {
@@ -3934,6 +4054,18 @@
       "tournaments": 5
     },
     {
+      "id": "3866024",
+      "tag": "LoudQuan",
+      "slug": null,
+      "setWins": 5,
+      "setLosses": 9,
+      "gameWins": 11,
+      "gameLosses": 20,
+      "titles": 0,
+      "best": 9,
+      "tournaments": 5
+    },
+    {
       "id": "3637873",
       "tag": "IMD",
       "slug": "user/2b8ebc07",
@@ -3943,30 +4075,6 @@
       "gameLosses": 22,
       "titles": 0,
       "best": null,
-      "tournaments": 5
-    },
-    {
-      "id": "378326",
-      "tag": "Bloodspoor",
-      "slug": "user/502e9d54",
-      "setWins": 4,
-      "setLosses": 8,
-      "gameWins": 11,
-      "gameLosses": 16,
-      "titles": 0,
-      "best": 9,
-      "tournaments": 5
-    },
-    {
-      "id": "2263349",
-      "tag": "FluffyWish",
-      "slug": "user/23fc9310",
-      "setWins": 4,
-      "setLosses": 10,
-      "gameWins": 10,
-      "gameLosses": 24,
-      "titles": 0,
-      "best": 3,
       "tournaments": 5
     },
     {
@@ -4082,9 +4190,9 @@
       "tag": "Springy",
       "slug": "user/feb098cd",
       "setWins": 1,
-      "setLosses": 10,
+      "setLosses": 12,
       "gameWins": 2,
-      "gameLosses": 20,
+      "gameLosses": 24,
       "titles": 0,
       "best": 17,
       "tournaments": 5
@@ -4198,18 +4306,6 @@
       "tournaments": 4
     },
     {
-      "id": "157384",
-      "tag": "Zatarra",
-      "slug": "user/9b943b23",
-      "setWins": 26,
-      "setLosses": 17,
-      "gameWins": 66,
-      "gameLosses": 43,
-      "titles": 0,
-      "best": 3,
-      "tournaments": 4
-    },
-    {
       "id": "1605499",
       "tag": "Luigikid64",
       "slug": "user/b98cb7df",
@@ -4258,15 +4354,15 @@
       "tournaments": 4
     },
     {
-      "id": "1535877",
-      "tag": "Kengar Dongatron",
-      "slug": "user/1fb34e55",
-      "setWins": 17,
-      "setLosses": 18,
-      "gameWins": 44,
-      "gameLosses": 47,
-      "titles": 0,
-      "best": 2,
+      "id": "3011352",
+      "tag": "Zima",
+      "slug": "user/8a7dc355",
+      "setWins": 16,
+      "setLosses": 17,
+      "gameWins": 42,
+      "gameLosses": 45,
+      "titles": 1,
+      "best": 1,
       "tournaments": 4
     },
     {
@@ -4291,6 +4387,42 @@
       "gameLosses": 24,
       "titles": 0,
       "best": 2,
+      "tournaments": 4
+    },
+    {
+      "id": "2340568",
+      "tag": "Demon20z",
+      "slug": "user/08e5efc9",
+      "setWins": 15,
+      "setLosses": 7,
+      "gameWins": 39,
+      "gameLosses": 23,
+      "titles": 1,
+      "best": 1,
+      "tournaments": 4
+    },
+    {
+      "id": "2419344",
+      "tag": "ChunkEMunkE",
+      "slug": "user/eecbd61a",
+      "setWins": 15,
+      "setLosses": 7,
+      "gameWins": 35,
+      "gameLosses": 23,
+      "titles": 1,
+      "best": 1,
+      "tournaments": 4
+    },
+    {
+      "id": "182366",
+      "tag": "ZomB",
+      "slug": null,
+      "setWins": 14,
+      "setLosses": 8,
+      "gameWins": 35,
+      "gameLosses": 24,
+      "titles": 2,
+      "best": 1,
       "tournaments": 4
     },
     {
@@ -4330,18 +4462,6 @@
       "tournaments": 4
     },
     {
-      "id": "436174",
-      "tag": "Cheezy T",
-      "slug": "user/7a9efdc4",
-      "setWins": 12,
-      "setLosses": 11,
-      "gameWins": 34,
-      "gameLosses": 31,
-      "titles": 0,
-      "best": 2,
-      "tournaments": 4
-    },
-    {
       "id": "596036",
       "tag": "Tontaku",
       "slug": "user/04c048a1",
@@ -4375,18 +4495,6 @@
       "gameLosses": 28,
       "titles": 0,
       "best": 4,
-      "tournaments": 4
-    },
-    {
-      "id": "545129",
-      "tag": "Quazimojoe",
-      "slug": "user/9202bd98",
-      "setWins": 10,
-      "setLosses": 12,
-      "gameWins": 27,
-      "gameLosses": 33,
-      "titles": 0,
-      "best": 5,
       "tournaments": 4
     },
     {
@@ -4426,25 +4534,13 @@
       "tournaments": 4
     },
     {
-      "id": "11407",
-      "tag": "Silo",
-      "slug": "user/6518ad62",
-      "setWins": 9,
-      "setLosses": 12,
-      "gameWins": 22,
-      "gameLosses": 28,
-      "titles": 0,
-      "best": 5,
-      "tournaments": 4
-    },
-    {
-      "id": "1336928",
-      "tag": "Brando",
-      "slug": "user/dacd10c0",
-      "setWins": 9,
-      "setLosses": 16,
-      "gameWins": 23,
-      "gameLosses": 38,
+      "id": "3273892",
+      "tag": "Matt",
+      "slug": "user/9f4eb557",
+      "setWins": 8,
+      "setLosses": 17,
+      "gameWins": 24,
+      "gameLosses": 40,
       "titles": 0,
       "best": 5,
       "tournaments": 4
@@ -4534,6 +4630,18 @@
       "tournaments": 4
     },
     {
+      "id": "1367341",
+      "tag": "BFGC ShadowYomi",
+      "slug": "user/3e616283",
+      "setWins": 6,
+      "setLosses": 12,
+      "gameWins": 19,
+      "gameLosses": 31,
+      "titles": 0,
+      "best": 5,
+      "tournaments": 4
+    },
+    {
       "id": "1321247",
       "tag": "Altair",
       "slug": "user/917013a4",
@@ -4591,18 +4699,6 @@
       "gameLosses": 18,
       "titles": 0,
       "best": 7,
-      "tournaments": 4
-    },
-    {
-      "id": "3866024",
-      "tag": "LoudQuan",
-      "slug": null,
-      "setWins": 5,
-      "setLosses": 8,
-      "gameWins": 10,
-      "gameLosses": 18,
-      "titles": 0,
-      "best": 9,
       "tournaments": 4
     },
     {
@@ -4678,6 +4774,30 @@
       "tournaments": 4
     },
     {
+      "id": "3494478",
+      "tag": "InsomniacMorv",
+      "slug": "user/b2c2ce35",
+      "setWins": 4,
+      "setLosses": 18,
+      "gameWins": 12,
+      "gameLosses": 42,
+      "titles": 0,
+      "best": 5,
+      "tournaments": 4
+    },
+    {
+      "id": "1919646",
+      "tag": "Marq3Rinkashi",
+      "slug": "user/d7eb9b94",
+      "setWins": 4,
+      "setLosses": 12,
+      "gameWins": 9,
+      "gameLosses": 30,
+      "titles": 0,
+      "best": 7,
+      "tournaments": 4
+    },
+    {
       "id": "2967763",
       "tag": "Kontakt!",
       "slug": "user/74fd581a",
@@ -4738,6 +4858,30 @@
       "tournaments": 4
     },
     {
+      "id": "3532237",
+      "tag": "UnDaunted",
+      "slug": "user/b1c4d5aa",
+      "setWins": 3,
+      "setLosses": 6,
+      "gameWins": 8,
+      "gameLosses": 13,
+      "titles": 0,
+      "best": 25,
+      "tournaments": 4
+    },
+    {
+      "id": "1770199",
+      "tag": "D Antonio",
+      "slug": "user/984687e5",
+      "setWins": 3,
+      "setLosses": 10,
+      "gameWins": 7,
+      "gameLosses": 21,
+      "titles": 0,
+      "best": 9,
+      "tournaments": 4
+    },
+    {
       "id": "3281372",
       "tag": "FLEX WORLD",
       "slug": "user/773510f1",
@@ -4746,7 +4890,7 @@
       "gameWins": 7,
       "gameLosses": 21,
       "titles": 0,
-      "best": null,
+      "best": 17,
       "tournaments": 4
     },
     {
@@ -4878,7 +5022,7 @@
       "gameWins": 3,
       "gameLosses": 13,
       "titles": 0,
-      "best": 25,
+      "best": 17,
       "tournaments": 4
     },
     {
@@ -4951,6 +5095,18 @@
       "gameLosses": 16,
       "titles": 0,
       "best": 7,
+      "tournaments": 4
+    },
+    {
+      "id": "3067074",
+      "tag": "DemolitionKirby",
+      "slug": "user/698df147",
+      "setWins": 0,
+      "setLosses": 8,
+      "gameWins": 1,
+      "gameLosses": 18,
+      "titles": 0,
+      "best": 13,
       "tournaments": 4
     },
     {
@@ -5074,6 +5230,18 @@
       "tournaments": 3
     },
     {
+      "id": "1760355",
+      "tag": "ArStar",
+      "slug": "user/a9b476c4",
+      "setWins": 18,
+      "setLosses": 14,
+      "gameWins": 38,
+      "gameLosses": 34,
+      "titles": 0,
+      "best": 2,
+      "tournaments": 3
+    },
+    {
       "id": "817296",
       "tag": "Quinn",
       "slug": "user/3cfe5f36",
@@ -5083,6 +5251,18 @@
       "gameLosses": 23,
       "titles": 1,
       "best": 1,
+      "tournaments": 3
+    },
+    {
+      "id": "1863548",
+      "tag": "Skar",
+      "slug": "user/efca1542",
+      "setWins": 17,
+      "setLosses": 10,
+      "gameWins": 46,
+      "gameLosses": 34,
+      "titles": 0,
+      "best": 2,
       "tournaments": 3
     },
     {
@@ -5118,18 +5298,6 @@
       "gameWins": 45,
       "gameLosses": 8,
       "titles": 3,
-      "best": 1,
-      "tournaments": 3
-    },
-    {
-      "id": "3011352",
-      "tag": "Zima",
-      "slug": "user/8a7dc355",
-      "setWins": 14,
-      "setLosses": 13,
-      "gameWins": 36,
-      "gameLosses": 37,
-      "titles": 1,
       "best": 1,
       "tournaments": 3
     },
@@ -5182,6 +5350,18 @@
       "tournaments": 3
     },
     {
+      "id": "1969295",
+      "tag": "GaryButternubs",
+      "slug": "user/d8e66c10",
+      "setWins": 12,
+      "setLosses": 0,
+      "gameWins": 29,
+      "gameLosses": 3,
+      "titles": 2,
+      "best": 1,
+      "tournaments": 3
+    },
+    {
       "id": "148829",
       "tag": "DeAnthrax",
       "slug": "user/02af5ccf",
@@ -5191,18 +5371,6 @@
       "gameLosses": 15,
       "titles": 0,
       "best": 7,
-      "tournaments": 3
-    },
-    {
-      "id": "2419344",
-      "tag": "ChunkEMunkE",
-      "slug": "user/eecbd61a",
-      "setWins": 11,
-      "setLosses": 5,
-      "gameWins": 26,
-      "gameLosses": 16,
-      "titles": 1,
-      "best": 1,
       "tournaments": 3
     },
     {
@@ -5230,15 +5398,27 @@
       "tournaments": 3
     },
     {
-      "id": "182366",
-      "tag": "ZomB",
+      "id": "945709",
+      "tag": "BFGC l ZomB",
       "slug": null,
       "setWins": 10,
-      "setLosses": 4,
-      "gameWins": 25,
-      "gameLosses": 12,
-      "titles": 2,
-      "best": 1,
+      "setLosses": 6,
+      "gameWins": 23,
+      "gameLosses": 13,
+      "titles": 0,
+      "best": 3,
+      "tournaments": 3
+    },
+    {
+      "id": "1197253",
+      "tag": "Unbuff Bane",
+      "slug": null,
+      "setWins": 10,
+      "setLosses": 10,
+      "gameWins": 31,
+      "gameLosses": 28,
+      "titles": 0,
+      "best": 2,
       "tournaments": 3
     },
     {
@@ -5434,6 +5614,18 @@
       "tournaments": 3
     },
     {
+      "id": "1083623",
+      "tag": "Skordio",
+      "slug": "user/6e634315",
+      "setWins": 7,
+      "setLosses": 12,
+      "gameWins": 17,
+      "gameLosses": 30,
+      "titles": 0,
+      "best": 4,
+      "tournaments": 3
+    },
+    {
       "id": "1347422",
       "tag": "bman",
       "slug": "user/ba3db6af",
@@ -5503,18 +5695,6 @@
       "gameLosses": 11,
       "titles": 0,
       "best": null,
-      "tournaments": 3
-    },
-    {
-      "id": "3273892",
-      "tag": "Matt",
-      "slug": "user/9f4eb557",
-      "setWins": 6,
-      "setLosses": 13,
-      "gameWins": 19,
-      "gameLosses": 31,
-      "titles": 0,
-      "best": 5,
       "tournaments": 3
     },
     {
@@ -5647,30 +5827,6 @@
       "gameLosses": 16,
       "titles": 0,
       "best": 7,
-      "tournaments": 3
-    },
-    {
-      "id": "1790933",
-      "tag": "QuebitheGod",
-      "slug": "user/25112f2b",
-      "setWins": 5,
-      "setLosses": 8,
-      "gameWins": 10,
-      "gameLosses": 20,
-      "titles": 0,
-      "best": 5,
-      "tournaments": 3
-    },
-    {
-      "id": "1367341",
-      "tag": "BFGC ShadowYomi",
-      "slug": "user/3e616283",
-      "setWins": 5,
-      "setLosses": 10,
-      "gameWins": 17,
-      "gameLosses": 27,
-      "titles": 0,
-      "best": 5,
       "tournaments": 3
     },
     {
@@ -5818,18 +5974,6 @@
       "tournaments": 3
     },
     {
-      "id": "3494478",
-      "tag": "InsomniacMorv",
-      "slug": "user/b2c2ce35",
-      "setWins": 4,
-      "setLosses": 16,
-      "gameWins": 12,
-      "gameLosses": 38,
-      "titles": 0,
-      "best": 5,
-      "tournaments": 3
-    },
-    {
       "id": "370757",
       "tag": "amaryllis",
       "slug": "user/be0af48d",
@@ -5887,30 +6031,6 @@
       "gameLosses": 8,
       "titles": 0,
       "best": null,
-      "tournaments": 3
-    },
-    {
-      "id": "1919646",
-      "tag": "Marq3Rinkashi",
-      "slug": "user/d7eb9b94",
-      "setWins": 3,
-      "setLosses": 8,
-      "gameWins": 6,
-      "gameLosses": 22,
-      "titles": 0,
-      "best": 7,
-      "tournaments": 3
-    },
-    {
-      "id": "3532237",
-      "tag": "UnDaunted",
-      "slug": "user/b1c4d5aa",
-      "setWins": 3,
-      "setLosses": 5,
-      "gameWins": 8,
-      "gameLosses": 11,
-      "titles": 0,
-      "best": 25,
       "tournaments": 3
     },
     {
@@ -6034,6 +6154,18 @@
       "tournaments": 3
     },
     {
+      "id": "3909275",
+      "tag": "Tontonious",
+      "slug": "user/c0202286",
+      "setWins": 2,
+      "setLosses": 6,
+      "gameWins": 5,
+      "gameLosses": 12,
+      "titles": 0,
+      "best": 25,
+      "tournaments": 3
+    },
+    {
       "id": "4991584",
       "tag": "Tire",
       "slug": "user/53e06381",
@@ -6103,6 +6235,30 @@
       "gameLosses": 13,
       "titles": 0,
       "best": null,
+      "tournaments": 3
+    },
+    {
+      "id": "3717701",
+      "tag": "Tea N Tea",
+      "slug": "user/767d1f09",
+      "setWins": 1,
+      "setLosses": 12,
+      "gameWins": 3,
+      "gameLosses": 26,
+      "titles": 0,
+      "best": 9,
+      "tournaments": 3
+    },
+    {
+      "id": "3443934",
+      "tag": "Adamant",
+      "slug": "user/ad831291",
+      "setWins": 1,
+      "setLosses": 14,
+      "gameWins": 3,
+      "gameLosses": 29,
+      "titles": 0,
+      "best": 4,
       "tournaments": 3
     },
     {
@@ -6187,18 +6343,6 @@
       "gameLosses": 4,
       "titles": 0,
       "best": 7,
-      "tournaments": 3
-    },
-    {
-      "id": "1770199",
-      "tag": "D Antonio",
-      "slug": "user/984687e5",
-      "setWins": 1,
-      "setLosses": 6,
-      "gameWins": 3,
-      "gameLosses": 13,
-      "titles": 0,
-      "best": 9,
       "tournaments": 3
     },
     {
@@ -6358,15 +6502,15 @@
       "tournaments": 3
     },
     {
-      "id": "3067074",
-      "tag": "DemolitionKirby",
-      "slug": "user/698df147",
+      "id": "3578009",
+      "tag": "Tony Tekken",
+      "slug": "user/eb6446eb",
       "setWins": 0,
-      "setLosses": 6,
-      "gameWins": 0,
-      "gameLosses": 14,
+      "setLosses": 4,
+      "gameWins": 2,
+      "gameLosses": 8,
       "titles": 0,
-      "best": 13,
+      "best": 25,
       "tournaments": 3
     },
     {
@@ -6514,18 +6658,6 @@
       "tournaments": 3
     },
     {
-      "id": "1760355",
-      "tag": "ArStar",
-      "slug": "user/a9b476c4",
-      "setWins": 13,
-      "setLosses": 10,
-      "gameWins": 28,
-      "gameLosses": 23,
-      "titles": 0,
-      "best": 2,
-      "tournaments": 2
-    },
-    {
       "id": "156811",
       "tag": "Triiiclops",
       "slug": "user/b72c1ae9",
@@ -6547,18 +6679,6 @@
       "gameLosses": 21,
       "titles": 1,
       "best": 1,
-      "tournaments": 2
-    },
-    {
-      "id": "1863548",
-      "tag": "Skar",
-      "slug": "user/efca1542",
-      "setWins": 11,
-      "setLosses": 8,
-      "gameWins": 30,
-      "gameLosses": 26,
-      "titles": 0,
-      "best": 2,
       "tournaments": 2
     },
     {
@@ -6682,6 +6802,18 @@
       "tournaments": 2
     },
     {
+      "id": "232716",
+      "tag": "ZomB",
+      "slug": "user/506cfd19",
+      "setWins": 8,
+      "setLosses": 2,
+      "gameWins": 23,
+      "gameLosses": 9,
+      "titles": 1,
+      "best": 1,
+      "tournaments": 2
+    },
+    {
       "id": "152999",
       "tag": "Chachaman",
       "slug": "user/27d921e5",
@@ -6690,18 +6822,6 @@
       "gameWins": 20,
       "gameLosses": 4,
       "titles": 2,
-      "best": 1,
-      "tournaments": 2
-    },
-    {
-      "id": "1969295",
-      "tag": "GaryButternubs",
-      "slug": "user/d8e66c10",
-      "setWins": 8,
-      "setLosses": 0,
-      "gameWins": 19,
-      "gameLosses": 1,
-      "titles": 1,
       "best": 1,
       "tournaments": 2
     },
@@ -6838,18 +6958,6 @@
       "tournaments": 2
     },
     {
-      "id": "1197253",
-      "tag": "Unbuff Bane",
-      "slug": null,
-      "setWins": 7,
-      "setLosses": 6,
-      "gameWins": 21,
-      "gameLosses": 17,
-      "titles": 0,
-      "best": 2,
-      "tournaments": 2
-    },
-    {
       "id": "532044",
       "tag": "totsumemo",
       "slug": "user/0339fb71",
@@ -6910,13 +7018,13 @@
       "tournaments": 2
     },
     {
-      "id": "945709",
-      "tag": "BFGC l ZomB",
-      "slug": null,
+      "id": "1125686",
+      "tag": "Perry",
+      "slug": "user/364a397a",
       "setWins": 6,
       "setLosses": 4,
-      "gameWins": 14,
-      "gameLosses": 8,
+      "gameWins": 13,
+      "gameLosses": 11,
       "titles": 0,
       "best": 3,
       "tournaments": 2
@@ -6991,18 +7099,6 @@
       "gameLosses": 24,
       "titles": 0,
       "best": 4,
-      "tournaments": 2
-    },
-    {
-      "id": "3851185",
-      "tag": "SomeGuyNamedMay",
-      "slug": "user/2fe5e182",
-      "setWins": 5,
-      "setLosses": 12,
-      "gameWins": 13,
-      "gameLosses": 28,
-      "titles": 0,
-      "best": 3,
       "tournaments": 2
     },
     {
@@ -7138,15 +7234,15 @@
       "tournaments": 2
     },
     {
-      "id": "1083623",
-      "tag": "Skordio",
-      "slug": "user/6e634315",
+      "id": "869665",
+      "tag": "Old_g_r_e_g",
+      "slug": "user/dd011b22",
       "setWins": 4,
-      "setLosses": 8,
-      "gameWins": 11,
-      "gameLosses": 20,
+      "setLosses": 4,
+      "gameWins": 10,
+      "gameLosses": 8,
       "titles": 0,
-      "best": 5,
+      "best": 9,
       "tournaments": 2
     },
     {
@@ -7378,6 +7474,30 @@
       "tournaments": 2
     },
     {
+      "id": "3909268",
+      "tag": "WaitingOnLei",
+      "slug": "user/4acfaeb8",
+      "setWins": 3,
+      "setLosses": 4,
+      "gameWins": 6,
+      "gameLosses": 8,
+      "titles": 0,
+      "best": 17,
+      "tournaments": 2
+    },
+    {
+      "id": "421074",
+      "tag": "kualtek",
+      "slug": "user/ccf7a9a8",
+      "setWins": 3,
+      "setLosses": 6,
+      "gameWins": 9,
+      "gameLosses": 16,
+      "titles": 0,
+      "best": 2,
+      "tournaments": 2
+    },
+    {
       "id": "3560898",
       "tag": "Ashiprogamer",
       "slug": "user/d0cc6906",
@@ -7603,6 +7723,30 @@
       "gameLosses": 8,
       "titles": 0,
       "best": 7,
+      "tournaments": 2
+    },
+    {
+      "id": "902470",
+      "tag": "LastKnownSurvivor",
+      "slug": "user/a97f0f99",
+      "setWins": 2,
+      "setLosses": 8,
+      "gameWins": 8,
+      "gameLosses": 19,
+      "titles": 0,
+      "best": 5,
+      "tournaments": 2
+    },
+    {
+      "id": "3716519",
+      "tag": "Zero-Robin",
+      "slug": "user/461b877d",
+      "setWins": 2,
+      "setLosses": 2,
+      "gameWins": 5,
+      "gameLosses": 5,
+      "titles": 0,
+      "best": 25,
       "tournaments": 2
     },
     {
@@ -7942,15 +8086,27 @@
       "tournaments": 2
     },
     {
-      "id": "3443934",
-      "tag": "Adamant",
-      "slug": "user/ad831291",
+      "id": "7929",
+      "tag": "icactusdog",
+      "slug": "user/a42e8d94",
       "setWins": 1,
-      "setLosses": 8,
-      "gameWins": 3,
-      "gameLosses": 17,
+      "setLosses": 5,
+      "gameWins": 2,
+      "gameLosses": 13,
       "titles": 0,
       "best": 4,
+      "tournaments": 2
+    },
+    {
+      "id": "3576865",
+      "tag": "Rosie Thorne",
+      "slug": "user/675755db",
+      "setWins": 1,
+      "setLosses": 8,
+      "gameWins": 4,
+      "gameLosses": 19,
+      "titles": 0,
+      "best": 9,
       "tournaments": 2
     },
     {
@@ -8095,18 +8251,6 @@
       "gameLosses": 4,
       "titles": 0,
       "best": 25,
-      "tournaments": 2
-    },
-    {
-      "id": "3909275",
-      "tag": "Tontonious",
-      "slug": "user/c0202286",
-      "setWins": 1,
-      "setLosses": 4,
-      "gameWins": 3,
-      "gameLosses": 8,
-      "titles": 0,
-      "best": 33,
       "tournaments": 2
     },
     {
@@ -8554,6 +8698,30 @@
       "tournaments": 2
     },
     {
+      "id": "1253835",
+      "tag": "waddledee_legends",
+      "slug": "user/5e5d02a5",
+      "setWins": 0,
+      "setLosses": 4,
+      "gameWins": 0,
+      "gameLosses": 8,
+      "titles": 0,
+      "best": 25,
+      "tournaments": 2
+    },
+    {
+      "id": "3882771",
+      "tag": "Beans",
+      "slug": "user/96735243",
+      "setWins": 0,
+      "setLosses": 4,
+      "gameWins": 0,
+      "gameLosses": 8,
+      "titles": 0,
+      "best": 13,
+      "tournaments": 2
+    },
+    {
       "id": "3924800",
       "tag": "Dinoboy",
       "slug": null,
@@ -8563,30 +8731,6 @@
       "gameLosses": 8,
       "titles": 0,
       "best": 17,
-      "tournaments": 2
-    },
-    {
-      "id": "3717701",
-      "tag": "Tea N Tea",
-      "slug": "user/767d1f09",
-      "setWins": 0,
-      "setLosses": 6,
-      "gameWins": 1,
-      "gameLosses": 14,
-      "titles": 0,
-      "best": 9,
-      "tournaments": 2
-    },
-    {
-      "id": "3578009",
-      "tag": "Tony Tekken",
-      "slug": "user/eb6446eb",
-      "setWins": 0,
-      "setLosses": 2,
-      "gameWins": 1,
-      "gameLosses": 4,
-      "titles": 0,
-      "best": 33,
       "tournaments": 2
     },
     {
@@ -9370,6 +9514,18 @@
       "tournaments": 1
     },
     {
+      "id": "4023795",
+      "tag": "Legion",
+      "slug": null,
+      "setWins": 8,
+      "setLosses": 3,
+      "gameWins": 20,
+      "gameLosses": 10,
+      "titles": 1,
+      "best": 1,
+      "tournaments": 1
+    },
+    {
       "id": "989344",
       "tag": "DizzyKoF",
       "slug": "user/f350ff70",
@@ -9473,6 +9629,18 @@
       "setLosses": 2,
       "gameWins": 22,
       "gameLosses": 6,
+      "titles": 0,
+      "best": 3,
+      "tournaments": 1
+    },
+    {
+      "id": "4123886",
+      "tag": "UnbuffBane",
+      "slug": null,
+      "setWins": 7,
+      "setLosses": 4,
+      "gameWins": 16,
+      "gameLosses": 11,
       "titles": 0,
       "best": 3,
       "tournaments": 1
@@ -9643,18 +9811,6 @@
       "gameLosses": 12,
       "titles": 0,
       "best": 4,
-      "tournaments": 1
-    },
-    {
-      "id": "2340568",
-      "tag": "Demon20z",
-      "slug": "user/08e5efc9",
-      "setWins": 6,
-      "setLosses": 1,
-      "gameWins": 15,
-      "gameLosses": 7,
-      "titles": 1,
-      "best": 1,
       "tournaments": 1
     },
     {
@@ -9989,6 +10145,18 @@
       "setLosses": 1,
       "gameWins": 15,
       "gameLosses": 7,
+      "titles": 1,
+      "best": 1,
+      "tournaments": 1
+    },
+    {
+      "id": "160326",
+      "tag": "TRAIN",
+      "slug": "user/e9b49cbe",
+      "setWins": 5,
+      "setLosses": 0,
+      "gameWins": 13,
+      "gameLosses": 3,
       "titles": 1,
       "best": 1,
       "tournaments": 1
@@ -10594,6 +10762,30 @@
       "tournaments": 1
     },
     {
+      "id": "3373409",
+      "tag": "KHGC",
+      "slug": "user/dc735f7e",
+      "setWins": 4,
+      "setLosses": 4,
+      "gameWins": 8,
+      "gameLosses": 9,
+      "titles": 0,
+      "best": 9,
+      "tournaments": 1
+    },
+    {
+      "id": "3518844",
+      "tag": "nich",
+      "slug": "user/cb36ed68",
+      "setWins": 4,
+      "setLosses": 2,
+      "gameWins": 11,
+      "gameLosses": 7,
+      "titles": 0,
+      "best": 3,
+      "tournaments": 1
+    },
+    {
       "id": "3921823",
       "tag": "Genisis",
       "slug": null,
@@ -10649,18 +10841,6 @@
       "setLosses": 2,
       "gameWins": 9,
       "gameLosses": 5,
-      "titles": 0,
-      "best": 9,
-      "tournaments": 1
-    },
-    {
-      "id": "869665",
-      "tag": "Old_g_r_e_g",
-      "slug": "user/dd011b22",
-      "setWins": 4,
-      "setLosses": 2,
-      "gameWins": 10,
-      "gameLosses": 4,
       "titles": 0,
       "best": 9,
       "tournaments": 1
@@ -11590,6 +11770,30 @@
       "tournaments": 1
     },
     {
+      "id": "3882788",
+      "tag": "Holymuffdiver",
+      "slug": "user/ae443b21",
+      "setWins": 3,
+      "setLosses": 2,
+      "gameWins": 7,
+      "gameLosses": 5,
+      "titles": 0,
+      "best": 5,
+      "tournaments": 1
+    },
+    {
+      "id": "3887989",
+      "tag": "I Am Kenough",
+      "slug": "user/ffb506e5",
+      "setWins": 3,
+      "setLosses": 2,
+      "gameWins": 8,
+      "gameLosses": 4,
+      "titles": 0,
+      "best": 9,
+      "tournaments": 1
+    },
+    {
       "id": "3120785",
       "tag": "Venus",
       "slug": "user/67ffc029",
@@ -11622,7 +11826,55 @@
       "gameWins": 7,
       "gameLosses": 5,
       "titles": 0,
-      "best": null,
+      "best": 9,
+      "tournaments": 1
+    },
+    {
+      "id": "3895279",
+      "tag": "Lust",
+      "slug": null,
+      "setWins": 3,
+      "setLosses": 2,
+      "gameWins": 8,
+      "gameLosses": 5,
+      "titles": 0,
+      "best": 7,
+      "tournaments": 1
+    },
+    {
+      "id": "3921306",
+      "tag": "Skinny",
+      "slug": null,
+      "setWins": 3,
+      "setLosses": 2,
+      "gameWins": 7,
+      "gameLosses": 4,
+      "titles": 0,
+      "best": 9,
+      "tournaments": 1
+    },
+    {
+      "id": "3920661",
+      "tag": "Michael Scrivens",
+      "slug": null,
+      "setWins": 3,
+      "setLosses": 1,
+      "gameWins": 6,
+      "gameLosses": 4,
+      "titles": 0,
+      "best": 2,
+      "tournaments": 1
+    },
+    {
+      "id": "3920647",
+      "tag": "Blackstar Mack",
+      "slug": null,
+      "setWins": 3,
+      "setLosses": 1,
+      "gameWins": 8,
+      "gameLosses": 2,
+      "titles": 0,
+      "best": 3,
       "tournaments": 1
     },
     {
@@ -11777,18 +12029,6 @@
       "setLosses": 2,
       "gameWins": 6,
       "gameLosses": 6,
-      "titles": 0,
-      "best": 5,
-      "tournaments": 1
-    },
-    {
-      "id": "232716",
-      "tag": "ZomB",
-      "slug": "user/506cfd19",
-      "setWins": 3,
-      "setLosses": 2,
-      "gameWins": 11,
-      "gameLosses": 7,
       "titles": 0,
       "best": 5,
       "tournaments": 1
@@ -12055,18 +12295,6 @@
       "gameLosses": 6,
       "titles": 0,
       "best": 2,
-      "tournaments": 1
-    },
-    {
-      "id": "1125686",
-      "tag": "Perry",
-      "slug": "user/364a397a",
-      "setWins": 3,
-      "setLosses": 2,
-      "gameWins": 6,
-      "gameLosses": 5,
-      "titles": 0,
-      "best": 3,
       "tournaments": 1
     },
     {
@@ -12509,18 +12737,6 @@
       "setLosses": 2,
       "gameWins": 10,
       "gameLosses": 8,
-      "titles": 0,
-      "best": 2,
-      "tournaments": 1
-    },
-    {
-      "id": "421074",
-      "tag": "kualtek",
-      "slug": "user/ccf7a9a8",
-      "setWins": 3,
-      "setLosses": 4,
-      "gameWins": 8,
-      "gameLosses": 12,
       "titles": 0,
       "best": 2,
       "tournaments": 1
@@ -13126,6 +13342,42 @@
       "tournaments": 1
     },
     {
+      "id": "182397",
+      "tag": "BigT",
+      "slug": "user/a3a0167d",
+      "setWins": 2,
+      "setLosses": 2,
+      "gameWins": 6,
+      "gameLosses": 5,
+      "titles": 0,
+      "best": 9,
+      "tournaments": 1
+    },
+    {
+      "id": "3909436",
+      "tag": "Rad4eva",
+      "slug": "user/9fed1b27",
+      "setWins": 2,
+      "setLosses": 2,
+      "gameWins": 4,
+      "gameLosses": 4,
+      "titles": 0,
+      "best": 13,
+      "tournaments": 1
+    },
+    {
+      "id": "3909347",
+      "tag": "Okiru",
+      "slug": "user/c63254d8",
+      "setWins": 2,
+      "setLosses": 2,
+      "gameWins": 4,
+      "gameLosses": 4,
+      "titles": 0,
+      "best": 17,
+      "tournaments": 1
+    },
+    {
       "id": "3043024",
       "tag": "monatonin",
       "slug": "user/88593c51",
@@ -13147,6 +13399,90 @@
       "gameLosses": 9,
       "titles": 0,
       "best": 5,
+      "tournaments": 1
+    },
+    {
+      "id": "340275",
+      "tag": "Blackstar",
+      "slug": null,
+      "setWins": 2,
+      "setLosses": 2,
+      "gameWins": 8,
+      "gameLosses": 5,
+      "titles": 0,
+      "best": 5,
+      "tournaments": 1
+    },
+    {
+      "id": "858913",
+      "tag": "Mattisin",
+      "slug": null,
+      "setWins": 2,
+      "setLosses": 2,
+      "gameWins": 4,
+      "gameLosses": 5,
+      "titles": 0,
+      "best": 13,
+      "tournaments": 1
+    },
+    {
+      "id": "3921309",
+      "tag": "Sov",
+      "slug": null,
+      "setWins": 2,
+      "setLosses": 2,
+      "gameWins": 5,
+      "gameLosses": 5,
+      "titles": 0,
+      "best": 13,
+      "tournaments": 1
+    },
+    {
+      "id": "4975283",
+      "tag": "Zima",
+      "slug": null,
+      "setWins": 2,
+      "setLosses": 2,
+      "gameWins": 6,
+      "gameLosses": 5,
+      "titles": 0,
+      "best": 5,
+      "tournaments": 1
+    },
+    {
+      "id": "3920772",
+      "tag": "Arden Russell",
+      "slug": null,
+      "setWins": 2,
+      "setLosses": 1,
+      "gameWins": 4,
+      "gameLosses": 2,
+      "titles": 0,
+      "best": 5,
+      "tournaments": 1
+    },
+    {
+      "id": "3920615",
+      "tag": "Ken Waiglein",
+      "slug": null,
+      "setWins": 2,
+      "setLosses": 1,
+      "gameWins": 4,
+      "gameLosses": 2,
+      "titles": 0,
+      "best": 5,
+      "tournaments": 1
+    },
+    {
+      "id": "3920614",
+      "tag": "Sam Speciale",
+      "slug": null,
+      "setWins": 2,
+      "setLosses": 2,
+      "gameWins": 4,
+      "gameLosses": 6,
+      "titles": 0,
+      "best": 4,
       "tournaments": 1
     },
     {
@@ -13205,18 +13541,6 @@
       "setLosses": 2,
       "gameWins": 4,
       "gameLosses": 4,
-      "titles": 0,
-      "best": 25,
-      "tournaments": 1
-    },
-    {
-      "id": "3716519",
-      "tag": "Zero-Robin",
-      "slug": "user/461b877d",
-      "setWins": 2,
-      "setLosses": 2,
-      "gameWins": 5,
-      "gameLosses": 5,
       "titles": 0,
       "best": 25,
       "tournaments": 1
@@ -13519,18 +13843,6 @@
       "gameLosses": 4,
       "titles": 0,
       "best": 17,
-      "tournaments": 1
-    },
-    {
-      "id": "3909268",
-      "tag": "WaitingOnLei",
-      "slug": "user/4acfaeb8",
-      "setWins": 2,
-      "setLosses": 2,
-      "gameWins": 4,
-      "gameLosses": 4,
-      "titles": 0,
-      "best": 25,
       "tournaments": 1
     },
     {
@@ -15550,6 +15862,66 @@
       "tournaments": 1
     },
     {
+      "id": "3906596",
+      "tag": "Ultimo3003",
+      "slug": "user/fbed92cf",
+      "setWins": 1,
+      "setLosses": 2,
+      "gameWins": 3,
+      "gameLosses": 5,
+      "titles": 0,
+      "best": 13,
+      "tournaments": 1
+    },
+    {
+      "id": "3578010",
+      "tag": "Razorm",
+      "slug": "user/3bae04b5",
+      "setWins": 1,
+      "setLosses": 2,
+      "gameWins": 2,
+      "gameLosses": 4,
+      "titles": 0,
+      "best": 17,
+      "tournaments": 1
+    },
+    {
+      "id": "3899258",
+      "tag": "Mylo",
+      "slug": "user/8d7ec511",
+      "setWins": 1,
+      "setLosses": 2,
+      "gameWins": 3,
+      "gameLosses": 4,
+      "titles": 0,
+      "best": 17,
+      "tournaments": 1
+    },
+    {
+      "id": "3891088",
+      "tag": "Tojoblood",
+      "slug": "user/a7dafc0c",
+      "setWins": 1,
+      "setLosses": 2,
+      "gameWins": 2,
+      "gameLosses": 4,
+      "titles": 0,
+      "best": 17,
+      "tournaments": 1
+    },
+    {
+      "id": "3615634",
+      "tag": "merrill",
+      "slug": "user/fe64a9dc",
+      "setWins": 1,
+      "setLosses": 6,
+      "gameWins": 4,
+      "gameLosses": 13,
+      "titles": 0,
+      "best": 5,
+      "tournaments": 1
+    },
+    {
       "id": "3622183",
       "tag": "NuudleSalvo",
       "slug": null,
@@ -15558,7 +15930,19 @@
       "gameWins": 2,
       "gameLosses": 4,
       "titles": 0,
-      "best": null,
+      "best": 17,
+      "tournaments": 1
+    },
+    {
+      "id": "3882806",
+      "tag": "BoyTitan",
+      "slug": "user/9b053890",
+      "setWins": 1,
+      "setLosses": 1,
+      "gameWins": 2,
+      "gameLosses": 3,
+      "titles": 0,
+      "best": 13,
       "tournaments": 1
     },
     {
@@ -15582,7 +15966,103 @@
       "gameWins": 3,
       "gameLosses": 5,
       "titles": 0,
-      "best": null,
+      "best": 9,
+      "tournaments": 1
+    },
+    {
+      "id": "569035",
+      "tag": "licensetobill",
+      "slug": "user/0dc927d7",
+      "setWins": 1,
+      "setLosses": 2,
+      "gameWins": 4,
+      "gameLosses": 4,
+      "titles": 0,
+      "best": 9,
+      "tournaments": 1
+    },
+    {
+      "id": "3920776",
+      "tag": "Gavin Podsiadlo",
+      "slug": null,
+      "setWins": 1,
+      "setLosses": 1,
+      "gameWins": 2,
+      "gameLosses": 2,
+      "titles": 0,
+      "best": 5,
+      "tournaments": 1
+    },
+    {
+      "id": "3920746",
+      "tag": "Aria Tanner",
+      "slug": null,
+      "setWins": 1,
+      "setLosses": 1,
+      "gameWins": 2,
+      "gameLosses": 2,
+      "titles": 0,
+      "best": 9,
+      "tournaments": 1
+    },
+    {
+      "id": "3920742",
+      "tag": "Oliver Szafransk",
+      "slug": null,
+      "setWins": 1,
+      "setLosses": 1,
+      "gameWins": 2,
+      "gameLosses": 2,
+      "titles": 0,
+      "best": 9,
+      "tournaments": 1
+    },
+    {
+      "id": "3920715",
+      "tag": "Christoph Johnson",
+      "slug": null,
+      "setWins": 1,
+      "setLosses": 1,
+      "gameWins": 2,
+      "gameLosses": 3,
+      "titles": 0,
+      "best": 9,
+      "tournaments": 1
+    },
+    {
+      "id": "3920649",
+      "tag": "Franklin Duan Jr",
+      "slug": null,
+      "setWins": 1,
+      "setLosses": 1,
+      "gameWins": 2,
+      "gameLosses": 2,
+      "titles": 0,
+      "best": 9,
+      "tournaments": 1
+    },
+    {
+      "id": "3920639",
+      "tag": "Jack Cappizzollo",
+      "slug": null,
+      "setWins": 1,
+      "setLosses": 1,
+      "gameWins": 2,
+      "gameLosses": 3,
+      "titles": 0,
+      "best": 9,
+      "tournaments": 1
+    },
+    {
+      "id": "3920568",
+      "tag": "Julian Chapman",
+      "slug": null,
+      "setWins": 1,
+      "setLosses": 1,
+      "gameWins": 3,
+      "gameLosses": 2,
+      "titles": 0,
+      "best": 5,
       "tournaments": 1
     },
     {
@@ -15886,18 +16366,6 @@
       "tournaments": 1
     },
     {
-      "id": "3576865",
-      "tag": "Rosie Thorne",
-      "slug": "user/675755db",
-      "setWins": 1,
-      "setLosses": 6,
-      "gameWins": 4,
-      "gameLosses": 15,
-      "titles": 0,
-      "best": 9,
-      "tournaments": 1
-    },
-    {
       "id": "860125",
       "tag": "OnmyoKrow",
       "slug": "user/fc6749fb",
@@ -16111,18 +16579,6 @@
       "gameLosses": 4,
       "titles": 0,
       "best": 33,
-      "tournaments": 1
-    },
-    {
-      "id": "902470",
-      "tag": "LastKnownSurvivor",
-      "slug": "user/a97f0f99",
-      "setWins": 1,
-      "setLosses": 4,
-      "gameWins": 6,
-      "gameLosses": 11,
-      "titles": 0,
-      "best": 5,
       "tournaments": 1
     },
     {
@@ -19894,6 +20350,54 @@
       "tournaments": 1
     },
     {
+      "id": "3908774",
+      "tag": "Finn",
+      "slug": null,
+      "setWins": 0,
+      "setLosses": 2,
+      "gameWins": 1,
+      "gameLosses": 4,
+      "titles": 0,
+      "best": 17,
+      "tournaments": 1
+    },
+    {
+      "id": "3908465",
+      "tag": "MarioFan#69",
+      "slug": "user/a339a896",
+      "setWins": 0,
+      "setLosses": 2,
+      "gameWins": 0,
+      "gameLosses": 4,
+      "titles": 0,
+      "best": 13,
+      "tournaments": 1
+    },
+    {
+      "id": "3909699",
+      "tag": "fenea",
+      "slug": "user/9ba56037",
+      "setWins": 0,
+      "setLosses": 2,
+      "gameWins": 0,
+      "gameLosses": 4,
+      "titles": 0,
+      "best": 33,
+      "tournaments": 1
+    },
+    {
+      "id": "3905134",
+      "tag": "Beldeboy23",
+      "slug": "user/b53d7929",
+      "setWins": 0,
+      "setLosses": 0,
+      "gameWins": 0,
+      "gameLosses": 0,
+      "titles": 0,
+      "best": 25,
+      "tournaments": 1
+    },
+    {
       "id": "3874882",
       "tag": "UnfoundedVelocity",
       "slug": null,
@@ -19902,7 +20406,7 @@
       "gameWins": 1,
       "gameLosses": 4,
       "titles": 0,
-      "best": null,
+      "best": 33,
       "tournaments": 1
     },
     {
@@ -19914,7 +20418,7 @@
       "gameWins": 0,
       "gameLosses": 4,
       "titles": 0,
-      "best": null,
+      "best": 33,
       "tournaments": 1
     },
     {
@@ -19926,7 +20430,7 @@
       "gameWins": 0,
       "gameLosses": 4,
       "titles": 0,
-      "best": null,
+      "best": 33,
       "tournaments": 1
     },
     {
@@ -19938,7 +20442,7 @@
       "gameWins": 1,
       "gameLosses": 4,
       "titles": 0,
-      "best": null,
+      "best": 33,
       "tournaments": 1
     },
     {
@@ -19962,7 +20466,7 @@
       "gameWins": 0,
       "gameLosses": 4,
       "titles": 0,
-      "best": null,
+      "best": 17,
       "tournaments": 1
     },
     {
@@ -19974,7 +20478,7 @@
       "gameWins": 0,
       "gameLosses": 4,
       "titles": 0,
-      "best": null,
+      "best": 17,
       "tournaments": 1
     },
     {
@@ -19998,7 +20502,7 @@
       "gameWins": 0,
       "gameLosses": 0,
       "titles": 0,
-      "best": null,
+      "best": 17,
       "tournaments": 1
     },
     {
@@ -20010,7 +20514,7 @@
       "gameWins": 0,
       "gameLosses": 4,
       "titles": 0,
-      "best": null,
+      "best": 17,
       "tournaments": 1
     },
     {
@@ -20022,7 +20526,175 @@
       "gameWins": 0,
       "gameLosses": 4,
       "titles": 0,
-      "best": null,
+      "best": 13,
+      "tournaments": 1
+    },
+    {
+      "id": "3921409",
+      "tag": "J.Beasley",
+      "slug": null,
+      "setWins": 0,
+      "setLosses": 2,
+      "gameWins": 1,
+      "gameLosses": 4,
+      "titles": 0,
+      "best": 13,
+      "tournaments": 1
+    },
+    {
+      "id": "1251159",
+      "tag": "Demi",
+      "slug": "user/b149695c",
+      "setWins": 0,
+      "setLosses": 0,
+      "gameWins": 0,
+      "gameLosses": 0,
+      "titles": 0,
+      "best": 9,
+      "tournaments": 1
+    },
+    {
+      "id": "3920813",
+      "tag": "Kash Stratheran",
+      "slug": null,
+      "setWins": 0,
+      "setLosses": 1,
+      "gameWins": 0,
+      "gameLosses": 2,
+      "titles": 0,
+      "best": 9,
+      "tournaments": 1
+    },
+    {
+      "id": "3920768",
+      "tag": "Bernardo Mckirl",
+      "slug": null,
+      "setWins": 0,
+      "setLosses": 1,
+      "gameWins": 0,
+      "gameLosses": 2,
+      "titles": 0,
+      "best": 9,
+      "tournaments": 1
+    },
+    {
+      "id": "3920767",
+      "tag": "Johnathan Homer",
+      "slug": null,
+      "setWins": 0,
+      "setLosses": 1,
+      "gameWins": 0,
+      "gameLosses": 2,
+      "titles": 0,
+      "best": 17,
+      "tournaments": 1
+    },
+    {
+      "id": "3920745",
+      "tag": "Micah Tanner",
+      "slug": null,
+      "setWins": 0,
+      "setLosses": 1,
+      "gameWins": 1,
+      "gameLosses": 2,
+      "titles": 0,
+      "best": 17,
+      "tournaments": 1
+    },
+    {
+      "id": "3920741",
+      "tag": "Morgan Legan",
+      "slug": null,
+      "setWins": 0,
+      "setLosses": 1,
+      "gameWins": 0,
+      "gameLosses": 2,
+      "titles": 0,
+      "best": 17,
+      "tournaments": 1
+    },
+    {
+      "id": "3920695",
+      "tag": "Timothy Homer",
+      "slug": null,
+      "setWins": 0,
+      "setLosses": 1,
+      "gameWins": 1,
+      "gameLosses": 2,
+      "titles": 0,
+      "best": 17,
+      "tournaments": 1
+    },
+    {
+      "id": "3920693",
+      "tag": "Benjamin Homer",
+      "slug": null,
+      "setWins": 0,
+      "setLosses": 1,
+      "gameWins": 0,
+      "gameLosses": 2,
+      "titles": 0,
+      "best": 9,
+      "tournaments": 1
+    },
+    {
+      "id": "3920642",
+      "tag": "Landen Frost",
+      "slug": null,
+      "setWins": 0,
+      "setLosses": 1,
+      "gameWins": 0,
+      "gameLosses": 2,
+      "titles": 0,
+      "best": 17,
+      "tournaments": 1
+    },
+    {
+      "id": "3920617",
+      "tag": "Jacob Chimera",
+      "slug": null,
+      "setWins": 0,
+      "setLosses": 1,
+      "gameWins": 0,
+      "gameLosses": 2,
+      "titles": 0,
+      "best": 17,
+      "tournaments": 1
+    },
+    {
+      "id": "3920608",
+      "tag": "Jackson Watkins",
+      "slug": null,
+      "setWins": 0,
+      "setLosses": 0,
+      "gameWins": 0,
+      "gameLosses": 0,
+      "titles": 0,
+      "best": 17,
+      "tournaments": 1
+    },
+    {
+      "id": "3920591",
+      "tag": "Trevor Barren",
+      "slug": null,
+      "setWins": 0,
+      "setLosses": 1,
+      "gameWins": 0,
+      "gameLosses": 2,
+      "titles": 0,
+      "best": 17,
+      "tournaments": 1
+    },
+    {
+      "id": "3920545",
+      "tag": "Colin Ross",
+      "slug": null,
+      "setWins": 0,
+      "setLosses": 0,
+      "gameWins": 0,
+      "gameLosses": 0,
+      "titles": 0,
+      "best": 17,
       "tournaments": 1
     },
     {
@@ -20299,18 +20971,6 @@
       "gameLosses": 4,
       "titles": 0,
       "best": 17,
-      "tournaments": 1
-    },
-    {
-      "id": "3882771",
-      "tag": "Beans",
-      "slug": "user/96735243",
-      "setWins": 0,
-      "setLosses": 2,
-      "gameWins": 0,
-      "gameLosses": 4,
-      "titles": 0,
-      "best": 13,
       "tournaments": 1
     },
     {
@@ -20659,18 +21319,6 @@
       "gameLosses": 4,
       "titles": 0,
       "best": 13,
-      "tournaments": 1
-    },
-    {
-      "id": "7929",
-      "tag": "icactusdog",
-      "slug": "user/a42e8d94",
-      "setWins": 0,
-      "setLosses": 3,
-      "gameWins": 0,
-      "gameLosses": 9,
-      "titles": 0,
-      "best": 4,
       "tournaments": 1
     },
     {
@@ -25834,18 +26482,6 @@
       "tournaments": 1
     },
     {
-      "id": "1253835",
-      "tag": "waddledee_legends",
-      "slug": "user/5e5d02a5",
-      "setWins": 0,
-      "setLosses": 2,
-      "gameWins": 0,
-      "gameLosses": 4,
-      "titles": 0,
-      "best": null,
-      "tournaments": 1
-    },
-    {
       "id": "1402992",
       "tag": "JRose",
       "slug": "user/45c400bc",
@@ -29251,18 +29887,6 @@
       "gameLosses": 9,
       "titles": 0,
       "best": 7,
-      "tournaments": 0
-    },
-    {
-      "id": "3887989",
-      "tag": "I Am Kenough",
-      "slug": null,
-      "setWins": 3,
-      "setLosses": 2,
-      "gameWins": 8,
-      "gameLosses": 4,
-      "titles": 0,
-      "best": null,
       "tournaments": 0
     },
     {

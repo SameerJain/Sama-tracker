@@ -3,8 +3,20 @@
     "id": 635727,
     "name": "UB Playing Melee #16",
     "slug": "tournament/ub-playing-melee-16",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "45 Lee Rd, Buffalo, NY 14228, USA",
+    "numAttendees": 6,
     "startAt": 1707346800,
-    "isOnline": false
+    "endAt": 1707364800,
+    "isOnline": false,
+    "lat": 43.0004893,
+    "lng": -78.78497829999999,
+    "owner": {
+      "id": 171588
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1072910,
@@ -329,6 +341,7 @@
     }
   ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/ub-smash-royale"
+  "complete": true,
+  "fetchedAt": 1797692662545,
+  "source": "start.gg"
 }

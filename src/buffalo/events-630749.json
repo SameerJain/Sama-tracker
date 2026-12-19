@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1062983,
+    "name": "Ultimate Singles",
+    "slug": "tournament/smash-royale-7-spring-semester-opener/event/ultimate-singles",
+    "numEntrants": 41,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1062984,
+    "name": "Redemption Bracket",
+    "slug": "tournament/smash-royale-7-spring-semester-opener/event/redemption-bracket",
+    "numEntrants": 21,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]
