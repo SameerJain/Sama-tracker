@@ -1,0 +1,326 @@
+{
+  "tournament": {
+    "id": 984545,
+    "name": "Buffalo Weekly 12/19/2026",
+    "slug": "tournament/buffalo-weekly-12-19-2026",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 7,
+    "startAt": 1797717600,
+    "endAt": 1797737400,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1776190,
+    "name": "Tekken Tag Tournament 2",
+    "slug": "tournament/buffalo-weekly-12-19-2026/event/tekken-tag-tournament-2",
+    "numEntrants": 5,
+    "videogame": {
+      "id": 4985,
+      "displayName": "Tekken Tag Tournament 2"
+    }
+  },
+  "entrants": [
+    {
+      "name": "BFGC | ChaCha",
+      "players": [
+        {
+          "id": 152664,
+          "tag": "ChaCha",
+          "slug": "user/ae7dbbec"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Themail",
+      "players": [
+        {
+          "id": 2066733,
+          "tag": "Themail",
+          "slug": "user/45848e30"
+        }
+      ]
+    },
+    {
+      "name": "BFGC LegDay",
+      "players": [
+        {
+          "id": 3882764,
+          "tag": "BFGC LegDay",
+          "slug": "user/47af7bb0"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Swicked | Billie Smooth",
+      "players": [
+        {
+          "id": 4609624,
+          "tag": "Swicked | Billie Smooth",
+          "slug": "user/aaca1246"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | ATKofOpportunity",
+      "players": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity",
+          "slug": "user/17d4400c"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "BFGC | ChaCha",
+      "players": [
+        {
+          "id": 152664,
+          "tag": "ChaCha",
+          "slug": "user/ae7dbbec"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "BFGC | Themail",
+      "players": [
+        {
+          "id": 2066733,
+          "tag": "Themail",
+          "slug": "user/45848e30"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "BFGC | Swicked | Billie Smooth",
+      "players": [
+        {
+          "id": 4609624,
+          "tag": "Swicked | Billie Smooth",
+          "slug": "user/aaca1246"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "BFGC | ATKofOpportunity",
+      "players": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity",
+          "slug": "user/17d4400c"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "BFGC LegDay",
+      "players": [
+        {
+          "id": 3882764,
+          "tag": "BFGC LegDay",
+          "slug": "user/47af7bb0"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "111386718",
+      "wPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2066733,
+          "tag": "Themail"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "111386717",
+      "wPlayers": [
+        {
+          "id": 4609624,
+          "tag": "Swicked | Billie Smooth"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "111386716",
+      "wPlayers": [
+        {
+          "id": 2066733,
+          "tag": "Themail"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4609624,
+          "tag": "Swicked | Billie Smooth"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "111386715",
+      "wPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3882764,
+          "tag": "BFGC LegDay"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "111386714",
+      "wPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3882764,
+          "tag": "BFGC LegDay"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "111386713",
+      "wPlayers": [
+        {
+          "id": 2066733,
+          "tag": "Themail"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "111386712",
+      "wPlayers": [
+        {
+          "id": 4609624,
+          "tag": "Swicked | Billie Smooth"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3882764,
+          "tag": "BFGC LegDay"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "111386711",
+      "wPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "111386710",
+      "wPlayers": [
+        {
+          "id": 2066733,
+          "tag": "Themail"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3882764,
+          "tag": "BFGC LegDay"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "111386709",
+      "wPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4609624,
+          "tag": "Swicked | Billie Smooth"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797780023370,
+  "source": "start.gg"
+}

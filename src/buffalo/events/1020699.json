@@ -1,0 +1,935 @@
+{
+  "tournament": {
+    "id": 608904,
+    "name": "Grant Street City Showdown",
+    "slug": "tournament/grant-street-city-showdown-1",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "271 Grant St, Buffalo, NY 14213, USA",
+    "numAttendees": 33,
+    "startAt": 1702749600,
+    "endAt": 1702782000,
+    "isOnline": false,
+    "lat": 42.9213612,
+    "lng": -78.8899663,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1020699,
+    "name": "Ultimate singles",
+    "slug": "tournament/grant-street-city-showdown-1/event/ultimate-singles",
+    "numEntrants": 16,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "TTD | UpTilted",
+      "players": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted",
+          "slug": "user/e4fd7bcb"
+        }
+      ]
+    },
+    {
+      "name": "KIER",
+      "players": [
+        {
+          "id": 3788580,
+          "tag": "KIER",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "DG",
+      "players": [
+        {
+          "id": 2450682,
+          "tag": "DG",
+          "slug": "user/8f20fe51"
+        }
+      ]
+    },
+    {
+      "name": "PPB | Tone",
+      "players": [
+        {
+          "id": 1285997,
+          "tag": "Tone",
+          "slug": "user/4f0fe1f4"
+        }
+      ]
+    },
+    {
+      "name": "Crisis87",
+      "players": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87",
+          "slug": "user/f51ce922"
+        }
+      ]
+    },
+    {
+      "name": "Army of Faye | Kengar Dongatron",
+      "players": [
+        {
+          "id": 1535877,
+          "tag": "Kengar Dongatron",
+          "slug": "user/1fb34e55"
+        }
+      ]
+    },
+    {
+      "name": "716 | Fresh",
+      "players": [
+        {
+          "id": 271875,
+          "tag": "Fresh",
+          "slug": "user/149f52aa"
+        }
+      ]
+    },
+    {
+      "name": "Free Agent | MRW",
+      "players": [
+        {
+          "id": 297614,
+          "tag": "MRW",
+          "slug": "user/81aaff42"
+        }
+      ]
+    },
+    {
+      "name": "King Bishop",
+      "players": [
+        {
+          "id": 2530077,
+          "tag": "Bishop",
+          "slug": "user/d633150e"
+        }
+      ]
+    },
+    {
+      "name": "C",
+      "players": [
+        {
+          "id": 2649169,
+          "tag": "C",
+          "slug": "user/6170c063"
+        }
+      ]
+    },
+    {
+      "name": "winters",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "Pirate token",
+          "slug": "user/7564dbcc"
+        }
+      ]
+    },
+    {
+      "name": "716 | Zambo",
+      "players": [
+        {
+          "id": 181296,
+          "tag": "Zambo",
+          "slug": "user/8c2715a7"
+        }
+      ]
+    },
+    {
+      "name": "reverse",
+      "players": [
+        {
+          "id": 3563797,
+          "tag": "reverse",
+          "slug": "user/a4af1a55"
+        }
+      ]
+    },
+    {
+      "name": "716 | AnneHathawayFan",
+      "players": [
+        {
+          "id": 2982999,
+          "tag": "GetPlucked",
+          "slug": "user/4367a01b"
+        }
+      ]
+    },
+    {
+      "name": "Liyrex",
+      "players": [
+        {
+          "id": 67389,
+          "tag": "Liyrex",
+          "slug": "user/f07bd37d"
+        }
+      ]
+    },
+    {
+      "name": "ICYoyo",
+      "players": [
+        {
+          "id": 177352,
+          "tag": "ICYoyo",
+          "slug": "user/b67aa2d5"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Liyrex",
+      "players": [
+        {
+          "id": 67389,
+          "tag": "Liyrex",
+          "slug": "user/f07bd37d"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Free Agent | MRW",
+      "players": [
+        {
+          "id": 297614,
+          "tag": "MRW",
+          "slug": "user/81aaff42"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "716 | AnneHathawayFan",
+      "players": [
+        {
+          "id": 2982999,
+          "tag": "GetPlucked",
+          "slug": "user/4367a01b"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "TTD | UpTilted",
+      "players": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted",
+          "slug": "user/e4fd7bcb"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Army of Faye | Kengar Dongatron",
+      "players": [
+        {
+          "id": 1535877,
+          "tag": "Kengar Dongatron",
+          "slug": "user/1fb34e55"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "ICYoyo",
+      "players": [
+        {
+          "id": 177352,
+          "tag": "ICYoyo",
+          "slug": "user/b67aa2d5"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "PPB | Tone",
+      "players": [
+        {
+          "id": 1285997,
+          "tag": "Tone",
+          "slug": "user/4f0fe1f4"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "DG",
+      "players": [
+        {
+          "id": 2450682,
+          "tag": "DG",
+          "slug": "user/8f20fe51"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "C",
+      "players": [
+        {
+          "id": 2649169,
+          "tag": "C",
+          "slug": "user/6170c063"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Crisis87",
+      "players": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87",
+          "slug": "user/f51ce922"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "winters",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "Pirate token",
+          "slug": "user/7564dbcc"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "716 | Zambo",
+      "players": [
+        {
+          "id": 181296,
+          "tag": "Zambo",
+          "slug": "user/8c2715a7"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "KIER",
+      "players": [
+        {
+          "id": 3788580,
+          "tag": "KIER",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "716 | Fresh",
+      "players": [
+        {
+          "id": 271875,
+          "tag": "Fresh",
+          "slug": "user/149f52aa"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "King Bishop",
+      "players": [
+        {
+          "id": 2530077,
+          "tag": "Bishop",
+          "slug": "user/d633150e"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "reverse",
+      "players": [
+        {
+          "id": 3563797,
+          "tag": "reverse",
+          "slug": "user/a4af1a55"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "68762660",
+      "wPlayers": [
+        {
+          "id": 67389,
+          "tag": "Liyrex"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "68762659",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 67389,
+          "tag": "Liyrex"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "68762690",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2982999,
+          "tag": "GetPlucked"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "68762689",
+      "wPlayers": [
+        {
+          "id": 2982999,
+          "tag": "GetPlucked"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "68762688",
+      "wPlayers": [
+        {
+          "id": 2982999,
+          "tag": "GetPlucked"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1535877,
+          "tag": "Kengar Dongatron"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "68762686",
+      "wPlayers": [
+        {
+          "id": 1535877,
+          "tag": "Kengar Dongatron"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2450682,
+          "tag": "DG"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "68762687",
+      "wPlayers": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 177352,
+          "tag": "ICYoyo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "68762658",
+      "wPlayers": [
+        {
+          "id": 67389,
+          "tag": "Liyrex"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "68762685",
+      "wPlayers": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1285997,
+          "tag": "Tone"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "68762683",
+      "wPlayers": [
+        {
+          "id": 2450682,
+          "tag": "DG"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2649169,
+          "tag": "C"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "68762657",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2982999,
+          "tag": "GetPlucked"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "68762656",
+      "wPlayers": [
+        {
+          "id": 67389,
+          "tag": "Liyrex"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 177352,
+          "tag": "ICYoyo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "68762681",
+      "wPlayers": [
+        {
+          "id": 1285997,
+          "tag": "Tone"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 997342,
+          "tag": "Pirate token"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "68762682",
+      "wPlayers": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "68762684",
+      "wPlayers": [
+        {
+          "id": 1535877,
+          "tag": "Kengar Dongatron"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 181296,
+          "tag": "Zambo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "68762653",
+      "wPlayers": [
+        {
+          "id": 177352,
+          "tag": "ICYoyo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2649169,
+          "tag": "C"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "68762679",
+      "wPlayers": [
+        {
+          "id": 2450682,
+          "tag": "DG"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2530077,
+          "tag": "Bishop"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "68762678",
+      "wPlayers": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 271875,
+          "tag": "Fresh"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "68762654",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "68762680",
+      "wPlayers": [
+        {
+          "id": 181296,
+          "tag": "Zambo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3563797,
+          "tag": "reverse"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "68762655",
+      "wPlayers": [
+        {
+          "id": 2982999,
+          "tag": "GetPlucked"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 997342,
+          "tag": "Pirate token"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "68762649",
+      "wPlayers": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2450682,
+          "tag": "DG"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "68762646",
+      "wPlayers": [
+        {
+          "id": 2649169,
+          "tag": "C"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 271875,
+          "tag": "Fresh"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "68762677",
+      "wPlayers": [
+        {
+          "id": 1285997,
+          "tag": "Tone"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3788580,
+          "tag": "KIER"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "68762652",
+      "wPlayers": [
+        {
+          "id": 67389,
+          "tag": "Liyrex"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1535877,
+          "tag": "Kengar Dongatron"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "68762651",
+      "wPlayers": [
+        {
+          "id": 997342,
+          "tag": "Pirate token"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 181296,
+          "tag": "Zambo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "68762645",
+      "wPlayers": [
+        {
+          "id": 1535877,
+          "tag": "Kengar Dongatron"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1285997,
+          "tag": "Tone"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "68762647",
+      "wPlayers": [
+        {
+          "id": 177352,
+          "tag": "ICYoyo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "68762650",
+      "wPlayers": [
+        {
+          "id": 2982999,
+          "tag": "GetPlucked"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3563797,
+          "tag": "reverse"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "68762644",
+      "wPlayers": [
+        {
+          "id": 67389,
+          "tag": "Liyrex"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3788580,
+          "tag": "KIER"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "68762648",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2530077,
+          "tag": "Bishop"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797780023370,
+  "source": "start.gg"
+}

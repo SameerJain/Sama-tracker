@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1047304,
+    "name": "Street Fighter 6",
+    "slug": "tournament/bfgc-weeklies-12-30-2023/event/street-fighter-6",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  },
+  {
+    "id": 1047303,
+    "name": "GranBlue VS Rising",
+    "slug": "tournament/bfgc-weeklies-12-30-2023/event/granblue-vs-rising",
+    "numEntrants": 13,
+    "videogame": {
+      "id": 48548,
+      "displayName": "Granblue Fantasy Versus: Rising"
+    }
+  }
+]

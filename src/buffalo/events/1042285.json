@@ -3,10 +3,20 @@
     "id": 620327,
     "name": "Monday Night Smashball @ Heart of The Game 43 Christmas Game Night Edition",
     "slug": "tournament/monday-night-smashball-heart-of-the-game-43-christmas-game",
-    "startAt": 1702940400,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 41,
+    "startAt": 1702940400,
+    "endAt": 1702954800,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 103566
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1042285,
@@ -114,7 +124,7 @@
       "players": [
         {
           "id": 997342,
-          "tag": "winters",
+          "tag": "Pirate token",
           "slug": "user/7564dbcc"
         }
       ]
@@ -344,7 +354,7 @@
       "players": [
         {
           "id": 67578,
-          "tag": "Twisted Ego",
+          "tag": "twisted",
           "slug": "user/c8b1cf00"
         }
       ]
@@ -384,7 +394,7 @@
       "players": [
         {
           "id": 3331431,
-          "tag": "lucipawz",
+          "tag": "super sonic4420",
           "slug": "user/46892a0d"
         }
       ]
@@ -516,6 +526,369 @@
           "id": 297614,
           "tag": "MRW",
           "slug": "user/81aaff42"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "TTD | PolarChan",
+      "players": [
+        {
+          "id": 155979,
+          "tag": "PolarChan",
+          "slug": "user/8b77ad32"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "FERN | Jboss",
+      "players": [
+        {
+          "id": 490956,
+          "tag": "Jboss",
+          "slug": "user/605ea1fe"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "NMDusk",
+      "players": [
+        {
+          "id": 1468611,
+          "tag": "NMDusk",
+          "slug": "user/92b27005"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "TTD | UpTilted",
+      "players": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted",
+          "slug": "user/e4fd7bcb"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Twisted Ego",
+      "players": [
+        {
+          "id": 67578,
+          "tag": "twisted",
+          "slug": "user/c8b1cf00"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Hobart",
+      "players": [
+        {
+          "id": 1914833,
+          "tag": "Hobart",
+          "slug": "user/096aab73"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "ICYoyo",
+      "players": [
+        {
+          "id": 177352,
+          "tag": "ICYoyo",
+          "slug": "user/b67aa2d5"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "PPB | Szadubiii",
+      "players": [
+        {
+          "id": 3233312,
+          "tag": "Szadubiii",
+          "slug": "user/4f5ee124"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Dagel",
+      "players": [
+        {
+          "id": 179750,
+          "tag": "Dagel",
+          "slug": "user/a8a237c3"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Playmaker",
+      "players": [
+        {
+          "id": 2025333,
+          "tag": "Playmaker",
+          "slug": "user/ed019b4e"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Inari | Liakk",
+      "players": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420",
+          "slug": "user/46892a0d"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "MBS | Ethab Taxi",
+      "players": [
+        {
+          "id": 426564,
+          "tag": "ethan taxi",
+          "slug": "user/50b211e4"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "King David",
+      "players": [
+        {
+          "id": 1075630,
+          "tag": "King David",
+          "slug": "user/f5213d7a"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Stoodpython",
+      "players": [
+        {
+          "id": 2069742,
+          "tag": "Stoodpython",
+          "slug": "user/d678e024"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "THE HEAD RIPPEROFFER",
+      "players": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER",
+          "slug": "user/034f0f69"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Captinricard",
+      "players": [
+        {
+          "id": 2191110,
+          "tag": "captinricard",
+          "slug": "user/aed08833"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "King Bishop",
+      "players": [
+        {
+          "id": 2530077,
+          "tag": "Bishop",
+          "slug": "user/d633150e"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Crisis87",
+      "players": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87",
+          "slug": "user/f51ce922"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "TTD | WoJo",
+      "players": [
+        {
+          "id": 2976929,
+          "tag": "WoJo",
+          "slug": "user/6c707720"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "PPB | Tone",
+      "players": [
+        {
+          "id": 1285997,
+          "tag": "Tone",
+          "slug": "user/4f0fe1f4"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "DNY | ManA$S",
+      "players": [
+        {
+          "id": 1082864,
+          "tag": "Mr. BIG BU$INES$",
+          "slug": "user/91d19ff4"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Double_AA",
+      "players": [
+        {
+          "id": 3216222,
+          "tag": "Orbular",
+          "slug": "user/7371261a"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "TruBlu",
+      "players": [
+        {
+          "id": 155981,
+          "tag": "TruBlu",
+          "slug": "user/78d4c455"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "DG",
+      "players": [
+        {
+          "id": 2450682,
+          "tag": "DG",
+          "slug": "user/8f20fe51"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "C",
+      "players": [
+        {
+          "id": 2649169,
+          "tag": "C",
+          "slug": "user/6170c063"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "Firework",
+      "players": [
+        {
+          "id": 3480773,
+          "tag": "vital",
+          "slug": "user/c33e0a31"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "LeoSaber",
+      "players": [
+        {
+          "id": 1636524,
+          "tag": "LeoSaber",
+          "slug": "user/c4add54e"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "Springy",
+      "players": [
+        {
+          "id": 3790749,
+          "tag": "Springy",
+          "slug": "user/feb098cd"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "DNY | Scrimblo",
+      "players": [
+        {
+          "id": 2348185,
+          "tag": "Drew",
+          "slug": "user/8fe5cb57"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "TTD | SWISH",
+      "players": [
+        {
+          "id": 148134,
+          "tag": "SWISH",
+          "slug": "user/b325655c"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "winters",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "Pirate token",
+          "slug": "user/7564dbcc"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "PG | Anima",
+      "players": [
+        {
+          "id": 1382067,
+          "tag": "Anima",
+          "slug": "user/cd296666"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "716 | Zambo",
+      "players": [
+        {
+          "id": 181296,
+          "tag": "Zambo",
+          "slug": "user/8c2715a7"
         }
       ]
     }
@@ -748,7 +1121,7 @@
       "lPlayers": [
         {
           "id": 67578,
-          "tag": "Twisted Ego"
+          "tag": "twisted"
         }
       ],
       "wScore": 2,
@@ -814,13 +1187,13 @@
       "wPlayers": [
         {
           "id": 67578,
-          "tag": "Twisted Ego"
+          "tag": "twisted"
         }
       ],
       "lPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "wScore": 2,
@@ -1144,7 +1517,7 @@
       "lPlayers": [
         {
           "id": 67578,
-          "tag": "Twisted Ego"
+          "tag": "twisted"
         }
       ],
       "wScore": 2,
@@ -1336,7 +1709,7 @@
       "wPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "lPlayers": [
@@ -1540,7 +1913,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "wScore": 2,
@@ -1630,7 +2003,7 @@
       "lPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "wScore": 2,
@@ -1786,7 +2159,7 @@
       "wPlayers": [
         {
           "id": 67578,
-          "tag": "Twisted Ego"
+          "tag": "twisted"
         }
       ],
       "lPlayers": [
@@ -1876,7 +2249,7 @@
       "wPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "lPlayers": [
@@ -1918,7 +2291,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "wScore": 2,
@@ -1963,6 +2336,7 @@
     }
   ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/monday-night-smashball"
+  "complete": true,
+  "fetchedAt": 1797780023370,
+  "source": "start.gg"
 }

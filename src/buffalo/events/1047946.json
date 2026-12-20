@@ -1,0 +1,521 @@
+{
+  "tournament": {
+    "id": 623201,
+    "name": "BFGC Weeklies 01/06/2024",
+    "slug": "tournament/bfgc-weeklies-01-06-2024",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 15,
+    "startAt": 1704567600,
+    "endAt": 1704596400,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1047946,
+    "name": "Guilty Gear Xrd REV2",
+    "slug": "tournament/bfgc-weeklies-01-06-2024/event/guilty-gear-xrd-rev2",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 36,
+      "displayName": "Guilty Gear Xrd REV2"
+    }
+  },
+  "entrants": [
+    {
+      "name": "ZomB",
+      "players": [
+        {
+          "id": 232716,
+          "tag": "ZomB",
+          "slug": "user/506cfd19"
+        }
+      ]
+    },
+    {
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "name": "McMoney",
+      "players": [
+        {
+          "id": 155175,
+          "tag": "McMoney",
+          "slug": "user/ecccc1e7"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | ChaCha",
+      "players": [
+        {
+          "id": 152664,
+          "tag": "ChaCha",
+          "slug": "user/ae7dbbec"
+        }
+      ]
+    },
+    {
+      "name": "PG | Blackstar",
+      "players": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar",
+          "slug": "user/843b9a62"
+        }
+      ]
+    },
+    {
+      "name": "Chungus Gaming | Virginity Theft",
+      "players": [
+        {
+          "id": 853202,
+          "tag": "Virginity Theft",
+          "slug": "user/b2372ba8"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | ZomB",
+      "players": [
+        {
+          "id": 182366,
+          "tag": "ZomB",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "BFGC | ATKofOpportunity",
+      "players": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity",
+          "slug": "user/17d4400c"
+        }
+      ]
+    },
+    {
+      "name": "Nepped Hazama",
+      "players": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama",
+          "slug": "user/405082de"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Scromblo",
+      "players": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo",
+          "slug": "user/7a8528e7"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 3,
+      "name": "ZomB",
+      "players": [
+        {
+          "id": 232716,
+          "tag": "ZomB",
+          "slug": "user/506cfd19"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "BFGC | Scromblo",
+      "players": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo",
+          "slug": "user/7a8528e7"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "BFGC | ChaCha",
+      "players": [
+        {
+          "id": 152664,
+          "tag": "ChaCha",
+          "slug": "user/ae7dbbec"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Nepped Hazama",
+      "players": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama",
+          "slug": "user/405082de"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "McMoney",
+      "players": [
+        {
+          "id": 155175,
+          "tag": "McMoney",
+          "slug": "user/ecccc1e7"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "PG | Blackstar",
+      "players": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar",
+          "slug": "user/843b9a62"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Chungus Gaming | Virginity Theft",
+      "players": [
+        {
+          "id": 853202,
+          "tag": "Virginity Theft",
+          "slug": "user/b2372ba8"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | ATKofOpportunity",
+      "players": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity",
+          "slug": "user/17d4400c"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | ZomB",
+      "players": [
+        {
+          "id": 182366,
+          "tag": "ZomB",
+          "slug": null
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "69288708",
+      "wPlayers": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "69288706",
+      "wPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "69288707",
+      "wPlayers": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "69288675",
+      "wPlayers": [
+        {
+          "id": 232716,
+          "tag": "ZomB"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "69288705",
+      "wPlayers": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 853202,
+          "tag": "Virginity Theft"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "69288702",
+      "wPlayers": [
+        {
+          "id": 853202,
+          "tag": "Virginity Theft"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "69288676",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "69288672",
+      "wPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 853202,
+          "tag": "Virginity Theft"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "69288704",
+      "wPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "69288671",
+      "wPlayers": [
+        {
+          "id": 232716,
+          "tag": "ZomB"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "69288673",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "69288700",
+      "wPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 182366,
+          "tag": "ZomB"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "69288664",
+      "wPlayers": [
+        {
+          "id": 3802586,
+          "tag": "Scromblo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "69288674",
+      "wPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 182366,
+          "tag": "ZomB"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "69288668",
+      "wPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2307497,
+          "tag": "ATKofOpportunity"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797780023370,
+  "source": "start.gg"
+}

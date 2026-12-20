@@ -1,0 +1,736 @@
+{
+  "tournament": {
+    "id": 620357,
+    "name": "Pummel @ Pallet Town #1",
+    "slug": "tournament/pummel-pallet-town-1",
+    "city": "Depew",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "6041 Transit Rd, Depew, NY 14043, USA",
+    "numAttendees": 25,
+    "startAt": 1704603600,
+    "endAt": 1704675600,
+    "isOnline": false,
+    "lat": 42.919735,
+    "lng": -78.6963696,
+    "owner": {
+      "id": 17322
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1042352,
+    "name": "Melee Doubles",
+    "slug": "tournament/pummel-pallet-town-1/event/melee-doubles",
+    "numEntrants": 9,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Jank / MonkHB",
+      "players": [
+        {
+          "id": 14579,
+          "tag": "Jank",
+          "slug": "user/85f4b8dd"
+        },
+        {
+          "id": 478482,
+          "tag": "MonkHB",
+          "slug": "user/ce6a92cb"
+        }
+      ]
+    },
+    {
+      "name": "Clay / Legion",
+      "players": [
+        {
+          "id": 26934,
+          "tag": "Clay",
+          "slug": "user/300dd499"
+        },
+        {
+          "id": 3983973,
+          "tag": "Legion",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "BING / BK_Rib",
+      "players": [
+        {
+          "id": 47727,
+          "tag": "BING",
+          "slug": "user/c875a8c3"
+        },
+        {
+          "id": 1442352,
+          "tag": "BK_Rib",
+          "slug": "user/85d1e6f9"
+        }
+      ]
+    },
+    {
+      "name": "Fatz / Pasta Salad",
+      "players": [
+        {
+          "id": 3810101,
+          "tag": "Fatz",
+          "slug": null
+        },
+        {
+          "id": 3810102,
+          "tag": "Pasta Salad",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "merrill / ayeMerks",
+      "players": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks",
+          "slug": "user/8d6a2ea4"
+        },
+        {
+          "id": 3615634,
+          "tag": "merrill",
+          "slug": "user/fe64a9dc"
+        }
+      ]
+    },
+    {
+      "name": "AyeVee / MOOSE",
+      "players": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie",
+          "slug": "user/e3e3095f"
+        },
+        {
+          "id": 63992,
+          "tag": "MOOSE",
+          "slug": "user/fda325a3"
+        }
+      ]
+    },
+    {
+      "name": "Zanya / MetiCu",
+      "players": [
+        {
+          "id": 35478,
+          "tag": "MetiCu",
+          "slug": "user/827e3e04"
+        },
+        {
+          "id": 266892,
+          "tag": "Zanya",
+          "slug": "user/99a355dd"
+        }
+      ]
+    },
+    {
+      "name": "InsertURL / Bodie",
+      "players": [
+        {
+          "id": 3274028,
+          "tag": "Bodie",
+          "slug": "user/c3c36dca"
+        },
+        {
+          "id": 3312121,
+          "tag": "InsertURL",
+          "slug": "user/bb6534dc"
+        }
+      ]
+    },
+    {
+      "name": "Skitter / magnumgunn3r",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        },
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r",
+          "slug": "user/09da061a"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Zanya / MetiCu",
+      "players": [
+        {
+          "id": 35478,
+          "tag": "MetiCu",
+          "slug": "user/827e3e04"
+        },
+        {
+          "id": 266892,
+          "tag": "Zanya",
+          "slug": "user/99a355dd"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Clay / Legion",
+      "players": [
+        {
+          "id": 26934,
+          "tag": "Clay",
+          "slug": "user/300dd499"
+        },
+        {
+          "id": 3983973,
+          "tag": "Legion",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "AyeVee / MOOSE",
+      "players": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie",
+          "slug": "user/e3e3095f"
+        },
+        {
+          "id": 63992,
+          "tag": "MOOSE",
+          "slug": "user/fda325a3"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "BING / BK_Rib",
+      "players": [
+        {
+          "id": 47727,
+          "tag": "BING",
+          "slug": "user/c875a8c3"
+        },
+        {
+          "id": 1442352,
+          "tag": "BK_Rib",
+          "slug": "user/85d1e6f9"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Skitter / magnumgunn3r",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        },
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r",
+          "slug": "user/09da061a"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Jank / MonkHB",
+      "players": [
+        {
+          "id": 14579,
+          "tag": "Jank",
+          "slug": "user/85f4b8dd"
+        },
+        {
+          "id": 478482,
+          "tag": "MonkHB",
+          "slug": "user/ce6a92cb"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "merrill / ayeMerks",
+      "players": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks",
+          "slug": "user/8d6a2ea4"
+        },
+        {
+          "id": 3615634,
+          "tag": "merrill",
+          "slug": "user/fe64a9dc"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "InsertURL / Bodie",
+      "players": [
+        {
+          "id": 3274028,
+          "tag": "Bodie",
+          "slug": "user/c3c36dca"
+        },
+        {
+          "id": 3312121,
+          "tag": "InsertURL",
+          "slug": "user/bb6534dc"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Fatz / Pasta Salad",
+      "players": [
+        {
+          "id": 3810101,
+          "tag": "Fatz",
+          "slug": null
+        },
+        {
+          "id": 3810102,
+          "tag": "Pasta Salad",
+          "slug": null
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "69310354",
+      "wPlayers": [
+        {
+          "id": 35478,
+          "tag": "MetiCu"
+        },
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26934,
+          "tag": "Clay"
+        },
+        {
+          "id": 3983973,
+          "tag": "Legion"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "69310385",
+      "wPlayers": [
+        {
+          "id": 26934,
+          "tag": "Clay"
+        },
+        {
+          "id": 3983973,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        },
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "69310384",
+      "wPlayers": [
+        {
+          "id": 26934,
+          "tag": "Clay"
+        },
+        {
+          "id": 3983973,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 47727,
+          "tag": "BING"
+        },
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "69310382",
+      "wPlayers": [
+        {
+          "id": 26934,
+          "tag": "Clay"
+        },
+        {
+          "id": 3983973,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        },
+        {
+          "id": 478482,
+          "tag": "MonkHB"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "69310353",
+      "wPlayers": [
+        {
+          "id": 35478,
+          "tag": "MetiCu"
+        },
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        },
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "69310383",
+      "wPlayers": [
+        {
+          "id": 47727,
+          "tag": "BING"
+        },
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        },
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "69310380",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        },
+        {
+          "id": 478482,
+          "tag": "MonkHB"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks"
+        },
+        {
+          "id": 3615634,
+          "tag": "merrill"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "69310351",
+      "wPlayers": [
+        {
+          "id": 35478,
+          "tag": "MetiCu"
+        },
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26934,
+          "tag": "Clay"
+        },
+        {
+          "id": 3983973,
+          "tag": "Legion"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "69310381",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        },
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3274028,
+          "tag": "Bodie"
+        },
+        {
+          "id": 3312121,
+          "tag": "InsertURL"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "69310352",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        },
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 47727,
+          "tag": "BING"
+        },
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "69310376",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        },
+        {
+          "id": 478482,
+          "tag": "MonkHB"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3810101,
+          "tag": "Fatz"
+        },
+        {
+          "id": 3810102,
+          "tag": "Pasta Salad"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "69310347",
+      "wPlayers": [
+        {
+          "id": 35478,
+          "tag": "MetiCu"
+        },
+        {
+          "id": 266892,
+          "tag": "Zanya"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3274028,
+          "tag": "Bodie"
+        },
+        {
+          "id": 3312121,
+          "tag": "InsertURL"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "69310350",
+      "wPlayers": [
+        {
+          "id": 47727,
+          "tag": "BING"
+        },
+        {
+          "id": 1442352,
+          "tag": "BK_Rib"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        },
+        {
+          "id": 478482,
+          "tag": "MonkHB"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "69310348",
+      "wPlayers": [
+        {
+          "id": 26934,
+          "tag": "Clay"
+        },
+        {
+          "id": 3983973,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        },
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "69310340",
+      "wPlayers": [
+        {
+          "id": 3274028,
+          "tag": "Bodie"
+        },
+        {
+          "id": 3312121,
+          "tag": "InsertURL"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3810101,
+          "tag": "Fatz"
+        },
+        {
+          "id": 3810102,
+          "tag": "Pasta Salad"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "69310349",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        },
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks"
+        },
+        {
+          "id": 3615634,
+          "tag": "merrill"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797780023370,
+  "source": "start.gg"
+}

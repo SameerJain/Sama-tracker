@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1024924,
+    "name": "Boomers X Zoomers Round 2",
+    "slug": "tournament/grant-street-city-showdown-1/event/boomers-x-zoomers-round-2",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  },
+  {
+    "id": 1020699,
+    "name": "Ultimate singles",
+    "slug": "tournament/grant-street-city-showdown-1/event/ultimate-singles",
+    "numEntrants": 16,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1020696,
+    "name": "Street Fighter 6",
+    "slug": "tournament/grant-street-city-showdown-1/event/street-fighter-6",
+    "numEntrants": 15,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  },
+  {
+    "id": 1020697,
+    "name": "Mortal Kombat 1",
+    "slug": "tournament/grant-street-city-showdown-1/event/mortal-kombat-1",
+    "numEntrants": 7,
+    "videogame": {
+      "id": 48599,
+      "displayName": "Mortal Kombat 1"
+    }
+  }
+]

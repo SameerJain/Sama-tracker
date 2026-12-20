@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1059421,
+    "name": "Play-In Bracket",
+    "slug": "tournament/the-trillion-dollar-playoffs/event/play-in-bracket",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1059423,
+    "name": "Main Bracket",
+    "slug": "tournament/the-trillion-dollar-playoffs/event/main-bracket",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

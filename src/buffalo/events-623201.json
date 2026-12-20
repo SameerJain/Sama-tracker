@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1047946,
+    "name": "Guilty Gear Xrd REV2",
+    "slug": "tournament/bfgc-weeklies-01-06-2024/event/guilty-gear-xrd-rev2",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 36,
+      "displayName": "Guilty Gear Xrd REV2"
+    }
+  },
+  {
+    "id": 1047947,
+    "name": "UNI:CLR",
+    "slug": "tournament/bfgc-weeklies-01-06-2024/event/uni-clr",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 33870,
+      "displayName": "Under Night In-Birth Exe:Late[cl-r]"
+    }
+  }
+]

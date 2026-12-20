@@ -1,0 +1,461 @@
+{
+  "tournament": {
+    "id": 620357,
+    "name": "Pummel @ Pallet Town #1",
+    "slug": "tournament/pummel-pallet-town-1",
+    "city": "Depew",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "6041 Transit Rd, Depew, NY 14043, USA",
+    "numAttendees": 25,
+    "startAt": 1704603600,
+    "endAt": 1704675600,
+    "isOnline": false,
+    "lat": 42.919735,
+    "lng": -78.6963696,
+    "owner": {
+      "id": 17322
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1042353,
+    "name": "Melee Amateur bracket",
+    "slug": "tournament/pummel-pallet-town-1/event/melee-amateur-bracket",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "name": "BigRigBlues",
+      "players": [
+        {
+          "id": 2161187,
+          "tag": "BigRigBlues",
+          "slug": "user/bb8abd8b"
+        }
+      ]
+    },
+    {
+      "name": "IBMA | merrill",
+      "players": [
+        {
+          "id": 3615634,
+          "tag": "merrill",
+          "slug": "user/fe64a9dc"
+        }
+      ]
+    },
+    {
+      "name": "ayeMerks",
+      "players": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks",
+          "slug": "user/8d6a2ea4"
+        }
+      ]
+    },
+    {
+      "name": "IBMA | InsertURL",
+      "players": [
+        {
+          "id": 3312121,
+          "tag": "InsertURL",
+          "slug": "user/bb6534dc"
+        }
+      ]
+    },
+    {
+      "name": "IBMA | Bodie",
+      "players": [
+        {
+          "id": 3274028,
+          "tag": "Bodie",
+          "slug": "user/c3c36dca"
+        }
+      ]
+    },
+    {
+      "name": "Nancy",
+      "players": [
+        {
+          "id": 2825618,
+          "tag": "Yoshidabomb",
+          "slug": "user/2426cde3"
+        }
+      ]
+    },
+    {
+      "name": "Swoggles",
+      "players": [
+        {
+          "id": 704402,
+          "tag": "Swoggles",
+          "slug": "user/22590b9b"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Swoggles",
+      "players": [
+        {
+          "id": 704402,
+          "tag": "Swoggles",
+          "slug": "user/22590b9b"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "ayeMerks",
+      "players": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks",
+          "slug": "user/8d6a2ea4"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "BigRigBlues",
+      "players": [
+        {
+          "id": 2161187,
+          "tag": "BigRigBlues",
+          "slug": "user/bb8abd8b"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "IBMA | merrill",
+      "players": [
+        {
+          "id": 3615634,
+          "tag": "merrill",
+          "slug": "user/fe64a9dc"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "IBMA | Bodie",
+      "players": [
+        {
+          "id": 3274028,
+          "tag": "Bodie",
+          "slug": "user/c3c36dca"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Nancy",
+      "players": [
+        {
+          "id": 2825618,
+          "tag": "Yoshidabomb",
+          "slug": "user/2426cde3"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "IBMA | InsertURL",
+      "players": [
+        {
+          "id": 3312121,
+          "tag": "InsertURL",
+          "slug": "user/bb6534dc"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "69315942",
+      "wPlayers": [
+        {
+          "id": 704402,
+          "tag": "Swoggles"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "69315957",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "69315956",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2161187,
+          "tag": "BigRigBlues"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "69315954",
+      "wPlayers": [
+        {
+          "id": 2161187,
+          "tag": "BigRigBlues"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3274028,
+          "tag": "Bodie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "69315952",
+      "wPlayers": [
+        {
+          "id": 3274028,
+          "tag": "Bodie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2825618,
+          "tag": "Yoshidabomb"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "69315955",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3615634,
+          "tag": "merrill"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "69315941",
+      "wPlayers": [
+        {
+          "id": 704402,
+          "tag": "Swoggles"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "69315953",
+      "wPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3312121,
+          "tag": "InsertURL"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "69315939",
+      "wPlayers": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3615634,
+          "tag": "merrill"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "69315940",
+      "wPlayers": [
+        {
+          "id": 704402,
+          "tag": "Swoggles"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2161187,
+          "tag": "BigRigBlues"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "69315936",
+      "wPlayers": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3274028,
+          "tag": "Bodie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "69315935",
+      "wPlayers": [
+        {
+          "id": 3615634,
+          "tag": "merrill"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2825618,
+          "tag": "Yoshidabomb"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "69315937",
+      "wPlayers": [
+        {
+          "id": 704402,
+          "tag": "Swoggles"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "69315938",
+      "wPlayers": [
+        {
+          "id": 2161187,
+          "tag": "BigRigBlues"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3312121,
+          "tag": "InsertURL"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797780023370,
+  "source": "start.gg"
+}
