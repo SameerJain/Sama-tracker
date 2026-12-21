@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1024952,
+    "name": "Carl's Pick?",
+    "slug": "tournament/bfgc-weeklies-11-18-2023/event/carl-s-pick",
+    "numEntrants": 5,
+    "videogame": {
+      "id": 33599,
+      "displayName": "Mystery Game"
+    }
+  },
+  {
+    "id": 1024962,
+    "name": "Street Fighter 6 Team Battle (KOF Style)",
+    "slug": "tournament/bfgc-weeklies-11-18-2023/event/street-fighter-6-team-battle-kof-style",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  },
+  {
+    "id": 1024961,
+    "name": "Samurai Shodown",
+    "slug": "tournament/bfgc-weeklies-11-18-2023/event/samurai-shodown",
+    "numEntrants": 13,
+    "videogame": {
+      "id": 3568,
+      "displayName": "SAMURAI SHODOWN"
+    }
+  }
+]

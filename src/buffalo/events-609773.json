@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1022553,
+    "name": "Ultimate Doubles",
+    "slug": "tournament/push-gsnc-weekly-7-1/event/ultimate-doubles",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1022314,
+    "name": "Ultimate singles",
+    "slug": "tournament/push-gsnc-weekly-7-1/event/ultimate-singles",
+    "numEntrants": 7,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]
