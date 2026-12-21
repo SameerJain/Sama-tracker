@@ -145,7 +145,8 @@ const STAT_COMMANDS = new Set(COMMAND_GROUPS.stats.commands);
 // every public reply stays in the posts channel or its threads, or the stats channel when /t-o channels sets one.
 // settings stay reachable for setup, matchmaking has its own channel choice, and /t-o saved-list only ever answers privately
 function wrongChannel(interaction, name = interaction.commandName) {
-  if (ANYWHERE.includes(interaction.commandName) || interaction.commandName === 'matchmaking') return null;
+  if (interaction.commandName === 'matchmaking') return null;
+  if (ANYWHERE.includes(interaction.commandName) && !state.messages.sportsMainOnly) return null;
   if (interaction.commandName === 't-o' && (['t-o auto-posts', 't-o standings', 't-o schedule', 't-o channels', 't-o feature-select'].includes(commandName(interaction)) || commandName(interaction).startsWith('t-o saved-list '))) return null;
   const statsId = STAT_COMMANDS.has(name) ? state.channels?.stats ?? null : null;
   const channelId = statsId || postsChannelId();

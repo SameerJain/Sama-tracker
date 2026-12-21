@@ -347,13 +347,15 @@ export function masterScript(doc, win) {
       textChannels.map((channel) => `<option value="${esc(channel.id)}"${current === channel.id ? ' selected' : ''}>#${esc(channel.name)}</option>`).join('')}</select><small role="status"></small></span>`;
     const channelRows = [
       ['Main bot channel', 'Commands, plus anything below set to Same as main channel', channelPicker('data-main-channel aria-label="Main bot channel"', s.channelId, s.channelId ? '' : 'Not picked yet')],
+      ['Bills and Sabres fan commands', '<code>/go-bills</code> and <code>/go-sabres</code>. Final scores still follow automatic posts.',
+        `<span class="switch"><select data-sports-channel aria-label="Bills and Sabres fan commands"><option value="any"${settings.sportsMainOnly ? '' : ' selected'}>Any channel</option><option value="main"${settings.sportsMainOnly ? ' selected' : ''}>Main bot channel</option></select></span>`],
       ...Object.entries(s.channelAreas).map(([area, { label, about }]) => [
         esc(label), esc(about), channelPicker(`data-area-channel="${esc(area)}" aria-label="${esc(label)}"`, s.areaChannels?.[area] ?? '', 'Same as main channel'),
       ]),
     ];
     html += section('Channels', 'Choose where the bot posts and answers commands.',
       table(['Area', 'What goes there', 'Channel'], channelRows, '')
-      + actions(command('t-o channels', 'Use the main channel for everything', { same: 'all' })));
+      + actions(command('t-o channels', 'Use the main channel for automatic posts and stats', { same: 'all' })));
 
     html += section('Auto-post settings', 'How automatic posts look and when they go out.',
       `<dl><dt>Threads</dt><dd>${esc(s.threadModes[settings.threads])}</dd>`
@@ -608,6 +610,18 @@ export function masterScript(doc, win) {
   const statRepliesChanged = ({ value }) => pick('[data-stat-replies]', 't-o feature-select', { stat_replies: value }, () => snap.settings.statReplies === value);
   const toRoleChanged = ({ value }) => { if (value) pick('[data-to-role]', 't-o role set', { role: value }, () => snap.toRole.id === value); };
 
+  async function sportsChannelChanged(input) {
+    const server = snap.current;
+    input.disabled = true;
+    try {
+      await act('sports-channel', { channel: input.value });
+      if (snap.current === server) say('Saved the channel for Bills and Sabres fan commands.');
+    } catch (err) {
+      if (snap.current === server) say(err.message, true);
+    }
+    if (snap.current === server) await load(false);
+  }
+
   function mainChannelChanged({ value }) {
     if (value) pick('[data-main-channel]', 't-o auto-posts', { channel: value }, () => snap.channelId === value);
   }
@@ -796,6 +810,8 @@ export function masterScript(doc, win) {
     if (input) stage(input);
     const statReplies = event.target.closest('[data-stat-replies]');
     if (statReplies) statRepliesChanged(statReplies);
+    const sportsChannel = event.target.closest('[data-sports-channel]');
+    if (sportsChannel) sportsChannelChanged(sportsChannel);
     const mainChannel = event.target.closest('[data-main-channel]');
     if (mainChannel) mainChannelChanged(mainChannel);
     const areaChannel = event.target.closest('[data-area-channel]');

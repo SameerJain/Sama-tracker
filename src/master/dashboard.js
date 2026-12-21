@@ -533,6 +533,12 @@ export async function masterAction(guildId, action, params = {}) {
     if (state.emergency?.killed && !(action === 'command' && params.name === 'sama-status')) {
       return { error: 'The bot is stopped. Turn it back on in the Emergency section.' };
     }
+    if (action === 'sports-channel') {
+      if (!['any', 'main'].includes(params.channel)) return { error: 'Choose any channel or the main bot channel.' };
+      state.messages.sportsMainOnly = params.channel === 'main';
+      save();
+      return { ok: true };
+    }
     if (action === 'apply-preset') return applyPreset(current, params.preset);
     if (action === 'preview-tracking') return previewTracking(current, params);
     if (action === 'track-players') return trackPlayers(current, params.token);

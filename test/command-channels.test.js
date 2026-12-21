@@ -97,17 +97,23 @@ test('public report buttons in the old channel point to the new bot channel', as
   assert.ok(reply.flags & MessageFlags.Ephemeral);
 });
 
-test('/go-bills and /go-sabres work in any channel, and in DMs and group chats', async () => {
+test('fan commands default to any channel and can follow the main channel without restricting DMs', async () => {
   state.channelId = 'bots';
   const realFetch = globalThis.fetch;
   globalThis.fetch = async () => { throw new Error('offline'); };
   try {
     for (const commandName of ['go-bills', 'go-sabres']) {
-      // a channel that isn't the bot's, then a DM, which has no server
-      for (const where of [{ channelId: 'general', guild: guild('bots', 'general') }, { channelId: 'dm', guild: null }]) {
+      const server = guild('bots', 'general');
+      for (const { channelId, guild, parent, mainOnly } of [
+        { channelId: 'general', guild: server },
+        { channelId: 'bots', guild: server, mainOnly: true },
+        { channelId: 'thread', guild: server, parent: 'bots', mainOnly: true },
+        { channelId: 'dm', guild: null, mainOnly: true },
+      ]) {
+        state.messages = mainOnly ? { sportsMainOnly: true } : {};
         const calls = [];
         await handleCommand({
-          commandName, ...where, channel: { id: where.channelId, isThread: () => false }, user: { id: 'someone' },
+          commandName, guild, channelId, channel: { id: channelId, parentId: parent, isThread: () => !!parent }, user: { id: 'someone' },
           options: { getSubcommandGroup: () => null, getSubcommand: () => null },
           deferReply: async () => calls.push('defer'),
           editReply: async (reply) => calls.push(reply),
@@ -116,6 +122,10 @@ test('/go-bills and /go-sabres work in any channel, and in DMs and group chats',
         assert.equal(calls[0], 'defer', JSON.stringify(calls));
         assert.doesNotMatch(JSON.stringify(calls), /Use the bot in/);
       }
+      state.messages = { sportsMainOnly: true };
+      const blocked = await run(commandName);
+      assert.match(blocked.content, /Use the bot in <#bots>/);
+      assert.ok(blocked.flags & MessageFlags.Ephemeral);
     }
   } finally {
     globalThis.fetch = realFetch;

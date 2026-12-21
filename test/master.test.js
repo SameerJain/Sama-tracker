@@ -1166,6 +1166,23 @@ test('the Features list has every command group and every automatic post once', 
   assert.deepEqual([...posts].sort(), Object.keys(snap.switches).sort());
 });
 
+test('the Channels picker saves the fan command scope and restores it after a refused choice', async () => {
+  const { $ } = page();
+  const picker = () => $('view').querySelector('[data-sports-channel]');
+  await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
+  assert.match($('view').innerHTML, /value="any" selected>Any channel/);
+  for (const channel of ['main', 'invalid', 'any']) {
+    const input = picker();
+    input.value = channel;
+    input.dispatch('change');
+    await until(() => picker() !== input);
+    assert.equal(state.messages.sportsMainOnly, channel !== 'any');
+    if (channel === 'invalid') assert.match($('msg').textContent, /Choose any channel/);
+    else assert.match($('msg').textContent, /Saved the channel/);
+    assert.match($('view').innerHTML, channel === 'any' ? /value="any" selected>Any channel/ : /value="main" selected>Main bot channel/);
+  }
+});
+
 test('command groups flip as switches that run /t-o feature-select, and the overview shows the Tournament starting list', async (t) => {
   const set = t.mock.method(guild.commands, 'set');
   const { $ } = page();
