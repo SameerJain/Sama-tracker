@@ -38,7 +38,10 @@ globalThis.fetch = async (url, options) => {
   // someone to look up, with a long history, for a command that asks start.gg plenty of times
   const person = { id: 7, slug: 'user/deadbeef', images: [], player: { id: 70, gamerTag: 'Looked Up' }, authorizations: [] };
   let data = {};
-  if (query.includes('user(slug')) data = { user: person };
+  if (query.includes('user(slug')) {
+    console.log('FAKE looked up a start.gg profile');
+    data = { user: person };
+  }
   else if (query.includes('sets(') || query.includes('events(query:')) data = { player: { sets: { pageInfo: { totalPages: scenario.pages ?? 1 }, nodes: [] } }, user: { events: { pageInfo: { totalPages: 1 }, nodes: [] } } };
   return { ok: true, status: 200, json: async () => ({ data }) };
 };

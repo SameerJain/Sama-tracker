@@ -24,8 +24,7 @@ export const isMultiGuild = () => process.env.MULTI_GUILD === 'true';
 // posted, streamed, called and dqs are set and entrant ids already announced.
 // regPings, streamPings and callPings are discord ids with /notification-settings registration, streams or calls on. regDmPings and
 // startDmPings are the same for the 1-hour DMs before registration closes and before the start.
-// toRole is the TO role: { id, members, seeded }. id is the discord role, members the discord ids the bot has seen
-// with it, for /t-o role list, and seeded whether the first TO got it.
+// toRole holds the Discord role id and the members seen with it for /t-o role list.
 //
 // tournaments are keyed by id: the ones tracked players are in, and tracked ones.
 //   tracked: { by, at, because? }. All tournaments use the server's automatic post settings.
@@ -100,7 +99,7 @@ const emptyGuild = {
   players: {}, links: {}, accounts: {},
   posted: [], streamed: [], called: [], dqs: [],
   regPings: [], streamPings: [], callPings: [], regDmPings: [], startDmPings: [],
-  toRole: { id: null, members: [], seeded: false },
+  toRole: { id: null, members: [] },
   regRole: null,
   tournaments: {},
   socials: [], messages: {}, weeklyRecap: null, weeklyResults: null, savedWeekly: null, weeklyUpcoming: null,

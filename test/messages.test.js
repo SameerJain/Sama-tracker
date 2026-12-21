@@ -99,7 +99,7 @@ test('only TOs can change settings', async () => {
     roles: { cache: Object.assign(new Map([[role.id, role]]), { find: fn => [role].find(fn) }) },
     members: { cache: new Map([[to.id, to]]) },
   };
-  state.toRole = { id: role.id, members: [], seeded: true };
+  state.toRole = { id: role.id, members: [] };
   const changed = await configure({ sets: false }, false, guild, to.id);
   assert.match(changed.content, /Set results:\*\* off/);
   assert.equal(state.messages.sets, false);

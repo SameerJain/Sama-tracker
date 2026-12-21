@@ -139,7 +139,7 @@ async function run(commandName, user, { group = null, subcommand = null, values 
 }
 const now = clock();
 const trackedLocal = () => {
-  state.toRole = { id: null, members: [], seeded: false };
+  state.toRole = { id: null, members: [] };
   state.tournaments = {
     7: { id: 7, name: 'Local', slug: 'tournament/local', startAt: now + 3600, endAt: now + 7200, entries: [], userIds: [], tracked: { by: 'manual', at: now - 60, posts: {} }, reminder: {} },
   };
@@ -336,7 +336,7 @@ test('every tournament follows /t-o auto-posts, even one with its own setting sa
 
 test('auto-track picks up tournaments by name or by how many tracked players registered, never a 128+ one or one a TO stopped', async () => {
   const { autoTrack } = tracker;
-  state.toRole = { id: null, members: [], seeded: false };
+  state.toRole = { id: null, members: [] };
   state.players = { 1: { userId: 1, tag: 'Crew' }, 2: { userId: 2, tag: 'Rival' } };
   const upcoming = (id, more = {}) => ({ id, name: `Weekly ${id}`, slug: `tournament/weekly-${id}`, startAt: now + 3600, endAt: now + 7200, entries: [], userIds: [], events: [], ...more });
   state.tournaments = { 1: upcoming(1, { name: 'JRock 4' }), 2: upcoming(2, { userIds: [1, 2] }), 3: upcoming(3, { userIds: [1] }) };

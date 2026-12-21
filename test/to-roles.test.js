@@ -12,7 +12,7 @@ const { toSetMatchmaking, toSetReminders, findRegRole } = await import('../src/c
 after(() => rmSync(directory, { recursive: true, force: true }));
 
 beforeEach(() => {
-  Object.assign(state, { toRole: { id: null, members: [], seeded: false }, regRole: null, matchmaking: {}, players: {}, links: {} });
+  Object.assign(state, { toRole: { id: null, members: [] }, regRole: null, matchmaking: {}, players: {}, links: {} });
 });
 
 function guild(roles = []) {

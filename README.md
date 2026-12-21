@@ -167,13 +167,11 @@ The weekly cards use the recap schedule, Sunday at 9 pm New York time by default
 
 TOs can change `/t-o auto-posts` and `/t-o standings`, manage tracking and pings for anyone, remove anyone from the Slippi watchlist, and use `/t-o tournament` and `/t-o cleanup`. Only TOs add or remove TOs. The role grants no Discord permissions.
 
-The bot makes the TO role when first needed. A role named `TO` also counts, and `/t-o role set` can select any role. Renaming the selected role does not break it. Matchmaking and reg reminder roles work the same way: the bot makes each one when first needed, a TO can point it at an existing role instead, and renaming that role keeps working. Until the role exists, **Manage Server** counts as TO access. Afterward, **Manage Server** can change the selected role but grants no other TO tools. `/t-o role list` shows TOs after they use a command.
+If there is no TO role, someone with **Manage Server** can use `/t-o role add` to create it and give it to the person they choose. A role named `TO` also counts, and `/t-o role set` can select any role. Renaming the selected role does not break it. Matchmaking and reg reminder roles work the same way: the bot makes each one when first needed, a TO can point it at an existing role instead, and renaming that role keeps working. Until the role exists, **Manage Server** counts as TO access. Afterward, **Manage Server** can change the selected role but grants no other TO tools. `/t-o role list` shows TOs after they use a command.
 
 Existing ping roles must already be mentionable, below the bot's role, and free of staff permissions. They cannot be managed integration roles, the TO role or @everyone: members can give themselves these roles. Remapping a matchmaking role clears its saved expiry timers so an old timer cannot remove the new role.
 
 `/t-o` is hidden from everyone without **Manage Server**, so members only see the commands they can use. To let TOs without Manage Server see it, go to Server Settings > Integrations > Sama-tracker and allow the TO role on `/t-o`. Discord decides who sees them, and the bot still checks for the TO role.
-
-On the bot's first start, Samatron gets the role through the Discord connected to their start.gg.
 
 ### Notification settings
 
@@ -460,7 +458,7 @@ You need Node.js 22.9 or newer, a Discord bot and a start.gg API token.
    ```
 
 5. Move the bot's role above **Reg Reminders** so it can hand out that role. Keep the name `Reg Reminders`, since `/notification-settings registration` looks for it. The TO and matchmaking roles the bot makes start below its own. If you make them yourself, use `/t-o role set` for a TO role with another name, and keep roles the bot hands out below its role.
-6. The bot gives Samatron's start.gg account the TO role on its first start. On your own copy, change `FIRST_TO` in `src/commands/to.js` to your start.gg profile, or hand yourself the role in server settings.
+6. The bot never assigns TO roles on startup or when it joins a server. To use an existing staff role, run `/t-o role set` with **Manage Server**.
 
 | Variable | Required | What it's for |
 | --- | --- | --- |

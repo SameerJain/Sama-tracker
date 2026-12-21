@@ -82,6 +82,7 @@ test('a good start warns about what posts can\'t do, goes live, and a shutdown s
   assert.match(err, /missing Attach Files in #posts/);
   assert.match(out, /FAKE registered \d+/);
   assert.match(out, /logged in as Bot#0, posting in #posts/);
+  assert.doesNotMatch(out, /FAKE looked up a start.gg profile/);
   assert.equal(out.match(/got \w+, saving and signing off/g).length, 1);
   assert.match(out, /FAKE destroyed/);
 });
@@ -228,6 +229,7 @@ test('a multi-server start goes through each server\'s channel, skipping what it
   assert.match(err, /missing permissions in #locked \(Locked\): SendMessages/);
   assert.match(out, /posting in #good \(Good\)/);
   assert.match(out, /joined New Server, run \/t-o auto-posts/);
+  assert.doesNotMatch(out, /FAKE looked up a start.gg profile/);
   const { guilds } = JSON.parse(readFileSync(join(dir, 'state.json'), 'utf8'));
   assert.ok(guilds.new.messages.commandsOff.includes('stats'));
   assert.equal(guilds.new.messages.sets, false);

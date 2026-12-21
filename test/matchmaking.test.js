@@ -19,7 +19,7 @@ beforeEach(() => {
   state.matchmakingChannels = {};
   state.matchmakingExpiry = {};
   forgetSearches();
-  state.toRole = { id: null, members: [], seeded: false };
+  state.toRole = { id: null, members: [] };
 });
 
 // a server with these roles. made is what the bot asked discord to create.

@@ -3,7 +3,6 @@ import { anywhereCommands, buttonFailed, clearLeftoverCommands, handleAutocomple
 import { ANYWHERE, COMMAND_GROUPS } from './commands/definitions.js';
 import { inTurn } from './commands/turns.js';
 import { failureMessage } from './commands/shared.js';
-import { seedFirstTO } from './commands/to.js';
 import { badToken, checkToken } from './startgg.js';
 import { missingThreadPermissions, startTracking, stopTracking, dropGuildChannel } from './tracker.js';
 import { handleMention } from './mentions.js';
@@ -178,10 +177,6 @@ async function bootMulti() {
   }
 
   goLive();
-  // in the background, it asks start.gg who the first TO is, per server
-  for (const guild of guilds) {
-    guildLocal.run(guild.id, () => seedFirstTO(guild)).catch(console.error);
-  }
 }
 
 // one server and one channel, both from the env
@@ -205,8 +200,6 @@ async function bootSingle() {
   console.log(`logged in as ${client.user.tag}, posting in #${channel.name}`);
   warnPosting(channel, `#${channel.name}`, messageSettings().threads !== 'off');
   goLive(channel);
-  // in the background, it asks start.gg who the first TO is
-  seedFirstTO(guild);
 }
 
 client.once(Events.ClientReady, () => (isMultiGuild() ? bootMulti() : bootSingle()));
@@ -216,7 +209,6 @@ if (isMultiGuild()) {
   client.on(Events.GuildCreate, async (guild) => {
     await registerGuild(guild);
     console.log(`joined ${guild.name}, run /t-o auto-posts channel:#channel there`);
-    guildLocal.run(guild.id, () => seedFirstTO(guild)).catch(console.error);
   });
   // the saved entry stays for a rejoin, but checks skip it and the channel cache goes,
   // so a server the bot left costs no fetches until it's back

@@ -145,7 +145,7 @@ async function reset() {
   state.links = {};
   state.tournaments = {};
   state.discordEvents = {};
-  state.toRole = { id: null, members: [], seeded: false };
+  state.toRole = { id: null, members: [] };
   state.messages = {};
   byId = {};
   asked.length = 0;

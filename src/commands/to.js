@@ -1,5 +1,4 @@
 import { PermissionFlagsBits, escapeMarkdown } from 'discord.js';
-import * as startgg from '../startgg.js';
 import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
 import { serverMembers } from '../accounts.js';
@@ -9,9 +8,6 @@ import { replyEphemeral, sendEmbeds, t } from './shared.js';
 
 // the role's name when the bot makes it. one made by hand with this name counts too
 const TO_ROLE = 'TO';
-// the first TO, given the role once so someone can hand out the rest. found by the discord on their start.gg,
-// the only proof of who someone is. only once, so another TO can still take it off them
-const FIRST_TO = 'user/f64a83c8';
 // discord's code for missing permissions, which includes a role sitting above the bot's
 const MISSING_PERMISSIONS = 50013;
 // /t-o role list goes by the TOs the bot has seen, since listing everyone with a role needs a privileged intent
@@ -172,27 +168,6 @@ async function toList(interaction) {
   return sendEmbeds(interaction, [embeds.toList(tos, role.name)]);
 }
 
-// gives the first TO the role, once, so there's someone to hand out the rest. runs in the background at
-// startup and tries again on the next one until it works
-async function seedFirstTO(guild) {
-  if (state.toRole.seeded || !guild) return;
-  try {
-    const player = await startgg.getPlayer(FIRST_TO);
-    const member = player?.discordId && await guild.members.fetch(player.discordId).catch(() => null);
-    if (!member) {
-      console.error(`couldn't give the first TO the role: ${FIRST_TO} needs this server's Discord connected on start.gg`);
-      return;
-    }
-    const role = findRole(guild) ?? await makeRole(guild);
-    if (!hasRole(member, role)) await member.roles.add(role, 'first TO');
-    remember(member.id);
-    state.toRole.seeded = true;
-    save();
-  } catch (err) {
-    console.error('giving the first TO the role failed:', err.message);
-  }
-}
-
 // /t-o role set-matchmaking game: role:: point Ultimate or Melee pings at a role that already exists,
 // like a wifi role. needs Manage Server, since it changes who gets pinged
 async function toSetMatchmaking(interaction) {
@@ -249,4 +224,4 @@ function findRegRole(guild) {
   return role ?? null;
 }
 
-export { isTO, notTO, toAdd, toSet, toRemove, toList, toSetMatchmaking, toSetReminders, findRegRole, seedFirstTO, TO_ROLE, FIRST_TO };
+export { isTO, notTO, toAdd, toSet, toRemove, toList, toSetMatchmaking, toSetReminders, findRegRole, TO_ROLE };

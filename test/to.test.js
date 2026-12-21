@@ -5,24 +5,18 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { MessageFlags } from 'discord.js';
 
-// the TO role: who can hand it out, what it lets someone change for other people, and the first TO
+// the TO role: who can hand it out, what it lets someone change for other people
 const directory = mkdtempSync(join(tmpdir(), 'sama-to-'));
 process.env.STATE_DIR = directory;
 // the fun posts would call Claude on import
 delete process.env.ANTHROPIC_API_KEY;
 const { state } = await import('../src/store.js');
 const { handleCommand } = await import('../src/commands/index.js');
-const { seedFirstTO, FIRST_TO } = await import('../src/commands/to.js');
-const startgg = await import('../src/startgg.js');
-startgg.setRequestGap(0);
 const slippi = await import('../src/slippi.js');
 slippi.setRequestGap(0);
 const originalFetch = globalThis.fetch;
 after(() => { globalThis.fetch = originalFetch; rmSync(directory, { recursive: true, force: true }); });
 
-// start.gg has the first TO with this discord connected, unless firstDiscord is null. slippi has these codes
-let firstDiscord = 'sama-discord';
-let startggAsked = 0;
 const slippiUsers = ['FAN#1', 'OTHER#2'].map((code, i) => ({
   fbUid: `uid-${i}`, displayName: code.split('#')[0], connectCode: { code },
   rankedNetplayProfile: { id: `RANKED_SINGLES-uid-${i}-season-5`, ratingOrdinal: 1500, ratingUpdateCount: 20, wins: 10, losses: 5, characters: [] },
@@ -33,11 +27,6 @@ globalThis.fetch = async (url, options) => {
   if (String(url).includes('internal.slippi.gg')) {
     const found = (value) => slippiUsers.find((each) => each.fbUid === value || each.connectCode.code === value) ?? null;
     return { ok: true, json: async () => ({ data: Object.fromEntries(Object.entries(variables).map(([name, value]) => [name.replace('v', 'u'), found(value)])) }) };
-  }
-  startggAsked++;
-  if (query.includes('user(slug:')) {
-    const authorizations = firstDiscord ? [{ externalId: firstDiscord }] : [];
-    return { ok: true, json: async () => ({ data: { user: { id: 1, slug: variables.slug, images: [], player: { id: 10, gamerTag: 'Samatron' }, authorizations } } }) };
   }
   throw new Error(`no fake for ${query.slice(0, 80)}`);
 };
@@ -110,10 +99,8 @@ const said = (calls) => {
 beforeEach(() => {
   roles = new Map();
   members = new Map();
-  firstDiscord = 'sama-discord';
-  startggAsked = 0;
   Object.assign(state, {
-    toRole: { id: null, members: [], seeded: false }, players: {}, links: {}, slippi: {}, slippiSkipped: [], messages: {},
+    toRole: { id: null, members: [] }, players: {}, links: {}, slippi: {}, slippiSkipped: [], messages: {},
   });
 });
 
@@ -207,7 +194,7 @@ test('/t-o role list shows the TOs the bot has seen, dropping anyone who left or
   const lost = member('lost-discord');
   members.set(kept.id, kept);
   members.set(lost.id, lost);
-  state.toRole = { id: 'to-role', members: ['kept-discord', 'lost-discord', 'left-discord'], seeded: true };
+  state.toRole = { id: 'to-role', members: ['kept-discord', 'lost-discord', 'left-discord'] };
   const calls = await run('t-o', 'anyone-discord', { subcommand: 'list' });
   const card = JSON.stringify(calls.findLast(([kind]) => kind === 'edit')[1].embeds[0]);
   assert.match(card, /TOs · 1/);
@@ -218,35 +205,6 @@ test('/t-o role list shows the TOs the bot has seen, dropping anyone who left or
   roles.clear();
   const none = JSON.stringify((await run('t-o', 'anyone-discord', { subcommand: 'list' })).at(-1)[1].embeds[0]);
   assert.match(none, /There's no TO role yet, so anyone with Manage Server counts as a TO/);
-});
-
-test('the first TO gets the role once, by the discord on their start.gg, and another TO can take it off for good', async () => {
-  assert.equal(FIRST_TO, 'user/f64a83c8');
-  const sama = member('sama-discord');
-  members.set(sama.id, sama);
-  await seedFirstTO(guild);
-  assert.ok(sama.roles.cache.has('made-role'));
-  assert.deepEqual(state.toRole, { id: 'made-role', members: ['sama-discord'], seeded: true });
-
-  // taken off by another TO, a restart doesn't hand it back or ask start.gg again
-  sama.roles.cache.clear();
-  startggAsked = 0;
-  await seedFirstTO(guild);
-  assert.equal(startggAsked, 0);
-  assert.ok(!sama.roles.cache.has('made-role'));
-});
-
-test('the first TO waits for their start.gg to have their discord, and for them to be in the server', async () => {
-  firstDiscord = null;
-  await seedFirstTO(guild);
-  assert.equal(state.toRole.seeded, false);
-  firstDiscord = 'sama-discord';
-  await seedFirstTO(guild);
-  assert.equal(state.toRole.seeded, false);
-  assert.deepEqual([...roles.values()], []);
-  members.set('sama-discord', member('sama-discord'));
-  await seedFirstTO(guild);
-  assert.equal(state.toRole.seeded, true);
 });
 
 test('anyone can put their own code on the slippi watchlist and take it off, and only TOs someone else\'s', async () => {

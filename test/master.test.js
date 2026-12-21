@@ -675,7 +675,7 @@ test('TOs are added, removed and re-roled from the overview, with every group of
     fakeMembers.get(MEMBER).roles.cache.clear();
   });
   // its own thing, not a feature switch: the role picker and remove buttons run whatever the groups say
-  state.toRole = { id: TO_ROLE, members: [OWNER, MEMBER], seeded: true };
+  state.toRole = { id: TO_ROLE, members: [OWNER, MEMBER] };
   const ownerRoles = fakeMembers.get(OWNER).roles.cache;
   const memberRoles = fakeMembers.get(MEMBER).roles.cache;
   ownerRoles.clear(); ownerRoles.add(TO_ROLE); ownerRoles.add(OTHER_ROLE);

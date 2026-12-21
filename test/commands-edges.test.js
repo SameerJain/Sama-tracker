@@ -21,7 +21,7 @@ const { MATCHMAKING } = await import('../src/commands/definitions.js');
 const { trackAdd, upcoming } = await import('../src/commands/players.js');
 const { bracket } = await import('../src/commands/registration.js');
 const { headToHead, scout, predict, oddsWithSlippi } = await import('../src/commands/stats.js');
-const { toAdd, toRemove, seedFirstTO } = await import('../src/commands/to.js');
+const { toAdd, toRemove } = await import('../src/commands/to.js');
 const { tournamentAdd } = await import('../src/commands/tournaments.js');
 const { setHistory, doublesEvents } = await import('../src/commands/history.js');
 const startgg = await import('../src/startgg.js');
@@ -424,7 +424,7 @@ test('melee odds take in slippi ratings when both are ranked, and carry on witho
   assert.equal(failed.profiles, null);
 });
 
-test('/t-o role add needs someone in the server, and taking the role off says when the bot can\'t', async (t) => {
+test('/t-o role add needs someone in the server, and taking the role off says when the bot can\'t', async () => {
   const left = command({ user: { id: 'gone' }, guild: server() });
   await toAdd(left.run);
   assert.match(left.text(), /Pick someone in this server/);
@@ -440,15 +440,6 @@ test('/t-o role add needs someone in the server, and taking the role off says wh
 
   const broken = command({ guild, member: person('me', { roleIds: ['to'] }), user: { id: 'them' }, memberOf: person('them', { roleIds: ['to'], remove: () => { throw new Error('Discord is out'); } }) });
   await assert.rejects(toRemove(broken.run), /Discord is out/);
-
-  // the first TO comes on the next start when start.gg can't say who that is
-  const said = [];
-  t.mock.method(console, 'error', (...line) => said.push(line.join(' ')));
-  state.toRole = {};
-  startggSays(nothingGoes);
-  await seedFirstTO(guild);
-  assert.match(said.join('\n'), /giving the first TO the role failed/);
-  assert.notEqual(state.toRole.seeded, true);
 });
 
 test('tracking a tournament warns when its thread can\'t start, and why', async () => {

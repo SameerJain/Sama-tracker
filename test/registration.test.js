@@ -381,7 +381,7 @@ test('/t-o tournament add with reminders off or registration closed still tracks
 test('/t-o tournament commands go by the TO role once the server has one, and Manage Server only before then', async () => {
   mockStartgg();
   state.messages = { registration: false };
-  state.toRole = { id: null, members: [], seeded: false };
+  state.toRole = { id: null, members: [] };
   state.tournaments = {};
   const run = interaction('t-o', { tournament: 'local' }, undefined, undefined, { group: 'tournament', subcommand: 'add', manager: false, to: true });
   await handleCommand(run);

@@ -21,7 +21,7 @@ test('wrong-typed keys fall back, good ones stay', async () => {
   const cleaned = cleanState({ players: [], posted: {}, toRole: null, weeklyRecap: 'soon', deploy: 7, tournaments: { 1: { id: 1 } }, futureKey: 1 });
   assert.deepEqual(cleaned.players, {});
   assert.deepEqual(cleaned.posted, []);
-  assert.deepEqual(cleaned.toRole, { id: null, members: [], seeded: false });
+  assert.deepEqual(cleaned.toRole, { id: null, members: [] });
   assert.equal(cleaned.weeklyRecap, null);
   assert.equal(cleaned.deploy, null);
   assert.deepEqual(cleaned.tournaments, { 1: { id: 1 } });
