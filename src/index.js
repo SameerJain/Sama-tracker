@@ -135,6 +135,7 @@ async function registerGuild(guild) {
     const entry = forGuild(guild.id);
     entry.messages.commandsOff = Object.keys(COMMAND_GROUPS);
     for (const type of Object.keys(MESSAGE_TYPES)) entry.messages[type] = false;
+    entry.messages.backOnline = false;
     save();
   }
   await guildLocal.run(guild.id, () => registerCommands(guild.commands, guild.id));

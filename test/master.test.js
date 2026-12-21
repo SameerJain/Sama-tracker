@@ -1166,6 +1166,59 @@ test('the Features list has every command group and every automatic post once', 
   assert.deepEqual([...posts].sort(), Object.keys(snap.switches).sort());
 });
 
+test('Who sees /help keeps every private reply off the channel, including verbose follow-ups', async (t) => {
+  const before = state.messages;
+  const channel = guild.channels.cache.get(TEXT);
+  const sent = [];
+  t.after(() => { state.messages = before; delete channel.send; });
+  // With every post enabled the Spanish help needs a follow-up.
+  state.messages = { language: 'es', ...Object.fromEntries(Object.keys(master.masterSnapshot().switches).map(key => [key, true])) };
+  channel.send = async (payload) => sent.push(payload);
+  const { $ } = page();
+  const picker = () => $('view').querySelector('[data-help-replies]');
+  await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
+  assert.match($('view').innerHTML, /value="public" selected>Everyone in the channel/);
+  const choose = async (value) => {
+    const input = picker();
+    input.value = value;
+    input.dispatch('change');
+    await until(() => picker() !== input);
+  };
+  await choose('private');
+  assert.match($('view').innerHTML, /value="private" selected>Only the person who asked/);
+  await choose('invalid');
+  assert.match($('msg').textContent, /Choose public or private/);
+  for (const verbose of [false, true]) {
+    const { messages } = await command('help', { verbose });
+    assert.ok(messages.length >= (verbose ? 2 : 1));
+    assert.ok(messages.every((message) => message.private));
+  }
+  assert.equal(sent.length, 0);
+  await choose('public');
+  await command('help', {});
+  assert.ok(sent.length);
+});
+
+test('Back online saves independently of bot updates and only appears in verbose help while on', async (t) => {
+  const before = state.messages;
+  t.after(() => { state.messages = before; });
+  state.messages = { updates: true };
+  const { $ } = page();
+  const toggle = () => $('view').querySelector('[data-notice-switch="backOnline"]');
+  await until(() => $('msg').textContent === 'Opened Buffalo Smash.');
+  assert.equal(toggle().checked, true);
+  assert.ok((await master.masterAction(null, 'back-online', { on: 'false' })).error);
+  for (const on of [false, true]) {
+    const input = toggle();
+    input.checked = on;
+    input.dispatch('change');
+    await until(() => toggle() !== input);
+    assert.equal(toggle().checked, on);
+    assert.equal(state.messages.updates, true);
+    assert.equal(text(await command('help', { verbose: true })).includes('**Back online**'), on);
+  }
+});
+
 test('the Channels picker saves the fan command scope and restores it after a refused choice', async () => {
   const { $ } = page();
   const picker = () => $('view').querySelector('[data-sports-channel]');

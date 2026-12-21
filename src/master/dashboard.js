@@ -533,6 +533,18 @@ export async function masterAction(guildId, action, params = {}) {
     if (state.emergency?.killed && !(action === 'command' && params.name === 'sama-status')) {
       return { error: 'The bot is stopped. Turn it back on in the Emergency section.' };
     }
+    if (action === 'back-online') {
+      if (typeof params.on !== 'boolean') return { error: 'Turn Back online on or off.' };
+      state.messages.backOnline = params.on;
+      save();
+      return { ok: true };
+    }
+    if (action === 'help-replies') {
+      if (!['public', 'private'].includes(params.visibility)) return { error: 'Choose public or private help replies.' };
+      state.messages.privateHelp = params.visibility === 'private';
+      save();
+      return { ok: true };
+    }
     if (action === 'sports-channel') {
       if (!['any', 'main'].includes(params.channel)) return { error: 'Choose any channel or the main bot channel.' };
       state.messages.sportsMainOnly = params.channel === 'main';

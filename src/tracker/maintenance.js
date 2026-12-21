@@ -65,17 +65,17 @@ export async function postStartNotice({ deploy = null, outage = null }, postChan
   const send = async (target, where = '') => {
     const key = guildId() ?? 'single';
     const fresh = deploy && state.deployNotice?.id !== deploy.id;
-    // /t-o auto-posts updates off: no bot update card, though an outage still gets its back online one. marked
-    // seen, so turning it back on doesn't post this version late. archive refreshes need their own switch on too
+    // Suppressed deployments count as seen so turning updates on won't post an old version.
+    const downtime = messageEnabled('backOnline') ? outage : null;
     const update = fresh && messageEnabled('updates') && (deploy.message !== ARCHIVE_COMMIT || messageEnabled('archive_updates'));
     if (fresh && !update) {
       state.deployNotice = { id: deploy.id };
       save();
     }
-    if (noticesSending.has(key) || (!update && !outage)) return;
+    if (noticesSending.has(key) || (!update && !downtime)) return;
     noticesSending.add(key);
     try {
-      const card = update ? embeds.deployUpdate(deploy, outage, CATCH_UP_HOURS) : embeds.backOnline(outage, CATCH_UP_HOURS);
+      const card = update ? embeds.deployUpdate(deploy, downtime, CATCH_UP_HOURS) : embeds.backOnline(downtime, CATCH_UP_HOURS);
       const destination = await areaChannel('updates', target);
       await destination.send({ embeds: embeds.withImage([card]), allowedMentions: { parse: [] } });
       if (update) {

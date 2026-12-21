@@ -162,7 +162,7 @@ function wrongChannel(interaction, name = interaction.commandName) {
 
 const withEphemeral = (payload) => ({ ...payload, flags: MessageFlags.Ephemeral });
 
-// forces ephemeral replies and defers at the dispatcher so /scout, /run and private stat replies can never leak
+// keep the initial reply, deferrals and follow-ups private together
 function forcePrivate(interaction) {
   return new Proxy(interaction, {
     get(target, prop, receiver) {
@@ -175,7 +175,8 @@ function forcePrivate(interaction) {
   });
 }
 
-function isPrivateStat(interaction) {
+function needsPrivateReply(interaction) {
+  if (interaction.commandName === 'help') return state.messages.privateHelp;
   if (ALWAYS_PRIVATE.has(interaction.commandName)) return true;
   if (!STAT_COMMANDS.has(interaction.commandName)) return false;
   const mode = messageSettings().statReplies;
@@ -191,7 +192,7 @@ export async function handleCommand(interaction) {
     if (off) return replyEphemeral(interaction, off);
     const elsewhere = wrongChannel(interaction);
     if (elsewhere) return replyEphemeral(interaction, elsewhere);
-    const active = isPrivateStat(interaction) ? forcePrivate(interaction) : interaction;
+    const active = needsPrivateReply(interaction) ? forcePrivate(interaction) : interaction;
     return handlers.get(commandName(interaction))?.(active);
   });
 }

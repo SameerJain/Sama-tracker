@@ -40,11 +40,9 @@ function optionLines() {
 
 function postLines() {
   const on = Object.entries(SWITCHES).filter(([type]) => messageEnabled(type));
-  return [
-    `### ${t('Automatic posts')}`,
-    ...on.map(([, { label, about }]) => `**${t(label)}** ${t(about)}`),
-    t('**Back online** How long the bot was down, after 10 minutes or more'),
-  ];
+  const lines = on.map(([, { label, about }]) => `**${t(label)}** ${t(about)}`);
+  if (messageEnabled('backOnline')) lines.push(t('**Back online** How long the bot was down, after 10 minutes or more'));
+  return lines.length ? [`### ${t('Automatic posts')}`, ...lines] : [];
 }
 
 // /help. full adds every /t-o command, the options and what posts on its own. the README has the rest

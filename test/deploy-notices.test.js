@@ -84,6 +84,19 @@ test('overlapping checks never duplicate a server update', async () => {
   assert.equal(channel.sent.length, 1);
 });
 
+test('a server can hide downtime on updates and on restarts without muting another server', async () => {
+  const quiet = addServer('quiet');
+  const loud = addServer('loud');
+  forGuild('quiet').messages.backOnline = false;
+  const outage = { from: 100, to: 1000 };
+  await postStartNotice({ deploy, outage });
+  assert.doesNotMatch(quiet.sent[0].embeds[0].data.description, /Down:/);
+  assert.match(loud.sent[0].embeds[0].data.description, /Down:/);
+  await postStartNotice({ outage });
+  assert.equal(quiet.sent.length, 1);
+  assert.equal(loud.sent[1].embeds[0].data.title, 'Back online');
+});
+
 test('an outage on the same deployment still gets a back online notice', async () => {
   const channel = addServer('first');
   await postStartNotice({ deploy });

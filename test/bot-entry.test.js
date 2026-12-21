@@ -233,6 +233,7 @@ test('a multi-server start goes through each server\'s channel, skipping what it
   const { guilds } = JSON.parse(readFileSync(join(dir, 'state.json'), 'utf8'));
   assert.ok(guilds.new.messages.commandsOff.includes('stats'));
   assert.equal(guilds.new.messages.sets, false);
+  assert.equal(guilds.new.messages.backOnline, false);
   assert.equal(guilds.good.messages.commandsOff, undefined);
   assert.match(out, /left Good, keeping its saved entry/);
   assert.match(out, /left nameless, keeping its saved entry/);

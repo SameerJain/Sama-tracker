@@ -65,6 +65,10 @@ test('off groups are omitted from registration and both help views until enabled
       // a section with nothing on drops out whole
       for (const area of ['Slippi', 'Matchmaking', 'Fun', 'Options on stat commands']) assert.equal(text.includes(`### ${area}\n`), !off, area);
       assert.match(text, /### Automatic posts\n[^]*\*\*Back online\*\*/);
+      state.messages.backOnline = false;
+      const quiet = help(true).map((card) => card.data.description).join('\n');
+      assert.doesNotMatch(quiet, /\*\*Back online\*\*/);
+      assert.equal(quiet.includes('### Automatic posts'), !off);
     }
   } finally {
     state.messages = previous;

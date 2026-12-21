@@ -340,7 +340,9 @@ export function masterScript(doc, win) {
       + actions('<button data-preset="little">Little server</button>', '<button data-preset="big">Big server</button>')
       + '<div data-preset-details aria-live="polite"></div>'
       + table(['Feature', 'Commands', 'Automatic posts'], features, '')
-      + `<dl><dt>Who sees stat answers</dt><dd><span class="switch"><select data-stat-replies aria-label="Who sees stat answers">${statReplyOptions}</select><small role="status"></small></span><small>/scout and /run are always private.</small></dd></dl>`);
+      + `<dl><dt>Who sees stat answers</dt><dd><span class="switch"><select data-stat-replies aria-label="Who sees stat answers">${statReplyOptions}</select><small role="status"></small></span><small>/scout and /run are always private.</small></dd>`
+      + `<dt>Who sees /help</dt><dd><span class="switch"><select data-help-replies aria-label="Who sees /help"><option value="public"${settings.privateHelp ? '' : ' selected'}>Everyone in the channel</option><option value="private"${settings.privateHelp ? ' selected' : ''}>Only the person who asked</option></select></span></dd>`
+      + `<dt>Back online</dt><dd>${toggle('notice', 'backOnline', 'Back online', settings.backOnline !== false)}<small>Report downtime of 10 minutes or more, including on bot updates.</small></dd></dl>`);
 
     const textChannels = s.channels.filter((channel) => channel.type === 0 || channel.type === 5 || channel.type === undefined);
     const channelPicker = (attr, current, fallbackLabel) => `<span class="switch"><select ${attr}>${fallbackLabel ? `<option value=""${!current ? ' selected' : ''}>${esc(fallbackLabel)}</option>` : ''}${
@@ -610,12 +612,12 @@ export function masterScript(doc, win) {
   const statRepliesChanged = ({ value }) => pick('[data-stat-replies]', 't-o feature-select', { stat_replies: value }, () => snap.settings.statReplies === value);
   const toRoleChanged = ({ value }) => { if (value) pick('[data-to-role]', 't-o role set', { role: value }, () => snap.toRole.id === value); };
 
-  async function sportsChannelChanged(input) {
+  async function savePicker(input, action, params, message) {
     const server = snap.current;
     input.disabled = true;
     try {
-      await act('sports-channel', { channel: input.value });
-      if (snap.current === server) say('Saved the channel for Bills and Sabres fan commands.');
+      await act(action, params);
+      if (snap.current === server) say(message);
     } catch (err) {
       if (snap.current === server) say(err.message, true);
     }
@@ -807,11 +809,14 @@ export function masterScript(doc, win) {
   $('view').onclick = clicked;
   $('view').onchange = (event) => {
     const input = event.target.closest('[role="switch"]');
+    if (input?.dataset.noticeSwitch === 'backOnline') return savePicker(input, 'back-online', { on: input.checked }, 'Saved Back online notices.');
     if (input) stage(input);
     const statReplies = event.target.closest('[data-stat-replies]');
     if (statReplies) statRepliesChanged(statReplies);
+    const helpReplies = event.target.closest('[data-help-replies]');
+    if (helpReplies) savePicker(helpReplies, 'help-replies', { visibility: helpReplies.value }, 'Saved who sees /help.');
     const sportsChannel = event.target.closest('[data-sports-channel]');
-    if (sportsChannel) sportsChannelChanged(sportsChannel);
+    if (sportsChannel) savePicker(sportsChannel, 'sports-channel', { channel: sportsChannel.value }, 'Saved the channel for Bills and Sabres fan commands.');
     const mainChannel = event.target.closest('[data-main-channel]');
     if (mainChannel) mainChannelChanged(mainChannel);
     const areaChannel = event.target.closest('[data-area-channel]');
