@@ -7,16 +7,13 @@ import { join } from 'node:path';
 const directory = mkdtempSync(join(tmpdir(), 'sama-buffalo-'));
 process.env.STATE_DIR = directory;
 delete process.env.ANTHROPIC_API_KEY;
-const { buffaloTotals, matchBuffaloPlayers, buffaloPlayerLine, recentBuffaloTournaments, topBuffaloPlayers, buffaloContext, playerStats, closestBuffaloPlayers } = await import('../src/buffalo-stats.js');
+const { buffaloTotals, matchBuffaloPlayers, buffaloPlayerLine, buffaloContext, playerStats, closestBuffaloPlayers } = await import('../src/buffalo-stats.js');
 after(() => rmSync(directory, { recursive: true, force: true }));
 
 test('the committed buffalo file covers the series', () => {
   const totals = buffaloTotals();
   assert.ok(totals.tournaments > 100, `expected 100+ tournaments, got ${totals.tournaments}`);
   assert.ok(totals.players > 100, `expected 100+ players, got ${totals.players}`);
-  assert.equal(recentBuffaloTournaments(3).length, 3);
-  assert.equal(topBuffaloPlayers(3).length, 3);
-  assert.ok(topBuffaloPlayers(1)[0].nights > 100, 'top player attended 100+ nights');
 });
 
 test('a tag in the question matches its buffalo line', () => {

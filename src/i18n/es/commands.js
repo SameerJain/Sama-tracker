@@ -55,6 +55,7 @@ export default {
   'You have {0} commands going already. Try again once one is done.': 'Ya tienes {0} comandos en curso. Vuelve a intentarlo cuando termine uno.',
   'start.gg is backed up right now, try again in a minute.': 'start.gg está saturado ahora, vuelve a intentarlo en un minuto.',
   ', which has about {0} left': ', al que le faltan unos {0}',
+  '-# Results from {0}. Run it again for anything newer.': '-# Resultados de {0}. Vuelve a usarlo para ver lo más nuevo.',
   '**Queued** behind your {0}{1}. This one starts when it\'s done.': '**En cola** detrás de tu {0}{1}. Este empieza cuando termine.',
   // index.js: buttons, autocomplete
   '{0}The button press expired before I could answer. Retrying /{1} now.':

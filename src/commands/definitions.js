@@ -60,7 +60,7 @@ const COMMAND_GROUPS = {
   sabres: { label: 'Sabres fan posts', commands: ['go-sabres'] },
   samai: { label: 'sam.ai', commands: ['samai'] },
   ask: { label: 'Smash helper', commands: ['ask-me'] },
-  data: { label: 'Data pages', commands: ['data'] },
+  data: { label: 'Buffalo data', commands: ['buffalo-data'] },
   socials: { label: 'Socials', commands: ['socials', 't-o socials'] },
   matchmaking: { label: 'Matchmaking', commands: ['matchmaking', 't-o role set-matchmaking'] },
   slippi: { label: 'Slippi commands', commands: ['slippi'] },
@@ -208,7 +208,7 @@ const commands = [
     name: 'help', description: 'What each command does. verbose:True adds the TO commands, options and automatic posts',
     options: [verboseOption('Adds the TO commands, options and automatic posts')],
   },
-  { name: 'data', description: 'The MNSB and UB Smash data pages' },
+  { name: 'buffalo-data', description: 'The MNSB and UB Smash data pages' },
   { name: 'socials', description: 'Streams and social links saved for this server' },
   {
     name: 'player-track',
@@ -305,7 +305,7 @@ const commands = [
             description: 'Make a Discord event without tracking it. Time, end time, cover and streams from start.gg',
             options: [{ type: Option.String, name: 'tournament', description: KNOWN_TOURNAMENT, required: true, autocomplete: true }],
           },
-          { type: Option.Subcommand, name: 'list', description: 'Every tracked tournament. When, where, what it has off and its next reminder' },
+          { type: Option.Subcommand, name: 'list', description: 'Every tracked tournament. When, where, its next reminder and its Discord event' },
         ],
       },
       {
@@ -646,7 +646,7 @@ const commands = [
 // how /help and the dashboard group the commands, by how their names start. a new command left out of here shows
 // under Other, which a test fails on
 const AREAS = [
-  ['Setup', ['help', 't-o auto-posts', 't-o standings', 't-o schedule', 't-o channels', 't-o feature-select', 't-o role', 't-o cleanup', 'sama-status', 'data', 'socials', 't-o socials']],
+  ['Setup', ['help', 't-o auto-posts', 't-o standings', 't-o schedule', 't-o channels', 't-o feature-select', 't-o role', 't-o cleanup', 'sama-status', 'buffalo-data', 'socials', 't-o socials']],
   ['Players', ['player-track', 't-o saved-list', 'notification-settings']],
   ['Tournaments', ['t-o tournament', 'tracked-upcoming', 'bracket-path', 'stream_link', 'who-registered', 'registration-warn']],
   ['Stats', ['profile', 'stats', 'recent', 'run', 'progress', 'h2h', 'predict', 'scout', 'doubles', 'characters']],

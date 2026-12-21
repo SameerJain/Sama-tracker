@@ -109,17 +109,6 @@ export function buffaloPlayerLine(player) {
   return t`${escapeMarkdown(p.tag ?? '?')}${url}: ${p.nights} recorded tournaments, ${p.titles} bracket wins, best placement ${p.best ?? '?'}; sets ${p.setWins}-${p.setLosses}; scored games ${p.gameWins}-${p.gameLosses}.`;
 }
 
-export function recentBuffaloTournaments(limit = 5) {
-  const all = new Map(load().map((r) => [String(r.tournament.id), r.tournament]));
-  return [...all.values()].sort((a, b) => b.startAt - a.startAt).slice(0, limit);
-}
-
-export function topBuffaloPlayers(limit = 5) {
-  const nights = nightsById();
-  return [...people()].sort((a, b) => (nights.get(b.id)?.size ?? 0) - (nights.get(a.id)?.size ?? 0))
-    .slice(0, limit).map((p) => playerStats(p));
-}
-
 // the model can ask for a bounded, exact slice rather than guessing from a handful of totals.
 export function buffaloContext({ player, gameId, since, until, tournament, opponent } = {}) {
   const rows = load().filter((r) => (!gameId || r.event.videogame?.id === gameId)

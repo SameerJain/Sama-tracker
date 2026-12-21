@@ -4,7 +4,7 @@ import { rankOf } from './slippi/shared.js';
 // form is someone's last this many sets in the game, against anyone but the other player
 export const FORM_SETS = 40;
 // slippi ranked needs this many sets in the season to count, the same as a rank
-export const SLIPPI_MIN_UPDATES = 5;
+const SLIPPI_MIN_UPDATES = 5;
 
 const DAY = 86400;
 // a set from a year ago counts half as much as one today

@@ -40,7 +40,7 @@ const FEATURES = [
   { label: 'Saved list', group: 'saved_list' },
   { label: 'Tournament tracking', group: 'tournament_tracking' },
   { label: 'Pings', group: 'pings' },
-  { label: 'Data pages', group: 'data' },
+  { label: 'Buffalo data', group: 'data' },
   { label: 'Socials', group: 'socials' },
   { label: 'Matchmaking', group: 'matchmaking' },
   { label: 'Slippi ranked', group: 'slippi', posts: ['slippi'] },
@@ -178,7 +178,7 @@ let deploymentsCache = null;
 let deploymentsAt = 0;
 let deploymentsFor = null;
 export async function masterSnapshotWithDeployments(guildId) {
-  const snap = masterSnapshot(guildId);
+  const snap = { ...masterSnapshot(guildId), runsAs: (await owner()).displayName };
   // keyed by whether a token is set, so setting one up takes effect now instead of a minute later
   const tokenKey = Boolean(process.env.RAILWAY_TOKEN);
   if (deploymentsFor !== tokenKey || Date.now() - deploymentsAt >= 60_000) {

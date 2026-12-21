@@ -249,4 +249,4 @@ function findRegRole(guild) {
   return role ?? null;
 }
 
-export { isTO, notTO, toAdd, toSet, toRemove, toList, toSetMatchmaking, toSetReminders, findRegRole, seedFirstTO, TO_ROLE, FIRST_TO, TO_POWERS };
+export { isTO, notTO, toAdd, toSet, toRemove, toList, toSetMatchmaking, toSetReminders, findRegRole, seedFirstTO, TO_ROLE, FIRST_TO };

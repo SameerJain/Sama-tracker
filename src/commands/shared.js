@@ -144,6 +144,12 @@ function commandLabel(interaction) {
 // a Full report press swaps the report it's on instead of answering with a new message
 const swapsReport = (interaction) => Boolean(interaction.isButton?.()) && readButton(interaction.customId).action === 'more';
 
+// says how old a report answered from a saved copy is. null when it's fresh from start.gg
+function savedNote() {
+  const at = startgg.savedAt();
+  return at ? t`-# Results from ${`<t:${Math.floor(at / 1000)}:R>`}. Run it again for anything newer.` : null;
+}
+
 // a public answer this long after the command scrolled up the channel with nobody watching, and discord
 // stops taking edits 15 minutes in. it goes out as a new message that pings whoever asked instead, and
 // the old reply goes. false when it can't, so the usual reply goes out
@@ -154,7 +160,7 @@ async function sendLate(interaction, messages, components) {
   const { id } = interaction.user;
   try {
     await interaction.channel.send({
-      content: t`<@${id}> here's your ${commandLabel(interaction)}.`,
+      content: [t`<@${id}> here's your ${commandLabel(interaction)}.`, savedNote()].filter(Boolean).join('\n'),
       embeds: first.batch,
       components,
       files: first.files,
@@ -233,9 +239,9 @@ async function sendEmbeds(interaction, list, components = [], files = []) {
   const outgoing = await withPictures(interaction, batches, files);
   if (!outgoing.length || await sendLate(interaction, outgoing, components)) return;
   const [first, ...rest] = outgoing;
-  const answer = { embeds: first.batch, components, files: first.files, allowedMentions: { parse: [] } };
   // null clears a countdown from withCountdown
-  if (interaction.deferred) await interaction.editReply({ content: null, ...answer });
+  const answer = { content: savedNote(), embeds: first.batch, components, files: first.files, allowedMentions: { parse: [] } };
+  if (interaction.deferred) await interaction.editReply(answer);
   else await interaction.reply(answer);
   const followUp = { allowedMentions: { parse: [] } };
   if (isEphemeral(interaction)) followUp.flags = MessageFlags.Ephemeral;
@@ -532,6 +538,6 @@ function turnedOff(interaction, name) {
 export {
   turnedOff, pickable, readChoice, readPlayer, readTracked, linkedPlayer, isSelf, lookup, nameMatches, didYouMean, recentPicks, rememberPick,
   findPlayer, fetchPlayer, statPlayer, looksLikeProfile, notAPlayer, playerBySlug, flag, parseSince,
-  sendEmbeds, withCountdown, replyEphemeral, replyEphemeralAfterDefer, replyInParts, replyNoPlayer, replyNotTracked, failureMessage,
-  reportButton, fullReport, h2hButton, buttonRow, readButton, commandLabel, roughly, LATE_SECONDS, t, count, listOf, language,
+  sendEmbeds, withCountdown, replyEphemeral, replyEphemeralAfterDefer, replyInParts, replyNotTracked, failureMessage,
+  reportButton, fullReport, h2hButton, buttonRow, readButton, commandLabel, roughly, t, count, listOf, language,
 };

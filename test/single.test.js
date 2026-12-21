@@ -53,7 +53,7 @@ test('off groups are omitted from registration and both help views until enabled
       const posts = Object.fromEntries(Object.keys(MESSAGE_TYPES).map((type) => [type, !off]));
       state.messages = { commandsOff: off ? ['stats', 'matchmaking', 'slippi', 'fun', 'data', 'socials', 'samai', 'bills', 'sabres', 'tournaments'] : [], ...posts };
       const names = registeredCommands().map((command) => command.name);
-      for (const name of ['stats', 'slippi', 'matchmaking', 'view_pfp', 'data', 'socials', 'samai', 'go-bills', 'go-sabres', 'tracked-upcoming']) {
+      for (const name of ['stats', 'slippi', 'matchmaking', 'view_pfp', 'buffalo-data', 'socials', 'samai', 'go-bills', 'go-sabres', 'tracked-upcoming']) {
         assert.equal(names.includes(name), !off, name);
         for (const verbose of [false, true]) {
           assert.equal(JSON.stringify(help(verbose)).includes(`**/${name}`), !off, `${name} in help (verbose: ${verbose})`);

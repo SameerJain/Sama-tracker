@@ -42,6 +42,12 @@ export function setRequestGap(ms) {
 // next command holds its requests until their last one is done. server is the discord server it ran in,
 // left out for the single-server build and tests, which all share one turn
 export const asCommand = (fn, wait, server = '') => fromCommand.run(Object.assign([], { sent: 0, limited: 0, wait, server }), fn);
+// the oldest saved copy a command has answered from, so its reply can say how old that is
+export function answeredFrom(at) {
+  const queue = fromCommand.getStore();
+  if (queue && queue !== background) queue.savedAt = Math.min(queue.savedAt ?? at, at);
+}
+export const savedAt = () => fromCommand.getStore()?.savedAt;
 export const inBackground = (fn) => fromCommand.run(background, fn);
 // slippi.js keeps its own line the same way
 export const isBackground = () => fromCommand.getStore() === background;

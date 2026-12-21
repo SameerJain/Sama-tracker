@@ -570,10 +570,10 @@ test('the page loads the server, lists what it tracks and runs commands from its
   $('nav').querySelector('[data-open="notification-settings"]').click();
   assert.match($('opts').innerHTML, /list="people"/);
   // a page says where each button's answer goes. one that pings people only runs in discord
-  assert.match($('view').innerHTML, /<b>Run here<\/b> shows the answer only on this page\. <b>Run in Discord<\/b> also posts it in #bot, unless the answer is private\./);
+  assert.match($('view').innerHTML, /Runs as <b>Sam<\/b>, the bot's owner\. Typed in Discord, it runs as whoever typed it\. <b>Run here<\/b> shows the answer only on this page\. <b>Run in Discord<\/b> also posts it in #bot, unless the answer is private\./);
   assert.match($('view').innerHTML, /<button id="here">Run here<\/button><button id="run" class="primary">Run in Discord<\/button>/);
   $('nav').querySelector('[data-open="registration-warn"]').click();
-  assert.match($('view').innerHTML, /This one pings people, so it only runs in Discord\./);
+  assert.match($('view').innerHTML, /Runs as <b>Sam<\/b>, the bot's owner\. Typed in Discord, it runs as whoever typed it\. This one pings people, so it only runs in Discord\./);
   assert.match($('view').innerHTML, /<button id="here" hidden>/);
 
   // an autocomplete box has no hint, offers names before anything's typed and narrows them as it is
@@ -1173,7 +1173,7 @@ test('command groups flip as switches that run /t-o feature-select, and the over
   assert.match($('view').innerHTML, /<dt>Tournament starting<\/dt><dd>Server members who entered<small>[^<]*over 32 people/);
   assert.match($('view').innerHTML, /<dt>Registration reminders<\/dt><dd>Usual \(7 days, 3 days, 1 day, 6 hours\)/);
   // one row per feature, in the usual order, with its commands and posts together
-  assert.match($('view').innerHTML, /<h2>Features<\/h2>[\s\S]*Meme posts[\s\S]*<code>\/64<\/code>[\s\S]*sam\.ai[\s\S]*Data pages[\s\S]*<code>\/data<\/code>[\s\S]*Socials[\s\S]*Slippi ranked[\s\S]*data-group-switch="slippi"[\s\S]*data-settings-switch="slippi"[\s\S]*Discord events[\s\S]*Stat lookups[\s\S]*H2H with me[\s\S]*Set results[\s\S]*Tournament lookups[\s\S]*<code>\/registration-warn<\/code>/);
+  assert.match($('view').innerHTML, /<h2>Features<\/h2>[\s\S]*Meme posts[\s\S]*<code>\/64<\/code>[\s\S]*sam\.ai[\s\S]*Buffalo data[\s\S]*<code>\/buffalo-data<\/code>[\s\S]*Socials[\s\S]*Slippi ranked[\s\S]*data-group-switch="slippi"[\s\S]*data-settings-switch="slippi"[\s\S]*Discord events[\s\S]*Stat lookups[\s\S]*H2H with me[\s\S]*Set results[\s\S]*Tournament lookups[\s\S]*<code>\/registration-warn<\/code>/);
   const fun = $('view').querySelector('[data-group-switch="fun"]');
   assert.equal(fun.getAttribute('aria-label'), 'Fun commands');
   assert.equal(fun.checked, true);

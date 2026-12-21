@@ -88,4 +88,4 @@ function pinNote(postChannel, me) {
   return has && !has.has(PermissionFlagsBits.PinMessages) ? [t('-# Without Pin Messages there, thread cards don\'t get pinned.')] : [];
 }
 
-export { configureChannels, checkChannel, channelChange, pinNote };
+export { configureChannels, channelChange, pinNote };

@@ -354,6 +354,24 @@ test('start.gg failing still answers from an old copy, until it is due a full re
   await assert.rejects(settle(setHistory(350)), /HTTP 400/);
 });
 
+test('a report from a saved copy says how old it is, and a fresh one says nothing', async () => {
+  fakeStartgg({});
+  const report = async () => (await command('stats', { player: 'user/them' })).at(-1);
+  assert.equal((await report()).content, null);
+  const lookedUp = Math.floor(Date.now() / 1000);
+  mock.timers.tick(5 * 60_000);
+  const saved = (await report()).content;
+  assert.match(saved, /^-# Results from <t:\d+:R>\. Run it again for anything newer\.$/);
+  assert.ok(Math.abs(Number(saved.match(/\d+/)[0]) - lookedUp) < 60, 'the time of the lookup, not of the answer');
+  // that report refreshed the copy behind its reply
+  await drain();
+  assert.equal((await report()).content, null);
+  // a background check has no reply to put it on
+  mock.timers.tick(5 * 60_000);
+  await settle(startgg.inBackground(async () => { await statsHistory(99); assert.equal(startgg.savedAt(), undefined); }));
+  await drain();
+});
+
 test('a command waiting its turn never holds up the one ahead of it', async () => {
   fakeStartgg({ 360: 1 });
   let finish;

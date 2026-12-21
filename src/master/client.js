@@ -149,9 +149,10 @@ export function masterScript(doc, win) {
     if (snap.emergency?.killed) return warn('The bot is stopped. Only /sama-status works, and it answers only on this page.');
     if (snap.off.includes(open)) return warn('Turned off in this server, so it can\'t run in Discord. Turn it on under Features on the Overview page.');
     if (!snap.channelId) return warn('This server has no bot channel yet, so nothing can post in Discord. Pick one under Channels on the Overview page.');
-    if (DISCORD_ONLY.includes(open)) return '<p class="about">This one pings people, so it only runs in Discord.</p>';
+    const who = `Runs as <b>${esc(snap.runsAs)}</b>, the bot's owner. Typed in Discord, it runs as whoever typed it.`;
+    if (DISCORD_ONLY.includes(open)) return `<p class="about">${who} This one pings people, so it only runs in Discord.</p>`;
     const stats = snap.groups.stats.commands.includes(open) && snap.areaChannels?.stats;
-    return `<p class="about"><b>Run here</b> shows the answer only on this page. <b>Run in Discord</b> also posts it in #${
+    return `<p class="about">${who} <b>Run here</b> shows the answer only on this page. <b>Run in Discord</b> also posts it in #${
       esc(stats ? nameOf(snap.channels, stats) : channelName())}, unless the answer is private.</p>`;
   }
 

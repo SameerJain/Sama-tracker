@@ -167,13 +167,15 @@ test('a command that fails hears why however far it got, and a button goes back 
   assert.match(out, /FAKE followUp/);
 });
 
-test('a command that spends a lot of start.gg\'s requests gets a line in the logs', (t) => {
+test('every command gets a line in the logs with its start.gg requests and its time', (t) => {
   const { status, out } = runBot(t, { ...SINGLE }, {
     pages: 30,
     interactions: [{ command: 'stats', booleans: { verbose: true }, strings: { player: 'user/deadbeef' }, untilLogged: 'start.gg requests in' }],
   });
   assert.equal(status, 0);
-  assert.match(out, /\/stats verbose: \d+ start\.gg requests in \d+s/);
+  assert.match(out, /\/stats verbose: \d+ start\.gg requests in \d+\.\ds/);
+  const quick = runBot(t, { ...SINGLE }, { interactions: [{ command: 'help', untilLogged: 'start.gg requests in' }] });
+  assert.match(quick.out, /\/help: 0 start\.gg requests in \d+\.\ds/);
 });
 
 const MULTI = { ...TOKENS, MULTI_GUILD: 'true' };

@@ -28,13 +28,13 @@ export const CATCH_UP_HOURS = 3;
 export const OUTAGE_MINUTES = 10;
 export const HEARTBEAT_SECONDS = 60;
 // some TOs set the end date years out by mistake
-export const MAX_TOURNAMENT_DAYS = 7;
+const MAX_TOURNAMENT_DAYS = 7;
 // tournaments over a day out barely change, so they get looked at less
 export const FAR_OFF_CHECK_HOURS = 1;
 // untracked tournaments a month past their end are forgotten, so the map can't grow forever
-export const TOURNAMENT_FORGOTTEN_DAYS = 30;
+const TOURNAMENT_FORGOTTEN_DAYS = 30;
 // discord allows 100 mentions a message, and 2000 chars fits about 80
-export const MENTIONS_PER_MESSAGE = 80;
+const MENTIONS_PER_MESSAGE = 80;
 // hours before registration closes. the last one is the last call
 export const REG_REMINDER_HOURS = [7 * 24, 3 * 24, 24, 6];
 // the preset this server picked in /t-o schedule, or the usual four

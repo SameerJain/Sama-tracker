@@ -39,9 +39,6 @@ async function shutdown(signal, client) {
   process.exit(0);
 }
 
-// commands that ask start.gg this much get a line in the logs, so a slow one shows what it spent its time on
-const LOGGED_REQUESTS = 20;
-
 function quit(message) {
   console.error(message);
   process.exit(1);
@@ -255,10 +252,8 @@ client.on(Events.InteractionCreate, async (interaction) => {
         await (button ? handleButton(interaction) : handleCommand(interaction));
       } finally {
         const { sent, limited } = progress();
-        if (sent >= LOGGED_REQUESTS) {
-          const seconds = Math.round((Date.now() - started) / 1000);
-          console.log(`${described(interaction)}: ${sent} start.gg requests in ${seconds}s${limited ? `, rate limited ${limited} times` : ''}`);
-        }
+        const seconds = ((Date.now() - started) / 1000).toFixed(1);
+        console.log(`${described(interaction)}: ${sent} start.gg requests in ${seconds}s${limited ? `, rate limited ${limited} times` : ''}`);
       }
     });
   } catch (err) {

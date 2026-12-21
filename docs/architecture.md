@@ -6,7 +6,7 @@ Start with the [README](../README.md) for what the bot does.
 
 | Change | Start here | Check with |
 | --- | --- | --- |
-| Commands and visibility | `src/commands/definitions.js`, `src/message-settings.js`, `src/embeds/system.js` | `test/single.test.js`, `test/definitions.test.js` |
+| Commands and visibility | `src/commands/definitions.js`, `src/message-settings.js`, `src/commands/help.js` | `test/single.test.js`, `test/definitions.test.js` |
 | Server settings and presets | `src/commands/settings.js`, `src/commands/features.js`, `src/master/dashboard.js` | `test/master.test.js`, `test/switches.test.js` |
 | Owner login, HTTP and request limits | `src/master.js` | `test/master.test.js`, `test/health.test.js` |
 | Dashboard markup, styles and interactions | `src/master/index.html`, `src/master/client.js` | `test/master.test.js`, `test/ask-history.test.js` |
@@ -21,7 +21,7 @@ The dashboard sends a command to the same handler Discord uses. Keep credentials
 - **Recovery.** A missing, unreadable or wrongly shaped state file falls back to the backup. If neither existing file can be read, startup stops. To start fresh, move both files aside while the bot is stopped.
 - **Matchmaking.** A temporary channel failure leaves the chosen destination intact. Searches reserve their slot before sending. Expiry runs even without a post channel and checks for renewals during Discord requests.
 - **Confirmations.** A TO who loses permission cannot confirm a pending privileged change. The owner confirms a server preset or a bot-wide stop separately. A slow response from a previous server cannot replace a newer dashboard selection.
-- **Automatic posts.** All tournaments use the server switches. Legacy overrides are ignored. Registration reminders follow the fixed 7-day, 3-day, 1-day and 6-hour schedule. Next-opponent cards still work when the organizer does not call matches.
+- **Automatic posts.** All tournaments use the server switches. Legacy overrides are ignored. Registration reminders go out 7 days, 3 days, 1 day and 6 hours ahead unless `/t-o schedule reg_reminders:` picks fewer. Next-opponent cards still work when the organizer does not call matches.
 - **Background checks.** A manual check waits for the queued work. A completed check does not guarantee delivery to every recipient.
 - **Helper.** Large tool results are bounded at record boundaries. Only delivered answers enter the conversation history.
 

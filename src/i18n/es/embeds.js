@@ -209,7 +209,7 @@ export default {
     '**University at Buffalo Smash** · [Historia y análisis de datos](https://ub-smash.vercel.app)',
   '-# Every tournament in each series: attendance over time, biggest crowds, winners, who came to the most nights, Ultimate or Melee, and characters reported on start.gg':
     '-# Cada torneo de cada serie: asistencia con el tiempo, las fechas más llenas, ganadores, quién vino a más noches, de Ultimate o Melee, y los personajes reportados en start.gg',
-  'Data pages': 'Páginas de datos',
+  'Buffalo data': 'Datos de Buffalo',
   Socials: 'Redes',
   'Nothing yet. Add a link with `/t-o socials add`.': 'Nada todavía. Agrega un enlace con `/t-o socials add`.',
   'not yet': 'todavía no',

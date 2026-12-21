@@ -295,7 +295,7 @@ test('/t-o channels configures areas, validates permissions/conflicts, routes co
   assert.equal(statInThread.calls[0][0], 'defer');
 
   // non-stat commands still work in #posts
-  let dataInMain = makeInteraction('data', { channelId: 'posts' });
+  let dataInMain = makeInteraction('buffalo-data', { channelId: 'posts' });
   await handleCommand(dataInMain);
   assert.equal(dataInMain.calls[0][0], 'reply');
 

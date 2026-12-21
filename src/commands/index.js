@@ -86,7 +86,7 @@ const handlers = new Map([
   ['t-o saved-list add', listAdd],
   ['t-o saved-list remove', listRemove],
   ['t-o saved-list settings', listSettings],
-  ['data', (interaction) => sendEmbeds(interaction, embeds.dataPages())],
+  ['buffalo-data', (interaction) => sendEmbeds(interaction, embeds.dataPages())],
   ['socials', (interaction) => sendEmbeds(interaction, embeds.socials(state.socials))],
   ['t-o socials add', socialsAdd],
   ['t-o socials remove', socialsRemove],

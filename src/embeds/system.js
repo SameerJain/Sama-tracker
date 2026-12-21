@@ -26,7 +26,7 @@ function untracked(tournaments, now) {
     .sort((a, b) => (a.startAt ?? Infinity) - (b.startAt ?? Infinity));
 }
 
-// /t-o tournament list: each tracked tournament with when and where, what it has off, its next reg reminder, and
+// /t-o tournament list: each tracked tournament with when and where, how it got tracked, its next reg reminder, and
 // its Discord event and threads once it has them. /player-track list has the one-line version under the players.
 // reminders are next reminder times by tournament id, events are state.discordEvents and threads state.threads
 export function tournamentList(tournaments, { now, reminders = {}, events = {}, threads = {}, guildId = null, players = {} } = {}) {
@@ -111,7 +111,7 @@ function socialLink(url) {
   return site ? `[${site}](${url})` : url;
 }
 
-// /data: the series data pages on Vercel. the addresses are written out here because the bot's
+// /buffalo-data: the series data pages on Vercel. the addresses are written out here because the bot's
 // image only has src/, so it can't read them from series/configs.mjs
 export function dataPages() {
   const lines = [
@@ -120,7 +120,7 @@ export function dataPages() {
     '',
     t('-# Every tournament in each series: attendance over time, biggest crowds, winners, who came to the most nights, Ultimate or Melee, and characters reported on start.gg'),
   ];
-  return [baseEmbed(colors.brand).setTitle(t('Data pages')).setDescription(lines.join('\n'))];
+  return [baseEmbed(colors.brand).setTitle(t('Buffalo data')).setDescription(lines.join('\n'))];
 }
 
 export function socials(links) {

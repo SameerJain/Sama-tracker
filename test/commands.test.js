@@ -209,7 +209,7 @@ const runs = [
   ['t-o', { subcommand: 'schedule', values: { reg_reminders: 'last-call' } }, /Last call only/],
   ['t-o', { subcommand: 'auto-posts', values: { channel: { id: 'channel-1', isTextBased: () => true } } }, /Automatic posts go in <#channel-1>/],
   ['socials', {}, /Nothing yet/],
-  ['data', {}, /Monday Night SmashBall.*monday-night-smashball\.vercel\.app.*University at Buffalo Smash.*ub-smash\.vercel\.app/],
+  ['buffalo-data', {}, /Monday Night SmashBall.*monday-night-smashball\.vercel\.app.*University at Buffalo Smash.*ub-smash\.vercel\.app/],
   ['t-o', { group: 'socials', subcommand: 'add', values: { name: '716 Esports', link: 'twitch.tv/716esports' } }, /Added https:\/\/twitch\.tv\/716esports under 716 Esports/],
   ['t-o', { group: 'socials', subcommand: 'remove', values: { link: 'https://twitch.tv/716esports' } }, /Removed/],
   ['player-track', { subcommand: 'add', values: { profile: 'start.gg/user/opponent' } }, /Now tracking \[Opponent\].*Their placements, set results and stream alerts post here/],

@@ -66,7 +66,7 @@ export default {
   'Also make a Discord event from it. Off unless you turn it on': 'También crea un evento de Discord. Apagado salvo que lo actives',
   'Stop tracking a tournament and cancel its Discord event. Asks first, then has Undo for a minute': 'Deja de seguir un torneo y cancela su evento de Discord. Pregunta antes y se puede deshacer',
   'Make a Discord event without tracking it. Time, end time, cover and streams from start.gg': 'Crea un evento de Discord sin seguirlo. Hora, fin, portada y streams desde start.gg',
-  'Every tracked tournament. When, where, what it has off and its next reminder': 'Cada torneo seguido. Cuándo, dónde, qué tiene apagado y su próximo recordatorio',
+  'Every tracked tournament. When, where, its next reminder and its Discord event': 'Cada torneo seguido. Cuándo, dónde, su próximo recordatorio y su evento de Discord',
   'Untrack players whose start.gg Discord isn\'t in this server. Asks first. TOs only': 'Deja de seguir a quien no tenga su Discord de start.gg aquí. Pregunta primero. Solo TOs',
   'Also untrack players with no Discord connected on start.gg': 'También deja de seguir a quien no tenga Discord conectado en start.gg',
   'Pick what posts on its own. Also threads, auto-track, posts channel and language. TOs only': 'Elige qué se publica solo. También hilos, seguimiento automático, canal e idioma. Solo TOs',

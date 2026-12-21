@@ -74,11 +74,15 @@ function reportCache(kind, keep, minutes = HISTORY_CACHE_MINUTES) {
       } catch (err) {
         // if start.gg errors it answers with what it had
         if (!(entry.snapshot?.pages >= pages) || Date.now() - entry.snapshot.fullAt >= KEEP_MS) throw err;
-        return entry.snapshot.value;
+        break;
       }
     }
-    if (!entry.pending && Date.now() - entry.snapshot.at >= entry.ttl) entry.warm();
-    return entry.snapshot.value;
+    const { value, at } = entry.snapshot;
+    if (Date.now() - at >= entry.ttl) {
+      startgg.answeredFrom(at);
+      if (!entry.pending && usable()) entry.warm();
+    }
+    return value;
   };
 }
 
