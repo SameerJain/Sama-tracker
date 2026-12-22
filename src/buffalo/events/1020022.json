@@ -1,0 +1,860 @@
+{
+  "tournament": {
+    "id": 607974,
+    "name": "BFGC Weeklies 11/11/23",
+    "slug": "tournament/bfgc-weeklies-11-11-23",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 26,
+    "startAt": 1699729200,
+    "endAt": 1699758000,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1020022,
+    "name": "UNI:CLR",
+    "slug": "tournament/bfgc-weeklies-11-11-23/event/uni-clr",
+    "numEntrants": 15,
+    "videogame": {
+      "id": 33870,
+      "displayName": "Under Night In-Birth Exe:Late[cl-r]"
+    }
+  },
+  "entrants": [
+    {
+      "name": "BFGC l ZomB",
+      "players": [
+        {
+          "id": 945709,
+          "tag": "BFGC l ZomB",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "JoeIdaho",
+      "players": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho",
+          "slug": "user/92cb25b1"
+        }
+      ]
+    },
+    {
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "name": "PG | Blackstar",
+      "players": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar",
+          "slug": "user/843b9a62"
+        }
+      ]
+    },
+    {
+      "name": "Chungus Gaming | Virginity Theft",
+      "players": [
+        {
+          "id": 853202,
+          "tag": "Virginity Theft",
+          "slug": "user/b2372ba8"
+        }
+      ]
+    },
+    {
+      "name": "Nepped Hazama",
+      "players": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama",
+          "slug": "user/405082de"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Odaxelagnia Ringtone",
+      "players": [
+        {
+          "id": 182418,
+          "tag": "Odaxelagnia Ringtone",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Bourgeois Tag",
+      "players": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "BFGC | DongleDingus",
+      "players": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus",
+          "slug": "user/dd2e07c2"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Menis Puncher",
+      "players": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher",
+          "slug": "user/0d9483c3"
+        }
+      ]
+    },
+    {
+      "name": "Blams",
+      "players": [
+        {
+          "id": 1374667,
+          "tag": "Blams",
+          "slug": "user/39e190c6"
+        }
+      ]
+    },
+    {
+      "name": "McMoney",
+      "players": [
+        {
+          "id": 155175,
+          "tag": "McMoney",
+          "slug": "user/ecccc1e7"
+        }
+      ]
+    },
+    {
+      "name": "McCent",
+      "players": [
+        {
+          "id": 157391,
+          "tag": "McCent",
+          "slug": "user/b401e2d5"
+        }
+      ]
+    },
+    {
+      "name": "Rosie Thorne",
+      "players": [
+        {
+          "id": 3576865,
+          "tag": "Rosie Thorne",
+          "slug": "user/675755db"
+        }
+      ]
+    },
+    {
+      "name": "DemolitionKirby",
+      "players": [
+        {
+          "id": 3067074,
+          "tag": "DemolitionKirby",
+          "slug": "user/698df147"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "PG | Blackstar",
+      "players": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar",
+          "slug": "user/843b9a62"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "BFGC l ZomB",
+      "players": [
+        {
+          "id": 945709,
+          "tag": "BFGC l ZomB",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Chungus Gaming | Virginity Theft",
+      "players": [
+        {
+          "id": 853202,
+          "tag": "Virginity Theft",
+          "slug": "user/b2372ba8"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "McCent",
+      "players": [
+        {
+          "id": 157391,
+          "tag": "McCent",
+          "slug": "user/b401e2d5"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Blams",
+      "players": [
+        {
+          "id": 1374667,
+          "tag": "Blams",
+          "slug": "user/39e190c6"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "JoeIdaho",
+      "players": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho",
+          "slug": "user/92cb25b1"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Nepped Hazama",
+      "players": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama",
+          "slug": "user/405082de"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | Bourgeois Tag",
+      "players": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | DongleDingus",
+      "players": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus",
+          "slug": "user/dd2e07c2"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | Odaxelagnia Ringtone",
+      "players": [
+        {
+          "id": 182418,
+          "tag": "Odaxelagnia Ringtone",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | Menis Puncher",
+      "players": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher",
+          "slug": "user/0d9483c3"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "McMoney",
+      "players": [
+        {
+          "id": 155175,
+          "tag": "McMoney",
+          "slug": "user/ecccc1e7"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "DemolitionKirby",
+      "players": [
+        {
+          "id": 3067074,
+          "tag": "DemolitionKirby",
+          "slug": "user/698df147"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Rosie Thorne",
+      "players": [
+        {
+          "id": 3576865,
+          "tag": "Rosie Thorne",
+          "slug": "user/675755db"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "67572728",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67572759",
+      "wPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 945709,
+          "tag": "BFGC l ZomB"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67572727",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67572758",
+      "wPlayers": [
+        {
+          "id": 945709,
+          "tag": "BFGC l ZomB"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 853202,
+          "tag": "Virginity Theft"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67572756",
+      "wPlayers": [
+        {
+          "id": 945709,
+          "tag": "BFGC l ZomB"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67572757",
+      "wPlayers": [
+        {
+          "id": 853202,
+          "tag": "Virginity Theft"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67572725",
+      "wPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 945709,
+          "tag": "BFGC l ZomB"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67572754",
+      "wPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67572755",
+      "wPlayers": [
+        {
+          "id": 853202,
+          "tag": "Virginity Theft"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67572726",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67572752",
+      "wPlayers": [
+        {
+          "id": 853202,
+          "tag": "Virginity Theft"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67572751",
+      "wPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 182418,
+          "tag": "Odaxelagnia Ringtone"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67572753",
+      "wPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67572723",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 182418,
+          "tag": "Odaxelagnia Ringtone"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67572722",
+      "wPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 853202,
+          "tag": "Virginity Theft"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67572748",
+      "wPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3067074,
+          "tag": "DemolitionKirby"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67572750",
+      "wPlayers": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67572721",
+      "wPlayers": [
+        {
+          "id": 945709,
+          "tag": "BFGC l ZomB"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67572724",
+      "wPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67572747",
+      "wPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67572716",
+      "wPlayers": [
+        {
+          "id": 853202,
+          "tag": "Virginity Theft"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "67572717",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3067074,
+          "tag": "DemolitionKirby"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67572749",
+      "wPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3576865,
+          "tag": "Rosie Thorne"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67572718",
+      "wPlayers": [
+        {
+          "id": 182418,
+          "tag": "Odaxelagnia Ringtone"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67572719",
+      "wPlayers": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3576865,
+          "tag": "Rosie Thorne"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67572720",
+      "wPlayers": [
+        {
+          "id": 1374667,
+          "tag": "Blams"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67572715",
+      "wPlayers": [
+        {
+          "id": 3545305,
+          "tag": "Blackstar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67572714",
+      "wPlayers": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797958707153,
+  "source": "start.gg"
+}

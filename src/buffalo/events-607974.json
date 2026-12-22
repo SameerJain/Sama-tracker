@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1018869,
+    "name": "Mortal Kombat 1",
+    "slug": "tournament/bfgc-weeklies-11-11-23/event/mortal-kombat-1",
+    "numEntrants": 12,
+    "videogame": {
+      "id": 48599,
+      "displayName": "Mortal Kombat 1"
+    }
+  },
+  {
+    "id": 1020022,
+    "name": "UNI:CLR",
+    "slug": "tournament/bfgc-weeklies-11-11-23/event/uni-clr",
+    "numEntrants": 15,
+    "videogame": {
+      "id": 33870,
+      "displayName": "Under Night In-Birth Exe:Late[cl-r]"
+    }
+  },
+  {
+    "id": 1018863,
+    "name": "Carl's Pick",
+    "slug": "tournament/bfgc-weeklies-11-11-23/event/carl-s-pick",
+    "numEntrants": 14,
+    "videogame": {
+      "id": 33599,
+      "displayName": "Mystery Game"
+    }
+  }
+]

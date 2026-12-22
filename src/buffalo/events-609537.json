@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1021904,
+    "name": "Redemption Bracket",
+    "slug": "tournament/battle-for-the-buffalo-ub-smash-club/event/redemption-bracket",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1021903,
+    "name": "Ultimate Singles",
+    "slug": "tournament/battle-for-the-buffalo-ub-smash-club/event/ultimate-singles",
+    "numEntrants": 18,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]
