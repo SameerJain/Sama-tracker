@@ -4,9 +4,11 @@
 
 A Discord bot that follows tracked Smash players and local tournaments on start.gg and Slippi. It posts results and stream alerts in one channel, sends registration reminders, and answers slash commands with stats, head-to-heads and odds. With `MULTI_GUILD=true` each server gets its own track list, settings and posts channel from the one copy.
 
-<img src="screenshots/predict.png" alt="/predict" width="56%"> <img src="screenshots/h2h.png" alt="/h2h" width="42%">
+<img src="screenshots/predict.png" alt="/predict" width="62%"> <img src="screenshots/h2h.png" alt="/h2h" width="36%">
 
-<img src="screenshots/sm4sh.png" alt="/sm4sh" width="53%"> <img src="screenshots/recent.png" alt="/recent" width="45%">
+<img src="screenshots/local-leaderboard.png" alt="/local-leaderboard" width="48%"> <img src="screenshots/my-stats.png" alt="/my-stats" width="50%">
+
+<img src="screenshots/sm4sh.png" alt="/sm4sh" width="33%"> <img src="screenshots/recent.png" alt="/recent" width="65%">
 
 Made by Samatron. See it running in [this Discord server](https://discord.gg/VuMz7Y2k2).
 
