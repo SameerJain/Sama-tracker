@@ -1,0 +1,217 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f5f6f8;
+  --panel: #fff;
+  --line: #dadfe6;
+  --text: #16181d;
+  --mute: #5a6170;
+  --accent: #00338d;
+  --accent-ink: #fff;
+  --bad: #b3261e;
+  --radius: 8px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1115;
+    --panel: #161920;
+    --line: #2a2f39;
+    --text: #e8eaef;
+    --mute: #a0a8b6;
+    --accent: #86a8f0;
+    --accent-ink: #0b1020;
+    --bad: #ff8a80;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  height: 100dvh;
+  margin: 0;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    15px/1.5 system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  accent-color: var(--accent);
+}
+
+#panel {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+#panel:empty {
+  display: none;
+}
+
+iframe {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--panel);
+}
+
+#setup {
+  display: grid;
+  flex: 1 1 auto;
+  place-items: center;
+  padding: clamp(16px, 4vw, 48px);
+  padding-bottom: calc(clamp(16px, 4vw, 48px) + env(safe-area-inset-bottom));
+  overflow: auto;
+}
+
+.card {
+  width: min(100%, 560px);
+  padding: clamp(20px, 5vw, 32px);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.06);
+}
+
+.card h1 {
+  margin: 0 0 8px;
+  font-size: clamp(22px, 4vw, 28px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.card p {
+  margin: 0 0 16px;
+  color: var(--mute);
+}
+
+.field {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+}
+
+input,
+button {
+  min-height: 44px;
+  padding: 10px 12px;
+  color: inherit;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: inherit;
+  /* a phone zooms in on a box with text under 16px */
+  font-size: 16px;
+  touch-action: manipulation;
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+}
+
+input::placeholder {
+  color: var(--mute);
+}
+
+button {
+  cursor: pointer;
+  padding-inline: 16px;
+  white-space: nowrap;
+}
+
+button:hover {
+  border-color: var(--accent);
+}
+
+.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+input:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.err {
+  min-height: 1.5em;
+  margin: 10px 0 0;
+  color: var(--bad);
+}
+
+.err:empty {
+  display: none;
+}
+
+#reference {
+  flex: 0 0 auto;
+  padding: 8px 14px calc(8px + env(safe-area-inset-bottom));
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  color: var(--mute);
+  font-size: 13px;
+  text-align: center;
+}
+
+#reference a {
+  color: var(--accent);
+  text-underline-offset: 2px;
+}
+
+/* phone: the box and button stack, and every control stays full width */
+@media (max-width: 560px) {
+  #setup {
+    place-items: start center;
+    padding: 20px 14px calc(20px + env(safe-area-inset-bottom));
+  }
+
+  .entry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .entry button {
+    width: 100%;
+  }
+}
+
+/* tablet and up: room for a wider card, a comfortable reading line, and no extra overlap with the footer */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .card {
+    width: min(100%, 600px);
+  }
+}

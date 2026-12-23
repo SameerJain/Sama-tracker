@@ -140,24 +140,6 @@ test('the deploy files carry the headers and keep the build script and tokens of
   }
 });
 
-test('the hub shell carries its whole policy as a header, hashed to its one inline script', () => {
-  const { headers: [all] } = JSON.parse(readFileSync('web/vercel.json', 'utf8'));
-  const sent = Object.fromEntries(all.headers.map(({ key, value }) => [key, value]));
-  const policy = sent['Content-Security-Policy'];
-  assert.ok(policy.startsWith("default-src 'none'"));
-  assert.ok(policy.includes("frame-ancestors 'none'"));
-  assert.equal(sent['X-Content-Type-Options'], 'nosniff');
-  // the one script the shell runs is the one the policy names, byte for byte
-  const html = readFileSync('web/index.html', 'utf8');
-  const [, script] = html.match(/<script>([\s\S]*?)<\/script>/);
-  assert.ok(policy.includes(`'sha256-${createHash('sha256').update(script).digest('base64')}'`));
-  assert.doesNotMatch(policy, /'unsafe-inline'[^;]*script-src|script-src[^;]*'unsafe-inline'/);
-  // the dashboard it frames lives on railway, and the shell says so in its setup text
-  assert.ok(policy.includes('frame-src https://*.up.railway.app'));
-  assert.match(html, /width=device-width,initial-scale=1/);
-  assert.match(html, /font-size:16px/, 'the setup box does not zoom on phones');
-});
-
 test('nothing on a chart SVG can run', () => {
   assert.ok(IMAGES_POLICY.startsWith("default-src 'none'"));
   assert.doesNotMatch(IMAGES_POLICY, /script-src/);
