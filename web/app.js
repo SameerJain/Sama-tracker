@@ -26,7 +26,11 @@ function openPanel(bot) {
   frame.title = 'SamaTracker control panel';
   frame.allow = 'clipboard-write';
   frame.referrerPolicy = 'no-referrer';
-  frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-downloads allow-popups');
+  // the last one lets a start.gg or discord page opened from the panel work like any other tab
+  frame.setAttribute(
+    'sandbox',
+    'allow-scripts allow-same-origin allow-downloads allow-popups allow-popups-to-escape-sandbox',
+  );
   $('panel').append(frame);
 }
 

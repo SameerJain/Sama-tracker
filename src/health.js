@@ -7,6 +7,16 @@ import { state } from './store.js';
 let ready = false;
 let server = null;
 
+// on every answer, since anyone can reach this port: https only, files are what they say they are, other sites can't load
+// them or hold on to the tab, and the page never gets a camera and the like
+const LOCKED_DOWN = new Headers({
+  'strict-transport-security': 'max-age=63072000',
+  'x-content-type-options': 'nosniff',
+  'cross-origin-opener-policy': 'same-origin',
+  'cross-origin-resource-policy': 'same-origin',
+  'permissions-policy': 'camera=(), display-capture=(), geolocation=(), microphone=(), payment=(), usb=()',
+});
+
 export const isHealthReady = () => ready;
 
 export function setHealthReady(value = true) {
@@ -25,6 +35,7 @@ export function startHealth(port = healthPort()) {
     // not new URL(): a path like //[ makes it throw, and a throw in here takes the whole bot down. this port is
     // public on railway, so anyone could send one
     const path = (req.url ?? '').split('?')[0];
+    res.setHeaders(LOCKED_DOWN);
     if (req.method === 'GET' && path === '/health') {
       // killed still answers 200: the process is up and /master has to stay reachable to bring it back
       const killed = Boolean(state.emergency?.killed);

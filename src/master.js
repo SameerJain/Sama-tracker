@@ -92,7 +92,8 @@ export async function handleMaster(req, res) {
     }
     if (!masterAuthorized(req)) {
       const missing = !masterKey();
-      if (!missing) noteMiss(caller);
+      // only a tried password counts. any website the owner visits can send requests here from their address, never with one
+      if (!missing && req.headers?.authorization) noteMiss(caller);
       res.writeHead(missing ? 503 : 403, apiHeaders);
       res.end(JSON.stringify({ error: missing ? 'This page stays locked until MASTER_KEY is set on Railway.' : 'forbidden' }));
       return true;

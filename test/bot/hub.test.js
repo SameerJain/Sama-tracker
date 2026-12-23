@@ -75,7 +75,11 @@ test('the hub frames its own bot, whatever a link says, with the frame locked do
   assert.equal($('setup').hidden, true);
   assert.equal(element.allow, 'clipboard-write');
   assert.equal(element.referrerPolicy, 'no-referrer');
-  assert.equal(element.getAttribute('sandbox'), 'allow-scripts allow-same-origin allow-downloads allow-popups');
+  // without the last one, a start.gg or discord page opened from the panel couldn't even take a sign-in
+  assert.equal(
+    element.getAttribute('sandbox'),
+    'allow-scripts allow-same-origin allow-downloads allow-popups allow-popups-to-escape-sandbox',
+  );
 });
 
 test('a hub with no bot of its own asks for one and remembers it', async () => {

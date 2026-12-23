@@ -367,6 +367,18 @@ test('wrong passwords lock out that address for 15 minutes, right password inclu
   master.forgetMisses();
 });
 
+test('another website can\'t lock the owner out, since only a tried password counts', async () => {
+  master.forgetMisses();
+  // a page the owner visits can send these from the owner's address, but never with a password on them
+  for (let i = 0; i < 11; i += 1) {
+    const req = mockReq({ url: '/api/master/action', method: i % 2 ? 'POST' : 'OPTIONS' });
+    delete req.headers.authorization;
+    const res = mockRes();
+    await master.handleMaster(req, res);
+    assert.equal(res.code, 403);
+  }
+});
+
 test('the page only runs its own script, and nothing keeps a copy of the page or the data', async () => {
   const res = mockRes();
   await master.handleMaster(mockReq({ url: '/master' }), res);
@@ -419,7 +431,7 @@ function mockReq({ method = 'GET', url = '/', key = 'test-key', body = null } = 
 
 test('the web shell and direct dashboard use the same Josh Allen tab icon', () => {
   for (const page of [master.MASTER_PAGE, readFileSync('web/index.html', 'utf8')]) {
-    const icon = page.match(/<link rel="icon"[^>]*href="([^"]+)"/)?.[1];
+    const icon = page.match(/<link\s[^>]*rel="icon"[^>]*href="([^"]+)"/)?.[1];
     assert.equal(icon, 'https://static.clubs.nfl.com/image/upload/c_fill,g_face,w_64,h_64/f_png/bills/rupi1nytycprinqanj2l.png');
   }
 });

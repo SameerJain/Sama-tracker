@@ -62,6 +62,22 @@ test('a killed bot answers health killed, so the page stays up to bring it back'
   }
 });
 
+test('every answer from the public port is locked down the same way', async (t) => {
+  t.after(stopHealth);
+  const server = startHealth(0);
+  await new Promise((resolve) => server.on('listening', resolve));
+  for (const path of ['/health', '/master', '/api/master/snapshot', '/nope']) {
+    const { headers } = await fetch(`http://127.0.0.1:${server.address().port}${path}`);
+    assert.match(headers.get('strict-transport-security'), /^max-age=\d{8}$/, path);
+    assert.equal(headers.get('x-content-type-options'), 'nosniff', path);
+    assert.equal(headers.get('cross-origin-opener-policy'), 'same-origin', path);
+    assert.equal(headers.get('cross-origin-resource-policy'), 'same-origin', path);
+    assert.match(headers.get('permissions-policy'), /camera=\(\).*geolocation=\(\).*microphone=\(\)/, path);
+    // the hub lets the panel copy the server summary, so this can't turn that off
+    assert.doesNotMatch(headers.get('permissions-policy'), /clipboard/, path);
+  }
+});
+
 // a raw request, since fetch won't send a path this broken. node's URL parser throws on //[, and a throw in the
 // handler used to crash the whole bot from anyone who could reach the port
 function rawGet(port, path) {

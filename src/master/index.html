@@ -87,12 +87,12 @@ button:disabled{opacity:.5;cursor:default}
 .card img.big{display:block;max-width:100%;max-height:360px;margin-top:6px}
 .card .field{display:block;margin-top:6px}
 small.tiny{color:var(--mute)}
-@media (pointer:coarse){input,select{font-size:16px}button,a.button,input,select{min-height:44px}#nav .item{padding:10px}}
+@media (pointer:coarse){input,select,textarea{font-size:16px}button,a.button,input,select{min-height:44px}#nav .item{padding:10px}summary{padding:11px 0}}
 .menu{display:none}
 @media (max-width:800px){.menu{display:inline-block}#nav{display:none;max-height:none}#layout.menu-open #nav{display:block}}
 @media (max-width:640px){.brand span{display:none}.server{order:1;width:100%}#guild{flex:1;min-width:0}.bar{gap:8px;padding:8px 14px}td:empty{display:none}td:first-child{font-weight:600}td:first-child::before{display:none!important}dl{grid-template-columns:minmax(0,1fr);gap:2px 0}dt{margin-top:10px}
 .scroll{overflow:visible}table,tbody,tr,td{display:block;width:100%}tr.head{display:none}tr{border-bottom:1px solid var(--line);padding:10px 0}
-td{border:0;padding:3px 0}td[data-label]::before{content:attr(data-label);display:block;font-size:12px;font-weight:600;color:var(--mute)}#view{padding:16px 14px 32px}}
+td{border:0;padding:3px 0;overflow-wrap:anywhere}td[data-label]::before{content:attr(data-label);display:block;font-size:12px;font-weight:600;color:var(--mute)}#view{padding:16px 14px 32px}}
 </style>
 </head><body><a class="skip" href="#view">Skip to content</a>
 <header><div class="bar"><button id="menu" class="menu" aria-expanded="false" aria-controls="nav" hidden>Commands</button><div class="brand">Sama-tracker <span>control panel</span></div>
