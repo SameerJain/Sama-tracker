@@ -1,5 +1,5 @@
 import { state } from './store.js';
-import { DEFAULT_RECAP_SCHEDULE, DEFAULT_UPCOMING_SCHEDULE } from './reports.js';
+import { DEFAULT_RECAP_SCHEDULE, DEFAULT_UPCOMING_SCHEDULE } from './stats/reports.js';
 
 // /t-o standings adds separate posts without changing the saved-list filters.
 export const STANDINGS = {
@@ -34,14 +34,39 @@ export const SWITCH_ABOUT = Object.fromEntries(Object.entries(SWITCHES).map(([ty
 export const THREAD_MODES = { off: 'Off, post in the channel', tournament: 'One thread per tournament', event: 'One thread per event' };
 export const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
-// dueAt is when it would have gone out. something that came due while it was off stays skipped
-// after it's turned back on, even if no check ran in between to skip it then. a switch never saved is at its start
-export function messageEnabled(type, dueAt) {
+// whether a post's switch is on, for what discord and /help offer. a switch never saved is at its start
+export function switchedOn(type) {
   const { messages } = state;
-  if (SWITCHES[type]?.startsOff ? messages[type] !== true : messages[type] === false) return false;
-  return dueAt == null || dueAt >= (messages.enabledAt?.[type] ?? 0);
+  return SWITCHES[type]?.startsOff ? messages[type] === true : messages[type] !== false;
 }
 
+// /t-o pause stops one server without touching its switches: { what: 'all' or 'posts', until }, until being unix seconds,
+// or null for until someone resumes it. trialEnds, from the Trial preset, pauses everything once it passes
+export function activePause(now = Date.now() / 1000) {
+  const { pause, trialEnds } = state.messages;
+  if (trialEnds && trialEnds <= now) return { what: 'all', until: null, trial: true };
+  return pause && (pause.until === null || pause.until > now) ? pause : null;
+}
+export const PAUSES = { all: 'Everything', posts: 'Automatic posts only', resume: 'Resume' };
+export const PAUSE_LENGTHS = { '1h': { label: '1 hour', hours: 1 }, '24h': { label: '24 hours', hours: 24 } };
+export const commandsPaused = () => activePause()?.what === 'all';
+
+// whether a post can go out now. dueAt is when it would have gone out. something that came due while it was off or
+// paused stays skipped once it's back, even if no check ran in between to skip it then
+export function messageEnabled(type, dueAt) {
+  const { messages } = state;
+  if (!switchedOn(type) || activePause()) return false;
+  return dueAt == null || dueAt >= Math.max(messages.enabledAt?.[type] ?? 0, messages.pause?.until ?? 0);
+}
+
+// how often fun posts can go out, so a full channel can't be flooded with them. /master changes them per server.
+// 0 turns one off
+export const FUN_LIMITS = {
+  user: { label: 'Seconds between one person\'s fun posts', start: 30, max: 3600 },
+  server: { label: 'Seconds between any two fun posts', start: 5, max: 600 },
+  minute: { label: 'Fun posts a minute', start: 10, max: 60 },
+};
+export const DEFAULT_FUN_LIMITS = Object.fromEntries(Object.entries(FUN_LIMITS).map(([key, { start }]) => [key, start]));
 
 // how long a discord event runs when start.gg has no end time, per server. 5 hours is the
 // middle of a weekly, and each server tunes its own with /t-o auto-posts event_length
@@ -120,6 +145,9 @@ export function messageSettings() {
   return {
     ...DEFAULT_SWITCHES, ...DEFAULT_RECAP_SCHEDULE, ...DEFAULT_UPCOMING_SCHEDULE, eventLength: DEFAULT_EVENT_LENGTH_HOURS, startingMax: DEFAULT_STARTING_MAX, autoTrackPlayers: 0,
     ...state.messages, threads, startingList, statReplies, regReminders, commandsOff: disabledCommands(), autoTrackNames,
+    // website-only controls leave Discord's picker, but only while the web page exists to change them on
+    webOnly: state.messages.webOnly === true && Boolean(masterKey()),
+    funLimits: { ...DEFAULT_FUN_LIMITS, ...state.messages.funLimits },
   };
 }
 
@@ -135,11 +163,13 @@ export const NOTIFICATION_POSTS = {
   calls: 'calls', next: 'next', streams: 'streams', registration: 'registration',
   dm_registration: 'registration', dm_start: 'registration',
 };
-export const activeNotifications = () => Object.keys(NOTIFICATION_POSTS).filter((key) => messageEnabled(NOTIFICATION_POSTS[key]));
+export const activeNotifications = () => Object.keys(NOTIFICATION_POSTS).filter((key) => switchedOn(NOTIFICATION_POSTS[key]));
 export const commandsOn = (group) => !disabledCommands().includes(group)
+  // /master is the only place to read it
+  && (group !== 'feedback' || Boolean(masterKey()))
   && (group !== 'pings' || activeNotifications().length > 0);
-// adds how a TO changes something, unless the command for it is off in discord too
-export const withSetup = (line, how) => (commandsOn('setup') ? `${line} ${how}` : line);
+// adds how a TO changes something, unless the command for it is off in discord too, or website-only controls took it
+export const withSetup = (line, how) => (commandsOn('setup') && !(state.messages.webOnly === true && masterKey()) ? `${line} ${how}` : line);
 
 // the role /notification-settings registration hands out and reg reminders ping, so one ping reaches everyone
 // who opted in instead of naming each of them

@@ -1,6 +1,10 @@
 import { ButtonBuilder, ButtonStyle, MessageFlags } from 'discord.js';
 import { guildId } from '../store.js';
-import { buttonRow, replyEphemeral, t, turnedOff } from './shared.js';
+import { actingAs } from '../master/activity.js';
+import { t } from '../i18n/index.js';
+import { turnedOff } from './access.js';
+import { NO_PINGS, replyEphemeral, respond } from './replies.js';
+import { buttonRow } from './report-buttons.js';
 
 // a removal can be put back this long after
 const UNDO_SECONDS = 60;
@@ -27,10 +31,9 @@ const removed = new Map();
 // a double press before the first update lands runs twice without this
 const confirming = new Set();
 
-// the server this press is in, so undo records don't leak between servers. the button id itself
+// starts with the server this press is in, so undo records don't leak between servers. the button id itself
 // stays without it for discord's 100 characters, and old buttons still press
-const scopeOf = (interaction) => interaction.guildId ?? guildId() ?? '';
-const scopedKey = (interaction, ...parts) => [scopeOf(interaction), ...parts].join(':');
+const scopedKey = (interaction, ...parts) => [interaction.guildId ?? guildId() ?? '', ...parts].join(':');
 
 function confirmable(kind, spec) {
   kinds.set(kind, spec);
@@ -46,13 +49,15 @@ function choiceButton(choice, kind, target, discordId, label, style) {
 // a command that had to look something up first already deferred, so it edits that in
 function askFirst(interaction, kind, target, question, label, { ephemeral = false } = {}) {
   const { id } = interaction.user;
-  const asking = {
+  return respond(interaction, {
     content: question,
     ...(ephemeral && { flags: MessageFlags.Ephemeral }),
-    components: buttonRow(choiceButton('confirm', kind, target, id, label, ButtonStyle.Danger), choiceButton('cancel', kind, target, id, t('Cancel'), ButtonStyle.Secondary)),
-    allowedMentions: { parse: [] },
-  };
-  return interaction.deferred ? interaction.editReply(asking) : interaction.reply(asking);
+    components: buttonRow(
+      choiceButton('confirm', kind, target, id, label, ButtonStyle.Danger),
+      choiceButton('cancel', kind, target, id, t('Cancel'), ButtonStyle.Secondary),
+    ),
+    ...NO_PINGS,
+  });
 }
 
 // an Undo button that puts record back, and comes off the message once the minute is up. reply is the
@@ -60,7 +65,7 @@ function askFirst(interaction, kind, target, question, label, { ephemeral = fals
 function undoRow(interaction, kind, target, record) {
   const { id } = interaction.user;
   const key = scopedKey(interaction, kind, target, id);
-  const kept = { record, at: Date.now(), scope: scopeOf(interaction) };
+  const kept = { record, at: Date.now() };
   removed.set(key, kept);
   setTimeout(() => {
     if (removed.get(key) === kept) removed.delete(key);
@@ -79,39 +84,52 @@ async function handleChoice(interaction) {
   if (parts.length < 4 || !target || !spec) return replyEphemeral(interaction, t('That button doesn\'t work anymore.'));
   if (interaction.user.id !== discordId) return replyEphemeral(interaction, t`Only whoever ran \`${spec.command}\` can press this.`);
 
-  if (choice === 'cancel') return interaction.update({ content: spec.cancel(target), components: [], allowedMentions: { parse: [] } });
-  if (choice === 'confirm') {
-    const off = turnedOff(interaction, spec.command.slice(1));
-    if (off) return replyEphemeral(interaction, off);
-    if (spec.authorize && !spec.authorize(interaction, target)) return replyEphemeral(interaction, t('You\'re not a TO anymore, so this change won\'t go through. Run the command again if you get it back.'));
-    const key = scopedKey(interaction, interaction.customId);
-    if (confirming.has(key)) return replyEphemeral(interaction, t('Already on it, one press is enough.'));
-    confirming.add(key);
-    try {
-      const { content, undo, afterUpdate } = spec.run(target, interaction);
-      const result = await interaction.update({ content, components: undo ? undoRow(interaction, kind, target, undo) : [], allowedMentions: { parse: [] } });
-      await afterUpdate?.();
-      return result;
-    } finally {
-      confirming.delete(key);
-    }
-  }
+  if (choice === 'cancel') return interaction.update({ content: spec.cancel(target), components: [], ...NO_PINGS });
+  return choice === 'confirm' ? confirm(interaction, spec, kind, target) : undo(interaction, spec, kind, target);
+}
 
-  const key = scopedKey(interaction, kind, target, discordId);
+// swaps the message for what happened, then does whatever was too slow to do before that
+async function answerChoice(interaction, { content, components = [], afterUpdate }) {
+  const result = await interaction.update({ content, components, ...NO_PINGS });
+  await afterUpdate?.();
+  return result;
+}
+
+async function confirm(interaction, spec, kind, target) {
+  const off = turnedOff(interaction, spec.command.slice(1));
+  if (off) return replyEphemeral(interaction, off);
+  if (spec.authorize && !spec.authorize(interaction, target)) {
+    return replyEphemeral(interaction, t('You\'re not a TO anymore, so this change won\'t go through. Run the command again if you get it back.'));
+  }
+  const key = scopedKey(interaction, interaction.customId);
+  if (confirming.has(key)) return replyEphemeral(interaction, t('Already on it, one press is enough.'));
+  confirming.add(key);
+  try {
+    const { content, undo: record, afterUpdate } = actingAs(interaction, spec.command, () => spec.run(target, interaction));
+    return await answerChoice(interaction, { content, components: record && undoRow(interaction, kind, target, record), afterUpdate });
+  } finally {
+    confirming.delete(key);
+  }
+}
+
+async function undo(interaction, spec, kind, target) {
+  const { id } = interaction.user;
+  const key = scopedKey(interaction, kind, target, id);
   const kept = removed.get(key);
-  if (!kept || kept.scope !== scopeOf(interaction) || Date.now() - kept.at > UNDO_SECONDS * 1000) {
+  if (!kept || Date.now() - kept.at > UNDO_SECONDS * 1000) {
     removed.delete(key);
     await interaction.update({ components: [] });
-    return interaction.followUp({ content: spec.tooLate(), flags: MessageFlags.Ephemeral, allowedMentions: { parse: [] } });
+    return interaction.followUp({ content: spec.tooLate(), flags: MessageFlags.Ephemeral, ...NO_PINGS });
   }
+  // turning its group (or website-only controls) on in between stops the Undo too, like the Confirm
+  const off = turnedOff(interaction, spec.command.slice(1));
+  if (off) return replyEphemeral(interaction, off);
   if (spec.authorize && !spec.authorize(interaction, target, kept.record)) {
     return replyEphemeral(interaction, t('You\'re not a TO anymore. If you get the role back before the minute is up, press Undo again.'));
   }
   removed.delete(key);
-  const undone = spec.undo(kept.record, discordId, interaction);
-  const result = await interaction.update({ content: undone.content ?? undone, components: [], allowedMentions: { parse: [] } });
-  await undone.afterUpdate?.();
-  return result;
+  const undone = actingAs(interaction, `Undo ${spec.command}`, () => spec.undo(kept.record, id, interaction));
+  return answerChoice(interaction, undone.content ? undone : { content: undone });
 }
 
 export { confirmable, isChoice, askFirst, undoRow, handleChoice };

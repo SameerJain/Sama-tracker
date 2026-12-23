@@ -1,12 +1,15 @@
 import { escapeMarkdown } from 'discord.js';
-import * as startgg from '../startgg.js';
-import * as slippi from '../slippi.js';
+import * as startgg from '../startgg/index.js';
+import * as slippi from '../slippi/index.js';
 import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
-import { slippiEntry } from '../tracker.js';
-import { didYouMean, flag, linkedPlayer, replyEphemeral, replyEphemeralAfterDefer, sendEmbeds, t } from './shared.js';
-import { isTO, notTO } from './to.js';
+import { slippiEntry } from '../tracker/index.js';
+import { t } from '../i18n/index.js';
 import { confirmable, undoRow } from './confirm.js';
+import { didYouMean, linkedPlayer } from './people.js';
+import { NO_PINGS, answer, replyEphemeral, replyEphemeralAfterDefer, sendEmbeds } from './replies.js';
+import { flag } from './shared.js';
+import { isTO, notTO } from './to.js';
 
 const NOT_A_CODE = 'That isn\'t a connect code. Use the one Slippi Launcher shows, like ABCD#123.';
 
@@ -16,11 +19,6 @@ function watched(value) {
   const code = slippi.readCode(value);
   const typed = value.trim().toLowerCase();
   return Object.values(state.slippi).find((entry) => (code && entry.code === code) || entry.name.toLowerCase() === typed);
-}
-
-// the watchlist entry tied to this start.gg user, if there is one
-function entryFor(userId) {
-  return Object.values(state.slippi).find((entry) => String(entry.userId) === String(userId));
 }
 
 // the connect code on a tracked or linked player's start.gg netplay registrations. called after deferring
@@ -48,8 +46,6 @@ function ownedBy(discordId, entry) {
   return Boolean(linked && entry.userId) && String(entry.userId) === String(linked.userId);
 }
 
-const ownsEntry = (interaction, entry) => ownedBy(interaction.user.id, entry);
-
 // someone's own entry in this server, or with everywhere, one from another server when this one has none.
 // that's only read, for /slippi rank and /slippi add, so a code typed once finds you in every server
 function ownEntry(discordId, { everywhere = false } = {}) {
@@ -59,6 +55,16 @@ function ownEntry(discordId, { everywhere = false } = {}) {
     const found = Object.values(server.slippi ?? {}).find((entry) => ownedBy(discordId, entry));
     if (found) return found;
   }
+  return null;
+}
+
+// someone's live slippi profile, by their watchlist entry or a connect code. null once it has said slippi has nobody there
+async function fetchProfile(interaction, { entry, code, near = '' }) {
+  const profile = entry ? (await slippi.getProfiles([entry.uid])).get(entry.uid) : await slippi.getProfileByCode(code);
+  if (profile) return profile;
+  await replyEphemeralAfterDefer(interaction, entry
+    ? t`Slippi doesn't have ${entry.name} (${entry.code}) anymore.`
+    : t`Slippi has nobody with the code ${code}.${near}`);
   return null;
 }
 
@@ -77,34 +83,21 @@ async function slippiAdd(interaction) {
   if (!self && !to) return notTO(interaction, t('add someone else to the watchlist. Leave out `user` to add yourself'));
   const owner = picked ?? (typed && to ? null : interaction.user);
   const who = picked && escapeMarkdown(interaction.options.getMember?.('user')?.displayName ?? picked.displayName ?? picked.username);
-  const player = !typed && linkedPlayer(owner.id);
-  const elsewhere = !typed && !player && ownEntry(owner.id, { everywhere: true });
+  const player = typed ? null : linkedPlayer(owner.id);
+  const elsewhere = typed || player ? null : ownEntry(owner.id, { everywhere: true });
   if (!typed && !player && !elsewhere) {
     return replyEphemeral(interaction, self
       ? t('Add a connect code, like `/slippi add code:ABCD#123`. To find yours automatically, connect Discord on start.gg.')
       : t`${who} isn't tracked or linked, so there's no start.gg to find a code on. Add theirs with \`code:\`.`);
   }
   const theirs = typed && owner && ownEntry(owner.id);
-  if (theirs && theirs.code !== code) {
-    const [name, onList] = [escapeMarkdown(theirs.name), theirs.code];
-    if (!self) return replyEphemeral(interaction, t`${who} is on the watchlist as ${name} (${onList}). \`/slippi remove\` takes them off first if their code changed.`);
-    return replyEphemeral(interaction, to
-      ? t`You're on the watchlist as ${name} (${onList}). \`/slippi remove\` takes you off first if your code changed.`
-      : t`You're on the watchlist as ${name} (${onList}). Only TOs can add someone else. \`/slippi remove\` takes you off first if your code changed.`);
-  }
+  if (theirs && theirs.code !== code) return replyEphemeral(interaction, hasAnotherCode(theirs, { who, self, to }));
 
   await interaction.deferReply();
-  let profile;
   const found = code ?? (player && await codeOnStartgg(player));
-  if (found) {
-    profile = await slippi.getProfileByCode(found);
-    if (!profile) return replyEphemeralAfterDefer(interaction, t`Slippi has nobody with the code ${found}.`);
-  } else if (elsewhere) {
-    profile = (await slippi.getProfiles([elsewhere.uid])).get(elsewhere.uid);
-    if (!profile) return replyEphemeralAfterDefer(interaction, t`Slippi doesn't have ${elsewhere.name} (${elsewhere.code}) anymore.`);
-  } else {
-    return replyEphemeralAfterDefer(interaction, noCodeOnStartgg(player));
-  }
+  if (!found && player) return replyEphemeralAfterDefer(interaction, noCodeOnStartgg(player));
+  const profile = await fetchProfile(interaction, { entry: elsewhere, code: found });
+  if (!profile) return;
 
   const existing = state.slippi[profile.uid];
   // the rank check moves an existing entry's numbers, so a rank change can't go unposted
@@ -114,24 +107,36 @@ async function slippiAdd(interaction) {
   // it is and nobody had it, which is how a TO's own typed code becomes theirs
   const handed = owner && !player && (!existing || (to && picked && !existing.discordId && !existing.userId));
   if (handed) entry.discordId = owner.id;
-  state.slippi[profile.uid] = entry;
-  state.slippiSkipped = state.slippiSkipped.filter((uid) => uid !== profile.uid);
-  save();
+  putOn(entry);
 
-  const name = escapeMarkdown(profile.name);
-  let content = t`Added ${name} to the Slippi watchlist. Their rank changes get posted here.`;
-  if (existing && handed) content = self ? t`${name} is on the Slippi watchlist as yours now.` : t`${name} is on the Slippi watchlist as ${who}'s now.`;
-  else if (existing) content = t`${name} is already on the Slippi watchlist.`;
+  const lines = [addedLine(escapeMarkdown(profile.name), { existing, handed, self, who })];
   if (to && !entry.discordId && !entry.userId) {
-    content += t('\n-# Not tied to anyone, so `/slippi rank` with `player` left out won\'t find them. Add `user:` to say whose code it is.');
+    lines.push(t('-# Not tied to anyone, so `/slippi rank` with `player` left out won\'t find them. Add `user:` to say whose code it is.'));
   }
   const { files, characterFile } = await slippi.slippiArt(profile);
-  await interaction.editReply({
-    content,
-    embeds: embeds.slippiRank(profile, { entry, players: state.players, characterFile }),
-    files,
-    allowedMentions: { parse: [] },
-  });
+  const cards = embeds.slippiRank(profile, { entry, players: state.players, characterFile });
+  await answer(interaction, lines.join('\n'), { embeds: cards, files });
+}
+
+function hasAnotherCode({ name: saved, code }, { who, self, to }) {
+  const name = escapeMarkdown(saved);
+  if (!self) return t`${who} is on the watchlist as ${name} (${code}). \`/slippi remove\` takes them off first if their code changed.`;
+  return to
+    ? t`You're on the watchlist as ${name} (${code}). \`/slippi remove\` takes you off first if your code changed.`
+    : t`You're on the watchlist as ${name} (${code}). Only TOs can add someone else. \`/slippi remove\` takes you off first if your code changed.`;
+}
+
+function addedLine(name, { existing, handed, self, who }) {
+  if (!existing) return t`Added ${name} to the Slippi watchlist. Their rank changes get posted here.`;
+  if (!handed) return t`${name} is already on the Slippi watchlist.`;
+  return self ? t`${name} is on the Slippi watchlist as yours now.` : t`${name} is on the Slippi watchlist as ${who}'s now.`;
+}
+
+// the daily search leaves whoever got taken off alone, so being put on clears that
+function putOn(entry) {
+  state.slippi[entry.uid] = entry;
+  state.slippiSkipped = state.slippiSkipped.filter((uid) => uid !== entry.uid);
+  save();
 }
 
 // the daily search skips them after this, /slippi add brings them back. left out, it's your own entry.
@@ -139,16 +144,15 @@ async function slippiAdd(interaction) {
 function slippiRemove(interaction) {
   const typed = interaction.options.getString('player');
   if (typed === null) {
-    const own = Object.values(state.slippi).find((each) => ownsEntry(interaction, each));
-    if (!own) return replyEphemeral(interaction, t('You aren\'t on the Slippi watchlist. Pick someone to take off, if you\'re a TO.'));
-    return takeOff(interaction, own);
+    const own = ownEntry(interaction.user.id);
+    return own ? takeOff(interaction, own) : replyEphemeral(interaction, t('You aren\'t on the Slippi watchlist. Pick someone to take off, if you\'re a TO.'));
   }
   const entry = watched(typed);
   if (!entry) {
     const near = nearestWatched(typed) || t(' `/slippi leaderboard` shows who is.');
     return replyEphemeral(interaction, t`They aren't on the Slippi watchlist.${near}`);
   }
-  if (!ownsEntry(interaction, entry) && !isTO(interaction)) return notTO(interaction, t('take someone else off the watchlist. Leave out `player` to take yourself off'));
+  if (!ownedBy(interaction.user.id, entry) && !isTO(interaction)) return notTO(interaction, t('take someone else off the watchlist. Leave out `player` to take yourself off'));
   return takeOff(interaction, entry);
 }
 
@@ -160,18 +164,16 @@ function takeOff(interaction, entry) {
   return interaction.reply({
     content: t`Took ${escapeMarkdown(entry.name)} (${entry.code}) off the Slippi watchlist.`,
     components: undoRow(interaction, 'slippi_remove', entry.uid, entry),
-    allowedMentions: { parse: [] },
+    ...NO_PINGS,
   });
 }
 
 confirmable('slippi_remove', {
   command: '/slippi remove',
-  authorize: (press, _uid, entry) => ownsEntry(press, entry) || isTO(press),
+  authorize: (press, _uid, entry) => ownedBy(press.user.id, entry) || isTO(press),
   undo: (entry) => {
     if (state.slippi[entry.uid]) return t`${escapeMarkdown(entry.name)} is already back on the Slippi watchlist.`;
-    state.slippi[entry.uid] = entry;
-    state.slippiSkipped = state.slippiSkipped.filter((uid) => uid !== entry.uid);
-    save();
+    putOn(entry);
     return t`Put ${escapeMarkdown(entry.name)} (${entry.code}) back on the Slippi watchlist, with the same rank history as before.`;
   },
   tooLate: () => t('Too late to undo. `/slippi add` them again.'),
@@ -193,21 +195,12 @@ async function slippiRank(interaction) {
   }
 
   await interaction.deferReply();
-  let profile;
-  if (entry) {
-    profile = (await slippi.getProfiles([entry.uid])).get(entry.uid);
-    if (!profile) return replyEphemeralAfterDefer(interaction, t`Slippi doesn't have ${entry.name} (${entry.code}) anymore.`);
-  } else {
-    const found = code ?? await codeOnStartgg(me);
-    if (!found) {
-      return replyEphemeralAfterDefer(interaction, t`Couldn't find a connect code on ${escapeMarkdown(me.tag)}'s start.gg. Add yours with \`/slippi add code:ABCD#123\` and leaving \`player\` out finds it after that.`);
-    }
-    profile = await slippi.getProfileByCode(found);
-    if (!profile) {
-      const near = typed ? nearestWatched(found) : '';
-      return replyEphemeralAfterDefer(interaction, t`Slippi has nobody with the code ${found}.${near}`);
-    }
+  const found = entry ? null : code ?? await codeOnStartgg(me);
+  if (!entry && !found) {
+    return replyEphemeralAfterDefer(interaction, t`Couldn't find a connect code on ${escapeMarkdown(me.tag)}'s start.gg. Add yours with \`/slippi add code:ABCD#123\` and leaving \`player\` out finds it after that.`);
   }
+  const profile = await fetchProfile(interaction, { entry, code: found, near: typed && found ? nearestWatched(found) : '' });
+  if (!profile) return;
   // the card says whether they're on this server's watchlist, which yours might not be, or might be under an old code
   const listed = state.slippi[profile.uid] ?? null;
   const { files, characterFile } = await slippi.slippiArt(profile);
@@ -216,44 +209,12 @@ async function slippiRank(interaction) {
 
 // the leader's rank badge goes with it, or the slippi logo when the watchlist is empty
 function slippiLeaderboard(interaction) {
-  const entries = flag(interaction, 'hide_inactive')
-    ? Object.values(state.slippi).filter((entry) => entry.updates > 0)
-    : state.slippi;
+  const watchlist = Object.values(state.slippi);
+  const entries = flag(interaction, 'hide_inactive') ? watchlist.filter((entry) => entry.updates > 0) : watchlist;
   const [leader] = embeds.leaderboardOrder(entries);
-  return sendEmbeds(interaction, embeds.slippiLeaderboard(entries, state.players, !leader && Object.keys(state.slippi).length > 0), [], [leader ? slippi.rankImage(leader.rank) : slippi.LOGO]);
-}
-
-// for the melee reports: the slippi profile of someone on the watchlist, tied to their start.gg. anyone else
-// gets null without a single request, so their reports go exactly the way they did before slippi. the live
-// profile has past seasons, and slippi gets a few seconds before the last rank check's numbers stand in.
-// kept a while so a report and its Full report button ask once. nothing here throws
-const SLIPPI_KEPT_MINUTES = 30;
-const SLIPPI_WAIT_MS = 3000;
-const looked = new Map();
-
-async function slippiFor(player) {
-  const entry = entryFor(player.userId);
-  if (!entry) return null;
-  const kept = looked.get(entry.uid);
-  if (kept && Date.now() - kept.at < SLIPPI_KEPT_MINUTES * 60 * 1000) return kept.profile;
-
-  const live = slippi.getProfiles([entry.uid]).then((found) => {
-    const profile = found.get(entry.uid);
-    if (profile) looked.set(entry.uid, { at: Date.now(), profile });
-    return profile ?? entry;
-  }, (err) => {
-    console.error(`slippi lookup for ${player.tag} failed:`, err.message);
-    return entry;
-  });
-  return Promise.race([live, new Promise((resolve) => setTimeout(resolve, SLIPPI_WAIT_MS, entry))]);
-}
-
-// a report's slippi profiles, one per player. melee:True starts asking right away, next to the start.gg requests.
-// otherwise it waits to see whether everything the report found was melee anyway. null when nobody's on the watchlist
-function slippiLookup(players, melee) {
-  const any = () => players.some((player) => entryFor(player.userId));
-  let started = melee && any() ? Promise.all(players.map(slippiFor)) : null;
-  return async (show) => (show && any() ? (started ??= Promise.all(players.map(slippiFor))) : null);
+  const allHidden = !leader && watchlist.length > 0;
+  const badge = leader ? slippi.rankImage(leader.rank) : slippi.LOGO;
+  return sendEmbeds(interaction, embeds.slippiLeaderboard(entries, state.players, allHidden), [], [badge]);
 }
 
 // watchlist picks for remove and rank, matching names, codes and start.gg tags. rank also takes a typed code
@@ -263,19 +224,20 @@ function slippiChoices(focused, { anyCode = false } = {}) {
     const tag = entry.userId && state.players[entry.userId]?.tag;
     return `${tag && tag !== entry.name ? `${tag} · ${entry.name}` : entry.name} · ${entry.code}`;
   };
-  const matches = Object.values(state.slippi).filter((entry) => label(entry).toLowerCase().includes(typed));
-  const starts = (entry) => label(entry).toLowerCase().startsWith(typed);
-  matches.sort((a, b) => starts(b) - starts(a));
-  const choices = matches.map((entry) => ({ name: label(entry).slice(0, 100), value: entry.uid }));
+  const starts = (choice) => choice.name.toLowerCase().startsWith(typed);
+  const choices = Object.values(state.slippi)
+    .map((entry) => ({ name: label(entry), value: entry.uid }))
+    .filter(({ name }) => name.toLowerCase().includes(typed))
+    .sort((a, b) => starts(b) - starts(a));
 
   const code = anyCode && slippi.readCode(focused);
-  if (code && !choices.some((choice) => state.slippi[choice.value].code === code)) choices.unshift({ name: t`Look up ${code}`, value: code });
+  if (code && !choices.some(({ value }) => state.slippi[value].code === code)) choices.unshift({ name: t`Look up ${code}`, value: code });
   // an empty list looks broken, so say why. picking it gets the not found reply
   if (!choices.length) {
     const why = Object.keys(state.slippi).length ? t`Nobody on the watchlist matches "${focused}"` : t('Nobody on the Slippi watchlist yet, /slippi add someone first');
-    choices.push({ name: why.slice(0, 100), value: focused.slice(0, 100) || 'nobody' });
+    choices.push({ name: why, value: focused.slice(0, 100) || 'nobody' });
   }
-  return choices.slice(0, 25);
+  return choices.slice(0, 25).map(({ name, value }) => ({ name: name.slice(0, 100), value }));
 }
 
-export { slippiAdd, slippiRemove, slippiRank, slippiLeaderboard, slippiChoices, slippiFor, slippiLookup };
+export { slippiAdd, slippiRemove, slippiRank, slippiLeaderboard, slippiChoices };

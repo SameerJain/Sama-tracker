@@ -1,25 +1,22 @@
+// parses every source and test file with node itself, which finds a typo before npm test spends a minute finding it
 import { execFileSync } from 'node:child_process';
 import { globSync } from 'node:fs';
+import path from 'node:path';
 import { asScript } from '../series/shared/script.mjs';
 
-// syntax check every source and test file with node's own parser. no linter, no new
-// dependency, just catches a typo before npm test spends a minute finding it
-export function checkFiles(files, complain = console.error) {
-  let failed = 0;
-  for (const file of files) {
-    try {
-      execFileSync(process.execPath, ['--check', file], { stdio: 'pipe' });
-    } catch {
-      failed++;
-      complain(`syntax error in ${file}`);
-    }
+function parses(file) {
+  try {
+    execFileSync(process.execPath, ['--check', file], { stdio: 'pipe' });
+    return true;
+  } catch {
+    console.error(`syntax error in ${file}`);
+    return false;
   }
-  return failed;
 }
 
-export function run() {
-  const files = [...globSync('src/**/*.js'), ...globSync('test/*.js'), ...globSync('scripts/*.js')];
-  const failed = checkFiles(files);
+export function run(_args, root = '.') {
+  const files = globSync(['src/**/*.js', 'test/**/*.js', 'scripts/*.js'], { cwd: root }).map((file) => path.join(root, file));
+  const failed = files.filter((file) => !parses(file)).length;
   if (failed) throw new Error(`${failed} file(s) failed --check`);
   console.log(`checked ${files.length} files`);
 }

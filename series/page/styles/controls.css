@@ -1,0 +1,162 @@
+/* everything someone can press or type in on a card */
+.playbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 8px 0;
+  font-size: 13px;
+}
+
+#runs-play,
+.playbtn {
+  font: inherit;
+  font-size: 13px;
+  padding: 5px 16px;
+  border: 1px solid #f58518;
+  border-radius: 2px;
+  background: #f58518;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#runs-slider,
+.playrange {
+  flex: 1 1 180px;
+  min-width: 120px;
+}
+
+#runs-now,
+.playnow {
+  flex: 1 1 100%;
+  min-height: 1.4em;
+}
+
+.playspeed {
+  white-space: nowrap;
+}
+
+.playspeed select {
+  font: inherit;
+  font-size: 13px;
+  padding: 3px 4px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--card);
+  color: var(--fg);
+}
+
+.resetflag {
+  display: inline-block;
+  padding: 0 8px;
+  border-radius: 2px;
+  background: #e45756;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hub-link {
+  font-weight: bold;
+}
+
+.filterrow {
+  margin: 6px 0;
+}
+
+.tablefilter {
+  font: inherit;
+  font-size: 13px;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--card);
+  color: var(--fg);
+  width: min(320px, 100%);
+  box-sizing: border-box;
+}
+
+/* charts fill their card and shrink to it, so a phone never scrolls sideways to see one */
+.scroll {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.scroll svg {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.card,
+.viewswitch,
+.character-picker {
+  min-width: 0;
+}
+
+input,
+select,
+button,
+textarea {
+  max-width: 100%;
+}
+
+.switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 6px 0;
+}
+
+.switches .seg {
+  margin: 0;
+}
+
+.seg-toggle {
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--card);
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.seg-toggle.on {
+  background: #f28e2b;
+  border-color: #f28e2b;
+  color: #fff;
+  font-weight: 600;
+}
+
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+  margin: 6px 0;
+}
+
+.seg button {
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 14px;
+  border: 0;
+  background: var(--card);
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.seg button + button {
+  border-left: 1px solid var(--line);
+}
+
+.seg button.on {
+  background: #f28e2b;
+  color: #fff;
+  font-weight: 600;
+}

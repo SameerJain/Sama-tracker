@@ -1,0 +1,153 @@
+/* the title, the box of views under it and its number tiles */
+.series-switch {
+  font-size: 13px;
+  margin: 6px 0 0;
+  color: #888;
+}
+
+.pagehead h1 {
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1.2;
+  margin: 8px 0 4px;
+}
+
+.lede {
+  font-size: 15px;
+  margin: 0;
+  color: #666;
+}
+
+body.dark .lede {
+  color: #aaa;
+}
+
+.viewswitch {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 12px 14px;
+  margin: 14px 0;
+}
+
+.viewrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 0 0 8px;
+}
+
+.viewlabel {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #888;
+  width: 56px;
+  flex: none;
+}
+
+.viewseg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1 1 auto;
+}
+
+.viewseg a,
+.viewseg span {
+  display: block;
+  font-size: 13px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--fg);
+  text-decoration: none;
+  line-height: 1.25;
+}
+
+.viewseg a:hover {
+  border-color: #4c78a8;
+  background: var(--head);
+}
+
+.viewseg .on {
+  background: #4c78a8;
+  border-color: #4c78a8;
+  color: #fff;
+  font-weight: 600;
+}
+
+.viewseg small {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.viewseg .on small {
+  color: #e6edf5;
+}
+
+.viewtiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 8px;
+  margin: 12px 0 8px;
+}
+
+.viewtile {
+  font: inherit;
+  text-align: left;
+  color: var(--fg);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 8px 10px;
+  min-width: 0;
+}
+
+button.viewtile {
+  cursor: pointer;
+}
+
+button.viewtile:hover {
+  background: var(--head);
+}
+
+.viewtile span {
+  display: block;
+  font-size: 12px;
+  color: var(--fg);
+}
+
+.sourcecell {
+  font: inherit;
+  color: var(--accent, #286297);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.clickable:focus-visible,
+.sourcecell:focus-visible {
+  outline: 2px solid var(--accent, #286297);
+  outline-offset: 3px;
+}
+
+.viewtile b {
+  display: block;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.numbertiles .viewtile b {
+  font-size: 22px;
+}
+
+.viewnote {
+  font-size: 14px;
+  margin: 8px 0 4px;
+}

@@ -1,0 +1,112 @@
+import { PermissionFlagsBits } from 'discord.js';
+import { postsChannelId, state } from '../store.js';
+import { startggDownSince } from '../startgg/index.js';
+import { CHANNEL_AREAS, SWITCHES, activePause, commandsOn, messageSettings, switchedOn } from '../message-settings.js';
+import { COMMAND_GROUPS } from '../commands/groups.js';
+import { count } from '../format.js';
+
+// the Ready check on /master: what to look at before handing the bot to a server
+
+const CHANNEL_PERMISSIONS = {
+  ViewChannel: ['Can see the channel', 'Give it View Channel there.'],
+  SendMessages: ['Can send messages', 'Give it Send Messages there.'],
+  EmbedLinks: ['Can show cards', 'Give it Embed Links there.'],
+  AttachFiles: ['Can attach pictures', 'Without Attach Files, character art, rank badges and fun posts have no picture.'],
+};
+
+// nothing in the bot uses these, so a role with one gives it more power than it needs
+const NEVER_NEEDED = {
+  Administrator: 'Administrator',
+  ManageGuild: 'Manage Server',
+  ManageChannels: 'Manage Channels',
+  ManageMessages: 'Manage Messages',
+  ManageWebhooks: 'Manage Webhooks',
+  ManageNicknames: 'Manage Nicknames',
+  KickMembers: 'Kick Members',
+  BanMembers: 'Ban Members',
+  ModerateMembers: 'Timeout Members',
+  MentionEveryone: 'Mention Everyone',
+};
+
+function permissionsToDrop(me) {
+  // false so an Administrator role doesn't count as having every one of them
+  const has = (name) => me.permissions.has(PermissionFlagsBits[name], false);
+  const extra = Object.keys(NEVER_NEEDED).filter(has).map((name) => NEVER_NEEDED[name]);
+  // these two only matter to features that can all be off
+  if (has('ManageRoles') && !['setup', 'matchmaking', 'pings'].some(commandsOn)) extra.push('Manage Roles');
+  if (has('ManageEvents') && !switchedOn('events') && !commandsOn('tournament_tracking')) extra.push('Manage Events');
+  return extra;
+}
+
+const postsOn = () => Object.keys(SWITCHES).filter(switchedOn).map((type) => SWITCHES[type].label);
+
+function mainChannel(channel) {
+  if (channel) return `#${channel.name}`;
+  if (postsChannelId()) return 'The saved one is gone or hidden from the bot. Pick another under Channels.';
+  return 'Pick one under Channels.';
+}
+
+function usedElsewhere() {
+  const { sportsMainOnly, mentionsAnywhere } = messageSettings();
+  return [!sportsMainOnly && 'Bills and Sabres fan commands', mentionsAnywhere && 'Smash helper mentions'].filter(Boolean);
+}
+
+const PAUSED = { all: 'Everything is paused.', posts: 'Automatic posts are paused.' };
+
+const must = (label, ok, problem) => ({ label, ok: Boolean(ok), say: ok ? 'Yes' : problem });
+// something to know about that isn't wrong, so its ok is null
+const note = (label, about, fine = 'Yes') => ({ label, ok: about ? null : true, say: about || fine });
+
+// each line is { label, ok, say }
+export function readiness(guild) {
+  const channel = guild?.channels.cache.get(postsChannelId());
+  const me = guild?.members?.me;
+  const allowed = channel?.permissionsFor(me);
+  const down = startggDownSince();
+  const downSince = new Date(down * 1000).toLocaleString('en-US', { timeZone: 'America/New_York' });
+  const elsewhere = usedElsewhere();
+  const posts = postsOn();
+  const extra = me ? permissionsToDrop(me) : [];
+  return [
+    must('Connected to Discord', guild, 'No. The bot isn\'t in this server, or it\'s still starting.'),
+    must('start.gg is answering', !down, `Not since ${downSince}.`),
+    { label: 'Main bot channel picked', ok: Boolean(channel), say: mainChannel(channel) },
+    ...Object.entries(CHANNEL_PERMISSIONS).map(([name, [label, why]]) => (
+      must(label, allowed?.has(PermissionFlagsBits[name]), channel ? `No. ${why}` : 'No channel to check yet.'))),
+    note('Only used in the main channel', elsewhere.length > 0 && `Allowed anywhere: ${elsewhere.join(', ')}.`),
+    note('Automatic posts', posts.length > 0 && `${posts.length} on: ${posts.join(', ')}.`, 'All off'),
+    note('No extra permissions', extra.length > 0
+      && `Doesn't need ${extra.join(', ')}. Take ${extra.length === 1 ? 'it' : 'them'} off its role.`),
+    note('Not paused', PAUSED[activePause()?.what]),
+  ];
+}
+
+const mark = (ok) => {
+  if (ok === null) return 'Note';
+  return ok ? 'OK' : 'Fix';
+};
+
+// the server's setup as text, to paste somewhere. no ids and nobody's name
+export function configSummary(guild) {
+  const { funLimits: { user, server, minute }, privateHelp, trialEnds } = messageSettings();
+  const channelName = (id) => `#${guild?.channels.cache.get(id)?.name ?? 'unknown'}`;
+  const areas = Object.entries(CHANNEL_AREAS).filter(([area]) => state.channels[area]);
+  const groups = Object.keys(COMMAND_GROUPS);
+  const labels = (keys) => keys.map((key) => COMMAND_GROUPS[key].label).join(', ') || 'None';
+  const tracked = Object.values(state.tournaments).filter((tournament) => tournament.tracked);
+  return [
+    `Sama-tracker in ${guild?.name ?? 'this server'}`,
+    `Main bot channel: ${postsChannelId() ? channelName(postsChannelId()) : 'not picked'}`,
+    ...areas.map(([area, { label }]) => `${label}: ${channelName(state.channels[area])}`),
+    `Commands on: ${labels(groups.filter(commandsOn))}`,
+    `Commands off: ${labels(groups.filter((group) => !commandsOn(group)))}`,
+    `Automatic posts on: ${postsOn().join(', ') || 'None'}`,
+    `/help answers: ${privateHelp ? 'private' : 'public'}`,
+    `Fun posts: ${user}s per person, ${server}s apart, ${minute} a minute`,
+    `Tracking: ${count(Object.keys(state.players).length, 'player')}, ${count(tracked.length, 'tournament')}`,
+    ...(trialEnds ? [`Trial ends: ${new Date(trialEnds * 1000).toLocaleDateString('en-US')}`] : []),
+    '',
+    'Ready check',
+    ...readiness(guild).map(({ label, ok, say }) => `${mark(ok)} - ${label}: ${say}`),
+  ].join('\n');
+}

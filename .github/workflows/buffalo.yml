@@ -27,7 +27,7 @@ jobs:
         env:
           STARTGG_TOKEN: ${{ secrets.STARTGG_TOKEN }}
           MAX_EVENTS: ${{ inputs.max_events || 80 }}
-        run: node series/build-716.mjs --max-events="$MAX_EVENTS"
+        run: node series/buffalo/collect.mjs --max-events="$MAX_EVENTS"
       # token-created pushes don't start CI, so run the same gate before publishing.
       - run: npm run coverage
       - name: Publish only the public archive

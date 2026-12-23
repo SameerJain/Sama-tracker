@@ -1,0 +1,146 @@
+import { save, serverKeys, state } from '../store.js';
+import { FUN_LIMITS } from '../message-settings.js';
+import { PRICES } from './usage.js';
+import { clearFunPosts } from '../fun/index.js';
+import { refreshCommands } from '../commands/picker.js';
+import { applySettings } from '../commands/settings.js';
+import { count } from '../format.js';
+import { secondsNow } from '../time.js';
+import { undoActivity } from './activity.js';
+import { configSummary } from './readiness.js';
+import { deleteServer, resetSettings } from './server-data.js';
+
+// how long /master can keep a server's data after the bot leaves it, in days
+export const RETENTION = {
+  0: 'Keep it until I delete it',
+  30: 'Delete it after 30 days',
+  90: 'Delete it after 90 days',
+  365: 'Delete it after a year',
+};
+
+// where a piece of /feedback stands
+export const FEEDBACK_STATUSES = { open: 'Open', investigating: 'Investigating', resolved: 'Resolved' };
+
+// a preset changes too much to do by accident, and the rest can't be taken back. the page asks first and sends confirmed along
+export const NEEDS_YES = new Set(['apply-preset', 'reset-settings', 'delete-server', 'clear-fun-queue']);
+
+const TOURNAMENT_GONE = 'That tournament isn\'t here anymore. Refresh the page.';
+
+// the Not tracked list: still to come or going on, with a tracked player in it
+export const isUntracked = ({ tracked, archivedAt, resultsPosted, userIds, startAt, endAt }) => (
+  !tracked && !archivedAt && !resultsPosted && Boolean(userIds?.length) && secondsNow() <= (endAt ?? startAt ?? 0));
+
+function saveSetting(name, value) {
+  state.messages[name] = value;
+  save();
+  return { ok: true };
+}
+
+// any channel or the main one. the setting is on when this one is picked
+const saveChannelChoice = (name, onWhen) => ({ channel }) => {
+  if (!['any', 'main'].includes(channel)) return { error: 'Choose any channel or the main bot channel.' };
+  return saveSetting(name, channel === onWhen);
+};
+
+// sends discord the server's command list again. a server the bot left has none to send
+const sendCommandList = async (guild) => !guild?.commands || refreshCommands(guild);
+
+async function saidWith(said, guild) {
+  const sent = await sendCommandList(guild);
+  return { said: sent ? said : `${said} Discord didn't take the new command list, so flip any command group to send it again.` };
+}
+
+// what only the owner's page can change, by the name its button or dropdown sends, called the way actions.js says. the ones
+// behind a button also get the boxes in its section as text, and answer with what to say
+export const pageActions = {
+  'back-online': ({ on }) => {
+    if (typeof on !== 'boolean') return { error: 'Turn Back online on or off.' };
+    return saveSetting('backOnline', on);
+  },
+  'web-only': async ({ on }, _, guild) => {
+    if (typeof on !== 'boolean') return { error: 'Turn website-only controls on or off.' };
+    return { ...saveSetting('webOnly', on), registered: await sendCommandList(guild) };
+  },
+  'help-replies': ({ visibility }) => {
+    if (!['public', 'private'].includes(visibility)) return { error: 'Choose public or private help replies.' };
+    return saveSetting('privateHelp', visibility === 'private');
+  },
+  'sports-channel': saveChannelChoice('sportsMainOnly', 'main'),
+  'mention-channel': saveChannelChoice('mentionsAnywhere', 'any'),
+  'fun-limits': (params) => {
+    const funLimits = {};
+    for (const [key, { label, max }] of Object.entries(FUN_LIMITS)) {
+      const value = Number(params[key]);
+      if (!/^\d+$/.test(params[key]) || value > max) return { error: `${label} is 0 to ${max}, and 0 turns it off.` };
+      funLimits[key] = value;
+    }
+    saveSetting('funLimits', funLimits);
+    return { said: 'Saved the fun post limits.' };
+  },
+  // one setting for the whole bot, like the queues it switches between: only priced models can be picked, so the
+  // Usage cost for them is always worked out
+  'fun-model': ({ model }) => {
+    if (!Object.hasOwn(PRICES, model)) return { error: 'Pick a model from the list.' };
+    state.funModel = model;
+    save();
+    return { said: `Saved. New fun posts use ${model}. Clear the queue to remake the ones waiting.` };
+  },
+  'clear-fun-queue': () => {
+    clearFunPosts();
+    return { said: 'Cleared the fun post queue. New posts are being made.' };
+  },
+  // parking an untracked tournament: out of Discord's pickers and both lists, still saved here to restore
+  'archive-tournament': ({ id }) => {
+    const tournament = state.tournaments[id];
+    if (!tournament) return { error: TOURNAMENT_GONE };
+    if (tournament.tracked) return { error: 'That one is tracked. Stop tracking it instead.' };
+    if (tournament.resultsPosted) return { error: 'That one already posted its results, so there\'s nothing to park.' };
+    tournament.archivedAt = secondsNow();
+    save();
+    return { said: `Archived ${tournament.name}.` };
+  },
+  'restore-tournament': ({ id }) => {
+    const tournament = state.tournaments[id];
+    if (!tournament) return { error: TOURNAMENT_GONE };
+    delete tournament.archivedAt;
+    save();
+    return { said: `Restored ${tournament.name}.` };
+  },
+  'archive-tournaments': () => {
+    const untracked = Object.values(state.tournaments).filter(isUntracked);
+    for (const tournament of untracked) tournament.archivedAt = secondsNow();
+    if (untracked.length) save();
+    return { said: `Archived ${count(untracked.length, 'tournament')}.` };
+  },
+  'feedback-status': ({ id, status }) => {
+    const entry = state.feedback.find((one) => one.id === id);
+    if (!entry || !Object.hasOwn(FEEDBACK_STATUSES, status)) return { error: 'That feedback isn\'t here anymore. Refresh the page.' };
+    entry.status = status;
+    save();
+    return { said: `Marked it ${FEEDBACK_STATUSES[status].toLowerCase()}.` };
+  },
+  'undo-activity': ({ id }, _, guild) => {
+    const { said, error } = undoActivity(id, guild, applySettings);
+    return error ? { error } : saidWith(said, guild);
+  },
+  'copy-summary': (_, id, guild) => ({ said: 'Copied. It has no names or ids in it.', copy: configSummary(guild) }),
+  'export-server': (_, id) => ({
+    said: 'Downloaded a copy of everything saved for this server.',
+    file: `sama-tracker-${id}-${new Date().toISOString().slice(0, 10)}.json`,
+    data: Object.fromEntries(serverKeys().map((key) => [key, state[key]])),
+  }),
+  'reset-settings': (_, id, guild) => {
+    resetSettings(id);
+    return saidWith('Reset the settings.', guild);
+  },
+  'delete-server': (_, id, guild) => {
+    deleteServer(id, Boolean(guild));
+    return saidWith('Deleted everything saved for this server.', guild);
+  },
+  retention: ({ days }) => {
+    if (!Object.hasOwn(RETENTION, days)) return { error: 'Pick how long to keep it from the list.' };
+    state.retention = { days: Number(days) };
+    save();
+    return { said: 'Saved how long to keep a server\'s data.' };
+  },
+};

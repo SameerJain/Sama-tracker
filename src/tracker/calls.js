@@ -1,89 +1,57 @@
-import * as startgg from '../startgg.js';
+import * as startgg from '../startgg/index.js';
 import * as embeds from '../embeds/index.js';
-import { t } from '../i18n.js';
+import { t } from '../i18n/index.js';
 import { state, save } from '../store.js';
-import { messageEnabled } from '../message-settings.js';
-import { linkedPlayer } from '../commands/shared.js';
-import {
-  currentChannel, secondsNow, postRefs, editPost, named, mentionable, mentions, trackedLive, eventsOf, CALL_WATCH_MINUTES, UNCALLED_STATES,
-} from './shared.js';
-import { h2hRow, rememberButton } from './buttons.js';
-import { tournamentPosts } from './threads.js';
+import { secondsNow } from '../time.js';
+import { alertOnce, linkedTo, playingIn } from './pings.js';
+import { crossOut, setIds, stillWatched, stopWatching } from './posts.js';
+import { eventIds, eventsOf, named, trackedLive } from './saved-tournament.js';
+import { currentChannel } from './shared.js';
 
-// everyone with /notification-settings calls on, as the start.gg account commands know them by: their connected profile, or the tracked
-// player with their discord on start.gg. someone with neither has nothing to look up and waits for one
-function callers() {
-  const found = [];
-  for (const discordId of state.callPings) {
-    const player = linkedPlayer(discordId);
-    if (player?.playerId) found.push({ ...player, discordId });
+// calls get looked at this long for going back to waiting
+const CALLS = { type: 'calls', name: 'a match call', posted: 'called', watched: 'callPosts', minutes: 15 };
+const CALLED = 6;
+// a set back to waiting, ready or queued isn't called anymore
+const UNCALLED_STATES = [1, 4, 7];
+
+// what a call says. people are the ones in it with pings on, tracked or not
+export function matchCall(set, people) {
+  return {
+    text: set.station ? t`You're up - Station ${set.station}` : t('You\'re up'),
+    card: embeds.matchCall(set, { ...Object.fromEntries(people.map((player) => [player.userId, player])), ...state.players }),
+    about: people[0],
+  };
+}
+
+function callSet(set, people, postChannel) {
+  // a called set was last updated when it got called
+  const details = { calledAt: Math.min(set.updatedAt ?? Infinity, secondsNow()) };
+  return alertOnce(postChannel, set, people, CALLS, { makeAlert: () => matchCall(set, people), details });
+}
+
+async function calledSets(tournament) {
+  try {
+    const events = eventIds(eventsOf(tournament));
+    const sets = events.length ? await startgg.getCalledEventSets(events) : [];
+    return sets.sort((a, b) => (a.updatedAt ?? 0) - (b.updatedAt ?? 0));
+  } catch (err) {
+    console.error(`checking match calls at ${named(tournament)} failed:`, err.message);
+    return [];
   }
-  return found;
 }
 
 export async function postMatchCalls(postChannel = currentChannel()) {
   try {
-    const players = callers();
-    const playerIds = new Set(players.map((player) => player.playerId));
-    for (const set of players.length ? await startgg.getCalledSets([...playerIds]) : []) {
-      // both sides can have pings on, still one message for the set.
-      // doubles sides hold two player ids each, so all four land in the same message
-      const inSet = players.filter((player) => set.sides.some((side) => side.playerIds.includes(player.playerId)));
-      if (!inSet.length) continue;
-      const discordIds = [...new Set(inSet.map((player) => player.discordId).filter(mentionable))];
-      if (state.called.includes(set.id)) {
-        const watched = state.callPosts.find((each) => each.setId === set.id);
-        const newIds = watched ? discordIds.filter((id) => !watched.discordIds.includes(id)) : [];
-        // off, they aren't consumed: a set still called when calls come back on gets its ping then
-        if (newIds.length && messageEnabled('calls')) {
-          try {
-            await sendMatchCall(set, inSet, newIds, postChannel);
-          } catch (err) {
-            // one bad send leaves this set for the next check but still calls the rest
-            console.error(`posting a match call for ${set.id} failed:`, err.message);
-            continue;
-          }
-          watched.discordIds.push(...newIds);
-          save();
-        }
-        continue;
-      }
-      // off isn't consumed, so a set still called when calls come back on posts then
-      if (!messageEnabled('calls')) continue;
-      try {
-        const { sent, text } = await sendMatchCall(set, inSet, discordIds, postChannel);
-        watchCall(sent, set, discordIds, text);
-      } catch (err) {
-        console.error(`posting a match call for ${set.id} failed:`, err.message);
-        continue;
-      }
-      state.called.push(set.id);
-      save();
+    const people = linkedTo(state.callPings);
+    // both sides can have pings on, still one message for the set
+    for (const set of people.length ? await startgg.getCalledSets([...new Set(people.map((player) => player.playerId))]) : []) {
+      const inSet = playingIn(set, people);
+      if (inSet.length) await callSet(set, inSet, postChannel);
     }
     // a tracked tournament with match calls on posts every called set, whoever played, even when
     // nobody in it has /notification-settings calls on. sets already posted above keep their pings
     for (const tournament of trackedLive('calls')) {
-      let sets = [];
-      try {
-        const eventIds = [...new Set(eventsOf(tournament).map((entry) => entry.eventId).filter(Boolean))];
-        if (eventIds.length) sets = await startgg.getCalledEventSets(eventIds);
-      } catch (err) {
-        console.error(`checking match calls at ${named(tournament)} failed:`, err.message);
-        continue;
-      }
-      for (const set of sets.sort((a, b) => (a.updatedAt ?? 0) - (b.updatedAt ?? 0))) {
-        if (state.called.includes(set.id)) continue;
-        if (!messageEnabled('calls')) continue;
-        try {
-          const { sent, text } = await sendMatchCall(set, [], [], postChannel);
-          watchCall(sent, set, [], text);
-        } catch (err) {
-          console.error(`posting a match call for ${set.id} failed:`, err.message);
-          continue;
-        }
-        state.called.push(set.id);
-        save();
-      }
+      for (const set of await calledSets(tournament)) await callSet(set, [], postChannel);
     }
   } catch (err) {
     console.error('checking match calls failed:', err.message);
@@ -93,62 +61,23 @@ export async function postMatchCalls(postChannel = currentChannel()) {
   save();
 }
 
-// in the set's thread like set results, so a call lands next to the bracket it's for. the uncalled edit
-// goes by the saved channel and message ids, which work for a thread too
-async function sendMatchCall(set, inSet, discordIds, postChannel) {
-  const components = h2hRow(set, inSet[0]);
-  const people = { ...Object.fromEntries(inSet.map((player) => [player.userId, player])), ...state.players };
-  const text = set.station ? t`You're up - Station ${set.station}` : t('You\'re up');
-  const sent = await tournamentPosts(set, postChannel).send({
-    content: discordIds.length ? `${mentions(discordIds)} ${text}` : undefined,
-    embeds: embeds.withImage([embeds.matchCall(set, people)]),
-    components,
-    allowedMentions: { users: discordIds },
-  });
-  rememberButton(sent, set, components);
-  return { sent, text };
-}
-
-// saved so followCalls can find the call again. a called set was last updated when it got called.
-// text is the ping as it went out, so the uncalled edit crosses out the same words
-function watchCall(message, set, discordIds, text) {
-  if (!message?.id || !/^\d+$/.test(set.id)) return;
-  const [ref] = postRefs([message]);
-  state.callPosts.push({ setId: set.id, ...ref, calledAt: Math.min(set.updatedAt ?? Infinity, secondsNow()), discordIds, text });
-  state.callPosts = state.callPosts.slice(-200);
-  save();
-}
-
 // recent match calls in one request. a call usually means go now, so there's no wait
 // before it goes out like stream alerts have. instead one whose set goes back to waiting gets edited to say
 // it was uncalled, and the next call pings again. started, finished and deleted sets stop being watched
 export async function followCalls(postChannel = currentChannel()) {
-  const now = secondsNow();
-  const before = state.callPosts.length;
-  state.callPosts = state.callPosts.filter((each) => each.calledAt > now - CALL_WATCH_MINUTES * 60);
-  const watching = state.callPosts;
-  if (!watching.length) {
-    if (state.callPosts.length !== before) save();
-    return;
-  }
+  const watching = stillWatched(CALLS.watched, CALLS.minutes);
+  if (!watching.length) return;
   try {
-    const states = await startgg.getSetStates([...new Set(watching.map((each) => each.setId))]);
+    const states = await startgg.getSetStates(setIds(watching));
     for (const each of watching) {
       const setState = states.get(each.setId);
-      if (setState === 6) continue;
-      // started, finished or deleted, so there's nothing more to watch for
-      if (!UNCALLED_STATES.includes(setState)) {
-        state.callPosts = state.callPosts.filter((other) => other !== each);
-        continue;
+      if (setState === CALLED) continue;
+      if (UNCALLED_STATES.includes(setState)) {
+        state.called = state.called.filter((id) => id !== each.setId);
+        // edited before it stops being watched, so a failed edit goes again next check
+        await crossOut(postChannel, each, t('Uncalled by the TO, wait for the next call'));
       }
-      // uncalled: edit first so a failed edit stays watched for the next check
-      state.called = state.called.filter((id) => id !== each.setId);
-      // an edit never pings, the mentions just stay so they can see it was theirs
-      const struck = each.text ?? t('You\'re up');
-      const uncalled = t('Uncalled by the TO, wait for the next call');
-      const content = each.discordIds.length ? `${mentions(each.discordIds)} ~~${struck}~~ ${uncalled}` : uncalled;
-      await editPost(postChannel, each, { content, allowedMentions: { parse: [] } });
-      state.callPosts = state.callPosts.filter((other) => other !== each);
+      stopWatching(CALLS.watched, each);
     }
   } catch (err) {
     console.error('following up match calls failed:', err.message);

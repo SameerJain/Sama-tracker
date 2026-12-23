@@ -1,29 +1,29 @@
-import { escapeMarkdown, MessageFlags } from 'discord.js';
-import * as startgg from '../startgg.js';
+import { MessageFlags, escapeMarkdown } from 'discord.js';
+import * as startgg from '../startgg/index.js';
 import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
-import { RUNS_LATE_HOURS, endTime, regDeadline, secondsNow } from '../tracker.js';
-import { rememberAccounts, serverMembers } from '../accounts.js';
-import { replyEphemeral, replyEphemeralAfterDefer, sendEmbeds, flag, t, listOf } from './shared.js';
+import { endTime, regDeadline, runsUntil } from '../tracker/index.js';
+import { registrants, serverMembers } from '../accounts.js';
+import { DAY, HOUR, secondsNow } from '../time.js';
+import { listOf, t } from '../i18n/index.js';
+import { answer, replyEphemeral, replyEphemeralAfterDefer, sendEmbeds } from './replies.js';
+import { flag } from './shared.js';
 import { isTO } from './to.js';
 
 // /bracket-path shows a tournament this long before it starts
 const BRACKET_MINUTES_BEFORE = 30;
 
 // /registration-warn pings someone once per tournament in this long
-const REG_WARN_COOLDOWN_HOURS = 12;
+const REG_WARN_COOLDOWN = 12 * HOUR;
 // warnings one person can send in a day, so /registration-warn can't be used to ping people over and over. TOs aren't
 // held to it, since nudging people to register is part of running a tournament
 const REG_WARNS_PER_DAY = 10;
-const DAY = 24 * 60 * 60;
-
-// the warnings this person sent in the last day, oldest first. ones saved before `by` existed don't count
-const sentToday = (discordId, now) => state.regWarned.filter((each) => each.by === discordId && each.at > now - DAY);
 
 // null when they can send another, otherwise the reply saying when
 function overDailyCap(interaction, now = secondsNow()) {
   if (isTO(interaction)) return null;
-  const sent = sentToday(interaction.user.id, now);
+  // oldest first. ones saved before `by` existed don't count
+  const sent = state.regWarned.filter((each) => each.by === interaction.user.id && each.at > now - DAY);
   if (sent.length < REG_WARNS_PER_DAY) return null;
   return t`You've sent ${REG_WARNS_PER_DAY} registration warnings in the last day, the most anyone but a TO can. You can send another <t:${sent[0].at + DAY}:R>.`;
 }
@@ -34,51 +34,60 @@ function tournamentSlug(input) {
   return path.match(/tournament\/([\w-]+)/)?.[1] ?? path.split(/[/?#]/)[0];
 }
 
-// mentions stay off so a typed link can't ping anyone. backticks stripped so it can't break the code span
-function tournamentNotFound(input) {
-  const shown = String(input).replaceAll('`', '').slice(0, 100);
-  return { content: t`Couldn't find a start.gg tournament for \`${shown}\`. Paste its link, like start.gg/tournament/genesis-x.`, allowedMentions: { parse: [] } };
+// defers, then looks up the tournament in the command's box. null when start.gg has none, once it said so
+async function typedTournament(interaction, deferOptions) {
+  const input = interaction.options.getString('tournament', true).trim();
+  await interaction.deferReply(deferOptions);
+  const found = await startgg.getRegistration(tournamentSlug(input));
+  if (!found) {
+    // backticks stripped so it can't break the code span
+    const shown = input.replaceAll('`', '').slice(0, 100);
+    await answer(interaction, t`Couldn't find a start.gg tournament for \`${shown}\`. Paste its link, like start.gg/tournament/genesis-x.`);
+  }
+  return found;
 }
 
 // autocomplete, so nobody has to paste a link for a tournament the bot already knows: tracked ones and ones
 // tracked players are in, soonest first. only says which: new is the ones /t-o tournament add can still track, tracked
 // the ones it already does, event is the upcoming ones for /t-o tournament event, since discord events have to
 // start in the future. a pasted link of one of them shows its name, and anything else typed is offered back as it is
-function tournamentChoices(typed, { only = 'known' } = {}) {
+function tournamentChoices(typed, { only }) {
   const now = secondsNow();
-  const search = typed.trim().toLowerCase();
-  const known = Object.values(state.tournaments).filter((tournament) => {
-    if (!tournament.slug || !tournament.name) return false;
+  const input = typed.trim();
+  const search = input.toLowerCase();
+  const canPick = (tournament) => {
+    if (tournament.archivedAt || !tournament.slug || !tournament.name) return false;
     if (only === 'tracked') return Boolean(tournament.tracked);
     // discord events have to start in the future, so started and finished ones would only fail
     if (only === 'event' && tournament.startAt && tournament.startAt <= now) return false;
     // one saved without dates is let through
     if (tournament.startAt && endTime(tournament) < now) return false;
     return only !== 'new' || !tournament.tracked;
-  });
-  // one slug once, so a tournament saved twice still lists once
-  const seen = new Set();
-  const choices = known
-    .filter((tournament) => tournament.name.toLowerCase().includes(search) || tournament.slug === `tournament/${tournamentSlug(search)}`)
-    .sort((a, b) => (a.startAt ?? Infinity) - (b.startAt ?? Infinity))
-    .filter((tournament) => !seen.has(tournament.slug) && seen.add(tournament.slug))
-    .map((tournament) => ({ name: tournament.name.slice(0, 100), value: tournament.slug }));
+  };
+  const matches = Object.values(state.tournaments)
+    .filter(canPick)
+    .filter(({ name, slug }) => name.toLowerCase().includes(search) || slug === `tournament/${tournamentSlug(search)}`)
+    .sort((a, b) => (a.startAt ?? Infinity) - (b.startAt ?? Infinity));
+  // a tournament can be saved twice
+  const choices = distinct(matches, ({ slug }) => slug).map(({ name, slug }) => ({ name: name.slice(0, 100), value: slug }));
   if (choices.length) return choices.slice(0, 25);
-  // picking the empty one gets the not found reply
-  if (!search) {
-    return [{ name: only === 'tracked' ? t('No tracked tournaments yet, /t-o tournament add one') : t('No tournaments to pick yet, paste a start.gg link'), value: 'none' }];
-  }
-  return [{ name: typed.trim().slice(0, 100), value: typed.trim().slice(0, 100) }];
+  if (input) return [{ name: input.slice(0, 100), value: input.slice(0, 100) }];
+  // picking this one gets the not found reply
+  const empty = only === 'tracked' ? t('No tracked tournaments yet, /t-o tournament add one') : t('No tournaments to pick yet, paste a start.gg link');
+  return [{ name: empty, value: 'none' }];
+}
+
+// the first of each, by whatever key gives
+function distinct(tournaments, key) {
+  const seen = new Set();
+  return tournaments.filter((tournament) => !seen.has(key(tournament)) && seen.add(key(tournament)));
 }
 
 // from a little before the start until well after the end, since locals run late. soonest first, each tournament once
 function goingOn(tournaments) {
   const now = secondsNow();
-  const seen = new Set();
-  return tournaments
-    .filter((tournament) => now >= tournament.startAt - BRACKET_MINUTES_BEFORE * 60 && now <= endTime(tournament) + RUNS_LATE_HOURS * 60 * 60)
-    .filter((tournament) => !seen.has(String(tournament.id)) && seen.add(String(tournament.id)))
-    .sort((a, b) => a.startAt - b.startAt);
+  const live = tournaments.filter((tournament) => now >= tournament.startAt - BRACKET_MINUTES_BEFORE * 60 && now <= runsUntil(tournament));
+  return distinct(live, ({ id }) => String(id)).sort((a, b) => a.startAt - b.startAt);
 }
 
 // tracked tournaments only, they're the ones the server cares about
@@ -95,7 +104,7 @@ const ASK_A_TO = 'If you were expecting a stream, ask a TO in another channel. `
 // tracked tournaments and the ones tracked players are in. start.gg only has the streams a TO added on the
 // tournament page, so a tournament with none is left out and named instead
 async function streamLink(interaction) {
-  const live = goingOn(Object.values(state.tournaments).filter((tournament) => !tournament.resultsPosted));
+  const live = goingOn(Object.values(state.tournaments).filter((tournament) => !tournament.archivedAt && !tournament.resultsPosted));
   if (!live.length) return interaction.reply(t`No tracked tournaments are going on right now. ${t(ASK_A_TO)}`);
 
   await interaction.deferReply();
@@ -104,30 +113,26 @@ async function streamLink(interaction) {
     streams = await startgg.getTournamentStreams(live.map((tournament) => tournament.id));
   } catch (err) {
     console.error('stream links failed:', err.message);
-    return interaction.editReply(t`Couldn't get stream links from start.gg right now. ${t(ASK_A_TO)}`);
+    return answer(interaction, t`Couldn't get stream links from start.gg right now. ${t(ASK_A_TO)}`);
   }
   const shown = live.filter((tournament) => streams.get(String(tournament.id))?.length);
   if (!shown.length) {
     const names = live.slice(0, 5).map((tournament) => escapeMarkdown(tournament.name));
     if (live.length > 5) names.push(t`${live.length - 5} more`);
     const list = listOf(names);
-    return interaction.editReply({ content: t`No stream links on start.gg for ${list}. ${t(ASK_A_TO)}`, allowedMentions: { parse: [] } });
+    return answer(interaction, t`No stream links on start.gg for ${list}. ${t(ASK_A_TO)}`);
   }
   return sendEmbeds(interaction, shown.flatMap((tournament) => embeds.streamLinks(tournament, streams.get(String(tournament.id)))));
 }
 
 // like /tracked-upcoming for one tournament, but anyone in the server instead of the tracked list
 async function registered(interaction) {
-  const input = interaction.options.getString('tournament', true).trim();
+  const found = await typedTournament(interaction);
+  if (!found) return;
 
-  await interaction.deferReply();
-  const found = await startgg.getRegistration(tournamentSlug(input));
-  if (!found) return interaction.editReply(tournamentNotFound(input));
-
-  const participants = await startgg.getParticipants(found.id);
-  rememberAccounts(participants);
+  const participants = await registrants(found.id);
   if (startgg.attendeesHidden(found, participants)) {
-    return interaction.editReply({ content: t`start.gg hides who's registered for ${escapeMarkdown(found.name)}, so there's no list to show.`, allowedMentions: { parse: [] } });
+    return answer(interaction, t`start.gg hides who's registered for ${escapeMarkdown(found.name)}, so there's no list to show.`);
   }
   const linked = participants.filter((participant) => participant.discordId);
   const members = await serverMembers(interaction.guild, [...new Set(linked.map((participant) => participant.discordId))]);
@@ -137,13 +142,11 @@ async function registered(interaction) {
     .map((participant) => ({ ...participant, name: members.get(participant.discordId).displayName }));
   // for the events each of them is in
   const tournament = await startgg.getTournament(found.id, here.map((participant) => participant.userId));
-  const byEvent = flag(interaction, 'by_event');
-  return sendEmbeds(interaction, embeds.registered(tournament ?? found, here, { byEvent }));
+  return sendEmbeds(interaction, embeds.registered(tournament ?? found, here, { byEvent: flag(interaction, 'by_event') }));
 }
 
 // goes by the discord connected on start.gg, and only pings when they're not registered
 async function regWarn(interaction) {
-  const input = interaction.options.getString('tournament', true).trim();
   const user = interaction.options.getUser('user', true);
   if (user.bot) return replyEphemeral(interaction, t('Bots don\'t need to register.'));
   // before anything asks start.gg, so someone at their cap costs nothing
@@ -151,30 +154,30 @@ async function regWarn(interaction) {
   if (capped) return replyEphemeral(interaction, capped);
 
   // private, so a warning that doesn't go out only tells whoever ran it. one that does posts on its own below
-  await interaction.deferReply({ flags: MessageFlags.Ephemeral });
-  const tournament = await startgg.getRegistration(tournamentSlug(input));
-  if (!tournament) return interaction.editReply(tournamentNotFound(input));
+  const tournament = await typedTournament(interaction, { flags: MessageFlags.Ephemeral });
+  if (!tournament) return;
 
-  const participants = await startgg.getParticipants(tournament.id);
-  rememberAccounts(participants);
+  const participants = await registrants(tournament.id);
   const name = escapeMarkdown(interaction.options.getMember('user')?.displayName ?? user.displayName);
   const title = escapeMarkdown(tournament.name);
-  const say = (content) => interaction.editReply({ content, allowedMentions: { parse: [] } });
-  if (participants.some((participant) => participant.discordId === user.id)) return say(t`Already registered.\n-# ${name} · ${title}`);
+  if (participants.some((participant) => participant.discordId === user.id)) return answer(interaction, t`Already registered.\n-# ${name} · ${title}`);
   const deadline = regDeadline(tournament);
-  if (deadline <= secondsNow()) return say(t`Registration for ${title} already closed.`);
-  if (!tournament.isRegistrationOpen) return say(t`Registration for ${title} isn't open right now.`);
+  if (deadline <= secondsNow()) return answer(interaction, t`Registration for ${title} already closed.`);
+  if (!tournament.isRegistrationOpen) return answer(interaction, t`Registration for ${title} isn't open right now.`);
   // not on a hidden list means nothing, so no warning
-  if (startgg.attendeesHidden(tournament, participants)) return say(t`start.gg hides who's registered for ${title}, so there's no telling if they are. No warning sent.`);
+  if (startgg.attendeesHidden(tournament, participants)) {
+    return answer(interaction, t`start.gg hides who's registered for ${title}, so there's no telling if they are. No warning sent.`);
+  }
   // two people warning the same person about the same tournament is one too many. checked last, with nothing
   // awaited before it's saved, so two at once can't both get through. the daily cap gets checked again here for
   // the same reason, since someone's second /registration-warn can pass the first check while the first one is looking up
   const now = secondsNow();
-  const cooldown = REG_WARN_COOLDOWN_HOURS * 60 * 60;
-  state.regWarned = state.regWarned.filter((each) => each.at > now - Math.max(cooldown, DAY));
-  const earlier = state.regWarned.find((each) => String(each.tournamentId) === String(tournament.id) && each.discordId === user.id && each.at > now - cooldown);
+  // the daily cap looks back further than the cooldown
+  state.regWarned = state.regWarned.filter((each) => each.at > now - DAY);
+  const earlier = state.regWarned.find((each) => String(each.tournamentId) === String(tournament.id)
+    && each.discordId === user.id && each.at > now - REG_WARN_COOLDOWN);
   if (earlier) {
-    return replyEphemeralAfterDefer(interaction, t`${name} was already warned about ${title} <t:${earlier.at}:R>. They can be warned again <t:${earlier.at + cooldown}:R>.`);
+    return replyEphemeralAfterDefer(interaction, t`${name} was already warned about ${title} <t:${earlier.at}:R>. They can be warned again <t:${earlier.at + REG_WARN_COOLDOWN}:R>.`);
   }
   const stillCapped = overDailyCap(interaction, now);
   if (stillCapped) return replyEphemeralAfterDefer(interaction, stillCapped);
@@ -194,4 +197,4 @@ async function regWarn(interaction) {
   if (!sent) return interaction.followUp(warning);
 }
 
-export { bracket, streamLink, registered, regWarn, tournamentChoices, tournamentSlug, tournamentNotFound };
+export { bracket, streamLink, registered, regWarn, tournamentChoices, tournamentSlug, typedTournament };

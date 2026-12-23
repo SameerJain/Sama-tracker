@@ -1,18 +1,14 @@
 import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
-import { t } from '../i18n.js';
-import { postQueue } from './queue.js';
+import { t } from '../i18n/index.js';
 import { BILLS_PHOTOS, SABRES_PHOTOS } from './photos.js';
-import { pictureType } from '../startgg/media.js';
+import { anyOf, pickFrom } from './pick.js';
+import { postQueue } from './queue.js';
+import { download, gifPool, imagePool, rosterPhotos, stillAllowed } from './team-pictures.js';
 
-const NHL_ROSTER = 'https://api-web.nhle.com/v1/roster/BUF/current';
-// wikimedia asks for a descriptive user agent, and a bare name reads as a generic scraper from a hosting ip
-const USER_AGENT = 'Sama-tracker/1.0 (Buffalo Smash Discord bot)';
-// the swipe-up frames are empty templates: a border around nothing, wasting a gif slot on no action
-const BLOCKED_GIF = /swipe up royal blue/i;
+// /go-bills and /go-sabres. a team's gifs are a small fallback for when its official GIPHY channel is down
 
-// a small fallback if the official Bills channel is down
-const FALLBACK_GIFS = [
+const BILLS_GIFS = [
   ['zw3lIgxdVc0I6JMJ1x', 'Josh Allen hello'],
   ['Y3xviAHFL6GykaRu6B', 'Josh Allen finger guns'],
   ['elqUYc9nQYRCEuL2Gq', 'Josh Allen thumbs up'],
@@ -33,7 +29,7 @@ const FALLBACK_GIFS = [
   ['hqTvpwsFCHHLiaHXUh', 'Bills touchdown'],
   ['3o7TKW5SaCnLmbj5OU', 'Sammy Watkins touchdown'],
 ];
-const gifFallback = (gifs) => gifs.map(([id, name]) => ({ name, image: `https://media.giphy.com/media/${id}/giphy.gif`, page: `https://giphy.com/gifs/${id}`, source: 'GIPHY' }));
+
 export const TITLES = [
   'GO BILLS! 🦬🔥',
   'BILLS MAFIA! ❤️💙',
@@ -74,66 +70,20 @@ export const SABRES_TITLES = [
   'HERE COME THE SABRES! 🏒',
 ];
 
+const SABRES_GIFS = [
+  ['1bGhM9gFRG5Hl0VK3l', 'Sabres goal dance'],
+  ['VGVIMHWyLgI5vOfOgp', 'Sabres hockey'],
+  ['tnl8lhHVtQ8EVMashk', 'Sabres celebration'],
+];
+
 const BILLS = {
-  name: 'Bills', titles: TITLES, photos: BILLS_PHOTOS, gifs: FALLBACK_GIFS,
+  name: 'Bills', titles: TITLES, photos: BILLS_PHOTOS, gifs: BILLS_GIFS,
   description: 'Buffalo Bills photos and official GIFs with a message',
 };
 const SABRES = {
-  name: 'Sabres', titles: SABRES_TITLES,
-  photos: SABRES_PHOTOS, live: rosterPhotos,
-  gifs: [['1bGhM9gFRG5Hl0VK3l', 'Sabres goal dance'], ['VGVIMHWyLgI5vOfOgp', 'Sabres hockey'], ['tnl8lhHVtQ8EVMashk', 'Sabres celebration']],
+  name: 'Sabres', titles: SABRES_TITLES, photos: SABRES_PHOTOS, live: rosterPhotos, gifs: SABRES_GIFS,
   description: 'Buffalo Sabres photos and official GIFs with a cheer',
 };
-
-// a photo from outside Commons comes with its own name and page, and is credited to that page's site
-const listedPhoto = (photo) => {
-  if (Array.isArray(photo)) {
-    const [name, image, page] = photo;
-    return { name, image, page, source: new URL(page).hostname.replace('www.', '') };
-  }
-  return {
-    name: photo.replace(/\.[^.]+$/, ''),
-    image: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(photo)}?width=1280`,
-    page: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(photo.replaceAll(' ', '_'))}`,
-  };
-};
-
-// the NHL's action shot of everyone on the Sabres today, so a trade takes the player's photo with it
-async function rosterPhotos() {
-  const signal = AbortSignal.timeout(30_000);
-  const res = await fetch(NHL_ROSTER, { headers: { 'User-Agent': USER_AGENT }, signal });
-  if (!res.ok) throw new Error(`the NHL returned ${res.status}`);
-  const { forwards, defensemen, goalies } = await res.json();
-  const photos = await Promise.all([...forwards, ...defensemen, ...goalies].map(async ({ id, firstName, lastName }) => {
-    const image = `https://assets.nhle.com/mugs/actionshots/1296x729/${id}.jpg`;
-    const shot = await fetch(image, { method: 'HEAD', redirect: 'manual', signal });
-    return { name: `${firstName.default} ${lastName.default}`, image, page: `https://www.nhl.com/player/${id}`, source: 'NHL.com', tag: shot.ok && shot.headers.get('etag') };
-  }));
-  // someone with no photo yet gets a redirect, or the same empty arena as everyone else without one
-  const uses = Map.groupBy(photos, ({ tag }) => tag);
-  return photos.filter(({ tag }) => tag && uses.get(tag).length === 1).map(({ tag, ...photo }) => photo);
-}
-
-export async function imagePool(team = BILLS) {
-  const photos = team.photos.map(listedPhoto);
-  try {
-    if (team.live) photos.push(...await team.live());
-  } catch (err) {
-    console.error(`${team.name} live photos failed:`, err.message);
-  }
-  return photos;
-}
-
-export async function gifPool(team = BILLS) {
-  const res = await fetch(`https://giphy.com/buffalo${team.name.toLowerCase()}`, { headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(30_000) });
-  if (!res.ok) throw new Error(`GIPHY returned ${res.status}`);
-  const html = await res.text();
-  const gifs = [...html.matchAll(/\\"id\\":\\"([A-Za-z0-9]+)\\",\\"title\\":\\"([^"\\]+) (?:GIF|Sticker) by Buffalo (Bills|Sabres)\\",\\"images\\":.*?\\"downsized\\":\{\\"url\\":\\"([^"\\]+\.gif)\\"/gs)]
-    .filter((match) => match[3] === team.name && !BLOCKED_GIF.test(match[2]))
-    .map(([, id, name, , image]) => ({ name, image, page: `https://giphy.com/gifs/${id}`, source: 'GIPHY' }));
-  if (!gifs.length) throw new Error(`GIPHY found no official ${team.name} GIFs`);
-  return [...new Map(gifs.map((gif) => [gif.image, gif])).values()];
-}
 
 // each pool gets used up before it loads again, with no repeat across the reload either
 function cycle(load) {
@@ -141,78 +91,66 @@ function cycle(load) {
   let last;
   return async () => {
     if (!unseen.length) unseen = await load();
-    const choices = unseen.length > 1 ? unseen.filter(({ image }) => image !== last) : unseen;
-    const picked = choices[Math.floor(Math.random() * choices.length)];
+    const picked = anyOf(unseen.length > 1 ? unseen.filter(({ image }) => image !== last) : unseen);
     unseen.splice(unseen.indexOf(picked), 1);
     last = picked.image;
     return picked;
   };
 }
 
-function teamCommand(team) {
-  const key = team.name.toLowerCase();
-  const meta = `${key}Meta`;
-  async function officialGifPool() {
+// photos and gifs taking turns. its spot is saved, so the no-repeat and even photo/gif split survive a restart
+function pictureRotation(team, key) {
+  const pools = [cycle(() => imagePool(team)), cycle(() => gifPool(team))];
+  // a corrupt entry just restarts the rotation
+  const saved = state[`${key}Meta`] ?? {};
+  let lastImage = typeof saved.lastImage === 'string' ? saved.lastImage : null;
+  let kinds = Array.isArray(saved.kinds) && saved.kinds.every((kind) => kind === 0 || kind === 1) ? [...saved.kinds] : [];
+
+  function saveSpot() {
     try {
-      return await gifPool(team);
-    } catch (err) {
-      console.error(`${key} gifs failed:`, err.message);
-      return gifFallback(team.gifs);
-    }
-  }
-
-  const pools = [cycle(() => imagePool(team)), cycle(officialGifPool)];
-  let kinds = [];
-  let lastImage;
-
-  // the rotation across restarts, so the no-repeat and even photo/gif split survive one.
-  // pools still reload live, only the queued posts and this spot in the rotation are kept
-  try {
-    if (typeof state[meta].lastImage === 'string') lastImage = state[meta].lastImage;
-    if (Array.isArray(state[meta].kinds) && state[meta].kinds.every((kind) => kind === 0 || kind === 1)) kinds = [...state[meta].kinds];
-  } catch {
-    // a corrupt entry just restarts the rotation
-  }
-
-  function saveMeta() {
-    try {
-      state[meta] = { lastImage: lastImage ?? null, kinds: [...kinds] };
+      state[`${key}Meta`] = { lastImage, kinds: [...kinds] };
       save();
     } catch (err) {
       console.error(`${key} queued post save failed:`, err.message);
     }
   }
 
-  // upload the original bytes so gifs keep their animation
-  async function download(image) {
-    const res = await fetch(image, { headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(30_000) });
-    if (!res.ok) throw new Error(`${team.name} image returned ${res.status}`);
-    const extension = pictureType(res);
-    // a site that took its photo down can send a page instead
-    if (!extension) throw new Error(`${team.name} image came back as ${res.headers.get('content-type')}`);
-    return { attachment: Buffer.from(await res.arrayBuffer()), name: `${key}.${extension}` };
+  // two photos to one gif per round, so the messages are mostly still pictures
+  function nextPool() {
+    if (!kinds.length) kinds = [0, 0, 1];
+    return pools[pickFrom(kinds)];
   }
 
+  async function draw(pool) {
+    let picked = await pool();
+    if (picked.image === lastImage) picked = await pool();
+    lastImage = picked.image;
+    saveSpot();
+    return picked;
+  }
+
+  return { nextPool, draw };
+}
+
+function teamCommand(team) {
+  const key = team.name.toLowerCase();
+  const rotation = pictureRotation(team, key);
+
   async function runPost() {
-    // two photos to one gif per round, so the messages are mostly still pictures
-    if (!kinds.length) kinds = [0, 0, 1];
-    const kind = kinds.splice(Math.floor(Math.random() * kinds.length), 1)[0];
+    const pool = rotation.nextPool();
     // one that won't download may be gone for good, so another takes its place.
     // if that fails too it falls back to the url, which discord usually still loads
     let picked, file;
     for (let tries = 0; tries < 2 && !file; tries++) {
-      picked = await pools[kind]();
-      if (picked.image === lastImage) picked = await pools[kind]();
-      lastImage = picked.image;
-      saveMeta();
+      picked = await rotation.draw(pool);
       try {
-        file = await download(picked.image);
+        file = await download(team, picked.image);
       } catch (err) {
         console.error(`${key} image download failed:`, err.message);
       }
     }
     // saved in english and translated when it's shown, since a post gets made ahead for whichever server asks next
-    return { ...picked, file, title: team.titles[Math.floor(Math.random() * team.titles.length)] };
+    return { ...picked, file, title: anyOf(team.titles) };
   }
 
   // one at a time, so the round-robin and the no-repeat check see each finished post
@@ -228,12 +166,10 @@ function teamCommand(team) {
     make: makePost,
     toSaved: ({ file, ...rest }) => rest,
     // the pools stay unloaded. a file that won't download again falls back to the url, the way a fresh post does
-    // only a gif or a listed photo comes back, since a saved roster photo can be of someone traded since
     fromSaved: ({ title, name, image, page, source }) => {
-      const allowed = source === 'GIPHY' ? !BLOCKED_GIF.test(name ?? '') : team.photos.some((photo) => listedPhoto(photo).image === image);
-      if (typeof title !== 'string' || typeof image !== 'string' || !allowed) return null;
+      if (typeof title !== 'string' || typeof image !== 'string' || !stillAllowed(team, { name, image, source })) return null;
       const post = { title, name, image, page, source };
-      return download(image).then((file) => ({ ...post, file }), () => ({ ...post, file: undefined }));
+      return download(team, image).then((file) => ({ ...post, file }), () => post);
     },
   });
   queue.restore();

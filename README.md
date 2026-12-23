@@ -4,9 +4,11 @@
 
 A Discord bot that follows tracked Smash players and local tournaments on start.gg and Slippi. It posts results and stream alerts in one channel, sends registration reminders, and answers slash commands with stats, head-to-heads and odds. With `MULTI_GUILD=true` each server gets its own track list, settings and posts channel from the one copy.
 
-<img src="screenshots/predict.png" alt="/predict" width="56%"> <img src="screenshots/h2h.png" alt="/h2h" width="42%">
+<img src="screenshots/predict.png" alt="/predict" width="62%"> <img src="screenshots/h2h.png" alt="/h2h" width="36%">
 
-<img src="screenshots/sm4sh.png" alt="/sm4sh" width="53%"> <img src="screenshots/recent.png" alt="/recent" width="45%">
+<img src="screenshots/local-leaderboard.png" alt="/local-leaderboard" width="48%"> <img src="screenshots/my-stats.png" alt="/my-stats" width="50%">
+
+<img src="screenshots/sm4sh.png" alt="/sm4sh" width="33%"> <img src="screenshots/recent.png" alt="/recent" width="65%">
 
 Made by Samatron. See it running in [this Discord server](https://discord.gg/VuMz7Y2k2).
 
@@ -16,7 +18,7 @@ Made by Samatron. See it running in [this Discord server](https://discord.gg/VuM
 
 1. **Pick the bot channel.** A TO runs `/t-o auto-posts channel:#channel` in each server. Bot replies and automatic posts use that channel and its threads. Settings work privately anywhere, and matchmaking can use its own channels. Single-server builds start with `CHANNEL_ID` until a TO changes it.
 2. **Connect Discord on start.gg.** Once the bot recognizes your account, you can leave the player blank. If it hasn't seen you yet, paste your start.gg profile link in `/profile player:`. This keeps you off the public track list unless you choose to join it or a TO adds you.
-3. **Set up the TO role.** `/t-o role set role:@TO(Buffalo)` uses a role already in the server, or `/t-o role add user:@someone` gives the default **TO** role to someone. The same goes for pings: `/t-o role set-matchmaking game:Ultimate role:@wifi` points Ultimate matchmaking pings at your existing wifi role (and `game:Melee` for Melee), and `/t-o role set-reminders role:@wifi` does it for reg reminder pings. TOs use `/t-o tournament`, change `/t-o auto-posts` and can change tracking for anyone. See [TOs](#tos).
+3. **Set up the TO role.** `/t-o role set role:@TO(Buffalo)` uses a role already in the server, or `/t-o role add user:@someone` makes a **TO** role with no Discord permissions and gives it to someone. The same goes for pings: `/t-o role set-matchmaking game:Ultimate role:@wifi` points Ultimate matchmaking pings at your existing wifi role (and `game:Melee` for Melee), and `/t-o role set-reminders role:@wifi` does it for reg reminder pings. TOs use `/t-o tournament`, change `/t-o auto-posts` and can change tracking for anyone. See [TOs](#tos).
 4. **Track your tournaments.** A TO's `/t-o tournament add tournament:<link>` posts every set, stream alert, match call, next opponent, placements and top 8 from a tournament, plus registration reminders, whichever of those `/t-o auto-posts` has on. Or let the bot track them: `/t-o auto-posts auto_track:MNSB` tracks any tournament with that in its name, and `auto_track_players:3` any tournament 3 tracked players register for, or any number up to 20. `/t-o tournament event tournament:<link>` makes a Discord event from a link that keeps up with start.gg, and `/t-o tournament list` shows everything tracked and what isn't.
 5. **Track yourself.** Run `/player-track add` to share your placements, set results and stream alerts. If the bot can't find you, include your start.gg profile link. TOs can add anyone.
 6. **Pick your pings.** `/notification-settings` pings you when your match is called, when your next opponent is set, when your set is on stream, or for registration reminders, plus 1-hour DMs before registration closes and before the start. Registration pings go to whoever's role a TO picked with `/t-o role set-reminders`, or the **Reg Reminders** role it makes. `/matchmaking role` gets you pinged when someone wants Ultimate or Melee games, and `/matchmaking search` asks. `/t-o auto-posts` controls posts for the whole server.
@@ -31,12 +33,13 @@ Set a long random `MASTER_KEY` (or `ADMIN_SECRET`) and open `/master` on the hea
 
 ### Server presets
 
-Under **Features**, select a preset to see the server name and every setting that will change. Press **Confirm Little server** or **Confirm Big server** to save, or **Cancel** to leave everything alone. Both presets enable tournament tracking, matchmaking, notification settings, registration reminders and top 8s.
+Under **Features**, select a preset to see the server name and every setting that will change. Press the **Confirm** button to save, or **Cancel** to leave everything alone. Little and Big server both enable tournament tracking, matchmaking, notification settings, registration reminders and top 8s.
 
 - **Little server** follows friends through sets, streams, match calls and placements. It enables player tracking, the saved list and weekly recaps. Stat replies can be public or private.
 - **Big server** makes stat replies private and turns off player tracking commands, the saved list and play-by-play posts. It keeps tracked players and personal preferences saved.
+- **Trial Mode** is for showing the bot to a server without getting in its way. Buffalo data, socials, the fun commands and `/go-bills` and `/go-sabres` are on, the last two only in the main channel. Every automatic post, deployment and Back online notice is off, along with the Smash helper, sam.ai, player and tournament tracking, matchmaking, pings and the `/t-o` setup commands. `/help` answers privately and the [fun post limits](#fun-commands) go back to where they start. Stat lookups, tournament lookups and Slippi stay however they were. Tick **Pause everything here after two weeks** to give the trial an end date. `/t-o pause` brings the bot back after that, and applying another preset ends the trial.
 
-The bot updates `/help` immediately and sends the new command list to Discord on save. No redeploy is needed. An open Discord client may take a moment to refresh. You can adjust individual switches after applying a preset. Neither preset changes channels, schedules, Bills or Sabres settings.
+The bot updates `/help` immediately and sends the new command list to Discord on save. No redeploy is needed. An open Discord client may take a moment to refresh. You can adjust individual switches after applying a preset. No preset changes channels or schedules, or anything already saved. Little and Big server leave Bills and Sabres settings alone.
 
 **Developer stats** shows the selected server ID, main channel ID, bot ID, member count, uptime and latest deployment. **Open Railway** goes to the project when Railway supplies its ID, or to the Railway dashboard otherwise.
 
@@ -48,7 +51,9 @@ Switches save in the order you flip them. If the bot rejects a change, use **Ret
 
 ### Emergency controls
 
-**Kill the bot** stops Discord commands and automatic posts on **every server**. Press **Confirm kill** to stop the bot or **Cancel** to keep it running. While stopped, the dashboard still lets you run `/sama-status`. Its **Status: Stopped** card stays on the page. Press **Turn it back on** to resume.
+**Kill the bot** stops Discord commands, @mentions and automatic posts on **every server**. Press **Confirm kill** to stop the bot or **Cancel** to keep it running. While stopped, the dashboard still lets you run `/sama-status`. Its **Status: Stopped** card stays on the page. Press **Turn it back on** to resume.
+
+To stop the bot in one server only, use **Pause this server** right below. See [Pausing one server](#pausing-one-server).
 
 **Roll back** asks for confirmation and picks the most recent eligible deployment before the running one. If the running deployment is missing from Railway's last 10, use Railway to roll back. **Deploy latest** brings you back to the latest GitHub commit after a rollback. **Restart the bot** redeploys the current version and leaves the kill switch alone. Railway gets one of these at a time, so a second press, even from another tab, waits for the first to finish.
 
@@ -67,14 +72,61 @@ Under **Force a post**, pick an automatic post and press **Post now**. It sends 
 
 **Questions** shows the last 50 Smash helper replies sent in each server, newest first. It saves who asked, the time, the question and the answer across restarts. It includes `/ask-me` and direct mentions of Sama-tracker. Questions asked from the dashboard and `/samai` are excluded.
 
+### Ready check
+
+**Ready check** on **Overview** lists what to look at before giving the bot to a server: whether it's connected to Discord and start.gg, whether a main channel is picked and the bot can see it, send messages, show cards and attach pictures there, what works outside that channel, which automatic posts are on, and permissions its role has but nothing uses. **Fix this** means something won't work. **Check this** is worth a look.
+
+**Copy server summary** copies the server's setup and the check as plain text, with no names or ids of people.
+
+### Usage
+
+**Usage**, on **Overview**, shows the last 30 days: how many different people used the bot today, this week and this month, how many came back on another day, how many commands ran and how many worked, how long answers took, and the 10 most used commands. Button presses and answered @mentions count too. **Day by day** has the last 14 days.
+
+It also shows the bot's uptime, how often start.gg asked it to slow down, and an estimate of what Claude's answers cost, split into fun posts and everything else (the Smash helper and sam.ai rewrites), by model and in total. Those cover every server. The cost goes by the prices in `src/master/usage.js` and leaves out answers that timed out. sam.ai pays for its own.
+
+Your own commands and anything you run on `/master` don't count, and neither do DMs. Only totals are saved, for 35 days. People are saved as a scrambled code that can't be turned back into an id without `MASTER_KEY`, never with what they ran or typed. Changing `MASTER_KEY` starts the people counts over. Without a `MASTER_KEY`, nothing gets counted.
+
+### Feedback
+
+**Feedback**, on **Overview**, lists what people in that server sent with `/feedback`: when, who, what it's about and the message. Mark each one **Open**, **Investigating** or **Resolved**. Nobody gets told when a status changes. Someone can send 5 in 24 hours, and each server keeps its last 200.
+
+### Activity
+
+**Activity**, on **Overview**, lists who changed a server's setup, with which command or page button, and what each setting became: switches, schedule, language, channels, roles, TOs, tracked players and tournaments, the saved list and social links. It keeps the last 200 changes per server. What the bot does by itself, like auto-tracking a tournament, isn't listed.
+
+**Undo** puts back switches, settings and channels. It stops if any of them changed again since, so it never undoes a newer change by accident. Role, TO, tracking, saved list and social link changes have no Undo here.
+
+### Archiving tournaments
+
+A tournament your tracked players entered shows under **Not tracked** on **Overview**. **Archive** takes it out of that list, Discord's pickers, `/today` and the Upcoming this week post, and **Archive all shown** does the whole list. Tracked players' own sets there still post in the channel. **Archived tournaments** has **Restore**, and tracking one again restores it too. The bot forgets an archived tournament a month after it ends, like any other.
+
+### Server data
+
+**Server data**, at the bottom of **Overview**, covers everything saved for one server.
+
+- **Download a copy** saves it as a JSON file. The file has people's Discord ids in it, so keep it private.
+- **Reset settings** puts switches, schedule, language, separate channels and fun post limits back to how a new server starts. Tracked players, tournaments, roles, the main channel and a pause that's on stay.
+- **Delete everything** clears the server's settings, tracked players, tournaments, pings, questions, feedback, activity and history from the saved file and its backup. There's no undo. If the bot is still in the server, it starts over like it just joined.
+- **When a server removes the bot** applies to every server. Data is kept until you delete it by default, so a server that adds the bot back picks up where it left off. You can have it deleted 30, 90 or 365 days after the bot leaves instead. Servers the bot left stay in the server list, marked **(left)**.
+
+### Pausing one server
+
+`/t-o pause` stops the bot in that server and nowhere else. Anyone with **Manage Server** can run it, and so can TOs, from any channel and without the dashboard. The same buttons are under **Overview → Pause this server** in `/master`.
+
+- `what:Everything` stops commands, buttons, mentions and automatic posts. Anyone who runs a command is told privately that the server is paused.
+- `what:Automatic posts only` leaves commands working.
+- `for:` takes 1 hour or 24 hours. Leave it out to stay paused until someone runs `/t-o pause what:Resume`.
+
+Switches, tracked players and saved data stay as they are. Posts that came due during a pause are skipped, so nothing piles up when it ends. While a server is paused, `/master` can still run commands on the page but won't post in Discord.
+
 ## Features
 
 Pick a server in `/master` and open **Features**. Flip a switch and it applies live right away. Switching a group or post off keeps the server's saved players, tournaments, links and preferences for when you turn it back on. New servers start with the optional groups and automatic posts off. Existing servers keep their settings.
 
 | Switches | What they control |
 | --- | --- |
-| Fun commands, sam.ai, Buffalo data, Socials | Game-specific posts and profile picture, questions for sam.ai, Buffalo Smash data pages, and saved links |
-| Smash helper | `/ask-me` and direct mentions, with read-only results lookups and web research |
+| Fun commands, Profile picture, sam.ai, Buffalo data, Socials | Game-specific posts, the bot's profile picture on its own switch, questions for sam.ai, Buffalo Smash data pages, and saved links |
+| Smash helper | `/ask-me` and direct mentions, with read-only results lookups and web research. Turning this off silences mentions everywhere. |
 | Matchmaking | Game roles, the channel for each game's search pings, and optional threads |
 | Player tracking, Saved list | `/player-track` and `/t-o cleanup`, and `/t-o saved-list` |
 | Tournament tracking | `/t-o tournament` |
@@ -87,8 +139,9 @@ Pick a server in `/master` and open **Features**. Flip a switch and it applies l
 | Slippi ranks, Weekly recap for tracked players, Upcoming this week, Bills finals, Sabres finals, Bot updates, Archive refresh updates | Scheduled or automatic posts |
 | Bills fan posts, Sabres fan posts | `/go-bills` and `/go-sabres`, the photo or GIF with a cheer. Each has its own switch, apart from the automatic final scores above. Choose where both commands work under **Overview → Channels** in `/master`. DMs and group chats stay available. |
 | TO setup | The `/t-o` setup commands: `auto-posts`, `standings`, `schedule`, `channels`, `feature-select` and `role`. Only the owner can flip this one, from `/master`, and it does nothing without a `MASTER_KEY` |
+| Website-only controls | Under Features in `/master`. Takes the TO controls out of Discord's picker and `/help`: the setup commands, tracking and untracking tournaments, saved-list and socials changes, and cleanup. They only change on the web page. `/t-o pause`, `/help`, `/t-o tournament list`, `/t-o saved-list show`, and everyone's own tracking and pings stay in Discord. Does nothing without a `MASTER_KEY` |
 
-The web view puts a feature's commands and posts on one row, like Meme posts for the fun commands or Placements and top 8s for those two posts. Turning a group off takes its commands out of the server's command picker and both forms of `/help` right away, with nothing to save or redeploy. Discord can take a minute to catch up on an app that's already open, and a command sent anyway gets a private reply that it's off. The owner can still use **Run here** for every command on `/master`. The overview's **TOs** section is its own thing, not a switch: it picks the TO role, adds TOs and removes them with a button per TO, and works even with every group off. If Discord turns the new list down, like past its 200 new commands a server a day, the switch still saves and the reply says the picker hasn't changed yet. The automatic-post switches control what gets posted and what those help sections describe. With every switch off, only `/help` is left in Discord. A server that had everything else off when **TO setup** got its switch has that off too, and so does a server the bot newly joins, so set those up from `/master`. While it's on, TOs can use `/t-o feature-select`, `/t-o auto-posts` and `/t-o standings` to change the same settings.
+The web view puts a feature's commands and posts on one row, like Meme posts for the fun commands or Placements and top 8s for those two posts. Turning a group off takes its commands out of the server's command picker and both forms of `/help` right away, with nothing to save or redeploy. Discord can take a minute to catch up on an app that's already open, and a command sent anyway gets a private reply that it's off. The owner can still use **Run here** for every command on `/master`. The overview's **TOs** section is its own thing, not a switch: it picks the TO role, adds TOs and removes them with a button per TO, and works even with every group off. If Discord turns the new list down, like past its 200 new commands a server a day, the switch still saves and the reply says the picker hasn't changed yet. The automatic-post switches control what gets posted and what those help sections describe. With every switch off, only `/help` and `/t-o pause` are left in Discord. A server that had everything else off when **TO setup** got its switch has that off too, and so does a server the bot newly joins, so set those up from `/master`. While it's on, TOs can use `/t-o feature-select`, `/t-o auto-posts` and `/t-o standings` to change the same settings.
 
 
 ## Commands
@@ -158,18 +211,21 @@ The weekly cards use the recap schedule, Sunday at 9 pm New York time by default
 
 | Command | What it does |
 | --- | --- |
-| `/t-o role add user:<@someone>` | Give someone the **TO** role. TOs only. |
-| `/t-o role set role:<@role>` | Use any existing server role for TO privileges. Needs **Manage Server**. |
+| `/t-o role add user:<@someone>` | Give someone the **TO** role the bot made. TOs only. |
+| `/t-o role set role:<@role>` | Use an existing server role for TO privileges. It can't be one people give themselves. Needs **Manage Server**. |
 | `/t-o role set-matchmaking game:<Ultimate or Melee> role:<@role>` | Point Ultimate or Melee matchmaking pings at a role that already exists, like a wifi role. Needs **Manage Server**. |
 | `/t-o role set-reminders role:<@role>` | Point reg reminder pings at a role that already exists. Needs **Manage Server**. |
-| `/t-o role remove user:<@someone>` | Take the TO role off someone. Refuses to remove the last known TO. TOs only. |
+| `/t-o role remove user:<@someone>` | Take the TO role the bot made off someone. Refuses to remove the last known TO. TOs only. |
 | `/t-o role list` | The TOs. Anyone can look. |
+| `/t-o pause what:<Everything, Automatic posts only or Resume> for:<1 hour or 24 hours>` | [Pause the bot in this server](#pausing-one-server), or turn it back on. TOs and **Manage Server**. |
 
 TOs can change `/t-o auto-posts` and `/t-o standings`, manage tracking and pings for anyone, remove anyone from the Slippi watchlist, and use `/t-o tournament` and `/t-o cleanup`. Only TOs add or remove TOs. The role grants no Discord permissions.
 
-If there is no TO role, someone with **Manage Server** can use `/t-o role add` to create it and give it to the person they choose. A role named `TO` also counts, and `/t-o role set` can select any role. Renaming the selected role does not break it. Matchmaking and reg reminder roles work the same way: the bot makes each one when first needed, a TO can point it at an existing role instead, and renaming that role keeps working. Until the role exists, **Manage Server** counts as TO access. Afterward, **Manage Server** can change the selected role but grants no other TO tools. `/t-o role list` shows TOs after they use a command.
+If there is no TO role, someone with **Manage Server** can use `/t-o role add` to create it and give it to the person they choose. A role named `TO` also counts, and `/t-o role set` can select an existing one. Renaming the selected role does not break it. Matchmaking and reg reminder roles work the same way: the bot makes each one when first needed, a TO can point it at an existing role instead, and renaming that role keeps working. Until the role exists, **Manage Server** counts as TO access. Afterward, **Manage Server** can change the selected role but grants no other TO tools. `/t-o role list` shows TOs after they use a command.
 
-Existing ping roles must already be mentionable, below the bot's role, and free of staff permissions. They cannot be managed integration roles, the TO role or @everyone: members can give themselves these roles. Remapping a matchmaking role clears its saved expiry timers so an old timer cannot remove the new role.
+The bot reads your server's own staff role and never adds or removes anyone on it. Do that in Discord's server settings. `/t-o role add` and `/t-o role remove` only work on a TO role the bot made, and stop working if someone gives that role Discord permissions, in the server or in any channel. A TO role the bot made before December 21, 2026 counts as the server's own, since it didn't keep track of which ones it made until then. To go back to a bot-made one, delete the old role and run `/t-o role add`.
+
+Existing ping roles must already be mentionable, below the bot's role, and free of staff permissions. They cannot be managed integration roles, the TO role or @everyone: members can give themselves these roles. If one gains staff permissions later, the bot stops handing it out and makes its own instead. Remapping a matchmaking role clears its saved expiry timers so an old timer cannot remove the new role.
 
 `/t-o` is hidden from everyone without **Manage Server**, so members only see the commands they can use. To let TOs without Manage Server see it, go to Server Settings > Integrations > Sama-tracker and allow the TO role on `/t-o`. Discord decides who sees them, and the bot still checks for the TO role.
 
@@ -207,6 +263,11 @@ The bot makes each matchmaking role the first time someone asks for it, with no 
 
 | Command | Short report | With `verbose:True` |
 | --- | --- | --- |
+| `/my-stats` | Your record, latest results, who you play most and what's coming up. | — |
+| `/rivals [player:<name>] [user:<member>]` | Who someone plays most, and their closest and toughest matchups. Those need 5 sets together. | — |
+| `/milestones [player:<name>] [user:<member>]` | First event, first set win, first top 8, first bracket win, best finish and the next 100-set mark. | — |
+| `/compare [opponent:<name or link/ID>] [player:<name>] [user:<member>] [since:<date>] [venue:<venue>]` | Two players side by side over the last 12 months, or since a date you pick: record, finishes and streaks, plus their record against opponents they share. | — |
+| `/wrapped [period:<month or year>] [player:<name>] [user:<member>]` | One card of someone's month or year: tournaments, wins, bracket wins, sets, streak, most played, bracket demon and biggest upset. | — |
 | `/stats [user:<member>]` | Recent record, placements and biggest upset. | Lifetime results, opponents and seed performance. |
 | `/doubles [user:<member>]` | Recent 2v2 record, top partners, best finish, biggest upset and latest events. | Up to 600 doubles sets: every partner's record and best finish together, teams played and lost to most, seeds, close sets and best finishes. |
 | `/h2h opponent:<name or link/ID> [user:<member>]` | Overall record, last 10 meetings and one-line predicted odds. | Every meeting, splits, streaks and the same one-line odds. |
@@ -268,7 +329,8 @@ A tracked tournament posts every set, whoever played, plus its stream alerts, ca
 | `/t-o tournament add tournament:<link>` | Track a tournament: every finished set, stream alerts, match calls, next opponents, placements, top 8s and registration reminders, each following `/t-o auto-posts`. `add_event:on` also makes a Discord event. |
 | `/t-o tournament remove tournament:<name>` | Stop tracking it and cancel its Discord event, if the bot made one. Asks first, then **Undo** tracks it again for a minute, with a new event. |
 | `/t-o tournament event tournament:<link>` | Make a Discord event from a start.gg link, with the time and end time, venue, close time, events, streams and cover photo. It doesn't track the tournament. |
-| `/t-o tournament list` | Every tracked tournament that hasn't posted its results yet, soonest first: when it starts or that it's going on, where, whether auto-track picked it and why, the next reg reminder, and its Discord event and threads once it has them. Then **Not tracked**: tournaments tracked players entered that nobody tracks, where only those players' sets post. Anyone can look. `/player-track list` has a one-line version under the players. |
+| `/t-o tournament list` | Every tracked tournament that hasn't posted its results yet, soonest first: when it starts or that it's going on, where, whether auto-track picked it and why, the next reg reminder, and its Discord event and threads once it has them. Then **Not tracked**: tournaments tracked players entered that nobody tracks, where only those players' sets post. Archived ones (parked under **Archived tournaments** in `/master`, from the Not tracked list there) are left out of this and of Discord's tournament pickers, but stay saved and can be restored on the web page. Anyone can look. `/player-track list` has a one-line version under the players. |
+| `/today` | Smash tournaments starting today, registrations closing in the next 3 days, and the next 7 days within 60 miles of Buffalo, from start.gg and the tournaments the bot follows. |
 | `/bracket-path` | Bracket links for tracked tournaments, from 30 minutes before the start until 6 hours after the end. |
 | `/stream_link` | Streams added on start.gg for tracked tournaments and tournaments tracked players entered, in the same window as `/bracket-path`. Twitch streams are links, and other sites show the stream name. If none are going on, none have a stream, or start.gg doesn't answer, it says to ask a TO in another channel. |
 | `/who-registered tournament:<link>` | Registered server members, by name so nobody gets pinged. It reads the whole entrant list and shows everyone whose start.gg has a Discord connected that's in this server, tracked or not. `by_event:True` groups them by event. |
@@ -301,8 +363,8 @@ Connect Discord on start.gg so the bot recognizes your registration and skips yo
 | Command | What it does |
 | --- | --- |
 | `/help` | One line per command, without the ones this server has off. `verbose:True` adds the `/t-o` commands, the options on stat commands and the automatic posts that are on. **Who sees /help** in `/master` controls who can see either reply. |
-| `/ask-me prompt:<question>` | Plain-text Smash help, sourced matchup research, player lookups from a partial tag, saved Buffalo results, live start.gg profiles, upcoming tournaments and registration checks. Direct mentions use the same helper. Toggle both with the **Smash helper** feature. |
-| `/t-o feature-select` | Which groups of commands are on in this server: Fun commands (`/64`, `/melee`, `/brawl`, `/sm4sh`, `/ult`, `/pplus`, `/view_pfp`), Bills fan posts (`/go-bills`), Sabres fan posts (`/go-sabres`), sam.ai, Buffalo data (`/buffalo-data`), Socials (`/socials`, `/t-o socials`), Matchmaking (`/matchmaking`, `/t-o role set-matchmaking`), Player tracking (`/player-track`, `/t-o cleanup`), Saved list (`/t-o saved-list`), Tournament tracking (`/t-o tournament`), Pings (`/notification-settings`), Bot status (`/sama-status`), Slippi commands, Stat lookups and Tournament lookups (`/tracked-upcoming`, `/bracket-path`, `/stream_link`, `/who-registered`, `/registration-warn`). `group:` and `on:` turn one on or off. `stat_replies:` sets whether stat lookup answers are **Public, unless they ask for private** (the default), **Always private**, or **Always public**. Discord only offers `private:` in the first mode. `/scout`, `/run` and **Scout them** always answer privately. Anyone can look, only TOs can change them. Off groups are removed from the server's picker and help. Stale commands and buttons answer privately that the group is off. The setup commands can only be switched from `/master`, and only `/help` has no switch. |
+| `/ask-me prompt:<question>` | Plain-text Smash help, sourced matchup research, player lookups from a partial tag, saved Buffalo results, live start.gg profiles, upcoming tournaments and registration checks. The **Smash helper** switch controls both `/ask-me` and direct mentions. |
+| `/t-o feature-select` | Which groups of commands are on in this server: Fun commands (`/64`, `/melee`, `/brawl`, `/sm4sh`, `/ult`, `/pplus`), Profile picture (`/view_pfp`), Bills fan posts (`/go-bills`), Sabres fan posts (`/go-sabres`), sam.ai, Buffalo data (`/buffalo-data`, `/local-leaderboard`, `/upsets`, `/random-stat`), Socials (`/socials`, `/t-o socials`), Matchmaking (`/matchmaking`, `/t-o role set-matchmaking`), Player tracking (`/player-track`, `/t-o cleanup`), Saved list (`/t-o saved-list`), Tournament tracking (`/t-o tournament`), Pings (`/notification-settings`), Bot status (`/sama-status`), Feedback (`/feedback`), Slippi commands, Stat lookups (`/my-stats`, `/stats`, `/rivals`, `/milestones`, `/compare`, `/wrapped`, `/recent`, `/run`, `/progress`, `/h2h`, `/predict`, `/scout`, `/doubles`, `/characters`, `/profile`), Tournament lookups (`/today`, `/tracked-upcoming`, `/bracket-path`, `/stream_link`, `/who-registered`, `/registration-warn`). `group:` and `on:` turn one on or off. `stat_replies:` sets whether stat lookup answers are **Public, unless they ask for private** (the default), **Always private**, or **Always public**. Discord only offers `private:` in the first mode. `/scout`, `/run` and **Scout them** always answer privately. Anyone can look, only TOs can change them. Off groups are removed from the server's picker and help. Stale commands and buttons answer privately that the group is off. The setup commands can only be switched from `/master`, and only `/help` and `/t-o pause` have no switch. |
 | `/t-o auto-posts` | Automatic posts, auto-track, threads, set colors, Discord event length, language and the main bot channel. Standings have their own switches below. Settings replies are private and work anywhere. Anyone can view them; only TOs can change them. It was called `/t-o settings`. |
 | `/t-o standings` | [Automatic standings](#automatic-standings) for tournaments and the week. Anyone can check the switches privately. Only TOs can change them. |
 | `/t-o schedule` | Day, time and timezone for the weekly recap and standings (`day`, `time`), Upcoming this week (`upcoming_day`, `upcoming_time`, `timezone`) and when registration reminders go out (`reg_reminders`). Replies are private and work anywhere; only TOs can change them. |
@@ -310,6 +372,10 @@ Connect Discord on start.gg so the bot recognizes your registration and skips yo
 | `/sama-status` | **Active** while running, **Down** while start.gg isn't answering, or **Stopped** on the owner dashboard after a kill. Shows uptime, deployment time and **Last commit**, the last start.gg, Slippi, Bills and Sabres checks, which team posts are off, player and tournament counts, requests waiting on start.gg, and why a post last missed its thread. A copy run on another computer also shows that computer's name. |
 | `/profile` | Look up a start.gg profile. Pick a member with `user:`, enter a name, profile link or ID with `player:`, or leave both blank for yourself. |
 | `/buffalo-data` | Links to both series data pages: the [Monday Night SmashBall data page](https://monday-night-smashball.vercel.app) and the [University at Buffalo Smash history and data page](https://ub-smash.vercel.app), with every tournament's attendance, winners, who came to the most nights, counting Ultimate and Melee, and characters. |
+| `/local-leaderboard [by:<wins, rate, tournaments, brackets won or top 8s>] [game:<game>] [period:<period>]` | Top 10 in the saved Buffalo brackets. Your row is added when the bot recognizes your start.gg. Win rate needs 20 sets. |
+| `/upsets [tournament:<name>] [game:<game>] [period:<period>]` | The 10 biggest upsets in the saved Buffalo brackets, or at one saved tournament. Left out, `game` is Ultimate, or for one tournament, whichever has upsets. Both players need 10 earlier sets for the bot to know who was favored. |
+| `/random-stat` | One fact from the saved Buffalo brackets. |
+| `/feedback type:<bug, feature, incorrect or general> message:<message>` | Send a report to whoever runs the bot, with your name on it. Only available when `/master` is set up. |
 | `/socials` | Saved streams and social links. |
 | `/t-o socials add name:<who> link:<url>` | Save a link. `https://` is optional, and links with the same name share a line. |
 | `/t-o socials remove link:<url>` | Remove a saved link, with an **Undo** button for a minute. |
@@ -321,6 +387,10 @@ start.gg can confirm a Discord connection but can't search by Discord ID. `/prof
 `/t-o socials` is TOs only, like the rest of `/t-o`.
 
 ### Smash helper
+
+By default, the helper answers direct mentions only in the main bot channel and its threads. Until you pick a main channel, it ignores mentions. To allow mentions elsewhere, choose **Any channel** under **Overview → Channels → Smash helper mentions** in `/master`. This setting applies to one server and leaves `/ask-me` in the main channel and its threads.
+
+When the Smash helper is off or the bot is stopped, it ignores mentions everywhere. If you turn it off while a question is queued, any progress message already sent stays visible, but the bot sends no further updates or answer.
 
 The helper uses `ANTHROPIC_API_KEY` and runs on Claude Haiku, with its own instructions and no sam.ai connection. It searches the public web, up to five searches a question, for game-specific guides, official tournament pages, player pages and public Supermajor pages. It links a source only when it is worth opening, like a guide, a video timestamp or a registration page, and adds no sources list to quick answers. Its YouTube tool reads public captions with timestamp links, preferring English captions for English questions. It mentions a video only with its link, and names only the bot's real commands. A tournament lookup also reads who's registered, as tags only and not for tournaments over 200 people, and the top 8 of each bracket that has started. Captions can be inaccurate or unavailable and do not show on-screen gameplay. This is not a Supermajor API. It explains registration but never registers anyone, changes settings or assigns roles.
 
@@ -334,11 +404,13 @@ The helper answers in the language of the question. It gives a date or result up
 
 For follow-ups, the helper remembers only the last two exchanges for the same person in the same channel for 10 minutes, in memory for up to 100 conversations. It does not read the channel's conversation history. YouTube transcripts are cached for an hour, up to 10 videos. Excerpts contain at most 200 caption segments and 16,000 text characters, with a continuation time. Web searches incur Anthropic's search charges. Without a key, or if AI fails, the helper gives a clear failure and any matching saved player record it can provide.
 
-`node series/build-buffalo-stats.mjs` seeds missing archive files from saved series results without network access. `node --env-file=.env series/build-716.mjs` resumes the full collection; `--max-events=80` bounds a batch and `--aggregate-only` rebuilds the summary offline. Each bracket saves atomically and failed lookups preserve older results. The **Buffalo archive** GitHub Actions workflow runs daily with the repository's encrypted `STARTGG_TOKEN`, collects up to 80 brackets, runs coverage, then commits only `src/buffalo/`. That push reaches Railway like other master updates. It keeps backfilling older brackets over successive runs.
+`node series/buffalo/build-stats.mjs` seeds missing archive files from saved series results without network access. `node --env-file=.env series/buffalo/collect.mjs` resumes the full collection; `--max-events=80` bounds a batch and `--aggregate-only` rebuilds the summary offline. Each bracket saves atomically and failed lookups preserve older results. The **Buffalo archive** GitHub Actions workflow runs daily with the repository's encrypted `STARTGG_TOKEN`, collects up to 80 brackets, runs coverage, then commits only `src/buffalo/`. That push reaches Railway like other master updates. It keeps backfilling older brackets over successive runs.
 
 ### Fun commands
 
-`/64`, `/melee`, `/brawl`, `/sm4sh`, `/ult` and `/pplus` are each a different character with their own Smash take. With `ANTHROPIC_API_KEY` set, Claude Sonnet writes each post in that character from the game's talking points. About 1 post in 7 also draws on the game's scene history, year by year, with its top players. Every post comes with a SmashWiki screenshot. Each command keeps 5 posts made ahead so it replies right away, and ones already queued survive a restart. Without `ANTHROPIC_API_KEY`, each command replies with its catchphrase, which is also the fallback if a fetch fails with the key set.
+`/64`, `/melee`, `/brawl`, `/sm4sh`, `/ult` and `/pplus` are each a different character with their own Smash take. With `ANTHROPIC_API_KEY` set, Claude writes each post in that character from the game's talking points. Which model new posts use is picked under **Overview → Fun post limits → Model for new fun posts** in `/master` (Claude Sonnet 5.5 by default; Haiku 5.5 makes cheaper, shorter posts). It's one setting for the whole bot, and posts already queued keep the model they were made with until you press **Clear the queue** there, which throws every waiting post away and makes fresh ones. About 1 post in 7 also draws on the game's scene history, year by year, with its top players. Every post comes with a SmashWiki screenshot. Each command keeps 5 posts made ahead so it replies right away, and ones already queued survive a restart. Without `ANTHROPIC_API_KEY`, each command replies with its catchphrase, which is also the fallback if a fetch fails with the key set.
+
+So nobody can flood a channel, one person waits 30 seconds between fun posts, everyone together waits 5, and a server gets 10 a minute. That covers these commands plus `/go-bills` and `/go-sabres`. Someone who goes too fast gets a private reply saying when to try again. Change the numbers for a server under **Overview → Fun post limits** in `/master`, where 0 turns a limit off.
 
 `/go-bills` and `/go-sabres` work in any channel by default. In `/master`, go to **Overview → Channels → Bills and Sabres fan commands** and choose **Main bot channel** to limit both commands to that server’s main channel and its threads. Anyone who tries elsewhere gets a private reply pointing them there. Choose **Any channel** to lift the restriction. This setting leaves DMs, group chats and automatic final scores alone. For group chats, turn on **User Install** under Installation in the Developer Portal and add the bot to your account. Each command posts a cheer with a photo two times out of three, or a GIF from the team’s official GIPHY channel the third, with a link to the source. The photos are a list checked by hand in `src/fun/photos.js`: players, fans, stadiums and logos from Wikimedia Commons, the teams' own sites and news sites, each credited to its source. If one has been taken down, the bot picks another. The Sabres also use the NHL's own photos of the current roster. The two teams have separate rotations and five queued posts each. Both survive restarts. A small set of official GIFs fills in if GIPHY is down.
 
@@ -346,7 +418,7 @@ For follow-ups, the helper remembers only the last two exchanges for the same pe
 
 `/samai prompt:<question> image:<attachment>` asks [sam.ai](https://sam-ai-olive.vercel.app), Samatron's AI chat, one question and posts its answer under the question. It's one message, not a conversation, so sam.ai doesn't see earlier questions. `image:` adds a picture for sam.ai to comment on, and the card shows it. Ask something, add a picture, or both. Answers can end with a few web sources. A question can be up to 4,000 characters, the most sam.ai reads, and the bot waits up to 2 minutes for the answer. sam.ai keeps a log of the questions it gets. On a Spanish server, Claude Sonnet rewrites the answer in Spanish in the same voice when `ANTHROPIC_API_KEY` is set. Without the key, or if the rewrite fails, the answer stays in English. `/samai link:True` only replies privately with the sam.ai link. Any `prompt` or `image` with it is ignored and never sent to sam.ai.
 
-`/view_pfp` posts the bot's profile picture at full size, the meme image its avatar comes from.
+`/view_pfp` posts the bot's profile picture at full size, the meme image its avatar comes from. It has its own **Profile picture** switch, separate from the meme posts.
 
 ## Automatic posts
 
@@ -494,9 +566,9 @@ docker run -d --name sama-tracker --restart unless-stopped --env-file .env -v sa
 
 ### Development
 
-`npm run dev` restarts on file changes. `npm run check` syntax-checks every file with node's own parser. `npm test` runs against fake Discord and start.gg responses and posts nothing. `npm run coverage` runs the same tests and fails if any line isn't covered. Both `npm start` and `npm run dev` join the real server with the tokens in `.env`, so don't run them next to a deployed copy.
+`npm run dev` restarts on file changes. `npm run check` syntax-checks every file with node's own parser. `npm test` runs against fake Discord and start.gg responses and posts nothing. `npm run coverage` runs the same tests and fails if any line isn't covered. `npm run format` lays out the web pages, their styles and their browser code with Prettier. Both `npm start` and `npm run dev` join the real server with the tokens in `.env`, so don't run them next to a deployed copy.
 
-`scripts/backtest.js` checks the `/predict` odds against sets the tracked players already played each other. Each set gets predicted from only what happened before it, and it prints log loss, Brier score and how often favourites at each level of confidence won. Fetching uses the start.gg token and shares its rate limit with a deployed copy, so save the histories once and score the saved copy after each change to `src/predict.js`:
+`scripts/backtest.js` checks the `/predict` odds against sets the tracked players already played each other. Each set gets predicted from only what happened before it, and it prints log loss, Brier score and how often favourites at each level of confidence won. Fetching uses the start.gg token and shares its rate limit with a deployed copy, so save the histories once and score the saved copy after each change to `src/stats/predict.js`:
 
 ```sh
 node --env-file=.env scripts/backtest.js --save data/backtest.json
@@ -508,6 +580,8 @@ node scripts/backtest.js --load data/backtest.json
 Every card message has a picture: the player's or tournament's start.gg image when there is one. Set result, stream, match call and next opponent cards fall back to the tracked player's picture when the tournament has none, and a message with no picture of its own shows the bot's avatar. Discord can't always load start.gg's pictures from a link, so command replies upload them with the message, up to 10 files and 8MB. A start.gg picture that won't download comes off the card, and the avatar shows if that leaves the message with none. Plain text replies, like errors and on/off confirmations, have none.
 
 start.gg can leave out scores, seeds, characters and stages, and the bot leaves them unknown. Sets link their VOD when the TO adds one on start.gg.
+
+`/local-leaderboard`, `/upsets` and `/random-stat` read the saved Buffalo archive, not start.gg, so they answer right away. New brackets get added about a day after they finish. The leaderboard lists 10 people, win rate needs 20 sets, and upsets list 10 sets where both players had at least 10 earlier saved sets. The percentage on an upset is the winner's chance from those earlier sets, not from seeds. `/today` looks 60 miles around Buffalo for the next 7 days and shares one start.gg search between everyone who asks within 5 minutes. `/my-stats` covers the last 90 days and `/compare` the last 12 months unless you set `since:`. `/rivals` and `/milestones` read every finished set, so the first one for someone can take a minute. Rivals and closest or toughest matchups need 5 sets together.
 
 Predictions are for Ultimate unless `melee:True` asks for Melee. They estimate odds from head-to-head results, common opponents, seeding, and Slippi ratings when both players are ranked and the game is Melee. With no Melee sets, the odds come from Slippi alone. Newer sets count more, and thin data pulls the odds toward 50%.
 

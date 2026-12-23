@@ -101,6 +101,8 @@ export default {
   'Nothing on start.gg yet matching those filters.': 'Todavía no hay nada en start.gg con esos filtros.',
   'No Melee sets or events on start.gg yet.': 'Todavía no hay sets ni eventos de Melee en start.gg.',
   'Nothing on start.gg yet.': 'Todavía no hay nada en start.gg.',
+  'Nothing on start.gg in the last 90 days, and nothing coming up. `/rivals` and `/milestones` go all the way back.':
+    'Nada en start.gg en los últimos 90 días, ni nada por venir. `/rivals` y `/milestones` van hasta el principio.',
   'Melee stats': 'Estadísticas de Melee',
   Stats: 'Estadísticas',
   '**Recent sets:** {0}': '**Sets recientes:** {0}',
@@ -199,8 +201,11 @@ export default {
   'Nobody the bot has seen yet.': 'Todavía nadie que el bot haya visto.',
   'There\'s no TO role yet, so anyone with Manage Server counts as a TO. `/t-o role add` makes the role, or `/t-o role set` uses one already in the server.':
     'Todavía no hay rol TO, así que cualquiera con Gestionar servidor cuenta como TO. `/t-o role add` crea el rol, o `/t-o role set` usa uno que ya exista en el servidor.',
-  '-# TOs can control automatic messages, track, untrack, change posts and set pings for anyone, take anyone off the Slippi watchlist, and use `/t-o tournament` and `/t-o cleanup`. TOs add and remove each other with `/t-o role add` and `/t-o role remove`':
-    '-# Los TOs manejan las publicaciones automáticas, siguen y dejan de seguir, cambian publicaciones y pings de cualquiera, quitan a cualquiera de la lista de Slippi y usan `/t-o tournament` y `/t-o cleanup`. Los TOs se agregan y se quitan entre sí con `/t-o role add` y `/t-o role remove`',
+  '-# TOs can control automatic messages, track, untrack, change posts and set pings for anyone, take anyone off the Slippi watchlist, and use `/t-o tournament` and `/t-o cleanup`.':
+    '-# Los TOs manejan las publicaciones automáticas, siguen y dejan de seguir, cambian publicaciones y pings de cualquiera, quitan a cualquiera de la lista de Slippi y usan `/t-o tournament` y `/t-o cleanup`.',
+  '-# TOs add and remove each other with `/t-o role add` and `/t-o role remove`': '-# Los TOs se agregan y se quitan entre sí con `/t-o role add` y `/t-o role remove`',
+  '-# This is the server\'s own role, so add and remove people in Discord server settings':
+    '-# Este rol es del servidor, así que agrega y quita gente en los ajustes del servidor de Discord',
   '-# Someone handed the {0} role in server settings shows up here once they use a command':
     '-# Si alguien recibe el rol {0} en los ajustes del servidor, aparece aquí cuando use un comando',
   '**Monday Night SmashBall** · [Data analysis](https://monday-night-smashball.vercel.app)':
@@ -267,7 +272,6 @@ export default {
   '**{0}:** {1} · last {2}': '**{0}:** {1} · últimos {2}',
   '{0} · {1} in the last 90 days': '{0} · {1} en los últimos 90 días',
   none: 'ninguno',
-  '**{0}** {1} vs {2}{3} · {4}{5} · <t:{6}:d>': '**{0}** {1} vs {2}{3} · {4}{5} · <t:{6}:d>',
   ' · you\'re {0}-{1} vs them': ' · vas {0}-{1} contra ese rival',
   'Recent form': 'Forma reciente',
   'No recent Melee singles sets.': 'Sin sets recientes de singles de Melee.',
@@ -304,7 +308,7 @@ export default {
   'Best stages': 'Mejores escenarios',
   '-# Reported in {0} of their last {1} · TO reporting can be out of date':
     '-# Reportados en {0} de sus últimos {1} · El reporte del TO puede estar desactualizado',
-  '**{0} struggles most vs:** {1} {2}': '**A {0} le cuesta más contra:** {1} {2}',
+  '**{0} struggles most vs:** {1}': '**A {0} le cuesta más contra:** {1}',
   '**Odds:** {0} {1}% · {2}% {3} in {4}': '**Probabilidades:** {0} {1}% · {2}% {3} en {4}',
   '**Head-to-head:** {0}': '**Cara a cara:** {0}',
   '-# and {0}': '-# y {0}',
@@ -321,8 +325,6 @@ export default {
     '-# Hasta 1200 sets de singles suyos, 800 para personajes y escenarios, cada evento donde quedaron y hasta 600 tuyos. Las probabilidades funcionan como /predict, y los personajes y escenarios solo aparecen si el TO los reportó, y puede estar desactualizado',
   '-# From up to 1200 of their singles sets, 800 for characters and stages, every event they placed in and up to 600 of yours. Characters and stages only show up if the TO reported them, and that can be out of date':
     '-# Hasta 1200 sets de singles suyos, 800 para personajes y escenarios, cada evento donde quedaron y hasta 600 tuyos. Los personajes y escenarios solo aparecen si el TO los reportó, y puede estar desactualizado',
-  '{0} · Melee': '{0} · Melee',
-  '{0} vs {1}': '{0} vs {1}',
 
   // slippi.js
   '**start.gg:** {0}': '**start.gg:** {0}',
@@ -509,4 +511,72 @@ export default {
   '-# Every set from these posts, whoever plays. Anywhere else only tracked players\' sets do. `/t-o tournament list` has more on each': '-# Cada set de estos torneos se publica, juegue quien juegue. En los demás solo los de jugadores seguidos. `/t-o tournament list` tiene más de cada uno',
   '**Posts:** every set, it\'s tracked': '**Publica:** cada set, está seguido',
   '**Posts:** only tracked players\' sets, it isn\'t tracked': '**Publica:** solo los sets de jugadores seguidos, no está seguido',
+
+  // buffalo-boards.js
+  '{0} and {1} have played each other in {2} of Buffalo {3}.': '{0} y {1} se han enfrentado en {2} de Buffalo {3}.',
+  'It\'s tied {0}-{1}.': 'Está empatado {0}-{1}.',
+  '{0} leads {1}-{2}.': '{0} lidera {1}-{2}.',
+  '{0} is one of the 10 biggest {1} brackets saved from Buffalo, with {2} on {3}.': '{0} es uno de los 10 brackets de {1} más grandes guardados de Buffalo, con {2} el {3}.',
+  '{0} won it.': '{0} lo ganó.',
+  '{0} has entered {1} at {2} in Buffalo, going back to {3}.': '{0} ha entrado en {1} en {2} en Buffalo, desde {3}.',
+  '{0} has won {1} of Buffalo {2}.': '{0} ha ganado {1} de Buffalo {2}.',
+  '{0} beat {1}{2} in {3} at {4} on {5}, with about a {6} chance going in.': '{0} venció a {1}{2} en {3} en {4} el {5}, con una probabilidad de {6} antes de entrar.',
+  '{0} is the {1} most reported character in Buffalo {2}: {3}, {4} of them won.': '{0} es el personaje {1} más reportado en Buffalo {2}: {3}, {4} de ellos ganaron.',
+  'The oldest {0} bracket saved from Buffalo is {1} on {2}, with {3}.': 'El bracket de {0} más antiguo guardado de Buffalo es {1} del {2}, con {3}.',
+  '{0} of {1} of Buffalo {2} went to the last game.': '{0} de {1} de Buffalo {2} llegaron a la última partida.',
+
+  // embeds/local.js
+  'Buffalo {0} · {1}': 'Buffalo {0} · {1}',
+  'No saved Buffalo brackets have that yet. Try a longer period.': 'Todavía no hay brackets de Buffalo guardados con eso. Prueba un período más largo.',
+  'You: {0}': 'Tú: {0}',
+  'From {0}, {1} to {2}': 'De {0}, {1} a {2}',
+  '{0}. Takes {1} to be on it': '{0}. Se necesitan {1} para aparecer',
+  'Biggest {0} upsets': 'Mayores upsets de {0}',
+  'Biggest Buffalo {0} upsets': 'Mayores upsets de Buffalo {0}',
+  'No big upsets saved there. Both players need 10 earlier sets for the bot to say who was favored.': 'No hay upsets grandes guardados ahí. Ambos jugadores necesitan 10 sets anteriores para que el bot sepa quién era favorito.',
+  '{0} beat {1}{2}': '{0} venció a {1}{2}',
+  '-# The percentage is the winner\'s chance going in, worked out from every Buffalo set before it, not from seeds':
+    '-# El porcentaje es la probabilidad del ganador antes del set, calculada con todos los sets anteriores de Buffalo, no con seeds',
+  'Buffalo Smash history': 'Historia de Smash de Buffalo',
+  'Smash around Buffalo': 'Smash en los alrededores de Buffalo',
+  'Today': 'Hoy',
+  'Registration closing soon': 'Inscripciones que cierran pronto',
+  'closes <t:{0}:R>': 'cierra <t:{0}:R>',
+  'Next 7 days': 'Próximos 7 días',
+  'Nothing on start.gg within 60 miles for the next 7 days.': 'Nada en start.gg a menos de 60 millas en los próximos 7 días.',
+
+  // embeds/personal.js
+  'beat {0} {1} at {2} · <t:{3}:d>': 'venció a {0} {1} en {2} · <t:{3}:d>',
+  'Last 90 days': 'Últimos 90 días',
+  '**Events:** {0}': '**Eventos:** {0}',
+  '**Streak:** {0}{1}': '**Racha:** {0}{1}',
+  'Latest results': 'Últimos resultados',
+  'Played most': 'Rivales más frecuentes',
+  'Coming up': 'Próximos',
+  'Closest matchups': 'Matchups más cerrados',
+  'Toughest matchups': 'Matchups más difíciles',
+  'No finished singles sets on start.gg yet.': 'Todavía no hay sets de singles terminados en start.gg.',
+  '-# Closest and toughest take at least {0} together': '-# Los más cerrados y difíciles requieren al menos {0} en conjunto',
+  '{0}\'s rivals': 'Rivales de {0}',
+  'First event': 'Primer evento',
+  'First set win': 'Primer set ganado',
+  'First top 8': 'Primer top 8',
+  'First bracket win': 'Primer bracket ganado',
+  'Best finish': 'Mejor posición',
+  '{0} set win': '{0} set ganado',
+  '-# {0} to {1}': '-# Faltan {0} para {1}',
+  '{0}\'s milestones': 'Hitos de {0}',
+  '**Last 90 days:** {0}': '**Últimos 90 días:** {0}',
+  '**1st places:** {0}': '**Primeros lugares:** {0}',
+  '**Top 8s:** {0}': '**Top 8s:** {0}',
+  '**Typical finish:** {0}': '**Posición típica:** {0}',
+  '**Longest win streak:** {0}': '**Racha de victorias más larga:** {0}',
+  '{0} and {1}': '{0} y {1}',
+  'Against the {0} they share': 'Contra los {0} que comparten',
+  '{0}\'s {1} Wrapped': 'Wrapped de {0} · {1}',
+  'Nothing finished on start.gg in that time.': 'Nada terminado en start.gg en ese tiempo.',
+  '**Tournaments:** {0}': '**Torneos:** {0}',
+  '**Brackets won:** {0}': '**Brackets ganados:** {0}',
+  '**Played most:** {0}, {1}': '**Rival más frecuente:** {0}, {1}',
+  '**Bracket demon:** {0}, who won {1} of {2}': '**Bracket demonio:** {0}, que ganó {1} de {2}',
 };

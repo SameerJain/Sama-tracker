@@ -9,6 +9,7 @@
     "check": "node scripts/check.js",
     "test": "node --test",
     "coverage": "node scripts/coverage.js",
+    "format": "prettier --write .",
     "start": "node --env-file-if-exists=.env src/index.js",
     "dev": "node --watch --env-file=.env src/index.js"
   },
@@ -16,5 +17,8 @@
     "@anthropic-ai/sdk": "^0.135.0",
     "discord.js": "^14.28.1",
     "youtube-transcript-plus": "2.0.5"
+  },
+  "devDependencies": {
+    "prettier": "3.10.2"
   }
 }

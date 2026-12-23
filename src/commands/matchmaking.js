@@ -1,17 +1,14 @@
-import { MessageFlags, PermissionFlagsBits, ThreadAutoArchiveDuration } from 'discord.js';
+import { MessageFlags, PermissionFlagsBits, RESTJSONErrorCodes, ThreadAutoArchiveDuration } from 'discord.js';
 import * as embeds from '../embeds/index.js';
-import { colors, count } from '../embeds/shared.js';
+import { colors } from '../embeds/shared.js';
 import { state, save } from '../store.js';
 import { serverMembers } from '../accounts.js';
+import { secondsNow } from '../time.js';
+import { count, listOf, t } from '../i18n/index.js';
+import { ALL_GAMES, MATCHMAKING } from './options.js';
+import { unsafePingRole } from './ping-roles.js';
+import { answer, replyEphemeral } from './replies.js';
 import { isTO, notTO } from './to.js';
-import { ALL_GAMES, MATCHMAKING } from './definitions.js';
-import { replyEphemeral, t } from './shared.js';
-import { listOf } from '../i18n.js';
-
-// discord's code for missing permissions, which includes a role sitting above the bot's
-const MISSING_PERMISSIONS = 50013;
-// discord's code for a channel that doesn't exist anymore, as opposed to one that can't be reached right now
-const UNKNOWN_CHANNEL = 10003;
 
 // hours a timed role can last, 30 minutes to a day, the same as duration's limits in definitions.js.
 // decimals work, like 0.5 for 30 minutes
@@ -24,17 +21,21 @@ const expiryKey = (discordId, game) => `${discordId}:${game}`;
 // 30 -> 30 minutes, 60 -> 1 hour, 90 -> 1 hour 30 minutes
 function formatDuration(minutes) {
   if (minutes < 60) return count(minutes, 'minute');
-  const hours = Math.floor(minutes / 60);
-  const rest = minutes % 60;
-  if (!rest) return count(hours, 'hour');
-  return `${count(hours, 'hour')} ${count(rest, 'minute')}`;
+  const hours = count(Math.floor(minutes / 60), 'hour');
+  return minutes % 60 ? `${hours} ${count(minutes % 60, 'minute')}` : hours;
 }
 
 // the saved id first, so a role renamed in server settings still counts, then the name, for one made by
 // hand or lost with the state file. whichever turns up gets saved
-function findRole(guild, game) {
+function savedRole(guild, game) {
   const roles = guild.roles.cache;
-  const role = roles.get(state.matchmaking[game]) ?? roles.find((each) => each.name === MATCHMAKING[game].role);
+  return roles.get(state.matchmaking[game]) ?? roles.find((each) => each.name === MATCHMAKING[game].role);
+}
+
+// one that has staff permissions now can't be handed out or pinged anymore
+function findRole(guild, game) {
+  const role = savedRole(guild, game);
+  if (role && unsafePingRole(role)) return null;
   if (role && state.matchmaking[game] !== role.id) {
     state.matchmaking[game] = role.id;
     save();
@@ -51,127 +52,113 @@ async function makeRole(guild, game) {
   return role;
 }
 
-// when a timed role comes off, or null to keep it until it's taken off by hand
+// when a timed role comes off. null keeps it until it's taken off by hand, which also clears a stale timer
 function setExpiry(key, minutes) {
-  if (minutes != null) {
-    state.matchmakingExpiry[key] = Math.floor(Date.now() / 1000) + minutes * 60;
-  } else if (key in state.matchmakingExpiry) {
-    delete state.matchmakingExpiry[key];
-  } else {
-    return;
-  }
+  if (minutes === null && !(key in state.matchmakingExpiry)) return;
+  if (minutes === null) delete state.matchmakingExpiry[key];
+  else state.matchmakingExpiry[key] = secondsNow() + minutes * 60;
   save();
 }
 
 // /matchmaking role: hands whoever ran it the role, or takes it back if they have it. the role gets made the
-// first time. duration keeps it for that many minutes, then the background check takes it off.
+// first time. duration keeps it for that long, then the background check takes it off.
 // making and handing out roles can take discord past the 3 seconds a command gets, so it defers first
 async function matchmakingRole(interaction) {
   const game = interaction.options.getString('game', true);
   const hours = interaction.options.getNumber('duration');
   await interaction.deferReply({ flags: MessageFlags.Ephemeral });
-  if (hours != null && (!Number.isFinite(hours) || hours < MATCHMAKING_DURATION_MIN || hours > MATCHMAKING_DURATION_MAX)) {
-    return interaction.editReply(t`Duration is hours to keep the role, ${MATCHMAKING_DURATION_MIN}-${MATCHMAKING_DURATION_MAX}. Leave it out to keep it until you take it off.`);
+  if (hours !== null && !(hours >= MATCHMAKING_DURATION_MIN && hours <= MATCHMAKING_DURATION_MAX)) {
+    return answer(interaction, t`Duration is hours to keep the role, ${MATCHMAKING_DURATION_MIN}-${MATCHMAKING_DURATION_MAX}. Leave it out to keep it until you take it off.`);
   }
-  const minutes = hours == null ? null : Math.round(hours * 60);
-  const { guild, member } = interaction;
-  let role = findRole(guild, game);
+  const minutes = hours === null ? null : Math.round(hours * 60);
+  const role = findRole(interaction.guild, game);
   const name = role?.name ?? MATCHMAKING[game].role;
-  const howToPing = t`\`/matchmaking search game:${MATCHMAKING[game].label}\` pings it, and so does typing @${name}.`;
-  let reply;
   try {
-    if (role && member.roles.cache.has(role.id)) {
-      if (minutes == null) {
-        await member.roles.remove(role);
-        reply = t`Took off your **${name}** role, so it won't ping you anymore.`;
-      } else {
-        reply = t`Keeping your **${name}** role for ${formatDuration(minutes)}, then it comes off on its own.`;
-      }
-    } else {
-      role ??= await makeRole(guild, game);
-      await member.roles.add(role);
-      reply = minutes == null
-        ? t`You have the **${name}** role now, so you'll get pinged when someone wants games. ${howToPing}`
-        : t`You have the **${name}** role now for ${formatDuration(minutes)}, so you'll get pinged when someone wants games. It comes off on its own after that. ${howToPing}`;
-    }
-    // no duration also clears a stale timer from a role taken off by hand
+    const said = await switchRole(interaction, { game, role, name, minutes });
     setExpiry(expiryKey(interaction.user.id, game), minutes);
+    return answer(interaction, said);
   } catch (err) {
-    if (err.code === MISSING_PERMISSIONS) {
-      reply = t`I couldn't change your **${name}** role. That needs Manage Roles, with my role above ${name}.`;
-    } else {
-      // the generic error reply blames start.gg, which this never asks
-      console.error(err);
-      reply = t`Discord didn't let me change your **${name}** role just now. Try again in a minute.`;
+    if (err.code === RESTJSONErrorCodes.MissingPermissions) {
+      return answer(interaction, t`I couldn't change your **${name}** role. That needs Manage Roles, with my role above ${name}.`);
     }
+    // the generic error reply blames start.gg, which this never asks
+    console.error(err);
+    return answer(interaction, t`Discord didn't let me change your **${name}** role just now. Try again in a minute.`);
   }
-  return interaction.editReply(reply);
 }
 
-// timed roles whose time is up. a restart doesn't cancel them since the times are saved.
+// says what it did. someone who has the role and gives a duration keeps it for that long instead of losing it
+async function switchRole({ guild, member }, { game, role, name, minutes }) {
+  const hasIt = role && member.roles.cache.has(role.id);
+  if (hasIt && minutes !== null) return t`Keeping your **${name}** role for ${formatDuration(minutes)}, then it comes off on its own.`;
+  if (hasIt) {
+    await member.roles.remove(role);
+    return t`Took off your **${name}** role, so it won't ping you anymore.`;
+  }
+  await member.roles.add(role ?? await makeRole(guild, game));
+  const howToPing = t`\`/matchmaking search game:${MATCHMAKING[game].label}\` pings it, and so does typing @${name}.`;
+  return minutes === null
+    ? t`You have the **${name}** role now, so you'll get pinged when someone wants games. ${howToPing}`
+    : t`You have the **${name}** role now for ${formatDuration(minutes)}, so you'll get pinged when someone wants games. It comes off on its own after that. ${howToPing}`;
+}
+
+// takes off the timed roles whose time is up. a restart doesn't cancel them since the times are saved.
 // returns who lost the role, so tests can see it
-async function checkMatchmakingExpiry(guild, now = Math.floor(Date.now() / 1000)) {
+async function checkMatchmakingExpiry(guild, now = secondsNow()) {
   const expiries = state.matchmakingExpiry;
-  const due = Object.entries(expiries).filter(([, at]) => at <= now);
+  const due = Object.entries(expiries).filter(([, at]) => at <= now).map(([key, at]) => {
+    const [discordId, game] = key.split(':');
+    return { key, at, discordId, game };
+  });
   if (!due.length || !guild) return [];
-  const byGame = new Map();
-  let changed = false;
-  const drop = (key) => {
-    delete expiries[key];
-    changed = true;
-  };
-  for (const [key, at] of due) {
-    const sep = key.lastIndexOf(':');
-    const discordId = key.slice(0, sep);
-    const game = key.slice(sep + 1);
-    if (!discordId || !MATCHMAKING[game]) {
-      drop(key);
-      continue;
-    }
-    if (!byGame.has(game)) byGame.set(game, []);
-    byGame.get(game).push({ key, discordId, at });
+  const removed = [];
+  for (const [game, entries] of Map.groupBy(due, (entry) => entry.game)) removed.push(...await expireRoles(guild, game, entries));
+  save();
+  return removed;
+}
+
+async function expireRoles(guild, game, entries) {
+  const expiries = state.matchmakingExpiry;
+  // taking a role back is fine whatever it can do now
+  const role = MATCHMAKING[game] && savedRole(guild, game);
+  if (!role) {
+    for (const { key } of entries) delete expiries[key];
+    return [];
+  }
+  let members;
+  try {
+    members = await serverMembers(guild, entries.map(({ discordId }) => discordId));
+  } catch (err) {
+    console.error('checking matchmaking expiry failed:', err.message);
+    return [];
   }
   const removed = [];
-  for (const [game, entries] of byGame) {
-    const role = findRole(guild, game);
-    if (!role) {
-      for (const { key } of entries) drop(key);
+  for (const { key, discordId, at } of entries) {
+    // renewed, or cleared by a role change, while members were fetching: the new timer isn't ours to drop
+    if (expiries[key] !== at) continue;
+    const member = members.get(discordId);
+    // left the server, or took it off by hand
+    if (!member?.roles.cache.has(role.id)) {
+      delete expiries[key];
       continue;
     }
-    let members;
+    // the role was replaced while fetching: the next check starts from the new one
+    if (savedRole(guild, game)?.id !== role.id) continue;
     try {
-      members = await serverMembers(guild, entries.map((entry) => entry.discordId));
+      await member.roles.remove(role);
     } catch (err) {
-      console.error('checking matchmaking expiry failed:', err.message);
+      // the timer stays, so the next check tries again
+      console.error(`taking the matchmaking role off ${discordId} failed:`, err.message);
       continue;
     }
-    for (const { key, discordId, at } of entries) {
-      // renewed, or cleared by a role change, while members were fetching: the new timer isn't ours to drop
-      if (expiries[key] !== at) continue;
-      const member = members.get(discordId);
-      // left the server, or took it off by hand
-      if (!member?.roles.cache.has(role.id)) {
-        if (expiries[key] === at) drop(key);
-        continue;
-      }
-      // the role was replaced while fetching: the next check starts from the new one
-      if (findRole(guild, game)?.id !== role.id) continue;
-      try {
-        await member.roles.remove(role);
-        if (expiries[key] !== at) {
-          // renewed while the role came off: give it back and let the new timer run
-          await member.roles.add(role).catch((err) => console.error(`putting the matchmaking role back on ${discordId} failed:`, err.message));
-          continue;
-        }
-        drop(key);
-        removed.push({ discordId, game, roleId: role.id });
-      } catch (err) {
-        console.error(`taking the matchmaking role off ${discordId} failed:`, err.message);
-        // kept, so the next check tries again
-      }
+    if (expiries[key] === at) {
+      delete expiries[key];
+      removed.push({ discordId, game, roleId: role.id });
+    } else {
+      // renewed while the role came off: give it back and let the new timer run
+      await member.roles.add(role).catch((err) => console.error(`putting the matchmaking role back on ${discordId} failed:`, err.message));
     }
   }
-  if (changed) save();
   return removed;
 }
 
@@ -179,15 +166,14 @@ async function checkMatchmakingExpiry(guild, now = Math.floor(Date.now() / 1000)
 // since a restart forgetting one only lets a single extra ping through. keyed by server too
 const SEARCH_COOLDOWN_MINUTES = 10;
 const searchedAt = new Map();
-const searchKey = (interaction, game) => `${interaction.guildId ?? ''}:${interaction.user.id}:${game}`;
 
 // for tests, which search as the same person over and over
 const forgetSearches = () => searchedAt.clear();
 
-function searched(interaction, game) {
-  const now = Math.floor(Date.now() / 1000);
-  for (const [key, at] of searchedAt) if (at <= now - SEARCH_COOLDOWN_MINUTES * 60) searchedAt.delete(key);
-  searchedAt.set(searchKey(interaction, game), now);
+function startCooldown(key) {
+  const now = secondsNow();
+  for (const [old, at] of searchedAt) if (at <= now - SEARCH_COOLDOWN_MINUTES * 60) searchedAt.delete(old);
+  searchedAt.set(key, now);
 }
 
 // /matchmaking search: pings the role with a card saying who's looking. only people with the role can, so it can't
@@ -202,7 +188,8 @@ async function matchmakingSearch(interaction) {
   if (!role || !interaction.member?.roles.cache.has(role.id)) {
     return replyEphemeral(interaction, t`You need the **${role?.name ?? MATCHMAKING[game].role}** role to ping it. \`/matchmaking role game:${label}\` gives it to you.`);
   }
-  const last = searchedAt.get(searchKey(interaction, game));
+  const cooldown = `${interaction.guildId ?? ''}:${interaction.user.id}:${game}`;
+  const last = searchedAt.get(cooldown);
   const again = last && last + SEARCH_COOLDOWN_MINUTES * 60;
   if (again > Date.now() / 1000) {
     return replyEphemeral(interaction, t`You pinged **${role.name}** <t:${last}:R>. You can ping it again <t:${again}:R>, and anyone with the role can still answer that one.`);
@@ -211,11 +198,6 @@ async function matchmakingSearch(interaction) {
   if (!role.mentionable && !interaction.appPermissions?.has(PermissionFlagsBits.MentionEveryone)) {
     return replyEphemeral(interaction, t`**${role.name}** can't be pinged right now. A server admin can turn on "Allow anyone to @mention this role" in its settings.`);
   }
-  // reserve the cooldown slot before anything is sent, so a second search racing this one sees it and
-  // stands down. released below on every path where nothing posted, so a failed search can retry at once
-  const reservedAt = Math.floor(Date.now() / 1000);
-  searchedAt.set(searchKey(interaction, game), reservedAt);
-  const release = () => { if (searchedAt.get(searchKey(interaction, game)) === reservedAt) searchedAt.delete(searchKey(interaction, game)); };
   const card = embeds.matchmaking({
     label,
     color: colors[game],
@@ -225,43 +207,53 @@ async function matchmakingSearch(interaction) {
   });
   // the role is the only thing that pings, not a name or @everyone typed into the message
   const ping = { content: `<@&${role.id}>`, embeds: [card], allowedMentions: { roles: [role.id] } };
-  const thread = interaction.options.getBoolean('thread');
+  // started before anything is sent, so a second search racing this one stands down, and dropped when nothing
+  // posted, so a failed search can retry at once
+  startCooldown(cooldown);
+  let posted = null;
+  try {
+    posted = await postSearch(interaction, game, ping);
+  } finally {
+    if (!posted) searchedAt.delete(cooldown);
+  }
+  if (posted && interaction.options.getBoolean('thread')) {
+    await startSearchThread(interaction, posted === 'here' ? await interaction.fetchReply() : posted, label);
+  }
+}
+
+// posts the ping in the saved channel, or here when there's none. the message it became, 'here' for the reply
+// itself, or null once it said why nothing posted
+async function postSearch(interaction, game, ping) {
+  const { label } = MATCHMAKING[game];
   const channelId = state.matchmakingChannels[game];
-  if (channelId && channelId !== interaction.channelId) {
-    let target = null;
-    let unreachable = false;
-    try { target = await interaction.guild.channels.fetch(channelId); }
-    catch (err) { if (err.code === UNKNOWN_CHANNEL) target = null; else unreachable = true; }
-    if (unreachable || (target && !target.isTextBased())) {
-      // a timeout or lost permissions is not a deleted channel: keep the saved one and ping nobody
-      release();
-      return replyEphemeral(interaction, t`I couldn't post in the saved ${label} channel <#${channelId}> just now, so nothing posted. Try again in a minute. If it stays that way, a TO can set a new one with \`/matchmaking channel\`.`);
-    }
-    if (target?.isTextBased()) {
-      let posted;
-      try {
-        posted = await target.send(ping);
-        searched(interaction, game);
-        await replyEphemeral(interaction, t`Posted your ${label} search in <#${target.id}>.`);
-      } catch (err) {
-        release();
-        console.error(`posting a ${label} search in <#${channelId}> failed:`, err.message);
-        return replyEphemeral(interaction, t`I couldn't post in <#${channelId}>. Give me View Channel and Send Messages there, then try again.`);
-      }
-      if (thread) await startSearchThread(interaction, posted, label);
-      return;
-    }
+  if (!channelId || channelId === interaction.channelId) {
+    await interaction.reply(ping);
+    return 'here';
+  }
+  const channel = await interaction.guild.channels.fetch(channelId).catch((err) => (err.code === RESTJSONErrorCodes.UnknownChannel ? null : 'unreachable'));
+  if (!channel) {
     // discord confirmed the saved channel is gone, so forget it and post here
     delete state.matchmakingChannels[game];
     save();
-    try { await interaction.reply(ping); } catch (err) { release(); throw err; }
-    searched(interaction, game);
-    await interaction.followUp({ content: t`The saved ${label} channel is gone, so this posted here. A TO can set a new one with \`/matchmaking channel\`.`, flags: MessageFlags.Ephemeral }).catch(() => {});
-  } else {
-    try { await interaction.reply(ping); } catch (err) { release(); throw err; }
-    searched(interaction, game);
+    await interaction.reply(ping);
+    const content = t`The saved ${label} channel is gone, so this posted here. A TO can set a new one with \`/matchmaking channel\`.`;
+    await interaction.followUp({ content, flags: MessageFlags.Ephemeral }).catch(() => {});
+    return 'here';
   }
-  if (thread) await startSearchThread(interaction, await interaction.fetchReply(), label);
+  // a timeout or lost permissions is not a deleted channel: keep the saved one and ping nobody
+  if (channel === 'unreachable' || !channel.isTextBased()) {
+    await replyEphemeral(interaction, t`I couldn't post in the saved ${label} channel <#${channelId}> just now, so nothing posted. Try again in a minute. If it stays that way, a TO can set a new one with \`/matchmaking channel\`.`);
+    return null;
+  }
+  try {
+    const posted = await channel.send(ping);
+    await replyEphemeral(interaction, t`Posted your ${label} search in <#${channel.id}>.`);
+    return posted;
+  } catch (err) {
+    console.error(`posting a ${label} search in <#${channelId}> failed:`, err.message);
+    await replyEphemeral(interaction, t`I couldn't post in <#${channelId}>. Give me View Channel and Send Messages there, then try again.`);
+    return null;
+  }
 }
 
 // thread:True starts a thread on the search to arrange games. discord archives it after a day with no messages,
@@ -275,7 +267,8 @@ async function startSearchThread(interaction, posted, label) {
     await posted.startThread({ name: `${label}:${name} (${dated})`.slice(0, 100), autoArchiveDuration: ThreadAutoArchiveDuration.OneDay });
   } catch (err) {
     console.error('starting a matchmaking thread failed:', err.message);
-    await interaction.followUp({ content: t('Posted your search, but I couldn\'t start a thread here. A server admin can turn on **Create Public Threads** and **Send Messages in Threads** for this channel.'), flags: MessageFlags.Ephemeral }).catch(() => {});
+    const content = t('Posted your search, but I couldn\'t start a thread here. A server admin can turn on **Create Public Threads** and **Send Messages in Threads** for this channel.');
+    await interaction.followUp({ content, flags: MessageFlags.Ephemeral }).catch(() => {});
   }
 }
 
@@ -297,33 +290,25 @@ async function matchmakingChannel(interaction) {
     });
     return replyEphemeral(interaction, lines.join('\n'));
   }
-  if (channel && clear) {
-    return replyEphemeral(interaction, t('Pick either a channel or `clear:True`, not both.'));
-  }
+  if (channel && clear) return replyEphemeral(interaction, t('Pick either a channel or `clear:True`, not both.'));
   if (!isTO(interaction)) return notTO(interaction, t('set matchmaking channels'));
   if (clear) {
-    if (games.some((game) => state.matchmakingChannels[game])) {
-      for (const game of games) delete state.matchmakingChannels[game];
-      save();
-    }
+    for (const game of games) delete state.matchmakingChannels[game];
+    save();
     return replyEphemeral(interaction, t`**${label}** searches post wherever the command runs now.`);
   }
   await interaction.deferReply({ flags: MessageFlags.Ephemeral });
   const target = await interaction.guild.channels.fetch(channel.id).catch(() => null);
-  if (!target) {
-    return interaction.editReply({ content: t`Couldn't use that channel for **${label}** searches. Pick one in this server.`, allowedMentions: { parse: [] } });
-  }
-  if (!target.isTextBased()) {
-    return interaction.editReply({ content: t`**${label}** searches need a text channel.`, allowedMentions: { parse: [] } });
-  }
+  if (!target) return answer(interaction, t`Couldn't use that channel for **${label}** searches. Pick one in this server.`);
+  if (!target.isTextBased()) return answer(interaction, t`**${label}** searches need a text channel.`);
   // the bot's own member isn't always cached. then discord says no on the first search instead
   const me = interaction.guild.members.me;
   if (me && !target.permissionsFor(me)?.has([PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages])) {
-    return interaction.editReply({ content: t`I can't post in <#${target.id}>. Give me View Channel and Send Messages there first.`, allowedMentions: { parse: [] } });
+    return answer(interaction, t`I can't post in <#${target.id}>. Give me View Channel and Send Messages there first.`);
   }
   for (const game of games) state.matchmakingChannels[game] = target.id;
   save();
-  return interaction.editReply({ content: t`**${label}** searches will post in <#${target.id}>.`, allowedMentions: { parse: [] } });
+  return answer(interaction, t`**${label}** searches will post in <#${target.id}>.`);
 }
 
 export { matchmakingRole, matchmakingSearch, matchmakingChannel, checkMatchmakingExpiry, expiryKey, forgetSearches, SEARCH_COOLDOWN_MINUTES };

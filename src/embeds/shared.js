@@ -1,13 +1,13 @@
 import { EmbedBuilder, embedLength, escapeMarkdown } from 'discord.js';
-import { startggUrl } from '../startgg.js';
+import { startggUrl } from '../startgg/index.js';
 import { percent, recordOf, scoreText, step } from '../format.js';
-import { t } from '../i18n.js';
+import { t } from '../i18n/index.js';
 
 export {
   step, percent, topText, medal, scoreText, upsetFactor, MAJOR_UPSET, winLoss, winsOf, recordOf, shortRecord,
 } from '../format.js';
 // in the server's language, see i18n.js
-export { count, ordinal, t, listOf } from '../i18n.js';
+export { count, ordinal, t, listOf } from '../i18n/index.js';
 
 // each color means one thing, so pick a card's by what it is. the four outcome colors are what /t-o auto-posts set_colors
 // paints set results with, so no other tournament or reminder card uses them or anything close: a match call in red
@@ -52,13 +52,28 @@ export const OPPONENTS_SHOWN = 8;
 export const GAMES_SHOWN = 6;
 export const LEANS_SHOWN = 3;
 
-export const DAY = 24 * 60 * 60;
-
 // on the bottom of every card. a game or source goes after it
 export const FOOTER = 'Sama-tracker by Samatron';
 
 export function baseEmbed(color, footer = FOOTER) {
   return new EmbedBuilder().setColor(color).setFooter({ text: footer });
+}
+
+// players and tournaments without a picture just go without one
+export function thumbnail(embed, url) {
+  return url ? embed.setThumbnail(url) : embed;
+}
+
+// a card about one player: their picture, and a title that links their start.gg
+export function playerCard(player, title = escapeMarkdown(player.tag), footer = FOOTER) {
+  return thumbnail(baseEmbed(colors.brand, footer).setTitle(title).setURL(startggUrl(player.slug)), player.image);
+}
+
+// a card about two players facing off, one named on top and the other pictured
+export function versusCard(a, b, title, { melee = false, footer = FOOTER } = {}) {
+  const name = melee ? `${a.tag} · Melee` : a.tag;
+  const card = baseEmbed(colors.clash, footer).setAuthor({ name, iconURL: a.image, url: startggUrl(a.slug) }).setTitle(title);
+  return thumbnail(card, b.image);
 }
 
 // lines grouped so each group fits in one description
@@ -140,8 +155,13 @@ export function messages(list) {
   return batches.map(withImage);
 }
 
+// a tournament, event or set by name, linking to its page on start.gg
+export function linkTo({ name, slug }) {
+  return `[${escapeMarkdown(name)}](${startggUrl(slug)})`;
+}
+
 export function playerLink(player) {
-  return `[${escapeMarkdown(player.tag)}](${startggUrl(player.slug)})`;
+  return linkTo({ name: player.tag, slug: player.slug });
 }
 
 export function setUrl(set) {
@@ -169,10 +189,14 @@ export function filterLine(filters) {
   return note ? `-# ${note[0].toUpperCase()}${note.slice(1)}` : '';
 }
 
+export const twitchUrl = (name) => `https://twitch.tv/${encodeURIComponent(name)}`;
+
+// a ) in a url would end its markdown link early
+export const linkSafe = (url) => url.replaceAll('(', '%28').replaceAll(')', '%29');
+
 // the TO's VOD link for a set, if they added one. missing stays unknown, so nothing when there isn't one
-// a ) would end the link early, so those get encoded the way /socials does
 export function vodLink(set) {
-  return set?.vod ? ` · [VOD](${set.vod.replaceAll('(', '%28').replaceAll(')', '%29')})` : '';
+  return set?.vod ? ` · [VOD](${linkSafe(set.vod)})` : '';
 }
 
 // the venue's name and street address from start.gg as plain text, for cards and discord events. the name gets
@@ -186,21 +210,31 @@ export function venueText(tournament) {
   return `${name}, ${address}`;
 }
 
-// a map search for the venue's address, so tapping the location on a phone opens directions. parens get
-// encoded so they can't end the markdown link early
+// a map search for the venue's address, so tapping the location on a phone opens directions
 export function mapUrl(address) {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`.replaceAll('(', '%28').replaceAll(')', '%29');
+  return linkSafe(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`);
 }
 
 export function gameName(event) {
   return event.videogame?.displayName ?? t('Other');
 }
 
+// Ultimate 12-4 (75%) · Melee 3-1 (75%)
+export function recordsByGame(played) {
+  const byGame = Map.groupBy(played, ({ set }) => gameName(set.event));
+  return [...byGame].map(([game, results]) => `${escapeMarkdown(game)} ${recordOf(results)}`).join(' · ');
+}
+
 export const GRAND_FINALS = /grand final/i;
+
+// W or L, in the server's language
+export const winLetter = (won) => (won ? t('W') : t('L'));
+
+const hasScore = ({ me, them }) => me.score !== null && them.score !== null;
 
 // some sets only have a winner reported, no score
 export function gameCount(played) {
-  const scored = played.filter(({ me, them }) => me.score !== null && them.score !== null);
+  const scored = played.filter(hasScore);
   return { won: scored.reduce((sum, { me }) => sum + me.score, 0), lost: scored.reduce((sum, { them }) => sum + them.score, 0) };
 }
 
@@ -217,13 +251,15 @@ export function seedLine(played) {
   const seeded = played.filter(({ me, them }) => me.seed && them.seed);
   const higher = seeded.filter(({ me, them }) => step(them.seed) < step(me.seed));
   const lower = seeded.filter(({ me, them }) => step(them.seed) > step(me.seed));
-  const parts = [higher.length && t`**Vs higher seeds:** ${recordOf(higher)}`, lower.length && t`**Vs lower seeds:** ${recordOf(lower)}`].filter(Boolean);
+  const parts = [];
+  if (higher.length) parts.push(t`**Vs higher seeds:** ${recordOf(higher)}`);
+  if (lower.length) parts.push(t`**Vs lower seeds:** ${recordOf(lower)}`);
   return parts.length ? parts.join(' · ') : null;
 }
 
 // sets won without dropping a game, and lost without taking one
 export function sweepLine(played) {
-  const scored = played.filter(({ me, them }) => me.score !== null && them.score !== null);
+  const scored = played.filter(hasScore);
   const wins = scored.filter(({ won }) => won);
   const losses = scored.filter(({ won }) => !won);
   const sweeps = [];
@@ -251,7 +287,8 @@ export function streaks(played) {
 
 // W 2-1 · Winners Final · Tournament · VOD · date, with the VOD only when the TO added one
 export function meetingLine({ set, me, them, won }) {
-  return `**${won ? t('W') : t('L')}** ${scoreText(me, them)}${set.round ? ` · ${set.round}` : ''} · ${setLink(set)}${vodLink(set)} · <t:${set.completedAt}:d>`;
+  const round = set.round ? ` · ${set.round}` : '';
+  return `**${winLetter(won)}** ${scoreText(me, them)}${round} · ${setLink(set)}${vodLink(set)} · <t:${set.completedAt}:d>`;
 }
 
 // a small heading over the list, which leaves bold for the labels and names inside it

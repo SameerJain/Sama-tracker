@@ -1,10 +1,27 @@
-import * as startgg from '../startgg.js';
+import * as startgg from '../startgg/index.js';
 import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
-import { periodSummary, weeklyPeriod } from '../reports.js';
+import { periodSummary, weeklyPeriod } from '../stats/reports.js';
 import { messageEnabled, messageSettings, playersFor, savedList, savedPlayers } from '../message-settings.js';
-import { t } from '../i18n.js';
-import { currentChannel, secondsNow } from './shared.js';
+import { t } from '../i18n/index.js';
+import { secondsNow } from '../time.js';
+import { sendCards, sendQuietly } from './posts.js';
+import { currentChannel } from './shared.js';
+
+// what goes out when the recap's week ends, by switch. key is where state keeps how far each one got
+export const WEEKLY_POSTS = {
+  recap: { key: 'weeklyRecap', players: () => playersFor('recap'), cards: embeds.weeklyRecap },
+  weekly_results: {
+    key: 'weeklyResults',
+    players: () => state.players,
+    cards: (rows, period) => embeds.weeklyStandings(rows, period, t('Tracked players')),
+  },
+  saved_weekly: {
+    key: 'savedWeekly',
+    players: savedPlayers,
+    cards: (rows, period) => embeds.weeklyStandings(rows, period, savedList().name || t('Saved list')),
+  },
+};
 
 // All three weekly posts use the same set and placement lookups, even when their audiences overlap. Everyone's go in
 // start.gg's line at once, since one player at a time took minutes.
@@ -28,57 +45,75 @@ export async function postWeeklyRecap(postChannel = currentChannel(), now = seco
   if (!period) return;
   const { until } = period;
   const canPost = (type) => messageEnabled(type, until) && until > (messageSettings().recapChangedAt ?? 0);
-  const pending = [
-    { type: 'recap', key: 'weeklyRecap', players: () => playersFor('recap'), cards: embeds.weeklyRecap },
-    { type: 'weekly_results', key: 'weeklyResults', players: () => state.players, cards: (rows) => embeds.weeklyStandings(rows, period, t('Tracked players')) },
-    { type: 'saved_weekly', key: 'savedWeekly', players: savedPlayers, cards: (rows) => embeds.weeklyStandings(rows, period, savedList().name || t('Saved list')) },
-  ].filter(({ type, key }) => canPost(type) && !(state[key]?.until === until && state[key].done));
+  const pending = Object.keys(WEEKLY_POSTS).filter((type) => {
+    const progress = state[WEEKLY_POSTS[type].key];
+    return canPost(type) && !(progress?.until === until && progress.done);
+  });
+  await writeWeekly(pending.filter((type) => state[WEEKLY_POSTS[type].key]?.until !== until), period, canPost);
 
-  const fresh = pending.filter(({ key }) => state[key]?.until !== until);
-  if (fresh.length) {
-    const players = Object.assign({}, ...fresh.map((job) => job.players()));
-    const rows = await weeklyRows(Object.values(players), period);
-    for (const { type, key, players, cards } of fresh) {
-      if (!canPost(type)) continue;
-      const current = players();
-      const included = rows.filter(({ player }) => current[player.userId]);
-      const batches = included.length ? embeds.messages(cards(included, period)) : [];
-      state[key] = { until, sent: 0, done: false, batches: batches.map((batch) => batch.map((embed) => embed.toJSON())) };
-    }
-    save();
-  }
-
-  // Save progress separately so a retry never resends a completed card or message batch.
   let failure;
-  for (const { type, key } of pending) {
-    const progress = state[key];
-    if (!canPost(type) || progress?.until !== until) continue;
-    while (progress.sent < progress.batches.length && canPost(type)) {
-      try {
-        await postChannel.send({ embeds: progress.batches[progress.sent], allowedMentions: { parse: [] } });
-      } catch (err) {
-        failure ??= err;
-        break;
-      }
-      progress.sent++;
-      save();
-    }
-    if (progress.sent === progress.batches.length) {
-      progress.done = true;
-      delete progress.batches;
-      save();
+  for (const type of pending.filter(canPost)) {
+    try {
+      await sendWeekly(postChannel, state[WEEKLY_POSTS[type].key], () => canPost(type));
+    } catch (err) {
+      failure ??= err;
     }
   }
   if (failure) throw failure;
 }
 
-// Upcoming this week, on its own day and time: tracked tournaments and the ones tracked players are in that start
-// before the next one, with who's registered. everyone tracked, or only the saved list when /t-o saved-list narrows it.
-// nothing when nobody's registered for anything. the first run after it existed starts with the next one, so it
-// didn't post right after the recap that used to carry it
+// the week's cards for these posts, saved before any goes out so a retry sends the same ones
+async function writeWeekly(types, period, canPost) {
+  if (!types.length) return;
+  const everyone = Object.assign({}, ...types.map((type) => WEEKLY_POSTS[type].players()));
+  const rows = await weeklyRows(Object.values(everyone), period);
+  for (const type of types.filter(canPost)) {
+    const { key, players, cards } = WEEKLY_POSTS[type];
+    const current = players();
+    const included = rows.filter(({ player }) => current[player.userId]);
+    const batches = included.length ? embeds.messages(cards(included, period)) : [];
+    state[key] = { until: period.until, sent: 0, done: false, batches: batches.map((batch) => batch.map((embed) => embed.toJSON())) };
+  }
+  save();
+}
+
+// saved after each message, so a retry never resends one that went out
+async function sendWeekly(postChannel, progress, stillOn) {
+  while (progress.sent < progress.batches.length) {
+    if (!stillOn()) return;
+    await sendQuietly(postChannel, { embeds: progress.batches[progress.sent] });
+    progress.sent++;
+    save();
+  }
+  progress.done = true;
+  delete progress.batches;
+  save();
+}
+
+// tournaments starting between two times with who's registered, soonest first. everyone tracked, or only the saved
+// list when /t-o saved-list narrows it
+export function comingUp(from, until) {
+  const players = playersFor('upcoming');
+  return Object.values(state.tournaments)
+    .filter((tournament) => !tournament.archivedAt && tournament.startAt >= from && tournament.startAt < until)
+    .map((tournament) => {
+      const ids = new Set((tournament.entries ?? []).map((entry) => entry.userId));
+      return { tournament, players: [...ids].map((id) => players[id]).filter(Boolean) };
+    })
+    .filter((each) => each.players.length)
+    .sort((a, b) => a.tournament.startAt - b.tournament.startAt);
+}
+
+// Upcoming this week goes out on its own day and time, like the recap
+export function upcomingSchedule() {
+  const { upcomingDay, upcomingTime, timezone } = messageSettings();
+  return { recapDay: upcomingDay, recapTime: upcomingTime, timezone };
+}
+
+// the tournaments that start before the next one. nothing when nobody's registered for anything. the first run after it
+// existed starts with the next one, so it didn't post right after the recap that used to carry it
 export async function postWeeklyUpcoming(postChannel = currentChannel(), now = secondsNow()) {
-  const settings = messageSettings();
-  const period = weeklyPeriod(now, { recapDay: settings.upcomingDay, recapTime: settings.upcomingTime, timezone: settings.timezone });
+  const period = weeklyPeriod(now, upcomingSchedule());
   if (!state.weeklyUpcoming) {
     state.weeklyUpcoming = { until: period?.until ?? null };
     save();
@@ -86,19 +121,10 @@ export async function postWeeklyUpcoming(postChannel = currentChannel(), now = s
   }
   if (!period || state.weeklyUpcoming.until === period.until) return;
   // turning it back on or changing the schedule waits for the next one instead of sending an overdue one
-  if (!messageEnabled('upcoming', period.until) || period.until <= (settings.upcomingChangedAt ?? 0)) return;
-  const players = playersFor('upcoming');
-  const upcoming = [];
-  for (const tournament of Object.values(state.tournaments)) {
-    if (!(tournament.startAt >= now && tournament.startAt < period.next)) continue;
-    const going = [...new Set((tournament.entries ?? []).map((entry) => entry.userId))].filter((id) => players[id]);
-    if (going.length) upcoming.push({ tournament, players: going.map((id) => players[id]) });
-  }
-  upcoming.sort((a, b) => a.tournament.startAt - b.tournament.startAt);
+  if (!messageEnabled('upcoming', period.until) || period.until <= (messageSettings().upcomingChangedAt ?? 0)) return;
+  const upcoming = comingUp(now, period.next);
   // marked once it's out, so a send that fails tries again at the next check
-  for (const batch of upcoming.length ? embeds.messages(embeds.weeklyUpcoming(upcoming, period)) : []) {
-    await postChannel.send({ embeds: batch, allowedMentions: { parse: [] } });
-  }
+  if (upcoming.length) await sendCards(postChannel, embeds.weeklyUpcoming(upcoming, period));
   state.weeklyUpcoming = { until: period.until };
   save();
 }

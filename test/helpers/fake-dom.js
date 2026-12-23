@@ -85,15 +85,26 @@ export class FakeElement {
   querySelector(selector) { return this.querySelectorAll(selector)[0] ?? null; }
   get innerHTML() { return this.html; }
   set innerHTML(html) {
-    this.html = html;
+    this.html = String(html);
     this.children = [];
-    parseInto(this, String(html));
+    parseInto(this, this.html);
     this.ownerDocument.onChange?.(this);
+  }
+  insertAdjacentHTML(position, html) {
+    const goesFirst = position === 'afterbegin';
+    const existing = [...this.children];
+    const added = new FakeElement('div', this.ownerDocument);
+    parseInto(added, String(html));
+    this.append(...added.children);
+    if (goesFirst) this.append(...existing);
+    this.html = goesFirst ? html + this.html : this.html + html;
   }
 }
 
 function matchesOne(element, selector) {
-  const [, tag, cls, attr, value] = selector.match(/^([a-z0-9]*)(?:\.([\w-]+))?(?:\[([\w-]+)(?:="?([^"\]]*)"?)?\])?$/i);
+  const match = selector.match(/^([a-z0-9]*)(?:\.([\w-]+))?(?:\[([\w-]+)(?:="?([^"\]]*)"?)?\])?$/i);
+  if (!match) throw new Error(`fake-dom: unsupported selector ${selector}`);
+  const [, tag, cls, attr, value] = match;
   if (tag && element.tagName !== tag.toUpperCase()) return false;
   if (cls && !element.classes.has(cls)) return false;
   if (!attr) return true;
@@ -101,11 +112,15 @@ function matchesOne(element, selector) {
   return value === undefined || element.attrs[attr] === value;
 }
 
+const TAGS = new RegExp([
+  /<script\b[\s\S]*?<\/script\s*>/, /<style\b[\s\S]*?<\/style\s*>/, /<!--[\s\S]*?-->/,
+  /<(\/?)([a-zA-Z][\w-]*)((?:\s+[\w:-]+(?:="[^"]*")?)*)\s*(\/?)>/, /([^<]+)/,
+].map(({ source }) => source).join('|'), 'g');
+
 // a stack of open tags over a regex. what's inside <script> and <style> isn't markup, so it's skipped
 function parseInto(root, html) {
   const stack = [root];
-  const tags = /<script\b[\s\S]*?<\/script\s*>|<style\b[\s\S]*?<\/style\s*>|<!--[\s\S]*?-->|<(\/?)([a-zA-Z][\w-]*)((?:\s+[\w:-]+(?:="[^"]*")?)*)\s*(\/?)>|([^<]+)/g;
-  for (const [whole, closing, name, attrs, selfClosed, text] of html.matchAll(tags)) {
+  for (const [whole, closing, name, attrs, selfClosed, text] of html.matchAll(TAGS)) {
     if (text !== undefined) stack.at(-1).textContent += text;
     else if (whole.startsWith('<script') || whole.startsWith('<style') || whole.startsWith('<!--')) continue;
     else if (closing) {

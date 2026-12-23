@@ -1,10 +1,10 @@
 import { PermissionFlagsBits } from 'discord.js';
 import { postsChannelId, state, save } from '../store.js';
-import { dropAreaChannels, missingThreadPermissions } from '../tracker.js';
+import { dropAreaChannels, missingThreadPermissions } from '../tracker/index.js';
 import { POSTING_PERMISSIONS } from '../tracker/shared.js';
 import { CHANNEL_AREAS } from '../message-settings.js';
-import { permissionList, t } from '../i18n.js';
-import { replyEphemeral, replyInParts } from './shared.js';
+import { permissionList, t } from '../i18n/index.js';
+import { replyEphemeral, replyInParts } from './replies.js';
 import { isTO, notTO } from './to.js';
 
 // /t-o channels: route tournament feed, bot updates, other automatic posts or stat lookups to separate channels.

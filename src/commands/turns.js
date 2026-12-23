@@ -1,6 +1,8 @@
 import { MessageFlags } from 'discord.js';
-import { asCommand, commandProgress, queueLength } from '../startgg.js';
-import { commandLabel, roughly, t } from './shared.js';
+import { asCommand, commandProgress, queueLength } from '../startgg/index.js';
+import { t } from '../i18n/index.js';
+import { roughly } from './replies.js';
+import { commandLabel } from './report-buttons.js';
 
 // besides the one running. more than this and the newest gets turned away
 const QUEUED_PER_PERSON = 3;

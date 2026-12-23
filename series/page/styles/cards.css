@@ -1,0 +1,121 @@
+/* what single cards need on top of the rest */
+.coverage {
+  border-left: 3px solid var(--accent, #4c78a8);
+  padding: 2px 12px;
+  margin: 12px 0;
+}
+
+.coverage p {
+  margin: 6px 0;
+}
+
+.tally {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2px 16px;
+  margin: 4px 0 8px;
+}
+
+.tally dt {
+  font-size: 12px;
+}
+
+.tally dd {
+  font-size: 18px;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.sumlist {
+  border-collapse: collapse;
+  margin: 2px 0 6px;
+  width: auto;
+}
+
+.sumlist td {
+  border: 0;
+  padding: 2px 14px 2px 0;
+  background: none;
+  white-space: normal;
+}
+
+.sumlist td:last-child {
+  text-align: right;
+  padding-right: 0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sumlist .sumtotal td {
+  border-top: 1px solid var(--line);
+  font-weight: 600;
+}
+
+.tally > div,
+.viewtile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.rowsbtn {
+  font: inherit;
+  font-size: 13px;
+  margin: 0 0 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--card);
+  color: var(--fg);
+  cursor: pointer;
+}
+
+/* the history box is long, so it runs tighter than other cards to fit more on a screen */
+#runs h2 {
+  margin: 4px 0 6px;
+}
+
+#runs h3 {
+  margin: 10px 0 4px;
+}
+
+#runs h4 {
+  margin: 2px 0;
+}
+
+#runs .playbar {
+  margin: 4px 0;
+  gap: 4px 12px;
+}
+
+#runs th,
+#runs td {
+  padding: 1px 6px;
+}
+
+#runs .bars {
+  margin: 2px 0 4px;
+}
+
+#runs .bar {
+  margin: 0 0 2px;
+}
+
+#runs .bar-f {
+  height: 14px;
+}
+
+#runs .bar-h {
+  height: 16px;
+}
+
+.picker {
+  font: inherit;
+  font-size: 14px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--card);
+  color: var(--fg);
+  max-width: 100%;
+}

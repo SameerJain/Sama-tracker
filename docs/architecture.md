@@ -6,13 +6,13 @@ Start with the [README](../README.md) for what the bot does.
 
 | Change | Start here | Check with |
 | --- | --- | --- |
-| Commands and visibility | `src/commands/definitions.js`, `src/message-settings.js`, `src/commands/help.js` | `test/single.test.js`, `test/definitions.test.js` |
-| Server settings and presets | `src/commands/settings.js`, `src/commands/features.js`, `src/master/dashboard.js` | `test/master.test.js`, `test/switches.test.js` |
-| Owner login, HTTP and request limits | `src/master.js` | `test/master.test.js`, `test/health.test.js` |
-| Dashboard markup, styles and interactions | `src/master/index.html`, `src/master/client.js` | `test/master.test.js`, `test/ask-history.test.js` |
-| Data recovery and server isolation | `src/store.js` | `test/store-edges.test.js`, `test/guilds.test.js` |
-| Matchmaking and timed roles | `src/commands/matchmaking.js`, `src/tracker/maintenance.js` | `test/matchmaking.test.js` |
-| Tournament checks and reminders | `src/tracker/`, `src/startgg/queue.js` | `test/dm.test.js`, `test/requests.test.js`, `test/sharing.test.js` |
+| Commands and visibility | `src/commands/definitions.js`, `src/commands/groups.js`, `src/commands/access.js`, `src/commands/help.js` | `test/bot/single.test.js`, `test/bot/definitions.test.js` |
+| Server settings and presets | `src/commands/settings.js`, `src/commands/features.js`, `src/master/presets.js` | `test/bot/master.test.js`, `test/bot/switches.test.js` |
+| Owner login, HTTP and request limits | `src/master/index.js` | `test/bot/master.test.js`, `test/bot/health.test.js` |
+| Dashboard markup, styles and interactions | `src/master/page/` | `test/bot/master.test.js`, `test/bot/ask-history.test.js` |
+| Data recovery and server isolation | `src/store.js` | `test/bot/store-edges.test.js`, `test/bot/guilds.test.js` |
+| Matchmaking and timed roles | `src/commands/matchmaking.js`, `src/tracker/maintenance.js` | `test/bot/matchmaking.test.js` |
+| Tournament checks and reminders | `src/tracker/`, `src/startgg/queue.js` | `test/bot/dm.test.js`, `test/bot/requests.test.js`, `test/bot/sharing.test.js` |
 
 The dashboard sends a command to the same handler Discord uses. Keep credentials and the Discord client on the server. Send the browser only what it displays. The overview needs tournament summaries and the number of watched posts. It has no use for the full brackets or the message IDs.
 

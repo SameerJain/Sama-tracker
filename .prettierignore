@@ -1,0 +1,9 @@
+# npm run format lays out the pages, their styles and the code that runs in the browser.
+# everything else stays as it's written, since formatting it all adds about 18,000 lines
+*
+!*/
+!web/**
+!src/master/page/**
+!series/page/styles/**
+!series/page/browser/**
+.vercel/

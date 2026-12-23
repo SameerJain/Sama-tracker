@@ -1,16 +1,22 @@
 import { ActivityType, Client, Events, GatewayIntentBits, MessageFlags, PermissionFlagsBits, RESTJSONErrorCodes } from 'discord.js';
-import { anywhereCommands, buttonFailed, clearLeftoverCommands, handleAutocomplete, handleButton, handleCommand, registeredCommands } from './commands/index.js';
-import { ANYWHERE, COMMAND_GROUPS } from './commands/definitions.js';
+import { anywhereCommands, clearLeftoverCommands, handleCommand } from './commands/index.js';
+import { buttonFailed, handleButton } from './commands/buttons.js';
+import { commandName } from './commands/access.js';
+import { handleAutocomplete } from './commands/autocomplete.js';
+import { registeredCommands } from './commands/definitions.js';
+import { ANYWHERE, startingMessages } from './commands/groups.js';
 import { inTurn } from './commands/turns.js';
-import { failureMessage } from './commands/shared.js';
-import { badToken, checkToken } from './startgg.js';
-import { missingThreadPermissions, startTracking, stopTracking, dropGuildChannel } from './tracker.js';
-import { handleMention } from './mentions.js';
-import { MESSAGE_TYPES, messageSettings } from './message-settings.js';
+import { failureMessage } from './commands/replies.js';
+import { badToken, checkToken } from './startgg/index.js';
+import { missingThreadPermissions, startTracking, stopTracking, dropGuildChannel } from './tracker/index.js';
+import { handleMention } from './ai/mentions.js';
+import { messageSettings } from './message-settings.js';
 import { setFallbackImage } from './embeds/index.js';
 import { warmFunPosts } from './fun/index.js';
 import { setHealthReady, startHealth, stopHealth } from './health.js';
-import { setMasterClient } from './master.js';
+import { setMasterClient } from './master/index.js';
+import { markLeft } from './master/server-data.js';
+import { countRun } from './master/usage.js';
 import { closeHistory, openHistory } from './commands/history-store.js';
 import { flushSave, forGuild, guildLocal, isMultiGuild, migrateLegacyToGuild, postsChannelId, save, state, stateDir } from './store.js';
 
@@ -33,7 +39,7 @@ async function shutdown(signal, client) {
     console.error(`couldn't save state on shutdown (${err.message})`);
   }
   closeHistory();
-  await stopHealth().catch((err) => console.error(`couldn't close the health server (${err.message})`));
+  await stopHealth();
   await client.destroy();
   process.exit(0);
 }
@@ -132,10 +138,11 @@ function goLive(singleChannel) {
 
 async function registerGuild(guild) {
   if (!state.guilds[guild.id]) {
-    const entry = forGuild(guild.id);
-    entry.messages.commandsOff = Object.keys(COMMAND_GROUPS);
-    for (const type of Object.keys(MESSAGE_TYPES)) entry.messages[type] = false;
-    entry.messages.backOnline = false;
+    forGuild(guild.id).messages = startingMessages();
+    save();
+  }
+  if (state.guilds[guild.id].left) {
+    state.guilds[guild.id].left = null;
     save();
   }
   await guildLocal.run(guild.id, () => registerCommands(guild.commands, guild.id));
@@ -145,12 +152,15 @@ async function registerGuild(guild) {
 async function bootMulti() {
   // before the first await, since a command that lands while the commands register makes the server's entry,
   // and the migration only copies into one that doesn't exist yet
-  if (process.env.GUILD_ID) migrateLegacyToGuild(process.env.GUILD_ID, process.env.CHANNEL_ID);
+  if (client.guilds.cache.has(process.env.GUILD_ID)) migrateLegacyToGuild(process.env.GUILD_ID, process.env.CHANNEL_ID);
   await client.application.fetch().catch(() => null);
   if (!await registerAnywhere(client.application.commands)) await clearLeftoverCommands([client.application.commands]);
 
   const guilds = [...client.guilds.cache.values()];
   for (const guild of guilds) await registerGuild(guild);
+  // servers that removed the bot while it was off. discord has answered by now, so an empty list is real: the bot
+  // is in no servers, and every saved one counts as left
+  for (const id of Object.keys(state.guilds)) if (!client.guilds.cache.has(id)) markLeft(id);
   if (!guilds.length) console.error('bot isn\'t in any server yet, invite it with the invite link in the README, then run /t-o auto-posts there');
 
   for (const guild of guilds) {
@@ -187,6 +197,8 @@ async function bootSingle() {
     quit(`couldn't load server ${process.env.GUILD_ID} from Discord (${err.message})`);
   });
   await registerCommands(guild.commands);
+  // says who the owner is, whose own commands don't count as usage
+  await client.application.fetch().catch(() => null);
   // the global ones are just /go-bills and /go-sabres for DMs. either way, global ones left from a multi-server run go away
   if (!await registerAnywhere(client.application.commands)) await clearLeftoverCommands([client.application.commands]);
 
@@ -211,17 +223,24 @@ if (isMultiGuild()) {
     await registerGuild(guild);
     console.log(`joined ${guild.name}, run /t-o auto-posts channel:#channel there`);
   });
-  // the saved entry stays for a rejoin, but checks skip it and the channel cache goes,
+  // the saved entry stays for a rejoin, for as long as /master says, but checks skip it and the channel cache goes,
   // so a server the bot left costs no fetches until it's back
   client.on(Events.GuildDelete, (guild) => {
     dropGuildChannel(guild.id);
+    markLeft(guild.id, guild.name);
     console.log(`left ${guild.name ?? guild.id}, keeping its saved entry for a rejoin`);
   });
 }
 
 client.on(Events.MessageCreate, async (message) => {
   // @ping the bot and the Smash helper answers as plain text, like /ask-me
-  await handleMention(message, client).catch((err) => console.error('mention failed:', err.message));
+  const started = Date.now();
+  let failed = false;
+  const answered = await handleMention(message, client).catch((err) => {
+    console.error('mention failed:', err.message);
+    failed = true;
+  });
+  if (answered || failed) countRun({ client, guildId: message.guildId, userId: message.author.id, name: '@mention', ms: Date.now() - started, failed });
 });
 
 client.on(Events.InteractionCreate, async (interaction) => {
@@ -241,12 +260,17 @@ client.on(Events.InteractionCreate, async (interaction) => {
   try {
     await inTurn(interaction, async (progress) => {
       const started = Date.now();
+      let failed = true;
       try {
         await (button ? handleButton(interaction) : handleCommand(interaction));
+        failed = false;
       } finally {
         const { sent, limited } = progress();
-        const seconds = ((Date.now() - started) / 1000).toFixed(1);
-        console.log(`${described(interaction)}: ${sent} start.gg requests in ${seconds}s${limited ? `, rate limited ${limited} times` : ''}`);
+        const ms = Date.now() - started;
+        console.log(`${described(interaction)}: ${sent} start.gg requests in ${(ms / 1000).toFixed(1)}s${limited ? `, rate limited ${limited} times` : ''}`);
+        countRun({
+          client, guildId: interaction.guildId, userId: interaction.user.id, name: button ? described(interaction).slice(1) : commandName(interaction), ms, requests: sent, failed,
+        });
       }
     });
   } catch (err) {

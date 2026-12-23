@@ -1,4 +1,4 @@
-import * as startgg from './startgg.js';
+import * as startgg from './startgg/index.js';
 import { state, save } from './store.js';
 
 // about two majors' worth. the locals get seen again every reminder, so they stay in
@@ -18,6 +18,13 @@ export function rememberAccounts(participants) {
   const ids = Object.keys(state.accounts);
   for (const id of ids.slice(0, Math.max(0, ids.length - MAX_ACCOUNTS))) delete state.accounts[id];
   save();
+}
+
+// who's registered for a tournament right now, remembering the accounts among them
+export async function registrants(tournamentId) {
+  const participants = await startgg.getParticipants(tournamentId);
+  rememberAccounts(participants);
+  return participants;
 }
 
 // a big tournament is 10 or more pages of participants, and someone who isn't found tends to try again

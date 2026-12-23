@@ -1,10 +1,16 @@
-import * as espn from '../espn.js';
+import * as espn from '../fun/espn.js';
 import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
 import { messageEnabled } from '../message-settings.js';
-import {
-  currentChannel, secondsNow, health, SPORTS_BASELINE_HOURS, SPORTS_GAMEDAY_MINUTES, SPORTS_PREGAME_HOURS, SPORTS_POSTGAME_HOURS, HOUR,
-} from './shared.js';
+import { HOUR, secondsNow } from '../time.js';
+import { sendCard } from './posts.js';
+import { currentChannel, health } from './shared.js';
+
+// Bills and Sabres share a daily poll outside game windows.
+export const SPORTS_BASELINE_HOURS = 24;
+const SPORTS_GAMEDAY_MINUTES = 5;
+const SPORTS_PREGAME_HOURS = 1;
+const SPORTS_POSTGAME_HOURS = 8;
 
 // Check every five minutes near a game and daily otherwise. Wake up before it starts.
 export function gameDelay(nextDate, now = secondsNow()) {
@@ -17,6 +23,12 @@ export function gameDelay(nextDate, now = secondsNow()) {
 // A recently finished game can still post when a TO turns the switch on after the game.
 const RECENT_HOURS = 12;
 
+// the final without its box score when ESPN doesn't have one
+export async function finalCard(team, game) {
+  const details = await espn.getDetails(team, game.id).catch((err) => console.error(`${team} details for ${game.id} failed:`, err.message));
+  return embeds.gameFinal(team, game, details);
+}
+
 // The two teams share a timer, but keep their own sent IDs in each server.
 export async function postGameResults(team, postChannel = currentChannel(), schedules = {}) {
   const checkedAt = secondsNow();
@@ -28,14 +40,9 @@ export async function postGameResults(team, postChannel = currentChannel(), sche
       const recent = game.date >= checkedAt - RECENT_HOURS * HOUR;
       if (sent.includes(game.id) || (!recent && posted.includes(game.id))) continue;
       if (messageEnabled(team, game.date + RECENT_HOURS * HOUR)) {
-        let details;
-        try {
-          details = await espn.getDetails(team, game.id);
-        } catch (err) {
-          console.error(`${team} details for ${game.id} failed:`, err.message);
-        }
+        const card = await finalCard(team, game);
         if (!messageEnabled(team, game.date + RECENT_HOURS * HOUR)) continue;
-        await postChannel.send({ embeds: embeds.withImage([embeds.gameFinal(team, game, details)]), allowedMentions: { parse: [] } });
+        await sendCard(postChannel, card);
         sent.push(game.id);
         save();
       }

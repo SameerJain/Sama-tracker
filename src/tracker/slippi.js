@@ -1,11 +1,19 @@
-import * as startgg from '../startgg.js';
-import * as slippi from '../slippi.js';
+import * as startgg from '../startgg/index.js';
+import * as slippi from '../slippi/index.js';
 import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
 import { messageEnabled } from '../message-settings.js';
-import {
-  currentChannel, secondsNow, health, SLIPPI_SEARCH_DAYS, SLIPPI_SKIPPED_KEPT, SEASON_WRAP_DAYS, SEASONS_WRAPPED_KEPT, DAY,
-} from './shared.js';
+import { DAY, secondsNow } from '../time.js';
+import { sendQuietly } from './posts.js';
+import { currentChannel, health } from './shared.js';
+
+// players with no connect code on start.gg get looked at again this often, in case they play a netplay tournament since
+const SLIPPI_SEARCH_DAYS = 7;
+const SLIPPI_SKIPPED_KEPT = 1000;
+// a season that ended longer ago than this when the history first shows it gets no wrap-up, so the first
+// check after a long outage, or after this shipped, doesn't post about an old season
+const SEASON_WRAP_DAYS = 7;
+const SEASONS_WRAPPED_KEPT = 20;
 
 // a /slippi watchlist entry from a slippi profile. rank is the one it's at as of this check. past
 // seasons are only for /slippi rank, which asks slippi again anyway
@@ -43,7 +51,7 @@ export async function findSlippiCodes() {
   save();
 }
 
-const above = (rank, than) => slippi.RANKS.indexOf(rank) > slippi.RANKS.indexOf(than);
+export const above = (rank, than) => slippi.RANKS.indexOf(rank) > slippi.RANKS.indexOf(than);
 
 // everyone on the watchlist, 20 a request. only a rank above their best this season gets posted, so drops and
 // climbing back to a rank they already had stay quiet. a new season, or going back to pending or unranked,
@@ -79,7 +87,7 @@ export async function postRankChanges(postChannel = currentChannel()) {
       }
       try {
         const { files, characterFile } = await slippi.slippiArt(next);
-        await postChannel.send({ embeds: [embeds.rankChange(next, before, state.players, { characterFile })], files, allowedMentions: { parse: [] } });
+        await sendQuietly(postChannel, { embeds: [embeds.rankChange(next, before, state.players, { characterFile })], files });
         Object.assign(entry, next);
         // saved per post so a crash can't post it again
         save();
@@ -108,48 +116,45 @@ function secondsOf(value) {
 }
 
 // once slippi's history shows a season finished, a wrap-up of it for the watchlist, once: final ranks, who
-// climbed most since the season before, and what they played. latest is this check's profiles by uid.
-// ratings and records come from the history, so a player still on last season's profile counts the same
-// as one who already played the new one
+// climbed most since the season before, and what they played. latest is this check's profiles by uid
 export async function postSeasonWrapUp(latest, postChannel = currentChannel(), checkedAt = secondsNow()) {
   const ended = [...latest.values()].map((profile) => profile.seasons[0])
     .filter((season) => season && checkedAt - (secondsOf(season.endedAt) ?? -Infinity) <= SEASON_WRAP_DAYS * DAY)
     .sort((a, b) => secondsOf(b.endedAt) - secondsOf(a.endedAt))[0];
   if (!ended || state.slippiWrapped.includes(ended.name)) return;
-  const endedAt = secondsOf(ended.endedAt);
-  const finishers = [];
+  // skipped while off stays skipped, so that marks it too. a failed send stays unmarked to try again
+  if (messageEnabled('slippi', secondsOf(ended.endedAt))) {
+    const card = embeds.seasonWrapUp(ended, finishers(latest, ended), state.players);
+    if (card) await sendQuietly(postChannel, { embeds: [card.embed], files: card.files });
+  }
+  state.slippiWrapped = [...state.slippiWrapped, ended.name].slice(-SEASONS_WRAPPED_KEPT);
+}
+
+// how everyone on the watchlist who played a season finished it. ratings and records come from the history, so a player
+// still on last season's profile counts the same as one who already played the new one
+function finishers(latest, ended) {
+  const found = [];
   for (const [uid, profile] of latest) {
     const entry = state.slippi[uid];
     const at = profile.seasons.findIndex((season) => season.name === ended.name);
     if (!entry || at === -1) continue;
-    const final = profile.seasons[at];
+    const { rating, wins, losses } = profile.seasons[at];
     // turned over since the season ended, so the saved copy is that season's. otherwise the entry still is
-    const last = entry.lastSeason?.at >= endedAt ? entry.lastSeason : entry;
-    const updates = final.wins + final.losses;
-    finishers.push({
+    const last = entry.lastSeason?.at >= secondsOf(ended.endedAt) ? entry.lastSeason : entry;
+    const updates = wins + losses;
+    found.push({
       uid,
       code: entry.code,
       name: entry.name,
       userId: entry.userId,
-      rating: final.rating,
-      wins: final.wins,
-      losses: final.losses,
+      rating,
+      wins,
+      losses,
       updates,
-      rank: slippi.rankOf({ rating: final.rating, updates, global: last.global, regional: last.regional }).name,
+      rank: slippi.rankOf({ rating, updates, global: last.global, regional: last.regional }).name,
       characters: last.characters ?? [],
       previous: profile.seasons[at + 1] ?? null,
     });
   }
-  // skipped while off stays skipped, so that marks it too. a failed send stays unmarked to try again
-  if (!messageEnabled('slippi', endedAt)) {
-    state.slippiWrapped = [...state.slippiWrapped, ended.name].slice(-SEASONS_WRAPPED_KEPT);
-    return;
-  }
-  const card = embeds.seasonWrapUp(ended, finishers, state.players);
-  if (!card) {
-    state.slippiWrapped = [...state.slippiWrapped, ended.name].slice(-SEASONS_WRAPPED_KEPT);
-    return;
-  }
-  await postChannel.send({ embeds: [card.embed], files: card.files, allowedMentions: { parse: [] } });
-  state.slippiWrapped = [...state.slippiWrapped, ended.name].slice(-SEASONS_WRAPPED_KEPT);
+  return found;
 }

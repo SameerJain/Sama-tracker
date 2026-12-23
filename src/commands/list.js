@@ -1,16 +1,16 @@
 import { escapeMarkdown } from 'discord.js';
 import { state, save } from '../store.js';
 import { LIST_POSTS, savedList } from '../message-settings.js';
-import { count, listOf, readTracked, replyEphemeral, replyInParts, replyNotTracked, t } from './shared.js';
+import { count, listOf, t } from '../i18n/index.js';
+import { readTracked, replyNotTracked } from './people.js';
+import { replyEphemeral, replyInParts } from './replies.js';
 import { isTO, notTO } from './to.js';
 
 // /t-o saved-list: the saved list, a TO-picked part of the tracked players that chosen posts can be narrowed to. anyone can
 // look, TOs change it. someone untracked stops counting, and the next change drops them for good
-const onList = (userIds, userId) => userIds.map(String).includes(String(userId));
-
 function change(changes) {
-  const list = savedList();
-  state.savedList = { ...list, userIds: list.userIds.filter((id) => state.players[id]), ...changes };
+  const list = { ...savedList(), ...changes };
+  state.savedList = { ...list, userIds: list.userIds.filter((id) => state.players[id]) };
   save();
 }
 
@@ -18,8 +18,11 @@ function change(changes) {
 function summary() {
   const { name, userIds, posts } = savedList();
   const players = userIds.map((id) => state.players[id]).filter(Boolean).sort((a, b) => a.tag.localeCompare(b.tag));
-  const lines = [t`**${name ? escapeMarkdown(name) : t('Saved list')}** · ${count(players.length, 'player')}`];
-  lines.push(players.length ? listOf(players.map((player) => escapeMarkdown(player.tag))) : t('Nobody on it yet. `/t-o saved-list add` puts a tracked player on it.'), '');
+  const lines = [
+    t`**${name ? escapeMarkdown(name) : t('Saved list')}** · ${count(players.length, 'player')}`,
+    listOf(players.map((player) => escapeMarkdown(player.tag))) || t('Nobody on it yet. `/t-o saved-list add` puts a tracked player on it.'),
+    '',
+  ];
   if (!posts.length) {
     lines.push(t('No posts are narrowed to it yet. Choose filters with `/t-o saved-list settings` or separate results with `/t-o standings`.'));
     return lines;
@@ -33,27 +36,22 @@ function listShow(interaction) {
   return replyInParts(interaction, summary(), { ephemeral: true });
 }
 
-function listAdd(interaction) {
+// puts the picked player on or takes them off, whichever adding says
+function setListed(interaction, adding) {
   if (!isTO(interaction)) return notTO(interaction, t('change the saved list'));
   const player = readTracked(interaction);
   if (!player) return replyNotTracked(interaction);
   const tag = escapeMarkdown(player.tag);
   const { userIds } = savedList();
-  if (onList(userIds, player.userId)) return replyEphemeral(interaction, t`${tag} is already on the list.`);
-  change({ userIds: [...userIds.filter((id) => state.players[id]), player.userId] });
-  return replyInParts(interaction, [t`Put ${tag} on the list.`, '', ...summary()], { ephemeral: true });
+  const others = userIds.filter((id) => String(id) !== String(player.userId));
+  const listed = others.length < userIds.length;
+  if (listed === adding) return replyEphemeral(interaction, adding ? t`${tag} is already on the list.` : t`${tag} isn't on the list.`);
+  change({ userIds: adding ? [...others, player.userId] : others });
+  return replyInParts(interaction, [adding ? t`Put ${tag} on the list.` : t`Took ${tag} off the list.`, '', ...summary()], { ephemeral: true });
 }
 
-function listRemove(interaction) {
-  if (!isTO(interaction)) return notTO(interaction, t('change the saved list'));
-  const player = readTracked(interaction);
-  if (!player) return replyNotTracked(interaction);
-  const tag = escapeMarkdown(player.tag);
-  const { userIds } = savedList();
-  if (!onList(userIds, player.userId)) return replyEphemeral(interaction, t`${tag} isn't on the list.`);
-  change({ userIds: userIds.filter((id) => String(id) !== String(player.userId)) });
-  return replyInParts(interaction, [t`Took ${tag} off the list.`, '', ...summary()], { ephemeral: true });
-}
+const listAdd = (interaction) => setListed(interaction, true);
+const listRemove = (interaction) => setListed(interaction, false);
 
 // nothing picked shows it, like /t-o saved-list show
 function listSettings(interaction) {

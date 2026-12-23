@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
-import { predict } from '../src/predict.js';
-import { singles } from '../src/startgg.js';
+import { predict } from '../src/stats/predict.js';
+import { singles } from '../src/startgg/index.js';
 import { asScript } from '../series/shared/script.mjs';
 
 // replays /predict on sets the tracked players already played against each other, each one with only what
@@ -23,20 +23,15 @@ const BUCKETS = [0.5, 0.6, 0.7, 0.8, 0.9, 1];
 // sets newest first the way getSetHistory pages come, events from getEventHistory or null
 export function backtest(histories) {
   const pool = new Map([...histories].map(([id, each]) => [String(id), each]));
-  const seen = new Set();
-  const between = [];
+  const between = new Map();
   for (const { player, sets } of pool.values()) {
     for (const { set, them } of singles(sets, player)) {
-      const other = pool.get(String(them.playerIds[0]));
-      if (!other || seen.has(set.id) || !set.completedAt) continue;
-      seen.add(set.id);
-      between.push(set);
+      if (set.completedAt && pool.has(String(them.playerIds[0])) && !between.has(set.id)) between.set(set.id, set);
     }
   }
-  between.sort((x, y) => x.completedAt - y.completedAt);
 
   const results = [];
-  for (const set of between) {
+  for (const set of [...between.values()].sort((x, y) => x.completedAt - y.completedAt)) {
     const [a, b] = set.sides.map((side) => pool.get(String(side.playerIds[0])));
     // a second before it finished, so neither the set nor its result counts toward its own odds
     const now = set.completedAt - 1;
@@ -46,7 +41,15 @@ export function backtest(histories) {
       game: set.event.videogame?.displayName, now, eventsA: started(a.events), eventsB: started(b.events),
     });
     if (!odds) continue;
-    results.push({ setId: set.id, at: set.completedAt, a: a.player.tag, b: b.player.tag, chance: odds.chance, won: set.winnerId === set.sides[0].id, game: odds.game });
+    results.push({
+      setId: set.id,
+      at: set.completedAt,
+      a: a.player.tag,
+      b: b.player.tag,
+      chance: odds.chance,
+      won: set.winnerId === set.sides[0].id,
+      game: odds.game,
+    });
   }
   return results;
 }
@@ -81,7 +84,7 @@ const pct = (value) => (value == null ? '-' : `${(value * 100).toFixed(1)}%`);
 
 export function report({ n, logLoss, brier, favouriteWon, buckets }) {
   if (!n) return 'No sets between two of these players had anything to predict with.';
-  const lines = [
+  return [
     `${n} sets`,
     `log loss ${logLoss.toFixed(4)} (coin flip 0.6931)`,
     `brier ${brier.toFixed(4)} (coin flip 0.2500)`,
@@ -92,25 +95,19 @@ export function report({ n, logLoss, brier, favouriteWon, buckets }) {
       const range = `${pct(bucket.low).padStart(6)}-${pct(bucket.high).padEnd(7)}`;
       return `${range} ${String(bucket.n).padStart(5)}  ${pct(bucket.said).padStart(6)} ${pct(bucket.won).padStart(6)}`;
     }),
-  ];
-  return lines.join('\n');
+  ].join('\n');
 }
 
 // tracked players from a state file, every server's in a multi-server one, once each
 export function trackedPlayers(file) {
   const saved = JSON.parse(readFileSync(file, 'utf8'));
-  const lists = [saved.players ?? {}, ...Object.values(saved.guilds ?? {}).map((guild) => guild.players ?? {})];
-  const players = new Map();
-  for (const list of lists) {
-    for (const player of Object.values(list)) {
-      if (player.playerId) players.set(String(player.playerId), player);
-    }
-  }
-  return [...players.values()];
+  const tracked = [saved, ...Object.values(saved.guilds ?? {})].flatMap(({ players }) => Object.values(players ?? {}));
+  const byId = new Map(tracked.filter((player) => player.playerId).map((player) => [String(player.playerId), player]));
+  return [...byId.values()];
 }
 
 export async function fetchHistories(players) {
-  const startgg = await import('../src/startgg.js');
+  const startgg = await import('../src/startgg/index.js');
   const histories = new Map();
   for (const player of players) {
     const sets = [];

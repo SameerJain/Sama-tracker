@@ -40,7 +40,7 @@ const CHARACTERS = {
 // FOX is Fox. the ones that aren't one word are above
 const characterName = (id) => CHARACTERS[id] ?? id.charAt(0) + id.slice(1).toLowerCase();
 
-export const REGIONS = {
+const REGIONS = {
   NORTH_AMERICA: 'North America', SOUTH_AMERICA: 'South America', EUROPE: 'Europe', ASIA: 'Asia', OCEANIA: 'Oceania', AFRICA: 'Africa',
 };
 

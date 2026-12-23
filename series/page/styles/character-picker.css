@@ -1,0 +1,139 @@
+/* the characters over time chart and the boxes that pick who is on it */
+.character-picker {
+  min-width: 0;
+  max-width: 100%;
+  color: var(--fg, #222);
+  overflow-wrap: anywhere;
+}
+
+.character-picker * {
+  box-sizing: border-box;
+}
+
+.character-picker .character-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.character-picker button,
+.character-picker input {
+  font: inherit;
+  color: inherit;
+  background: var(--card, #fff);
+  border: 1px solid var(--line, #ddd);
+  border-radius: 2px;
+  max-width: 100%;
+}
+
+.character-picker button {
+  padding: 5px 9px;
+  cursor: pointer;
+  white-space: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.character-picker button:focus-visible,
+.character-picker input:focus-visible,
+.character-picker summary:focus-visible {
+  outline: 2px solid var(--accent, #2563eb);
+  outline-offset: 2px;
+}
+
+.character-picker details {
+  border: 1px solid var(--line, #ddd);
+  padding: 8px;
+  min-width: 0;
+}
+
+.character-picker summary {
+  cursor: pointer;
+}
+
+.character-picker .character-search {
+  display: block;
+  margin: 10px 0;
+}
+
+.character-picker input[type='search'] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 4px;
+  padding: 6px;
+}
+
+.character-picker .character-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 4px;
+  max-height: 300px;
+  overflow: auto;
+}
+
+.character-picker .character-choice {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 5px 3px;
+  cursor: pointer;
+}
+
+.character-picker input[type='checkbox'] {
+  flex: none;
+  margin: 0;
+  accent-color: var(--accent, #2563eb);
+}
+
+.character-picker .character-choice:has(input:disabled) {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.character-picker .character-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  border: 1px solid currentColor;
+  vertical-align: middle;
+}
+
+.character-picker .character-chart {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.character-picker .character-chart svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+.character-picker .character-mobile {
+  display: none;
+}
+
+.character-picker [hidden] {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  .character-picker .character-desktop {
+    display: none;
+  }
+
+  .character-picker .character-mobile {
+    display: block;
+  }
+
+  .character-picker input {
+    font-size: 16px;
+  }
+}

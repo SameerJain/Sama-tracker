@@ -1,174 +1,20 @@
 import { MessageFlags, escapeMarkdown } from 'discord.js';
-import * as startgg from '../startgg.js';
+import * as startgg from '../startgg/index.js';
 import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
-import { ROLL_CALL_MIN_PLAYERS, RUNS_LATE_HOURS, checkTournaments, crewOf, endTime, newTracked, secondsNow } from '../tracker.js';
-import { findAccount, serverMembers } from '../accounts.js';
+import { isLive } from '../tracker/index.js';
+import { findAccount } from '../accounts.js';
 import { resultColors } from '../message-settings.js';
-import { count } from '../embeds/shared.js';
-import {
-  buttonRow, findPlayer, flag, h2hButton, isSelf, readChoice, readTracked, replyEphemeral, replyEphemeralAfterDefer,
-  replyNotTracked, sendEmbeds, statPlayer, t, listOf,
-} from './shared.js';
-import { askFirst, confirmable } from './confirm.js';
-import { isTO, notTO } from './to.js';
+import { secondsNow } from '../time.js';
+import { t } from '../i18n/index.js';
+import { cantPick, playerOrAll, statPlayer } from './people.js';
+import { answer, answerCard, replyEphemeral, sendEmbeds } from './replies.js';
+import { buttonRow, h2hButton } from './report-buttons.js';
+
+// who someone is and what they've been playing: /profile, /recent and /run
 
 // /recent all only asks start.gg about whoever played most recently
 const RECENT_ALL_PLAYERS = 40;
-
-// /t-o cleanup's Are you sure names this many, then says how many more
-const CLEANUP_NAMED = 10;
-
-// anyone can track themselves: profile left out finds theirs, and a link counts when it has their discord
-// connected. only TOs can track someone else, by link or by picking them in user:
-async function trackAdd(interaction) {
-  const input = interaction.options.getString('profile');
-  const picked = interaction.options.getUser('user');
-  const to = isTO(interaction);
-  if (picked) {
-    if (input) return replyEphemeral(interaction, t('Pick either `user` or `profile`, not both.'));
-    if (picked.bot) return replyEphemeral(interaction, t('Bots don\'t have start.gg accounts.'));
-    if (!interaction.options.getMember('user')) return replyEphemeral(interaction, t('Pick someone in this server.'));
-    if (picked.id !== interaction.user.id && !to) return notTO(interaction, t('track someone else. Leave out `user` to track yourself'));
-  }
-
-  await interaction.deferReply();
-  let player;
-  if (input) player = await findPlayer(interaction, input);
-  else if (picked && picked.id !== interaction.user.id) player = await memberAccount(interaction, picked);
-  else player = await ownAccount(interaction);
-  if (!player) return;
-  if (!to && player.discordId !== interaction.user.id) {
-    const tag = escapeMarkdown(player.tag);
-    const why = player.discordId ? t`${tag}'s start.gg has a different Discord connected.` : t`If ${tag} is you, connect this Discord on your start.gg first.`;
-    return replyEphemeralAfterDefer(interaction, t`Only TOs can track someone else. ${why}`);
-  }
-  if (state.players[player.userId]) {
-    return interaction.editReply({ content: t`Already tracking ${escapeMarkdown(player.tag)}.`, allowedMentions: { parse: [] } });
-  }
-
-  state.players[player.userId] = newTracked(player);
-  save();
-  await interaction.editReply({ content: null, embeds: embeds.withImage([embeds.added(player)]), allowedMentions: { parse: [] } });
-
-  // don't wait 15 min for their tournaments to show up
-  checkTournaments();
-}
-
-// asks first, then has an Undo button for a minute that puts them back with every setting they had.
-// anyone can untrack themselves, only TOs can untrack someone else
-function trackRemove(interaction) {
-  const player = readTracked(interaction);
-  if (!player) return replyNotTracked(interaction);
-  if (!isSelf(interaction, player) && !isTO(interaction)) return notTO(interaction, t('untrack someone else. Leave out `player` to untrack yourself'));
-  return askFirst(interaction, 'untrack', player.userId, t`Stop tracking ${escapeMarkdown(player.tag)}? Their set result and stream alert settings go with them.`, t('Stop tracking'));
-}
-
-confirmable('untrack', {
-  command: '/player-track remove',
-  authorize: (press, id, player = state.players[id]) => isSelf(press, player) || isTO(press),
-  run: (userId) => {
-    const player = state.players[userId];
-    if (!player) return { content: t('They aren\'t tracked anymore.') };
-    delete state.players[userId];
-    save();
-    return { content: t`Stopped tracking ${escapeMarkdown(player.tag)}.`, undo: player };
-  },
-  cancel: (userId) => (state.players[userId] ? t`Still tracking ${escapeMarkdown(state.players[userId].tag)}.` : t('They aren\'t tracked anymore.')),
-  undo: (player) => {
-    if (state.players[player.userId]) return t`${escapeMarkdown(player.tag)} is already tracked again.`;
-    state.players[player.userId] = player;
-    save();
-    return t`Tracking ${escapeMarkdown(player.tag)} again, with the same settings as before.`;
-  },
-  tooLate: () => t('Too late to undo. Use `/player-track add` to track them again.'),
-});
-
-// who /t-o cleanup asked about, by the id its buttons carry, until someone presses one. a restart in between
-// loses it, and the button says to run it again. a question goes stale after a while, so an old button
-// can't untrack from an old list
-const cleanups = new Map();
-const CLEANUP_SECONDS = 15 * 60;
-
-// tracked players whose start.gg discord isn't in this server, which is most of a track list that grew from bulk
-// adds. no discord on start.gg says nothing about where someone is, so they stay unless no_discord says otherwise.
-// asks first, then Undo puts everyone back for a minute. TOs only, since it untracks other people
-async function trackCleanup(interaction) {
-  if (!isTO(interaction)) return notTO(interaction, t('clean up the track list'));
-  const noDiscord = flag(interaction, 'no_discord');
-
-  await interaction.deferReply();
-  const players = Object.values(state.players);
-  const members = await serverMembers(interaction.guild, [...new Set(players.map((player) => player.discordId).filter(Boolean))]);
-  const away = players.filter((player) => player.discordId && !members.has(player.discordId));
-  const unknown = players.filter((player) => !player.discordId);
-  const going = noDiscord ? [...away, ...unknown] : away;
-  let kept = '';
-  if (!noDiscord && unknown.length) {
-    kept = unknown.length === 1
-      ? t('\n-# 1 player has no Discord on start.gg and stays. `no_discord:True` untracks them too')
-      : t`\n-# ${unknown.length} players have no Discord on start.gg and stay. \`no_discord:True\` untracks them too`;
-  }
-  if (!going.length) return interaction.editReply({ content: t`Everyone tracked has their start.gg Discord in this server.${kept}`, allowedMentions: { parse: [] } });
-
-  const target = String(interaction.id ?? Date.now());
-  cleanups.set(target, going.map((player) => player.userId));
-  setTimeout(() => cleanups.delete(target), CLEANUP_SECONDS * 1000).unref?.();
-  const names = going.slice(0, CLEANUP_NAMED).map((player) => escapeMarkdown(player.tag));
-  if (going.length > CLEANUP_NAMED) names.push(t`${going.length - CLEANUP_NAMED} more`);
-  const list = listOf(names);
-  const question = noDiscord
-    ? t`Untrack ${count(going.length, 'player')} whose start.gg Discord isn't in this server or who have none? ${list}.${kept}`
-    : t`Untrack ${count(going.length, 'player')} whose start.gg Discord isn't in this server? ${list}.${kept}`;
-  return askFirst(interaction, 'cleanup', target, question, t('Untrack them'));
-}
-
-confirmable('cleanup', {
-  command: '/t-o cleanup',
-  authorize: (press) => isTO(press),
-  run: (target) => {
-    const userIds = cleanups.get(target);
-    cleanups.delete(target);
-    if (!userIds) return { content: t('That button doesn\'t work anymore. Run `/t-o cleanup` again.') };
-    const removed = userIds.map((userId) => state.players[userId]).filter(Boolean);
-    for (const player of removed) delete state.players[player.userId];
-    save();
-    return { content: t`Untracked ${count(removed.length, 'player')}.`, undo: removed };
-  },
-  cancel: (target) => {
-    cleanups.delete(target);
-    return t('Everyone stays tracked.');
-  },
-  undo: (removed) => {
-    const back = removed.filter((player) => !state.players[player.userId]);
-    for (const player of back) state.players[player.userId] = player;
-    save();
-    return t`Tracking ${count(back.length, 'player')} again, with the same settings as before.`;
-  },
-  tooLate: () => t('Too late to undo. `/player-track add` anyone you want back.'),
-});
-
-async function ownAccount(interaction) {
-  const player = await findAccount(interaction.user.id);
-  if (!player) {
-    await interaction.editReply(t`Couldn't find a start.gg with this Discord connected among the accounts I've seen. Connect it on your start.gg profile if you haven't, then run \`/player-track add\` with your profile link, like start.gg/user/f64a83c8.`);
-  }
-  return player;
-}
-
-// a member a TO picked in /player-track add user:, found the same way: by their discord among the accounts the bot has
-// seen. their name, not a mention, says why there's nothing yet, so nobody gets pinged
-async function memberAccount(interaction, user) {
-  const player = await findAccount(user.id);
-  if (!player) {
-    const name = escapeMarkdown(interaction.options.getMember('user')?.displayName ?? user.displayName ?? user.username);
-    await interaction.editReply({
-      content: t`Couldn't find a start.gg with ${name}'s Discord connected. Use \`profile:\` with their start.gg link, or ask them to connect Discord on start.gg.`,
-      allowedMentions: { parse: [] },
-    });
-  }
-  return player;
-}
 
 // only start.gg can identify the caller. looking someone else up never claims their profile
 function rememberProfile(discordId, player) {
@@ -185,122 +31,49 @@ async function profile(interaction) {
     if (!player) return;
     if (!interaction.deferred) await interaction.deferReply();
     rememberProfile(interaction.user.id, player);
-    return interaction.editReply({ content: null, embeds: embeds.withImage([embeds.profile(player, { name: player.tag })]), allowedMentions: { parse: [] } });
+    return answerCard(interaction, embeds.profile(player, { name: player.tag }));
   }
   const picked = interaction.options.getUser('user');
+  const problem = picked && cantPick(interaction, picked);
+  if (problem) return replyEphemeral(interaction, problem);
   const user = picked ?? interaction.user;
   const member = picked ? interaction.options.getMember('user') : interaction.member;
+  // /master runs this as the bot's owner, who might not be in the server
   if (!member) return replyEphemeral(interaction, t('Pick someone in this server.'));
-  if (user.bot) return replyEphemeral(interaction, t('Bots don\'t have start.gg accounts.'));
 
   await interaction.deferReply();
   const account = await findAccount(user.id);
   if (account) {
     rememberProfile(interaction.user.id, account);
-    const card = embeds.profile(account, { name: member.displayName, avatar: member.displayAvatarURL() });
-    return interaction.editReply({ content: null, embeds: embeds.withImage([card]), allowedMentions: { parse: [] } });
+    return answerCard(interaction, embeds.profile(account, { name: member.displayName, avatar: member.displayAvatarURL() }));
   }
   if (user.id === interaction.user.id) {
-    return interaction.editReply(t('Couldn\'t find a start.gg with your Discord connected. Connect Discord on start.gg, then paste your link in `/profile player:`.'));
+    return answer(interaction, t('Couldn\'t find a start.gg with your Discord connected. Connect Discord on start.gg, then paste your link in `/profile player:`.'));
   }
-  // their name and not a mention, so nobody gets pinged. a name can spell out a role mention, so mentions are off too
-  return interaction.editReply({
-    content: t`Couldn't find a start.gg with ${escapeMarkdown(member.displayName)}'s Discord connected.\n-# Paste their link in \`/profile player:\`. They need to connect Discord on start.gg for \`user:\` to find them`,
-    allowedMentions: { parse: [] },
-  });
-}
-
-// Melee and Ultimate only, both unless game: picks one. a tournament saved before its events carried a
-// game keeps showing whole, so nothing vanishes just because a refresh hasn't reached it yet
-const upcomingGames = (interaction) => ({ ult: [startgg.ULTIMATE], melee: [startgg.MELEE] }[interaction.options.getString('game')] ?? [startgg.ULTIMATE, startgg.MELEE]);
-function scopedToGame(tournament, games) {
-  const events = tournament.events ?? [];
-  const known = events.filter((event) => event.videogame?.id);
-  if (!known.length) return tournament;
-  const wanted = new Set(known.filter((event) => games.includes(startgg.namedGame(event).videogame.id)).map((event) => String(event.id)));
-  if (!wanted.size) return null;
-  return { ...tournament, events: events.filter((event) => wanted.has(String(event.id))), entries: (tournament.entries ?? []).filter((entry) => wanted.has(String(entry.eventId))) };
-}
-
-// tracked tournaments with whoever from the crew is going, and any other one 3 or more tracked players are in
-async function upcoming(interaction) {
-  // all, someone from the list, or a start.gg profile link or ID for anyone
-  const choice = interaction.options.getUser?.('user') ? await statPlayer(interaction) : readChoice(interaction) ?? await statPlayer(interaction);
-  if (!choice) return null;
-  // only tracked players' tournaments are saved
-  if (choice !== 'all' && !state.players[choice.userId]) return upcomingFor(interaction, choice);
-
-  const games = upcomingGames(interaction);
-  const now = secondsNow();
-  const tournaments = [];
-  const people = { ...state.players };
-  for (const saved of Object.values(state.tournaments)) {
-    if (saved.resultsPosted || !saved.startAt || now > endTime(saved)) continue;
-    const tournament = scopedToGame(saved, games);
-    if (!tournament) continue;
-    const crew = crewOf(tournament);
-    // otherwise only where the crew shows up, the same 3 as a roll call
-    const going = new Set(tournament.entries.map((entry) => entry.userId).filter((id) => state.players[id]));
-    if (!tournament.tracked && going.size < ROLL_CALL_MIN_PLAYERS) continue;
-
-    const entries = tournament.entries.filter((entry) => {
-      if (!crew[entry.userId]) return false;
-      return choice === 'all' || String(entry.userId) === String(choice.userId);
-    });
-    // a tracked one shows for everyone even before anyone registers
-    if (entries.length || (tournament.tracked && choice === 'all')) {
-      tournaments.push({ ...tournament, entries });
-      Object.assign(people, tournament.crew, state.players);
-    }
-  }
-  tournaments.sort((a, b) => a.startAt - b.startAt);
-
-  const who = choice === 'all' ? 'everyone' : choice.tag;
-  return sendEmbeds(interaction, embeds.upcoming(tournaments, people, who, { minimum: ROLL_CALL_MIN_PLAYERS }));
-}
-
-// someone outside the track list, straight from start.gg
-async function upcomingFor(interaction, player, games = upcomingGames(interaction)) {
-  if (!interaction.deferred) await interaction.deferReply();
-  const [[, found]] = await startgg.getUpcomingTournaments([player.userId]);
-  const tournaments = [];
-  for (const { id } of found) {
-    const fetched = await startgg.getTournament(id, [player.userId]);
-    const tournament = fetched && scopedToGame(fetched, games);
-    // no entries means they only admin it, or none of theirs is the game picked
-    if (tournament?.entries.length && secondsNow() <= endTime(tournament)) tournaments.push(tournament);
-  }
-  tournaments.sort((a, b) => a.startAt - b.startAt);
-  return sendEmbeds(interaction, embeds.upcoming(tournaments, { [player.userId]: player }, player.tag));
+  // their name and not a mention, so nobody gets pinged
+  return answer(interaction, t`Couldn't find a start.gg with ${escapeMarkdown(member.displayName)}'s Discord connected.\n-# Paste their link in \`/profile player:\`. They need to connect Discord on start.gg for \`user:\` to find them`);
 }
 
 async function recent(interaction) {
-  // all, someone from the list, or a start.gg profile link or ID for anyone
-  const choice = interaction.options.getUser?.('user') ? await statPlayer(interaction) : readChoice(interaction) ?? await statPlayer(interaction);
+  const choice = await playerOrAll(interaction);
   if (!choice) return null;
+  const everyone = choice === 'all';
 
   if (!interaction.deferred) await interaction.deferReply();
-  // the latest 20 sets come from whoever played last, no need to ask about everyone.
-  const asking = choice === 'all'
-    ? Object.values(state.players)
-      .sort((a, b) => (b.lastSetAt ?? 0) - (a.lastSetAt ?? 0))
-      .slice(0, RECENT_ALL_PLAYERS)
+  // the latest 20 sets come from whoever played last, no need to ask about everyone
+  const asking = everyone
+    ? Object.values(state.players).sort((a, b) => (b.lastSetAt ?? 0) - (a.lastSetAt ?? 0)).slice(0, RECENT_ALL_PLAYERS)
     : [choice];
-  const perPlayer = choice === 'all' ? 3 : 5;
-
-  const sets = await startgg.getSets(asking.map((player) => player.playerId), { perPage: perPlayer });
-
+  const sets = await startgg.getSets(asking.map((player) => player.playerId), { perPage: everyone ? 3 : 5 });
   // 20 max so it's two messages at most
-  const latest = sets
-    .sort((a, b) => b.completedAt - a.completedAt)
-    .slice(0, 20);
-  if (!latest.length) return interaction.editReply(t('No sets found.'));
+  const latest = sets.sort((a, b) => b.completedAt - a.completedAt).slice(0, 20);
+  if (!latest.length) return answer(interaction, t('No sets found.'));
 
   // they might not be tracked, the cards still need to know which side is theirs
-  const players = choice === 'all' ? state.players : { ...state.players, [choice.userId]: choice };
+  const players = everyone ? state.players : { ...state.players, [choice.userId]: choice };
   const cards = latest.map((set) => embeds.setResult(set, players, resultColors()));
   // sort is stable, so each player's sets stay newest first
-  if (choice === 'all') cards.sort((a, b) => (a.data.author?.name ?? '').localeCompare(b.data.author?.name ?? ''));
+  if (everyone) cards.sort((a, b) => (a.data.author?.name ?? '').localeCompare(b.data.author?.name ?? ''));
 
   // finished sets, so no head to head buttons. /run has them for who's next
   await sendEmbeds(interaction, cards);
@@ -308,46 +81,40 @@ async function recent(interaction) {
 
 // private /h2h buttons for the first few different opponents in these sets, named for who it's against. discord fits 5 in a row
 function h2hButtons(player, sets) {
-  const seen = new Set();
-  const buttons = [];
+  const buttons = new Map();
   for (const set of sets) {
-    const them = startgg.fromSide(set, player.playerId)?.them;
-    const opponent = them && String(them.playerIds[0]);
-    const button = opponent && !seen.has(opponent) && h2hButton(set, player, { action: 'private' });
-    if (!button) continue;
-    seen.add(opponent);
-    buttons.push(button);
-    if (buttons.length === 5) break;
+    const opponent = startgg.fromSide(set, player.playerId)?.them.playerIds[0];
+    if (!opponent || buttons.has(opponent)) continue;
+    const button = h2hButton(set, player, { action: 'private' });
+    if (button) buttons.set(opponent, button);
   }
-  return buttonRow(...buttons);
+  return buttonRow(...[...buttons.values()].slice(0, 5));
+}
+
+// the tournaments they're at right now, latest start first. the saved ones too, in case start.gg's upcoming list
+// drops one that's running late
+async function currentTournaments(player) {
+  const [[, upcoming]] = await startgg.getUpcomingTournaments([player.userId]);
+  const saved = Object.values(state.tournaments);
+  const finished = new Set(saved.filter((tournament) => tournament.resultsPosted).map((tournament) => String(tournament.id)));
+  const theirs = saved.filter((tournament) => tournament.userIds?.includes(player.userId));
+  const byId = new Map([...theirs, ...upcoming].map((tournament) => [String(tournament.id), tournament]));
+  return [...byId.values()]
+    .filter((tournament) => !finished.has(String(tournament.id)) && isLive(tournament))
+    .sort((a, b) => b.startAt - a.startAt);
 }
 
 // only whoever ran it sees /run, and its head to head buttons answer just whoever presses them
 async function run(interaction) {
-  const player = await statPlayer(interaction, 'player', { ephemeral: true });
+  const player = await statPlayer(interaction, { ephemeral: true });
   if (!player) return null;
 
   if (!interaction.deferred) await interaction.deferReply({ flags: MessageFlags.Ephemeral });
   const now = secondsNow();
-  // the saved ones too, in case start.gg's upcoming list drops one that's running late
-  const [[, upcoming]] = await startgg.getUpcomingTournaments([player.userId]);
-  const finished = new Set(Object.values(state.tournaments)
-    .filter((tournament) => tournament.resultsPosted)
-    .map((tournament) => String(tournament.id)));
-  const tournaments = new Map(Object.values(state.tournaments)
-    .filter((tournament) => !tournament.resultsPosted && tournament.userIds?.includes(player.userId))
-    .map((tournament) => [tournament.id, tournament]));
-  for (const tournament of upcoming) {
-    if (!finished.has(String(tournament.id))) tournaments.set(tournament.id, tournament);
-  }
-  const current = [...tournaments.values()]
-    .filter((tournament) => tournament.startAt <= now && now <= endTime(tournament) + RUNS_LATE_HOURS * 60 * 60)
-    .sort((a, b) => b.startAt - a.startAt);
-
   const cards = [];
   const nextSets = [];
-  for (const found of current) {
-    const tournament = await startgg.getTournament(found.id, [player.userId]);
+  for (const { id } of await currentTournaments(player)) {
+    const tournament = await startgg.getTournament(id, [player.userId]);
     // no entries means they only admin it
     if (!tournament?.entries.length) continue;
     // every bracket they're in, asked for at once. ones that haven't started yet still get a line
@@ -357,9 +124,9 @@ async function run(interaction) {
     cards.push(...embeds.run(player, tournament, runs, now));
     nextSets.push(...embeds.nextOpponents(player, runs).map(({ set }) => set));
   }
-  if (!cards.length) return interaction.editReply({ content: t`${escapeMarkdown(player.tag)} has no current tournament run on start.gg.`, allowedMentions: { parse: [] } });
+  if (!cards.length) return answer(interaction, t`${escapeMarkdown(player.tag)} has no current tournament run on start.gg.`);
   // the record against whoever's next is one tap away
   return sendEmbeds(interaction, cards, h2hButtons(player, nextSets));
 }
 
-export { trackAdd, trackRemove, trackCleanup, profile, upcoming, recent, run };
+export { profile, recent, run };

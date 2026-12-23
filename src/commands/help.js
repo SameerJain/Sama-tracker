@@ -1,7 +1,7 @@
 import { baseEmbed, colors, withSections } from '../embeds/shared.js';
-import { SWITCHES, commandsOn, messageEnabled, messageSettings } from '../message-settings.js';
+import { SWITCHES, commandsOn, messageSettings, switchedOn } from '../message-settings.js';
+import { t } from '../i18n/index.js';
 import { availableCommands, commandList } from './definitions.js';
-import { t } from './shared.js';
 
 // the picker only has these games' catchphrases, which don't say what you get
 const funLines = () => ({
@@ -39,9 +39,9 @@ function optionLines() {
 }
 
 function postLines() {
-  const on = Object.entries(SWITCHES).filter(([type]) => messageEnabled(type));
+  const on = Object.entries(SWITCHES).filter(([type]) => switchedOn(type));
   const lines = on.map(([, { label, about }]) => `**${t(label)}** ${t(about)}`);
-  if (messageEnabled('backOnline')) lines.push(t('**Back online** How long the bot was down, after 10 minutes or more'));
+  if (switchedOn('backOnline')) lines.push(t('**Back online** How long the bot was down, after 10 minutes or more'));
   return lines.length ? [`### ${t('Automatic posts')}`, ...lines] : [];
 }
 

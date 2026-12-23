@@ -1,26 +1,48 @@
-import { PermissionFlagsBits, escapeMarkdown } from 'discord.js';
+import { PermissionFlagsBits, RESTJSONErrorCodes, escapeMarkdown } from 'discord.js';
 import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
 import { serverMembers } from '../accounts.js';
 import { REG_ROLE } from '../message-settings.js';
-import { MATCHMAKING } from './definitions.js';
-import { replyEphemeral, sendEmbeds, t } from './shared.js';
+import { t } from '../i18n/index.js';
+import { MATCHMAKING } from './options.js';
+import { NO_PINGS, answer, replyEphemeral, sendEmbeds } from './replies.js';
 
 // the role's name when the bot makes it. one made by hand with this name counts too
 const TO_ROLE = 'TO';
-// discord's code for missing permissions, which includes a role sitting above the bot's
-const MISSING_PERMISSIONS = 50013;
 // /t-o role list goes by the TOs the bot has seen, since listing everyone with a role needs a privileged intent
 const KNOWN_KEPT = 100;
 
 // what the role lets someone do, for the replies that hand it out
 const TO_POWERS = 'TOs can control automatic messages, track, untrack, change posts and set pings for anyone, take anyone off the Slippi watchlist, and use `/t-o tournament` and `/t-o cleanup`.';
 
+// for the settings that don't go by the TO role, like picking which role that is
+const managesServer = (interaction) => Boolean(interaction.memberPermissions?.has(PermissionFlagsBits.ManageGuild));
+
+// a role people give themselves can't be the TO role, or anyone could make themselves a TO
+function selfService(role) {
+  return role.id === state.regRole || Object.values(state.matchmaking).includes(role.id)
+    || role.name === REG_ROLE || Object.values(MATCHMAKING).some((game) => game.role === role.name);
+}
+
+const isTORole = (role) => role.id === state.toRole.id || role.name === TO_ROLE;
+
+// the server's own staff role is only ever read. the bot hands out just the one it made, and only while that still
+// grants nothing in discord, in the server or in any one channel
+function canManage(role) {
+  return role.id === state.toRole.createdId && !role.permissions?.bitfield && !role.managed
+    && !role.guild?.channels?.cache.some((channel) => channel.permissionOverwrites?.cache.get(role.id)?.allow.bitfield);
+}
+
+function externalRole(interaction) {
+  return replyEphemeral(interaction, t('Manage this role in Discord server settings. I only add and remove people on a TO role I made, while it has no Discord permissions.'));
+}
+
 // the saved id first, so renaming it in server settings keeps it, then the name. whichever turns up gets saved
 function findRole(guild) {
   const roles = guild?.roles?.cache;
   if (!roles) return null;
   const role = roles.get(state.toRole.id) ?? roles.find((each) => each.name === TO_ROLE);
+  if (role && (role.id === guild.id || role.managed || selfService(role))) return null;
   if (role && state.toRole.id !== role.id) {
     state.toRole.id = role.id;
     save();
@@ -31,6 +53,7 @@ function findRole(guild) {
 // it grants nothing in discord, the bot checks for it. no color, which would recolor everyone who has it
 async function makeRole(guild) {
   const role = await guild.roles.create({ name: TO_ROLE, permissions: [], reason: 'Sama-tracker TOs' });
+  state.toRole.createdId = role.id;
   state.toRole.id = role.id;
   save();
   return role;
@@ -60,7 +83,7 @@ function isTO(interaction) {
   // the master web view runs commands as the bot's owner, whoever's TO in the server
   if (interaction.master) return true;
   const role = findRole(interaction.guild);
-  if (!role) return Boolean(interaction.memberPermissions?.has(PermissionFlagsBits.ManageGuild));
+  if (!role) return managesServer(interaction);
   const yes = hasRole(interaction.member, role);
   if (yes) remember(interaction.user.id);
   return yes;
@@ -87,6 +110,17 @@ async function pickedMember(interaction) {
   return { user, member, name: escapeMarkdown(member.displayName ?? user.displayName) };
 }
 
+// false when the bot isn't allowed to, which includes a role sitting above its own
+async function changeRole(change) {
+  try {
+    await change();
+    return true;
+  } catch (err) {
+    if (err.code !== RESTJSONErrorCodes.MissingPermissions) throw err;
+    return false;
+  }
+}
+
 // /t-o role add: TOs hand each other the role. it gets made the first time, which can take discord past the 3 seconds
 async function toAdd(interaction) {
   if (!isTO(interaction)) return notTO(interaction, t('add TOs'));
@@ -99,28 +133,26 @@ async function toAdd(interaction) {
     return replyEphemeral(interaction, t`${name} is already a TO.`);
   }
 
+  if (role && !canManage(role)) return externalRole(interaction);
   await interaction.deferReply();
-  try {
-    await member.roles.add(role ?? await makeRole(interaction.guild), 'added with /t-o role add');
-  } catch (err) {
-    if (err.code !== MISSING_PERMISSIONS) throw err;
-    return interaction.editReply({ content: t`I couldn't give ${name} the TO role. That needs Manage Roles, with my role above TO.`, allowedMentions: { parse: [] } });
-  }
+  const given = await changeRole(async () => member.roles.add(role ?? await makeRole(interaction.guild), 'added with /t-o role add'));
+  if (!given) return answer(interaction, t`I couldn't give ${name} the TO role. That needs Manage Roles, with my role above TO.`);
   remember(user.id);
-  return interaction.editReply({ content: t`${name} is a TO now. ${t(TO_POWERS)}`, allowedMentions: { parse: [] } });
+  return answer(interaction, t`${name} is a TO now. ${t(TO_POWERS)}`);
 }
 
 // /t-o role set: a server manager can point the bot at a role that already exists
 async function toSet(interaction) {
-  if (!interaction.memberPermissions?.has(PermissionFlagsBits.ManageGuild)) {
-    return replyEphemeral(interaction, t('You need Manage Server permission to set the TO role.'));
-  }
+  if (!managesServer(interaction)) return replyEphemeral(interaction, t('You need Manage Server permission to set the TO role.'));
   const role = interaction.options.getRole('role', true);
+  if (role.id === interaction.guild?.id || role.managed || selfService(role)) {
+    return replyEphemeral(interaction, t('Pick a staff role that members can\'t give themselves.'));
+  }
   state.toRole.id = role.id;
   state.toRole.members = [];
   if (hasRole(interaction.member, role)) state.toRole.members.push(interaction.user.id);
   save();
-  return interaction.reply({ content: t`${escapeMarkdown(role.name)} is the TO role now.`, allowedMentions: { parse: [] } });
+  return interaction.reply({ content: t`${escapeMarkdown(role.name)} is the TO role now.`, ...NO_PINGS });
 }
 
 // /t-o role remove: any TO can take it off another, or off themselves
@@ -135,20 +167,17 @@ async function toRemove(interaction) {
     return replyEphemeral(interaction, t`${name} isn't a TO.`);
   }
 
+  if (!canManage(role)) return externalRole(interaction);
   await interaction.deferReply();
   const known = await serverMembers(interaction.guild, state.toRole.members);
   const others = [...known].some(([id, knownMember]) => id !== user.id && hasRole(knownMember, role));
   if (!others) {
-    return interaction.editReply({ content: t`${name} is the last known TO. Add another TO first, or have someone with Manage Server set the TO role.`, allowedMentions: { parse: [] } });
+    return answer(interaction, t`${name} is the last known TO. Add another TO first, or have someone with Manage Server set the TO role.`);
   }
-  try {
-    await member.roles.remove(role, 'removed with /t-o role remove');
-  } catch (err) {
-    if (err.code !== MISSING_PERMISSIONS) throw err;
-    return interaction.editReply({ content: t`I couldn't take the TO role off ${name}. That needs Manage Roles, with my role above TO.`, allowedMentions: { parse: [] } });
-  }
+  const taken = await changeRole(() => member.roles.remove(role, 'removed with /t-o role remove'));
+  if (!taken) return answer(interaction, t`I couldn't take the TO role off ${name}. That needs Manage Roles, with my role above TO.`);
   forget(user.id);
-  return interaction.editReply({ content: t`${name} isn't a TO anymore.`, allowedMentions: { parse: [] } });
+  return answer(interaction, t`${name} isn't a TO anymore.`);
 }
 
 // /t-o role list: anyone can see who the TOs are. each one the bot has seen gets checked against the server, so
@@ -165,63 +194,7 @@ async function toList(interaction) {
     state.toRole.members = kept;
     save();
   }
-  return sendEmbeds(interaction, [embeds.toList(tos, role.name)]);
+  return sendEmbeds(interaction, [embeds.toList(tos, role.name, canManage(role))]);
 }
 
-// /t-o role set-matchmaking game: role:: point Ultimate or Melee pings at a role that already exists,
-// like a wifi role. needs Manage Server, since it changes who gets pinged
-async function toSetMatchmaking(interaction) {
-  if (!interaction.memberPermissions?.has(PermissionFlagsBits.ManageGuild)) {
-    return replyEphemeral(interaction, t('You need Manage Server permission to set the matchmaking roles.'));
-  }
-  const game = interaction.options.getString('game', true);
-  if (!MATCHMAKING[game]) return replyEphemeral(interaction, t('Pick Ultimate or Melee for game:.'));
-  const role = interaction.options.getRole('role', true);
-  const invalid = pingRoleProblem(interaction, role);
-  if (invalid) return replyEphemeral(interaction, invalid);
-  state.matchmaking[game] = role.id;
-  // old timers must not remove a different role chosen after they were started.
-  for (const key of Object.keys(state.matchmakingExpiry)) if (key.endsWith(`:${game}`)) delete state.matchmakingExpiry[key];
-  save();
-  return interaction.reply({ content: t`Using ${escapeMarkdown(role.name)} for ${MATCHMAKING[game].label} matchmaking pings now.`, allowedMentions: { parse: [] } });
-}
-
-// /t-o role set-reminders role:: point reg reminder pings at a role that already exists. needs Manage Server
-async function toSetReminders(interaction) {
-  if (!interaction.memberPermissions?.has(PermissionFlagsBits.ManageGuild)) {
-    return replyEphemeral(interaction, t('You need Manage Server permission to set the reg reminders role.'));
-  }
-  const role = interaction.options.getRole('role', true);
-  const invalid = pingRoleProblem(interaction, role);
-  if (invalid) return replyEphemeral(interaction, invalid);
-  state.regRole = role.id;
-  save();
-  return interaction.reply({ content: t`Using ${escapeMarkdown(role.name)} for reg reminder pings now.`, allowedMentions: { parse: [] } });
-}
-
-// these roles are self-assignable, so selecting a staff role would grant its powers to everyone.
-function pingRoleProblem(interaction, role) {
-  if (role.managed || role.id === interaction.guild?.id || role.editable === false
-    || role.id === state.toRole.id || role.name === TO_ROLE
-    || role.permissions?.has([PermissionFlagsBits.Administrator], false)
-    || [PermissionFlagsBits.ManageGuild, PermissionFlagsBits.ManageRoles, PermissionFlagsBits.ManageChannels,
-      PermissionFlagsBits.KickMembers, PermissionFlagsBits.BanMembers, PermissionFlagsBits.ManageWebhooks,
-      PermissionFlagsBits.ModerateMembers, PermissionFlagsBits.ManageMessages, PermissionFlagsBits.ManageEvents,
-      PermissionFlagsBits.ManageThreads, PermissionFlagsBits.ManageNicknames, PermissionFlagsBits.MuteMembers,
-      PermissionFlagsBits.DeafenMembers, PermissionFlagsBits.MoveMembers, PermissionFlagsBits.ViewAuditLog,
-      PermissionFlagsBits.MentionEveryone, PermissionFlagsBits.PinMessages].some((bit) => role.permissions?.has(bit))) {
-    return t('Pick a non-staff role below my role, not a managed role or @everyone. People can give themselves this role.');
-  }
-  if (!role.mentionable) return t('Make this role mentionable in Discord first, then select it again.');
-  return null;
-}
-
-function findRegRole(guild) {
-  const roles = guild?.roles?.cache;
-  if (!roles) return null;
-  const named = (each) => each.name === REG_ROLE;
-  const role = (state.regRole && roles.get?.(state.regRole)) ?? roles.find?.(named) ?? [...(roles.values?.() ?? [])].find(named);
-  return role ?? null;
-}
-
-export { isTO, notTO, toAdd, toSet, toRemove, toList, toSetMatchmaking, toSetReminders, findRegRole, TO_ROLE };
+export { changeRole, isTO, isTORole, managesServer, notTO, toAdd, toSet, toRemove, toList };

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>SamaTracker control panel</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f6f8" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1115" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="https://static.clubs.nfl.com/image/upload/c_fill,g_face,w_64,h_64/f_png/bills/rupi1nytycprinqanj2l.png"
+    />
+    <link rel="stylesheet" href="/master/style.css" />
+    <script type="module" src="/master/main.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#view">Skip to content</a>
+
+    <header>
+      <div class="bar">
+        <button id="menu" class="menu" aria-expanded="false" aria-controls="nav" hidden>Commands</button>
+        <div class="brand">Sama-tracker <span>control panel</span></div>
+        <label id="server" class="server" hidden>
+          <span>Server</span>
+          <select id="guild" aria-label="Server"></select>
+        </label>
+        <div id="signin" class="signin">
+          <input id="pw" type="password" autocomplete="current-password" placeholder="Master password…" aria-label="Master password" />
+          <button id="load" class="primary">Open</button>
+        </div>
+        <button id="lock" hidden>Log out</button>
+      </div>
+    </header>
+    <p id="msg" role="status" aria-live="polite"></p>
+
+    <div id="intro" class="intro">
+      <!-- bot-avatar -->
+      <h1>Manage SamaTracker</h1>
+      <p>Enter the master password to change the bot's settings and run its commands.</p>
+    </div>
+
+    <div id="layout" hidden>
+      <nav id="nav" aria-label="Commands"></nav>
+      <main id="view">
+        <div id="out"></div>
+      </main>
+    </div>
+
+    <div id="savebar" hidden>
+      <span id="savecount" role="status"></span>
+      <button id="saveall" class="primary">Retry save</button>
+    </div>
+    <datalist id="people"></datalist>
+  </body>
+</html>

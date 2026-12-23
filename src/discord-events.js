@@ -1,12 +1,11 @@
 import { GuildScheduledEventEntityType, GuildScheduledEventPrivacyLevel, GuildScheduledEventStatus, PermissionFlagsBits } from 'discord.js';
-import { getRegistrationById, startggUrl } from './startgg.js';
-import { locale, t } from './i18n.js';
+import { getRegistrationById, startggUrl } from './startgg/index.js';
+import { locale, t } from './i18n/index.js';
 import { state, save } from './store.js';
 import { BIG_EVENT_ATTENDEES, BIG_EVENT_BRACKETS, BIG_EVENT_HOURS, messageSettings } from './message-settings.js';
 import { venueText } from './embeds/shared.js';
+import { DAY, HOUR, secondsNow } from './time.js';
 
-const HOUR = 60 * 60;
-const DAY = 24 * HOUR;
 // a saved event is forgotten this long after its tournament started. discord events have to start in the
 // future, so by then nothing would make it again anyway
 const EVENT_KEPT_DAYS = 7;
@@ -25,8 +24,6 @@ function defaultLengthHours(found) {
 }
 
 const NO_PERMISSION = 'I need Manage Events permission to make Discord events.';
-
-const secondsNow = () => Math.floor(Date.now() / 1000);
 
 // discord external events need a location, 100 characters at most. the venue and its street address when
 // the TO put them on start.gg, the address alone when both don't fit

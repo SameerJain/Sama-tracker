@@ -1,10 +1,11 @@
 import { state, save } from '../store.js';
 import { STAT_REPLY_MODES, messageSettings } from '../message-settings.js';
-import { COMMAND_GROUPS } from './definitions.js';
-import { t } from '../i18n.js';
-import { replyEphemeral } from './shared.js';
+import { t } from '../i18n/index.js';
+import { COMMAND_GROUPS } from './groups.js';
+import { syncPicker } from './picker.js';
+import { replyEphemeral } from './replies.js';
+import { onOff } from './shared.js';
 import { isTO, notTO } from './to.js';
-import { syncPicker } from './settings.js';
 
 // each command group with whether it's on here and the commands in it, for /t-o feature-select
 function commandGroupLines() {
@@ -12,7 +13,7 @@ function commandGroupLines() {
   const lines = Object.entries(COMMAND_GROUPS).map(([key, { label, commands }]) => {
     // the Apps menu ones have capitals in their names and no slash
     const names = commands.map((name) => (/[A-Z]/.test(name) ? t(name) : `\`/${name}\``)).join(' ');
-    return t`**${t(label)}:** ${commandsOff.includes(key) ? t('off') : t('on')} · ${names}`;
+    return t`**${t(label)}:** ${onOff(!commandsOff.includes(key))} · ${names}`;
   });
   lines.push('', t`**Who sees stat answers:** ${t(STAT_REPLY_MODES[statReplies])}`);
   return lines;

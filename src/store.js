@@ -38,6 +38,8 @@ export const isMultiGuild = () => process.env.MULTI_GUILD === 'true';
 //   { channelId, messageId } posts to edit once they're final. an empty top8 list with top8Posted unset means nothing
 //   was reported yet, and the final goes out as a new message once every event is finished.
 //   top8Posted means its top 8 went out or was switched off, and top8Failed that it's being retried hourly for 3 days.
+//   archivedAt, on an untracked one, is when /master parked it: out of pickers and lists, still saved until the
+//   month-past-end forget below takes it for good. messages.webOnly keeps TO controls off Discord's picker.
 //
 // socials are { name, url } in the order they were added. messages holds the /t-o auto-posts and /t-o standings switches, recap schedule and language,
 // weeklyRecap, weeklyResults and savedWeekly keep separate progress so a restart sends only the rest. weeklyUpcoming
@@ -78,6 +80,10 @@ export const isMultiGuild = () => process.env.MULTI_GUILD === 'true';
 // posts the kinds from LIST_POSTS that only cover them. someone untracked stays in userIds but doesn't count.
 // channels holds optional per-area channel ids from /t-o channels: { tournaments, updates, posts, stats }. unset areas
 // use the main posts channel.
+// left is { at, name } once the bot isn't in the server anymore, for /master's delete after so many days.
+// usage is what got run here per day, keyed by date, for /master's Usage section: { commands, within, people }, see usage.js.
+// feedback is what /feedback sent, the last 200: { id, at, by, name, type, message, status }.
+// activity is who changed this server's setup, the last 200, for /master: { id, at, by, name, what, changes, undone }, see activity.js.
 // askHistory is the last 50 /ask-me and mention replies: { at, by, name, kind, question, answer }.
 //
 // and once per bot, in GLOBAL_KEYS below:
@@ -86,11 +92,17 @@ export const isMultiGuild = () => process.env.MULTI_GUILD === 'true';
 // message the first line of RAILWAY_GIT_COMMIT_MESSAGE when there was one, for the bot update post. no commit id.
 // funQueue are the prefetched fun and team posts still waiting, keyed by command name, so a restart serves them
 // instead of throwing away paid-for Claude posts. each is saved without its image bytes, which get downloaded again.
+// funModel is the Claude model new fun posts are made with, one per bot like the queues, picked on /master. null is
+// the default in fun/generated.js.
 // billsMeta and sabresMeta each hold { lastImage, kinds }, so the team no-repeat and even photo/gif rotation survive a restart too.
-// newGroupsSet and setupGroupSet mean newGroupsOff and setupOff below already ran on this file, so they never run twice.
+// newGroupsSet, setupGroupSet and feedbackGroupSet mean offWithTheRest below already ran on this file for those groups, so it
+// never runs twice.
 // emergency is the /master kill switch: { killed, awaiting, at }. killed stops every loop and command
 // (the page itself still answers, so it can be rolled back, deployed latest, or restarted from there).
 // awaiting is 'rollback' after a rollback until deploy latest clears it, so that button survives a restart.
+// retention is { days }, how long a server's data stays after the bot leaves it. 0 is for good.
+// ops is the bot's own side of that, { since, days }, each day being { up, limited, ai }: minutes online, start.gg rate
+// limits and what claude's answers cost.
 // dmsSent are the 1-hour DMs that went out, as `discordId:tournamentId:reg|start:time` (1000 kept), so someone in two
 // servers that both track a tournament gets each DM once.
 const emptyGuild = {
@@ -110,17 +122,23 @@ const emptyGuild = {
   savedList: { name: null, userIds: [], posts: [] },
   channels: {},
   askHistory: [],
+  feedback: [],
+  activity: [],
+  left: null,
+  usage: {},
 };
 
 // the root also keeps a copy of every guild key so old state files and tests keep working, and live servers
 // read their guild's copy through the state proxy below. deploy is one per bot. the fun queues and the sports
 // rotation are one per bot too: posts get made ahead at startup, outside any server, so a per-server copy
 // would save them where no command reads them. dmsSent is one per bot since a DM goes to the person, not a server
-const GLOBAL_KEYS = new Set(['deploy', 'guilds', 'funQueue', 'billsMeta', 'sabresMeta', 'dmsSent', 'newGroupsSet', 'setupGroupSet', 'emergency']);
+const GLOBAL_KEYS = new Set(['deploy', 'guilds', 'funQueue', 'funModel', 'billsMeta', 'sabresMeta', 'dmsSent', 'newGroupsSet', 'setupGroupSet', 'feedbackGroupSet', 'emergency', 'retention', 'ops']);
 const empty = {
   ...structuredClone(emptyGuild),
-  deploy: null, guilds: {}, funQueue: {}, billsMeta: {}, sabresMeta: {}, dmsSent: [], newGroupsSet: true, setupGroupSet: true,
+  deploy: null, guilds: {}, funQueue: {}, funModel: null, billsMeta: {}, sabresMeta: {}, dmsSent: [], newGroupsSet: true, setupGroupSet: true, feedbackGroupSet: true,
   emergency: { killed: false, awaiting: null, at: null },
+  retention: { days: 0 },
+  ops: {},
 };
 
 function isPlainObject(value) {
@@ -128,7 +146,7 @@ function isPlainObject(value) {
 }
 
 function sameShape(value, fallback, key) {
-  if (key === 'channelId' || key === 'regRole') return value === null || typeof value === 'string';
+  if (key === 'channelId' || key === 'regRole' || key === 'funModel') return value === null || typeof value === 'string';
   if (Array.isArray(fallback)) return Array.isArray(value);
   if (isPlainObject(fallback)) return isPlainObject(value);
   // what's left are null defaults like weeklyRecap and deploy, which are null or an object
@@ -167,16 +185,14 @@ function renameSwitches(messages) {
 // tracking, pings and the rest had no switch until 2026-12-14. a server that had turned off every group there was wanted
 // only setup left, so the new ones start off there too, once, and stay how a TO sets them after that
 const FIRST_GROUPS = ['fun', 'bills', 'samai', 'ask', 'data', 'socials', 'matchmaking', 'slippi', 'stats', 'tournaments'];
-const NEW_GROUPS = ['sabres', 'tracking', 'saved_list', 'tournament_tracking', 'pings', 'status'];
-function newGroupsOff(messages) {
+const NEW_GROUPS = ['sabres', 'tracking', 'saved_list', 'tournament_tracking', 'pings', 'status', 'pfp'];
+// pfp only got its own switch later, so a server saved before that can't have it off and mustn't block the
+// setup and feedback migrations below. the same goes for the /t-o setup commands, which got theirs on 2026-12-17,
+// and /feedback, new on 2026-12-21
+const NEW_BEFORE_PFP = NEW_GROUPS.filter((group) => group !== 'pfp');
+function offWithTheRest(messages, older, added) {
   const off = messages.commandsOff;
-  if (Array.isArray(off) && FIRST_GROUPS.every((group) => off.includes(group))) messages.commandsOff = [...new Set([...off, ...NEW_GROUPS])];
-}
-
-// the /t-o setup commands got theirs on 2026-12-17, and a server with everything else off didn't want those in the way either
-function setupOff(messages) {
-  const off = messages.commandsOff;
-  if (Array.isArray(off) && [...FIRST_GROUPS, ...NEW_GROUPS].every((group) => off.includes(group))) messages.commandsOff = [...new Set([...off, 'setup'])];
+  if (Array.isArray(off) && older.every((group) => off.includes(group))) messages.commandsOff = [...new Set([...off, ...added])];
 }
 
 export function cleanState(parsed) {
@@ -187,8 +203,9 @@ export function cleanState(parsed) {
     for (const key of GLOBAL_KEYS) delete out.guilds[id][key];
   }
   for (const server of [out, ...Object.values(out.guilds)]) {
-    if (!parsed?.newGroupsSet) newGroupsOff(server.messages);
-    if (!parsed?.setupGroupSet) setupOff(server.messages);
+    if (!parsed?.newGroupsSet) offWithTheRest(server.messages, FIRST_GROUPS, NEW_GROUPS);
+    if (!parsed?.setupGroupSet) offWithTheRest(server.messages, [...FIRST_GROUPS, ...NEW_BEFORE_PFP], ['setup']);
+    if (!parsed?.feedbackGroupSet) offWithTheRest(server.messages, [...FIRST_GROUPS, ...NEW_BEFORE_PFP, 'setup'], ['pfp', 'feedback']);
     for (const key of RETIRED_KEYS) delete server[key];
     delete server.messages.commandChannels;
     renameSwitches(server.messages);
@@ -223,6 +240,8 @@ function peekGuild(id) {
   return raw.guilds[id] ?? null;
 }
 
+export const serverKeys = () => Object.keys(emptyGuild);
+
 export function guildIds() {
   return Object.keys(raw.guilds);
 }
@@ -253,6 +272,14 @@ export function migrateLegacyToGuild(id, channelId = null) {
   }
   if (!guild.channelId && channelId) guild.channelId = channelId;
   return guild;
+}
+
+// drops everything saved for one server. a copy left on the root from a single-server build goes too, or
+// migrateLegacyToGuild would bring it back on the next start, and the next write replaces the backup, which still has it
+export function forgetServer(id) {
+  delete raw.guilds[id];
+  if (!isMultiGuild() || id === process.env.GUILD_ID) Object.assign(raw, structuredClone(emptyGuild));
+  backedUpAt = 0;
 }
 
 function load() {
@@ -349,7 +376,18 @@ const SAVE_EVERY_MS = 1000;
 let lastWrite = 0;
 let waiting = null;
 
+// activity.js compares what's about to be saved with the last time. that failing is never why something doesn't save
+let beforeSave = () => {};
+export function onSave(fn) {
+  beforeSave = fn;
+}
+
 export function save() {
+  try {
+    beforeSave();
+  } catch (err) {
+    console.error('couldn\'t log a settings change:', err.message);
+  }
   const since = Date.now() - lastWrite;
   // a clock that went backwards writes now instead of waiting it out
   if (since >= SAVE_EVERY_MS || since < 0) return flushSave();

@@ -2,9 +2,15 @@ import { MessageType, PermissionFlagsBits, RESTJSONErrorCodes, ThreadAutoArchive
 import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
 import { messageSettings } from '../message-settings.js';
-import {
-  currentChannel, health, secondsNow, endTime, trackedFor, THREAD_KEPT_DAYS, THREAD_PERMISSIONS, DAY, RUNS_LATE_HOURS, HOUR,
-} from './shared.js';
+import { DAY, secondsNow } from '../time.js';
+import { sendCard } from './posts.js';
+import { runsUntil, tournamentOf } from './saved-tournament.js';
+import { THREAD_PERMISSIONS, currentChannel, health } from './shared.js';
+
+// longer than any tournament runs, then the thread is forgotten
+const THREAD_KEPT_DAYS = 14;
+const isOld = (thread, now = secondsNow()) => thread.at <= now - THREAD_KEPT_DAYS * DAY;
+const hasPin = (thread) => thread.pinned && thread.messageId;
 
 // the thread permissions the bot is missing in the channel, or null when it can't have threads at all,
 // like a voice channel's chat
@@ -14,23 +20,30 @@ export function missingThreadPermissions(postChannel = currentChannel()) {
   return Object.keys(THREAD_PERMISSIONS).filter((name) => !has?.has(PermissionFlagsBits[name])).map((name) => THREAD_PERMISSIONS[name]);
 }
 
+// off, tournament or event: where a set's posts go
+function threadMode(set) {
+  const { threads } = messageSettings();
+  const tournament = tournamentOf(set);
+  // parked on /master, so a player's own post there lands in the channel, not a new thread
+  if (tournament?.archivedAt && !tournament.tracked) return 'off';
+  // a tracked tournament posts every set, so it gets its own thread even with threads off
+  return threads === 'off' && tournament?.tracked ? 'tournament' : threads;
+}
+
 // stands in for the channel when posting a set. with /t-o auto-posts threads on it sends to the tournament's
-// or the event's thread, and to the channel when the thread can't be used, so a permission change never loses a post.
-// a tracked tournament posts every set, so it gets its own thread even with threads off
+// or the event's thread, and to the channel when the thread can't be used, so a permission change never loses a post
 export function tournamentPosts(set, postChannel) {
   const send = async (message) => {
     // embeds never ping, but a start.gg name in content would, so default mentions off
     message.allowedMentions ??= { parse: [] };
-    const setting = messageSettings().threads;
-    const mode = setting === 'off' && trackedFor(set) ? 'tournament' : setting;
+    const mode = threadMode(set);
     if (mode === 'off') return postChannel.send(message);
-    const { tournament } = set.event;
     try {
       const sent = await (await tournamentThread(set.event, mode === 'event', postChannel)).send(message);
       health.threadError = null;
       return sent;
     } catch (err) {
-      console.error(`posting in the thread for ${tournament.name} failed, posting in the channel:`, err.message);
+      console.error(`posting in the thread for ${set.event.tournament.name} failed, posting in the channel:`, err.message);
       health.threadError = err.message;
       return postChannel.send(message);
     }
@@ -43,7 +56,7 @@ async function pinThreadCard(card, tournament, postChannel) {
   try {
     await card.pin();
   } catch (err) {
-    console.error(`pinning the thread starter for ${tournament?.name ?? 'a tournament'} failed:`, err.message);
+    console.error(`pinning the thread starter for ${tournament.name} failed:`, err.message);
     return false;
   }
   await deletePinNotice(card, tournament, postChannel);
@@ -59,21 +72,23 @@ async function deletePinNotice(card, tournament, postChannel) {
       && message.reference?.messageId === card.id && message.author?.id === postChannel.client.user.id);
     await notice?.delete();
   } catch (err) {
-    console.error(`deleting the pin notice for ${tournament?.name ?? 'a tournament'} failed:`, err.message);
+    console.error(`deleting the pin notice for ${tournament.name} failed:`, err.message);
   }
 }
 
-// the starter lives in the channel, so unpinning goes through its saved channel and message ids.
-// true when there's nothing left to unpin, false to try again next check
-async function unpinThreadRef(postChannel, ref) {
+// the starter lives in the channel, so unpinning goes through its saved channel and message ids. true when there's
+// nothing left to unpin, false to try again next check. what is which one, for the logs
+async function unpin(postChannel, thread, what) {
   try {
-    const { messages } = await postChannel.client.channels.fetch(ref.channelId ?? postChannel.id);
-    await messages.unpin(ref.messageId);
-    return true;
+    const { messages } = await postChannel.client.channels.fetch(thread.channelId ?? postChannel.id);
+    await messages.unpin(thread.messageId);
   } catch (err) {
-    if ([RESTJSONErrorCodes.UnknownMessage, RESTJSONErrorCodes.UnknownChannel].includes(err.code)) return true;
-    throw err;
+    if (![RESTJSONErrorCodes.UnknownMessage, RESTJSONErrorCodes.UnknownChannel].includes(err.code)) {
+      console.error(`unpinning ${what} failed:`, err.message);
+      return false;
+    }
   }
+  return true;
 }
 
 // the first post for a tournament, or for an event when byEvent, puts a card with its name in the channel and
@@ -92,9 +107,7 @@ async function tournamentThread(event, byEvent, postChannel) {
     });
     if (thread) return thread;
     // its card stays in the channel, so a pinned one comes off before the replacement goes up
-    if (saved.pinned && saved.messageId) {
-      await unpinThreadRef(postChannel, saved).catch((err) => console.error(`unpinning the old thread starter for ${tournament.name} failed:`, err.message));
-    }
+    if (hasPin(saved)) await unpin(postChannel, saved, `the old thread starter for ${tournament.name}`);
   }
 
   // checked before the card goes out, or every set would leave another card with no thread on it
@@ -103,21 +116,17 @@ async function tournamentThread(event, byEvent, postChannel) {
   if (!missing) throw new Error('threads can\'t be started in this channel');
   if (missing.length) throw new Error(`missing ${missing.join(' and ')}`);
 
-  const card = await postChannel.send({
-    embeds: embeds.withImage([byEvent ? embeds.eventThread(event) : embeds.tournamentThread(tournament)]), allowedMentions: { parse: [] },
-  });
+  const card = await sendCard(postChannel, byEvent ? embeds.eventThread(event) : embeds.tournamentThread(tournament));
   const thread = await card.startThread({ name: threadName(event, byEvent), autoArchiveDuration: ThreadAutoArchiveDuration.OneDay });
-  const now = secondsNow();
   // forgetting an old thread takes its pin off too, so pins don't outlast the 14 days
   for (const [oldSlug, old] of Object.entries(state.threads)) {
-    if (old.at <= now - THREAD_KEPT_DAYS * DAY && old.pinned && old.messageId) {
-      await unpinThreadRef(postChannel, old).catch((err) => console.error('unpinning an old thread starter failed:', err.message));
-    }
+    if (!isOld(old)) continue;
+    if (hasPin(old)) await unpin(postChannel, old, 'an old thread starter');
+    delete state.threads[oldSlug];
   }
-  state.threads = Object.fromEntries(Object.entries(state.threads).filter(([, each]) => each.at > now - THREAD_KEPT_DAYS * DAY));
   state.threads[slug] = {
     id: thread.id,
-    at: now,
+    at: secondsNow(),
     channelId: card.channelId ?? postChannel.id,
     messageId: card.id,
     pinned: await pinThreadCard(card, tournament, postChannel),
@@ -133,54 +142,32 @@ async function tournamentThread(event, byEvent, postChannel) {
 export async function unpinFinishedThreads(postChannel = currentChannel()) {
   if (!postChannel?.client) return;
   const now = secondsNow();
-  let changed = false;
-  for (const [slug, entry] of Object.entries(state.threads)) {
-    if (!entry.pinned || !entry.messageId) continue;
-    if (entry.at <= now - THREAD_KEPT_DAYS * DAY) {
-      try {
-        await unpinThreadRef(postChannel, entry);
-      } catch (err) {
-        console.error('unpinning an old thread starter failed:', err.message);
-        continue;
-      }
-      delete state.threads[slug];
-      changed = true;
+  for (const [slug, thread] of Object.entries(state.threads)) {
+    if (!hasPin(thread)) continue;
+    if (isOld(thread, now)) {
+      if (await unpin(postChannel, thread, 'an old thread starter')) delete state.threads[slug];
       continue;
     }
-    const tournament = Object.values(state.tournaments).find((each) => each.slug === slug || slug.startsWith(`${each.slug}/event/`));
+    const tournament = Object.values(state.tournaments).find((each) => isThreadOf(each, slug));
     // not tracked yet, or already pruned. deletions unpin on the way out, so this waits
-    if (!tournament) continue;
-    if (!tournament.resultsPosted && now <= endTime(tournament) + RUNS_LATE_HOURS * HOUR) continue;
-    try {
-      await unpinThreadRef(postChannel, entry);
-    } catch (err) {
-      console.error(`unpinning the thread starter for ${tournament.name} failed:`, err.message);
-      continue;
-    }
-    entry.pinned = false;
-    changed = true;
+    if (!tournament || (!tournament.resultsPosted && now <= runsUntil(tournament))) continue;
+    if (await unpin(postChannel, thread, `the thread starter for ${tournament.name}`)) thread.pinned = false;
   }
-  if (changed) save();
+  save();
 }
 
 // a tournament going away takes its pins off first, so deleted and unpublished ones don't stay pinned.
 // that covers its event threads too, since unpinFinishedThreads skips tournaments that are gone
 export async function unpinTournamentThread(postChannel, tournament) {
-  const channel = postChannel ?? currentChannel();
-  if (!channel?.client) return;
-  const prefix = `${tournament.slug}/event/`;
-  for (const [slug, entry] of Object.entries(state.threads)) {
-    if (slug !== tournament.slug && !slug.startsWith(prefix)) continue;
-    if (!entry.pinned || !entry.messageId) continue;
-    try {
-      await unpinThreadRef(channel, entry);
-    } catch (err) {
-      console.error(`unpinning the thread starter for ${tournament.name} failed:`, err.message);
-      continue;
-    }
-    entry.pinned = false;
+  if (!postChannel?.client) return;
+  for (const [slug, thread] of Object.entries(state.threads)) {
+    if (!isThreadOf(tournament, slug) || !hasPin(thread)) continue;
+    if (await unpin(postChannel, thread, `the thread starter for ${tournament.name}`)) thread.pinned = false;
   }
 }
+
+// a tournament's thread goes by its slug, and an event's by its own, which starts with the tournament's
+const isThreadOf = (tournament, slug) => slug === tournament.slug || slug.startsWith(`${tournament.slug}/event/`);
 
 // discord caps thread names at 100. a long tournament name gets cut before the event's, which tells the threads apart
 function threadName(event, byEvent) {

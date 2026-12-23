@@ -4,30 +4,20 @@
     "short": "MNSB",
     "switchLabel": "MNSB · Buffalo city local",
     "url": "https://monday-night-smashball.vercel.app",
-    "researchDir": "research_notes/monday-night-smashball",
-    "outDir": "monday-night-smashball",
-    "build": "monday-night-smashball/build.mjs",
+    "researchDir": "series/data/monday-night-smashball",
+    "outDir": "series/sites/monday-night-smashball",
+    "build": "series/sites/monday-night-smashball/build.mjs",
     "schedule": {
       "everyDays": 2,
       "tz": "America/New_York"
     },
     "discover": {
-      "states": [
-        "NY"
-      ],
       "venues": [
         "Rossler"
       ],
       "nameRe": "monday.*smash|^smashball\\b"
     },
     "mainEventRe": "ultimate singles|^smash ultimate$",
-    "sideEventRes": [
-      "random",
-      "rival",
-      "amature",
-      "doubles|dubs",
-      "smash 4"
-    ],
     "standingsMinEntrants": 0,
     "skipGames": [
       "Street Fighter 6",
@@ -61,17 +51,14 @@
     "name": "University at Buffalo Smash",
     "short": "UB Smash",
     "url": "https://ub-smash.vercel.app",
-    "researchDir": "research_notes/ub-smash-royale",
-    "outDir": "ub-smash-royale",
-    "build": "ub-smash-royale/build.mjs",
+    "researchDir": "series/data/ub-smash-royale",
+    "outDir": "series/sites/ub-smash-royale",
+    "build": "series/sites/ub-smash-royale/build.mjs",
     "schedule": {
       "everyDays": 2,
       "tz": "America/New_York"
     },
     "discover": {
-      "states": [
-        "NY"
-      ],
       "venues": [
         "Student Union",
         "45 Lee Rd",
@@ -84,8 +71,6 @@
       ],
       "nameRe": "smash royale #\\d+",
       "scope": "university-at-buffalo",
-      "cityRe": "buffalo|amherst",
-      "nameHereRe": "university (?:at|of) buffalo|\\bubcon\\b",
       "knownOnlineNameRe": "^ub (?:smash|esports online smash)\\b|^midweek melee at ub\\b|^ub playing melee\\b",
       "names": [
         "UB",
@@ -96,10 +81,6 @@
     "offWeekNameRe": "ub smash|smash club|randittos|the arcadian",
     "meleeNameRe": "melee",
     "oneOffNameRe": "student gaming|\\bsga\\b|student tournament|ubcon|\\bblitz\\b|welcome week",
-    "sideEventRes": [
-      "redemption",
-      "melee"
-    ],
     "standingsMinEntrants": 8,
     "skipGames": [],
     "charEventsRes": [

@@ -1,8 +1,9 @@
 import { MessageFlags, escapeMarkdown } from 'discord.js';
 import { state, save } from '../store.js';
-import { t } from '../i18n.js';
-import { replyEphemeral } from './shared.js';
+import { linkSafe } from '../embeds/shared.js';
+import { t } from '../i18n/index.js';
 import { confirmable, undoRow } from './confirm.js';
+import { NO_PINGS, replyEphemeral } from './replies.js';
 import { isTO, notTO } from './to.js';
 
 // remove autocompletes with the link as the value, which discord caps at 100
@@ -19,8 +20,7 @@ function socialUrl(input) {
   }
   // "hello" parses as https://hello/, and twitch.tv@evil.example goes to evil.example
   if (!url.hostname.includes('.') || url.username || url.password) return null;
-  // a ) would end the [Twitch](link) early
-  return url.href.replaceAll('(', '%28').replaceAll(')', '%29');
+  return linkSafe(url.href);
 }
 
 // /t-o socials, TOs only. ephemeral so edits don't clutter the channel and a name can't ping anyone
@@ -57,8 +57,16 @@ function socialsRemove(interaction) {
     content: t`Removed ${social.url} from ${escapeMarkdown(social.name)}.`,
     components: undoRow(interaction, 'social', String(interaction.id), { social, at }),
     flags: MessageFlags.Ephemeral,
-    allowedMentions: { parse: [] },
+    ...NO_PINGS,
   });
+}
+
+// for the link box on remove
+function socialChoices(typed) {
+  return state.socials.map(({ name, url }) => ({ name: `${name} · ${url.replace(/^https?:\/\//, '')}`, value: url }))
+    .filter(({ name }) => name.toLowerCase().includes(typed.toLowerCase()))
+    .slice(0, 25)
+    .map(({ name, value }) => ({ name: name.slice(0, 100), value }));
 }
 
 // back where it was in the list, so /socials reads the same as before
@@ -74,4 +82,4 @@ confirmable('social', {
   tooLate: () => t('Too late to undo. `/t-o socials add` it again.'),
 });
 
-export { socialsAdd, socialsRemove };
+export { socialsAdd, socialsRemove, socialChoices };

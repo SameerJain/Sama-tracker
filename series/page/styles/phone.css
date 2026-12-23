@@ -1,0 +1,267 @@
+/* a phone. line charts swap to a compact svg and low-value columns drop. the matchup matrix is the one thing left to scroll sideways */
+@media (max-width: 640px) {
+  body {
+    padding: 10px;
+    overflow-x: clip;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  h1 {
+    font-size: 22px;
+    margin: 8px 0 4px;
+  }
+
+  .card h2 {
+    font-size: 18px;
+  }
+
+  .card h3 {
+    font-size: 16px;
+  }
+
+  #toolbar {
+    position: static;
+    display: flex;
+    gap: 6px;
+    margin: 0 0 4px;
+  }
+
+  /* a bar that stays at the top of the screen and scrolls sideways, since this page is long on a phone */
+  nav.side,
+  body.nav-hidden nav.side {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 2px;
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    margin: 8px -10px;
+    padding: 4px 10px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    scrollbar-width: none;
+  }
+
+  nav.side a {
+    white-space: nowrap;
+    flex: none;
+    margin: 0;
+    padding: 7px 8px;
+    font-size: 13px;
+  }
+
+  .navhead,
+  .navnow {
+    display: none;
+  }
+
+  .navtop {
+    display: block;
+    font-weight: 600;
+  }
+
+  #navtoggle {
+    display: none;
+  }
+
+  .card,
+  .viewswitch {
+    scroll-margin-top: 46px;
+  }
+
+  .viewswitch {
+    padding: 10px;
+  }
+
+  .viewseg small {
+    display: none;
+  }
+
+  .viewseg a,
+  .viewseg span {
+    padding: 7px 10px;
+  }
+
+  .viewrow {
+    gap: 3px 12px;
+  }
+
+  .viewtiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .tally {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px 12px;
+  }
+
+  /* a last tile on its own takes the whole row instead of leaving two empty spaces beside it */
+  .viewtiles > :last-child:nth-child(3n + 1) {
+    grid-column: 1/-1;
+  }
+
+  /* iOS zooms the whole page in when a box under 16px is tapped, and stays zoomed */
+  .playspeed select {
+    font-size: 16px;
+  }
+
+  .rowsbtn,
+  #toolbar button {
+    padding: 8px 12px;
+  }
+
+  #misc-brackets th,
+  #misc-brackets td {
+    padding: 3px 4px;
+  }
+
+  #winmodal-x {
+    padding: 8px 14px !important;
+  }
+
+  .viewtile {
+    padding: 5px 7px;
+  }
+
+  .viewtile span {
+    font-size: 10px;
+  }
+
+  .viewtile b {
+    font-size: 13px;
+  }
+
+  .pagehead h1 {
+    font-size: 23px;
+  }
+
+  .viewlabel {
+    width: 100%;
+  }
+
+  .sectionhead {
+    font-size: 19px;
+    margin: 20px 0 -2px;
+  }
+
+  .card {
+    padding: 10px;
+    margin: 12px 0;
+  }
+
+  table {
+    font-size: 12px;
+  }
+
+  th,
+  td {
+    padding: 3px 6px;
+  }
+
+  th {
+    white-space: normal;
+  }
+
+  .matrix table th {
+    white-space: nowrap;
+  }
+
+  .wrap2 td:nth-child(2) {
+    white-space: normal;
+    min-width: 100px;
+    overflow-wrap: anywhere;
+  }
+
+  .matrix table {
+    font-size: 10px;
+  }
+
+  .matrix th,
+  .matrix td {
+    padding: 2px 3px;
+  }
+
+  .tablefilter,
+  .picker {
+    font-size: 16px;
+  }
+
+  .bar {
+    grid-template-columns: minmax(0, min(var(--lw), 38%)) minmax(0, 1fr);
+  }
+
+  .chart-wide {
+    display: none;
+  }
+
+  .chart-narrow {
+    display: block;
+  }
+
+  /* scrollTable puts these on a table, one for each column whose header asks for it. lo hides the column */
+  .lo-1 tr > :nth-child(1),
+  .lo-2 tr > :nth-child(2),
+  .lo-3 tr > :nth-child(3),
+  .lo-4 tr > :nth-child(4),
+  .lo-5 tr > :nth-child(5),
+  .lo-6 tr > :nth-child(6),
+  .lo-7 tr > :nth-child(7),
+  .lo-8 tr > :nth-child(8),
+  .lo-9 tr > :nth-child(9),
+  .lo-10 tr > :nth-child(10),
+  .lo-11 tr > :nth-child(11),
+  .lo-12 tr > :nth-child(12),
+  .lo-13 tr > :nth-child(13),
+  .lo-14 tr > :nth-child(14),
+  .lo-15 tr > :nth-child(15),
+  .lo-16 tr > :nth-child(16) {
+    display: none;
+  }
+
+  /* tx is a name, which can break anywhere if it has to */
+  .tx-1 tr > :nth-child(1),
+  .tx-2 tr > :nth-child(2),
+  .tx-3 tr > :nth-child(3),
+  .tx-4 tr > :nth-child(4),
+  .tx-5 tr > :nth-child(5),
+  .tx-6 tr > :nth-child(6),
+  .tx-7 tr > :nth-child(7),
+  .tx-8 tr > :nth-child(8),
+  .tx-9 tr > :nth-child(9),
+  .tx-10 tr > :nth-child(10),
+  .tx-11 tr > :nth-child(11),
+  .tx-12 tr > :nth-child(12),
+  .tx-13 tr > :nth-child(13),
+  .tx-14 tr > :nth-child(14),
+  .tx-15 tr > :nth-child(15),
+  .tx-16 tr > :nth-child(16) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    min-width: 7em;
+  }
+
+  /* wr wraps at spaces only */
+  .wr-1 tr > :nth-child(1),
+  .wr-2 tr > :nth-child(2),
+  .wr-3 tr > :nth-child(3),
+  .wr-4 tr > :nth-child(4),
+  .wr-5 tr > :nth-child(5),
+  .wr-6 tr > :nth-child(6),
+  .wr-7 tr > :nth-child(7),
+  .wr-8 tr > :nth-child(8),
+  .wr-9 tr > :nth-child(9),
+  .wr-10 tr > :nth-child(10),
+  .wr-11 tr > :nth-child(11),
+  .wr-12 tr > :nth-child(12),
+  .wr-13 tr > :nth-child(13),
+  .wr-14 tr > :nth-child(14),
+  .wr-15 tr > :nth-child(15),
+  .wr-16 tr > :nth-child(16) {
+    white-space: normal;
+  }
+}

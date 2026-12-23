@@ -1,4 +1,4 @@
-// stands in for discord and every website when test/bot-entry.test.js runs the real src/index.js in its own
+// stands in for discord and every website when test/bot/bot-entry.test.js runs the real src/index.js in its own
 // process, loaded with node --import. FAKE_BOT in the env is the scenario, as json. nothing here can reach the
 // real discord: login never connects, and fetch only ever answers from this file
 import { mkdirSync } from 'node:fs';
@@ -126,7 +126,7 @@ async function afterBoot(client) {
   }
   for (const spec of scenario.messages ?? []) {
     const message = {
-      guildId: process.env.GUILD_ID, content: spec.content, author: { id: 'mentioner' },
+      guildId: process.env.GUILD_ID, channelId: process.env.CHANNEL_ID, content: spec.content, author: { id: 'mentioner' },
       mentions: { users: { has: () => true } }, channel: { sendTyping: async () => say('typing') },
       reply: async (payload) => {
         if (spec.fails) throw Error('missing reply permission');
@@ -169,7 +169,7 @@ Client.prototype.login = async function login() {
       return fakeGuild({ id, register: scenario.register });
     },
   };
-  this.application = { fetch: async () => {}, commands: commandManager(process.env.MULTI_GUILD === 'true' ? scenario.register : null) };
+  this.application = { fetch: async () => { this.application.owner = scenario.owner; }, commands: commandManager(process.env.MULTI_GUILD === 'true' ? scenario.register : null) };
   setImmediate(() => this.emit(Events.ClientReady, this));
   afterBoot(this).catch((err) => say('harness failed', err.message));
   return 'token';

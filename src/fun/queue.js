@@ -1,15 +1,10 @@
 import { state, save } from '../store.js';
 
-// posts made ahead of time so a command replies right away, kept full for busy servers. finished ones are saved
-// in state.funQueue under the command's name, without their file bytes, so a restart serves them instead of
-// throwing away paid-for posts. make() resolves to a new post, toSaved(post) is the part of it that gets saved,
-// and fromSaved(entry) gets the post back from that, or null for an entry that can't be used anymore
-export function postQueue(name, { make, toSaved, fromSaved, size = 3 }) {
-  const queue = [];
-  let nextId = 0;
+// the finished posts of one queue in state.funQueue. a failed save only costs the queue surviving a restart
+function savedPosts(name, size) {
+  const all = () => state.funQueue[name] ?? [];
 
-  // a failed save only costs the queue surviving a restart
-  function saveQueue(entries) {
+  function replace(entries) {
     try {
       state.funQueue[name] = entries;
       save();
@@ -18,17 +13,24 @@ export function postQueue(name, { make, toSaved, fromSaved, size = 3 }) {
     }
   }
 
-  function persist(id, post) {
-    const saved = state.funQueue[name] ?? [];
+  const has = (id) => all().some((each) => each.id === id);
+  return {
+    all,
+    replace,
     // a retry after a save failure shouldn't pile up the same post
-    if (!saved.some((each) => each.id === id)) saved.push({ id, ...toSaved(post) });
-    saveQueue(saved.slice(-size));
-  }
+    add: (entry) => replace((has(entry.id) ? all() : [...all(), entry]).slice(-size)),
+    remove: (id) => has(id) && replace(all().filter((each) => each.id !== id)),
+  };
+}
 
-  function unpersist(id) {
-    const saved = state.funQueue[name];
-    if (saved?.some((each) => each.id === id)) saveQueue(saved.filter((each) => each.id !== id));
-  }
+// posts made ahead of time so a command replies right away, kept full for busy servers. finished ones are saved
+// under the command's name, without their file bytes, so a restart serves them instead of throwing away paid-for
+// posts. make() resolves to a new post, toSaved(post) is the part of it that gets saved, and fromSaved(entry) gets
+// the post back from that, or null for an entry that can't be used anymore
+export function postQueue(name, { make, toSaved, fromSaved, size }) {
+  const queue = [];
+  const saved = savedPosts(name, size);
+  let nextId = 0;
 
   function add(id, post) {
     post.catch(() => {}); // handled in take
@@ -37,23 +39,22 @@ export function postQueue(name, { make, toSaved, fromSaved, size = 3 }) {
 
   // the posts the run before this one saved. corrupt entries are dropped
   function restore() {
-    const saved = state.funQueue[name] ?? [];
     const kept = [];
-    for (const entry of saved.slice(-size)) {
+    for (const entry of saved.all().slice(-size)) {
       const post = typeof entry?.id === 'number' ? fromSaved(entry) : null;
       if (!post) continue;
       kept.push(entry);
       nextId = Math.max(nextId, entry.id + 1);
       add(entry.id, post);
     }
-    if (kept.length !== saved.length) saveQueue(kept);
+    if (kept.length !== saved.all().length) saved.replace(kept);
   }
 
   // saved once it's done, unless it was taken or handed over while it was still being made
   function queueUp(post) {
     const id = nextId++;
     add(id, post.then((done) => {
-      if (queue.some((each) => each.id === id)) persist(id, done);
+      if (queue.some((each) => each.id === id)) saved.add({ id, ...toSaved(done) });
       return done;
     }));
   }
@@ -63,35 +64,31 @@ export function postQueue(name, { make, toSaved, fromSaved, size = 3 }) {
     while (queue.length < size) queueUp(make());
   }
 
-  // the posts waiting here, oldest first, for another queue to take over. this one forgets them
-  function handOver(count) {
-    const given = queue.splice(0, Math.max(0, count));
-    for (const { id } of given) unpersist(id);
+  // the posts waiting here, oldest first, for another queue to use. this one forgets them unless they're kept
+  function share(count, keep) {
+    const given = queue.slice(0, Math.max(0, count));
+    if (!keep) for (const { id } of queue.splice(0, given.length)) saved.remove(id);
     return given.map(({ post }) => post);
   }
 
-  // fills the empty spots with the other queue's waiting posts, each passed through change(post) on the way,
-  // like a language switch rewriting them
-  function takeOver(other, change) {
-    for (const post of other.handOver(size - queue.length)) queueUp(post.then(change));
+  // fills the empty spots with another queue's waiting posts, each passed through change(post) on the way, like a
+  // language switch rewriting them. keep leaves them there too, for a server still reading the old language
+  function fillFrom(other, change, keep) {
+    for (const post of other.share(size - queue.length, keep)) queueUp(post.then(change));
   }
 
-  // another server still needs the old language, so leave its posts there and rewrite copies for this one
-  function copyOver(other, change) {
-    for (const post of other.copy(size - queue.length)) queueUp(post.then(change));
-  }
-
-  function copy(count) {
-    return queue.slice(0, Math.max(0, count)).map(({ post }) => post);
+  // every waiting post goes, saved ones too. ones still being made don't save either, since they're not in the queue
+  function clear() {
+    queue.length = 0;
+    if (saved.all().length) saved.replace([]);
   }
 
   // one that failed gets made again now
   function take() {
-    const next = queue.shift() ?? { post: make() };
+    const { id, post } = queue.shift() ?? { post: make() };
     fill();
-    const post = next.id === undefined ? next.post : next.post.finally(() => unpersist(next.id));
-    return post.catch(make);
+    return post.finally(() => saved.remove(id)).catch(make);
   }
 
-  return { restore, fill, take, handOver, takeOver, copy, copyOver };
+  return { restore, fill, take, share, fillFrom, clear };
 }

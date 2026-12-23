@@ -1,0 +1,236 @@
+/* the colors of each kind of page, light then dark. data-view on the body picks one */
+:root {
+  --bg: #fff;
+  --fg: #222;
+  --line: #ddd;
+  --head: #f2f2f2;
+  --headhov: #e2e2e2;
+  --card: #fff;
+}
+
+body.dark {
+  --bg: #16181d;
+  --fg: #e6e6e8;
+  --line: #3a3f47;
+  --head: #22262e;
+  --headhov: #2c313a;
+  --card: #1b1f26;
+}
+
+body[data-view='all'] {
+  --bg: #eaf0fb;
+  --fg: #172b4d;
+  --line: #bdcde6;
+  --head: #dce7f7;
+  --headhov: #cbdcf3;
+  --card: #f7faff;
+  --accent: #1e40af;
+}
+
+body[data-view='all'].dark {
+  --bg: #0c162b;
+  --fg: #e0eafa;
+  --line: #304566;
+  --head: #1c2d49;
+  --headhov: #283d5e;
+  --card: #132039;
+  --accent: #93b7ff;
+}
+
+body[data-view='royale'] {
+  --bg: #e9f7ff;
+  --fg: #123651;
+  --line: #acd7ee;
+  --head: #d4efff;
+  --headhov: #bde5fc;
+  --card: #f5fcff;
+  --accent: #0369a1;
+}
+
+body[data-view='royale'].dark {
+  --bg: #082438;
+  --fg: #def5ff;
+  --line: #28566e;
+  --head: #153e56;
+  --headhov: #1b506d;
+  --card: #0e3046;
+  --accent: #7dd3fc;
+}
+
+body[data-view='melee'] {
+  --bg: #f1eafa;
+  --fg: #35204f;
+  --line: #cfbae5;
+  --head: #e7d9f5;
+  --headhov: #d9c3ee;
+  --card: #faf6ff;
+  --accent: #7134b5;
+}
+
+body[data-view='melee'].dark {
+  --bg: #1d112e;
+  --fg: #f0e3ff;
+  --line: #53366e;
+  --head: #3a224e;
+  --headhov: #4b2e63;
+  --card: #2a193d;
+  --accent: #d0a3ff;
+}
+
+body[data-view='sf6'] {
+  --bg: #fdeef3;
+  --fg: #4f1530;
+  --line: #ecbdd0;
+  --head: #fadbe7;
+  --headhov: #f5c6d9;
+  --card: #fff8fb;
+  --accent: #b0185c;
+}
+
+body[data-view='sf6'].dark {
+  --bg: #260a18;
+  --fg: #ffe1ee;
+  --line: #6a2c48;
+  --head: #431729;
+  --headhov: #572036;
+  --card: #321020;
+  --accent: #ff8fc0;
+}
+
+body[data-view='ultimate'] {
+  --bg: #ecf6ee;
+  --fg: #14361f;
+  --line: #b4d8bd;
+  --head: #d9eedf;
+  --headhov: #c6e5cf;
+  --card: #f7fcf8;
+  --accent: #166534;
+}
+
+body[data-view='ultimate'].dark {
+  --bg: #0a1f12;
+  --fg: #dcf5e3;
+  --line: #2b5a3a;
+  --head: #173a24;
+  --headhov: #1f4a2f;
+  --card: #102a1a;
+  --accent: #86efac;
+}
+
+body[data-view='rivals'] {
+  --bg: #fdf3e3;
+  --fg: #4a2e08;
+  --line: #e9cf9f;
+  --head: #fbe7c4;
+  --headhov: #f7d9a3;
+  --card: #fffaf0;
+  --accent: #a8560a;
+}
+
+body[data-view='rivals'].dark {
+  --bg: #241505;
+  --fg: #ffe9c7;
+  --line: #6a4a1c;
+  --head: #3f2a0e;
+  --headhov: #523714;
+  --card: #2e1d09;
+  --accent: #fbbf6b;
+}
+
+body[data-view='oneoffs'] {
+  --bg: #fff6d5;
+  --fg: #493b12;
+  --line: #ddca86;
+  --head: #f9eab5;
+  --headhov: #f0da8a;
+  --card: #fffcef;
+  --accent: #87610a;
+}
+
+body[data-view='oneoffs'].dark {
+  --bg: #29220c;
+  --fg: #fff1be;
+  --line: #695a29;
+  --head: #44391a;
+  --headhov: #584a22;
+  --card: #352c12;
+  --accent: #f3d66c;
+}
+
+body[data-view='nasb'] {
+  --bg: #fff1e6;
+  --fg: #5b2c0e;
+  --line: #e8c39a;
+  --head: #ffe0c2;
+  --headhov: #ffd0a3;
+  --card: #fffaf3;
+  --accent: #c2410c;
+}
+
+body[data-view='nasb'].dark {
+  --bg: #231105;
+  --fg: #ffddba;
+  --line: #6b3d17;
+  --head: #3d2410;
+  --headhov: #4e2f14;
+  --card: #2c1a0b;
+  --accent: #fb923c;
+}
+
+body[data-view] a,
+body[data-view] nav.side a.active {
+  color: var(--accent);
+}
+
+body[data-view] .series-switch .pill {
+  background: var(--accent);
+}
+
+body[data-view].dark .series-switch .pill {
+  color: var(--bg);
+}
+
+body[data-view] .viewseg .on {
+  background: #1e40af;
+  border-color: #1e40af;
+}
+
+body[data-view='royale'] .viewseg .on {
+  background: #0369a1;
+  border-color: #0369a1;
+}
+
+body[data-view='melee'] .viewseg .on {
+  background: #7134b5;
+  border-color: #7134b5;
+}
+
+body[data-view='sf6'] .viewseg .on {
+  background: #b0185c;
+  border-color: #b0185c;
+}
+
+body[data-view='ultimate'] .viewseg .on {
+  background: #166534;
+  border-color: #166534;
+}
+
+body[data-view='rivals'] .viewseg .on {
+  background: #a8560a;
+  border-color: #a8560a;
+}
+
+body[data-view='oneoffs'] .viewseg .on {
+  background: #87610a;
+  border-color: #87610a;
+}
+
+body[data-view='nasb'] .viewseg .on {
+  background: #c2410c;
+  border-color: #c2410c;
+}
+
+/* the accents written on the cards are for pages with no theme of their own */
+body[data-view] .card {
+  border-top: 1px solid var(--line) !important;
+}

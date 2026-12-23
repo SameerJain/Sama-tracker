@@ -1,17 +1,21 @@
 node_modules/
 .env
-data/
+/data/
 todos.txt
 .vscode/
+
+# what the refresh writes for this machine only
 series/refresh.log
+series/refresh.lock
 series/refresh-state.json
 series/.previews/
+series/sites/*/data/
 
-research_notes/global-player-history.json
-research_notes/player-locations.json
-series/refresh.lock
+# who lives where, and a 70MB cache. never commit the first one
+series/data/player-locations.json
+series/data/global-player-history.json
 
-# earlier discovery scratch data; the checked public archive lives in src/buffalo/.
-research_notes/buffalo-716/
-series/buffalo-716-pull.log
+# scratch from collecting the Buffalo archive. the checked copy lives in src/buffalo/
+series/data/buffalo-716/
+series/buffalo/pull.log
 src/buffalo/collection.lock

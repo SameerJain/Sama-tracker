@@ -1,0 +1,171 @@
+/* what every page starts from: text, tables, cards, the menu and the pills */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px;
+  color: var(--fg);
+  background: var(--bg);
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+th,
+td {
+  border: 1px solid var(--line);
+  padding: 4px 8px;
+  text-align: left;
+}
+
+th {
+  background: var(--head);
+}
+
+th:hover {
+  background: var(--headhov);
+}
+
+img {
+  max-width: none;
+  display: block;
+}
+
+body.dark .scroll svg,
+body.dark .scroll img {
+  filter: invert(0.88) hue-rotate(180deg);
+}
+
+body[data-view].dark .scroll svg {
+  filter: none;
+}
+
+body[data-view].dark svg text {
+  fill: var(--fg);
+}
+
+body[data-view].dark svg line:not([class]) {
+  stroke: var(--line);
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 12px;
+  margin: 16px 0;
+  overflow: hidden;
+}
+
+small {
+  color: #888;
+}
+
+.scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.toggles {
+  font-size: 13px;
+  margin: 6px 0;
+}
+
+.toggles label {
+  margin-right: 12px;
+  white-space: nowrap;
+}
+
+nav {
+  font-size: 14px;
+  margin: 8px 0;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 12px;
+}
+
+nav a {
+  margin-right: 12px;
+}
+
+.pill {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 2px;
+  font-size: 11px;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.pill.u {
+  background: #4c78a8;
+}
+
+.pill.m {
+  background: #7c3aed;
+}
+
+.pill.r {
+  background: #8c564b;
+}
+
+.pill.s {
+  background: #9467bd;
+}
+
+.pill.d {
+  background: #2ca02a;
+}
+
+.pill.onw {
+  background: #0e7c7b;
+}
+
+.pill.off {
+  background: #555;
+}
+
+#toolbar {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 70;
+  display: flex;
+  gap: 6px;
+}
+
+#toolbar button {
+  font-size: 13px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--card);
+  color: var(--fg);
+  cursor: pointer;
+}
+
+body.nav-hidden nav {
+  display: none;
+}
+
+rect.clickable:hover {
+  opacity: 0.7;
+}
+
+.dot {
+  cursor: pointer;
+}
+
+.dot:hover {
+  stroke: var(--fg);
+  stroke-width: 2;
+}
+
+#attended.hide-few tr[data-events='1'],
+#attended.hide-few tr[data-events='2'] {
+  display: none !important;
+}

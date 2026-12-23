@@ -1,0 +1,21 @@
+// a bot test imports this before anything from src/. src/store.js picks its folder and the fun posts call Claude as they
+// load, so by then the folder has to be a temp one and every real key has to be gone
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { after } from 'node:test';
+
+const SETTINGS = [
+  'ADMIN_SECRET', 'ANTHROPIC_API_KEY', 'CHANNEL_ID', 'DISCORD_TOKEN', 'GUILD_ID', 'MASTER_KEY', 'MULTI_GUILD', 'RAILWAY_DEPLOYMENT_ID',
+  'RAILWAY_ENVIRONMENT_NAME', 'RAILWAY_GIT_COMMIT_MESSAGE', 'RAILWAY_PROJECT_ID', 'RAILWAY_TOKEN', 'STARTGG_TOKEN', 'YOUTUBE_API_KEY',
+];
+
+export const stateDir = mkdtempSync(join(tmpdir(), 'sama-'));
+process.env.STATE_DIR = stateDir;
+for (const name of SETTINGS) delete process.env[name];
+
+const realFetch = globalThis.fetch;
+after(() => {
+  globalThis.fetch = realFetch;
+  rmSync(stateDir, { recursive: true, force: true });
+});

@@ -1,4 +1,4 @@
-// src/tracker, src/discord-events.js and src/reports.js: the automatic posts and DMs
+// src/tracker, src/discord-events.js and src/stats/reports.js: the automatic posts and DMs
 export default {
   // calls.js
   'You\'re up': 'Te toca',

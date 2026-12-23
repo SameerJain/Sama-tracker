@@ -30,6 +30,7 @@ let requestGap = 800;
 let nextSlot = 0;
 let timer;
 let dispatched = 0;
+let limitedCount = 0;
 
 // tests run through hundreds of queued requests, so commands.test.js sets this to 0.
 // the rate limit itself is still covered by requests.test.js and queue.test.js on the real gap
@@ -68,6 +69,13 @@ export function commandProgress() {
     const seconds = Math.max(0, nextSlot - Date.now()) / 1000 + ((turns + elsewhere) * requestGap) / 1000;
     return { sent: queue.sent, waiting: queue.length, limited: queue.limited, seconds };
   };
+}
+
+// how often start.gg has said to slow down since this was last asked, commands and background checks alike
+export function limitedSinceLast() {
+  const count = limitedCount;
+  limitedCount = 0;
+  return count;
 }
 
 // a command with its first request waiting joins its server's turn, and the server joins the rotation
@@ -226,6 +234,7 @@ async function ask(text, variables, retries) {
   if (res.status >= 500) failed();
   else answered();
   // still got limited, probably another copy running on the same token. everything waits
+  if (res.status === 429) limitedCount++;
   if (res.status === 429 && retries > 0) {
     const queue = fromCommand.getStore();
     if (queue && queue !== background) queue.limited++;

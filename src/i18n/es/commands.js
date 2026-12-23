@@ -1,5 +1,26 @@
 // src/commands: replies to slash commands and buttons, other than the settings ones in settings.js
 export default {
+  'Manage this role in Discord server settings. I only add and remove people on a TO role I made, while it has no Discord permissions.':
+    'Gestiona este rol en los ajustes del servidor de Discord. Solo agrego y quito gente en un rol de TO que hice yo, mientras no tenga permisos de Discord.',
+  // feedback.js
+  'Write what you want to say in `message:`.': 'Escribe lo que quieres decir en `message:`.',
+  'That\'s {0} in a day, which is the most the bot takes. Try again tomorrow.': 'Ya van {0} en un día, que es lo máximo que recibe el bot. Prueba de nuevo mañana.',
+  'Sent to whoever runs the bot, with your name on it. Thanks.': 'Enviado a quien maneja el bot, con tu nombre. Gracias.',
+  // pause.js
+  'pause the bot': 'pausar el bot',
+  'Pick everything, automatic posts only or resume.': 'Elige todo, solo publicaciones automáticas o reanudar.',
+  'Nothing is paused.': 'No hay nada en pausa.',
+  'Back on. Posts that came due while it was paused stay skipped.': 'De vuelta. Lo que tocaba publicar durante la pausa se queda sin publicar.',
+  'Paused in this server. Commands and automatic posts are off.': 'En pausa en este servidor. Los comandos y las publicaciones automáticas están apagados.',
+  'Automatic posts are paused in this server. Commands still work.': 'Las publicaciones automáticas están en pausa en este servidor. Los comandos siguen funcionando.',
+  'It comes back on its own <t:{0}:R>, or sooner with `/t-o pause what:Resume`.': 'Vuelve solo <t:{0}:R>, o antes con `/t-o pause what:Resume`.',
+  '`/t-o pause what:Resume` turns it back on.': '`/t-o pause what:Resume` lo reanuda.',
+  'The bot is paused in this server until <t:{0}:f>. A TO or anyone with Manage Server can turn it back on with `/t-o pause`.':
+    'El bot está en pausa en este servidor hasta <t:{0}:f>. Un TO o alguien con Gestionar servidor puede reanudarlo con `/t-o pause`.',
+  'The bot is paused in this server. A TO or anyone with Manage Server can turn it back on with `/t-o pause`.':
+    'El bot está en pausa en este servidor. Un TO o alguien con Gestionar servidor puede reanudarlo con `/t-o pause`.',
+  'Fun posts are taking a breather. Try again <t:{0}:R>.': 'Las publicaciones divertidas están descansando. Prueba de nuevo <t:{0}:R>.',
+  'Pick a staff role that members can\'t give themselves.': 'Elige un rol del equipo que los miembros no puedan darse solos.',
   // shared.js: failureMessage
   'start.gg turned down the bot\'s API token, so nothing from start.gg works until whoever runs the bot makes a new one.':
     'start.gg rechazó el token de API del bot, así que nada de start.gg funciona hasta que quien maneja el bot cree uno nuevo.',
@@ -136,7 +157,6 @@ export default {
   'Using {0} for reg reminder pings now.': 'Usando {0} para los pings de recordatorios.',
   'Ask something, like "how often did Tea attend" or "how do I beat Snake".': 'Pregunta algo, como "cuántas veces fue Tea" o "cómo le gano a Snake".',
   'I don\'t answer that. `/help` lists what I can do, or try `/ask-me` with a Smash question.': 'Eso no lo respondo. `/help` lista lo que hago, o prueba `/ask-me` con una pregunta de Smash.',
-  'The Smash helper is off in this server.': 'El ayudante de Smash está apagado en este servidor.',
   'Ask me with your question after the ping, like "@Sama-tracker how often did Tea attend"': 'Mencióname con tu pregunta después del ping, como "@Sama-tracker cuántas veces fue Tea"',
   'You already have several questions queued. Let one finish before sending another.': 'Ya hay varias preguntas en espera. Deja que termine una antes de enviar otra.',
   'Your question is queued. Position: {0}.': 'Tu pregunta está en espera. Posición: {0}.',
@@ -258,7 +278,6 @@ export default {
     'Estás en la lista de Slippi como {0} ({1}). Solo los TOs pueden agregar a otra persona. Si cambiaste de código, quítate primero con `/slippi remove`.',
   'Couldn\'t find a connect code on {0}\'s start.gg. It\'s saved when you register for a netplay tournament that asks for one. Use `code:` instead, like `/slippi add code:ABCD#123`.':
     'No encontré un código de conexión en el start.gg de {0}. Se guarda cuando te inscribes en un torneo de netplay que lo pide. Usa `code:`, como `/slippi add code:ABCD#123`.',
-  'Slippi has nobody with the code {0}.': 'Slippi no tiene a nadie con el código {0}.',
   '{0} is already on the Slippi watchlist.': '{0} ya está en la lista de Slippi.',
   'Added {0} to the Slippi watchlist. Their rank changes get posted here.':
     'Agregué a {0} a la lista de Slippi. Sus cambios de rango se publican aquí.',
@@ -290,8 +309,8 @@ export default {
     'Estás en la lista de Slippi como {0} ({1}). Si cambiaste de código, quítate primero con `/slippi remove`.',
   '{0} is on the Slippi watchlist as yours now.': '{0} está en la lista de Slippi como tuyo ahora.',
   '{0} is on the Slippi watchlist as {1}\'s now.': '{0} está en la lista de Slippi como el código de {1} ahora.',
-  '\n-# Not tied to anyone, so `/slippi rank` with `player` left out won\'t find them. Add `user:` to say whose code it is.':
-    '\n-# No es de nadie, así que `/slippi rank` con `player` vacío no lo encuentra. Agrega `user:` para decir de quién es el código.',
+  '-# Not tied to anyone, so `/slippi rank` with `player` left out won\'t find them. Add `user:` to say whose code it is.':
+    '-# No es de nadie, así que `/slippi rank` con `player` vacío no lo encuentra. Agrega `user:` para decir de quién es el código.',
   'Slippi doesn\'t have {0} ({1}) anymore.': 'Slippi ya no tiene a {0} ({1}).',
   'Slippi has nobody with the code {0}.{1}': 'Slippi no tiene a nadie con el código {0}.{1}',
   'Look up {0}': 'Buscar {0}',
@@ -351,6 +370,7 @@ export default {
   'Ask something, or add a picture.': 'Pregunta algo o agrega una foto.',
   'Talk to sam.ai here: {0}': 'Habla con sam.ai aquí: {0}',
   'That\'s turned off in this server (**{0}**).': 'Eso está apagado en este servidor (**{0}**).',
+  'That one only changes from the bot\'s web page (`/master`) now, so Discord doesn\'t offer it.': 'Eso solo se cambia desde la página web del bot (`/master`) ahora, así que Discord no lo ofrece.',
   'A TO can turn it back on with `/t-o feature-select`.': 'Un TO puede volver a encenderlo con `/t-o feature-select`.',
   'Only the bot\'s owner can switch the setup commands, from `/master`.': 'Solo el dueño del bot puede encender o apagar los comandos de configuración, desde `/master`.',
   'The bot is stopped by its owner from the emergency section of `/master`.': 'El bot está detenido por su dueño desde la sección de emergencia de `/master`.',
@@ -369,4 +389,11 @@ export default {
   '{0} isn\'t on the list.': '{0} no está en la lista.',
   'Took {0} off the list.': 'Saqué a {0} de la lista.',
   'Saved.': 'Guardado.',
+
+  // local.js
+  'No saved Buffalo tournament matches that. New ones get added a day or so after they finish.': 'Ningún torneo de Buffalo guardado coincide. Los nuevos se agregan un día después de terminar.',
+
+  // personal.js
+  'Going through your sets': 'Revisando tus sets',
+  'Comparing {0} and {1}': 'Comparando {0} y {1}',
 };

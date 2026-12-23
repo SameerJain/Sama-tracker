@@ -8,7 +8,7 @@ export default {
   'Weekly standings for the saved list': 'Clasificación semanal de la lista guardada',
   'Rank saved players by weekly singles set wins': 'Jugadores de la lista por sets ganados en individuales esta semana',
   '**Standings**': '**Clasificaciones**',
-  '**Weekly cards:** {0} {1} {2}': '**Tarjetas semanales:** {0} {1} {2}',
+  '**Weekly cards:** {0}': '**Tarjetas semanales:** {0}',
   '-# Use `/t-o schedule` to change the time and `/t-o saved-list add` to pick players.': '-# Usa `/t-o schedule` para cambiar la hora y `/t-o saved-list add` para elegir jugadores.',
   '-# Use `/t-o standings` for tournament and weekly standings.': '-# Usa `/t-o standings` para las clasificaciones por torneo y semanales.',
   'Standings · {0}': 'Clasificación · {0}',
@@ -35,7 +35,7 @@ export default {
   // commandsChange
   '**Weekly recap**': '**Resumen semanal**',
   '**Upcoming this week**': '**Próximos esta semana**',
-  '**Posts:** {0} · **Day and time:** {1} {2} {3}': '**Se publica:** {0} · **Día y hora:** {1} {2} {3}',
+  '**Posts:** {0} · **Day and time:** {1}': '**Se publica:** {0} · **Día y hora:** {1}',
   '**Registration reminders**': '**Recordatorios de registro**',
   '**When:** {0}': '**Cuándo:** {0}',
   'Pick usual, last day or last call for registration reminders.': 'Elige lo habitual, el último día o la última llamada para los recordatorios de registro.',

@@ -1,21 +1,19 @@
 import { escapeMarkdown } from 'discord.js';
-import * as startgg from '../startgg.js';
+import * as startgg from '../startgg/index.js';
 import { postsChannelId, state, save } from '../store.js';
 import { cancelDiscordEvent, ensureDiscordEvent, hasDiscordEvent } from '../discord-events.js';
-import { messageEnabled } from '../message-settings.js';
+import { switchedOn } from '../message-settings.js';
 import {
-  regReminderSchedule, RUNS_LATE_HOURS, checkRegReminders, checkTournaments, endTime, missingThreadPermissions, nextRegReminder, regDeadline,
-  secondsNow, trackTournament,
-} from '../tracker.js';
-import { count } from '../embeds/shared.js';
+  checkRegReminders, checkTournaments, missingThreadPermissions, nextRegReminder, regDeadline, regReminderSchedule, runsUntil, trackTournament,
+} from '../tracker/index.js';
 import * as embeds from '../embeds/index.js';
-import { lookup, replyEphemeral, sendEmbeds, t, listOf } from './shared.js';
-import { permissionList } from '../i18n.js';
+import { count, listOf, permissionList, t } from '../i18n/index.js';
+import { HOUR, secondsNow } from '../time.js';
 import { askFirst, confirmable } from './confirm.js';
+import { lookup } from './people.js';
+import { tournamentSlug, typedTournament } from './registration.js';
+import { answer, replyEphemeral, sendEmbeds } from './replies.js';
 import { isTO, notTO } from './to.js';
-import { tournamentNotFound, tournamentSlug } from './registration.js';
-
-const HOUR = 60 * 60;
 
 // 7 days, 3 days, 1 day and 6 hours
 const inWords = (hours) => (hours % 24 ? count(hours, 'hour') : count(hours / 24, 'day'));
@@ -35,8 +33,8 @@ function threadWarning(interaction) {
   if (!postChannel) return null;
   const missing = missingThreadPermissions(postChannel);
   if (!missing) return t`Threads can't be started in <#${channelId}>, so its sets, stream alerts, match calls and next opponents post there instead.`;
-  if (missing.length) return t`I need ${permissionList(missing)} in <#${channelId}> to start its thread. Until then its sets, stream alerts, match calls and next opponents post there instead.`;
-  return null;
+  if (!missing.length) return null;
+  return t`I need ${permissionList(missing)} in <#${channelId}> to start its thread. Until then its sets, stream alerts, match calls and next opponents post there instead.`;
 }
 
 // tracks a tournament from getRegistration by hand for /t-o tournament add, and says what that set up. one
@@ -53,8 +51,16 @@ function trackLines(interaction, found, now) {
   trackTournament(tournament, 'manual', now);
   // tracked by hand again after a TO stopped tracking it, so auto-track can have it back too
   delete tournament.autoSkip;
-  const reminders = messageEnabled('registration');
-  const lines = [t`Tracking ${name}.`, t('-# Every set, stream alert, match call, next opponent, top 8 and reg reminder that `/t-o auto-posts` has on posts from it.')];
+  return [
+    t`Tracking ${name}.`,
+    t('-# Every set, stream alert, match call, next opponent, top 8 and reg reminder that `/t-o auto-posts` has on posts from it.'),
+    startReminders(tournament, found, now),
+    threadWarning(interaction),
+  ].filter(Boolean);
+}
+
+// starts its reg reminders, and says when they go out
+function startReminders(tournament, found, now) {
   const deadline = regDeadline(found);
   const schedule = regReminderSchedule();
   const next = nextRegReminder(deadline, schedule);
@@ -62,39 +68,31 @@ function trackLines(interaction, found, now) {
   // further out it might just not be open yet
   const open = deadline > now && (firstAt > now || found.isRegistrationOpen);
   if (open) tournament.reminder = { deadline, next };
-  if (!reminders) lines.push(t('No reg reminders.'));
-  else if (!open) lines.push(t('Registration is closed, so no reg reminders.'));
-  else if (firstAt <= now) lines.push(t`Registration ends <t:${deadline}:R>, sending the last call now.`);
-  else {
-    const when = listOf(schedule.slice(next).map(inWords));
-    lines.push(t`Everyone with \`/notification-settings registration\` on gets pinged ${when} before registration ends, starting <t:${firstAt}:R>.`);
-  }
-  const warning = threadWarning(interaction);
-  if (warning) lines.push(warning);
-  return lines;
+  if (!switchedOn('registration')) return t('No reg reminders.');
+  if (!open) return t('Registration is closed, so no reg reminders.');
+  if (firstAt <= now) return t`Registration ends <t:${deadline}:R>, sending the last call now.`;
+  const when = listOf(schedule.slice(next).map(inWords));
+  return t`Everyone with \`/notification-settings registration\` on gets pinged ${when} before registration ends, starting <t:${firstAt}:R>.`;
 }
 
 // /t-o tournament is TOs only. discord shows it to everyone, since the TO role is the bot's to check
 async function tournamentAdd(interaction) {
   if (!isTO(interaction)) return notTO(interaction, t('track tournaments'));
-  const input = interaction.options.getString('tournament', true).trim();
-  const addEvent = interaction.options.getString('add_event') === 'on';
-
-  await interaction.deferReply();
-  const found = await startgg.getRegistration(tournamentSlug(input));
-  if (!found) return interaction.editReply(tournamentNotFound(input));
+  const found = await typedTournament(interaction);
+  if (!found) return;
   const name = escapeMarkdown(found.name);
   const now = secondsNow();
-  if (now > endTime(found) + RUNS_LATE_HOURS * HOUR) return interaction.editReply({ content: t`${name} is already over.`, allowedMentions: { parse: [] } });
+  if (now > runsUntil(found)) return answer(interaction, t`${name} is already over.`);
   // with add_event it still makes the event
+  const addEvent = interaction.options.getString('add_event') === 'on';
   if (state.tournaments[found.id]?.tracked && !addEvent) {
-    return interaction.editReply({ content: t`${name} is already tracked. \`/t-o auto-posts\` changes what every tournament posts.`, allowedMentions: { parse: [] } });
+    return answer(interaction, t`${name} is already tracked. \`/t-o auto-posts\` changes what every tournament posts.`);
   }
 
   const lines = trackLines(interaction, found, now);
-  if (addEvent) lines.push(...await eventLines(interaction, found));
+  if (addEvent) lines.push(await eventLine(interaction, found));
   save();
-  await interaction.editReply({ content: lines.join('\n'), allowedMentions: { parse: [] } });
+  await answer(interaction, lines.join('\n'));
 
   // its events and crew, and a last call that's due now
   checkTournaments();
@@ -126,16 +124,16 @@ async function cancelItsEvent(press, tournament, kept) {
     console.error(`cancelling the discord event for ${tournament.name} failed:`, err.message);
     content = t`[tournament] Stopped tracking ${name}, but I couldn't cancel its Discord event. Check that I have Manage Events, or cancel it in Discord.`;
   }
-  await press.editReply({ content, allowedMentions: { parse: [] } });
+  await answer(press, content);
 }
 
 // discord can't bring a cancelled event back, so Undo makes a new one
 async function remakeItsEvent(press, id, content) {
   const found = await startgg.getRegistrationById(id);
   if (!found) return;
-  const lines = [content, ...await eventLines(press, found)];
+  const lines = [content, await eventLine(press, found)];
   save();
-  await press.editReply({ content: lines.join('\n'), allowedMentions: { parse: [] } });
+  await answer(press, lines.join('\n'));
 }
 
 confirmable('untrack_tournament', {
@@ -152,7 +150,8 @@ confirmable('untrack_tournament', {
     tournament.autoSkip = true;
     save();
     return {
-      content: t`[tournament] Stopped tracking ${escapeMarkdown(tournament.name)}.`, undo: kept,
+      content: t`[tournament] Stopped tracking ${escapeMarkdown(tournament.name)}.`,
+      undo: kept,
       afterUpdate: hasDiscordEvent(id) ? () => cancelItsEvent(press, tournament, kept) : null,
     };
   },
@@ -172,36 +171,33 @@ confirmable('untrack_tournament', {
 });
 
 // one line about the discord event, made or found. errors go in the reply the same way
-async function eventLines(interaction, found) {
+async function eventLine(interaction, found) {
   const name = escapeMarkdown(found.name);
-  if (!found.startAt) return [t`${name} has no start time on start.gg, so Discord can't schedule it.`];
-  if (found.startAt <= secondsNow()) return [t`${name} already started <t:${found.startAt}:R>. Discord events have to start in the future.`];
-  const result = await ensureDiscordEvent(found, interaction.guild);
-  if (result.error) return [result.error];
-  return result.isNew
-    ? [t`Made a Discord event for ${name} on <t:${found.startAt}:F>: ${result.url}`]
-    : [t`${name} already has a Discord event: ${result.url}`];
+  if (!found.startAt) return t`${name} has no start time on start.gg, so Discord can't schedule it.`;
+  if (found.startAt <= secondsNow()) return t`${name} already started <t:${found.startAt}:R>. Discord events have to start in the future.`;
+  const { error, isNew, url } = await ensureDiscordEvent(found, interaction.guild);
+  if (error) return error;
+  return isNew
+    ? t`Made a Discord event for ${name} on <t:${found.startAt}:F>: ${url}`
+    : t`${name} already has a Discord event: ${url}`;
 }
 
 // /t-o tournament event: paste a start.gg link, get a discord event. it doesn't track the tournament, /t-o tournament add
 // does that. the event follows start.gg's time, end time, cover and place from then on, see syncDiscordEvents
 async function tournamentEvent(interaction) {
   if (!isTO(interaction)) return notTO(interaction, t('make Discord events'));
-  const input = interaction.options.getString('tournament', true).trim();
-
-  await interaction.deferReply();
-  const found = await startgg.getRegistration(tournamentSlug(input));
-  if (!found) return interaction.editReply(tournamentNotFound(input));
-  const lines = await eventLines(interaction, found);
+  const found = await typedTournament(interaction);
+  if (!found) return;
+  const line = await eventLine(interaction, found);
   // the event id, so the sync can find it
   save();
-  await interaction.editReply({ content: lines.join('\n'), allowedMentions: { parse: [] } });
+  await answer(interaction, line);
 }
 
 // when a tracked tournament's next reg reminder goes out, or null when it has none left or they're off
 function nextReminderAt(tournament, now) {
   const { reminder } = tournament;
-  if (!messageEnabled('registration') || !reminder?.deadline || reminder.deadline <= now) return null;
+  if (!switchedOn('registration') || !reminder?.deadline || reminder.deadline <= now) return null;
   const hours = regReminderSchedule()[reminder.next ?? 0];
   return hours === undefined ? null : Math.max(now, reminder.deadline - hours * HOUR);
 }
