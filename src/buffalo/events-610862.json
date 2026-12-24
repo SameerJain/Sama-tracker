@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1024357,
+    "name": "Redemption Bracket",
+    "slug": "tournament/ub-smash-club-almost-legal-stages/event/redemption-bracket",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1024356,
+    "name": "Ultimate Singles",
+    "slug": "tournament/ub-smash-club-almost-legal-stages/event/ultimate-singles",
+    "numEntrants": 23,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

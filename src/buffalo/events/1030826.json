@@ -3,10 +3,20 @@
     "id": 614399,
     "name": "Monday Night Smashball @ Heart of The Game 40",
     "slug": "tournament/monday-night-smashball-heart-of-the-game-40",
-    "startAt": 1701126000,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 21,
+    "startAt": 1701126000,
+    "endAt": 1701140400,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 103566
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1030826,
@@ -94,7 +104,7 @@
       "players": [
         {
           "id": 3331431,
-          "tag": "lucipawz",
+          "tag": "super sonic4420",
           "slug": "user/46892a0d"
         }
       ]
@@ -276,6 +286,105 @@
           "id": 3233312,
           "tag": "Szadubiii",
           "slug": "user/4f5ee124"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "TTD | UpTilted",
+      "players": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted",
+          "slug": "user/e4fd7bcb"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Inari | Liakk",
+      "players": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420",
+          "slug": "user/46892a0d"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Clibs",
+      "players": [
+        {
+          "id": 1055253,
+          "tag": "Clibs",
+          "slug": "user/10e4bb31"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "716 | Zambo",
+      "players": [
+        {
+          "id": 181296,
+          "tag": "Zambo",
+          "slug": "user/8c2715a7"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "DG",
+      "players": [
+        {
+          "id": 2450682,
+          "tag": "DG",
+          "slug": "user/8f20fe51"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "PPB | Tone",
+      "players": [
+        {
+          "id": 1285997,
+          "tag": "Tone",
+          "slug": "user/4f0fe1f4"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "King Bishop",
+      "players": [
+        {
+          "id": 2530077,
+          "tag": "Bishop",
+          "slug": "user/d633150e"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "TTD | WoJo",
+      "players": [
+        {
+          "id": 2976929,
+          "tag": "WoJo",
+          "slug": "user/6c707720"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "C",
+      "players": [
+        {
+          "id": 2649169,
+          "tag": "C",
+          "slug": "user/6170c063"
         }
       ]
     }
@@ -490,7 +599,7 @@
       "lPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "wScore": 2,
@@ -628,7 +737,7 @@
       "wPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "lPlayers": [
@@ -778,7 +887,7 @@
       "lPlayers": [
         {
           "id": 3331431,
-          "tag": "lucipawz"
+          "tag": "super sonic4420"
         }
       ],
       "wScore": 2,
@@ -859,6 +968,7 @@
     }
   ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/monday-night-smashball"
+  "complete": true,
+  "fetchedAt": 1797880424543,
+  "source": "start.gg"
 }

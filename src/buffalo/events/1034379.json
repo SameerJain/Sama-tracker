@@ -1,0 +1,443 @@
+{
+  "tournament": {
+    "id": 616240,
+    "name": "BFGC Weeklies 12/02/23",
+    "slug": "tournament/bfgc-weeklies-12-02-23",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 14,
+    "startAt": 1701543600,
+    "endAt": 1701572400,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1034379,
+    "name": "Guilty Gear XX Accent Core +R",
+    "slug": "tournament/bfgc-weeklies-12-02-23/event/guilty-gear-xx-accent-core-r",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 2275,
+      "displayName": "Guilty Gear XX Accent Core +R"
+    }
+  },
+  "entrants": [
+    {
+      "name": "BFGC | ZomB",
+      "players": [
+        {
+          "id": 182366,
+          "tag": "ZomB",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Hodor",
+      "players": [
+        {
+          "id": 1729420,
+          "tag": "Hodor",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Greyheart",
+      "players": [
+        {
+          "id": 3792723,
+          "tag": "Greyheart",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "McCent",
+      "players": [
+        {
+          "id": 157391,
+          "tag": "McCent",
+          "slug": "user/b401e2d5"
+        }
+      ]
+    },
+    {
+      "name": "Chungus Gaming | Virginity Theft",
+      "players": [
+        {
+          "id": 853202,
+          "tag": "Virginity Theft",
+          "slug": "user/b2372ba8"
+        }
+      ]
+    },
+    {
+      "name": "Nepped Hazama",
+      "players": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama",
+          "slug": "user/405082de"
+        }
+      ]
+    },
+    {
+      "name": "Zeronuff",
+      "players": [
+        {
+          "id": 2788820,
+          "tag": "Zeronuff",
+          "slug": "user/cb96ad07"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 2,
+      "name": "BFGC | ZomB",
+      "players": [
+        {
+          "id": 182366,
+          "tag": "ZomB",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Greyheart",
+      "players": [
+        {
+          "id": 3792723,
+          "tag": "Greyheart",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Nepped Hazama",
+      "players": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama",
+          "slug": "user/405082de"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "McCent",
+      "players": [
+        {
+          "id": 157391,
+          "tag": "McCent",
+          "slug": "user/b401e2d5"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Chungus Gaming | Virginity Theft",
+      "players": [
+        {
+          "id": 853202,
+          "tag": "Virginity Theft",
+          "slug": "user/b2372ba8"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "BFGC | Hodor",
+      "players": [
+        {
+          "id": 1729420,
+          "tag": "Hodor",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Zeronuff",
+      "players": [
+        {
+          "id": 2788820,
+          "tag": "Zeronuff",
+          "slug": "user/cb96ad07"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "68326436",
+      "wPlayers": [
+        {
+          "id": 182366,
+          "tag": "ZomB"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3792723,
+          "tag": "Greyheart"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "68326420",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 182366,
+          "tag": "ZomB"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "68326435",
+      "wPlayers": [
+        {
+          "id": 3792723,
+          "tag": "Greyheart"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "68326434",
+      "wPlayers": [
+        {
+          "id": 3792723,
+          "tag": "Greyheart"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "68326433",
+      "wPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 853202,
+          "tag": "Virginity Theft"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "68326419",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "68326418",
+      "wPlayers": [
+        {
+          "id": 182366,
+          "tag": "ZomB"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "68326431",
+      "wPlayers": [
+        {
+          "id": 853202,
+          "tag": "Virginity Theft"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1729420,
+          "tag": "Hodor"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "68326432",
+      "wPlayers": [
+        {
+          "id": 3792723,
+          "tag": "Greyheart"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2788820,
+          "tag": "Zeronuff"
+        }
+      ],
+      "wScore": 1,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "68326416",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2788820,
+          "tag": "Zeronuff"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "68326414",
+      "wPlayers": [
+        {
+          "id": 182366,
+          "tag": "ZomB"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1729420,
+          "tag": "Hodor"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "68326417",
+      "wPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3792723,
+          "tag": "Greyheart"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "68326415",
+      "wPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 853202,
+          "tag": "Virginity Theft"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797880424543,
+  "source": "start.gg"
+}

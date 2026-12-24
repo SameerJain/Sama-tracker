@@ -1,0 +1,653 @@
+{
+  "tournament": {
+    "id": 607974,
+    "name": "BFGC Weeklies 11/11/23",
+    "slug": "tournament/bfgc-weeklies-11-11-23",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 26,
+    "startAt": 1699729200,
+    "endAt": 1699758000,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1018869,
+    "name": "Mortal Kombat 1",
+    "slug": "tournament/bfgc-weeklies-11-11-23/event/mortal-kombat-1",
+    "numEntrants": 12,
+    "videogame": {
+      "id": 48599,
+      "displayName": "Mortal Kombat 1"
+    }
+  },
+  "entrants": [
+    {
+      "name": "TGC-BFGC | Ludi",
+      "players": [
+        {
+          "id": 405717,
+          "tag": "Ludi",
+          "slug": "user/3e284340"
+        }
+      ]
+    },
+    {
+      "name": "UnbuffBane",
+      "players": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane",
+          "slug": "user/aa8893c1"
+        }
+      ]
+    },
+    {
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Menis Puncher",
+      "players": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher",
+          "slug": "user/0d9483c3"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Hodor",
+      "players": [
+        {
+          "id": 1729420,
+          "tag": "Hodor",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Bourgeois Tag",
+      "players": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "BFGC ShadowYomi",
+      "players": [
+        {
+          "id": 1367341,
+          "tag": "BFGC ShadowYomi",
+          "slug": "user/3e616283"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | DongleDingus",
+      "players": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus",
+          "slug": "user/dd2e07c2"
+        }
+      ]
+    },
+    {
+      "name": "Valei",
+      "players": [
+        {
+          "id": 176565,
+          "tag": "Valei",
+          "slug": "user/d41e5ac9"
+        }
+      ]
+    },
+    {
+      "name": "GIS | papacollywobbles",
+      "players": [
+        {
+          "id": 216099,
+          "tag": "papacollywobbles",
+          "slug": "user/37a68c29"
+        }
+      ]
+    },
+    {
+      "name": "GIS | Bret",
+      "players": [
+        {
+          "id": 1229091,
+          "tag": "Bret",
+          "slug": "user/75a526b0"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 2,
+      "name": "TGC-BFGC | Ludi",
+      "players": [
+        {
+          "id": 405717,
+          "tag": "Ludi",
+          "slug": "user/3e284340"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "GIS | papacollywobbles",
+      "players": [
+        {
+          "id": 216099,
+          "tag": "papacollywobbles",
+          "slug": "user/37a68c29"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "GIS | Bret",
+      "players": [
+        {
+          "id": 1229091,
+          "tag": "Bret",
+          "slug": "user/75a526b0"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "BFGC | Menis Puncher",
+      "players": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher",
+          "slug": "user/0d9483c3"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "UnbuffBane",
+      "players": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane",
+          "slug": "user/aa8893c1"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "BFGC | DongleDingus",
+      "players": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus",
+          "slug": "user/dd2e07c2"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "BFGC | Hodor",
+      "players": [
+        {
+          "id": 1729420,
+          "tag": "Hodor",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC ShadowYomi",
+      "players": [
+        {
+          "id": 1367341,
+          "tag": "BFGC ShadowYomi",
+          "slug": "user/3e616283"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | Bourgeois Tag",
+      "players": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Valei",
+      "players": [
+        {
+          "id": 176565,
+          "tag": "Valei",
+          "slug": "user/d41e5ac9"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "67580852",
+      "wPlayers": [
+        {
+          "id": 216099,
+          "tag": "papacollywobbles"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1229091,
+          "tag": "Bret"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67580821",
+      "wPlayers": [
+        {
+          "id": 405717,
+          "tag": "Ludi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67580850",
+      "wPlayers": [
+        {
+          "id": 216099,
+          "tag": "papacollywobbles"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67580851",
+      "wPlayers": [
+        {
+          "id": 1229091,
+          "tag": "Bret"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67580819",
+      "wPlayers": [
+        {
+          "id": 405717,
+          "tag": "Ludi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67580848",
+      "wPlayers": [
+        {
+          "id": 216099,
+          "tag": "papacollywobbles"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1729420,
+          "tag": "Hodor"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67580849",
+      "wPlayers": [
+        {
+          "id": 1229091,
+          "tag": "Bret"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67580820",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "67580846",
+      "wPlayers": [
+        {
+          "id": 1229091,
+          "tag": "Bret"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 176565,
+          "tag": "Valei"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67580847",
+      "wPlayers": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67580816",
+      "wPlayers": [
+        {
+          "id": 2229617,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1229091,
+          "tag": "Bret"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "67580844",
+      "wPlayers": [
+        {
+          "id": 216099,
+          "tag": "papacollywobbles"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1367341,
+          "tag": "BFGC ShadowYomi"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67580845",
+      "wPlayers": [
+        {
+          "id": 1729420,
+          "tag": "Hodor"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67580818",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 216099,
+          "tag": "papacollywobbles"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67580815",
+      "wPlayers": [
+        {
+          "id": 405717,
+          "tag": "Ludi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67580817",
+      "wPlayers": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67580808",
+      "wPlayers": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1367341,
+          "tag": "BFGC ShadowYomi"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67580814",
+      "wPlayers": [
+        {
+          "id": 216099,
+          "tag": "papacollywobbles"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67580810",
+      "wPlayers": [
+        {
+          "id": 1229091,
+          "tag": "Bret"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1729420,
+          "tag": "Hodor"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67580812",
+      "wPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 176565,
+          "tag": "Valei"
+        }
+      ],
+      "wScore": 4,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797958707153,
+  "source": "start.gg"
+}

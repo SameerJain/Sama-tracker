@@ -3,8 +3,20 @@
     "id": 605611,
     "name": "UB Playing Melee #12",
     "slug": "tournament/ub-playing-melee-12",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "150 Mary Talbert Way, Buffalo, NY 14228, USA",
+    "numAttendees": 6,
     "startAt": 1698876000,
-    "isOnline": false
+    "endAt": 1698894000,
+    "isOnline": false,
+    "lat": 43.00132079999999,
+    "lng": -78.7900904,
+    "owner": {
+      "id": 171588
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1014118,
@@ -32,7 +44,7 @@
       "players": [
         {
           "id": 997342,
-          "tag": "winters",
+          "tag": "Pirate token",
           "slug": "user/7564dbcc"
         }
       ]
@@ -140,7 +152,7 @@
       "players": [
         {
           "id": 997342,
-          "tag": "winters",
+          "tag": "Pirate token",
           "slug": "user/7564dbcc"
         }
       ]
@@ -212,7 +224,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "wScore": 3,
@@ -302,7 +314,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "wScore": 3,
@@ -742,7 +754,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "setId": "67139095"
@@ -761,7 +773,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "setId": "67139095"
@@ -780,12 +792,13 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "setId": "67139095"
     }
   ],
-  "complete": false,
-  "source": "research_notes/ub-smash-royale"
+  "complete": true,
+  "fetchedAt": 1797958707153,
+  "source": "start.gg"
 }

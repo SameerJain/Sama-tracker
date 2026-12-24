@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1037598,
+    "name": "Guilty Gear Strive",
+    "slug": "tournament/bfgc-weeklies-12-09-23/event/guilty-gear-strive",
+    "numEntrants": 9,
+    "videogame": {
+      "id": 33945,
+      "displayName": "Guilty Gear: Strive"
+    }
+  },
+  {
+    "id": 1037599,
+    "name": "Street Fighter 6",
+    "slug": "tournament/bfgc-weeklies-12-09-23/event/street-fighter-6",
+    "numEntrants": 12,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1013850,
+    "name": "Tekken 7",
+    "slug": "tournament/bfgc-weeklies-11-4-23/event/tekken-7",
+    "numEntrants": 27,
+    "videogame": {
+      "id": 17,
+      "displayName": "TEKKEN 7"
+    }
+  },
+  {
+    "id": 1014101,
+    "name": "Carl's Pick",
+    "slug": "tournament/bfgc-weeklies-11-4-23/event/carl-s-pick",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 33599,
+      "displayName": "Mystery Game"
+    }
+  },
+  {
+    "id": 1013856,
+    "name": "Street Fighter 6",
+    "slug": "tournament/bfgc-weeklies-11-4-23/event/street-fighter-6",
+    "numEntrants": 15,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  }
+]

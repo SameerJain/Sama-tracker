@@ -1,0 +1,746 @@
+{
+  "tournament": {
+    "id": 611181,
+    "name": "BFGC Weeklies 11/18/2023",
+    "slug": "tournament/bfgc-weeklies-11-18-2023",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 20,
+    "startAt": 1700334000,
+    "endAt": 1700362800,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1024961,
+    "name": "Samurai Shodown",
+    "slug": "tournament/bfgc-weeklies-11-18-2023/event/samurai-shodown",
+    "numEntrants": 13,
+    "videogame": {
+      "id": 3568,
+      "displayName": "SAMURAI SHODOWN"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Guzman",
+      "players": [
+        {
+          "id": 179609,
+          "tag": "Guzman",
+          "slug": "user/90610fbd"
+        }
+      ]
+    },
+    {
+      "name": "McMoney",
+      "players": [
+        {
+          "id": 155175,
+          "tag": "McMoney",
+          "slug": "user/ecccc1e7"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Bourgeois Tag",
+      "players": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "BFGC | ChaCha",
+      "players": [
+        {
+          "id": 152664,
+          "tag": "ChaCha",
+          "slug": "user/ae7dbbec"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Bloodspoor",
+      "players": [
+        {
+          "id": 378326,
+          "tag": "Bloodspoor",
+          "slug": "user/502e9d54"
+        }
+      ]
+    },
+    {
+      "name": "Jiik",
+      "players": [
+        {
+          "id": 3746858,
+          "tag": "Jiik",
+          "slug": "user/c484d643"
+        }
+      ]
+    },
+    {
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Hodor",
+      "players": [
+        {
+          "id": 1729420,
+          "tag": "Hodor",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Fullasp",
+      "players": [
+        {
+          "id": 3647648,
+          "tag": "Fullasp",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": ".dave | BLAST_HARBOUR",
+      "players": [
+        {
+          "id": 1375731,
+          "tag": "BLAST_HARBOUR",
+          "slug": "user/1084e0ed"
+        }
+      ]
+    },
+    {
+      "name": "#SNIFFERSWEEP | Dr. Shanks MD.",
+      "players": [
+        {
+          "id": 3080920,
+          "tag": "Dr. Shanks",
+          "slug": "user/d2926866"
+        }
+      ]
+    },
+    {
+      "name": "Rosie Thorne",
+      "players": [
+        {
+          "id": 3576865,
+          "tag": "Rosie Thorne",
+          "slug": "user/675755db"
+        }
+      ]
+    },
+    {
+      "name": "DemolitionKirby",
+      "players": [
+        {
+          "id": 3067074,
+          "tag": "DemolitionKirby",
+          "slug": "user/698df147"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Guzman",
+      "players": [
+        {
+          "id": 179609,
+          "tag": "Guzman",
+          "slug": "user/90610fbd"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "McMoney",
+      "players": [
+        {
+          "id": 155175,
+          "tag": "McMoney",
+          "slug": "user/ecccc1e7"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "BFGC | Bourgeois Tag",
+      "players": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "#SNIFFERSWEEP | Dr. Shanks MD.",
+      "players": [
+        {
+          "id": 3080920,
+          "tag": "Dr. Shanks",
+          "slug": "user/d2926866"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "BFGC | ChaCha",
+      "players": [
+        {
+          "id": 152664,
+          "tag": "ChaCha",
+          "slug": "user/ae7dbbec"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "BFGC | Bloodspoor",
+      "players": [
+        {
+          "id": 378326,
+          "tag": "Bloodspoor",
+          "slug": "user/502e9d54"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "BFGC | Hodor",
+      "players": [
+        {
+          "id": 1729420,
+          "tag": "Hodor",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "DemolitionKirby",
+      "players": [
+        {
+          "id": 3067074,
+          "tag": "DemolitionKirby",
+          "slug": "user/698df147"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | Fullasp",
+      "players": [
+        {
+          "id": 3647648,
+          "tag": "Fullasp",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": ".dave | BLAST_HARBOUR",
+      "players": [
+        {
+          "id": 1375731,
+          "tag": "BLAST_HARBOUR",
+          "slug": "user/1084e0ed"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Jiik",
+      "players": [
+        {
+          "id": 3746858,
+          "tag": "Jiik",
+          "slug": "user/c484d643"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Rosie Thorne",
+      "players": [
+        {
+          "id": 3576865,
+          "tag": "Rosie Thorne",
+          "slug": "user/675755db"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "67845580",
+      "wPlayers": [
+        {
+          "id": 179609,
+          "tag": "Guzman"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "67845611",
+      "wPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67845610",
+      "wPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3080920,
+          "tag": "Dr. Shanks"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67845609",
+      "wPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67845608",
+      "wPlayers": [
+        {
+          "id": 3080920,
+          "tag": "Dr. Shanks"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 378326,
+          "tag": "Bloodspoor"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67845579",
+      "wPlayers": [
+        {
+          "id": 179609,
+          "tag": "Guzman"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67845606",
+      "wPlayers": [
+        {
+          "id": 3080920,
+          "tag": "Dr. Shanks"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3067074,
+          "tag": "DemolitionKirby"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67845607",
+      "wPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1729420,
+          "tag": "Hodor"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67845578",
+      "wPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67845605",
+      "wPlayers": [
+        {
+          "id": 1729420,
+          "tag": "Hodor"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3746858,
+          "tag": "Jiik"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67845603",
+      "wPlayers": [
+        {
+          "id": 3067074,
+          "tag": "DemolitionKirby"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67845577",
+      "wPlayers": [
+        {
+          "id": 179609,
+          "tag": "Guzman"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 378326,
+          "tag": "Bloodspoor"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67845604",
+      "wPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1375731,
+          "tag": "BLAST_HARBOUR"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67845573",
+      "wPlayers": [
+        {
+          "id": 179609,
+          "tag": "Guzman"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1729420,
+          "tag": "Hodor"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67845602",
+      "wPlayers": [
+        {
+          "id": 3080920,
+          "tag": "Dr. Shanks"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3647648,
+          "tag": "Fullasp"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67845575",
+      "wPlayers": [
+        {
+          "id": 155175,
+          "tag": "McMoney"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67845574",
+      "wPlayers": [
+        {
+          "id": 378326,
+          "tag": "Bloodspoor"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67845599",
+      "wPlayers": [
+        {
+          "id": 3067074,
+          "tag": "DemolitionKirby"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3576865,
+          "tag": "Rosie Thorne"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67845576",
+      "wPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3080920,
+          "tag": "Dr. Shanks"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67845566",
+      "wPlayers": [
+        {
+          "id": 1729420,
+          "tag": "Hodor"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3647648,
+          "tag": "Fullasp"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67845570",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1375731,
+          "tag": "BLAST_HARBOUR"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67845572",
+      "wPlayers": [
+        {
+          "id": 3080920,
+          "tag": "Dr. Shanks"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3746858,
+          "tag": "Jiik"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "67845568",
+      "wPlayers": [
+        {
+          "id": 378326,
+          "tag": "Bloodspoor"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3576865,
+          "tag": "Rosie Thorne"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "67845567",
+      "wPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3067074,
+          "tag": "DemolitionKirby"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797880424543,
+  "source": "start.gg"
+}

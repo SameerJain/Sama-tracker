@@ -3,10 +3,20 @@
     "id": 603433,
     "name": "Smash Royale #4 - Pajama Day",
     "slug": "tournament/smash-royale-4-pajama-day",
-    "startAt": 1698274800,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 35,
+    "startAt": 1698274800,
+    "endAt": 1698289200,
+    "isOnline": false,
+    "lat": 43.0009962,
+    "lng": -78.78627730000001,
+    "owner": {
+      "id": 625623
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1009967,
@@ -64,7 +74,8 @@
       "players": [
         {
           "id": 3703656,
-          "tag": "KingCoreyFTW"
+          "tag": "AnneHathawayFan100",
+          "slug": null
         }
       ]
     },
@@ -263,7 +274,7 @@
       "players": [
         {
           "id": 2343948,
-          "tag": "Budokai",
+          "tag": "GokusBigLeftToe",
           "slug": "user/afeb907e"
         }
       ]
@@ -398,7 +409,8 @@
       "players": [
         {
           "id": 3703656,
-          "tag": "KingCoreyFTW"
+          "tag": "AnneHathawayFan100",
+          "slug": null
         }
       ]
     },
@@ -456,6 +468,303 @@
           "slug": "user/55749b8e"
         }
       ]
+    },
+    {
+      "placement": 9,
+      "name": "Playmaker",
+      "players": [
+        {
+          "id": 2025333,
+          "tag": "Playmaker",
+          "slug": "user/ed019b4e"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "TTD | SWISH",
+      "players": [
+        {
+          "id": 148134,
+          "tag": "SWISH",
+          "slug": "user/b325655c"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Sauce",
+      "players": [
+        {
+          "id": 2276114,
+          "tag": "Sauce",
+          "slug": "user/813de782"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Clibs",
+      "players": [
+        {
+          "id": 1055253,
+          "tag": "Clibs",
+          "slug": "user/10e4bb31"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "MoonCake",
+      "players": [
+        {
+          "id": 1062062,
+          "tag": "MoonCake",
+          "slug": "user/0a309bd8"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Dagel",
+      "players": [
+        {
+          "id": 179750,
+          "tag": "Dagel",
+          "slug": "user/a8a237c3"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Samatron",
+      "players": [
+        {
+          "id": 1176894,
+          "tag": "Samatron",
+          "slug": "user/f64a83c8"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Crisis",
+      "players": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87",
+          "slug": "user/f51ce922"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "C",
+      "players": [
+        {
+          "id": 2649169,
+          "tag": "C",
+          "slug": "user/6170c063"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "felix",
+      "players": [
+        {
+          "id": 1256236,
+          "tag": "felix",
+          "slug": "user/17eb61f6"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "crosstheblock",
+      "players": [
+        {
+          "id": 3019507,
+          "tag": "crosstheblock",
+          "slug": "user/6fd0b779"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "MysticArts",
+      "players": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts",
+          "slug": "user/b77c4dd1"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Smelvin",
+      "players": [
+        {
+          "id": 2994432,
+          "tag": "Smelvin",
+          "slug": "user/808d0794"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Eclipse",
+      "players": [
+        {
+          "id": 3661659,
+          "tag": "Eclipse",
+          "slug": "user/15f3f8fa"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "WNY! | Zanya",
+      "players": [
+        {
+          "id": 266892,
+          "tag": "Zanya",
+          "slug": "user/99a355dd"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "King David",
+      "players": [
+        {
+          "id": 1075630,
+          "tag": "King David",
+          "slug": "user/f5213d7a"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Firework",
+      "players": [
+        {
+          "id": 3480773,
+          "tag": "vital",
+          "slug": "user/c33e0a31"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Eric | Eric",
+      "players": [
+        {
+          "id": 3618916,
+          "tag": "Eric",
+          "slug": "user/4ce72c78"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "A Fly",
+      "players": [
+        {
+          "id": 1831044,
+          "tag": "A Fly",
+          "slug": "user/8ef079de"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Broot",
+      "players": [
+        {
+          "id": 2621867,
+          "tag": "Broot",
+          "slug": "user/9d13a542"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "rat",
+      "players": [
+        {
+          "id": 2537956,
+          "tag": "rat",
+          "slug": "user/0f11b5b0"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "DNY | Scrimblo",
+      "players": [
+        {
+          "id": 2348185,
+          "tag": "Drew",
+          "slug": "user/8fe5cb57"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Fennel",
+      "players": [
+        {
+          "id": 2938799,
+          "tag": "Fennel",
+          "slug": "user/5a2bcfc8"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "GrayGhost110",
+      "players": [
+        {
+          "id": 2427518,
+          "tag": "GrayGhost110",
+          "slug": "user/06142a01"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "C3 | 2Diff",
+      "players": [
+        {
+          "id": 3705693,
+          "tag": "2Diff",
+          "slug": "user/1b37a55e"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "Budokai",
+      "players": [
+        {
+          "id": 2343948,
+          "tag": "GokusBigLeftToe",
+          "slug": "user/afeb907e"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "astra",
+      "players": [
+        {
+          "id": 2994579,
+          "tag": "astra",
+          "slug": "user/017ae864"
+        }
+      ]
     }
   ],
   "sets": [
@@ -488,7 +797,7 @@
       "lPlayers": [
         {
           "id": 3703656,
-          "tag": "KingCoreyFTW"
+          "tag": "AnneHathawayFan100"
         }
       ],
       "wScore": 3,
@@ -500,7 +809,7 @@
       "wPlayers": [
         {
           "id": 3703656,
-          "tag": "KingCoreyFTW"
+          "tag": "AnneHathawayFan100"
         }
       ],
       "lPlayers": [
@@ -536,7 +845,7 @@
       "wPlayers": [
         {
           "id": 3703656,
-          "tag": "KingCoreyFTW"
+          "tag": "AnneHathawayFan100"
         }
       ],
       "lPlayers": [
@@ -572,7 +881,7 @@
       "wPlayers": [
         {
           "id": 3703656,
-          "tag": "KingCoreyFTW"
+          "tag": "AnneHathawayFan100"
         }
       ],
       "lPlayers": [
@@ -644,7 +953,7 @@
       "wPlayers": [
         {
           "id": 3703656,
-          "tag": "KingCoreyFTW"
+          "tag": "AnneHathawayFan100"
         }
       ],
       "lPlayers": [
@@ -668,7 +977,7 @@
       "lPlayers": [
         {
           "id": 3703656,
-          "tag": "KingCoreyFTW"
+          "tag": "AnneHathawayFan100"
         }
       ],
       "wScore": 2,
@@ -1112,7 +1421,7 @@
       "wPlayers": [
         {
           "id": 3703656,
-          "tag": "KingCoreyFTW"
+          "tag": "AnneHathawayFan100"
         }
       ],
       "lPlayers": [
@@ -1190,7 +1499,7 @@
       "lPlayers": [
         {
           "id": 2343948,
-          "tag": "Budokai"
+          "tag": "GokusBigLeftToe"
         }
       ],
       "wScore": 2,
@@ -1436,7 +1745,7 @@
       "wPlayers": [
         {
           "id": 3703656,
-          "tag": "KingCoreyFTW"
+          "tag": "AnneHathawayFan100"
         }
       ],
       "lPlayers": [
@@ -1640,7 +1949,7 @@
       "lPlayers": [
         {
           "id": 2343948,
-          "tag": "Budokai"
+          "tag": "GokusBigLeftToe"
         }
       ],
       "wScore": 2,
@@ -1685,6 +1994,7 @@
     }
   ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/ub-smash-royale"
+  "complete": true,
+  "fetchedAt": 1797958707153,
+  "source": "start.gg"
 }

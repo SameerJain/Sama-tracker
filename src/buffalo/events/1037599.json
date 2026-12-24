@@ -1,0 +1,689 @@
+{
+  "tournament": {
+    "id": 617857,
+    "name": "BFGC Weeklies 12/09/23",
+    "slug": "tournament/bfgc-weeklies-12-09-23",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 17,
+    "startAt": 1702148400,
+    "endAt": 1702177200,
+    "isOnline": false,
+    "lat": 42.8750774,
+    "lng": -78.7935561,
+    "owner": {
+      "id": 2169072
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 1037599,
+    "name": "Street Fighter 6",
+    "slug": "tournament/bfgc-weeklies-12-09-23/event/street-fighter-6",
+    "numEntrants": 12,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Station",
+      "players": [
+        {
+          "id": 154526,
+          "tag": "Station",
+          "slug": "user/58482d8f"
+        }
+      ]
+    },
+    {
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "name": "UnbuffBane",
+      "players": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane",
+          "slug": "user/aa8893c1"
+        }
+      ]
+    },
+    {
+      "name": "BlackStar the MVP",
+      "players": [
+        {
+          "id": 3778231,
+          "tag": "BlackStar the MVP",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Doropipa",
+      "players": [
+        {
+          "id": 1143917,
+          "tag": "Doropipa",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "McCent",
+      "players": [
+        {
+          "id": 157391,
+          "tag": "McCent",
+          "slug": "user/b401e2d5"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Hodor",
+      "players": [
+        {
+          "id": 1729420,
+          "tag": "Hodor",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Tea N Tea",
+      "players": [
+        {
+          "id": 3778230,
+          "tag": "Tea N Tea",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Menis Puncher",
+      "players": [
+        {
+          "id": 3197818,
+          "tag": "Menis Puncher",
+          "slug": "user/16f0cb17"
+        }
+      ]
+    },
+    {
+      "name": "Tyree113",
+      "players": [
+        {
+          "id": 3778339,
+          "tag": "Tyree113",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Satsui no Hado",
+      "players": [
+        {
+          "id": 3778328,
+          "tag": "Satsui no Hado",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "BFGC | ChaCha",
+      "players": [
+        {
+          "id": 152664,
+          "tag": "ChaCha",
+          "slug": "user/ae7dbbec"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Doropipa",
+      "players": [
+        {
+          "id": 1143917,
+          "tag": "Doropipa",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "BlackStar the MVP",
+      "players": [
+        {
+          "id": 3778231,
+          "tag": "BlackStar the MVP",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "BFGC | Hodor",
+      "players": [
+        {
+          "id": 1729420,
+          "tag": "Hodor",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Menis Puncher",
+      "players": [
+        {
+          "id": 3197818,
+          "tag": "Menis Puncher",
+          "slug": "user/16f0cb17"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "McCent",
+      "players": [
+        {
+          "id": 157391,
+          "tag": "McCent",
+          "slug": "user/b401e2d5"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Tyree113",
+      "players": [
+        {
+          "id": 3778339,
+          "tag": "Tyree113",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Satsui no Hado",
+      "players": [
+        {
+          "id": 3778328,
+          "tag": "Satsui no Hado",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Tea N Tea",
+      "players": [
+        {
+          "id": 3778230,
+          "tag": "Tea N Tea",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | ChaCha",
+      "players": [
+        {
+          "id": 152664,
+          "tag": "ChaCha",
+          "slug": "user/ae7dbbec"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Station",
+      "players": [
+        {
+          "id": 154526,
+          "tag": "Station",
+          "slug": "user/58482d8f"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "UnbuffBane",
+      "players": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane",
+          "slug": "user/aa8893c1"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "68577272",
+      "wPlayers": [
+        {
+          "id": 1143917,
+          "tag": "Doropipa"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3778231,
+          "tag": "BlackStar the MVP"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "68577303",
+      "wPlayers": [
+        {
+          "id": 3778231,
+          "tag": "BlackStar the MVP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1729420,
+          "tag": "Hodor"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "68577271",
+      "wPlayers": [
+        {
+          "id": 1143917,
+          "tag": "Doropipa"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3778231,
+          "tag": "BlackStar the MVP"
+        }
+      ],
+      "wScore": 4,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "68577302",
+      "wPlayers": [
+        {
+          "id": 1729420,
+          "tag": "Hodor"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "68577300",
+      "wPlayers": [
+        {
+          "id": 1729420,
+          "tag": "Hodor"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3197818,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "68577298",
+      "wPlayers": [
+        {
+          "id": 1729420,
+          "tag": "Hodor"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3778339,
+          "tag": "Tyree113"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "68577301",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "68577270",
+      "wPlayers": [
+        {
+          "id": 3778231,
+          "tag": "BlackStar the MVP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "68577269",
+      "wPlayers": [
+        {
+          "id": 1143917,
+          "tag": "Doropipa"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3197818,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "68577295",
+      "wPlayers": [
+        {
+          "id": 3778339,
+          "tag": "Tyree113"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "68577299",
+      "wPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3778328,
+          "tag": "Satsui no Hado"
+        }
+      ],
+      "wScore": 3,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "68577296",
+      "wPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "68577267",
+      "wPlayers": [
+        {
+          "id": 3778231,
+          "tag": "BlackStar the MVP"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3778339,
+          "tag": "Tyree113"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "68577294",
+      "wPlayers": [
+        {
+          "id": 1729420,
+          "tag": "Hodor"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3778230,
+          "tag": "Tea N Tea"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "68577297",
+      "wPlayers": [
+        {
+          "id": 3778328,
+          "tag": "Satsui no Hado"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "wScore": 4,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "68577266",
+      "wPlayers": [
+        {
+          "id": 1143917,
+          "tag": "Doropipa"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 725231,
+          "tag": "UnbuffBane"
+        }
+      ],
+      "wScore": 4,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "68577265",
+      "wPlayers": [
+        {
+          "id": 3197818,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "wScore": 4,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "68577258",
+      "wPlayers": [
+        {
+          "id": 3197818,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3778230,
+          "tag": "Tea N Tea"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "68577262",
+      "wPlayers": [
+        {
+          "id": 3778339,
+          "tag": "Tyree113"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 157391,
+          "tag": "McCent"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "68577268",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1729420,
+          "tag": "Hodor"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "68577260",
+      "wPlayers": [
+        {
+          "id": 1143917,
+          "tag": "Doropipa"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 152664,
+          "tag": "ChaCha"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "68577264",
+      "wPlayers": [
+        {
+          "id": 1729420,
+          "tag": "Hodor"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3778328,
+          "tag": "Satsui no Hado"
+        }
+      ],
+      "wScore": null,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1797880424543,
+  "source": "start.gg"
+}

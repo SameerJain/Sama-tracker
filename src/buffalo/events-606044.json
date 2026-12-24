@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1014972,
+    "name": "Redemption Bracket",
+    "slug": "tournament/ub-smash-club-off-week-heroes-vs-villains/event/redemption-bracket",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1014971,
+    "name": "Heroes vs Villains",
+    "slug": "tournament/ub-smash-club-off-week-heroes-vs-villains/event/heroes-vs-villains",
+    "numEntrants": 23,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

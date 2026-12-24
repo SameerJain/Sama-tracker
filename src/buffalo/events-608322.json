@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1021992,
+    "name": "Bowling",
+    "slug": "tournament/push-gsnc-weekly-6-1/event/bowling",
+    "numEntrants": 2,
+    "videogame": {
+      "id": 5685,
+      "displayName": "Wii Sports"
+    }
+  },
+  {
+    "id": 1019561,
+    "name": "Ultimate singles",
+    "slug": "tournament/push-gsnc-weekly-6-1/event/ultimate-singles",
+    "numEntrants": 6,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

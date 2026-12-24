@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1009967,
+    "name": "Ultimate Singles",
+    "slug": "tournament/smash-royale-4-pajama-day/event/ultimate-singles",
+    "numEntrants": 35,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1009968,
+    "name": "Redemption Bracket",
+    "slug": "tournament/smash-royale-4-pajama-day/event/redemption-bracket",
+    "numEntrants": 9,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

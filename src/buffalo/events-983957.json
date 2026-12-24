@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1774922,
+    "name": "UMvC3",
+    "slug": "tournament/daybreak-z-4/event/umvc3",
+    "numEntrants": 1,
+    "videogame": {
+      "id": 18,
+      "displayName": "Ultimate Marvel vs Capcom 3"
+    }
+  },
+  {
+    "id": 1774923,
+    "name": "GGST Singles",
+    "slug": "tournament/daybreak-z-4/event/ggst-singles",
+    "numEntrants": 1,
+    "videogame": {
+      "id": 33945,
+      "displayName": "Guilty Gear: Strive"
+    }
+  },
+  {
+    "id": 1774921,
+    "name": "Ultimate Singles",
+    "slug": "tournament/daybreak-z-4/event/ultimate-singles",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

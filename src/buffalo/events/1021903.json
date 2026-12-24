@@ -3,8 +3,20 @@
     "id": 609537,
     "name": "Battle for the Buffalo - UB Smash Club",
     "slug": "tournament/battle-for-the-buffalo-ub-smash-club",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 20,
     "startAt": 1699722000,
-    "isOnline": false
+    "endAt": 1699736400,
+    "isOnline": false,
+    "lat": 43.0009962,
+    "lng": -78.78627730000001,
+    "owner": {
+      "id": 625623
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1021903,
@@ -16,7 +28,188 @@
       "displayName": "Ultimate"
     }
   },
-  "entrants": [],
+  "entrants": [
+    {
+      "name": "FireWolf",
+      "players": [
+        {
+          "id": 3736762,
+          "tag": "FireWolf",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "DougDimmadome",
+      "players": [
+        {
+          "id": 3736761,
+          "tag": "DougDimmadome",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "MBS | Drip",
+      "players": [
+        {
+          "id": 1210907,
+          "tag": "Drip",
+          "slug": "user/10e50fec"
+        }
+      ]
+    },
+    {
+      "name": "MBS | MEGA CHAD",
+      "players": [
+        {
+          "id": 997249,
+          "tag": "MEGA CHAD",
+          "slug": "user/1744b404"
+        }
+      ]
+    },
+    {
+      "name": "Budokai",
+      "players": [
+        {
+          "id": 2343948,
+          "tag": "GokusBigLeftToe",
+          "slug": "user/afeb907e"
+        }
+      ]
+    },
+    {
+      "name": "Brockport | Gmoney",
+      "players": [
+        {
+          "id": 3736540,
+          "tag": "Gmoney",
+          "slug": "user/6c287936"
+        }
+      ]
+    },
+    {
+      "name": "Weebson",
+      "players": [
+        {
+          "id": 3736539,
+          "tag": "Weebson",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Scoutsk14",
+      "players": [
+        {
+          "id": 3736538,
+          "tag": "Scoutsk14",
+          "slug": "user/bebf4123"
+        }
+      ]
+    },
+    {
+      "name": "Brockport | jellomagby",
+      "players": [
+        {
+          "id": 3736537,
+          "tag": "jellomagby",
+          "slug": "user/cb5f93d6"
+        }
+      ]
+    },
+    {
+      "name": "Brockport | Dan 2 | Salt",
+      "players": [
+        {
+          "id": 1619956,
+          "tag": ";)",
+          "slug": "user/84caa0e8"
+        }
+      ]
+    },
+    {
+      "name": "DanCar",
+      "players": [
+        {
+          "id": 3736496,
+          "tag": "DanCar",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "716 | Fresh",
+      "players": [
+        {
+          "id": 271875,
+          "tag": "Fresh",
+          "slug": "user/149f52aa"
+        }
+      ]
+    },
+    {
+      "name": "felix",
+      "players": [
+        {
+          "id": 1256236,
+          "tag": "felix",
+          "slug": "user/17eb61f6"
+        }
+      ]
+    },
+    {
+      "name": "716 | AnneHathawayFan",
+      "players": [
+        {
+          "id": 2982999,
+          "tag": "GetPlucked",
+          "slug": "user/4367a01b"
+        }
+      ]
+    },
+    {
+      "name": "MysticArts",
+      "players": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts",
+          "slug": "user/b77c4dd1"
+        }
+      ]
+    },
+    {
+      "name": "DBQ | ~NEOS~",
+      "players": [
+        {
+          "id": 1788561,
+          "tag": "~NEOS~",
+          "slug": "user/4bd65fd9"
+        }
+      ]
+    },
+    {
+      "name": "C",
+      "players": [
+        {
+          "id": 2649169,
+          "tag": "C",
+          "slug": "user/6170c063"
+        }
+      ]
+    },
+    {
+      "name": "Sauce",
+      "players": [
+        {
+          "id": 2276114,
+          "tag": "Sauce",
+          "slug": "user/813de782"
+        }
+      ]
+    }
+  ],
   "standings": [
     {
       "placement": 1,
@@ -103,6 +296,116 @@
           "id": 1256236,
           "tag": "felix",
           "slug": "user/17eb61f6"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Brockport | Gmoney",
+      "players": [
+        {
+          "id": 3736540,
+          "tag": "Gmoney",
+          "slug": "user/6c287936"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Weebson",
+      "players": [
+        {
+          "id": 3736539,
+          "tag": "Weebson",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "DougDimmadome",
+      "players": [
+        {
+          "id": 3736761,
+          "tag": "DougDimmadome",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "DanCar",
+      "players": [
+        {
+          "id": 3736496,
+          "tag": "DanCar",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Budokai",
+      "players": [
+        {
+          "id": 2343948,
+          "tag": "GokusBigLeftToe",
+          "slug": "user/afeb907e"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Scoutsk14",
+      "players": [
+        {
+          "id": 3736538,
+          "tag": "Scoutsk14",
+          "slug": "user/bebf4123"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "MysticArts",
+      "players": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts",
+          "slug": "user/b77c4dd1"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Brockport | jellomagby",
+      "players": [
+        {
+          "id": 3736537,
+          "tag": "jellomagby",
+          "slug": "user/cb5f93d6"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "FireWolf",
+      "players": [
+        {
+          "id": 3736762,
+          "tag": "FireWolf",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Brockport | Dan 2 | Salt",
+      "players": [
+        {
+          "id": 1619956,
+          "tag": ";)",
+          "slug": "user/84caa0e8"
         }
       ]
     }
@@ -722,6 +1025,7 @@
     }
   ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/ub-smash-royale"
+  "complete": true,
+  "fetchedAt": 1797958707153,
+  "source": "start.gg"
 }
