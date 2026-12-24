@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1000085,
+    "name": "Guilty Gear XX Accent Core +R",
+    "slug": "tournament/bfgc-weeklies-10-7-23/event/guilty-gear-xx-accent-core-r",
+    "numEntrants": 13,
+    "videogame": {
+      "id": 2275,
+      "displayName": "Guilty Gear XX Accent Core +R"
+    }
+  },
+  {
+    "id": 1000084,
+    "name": "Mortal Kombat 1",
+    "slug": "tournament/bfgc-weeklies-10-7-23/event/mortal-kombat-1",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 48599,
+      "displayName": "Mortal Kombat 1"
+    }
+  }
+]

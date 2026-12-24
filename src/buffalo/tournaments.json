@@ -1,5 +1,24 @@
 [
   {
+    "id": 984460,
+    "name": "Monday Night SmashBall 192 Holiday Party!!! @ Heart Of The Game",
+    "slug": "tournament/monday-night-smashball-192-holiday-party-heart-of-the-game",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 31,
+    "startAt": 1797895800,
+    "endAt": 1797915540,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 629994
+    },
+    "county": "Erie"
+  },
+  {
     "id": 983957,
     "name": "DayBreak Z #4",
     "slug": "tournament/daybreak-z-4",

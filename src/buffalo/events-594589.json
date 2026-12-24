@@ -1,0 +1,22 @@
+[
+  {
+    "id": 993632,
+    "name": "DayBreak #2 SSBU Singles",
+    "slug": "tournament/daybreak-2/event/daybreak-2-ssbu-singles",
+    "numEntrants": 18,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 994369,
+    "name": "DayBreak #2 SSBU Doubles",
+    "slug": "tournament/daybreak-2/event/daybreak-2-ssbu-doubles",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

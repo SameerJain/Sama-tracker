@@ -1,0 +1,22 @@
+[
+  {
+    "id": 999900,
+    "name": "Ultimate Singles",
+    "slug": "tournament/smash-royale-3-ub-smash-club/event/ultimate-singles",
+    "numEntrants": 30,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 999901,
+    "name": "Redemption Bracket",
+    "slug": "tournament/smash-royale-3-ub-smash-club/event/redemption-bracket",
+    "numEntrants": 12,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

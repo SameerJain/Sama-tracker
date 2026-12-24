@@ -3,10 +3,20 @@
     "id": 600854,
     "name": "Monday Night SmashBall @ Heart of The Game 35",
     "slug": "tournament/monday-night-smashball-heart-of-the-game-35",
-    "startAt": 1697493600,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 27,
+    "startAt": 1697493600,
+    "endAt": 1697508000,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 103566
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 1005190,
@@ -24,7 +34,8 @@
       "players": [
         {
           "id": 3688855,
-          "tag": "Bazzar"
+          "tag": "Bazzar",
+          "slug": null
         }
       ]
     },
@@ -33,7 +44,8 @@
       "players": [
         {
           "id": 3688693,
-          "tag": "Retep"
+          "tag": "Retep",
+          "slug": null
         }
       ]
     },
@@ -52,7 +64,8 @@
       "players": [
         {
           "id": 3688687,
-          "tag": "Waterfang"
+          "tag": "Waterfang",
+          "slug": null
         }
       ]
     },
@@ -201,7 +214,7 @@
       "players": [
         {
           "id": 997342,
-          "tag": "winters",
+          "tag": "Pirate token",
           "slug": "user/7564dbcc"
         }
       ]
@@ -258,7 +271,7 @@
       "players": [
         {
           "id": 997342,
-          "tag": "winters",
+          "tag": "Pirate token",
           "slug": "user/7564dbcc"
         }
       ]
@@ -293,6 +306,127 @@
           "id": 2025333,
           "tag": "Playmaker",
           "slug": "user/ed019b4e"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "King David",
+      "players": [
+        {
+          "id": 1075630,
+          "tag": "King David",
+          "slug": "user/f5213d7a"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "TTD | WoJo",
+      "players": [
+        {
+          "id": 2976929,
+          "tag": "WoJo",
+          "slug": "user/6c707720"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Crisis",
+      "players": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87",
+          "slug": "user/f51ce922"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "716 | Zambo",
+      "players": [
+        {
+          "id": 181296,
+          "tag": "Zambo",
+          "slug": "user/8c2715a7"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Firework",
+      "players": [
+        {
+          "id": 3480773,
+          "tag": "vital",
+          "slug": "user/c33e0a31"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "716 | Dawn Gone",
+      "players": [
+        {
+          "id": 536703,
+          "tag": "Dawn Gone",
+          "slug": "user/a8723744"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Retep",
+      "players": [
+        {
+          "id": 3688693,
+          "tag": "Retep",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "PPB | Tone",
+      "players": [
+        {
+          "id": 1285997,
+          "tag": "Tone",
+          "slug": "user/4f0fe1f4"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Waterfang",
+      "players": [
+        {
+          "id": 3688687,
+          "tag": "Waterfang",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Bazzar",
+      "players": [
+        {
+          "id": 3688855,
+          "tag": "Bazzar",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "716 | Interstellar",
+      "players": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW",
+          "slug": "user/4c99d3df"
         }
       ]
     }
@@ -399,7 +533,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "wScore": 3,
@@ -429,7 +563,7 @@
       "wPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "lPlayers": [
@@ -555,7 +689,7 @@
       "wPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "lPlayers": [
@@ -597,7 +731,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "wScore": 2,
@@ -879,7 +1013,7 @@
       "wPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "lPlayers": [
@@ -1309,6 +1443,7 @@
       "setId": "66486896"
     }
   ],
-  "complete": false,
-  "source": "research_notes/monday-night-smashball"
+  "complete": true,
+  "fetchedAt": 1798130289147,
+  "source": "start.gg"
 }

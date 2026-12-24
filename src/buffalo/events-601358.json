@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1006151,
+    "name": "Redemption Bracket",
+    "slug": "tournament/ub-smash-club-off-week-randoms/event/redemption-bracket",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 1006150,
+    "name": "Ultimate Randoms",
+    "slug": "tournament/ub-smash-club-off-week-randoms/event/ultimate-randoms",
+    "numEntrants": 24,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]
