@@ -1,4 +1,4 @@
-// the buttons at the top of a page, the chart layer boxes, and the next event card
+// the buttons at the top of a page, the chart layer boxes, and what only shows for a while
 export function wireControls(document, window) {
   // both buttons are remembered, and some in-app browsers block storage
   const rememberedButton = ({ id, bodyClass, key, onText, offText }) => {
@@ -28,8 +28,11 @@ export function wireControls(document, window) {
     };
   }
 
-  // the next event comes off once it's started, since the page can be up to two days old
-  for (const card of document.querySelectorAll('[data-until]')) {
-    if (Number(card.dataset.until) * 1000 <= Date.now()) card.remove();
+  // the next event comes off once it's started and Wrapped only shows in its season. the page can be days old, so it checks
+  const now = Date.now() / 1000;
+  for (const part of document.querySelectorAll('[data-until]')) {
+    const { from = 0, until } = part.dataset;
+    if (now >= Number(from) && now < Number(until)) part.hidden = false;
+    else part.remove();
   }
 }

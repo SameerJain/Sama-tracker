@@ -5,6 +5,7 @@ import { MAIN_BRACKET_RE } from '../shared/brackets.mjs';
 import { writeAtomic } from '../shared/files.mjs';
 import { validateSeries } from '../stats/checks.mjs';
 import { winnerOf } from '../stats/entrants.mjs';
+import { wrapUp } from './cards/wrapped.mjs';
 import { writeDataFiles } from './data-files.mjs';
 import { copyIcons, writeImages } from './images.mjs';
 import { linksFor } from './links.mjs';
@@ -48,6 +49,7 @@ export function buildSite(slug, options) {
   const page = workOut(loadPage(slug, options));
   Object.assign(page, linksFor(page));
   Object.assign(page, popupsFor(page));
+  page.wrapped = wrapUp(page);
 
   copyIcons(page.out);
   if (!page.dataFolder) {

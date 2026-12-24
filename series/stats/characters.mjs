@@ -2,7 +2,7 @@
 import { hasScore, isDoubles } from './entrants.mjs';
 
 // not a character: a random pick from the roster, so its "matchups" say nothing
-const NOT_CHARACTERS = new Set(['Random Character', 'Random']);
+export const NOT_CHARACTERS = new Set(['Random Character', 'Random']);
 
 // both sides of every singles game that named a character. a mirror match is 2 of these with 1 win
 const sidesOf = (games) => games.filter((game) => !isDoubles(game)).flatMap((game) => [

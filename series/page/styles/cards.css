@@ -119,3 +119,13 @@
   color: var(--fg);
   max-width: 100%;
 }
+
+/* only there to be hidden, so what's inside lays out as if it weren't */
+.seasonal:not([hidden]) {
+  display: contents;
+}
+
+/* wide enough to keep a long tag whole, and two across on a phone */
+.seasonal .viewtiles {
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 45%), 1fr));
+}

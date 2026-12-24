@@ -199,11 +199,13 @@ test('dark mode and the hidden menu are remembered for the next visit, and work 
   assert.equal(blocked.document.body.className, 'dark');
 });
 
-test('a chart layer\'s box shows and hides it, and the next event comes off once it has started', () => {
+test('a chart layer\'s box shows and hides it, and what only shows for a while goes by the clock', () => {
   const now = Math.floor(Date.now() / 1000);
   const { document, window } = fakePage(`${CONTROLS}<div class="toggles"><input data-t="s-avg"></div>`
     + '<div class="attchart"><g class="s-avg"></g></div><p class="s-avg"></p>'
-    + `<div id="over" data-until="${now - 5}"></div><div id="ahead" data-until="${now + 500}"></div>`);
+    + `<div id="over" data-until="${now - 5}"></div><div id="ahead" data-until="${now + 500}"></div>`
+    + `<div id="early" hidden data-from="${now + 50}" data-until="${now + 500}"></div>`
+    + `<div id="inseason" hidden data-from="${now - 50}" data-until="${now + 500}"></div>`);
   wireControls(document, window);
   const box = document.querySelector('.toggles input');
   box.dispatch('change');
@@ -212,7 +214,9 @@ test('a chart layer\'s box shows and hides it, and the next event comes off once
   box.dispatch('change');
   assert.equal(document.querySelector('.s-avg').style.display, '');
   assert.equal(document.getElementById('over'), null);
+  assert.equal(document.getElementById('early'), null);
   assert.ok(document.getElementById('ahead'));
+  assert.equal(document.getElementById('inseason').hidden, false);
 });
 
 const POPUP = '<div id="winmodal" style="display:none"><h3 id="winmodal-title"></h3><button id="winmodal-x"></button>'

@@ -42,8 +42,10 @@ test('every MNSB page reaches every other, and both game pages have the same car
       if (other !== view) assert.ok(box.includes(`<a href="${other}.html">${label}<`), `${view} to ${other}`);
     }
   }
-  assert.deepEqual(sectionsOf(pageOf('rivals')), sectionsOf(pageOf('sf6')));
-  for (const id of cardIdsOf(pageOf('sf6'))) assert.ok(cardIdsOf(pageOf('rivals')).includes(id), id);
+  // Wrapped is only on a page with a big enough year
+  const without = (list, name) => list.filter((each) => each !== name);
+  assert.deepEqual(without(sectionsOf(pageOf('rivals')), 'Wrapped'), without(sectionsOf(pageOf('sf6')), 'Wrapped'));
+  for (const id of without(cardIdsOf(pageOf('sf6')), 'wrapped')) assert.ok(cardIdsOf(pageOf('rivals')).includes(id), id);
 });
 
 test('new nights keep Rivals out of the side brackets, but not Rivals II', () => {

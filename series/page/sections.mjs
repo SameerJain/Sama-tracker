@@ -9,6 +9,7 @@ import { consistencyCard, rivalriesCard, upsetsCard } from './cards/competition.
 import { mapCard, venuesCard } from './cards/places.mjs';
 import { runsCard } from './cards/runs.mjs';
 import { winnersCard } from './cards/winners.mjs';
+import { archiveCard } from './cards/wrapped.mjs';
 import { nasbCard, miscCard } from './cards/nasb.mjs';
 import { card } from './page.mjs';
 
@@ -29,6 +30,7 @@ const SECTIONS = [
   ['Competition', [rivalriesCard, consistencyCard, upsetsCard, doublesSection, meleeCard, redemptionCard, sidesCard]],
   ['Community', [attendedCard, bothSeriesCard]],
   ['Full List', [allEventsCard]],
+  ['Wrapped', [archiveCard], { seasonal: true }],
   ['About', [aboutCard]],
 ];
 // the one-offs page stays short: 8 casual tournaments carry no rates, trends, winner rankings or character stats worth
@@ -51,6 +53,6 @@ const NASB_SECTIONS = [
 export function sectionsOf(page) {
   const wide = page.slim ? SLIM_SECTIONS : SECTIONS;
   return (page.nasb ? NASB_SECTIONS : wide)
-    .map(([name, builders]) => ({ name, cards: builders.map((build) => build(page)).filter(Boolean) }))
+    .map(([name, builders, more]) => ({ name, ...more, cards: builders.map((build) => build(page)).filter(Boolean) }))
     .filter(({ cards }) => cards.length);
 }

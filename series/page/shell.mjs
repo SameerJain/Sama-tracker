@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readJSON } from '../shared/files.mjs';
 import { numbersCard } from './cards/numbers.mjs';
+import { inSeason, thisYearCard } from './cards/wrapped.mjs';
 import { nextEventCard } from './next-event.mjs';
 import { esc, seriesSwitcher } from './page.mjs';
 import { ANALYTICS_TAGS, PAGE_SCRIPTS, popupScript } from './scripts.mjs';
@@ -41,11 +42,13 @@ function head(page) {
 <style>${PAGE_CSS}</style>`;
 }
 
+const placed = ({ seasonal }, html) => (seasonal ? inSeason(html) : html);
+
 function menu(sections, viewing) {
   const top = viewing ? `<a class="navnow" href="#viewswitch"><small>Viewing</small>${esc(viewing)}</a>\n`
     + '<a class="navtop" href="#viewswitch">Options</a>\n' : '';
-  return `<nav class="side">${top}${sections.map(({ name, cards }) => `<span class="navhead">${esc(name)}</span>\n`
-    + cards.map(({ id, label }) => `<a href="#${id}">${esc(label)}</a>`).join('\n')).join('\n')}</nav>`;
+  return `<nav class="side">${top}${sections.map((section) => placed(section, `<span class="navhead">${esc(section.name)}</span>\n`
+    + section.cards.map(({ id, label }) => `<a href="#${id}">${esc(label)}</a>`).join('\n'))).join('\n')}</nav>`;
 }
 
 export function pageHtml(page) {
@@ -61,10 +64,11 @@ export function pageHtml(page) {
 <html lang="en"><head>${head(page)}
 </head><body${view ? ` data-view="${view.events}"` : ''}>
 <header class="pagehead"><h1>${esc(cfg.formalTitle)}</h1>${lede}${seriesSwitcher(slug, registry)}</header>
-${next}${numbers?.html ?? ''}${viewBox(page)}
+${thisYearCard(page)}${next}${numbers?.html ?? ''}${viewBox(page)}
 <div id="toolbar"><button id="navtoggle" aria-label="toggle menu">Menu</button> <button id="darkbtn">Dark</button></div>
 ${menu(menuSections, optionsOf(page).map((option) => option.chosen).join(' · '))}
-${sections.map(({ name, cards }) => `<div class="sectionhead">${esc(name)}</div>\n${cards.map(({ html }) => html).join('\n')}`).join('\n')}
+${sections.map((section) => placed(section,
+    `<div class="sectionhead">${esc(section.name)}</div>\n${section.cards.map(({ html }) => html).join('\n')}`)).join('\n')}
 </body>
 ${PAGE_SCRIPTS}
 ${POPUP}
