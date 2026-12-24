@@ -4,6 +4,4 @@
 !*/
 !web/**
 !src/master/page/**
-!series/page/styles/**
-!series/page/browser/**
 .vercel/

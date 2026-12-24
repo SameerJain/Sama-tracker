@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { run } from '../../scripts/check.js';
-import { quiet } from '../helpers/series-startgg.js';
+import { quiet } from '../helpers/quiet.js';
 import { putFiles, tempFolder } from '../helpers/temp-folder.js';
 
 test('the file check names what won\'t parse, and fails the run', (t) => {

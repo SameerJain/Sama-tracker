@@ -31,4 +31,4 @@ A reminder reserves a recipient across servers before sending. If Discord loses 
 
 The dashboard saves settings immediately. Discord controls when an open client refreshes its picker. Tournament lookups share the start.gg queue. Keep its rate limit, per-server fairness and background slots when optimizing a slow report.
 
-Run `npm test` and `npm run coverage` before shipping. Coverage also rebuilds the series viewers. Use a clean checkout when there are unrelated local changes to the generated pages.
+Run `npm test` and `npm run coverage` before shipping.

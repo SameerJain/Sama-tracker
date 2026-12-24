@@ -20,8 +20,7 @@ function socialLink(url) {
   return site ? `[${site}](${url})` : url;
 }
 
-// /buffalo-data: the series data pages on Vercel. the addresses are written out here because the bot's
-// image only has src/, so it can't read them from series/configs.mjs
+// /buffalo-data: the data pages on Vercel, which are built in a repo of their own
 export function dataPages() {
   const lines = [
     t('**Monday Night SmashBall** · [Data analysis](https://monday-night-smashball.vercel.app)'),

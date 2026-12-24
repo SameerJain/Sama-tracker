@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 import { stateDir } from '../helpers/bot.js';
-import { quiet } from '../helpers/series-startgg.js';
+import { quiet } from '../helpers/quiet.js';
 import { mockApi } from '../helpers/startgg.js';
 import { putFiles, tempFolder } from '../helpers/temp-folder.js';
 import { fetchHistories, main, trackedPlayers } from '../../scripts/backtest.js';

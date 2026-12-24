@@ -1,4 +1,4 @@
-// every line gets a test. this runs the page build and the whole suite under V8's own coverage, so it counts what they
+// every line gets a test. this runs the whole suite under V8's own coverage, so it counts what they
 // launch too, and fails if a file got less covered than test/coverage-baseline.json says or a new file isn't whole. a file
 // nothing loads counts as all uncovered. the baseline is what was left when this started, and it can only come down:
 // run with --update after covering something, or --list to see which lines are left. usage: npm run coverage [-- --update]
@@ -13,7 +13,7 @@ import { asScript } from '../series/shared/script.mjs';
 const BASELINE = 'test/coverage-baseline.json';
 // made by a build or not code
 const NOT_SOURCE = new Set(['lib', 'data', 'images', 'assets', 'node_modules', 'char-icons']);
-const STEPS = [[process.execPath, ['scripts/check.js']], [process.execPath, ['series/build-all.mjs']], [process.execPath, ['--test']]];
+const STEPS = [[process.execPath, ['scripts/check.js']], [process.execPath, ['--test']]];
 
 // which lines no part of a run reached. V8 nests its ranges, so the widest paints first and what's inside paints over it
 export function uncoveredLines(source, ranges) {

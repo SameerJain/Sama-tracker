@@ -19,10 +19,6 @@ test('all Slippi API traffic goes through src/slippi/', () => {
   assert.deepEqual(callers.filter((file) => !file.startsWith('src/slippi/')), []);
 });
 
-test('src/format.js stays dependency-free so browsers and series viewers can load it directly', () => {
-  assert.doesNotMatch(readFileSync('src/format.js', 'utf8'), /^\s*(import|export\b.*\bfrom)\b/m);
-});
-
 test('CHANNEL_ID is only read in store, startup and legacy migration, and everything else uses postsChannelId()', () => {
   assert.deepEqual(mentions('CHANNEL_ID', filesIn('src/**/*.js')), ['src/index.js', 'src/store.js', 'src/tracker/maintenance.js']);
 });
@@ -55,7 +51,7 @@ test('no lint or type-check suppression comments exist in source files', () => {
   }
 });
 
-test('live secrets and private location data are never tracked in git', () => {
-  const tracked = execFileSync('git', ['ls-files', '.env', 'series/data/player-locations.json'], { encoding: 'utf8' }).trim();
+test('live secrets are never tracked in git', () => {
+  const tracked = execFileSync('git', ['ls-files', '.env'], { encoding: 'utf8' }).trim();
   assert.equal(tracked, '', `sensitive file tracked in git: ${tracked}`);
 });

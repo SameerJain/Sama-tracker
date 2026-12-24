@@ -9,7 +9,6 @@ import { readJSON, ROOT, takeLock, writeJSON } from '../shared/files.mjs';
 import { asScript } from '../shared/script.mjs';
 import { inRegion } from './region.mjs';
 import { LIVE, ONLINE_LOCAL } from './requests.mjs';
-import { seedSeries } from './seed.mjs';
 import { aggregate } from './summary.mjs';
 
 const REQUEST_GAP = 1800;
@@ -104,14 +103,12 @@ async function pullArchive(root, dir, options) {
 }
 
 export async function collect(root = ROOT, options = {}) {
-  const { seed = true, aggregateOnly = false } = options;
   const dir = path.join(root, 'src/buffalo');
   mkdirSync(dir, { recursive: true });
   const release = takeLock(path.join(dir, 'collection.lock'));
   if (!release) throw new Error('Buffalo collection is already running');
   try {
-    if (seed) seedSeries(root);
-    if (aggregateOnly) return aggregate(root);
+    if (options.aggregateOnly) return aggregate(root);
     return await pullArchive(root, dir, { api: LIVE, maxEvents: Infinity, now: Date.now(), log: console.log, ...options });
   } finally {
     release();

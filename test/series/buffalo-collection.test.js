@@ -2,14 +2,16 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { run as buildSaved } from '../../series/buffalo/build-stats.mjs';
 import { collect, run } from '../../series/buffalo/collect.mjs';
 import { inRegion } from '../../series/buffalo/region.mjs';
+import { LIVE } from '../../series/buffalo/requests.mjs';
 import { aggregate, summarize } from '../../series/buffalo/summary.mjs';
 import { takeLock } from '../../series/shared/files.mjs';
-import { entrant, wonSet } from '../helpers/series-startgg.js';
+import { setRequestGap } from '../../src/startgg/queue.js';
 import { mockApi } from '../helpers/startgg.js';
 import { putFiles, tempFolder } from '../helpers/temp-folder.js';
+
+process.env.STARTGG_TOKEN = 'test-token';
 
 const tournament = {
   id: 1, name: 'Buffalo weekly', slug: 'tournament/weekly', startAt: 100, city: 'Buffalo', addrState: 'NY', lat: 42.8864, lng: -78.8784,
@@ -22,6 +24,12 @@ const bracket = {
   sets: [{ id: 's', wPlayers: [person(1, 'A')], lPlayers: [person(2, 'B')], wScore: 3, lScore: 1, dq: false }],
   games: [],
 };
+
+// a solo entrant and a finished set, the way start.gg sends them
+const entrant = (id) => ({ id, name: `P${id}`, participants: [{ player: { id, gamerTag: `P${id}` } }] });
+const wonSet = (id) => ({
+  id, winnerId: 1, slots: [[1, 2], [2, 0]].map(([who, value]) => ({ entrant: entrant(who), standing: { stats: { score: { value } } } })),
+});
 
 const readBracket = (root, id = 10) => JSON.parse(readFileSync(path.join(root, `src/buffalo/events/${id}.json`), 'utf8'));
 
@@ -59,7 +67,7 @@ test('live collection paginates profiles, standings and sets and verifies online
     return { event: { sets: connection([wonSet(1)]) } };
   });
   const root = tempFolder(t);
-  const result = await collect(root, { seed: false, maxEvents: 1, log: () => {} });
+  const result = await collect(root, { maxEvents: 1, log: () => {} });
   assert.equal(result.totals.events, 1);
   const saved = readBracket(root);
   assert.equal(saved.event.videogame.id, 999, 'new game ids are supported without a hard-coded list');
@@ -72,34 +80,51 @@ test('live collection paginates profiles, standings and sets and verifies online
   assert.ok(queries.every((query) => !query.includes('videogameIds:')), 'discovery covers all games');
 });
 
-test('seeding is offline, preserves completed archives, and reads each saved kind strictly', async (t) => {
-  const row = { eventId: 10, tournamentId: 1, tournamentName: 'Saved local', startAt: 100, eventName: 'Singles', numEntrants: 2 };
-  const { standings, entrants } = bracket;
-  const root = tempFolder(t, {
-    'series/series.json': { fixture: { researchDir: 'series/data/fixture' } },
-    'series/data/fixture/tournaments.json': [tournament],
-    'series/data/fixture/player-slugs.json': { 1: 'user/known' },
-    'series/data/fixture/standings.json': [{}, { ...row, standings }, { ...row, eventId: 12, game: 'Rivals of Aether II', standings }],
-    'series/data/fixture/attendance-ultimate.json': [{}, { ...row, entrants }],
-    'series/data/fixture/attendance-melee.json': [{ ...row, eventId: 11, eventName: 'Melee' }],
-    'series/data/fixture/chars-by-event.jsonl': `${JSON.stringify({ ...row, ...bracket })}\n\n`,
+test('a set saves as its winner, loser and score with its games, over smaller pages when start.gg says one is too complex', async () => {
+  const pick = (id, name) => ({ entrant: { id }, character: name && { name } });
+  const played = { games: [{ winnerId: 1, selections: [pick(1, 'Fox'), pick(2, 'Falco')] }, { winnerId: 1, selections: [pick(1, 'Fox'), pick(2, null)] }] };
+  const slot = (id, value) => ({ entrant: entrant(id), standing: { stats: { score: { value } } } });
+  const odd = [
+    { id: 'dq', winnerId: 7, slots: [slot(6, -1), slot(7, 0)] }, { id: 'unscored', winnerId: 7, slots: [slot(7, null), slot(6, null)] },
+    { id: 'one side', winnerId: 7, slots: [slot(7, 2), null] }, { id: 'no slots', winnerId: 7 },
+  ];
+  const nodes = [...Array.from({ length: 21 }, (_, i) => ({ ...wonSet(i + 1), ...played })), ...odd];
+  const asked = [];
+  mockApi(({ query, variables: { page, perPage } }) => {
+    if (!query.includes('sets(')) return { event: null };
+    asked.push(`${page}x${perPage}`);
+    if (perPage === 10 && page === 2) throw new Error('Your query complexity is too high.');
+    return { event: { sets: { pageInfo: { totalPages: Math.ceil(nodes.length / perPage) }, nodes: nodes.slice((page - 1) * perPage, page * perPage) } } };
   });
+  const { entrants, standings, sets, games } = await LIVE.bracket(77);
+  assert.deepEqual([entrants, standings], [[], []]);
+  assert.deepEqual(asked.toSorted(), ['1x10', '2x10', '3x10', '3x5', '4x5']);
+  const p = (id) => [{ id, tag: `P${id}` }];
+  assert.deepEqual(sets[0], { id: '1', wPlayers: p(1), lPlayers: p(2), wScore: 2, lScore: 0, dq: false });
+  assert.deepEqual(sets.slice(21), [
+    { id: 'dq', wPlayers: p(7), lPlayers: p(6), wScore: 0, lScore: -1, dq: true },
+    { id: 'unscored', wPlayers: p(7), lPlayers: p(6), wScore: null, lScore: null, dq: false },
+  ]);
+  // a game without both characters says nothing about either
+  assert.equal(games.length, 21);
+  assert.deepEqual(games[0], { wChar: 'Fox', lChar: 'Falco', wEntrant: '1', lEntrant: '2', wPlayers: p(1), lPlayers: p(2), setId: '1' });
+});
+
+test('a missing token is said out loud instead of sent to start.gg', async (t) => {
+  delete process.env.STARTGG_TOKEN;
+  t.after(() => { process.env.STARTGG_TOKEN = 'test-token'; });
+  mockApi(() => assert.fail('nothing should be asked'));
+  await assert.rejects(LIVE.events(1), /missing STARTGG_TOKEN/);
+  await assert.rejects(LIVE.discover(), /missing STARTGG_TOKEN/);
+});
+
+test('--aggregate-only adds up what is saved without asking start.gg, and a broken bracket or a bad --max-events stops it', async (t) => {
+  t.after(() => setRequestGap(0));
+  mockApi(() => assert.fail('nothing should be asked'));
+  const root = tempFolder(t, { 'src/buffalo/events/10.json': { tournament, event, ...bracket, complete: true } });
   const result = await run(['--aggregate-only'], root);
-  assert.equal(result.totals.events, 3);
-  assert.equal(result.totals.completeEvents, 0);
-  assert.equal(result.players.find((p) => p.id === '1').slug, 'user/known');
-  putFiles(root, {
-    'src/buffalo/events/10.json': { tournament, event, ...bracket, complete: true },
-    'src/buffalo/events/12.json': {
-      tournament, event: { ...event, id: 12 }, ...bracket, complete: false, source: 'research_notes/fixture',
-    },
-  });
-  await run(['--aggregate-only'], root);
-  assert.equal(readBracket(root).complete, true);
-  assert.equal(readBracket(root, 12).event.videogame.id, null, 'an unknown game must not become Ultimate');
-  assert.equal(readBracket(root, 12).sets.length, 1, 'a metadata repair preserves saved results');
-  assert.equal(buildSaved(root).totals.events, 3);
-  putFiles(root, { 'series/data/fixture/chars-by-event.jsonl': '{bad' });
+  assert.deepEqual([result.totals.events, result.totals.completeEvents], [1, 1]);
+  putFiles(root, { 'src/buffalo/events/11.json': '{bad' });
   await assert.rejects(run(['--aggregate-only'], root), /not valid JSON/);
   await assert.rejects(run(['--max-events=0'], root), /1 to 1000/);
   assert.equal(aggregate(path.join(root, 'empty')).totals.events, 0);
@@ -108,7 +133,7 @@ test('seeding is offline, preserves completed archives, and reads each saved kin
 test('failed metadata, empty replies and lost discovery never replace saved brackets', async (t) => {
   const offline = async () => { throw new Error('offline'); };
   const api = { discover: async () => [tournament], events: async () => [event], bracket: async () => bracket };
-  const options = { seed: false, log: () => {}, now: 1000_000 };
+  const options = { log: () => {}, now: 1000_000 };
   const root = tempFolder(t, { 'src/buffalo/tournaments.json': [] });
   const again = (changed, more = { redo: true }) => collect(root, { ...options, ...more, api: { ...api, ...changed } });
   const release = takeLock(path.join(root, 'src/buffalo/collection.lock'));
@@ -150,17 +175,17 @@ test('collection resumes, only accepts game ids, and failed refresh keeps the sa
     events: async () => [event, { ...event, id: 20, videogame: null }],
     bracket: async () => { requests++; return bracket; },
   };
-  const first = await collect(root, { api, seed: false, now: 1000_000 });
+  const first = await collect(root, { api, now: 1000_000 });
   assert.equal(first.totals.events, 1);
   assert.equal(requests, 1);
-  await collect(root, { api, seed: false, now: 20 * 86400_000 });
+  await collect(root, { api, now: 20 * 86400_000 });
   assert.equal(requests, 1, 'finished old bracket is not fetched again');
   const failed = { ...api, bracket: async () => { throw new Error('offline'); } };
-  await collect(root, { api: failed, seed: false, redo: true });
+  await collect(root, { api: failed, redo: true });
   const saved = readBracket(root);
   assert.equal(saved.sets[0].wScore, 3);
   assert.equal(saved.complete, true);
   assert.equal(saved.entrants.length, 2);
   putFiles(root, { 'src/buffalo/events/10.json': '{bad' });
-  await assert.rejects(collect(root, { api, seed: false }), /valid JSON/);
+  await assert.rejects(collect(root, { api }), /valid JSON/);
 });

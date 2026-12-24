@@ -1,5 +1,4 @@
-// numbers and records the way the bot writes them. nothing here imports anything, so the series
-// pages load this same file
+// numbers and records the way the bot writes them
 
 // double elim placements: 1, 2, 3, 4, 5, 7, 9, 13, 17, 25...
 const PLACEMENTS = [1, 2];
@@ -37,10 +36,6 @@ export function count(n, word, plural = `${word}s`) {
   return `${n} ${n === 1 ? word : plural}`;
 }
 
-// everyone tied on top of a count, for the series pages and the hub
-export const topOf = (rows, valueOf) => rows.filter((row) => valueOf(row) === Math.max(...rows.map(valueOf)));
-// more than a few names won't fit in a tile or a cell, so those read as a count and the popup has them
-export const tiedNames = (names, most = 3) => (names.length > most ? `${names.length} tied` : names.join(', '));
 // the first n of a sorted list, plus anyone level with the last of them
 export const topWithTies = (rows, n, valueOf) => rows.filter((row, i) => i < n || (rows.length > n && valueOf(row) === valueOf(rows[n - 1])));
 

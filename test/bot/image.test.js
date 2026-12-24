@@ -13,8 +13,8 @@ const files = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((entry)
   return entry.name.endsWith('.js') ? [full] : [];
 });
 
-// what the Dockerfile copies besides the packages. the bot crashed on Railway once importing series/configs.mjs,
-// which is only in the repo
+// what the Dockerfile copies besides the packages. the bot crashed on Railway once importing a file
+// from outside src/, which is only in the repo
 const inImage = () => {
   const dockerfile = readFileSync(path.join(root, 'Dockerfile'), 'utf8');
   return [...dockerfile.matchAll(/^COPY (\S+) /gm)].map((match) => path.join(root, match[1]));

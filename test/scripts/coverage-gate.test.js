@@ -48,15 +48,13 @@ test('every source file is on the list, and what a build generates or a test its
   const root = tempFolder(t);
   for (const file of [
     'src/a.js', 'src/deep/b.js', 'series/c.mjs', 'series/shared/d.mjs', 'web/app.js', 'web/lib/generated.js',
-    'web/data/e.js', 'scripts/f.js', 'test/g.test.js', 'series/sites/monday-night-smashball/build.mjs',
-    'series/sites/monday-night-smashball/data/h.js', 'notes.txt',
+    'web/data/e.js', 'scripts/f.js', 'test/g.test.js', 'series/deep/data/h.js', 'notes.txt',
   ]) {
     mkdirSync(join(root, file, '..'), { recursive: true });
     writeFileSync(join(root, file), '');
   }
   assert.deepEqual(sourceFiles(root), [
-    'scripts/f.js', 'series/c.mjs', 'series/shared/d.mjs', 'series/sites/monday-night-smashball/build.mjs', 'src/a.js',
-    'src/deep/b.js',
+    'scripts/f.js', 'series/c.mjs', 'series/shared/d.mjs', 'src/a.js', 'src/deep/b.js',
   ]);
 });
 
@@ -103,14 +101,12 @@ test('the baseline only ever comes down, and a finished file leaves it', () => {
 const fakeRepo = (t) => {
   const root = tempFolder(t);
   mkdirSync(join(root, 'src'));
-  mkdirSync(join(root, 'series'));
   mkdirSync(join(root, 'test'));
-  writeFileSync(join(root, 'series', 'series.json'), '{}');
   writeFileSync(join(root, 'src', 'a.js'), 'export const a = 1;\n');
   writeFileSync(join(root, 'src', 'never.js'), 'export const n = 1;\nexport const m = 2;\n');
   return root;
 };
-// stands in for the build and the tests: only a.js gets loaded
+// stands in for the tests: only a.js gets loaded
 const fakeRun = (root, status = 0) => (command, args, env) => {
   const url = pathToFileURL(join(root, 'src', 'a.js')).href;
   writeFileSync(
