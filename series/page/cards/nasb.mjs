@@ -23,7 +23,7 @@ export function miscCard(rows) {
     + `<td>${esc(row.game)}</td><td>${row.entrants ?? 'Not listed'}</td>`
     + `<td>${row.winner ? `Winner: ${esc(row.winner)}` : row.status}</td></tr>`);
   return card('misc-brackets', 'NASB side brackets',
-    '<p>These are the Nickelodeon All-Star Brawl (NASB) side brackets from UB club nights, including ones with no results saved. '
+    '<p>These are the Nickelodeon All-Star Brawl (NASB) side brackets from UB club events, including ones with no results saved. '
     + 'They only show up on this page and never count toward Ultimate or Melee.</p>'
     + `<p>${count(rows.length, 'bracket')} listed across ${count(nights, 'tournament')}, `
     + `${dstr(rows[0].startAt)} → ${dstr(rows.at(-1).startAt)}, and ${rows.filter((row) => row.winner).length} with results saved. `

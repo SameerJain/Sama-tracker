@@ -56,7 +56,7 @@ export const PLAYER_COUNT_NOTE = [
   "Two accounts with the same name only count as one person once we've checked they never played on the same day.",
   'Otherwise they stay separate, since they could be two people.',
   "Someone who signed up and only ever got DQed doesn't count, unless they made a top 8,",
-  "and a night someone only got DQed on doesn't count toward their events.",
+  "and an event someone only got DQed at doesn't count for them.",
 ].join(' ');
 
 export function card(id, title, body, accent) {

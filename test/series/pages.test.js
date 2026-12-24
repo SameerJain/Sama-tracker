@@ -43,6 +43,15 @@ test('what the owner took off the pages stays off', () => {
   }
 });
 
+test('a page says event and never night, outside the names TOs gave them', () => {
+  // a name can have it in lowercase too, like Monday night Smash Ball, so this goes by the word before it
+  const said = /\b([Aa]|[Tt]he|[Ee]ach|[Ee]very|that|those|whole|[Bb]iggest|most|club) nights?\b/;
+  for (const file of BUILT) {
+    const popups = Object.values(popupsOf(readPage(file))).map(({ links, sets, ...popup }) => JSON.stringify(popup));
+    for (const html of [readMarkup(file), ...popups]) assert.ok(!said.test(html), `${file}: ${html.match(said)?.[0]}`);
+  }
+});
+
 test('corners stay pointy, and only real circles and map pins are round', () => {
   const picture = previewPage({ name: 'A', tiles: [['Sets', 1]], host: 'h', color: '#000', icon: 'x' });
   for (const [file, page] of [...BUILT.map((each) => [each, readMarkup(each)]), ['the link preview', picture]]) {

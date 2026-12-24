@@ -27,7 +27,7 @@ export function dataPages() {
     t('**Monday Night SmashBall** · [Data analysis](https://monday-night-smashball.vercel.app)'),
     t('**University at Buffalo Smash** · [History and data analysis](https://ub-smash.vercel.app)'),
     '',
-    t('-# Every tournament in each series: attendance over time, biggest crowds, winners, who came to the most nights, Ultimate or Melee, and characters reported on start.gg'),
+    t('-# Every tournament in each series: attendance over time, biggest crowds, winners, who came to the most events, Ultimate or Melee, and characters reported on start.gg'),
   ];
   return [baseEmbed(colors.brand).setTitle(t('Buffalo data')).setDescription(lines.join('\n'))];
 }

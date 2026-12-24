@@ -46,22 +46,22 @@ export default {
     {
       file: 'index.html', events: 'ultimate', totals: true,
       note: 'Every Monday Night SmashBall. Winners, characters and head-to-heads are Ultimate only. Events, players, attendance and the '
-        + 'sets total count the whole night, Melee included. Melee, Street Fighter 6 and Rivals of Aether have their own pages.',
+        + 'sets total count the whole event, Melee included. Melee, Street Fighter 6 and Rivals of Aether have their own pages.',
     },
     {
       file: 'melee.html', events: 'melee',
       note: 'Only the Melee brackets at Monday Night SmashBall. Every card counts Melee only.',
-      listNote: listOf('night with a Melee bracket'),
+      listNote: listOf('event with a Melee bracket'),
     },
     {
       file: 'sf6.html', events: 'sf6',
       note: onlyGame('Street Fighter 6'),
-      listNote: listOf('night with a Street Fighter 6 bracket that was played'),
+      listNote: listOf('event with a Street Fighter 6 bracket that was played'),
     },
     {
       file: 'rivals.html', events: 'rivals',
       note: onlyGame('Rivals of Aether'),
-      listNote: listOf('night with a Rivals of Aether bracket that was played'),
+      listNote: listOf('event with a Rivals of Aether bracket that was played'),
     },
   ],
   readme: mondayReadme,

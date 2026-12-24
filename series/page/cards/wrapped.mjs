@@ -1,6 +1,7 @@
-// Wrapped: a small recap of one year, at the top of a page for this year and in an archive at the bottom for all of them. both
-// only show in the second half of december
+// Wrapped: a small recap of one year, at the top of a page for the year ending and in an archive at the bottom for all of them.
+// both only show from december 16 through january 10
 import { count, tiedNames, topOf, topWithTies } from '../../../src/format.js';
+import { DAY, secondsNow } from '../../../src/time.js';
 import { attendanceRanking, retentionLists } from '../../stats/attendance.mjs';
 import { charStats, NOT_CHARACTERS } from '../../stats/characters.mjs';
 import { yearOf } from '../../stats/dates.mjs';
@@ -10,7 +11,7 @@ import { eventLinks } from '../links.mjs';
 import { aboutCount, card, charHead, dateHtml, esc, startggLink, tile } from '../page.mjs';
 import { optionsOf } from '../view-box.mjs';
 
-// a year with less than this gets no recap, since a couple of nights would decide all of it
+// a year with less than this gets no recap, since a couple of events would decide all of it
 const MIN_EVENTS = 8;
 const MIN_SETS = 100;
 // hardly anyone reports characters for some games, and a handful of games can't pick one for a whole year
@@ -18,13 +19,14 @@ const MIN_CHARACTER_GAMES = 100;
 
 const MONTH_DAY = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric' });
 
-const thisYear = () => yearOf(Date.now() / 1000);
+// a page built through january 10 still wraps the year before
+const wrappedYear = () => yearOf(secondsNow() - 10 * DAY);
 
-// december 16 to new year's in Buffalo, which is 5 hours behind utc all that time. the page goes by the reader's own clock,
-// since it can be days old
-export function inSeason(html, year = thisYear()) {
+// december 16 through january 10 in Buffalo, which is 5 hours behind utc all that time. the page goes by the reader's own
+// clock, since it can be days old
+export function inSeason(html, year = wrappedYear()) {
   const midnight = (...date) => Date.UTC(...date, 5) / 1000;
-  return `<div class="seasonal" hidden data-from="${midnight(year, 11, 16)}" data-until="${midnight(year + 1, 0, 1)}">${html}</div>`;
+  return `<div class="seasonal" hidden data-from="${midnight(year, 11, 16)}" data-until="${midnight(year + 1, 0, 11)}">${html}</div>`;
 }
 
 // how many sets each player played, from every pair's record
@@ -62,7 +64,7 @@ function awardsOf(page, { brackets, games, pairs, regulars, nights, newcomers })
       unit: ['win'], ...person,
     },
     {
-      label: 'Biggest night', rows: nights.toSorted((a, b) => b.attendees - a.attendees), by: 'attendees', unit: ['person', 'people'],
+      label: 'Biggest event', rows: nights.toSorted((a, b) => b.attendees - a.attendees), by: 'attendees', unit: ['person', 'people'],
       name: ({ startAt }) => MONTH_DAY.format(startAt * 1000),
       link: ({ slug, name, startAt }) => `${startggLink(slug, name)} <small>${dateHtml(startAt)}</small>`,
     },
@@ -101,7 +103,7 @@ function yearInNumbers(page, { year, avgAtt }, { nights, regulars, newcomers, se
     ...(newcomers.size ? [opensPeople(`wr:${year}:new`, firstTimers, `${firstTimers} · ${year}`, [...newcomers])] : []),
     opens('sets', `${sets.count.toLocaleString('en-US')} ${game} sets`, { links: sets.rows.map((row) => resultLink(row)) }),
   ];
-  return `<p>${facts.join(' · ')} · ${avgAtt} people a night${before ? `, ${compared} ${year - 1}` : ''}</p>`;
+  return `<p>${facts.join(' · ')} · ${avgAtt} people per event${before ? `, ${compared} ${year - 1}` : ''}</p>`;
 }
 
 // each year with enough to say, newest first. the one-offs and NASB pages have too little for any
@@ -127,7 +129,7 @@ export function wrapUp(page) {
 }
 
 export function thisYearCard(page) {
-  const year = thisYear();
+  const year = wrappedYear();
   const wrapped = page.wrapped.find((each) => each.year === year);
   if (!wrapped) return '';
   const viewing = optionsOf(page).map(({ chosen }) => chosen).join(' · ');

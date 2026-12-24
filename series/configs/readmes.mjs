@@ -42,7 +42,7 @@ ${HOW_TO_VIEW}
 
 - ${c.events} events at the Buffalo local, Heart of the Game, 85 S Rossler Ave, Buffalo, NY (series numbers 1–${c.highest(/smashball (\d+)/i)}).
   The Ultimate | Melee | Street Fighter 6 | Rivals of Aether toggle at the top switches the whole page between games:
-  \`index.html\` has Ultimate results, with the whole night in its events, players, attendance and sets total.
+  \`index.html\` has Ultimate results, with the whole event in its events, players, attendance and sets total.
   \`melee.html\` is Melee brackets only.
 - Largest Attendance: ${c.top.name}, ${c.top.attendees} attendees, ${c.top.date}.
 - Ultimate only: ${c.ultEvents} Ultimate Singles events, ${thousands(c.totalSets)} sets, ${thousands(c.totalGames)} games with
@@ -52,8 +52,8 @@ ${HOW_TO_VIEW}
   Events-attended ranking from full Ultimate, side bracket and Melee entrant lists, one per player per event
   (Unique lifetime players: ~${thousands(c.enteredCount)}, a best guess).
 - Known multiple accounts share the same identity mapping as UB Smash and the hub, and
-  guests with the same name count as one person. A night someone only got DQed on doesn't count for them, unless they
-  made a top 8 that night, and someone with nothing but those isn't counted.
+  guests with the same name count as one person. An event someone only got DQed at doesn't count for them, unless they
+  made a top 8 there, and someone with nothing but those isn't counted.
   Attendance counts a person once per date, with no attendance tiers. Character
   cards show reporting percentages with counts and denominators. The character
   timeline lets you pick up to 5 characters at once.
@@ -117,7 +117,7 @@ ${HOW_TO_VIEW}
     Melee-only events are on the Melee page instead.
   - \`on-weeks.html\`: the same, only the regular numbered events.
   - \`off-weeks.html\`: the same, only off-week club events.
-  - \`royale.html\`: the nights since the fall 2023 rebrand and consolidation into the Smash Royale Series, on
+  - \`royale.html\`: the events since the fall 2023 rebrand and consolidation into the Smash Royale Series, on
     and off weeks together. These are the numbers below.
   - \`royale-on-weeks.html\`: just the numbered Royales.
   - \`royale-off-weeks.html\`: just the off-week club events since the rebrand and consolidation.
@@ -143,16 +143,16 @@ ${HOW_TO_VIEW}
   chart uses blue circles for Ultimate and purple squares for Melee.
 - UB's start.gg history starts at UB Smash Ultimate Singles Fall 2019 #6 (2019-10-30). No
   other Smash game has run at UB on start.gg. Before the rebrand and consolidation a numbered singles event
-  is an on week, and doubles and house-rule nights are off weeks. \`nights.json\` in each
+  is an on week, and doubles and house-rule events are off weeks. \`nights.json\` in each
   research folder lists every event and why.
 - Largest Attendance: ${c.top.name}, ${c.top.attendees} attendees, ${c.top.date}.
 - Winners merged by start.gg player id across alias/sponsor changes.
 - Events-attended ranking from full Ultimate, side bracket and Melee entrant lists plus the
   off-week brackets, once per person per date (Unique lifetime players: ~${thousands(c.enteredCount)}, a best guess).
-  Two tournaments on one date share a night. Aliases merge by player id, saved
+  Two tournaments on one date count as one event. Aliases merge by player id, saved
   profile links or the confirmed ids in \`series/player-aliases.json\`. Guests with the
   same name count as one person, joined to a start.gg account with that name if there is one.
-  A night someone only got DQed on doesn't count for them, unless they made a top 8 that night, and someone with nothing but those isn't counted.
+  An event someone only got DQed at doesn't count for them, unless they made a top 8 there, and someone with nothing but those isn't counted.
   Two real accounts with one name stay separate unless a check of their start.gg sets says they're one person.
 - Character cards, matchups and character history show the percentage and counts
   of scored games with both characters reported, and the percentage of sets with
@@ -197,7 +197,7 @@ Research scrape lives in \`../../data/ub-smash-royale/\`
 (\`royale-all.json\`, \`tournaments-events.json\`, \`standings.json\`,
 \`attendance-offweek.json\`, \`offweek-tournaments.json\`, and
 \`offweek-chars-by-event.jsonl\` for the off-week singles sets).
-Its \`pre-rebrand/\`, \`melee/\` and \`one-offs/\` folders hold the same files for those nights.
+Its \`pre-rebrand/\`, \`melee/\` and \`one-offs/\` folders hold the same files for those events.
 \`node --env-file=.env series/backfill/ub.mjs\` scrapes whatever a \`nights.json\` there adds.
 To regenerate this folder:
 

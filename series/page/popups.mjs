@@ -103,7 +103,7 @@ export function popupsFor(page) {
       const date = dstr(t.startAt);
       const ids = listOfDate.get(date) ?? [];
       const note = ids.length === attendees ? null : `The number in the table is ${attendees}, from start.gg. These are the ${ids.length} `
-        + "people on this date's saved bracket lists, without anyone who only got DQed that night.";
+        + "people on this date's saved bracket lists, without anyone who only got DQed at that event.";
       return opensPeople(`att:${date}:${attendees}`, attendees, `${date} · ${count(ids.length, 'player')}`, ids, note);
     },
     // wins and top 8s from any group of brackets, like redemption or a side bracket, each opening its own results

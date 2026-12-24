@@ -137,7 +137,7 @@ export default {
     },
     {
       file: 'nasb.html', events: 'nasb',
-      note: 'Only the Nickelodeon All-Star Brawl side brackets from UB club nights. Every number here counts just these, and none of '
+      note: 'Only the Nickelodeon All-Star Brawl side brackets from UB club events. Every number here counts just these, and none of '
         + 'them count toward Ultimate or Melee.',
     },
   ],
