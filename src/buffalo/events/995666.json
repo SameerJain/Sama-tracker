@@ -3,10 +3,20 @@
     "id": 595725,
     "name": "Monday Night SmashBall @ Heart of The Game #33",
     "slug": "tournament/monday-night-smashball-heart-of-the-game-33",
-    "startAt": 1696284000,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 32,
+    "startAt": 1696284000,
+    "endAt": 1696298400,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 103566
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 995666,
@@ -196,6 +206,17 @@
           "id": 2454881,
           "tag": "Squeegee",
           "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "716 | Plum",
+      "players": [
+        {
+          "id": 2308594,
+          "tag": "Plum",
+          "slug": "user/6512a980"
         }
       ]
     }
@@ -491,6 +512,7 @@
     }
   ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/monday-night-smashball"
+  "complete": true,
+  "fetchedAt": 1798216896393,
+  "source": "start.gg"
 }

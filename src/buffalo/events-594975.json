@@ -1,0 +1,22 @@
+[
+  {
+    "id": 994342,
+    "name": "HDR Singles",
+    "slug": "tournament/ub-smash-club-off-week-2-fall-2023-doubles/event/hdr-singles",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 994344,
+    "name": "Ultimate Doubles",
+    "slug": "tournament/ub-smash-club-off-week-2-fall-2023-doubles/event/ultimate-doubles",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

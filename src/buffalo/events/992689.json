@@ -3,8 +3,20 @@
     "id": 594121,
     "name": "UB Playing Melee #7",
     "slug": "tournament/ub-playing-melee-7",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Mary Talbert Way #150, Buffalo, NY 14228, USA",
+    "numAttendees": 12,
     "startAt": 1695852000,
-    "isOnline": false
+    "endAt": 1695870000,
+    "isOnline": false,
+    "lat": 43.0011595,
+    "lng": -78.7861882,
+    "owner": {
+      "id": 171588
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 992689,
@@ -32,7 +44,8 @@
       "players": [
         {
           "id": 3913313,
-          "tag": "sharkgirlthighs"
+          "tag": "sharkgirlthighs",
+          "slug": null
         }
       ]
     },
@@ -41,7 +54,8 @@
       "players": [
         {
           "id": 3653818,
-          "tag": "Christoker"
+          "tag": "Christoker",
+          "slug": null
         }
       ]
     },
@@ -120,7 +134,7 @@
       "players": [
         {
           "id": 3648910,
-          "tag": "Logarithm",
+          "tag": "Lagarithm",
           "slug": "user/b29fa1bc"
         }
       ]
@@ -187,7 +201,7 @@
       "players": [
         {
           "id": 3648910,
-          "tag": "Logarithm",
+          "tag": "Lagarithm",
           "slug": "user/b29fa1bc"
         }
       ]
@@ -222,6 +236,50 @@
           "id": 1176894,
           "tag": "Samatron",
           "slug": "user/f64a83c8"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Dammed/Cobalt | sharkgirlthighs",
+      "players": [
+        {
+          "id": 3913313,
+          "tag": "sharkgirlthighs",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Smelvin",
+      "players": [
+        {
+          "id": 2994432,
+          "tag": "Smelvin",
+          "slug": "user/808d0794"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BRB | MM | PEACEPRIZE",
+      "players": [
+        {
+          "id": 1385888,
+          "tag": "PEACEPRIZE",
+          "slug": "user/4de5a445"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Christoker",
+      "players": [
+        {
+          "id": 3653818,
+          "tag": "Christoker",
+          "slug": null
         }
       ]
     }
@@ -328,7 +386,7 @@
       "lPlayers": [
         {
           "id": 3648910,
-          "tag": "Logarithm"
+          "tag": "Lagarithm"
         }
       ],
       "wScore": 3,
@@ -358,7 +416,7 @@
       "wPlayers": [
         {
           "id": 3648910,
-          "tag": "Logarithm"
+          "tag": "Lagarithm"
         }
       ],
       "lPlayers": [
@@ -394,7 +452,7 @@
       "wPlayers": [
         {
           "id": 3648910,
-          "tag": "Logarithm"
+          "tag": "Lagarithm"
         }
       ],
       "lPlayers": [
@@ -508,7 +566,7 @@
       "lPlayers": [
         {
           "id": 3648910,
-          "tag": "Logarithm"
+          "tag": "Lagarithm"
         }
       ],
       "wScore": 3,
@@ -592,7 +650,7 @@
       "wPlayers": [
         {
           "id": 3648910,
-          "tag": "Logarithm"
+          "tag": "Lagarithm"
         }
       ],
       "lPlayers": [
@@ -911,6 +969,7 @@
       "setId": "65683101"
     }
   ],
-  "complete": false,
-  "source": "research_notes/ub-smash-royale"
+  "complete": true,
+  "fetchedAt": 1798216896393,
+  "source": "start.gg"
 }
