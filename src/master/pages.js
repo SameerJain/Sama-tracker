@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { extname } from 'node:path';
 import { isMultiGuild, state } from '../store.js';
+import { botPicture } from './bot.js';
 import { ownPage } from './discord-login.js';
 import { siteUrl } from './guard.js';
 
@@ -91,8 +92,10 @@ const keptFor = ({ days }) => (days
 
 function filledIn(html, query, loggedIn) {
   const [problem, next] = [query.get('problem'), query.get('next')];
+  const picture = botPicture();
   return html
     .replace('<!-- account -->', () => (loggedIn ? '<a href="/servers">Your servers</a>' : '<a href="/login">Log in</a>'))
+    .replace('<!-- bot-picture -->', () => (picture ? `<img src="${picture}" alt="" width="96" height="96" />` : ''))
     .replace('<!-- kept -->', () => keptFor(state.retention))
     // a single-server build has nowhere else to go
     .replace('<!-- add -->', () => (isMultiGuild() ? ADD : ''))

@@ -5,7 +5,7 @@ import {
   AI_GROUPS, CHANNEL_AREAS, FUN_LIMITS, LIST_POSTS, MESSAGE_TYPES, PLAYER_POSTS, REG_REMINDER_LABELS, STARTING_LISTS, STAT_REPLY_MODES,
   SWITCH_ABOUT, THREAD_MODES, TOURNAMENT_POSTS, activePause, aiAllowed, hasTooBigEvent, messageSettings, savedList, switchedOn,
 } from '../message-settings.js';
-import { COMMAND_GROUPS, notificationOption } from '../commands/groups.js';
+import { COMMAND_GROUPS, STAT_COMMANDS, notificationOption } from '../commands/groups.js';
 import { FEEDBACK_TYPES } from '../commands/options.js';
 import { MODEL } from '../fun/generated.js';
 import { accessIn, turnedAway } from './access.js';
@@ -32,6 +32,7 @@ const LABELS = {
   commands: COMMANDS,
   discordOnly: DISCORD_ONLY,
   groups: COMMAND_GROUPS,
+  statCommands: [...STAT_COMMANDS],
   features: FEATURES,
   presets: PRESETS,
   switches: MESSAGE_TYPES,

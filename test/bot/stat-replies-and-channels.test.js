@@ -196,6 +196,20 @@ test('stat buttons stay private in Private mode and when pressed on a private me
   assert.match(wrongBtn.calls[0][1].content, /Use stat commands in <#stats-ch>/);
 });
 
+test('/wrapped has its own switch, and its answers still go where the other stat lookups do', async () => {
+  setupPlayersAndApi();
+  state.channels = { stats: 'stats-ch' };
+  const ask = async (name) => {
+    const run = makeInteraction(name, { channelId: 'posts' });
+    await handleCommand(run);
+    return run.calls[0][1].content;
+  };
+  assert.match(await ask('wrapped'), /Use stat commands in <#stats-ch>/);
+  state.messages = { commandsOff: ['wrapped'] };
+  assert.match(await ask('wrapped'), /turned off in this server \(\*\*Wrapped\*\*\)/);
+  assert.match(await ask('my-stats'), /Use stat commands in <#stats-ch>/);
+});
+
 test('/t-o channels configures areas, validates permissions/conflicts, routes commands and background posts, and falls back safely', async () => {
   setupPlayersAndApi();
   // viewing defaults

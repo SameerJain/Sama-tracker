@@ -23,7 +23,7 @@ function runNote(page) {
   if (snap.discordOnly.includes(open)) {
     return markup`<p class="about">${who} This one pings people, so it only runs in Discord.</p>`;
   }
-  const statsChannel = snap.groups.stats.commands.includes(open) && snap.areaChannels.stats;
+  const statsChannel = snap.statCommands.includes(open) && snap.areaChannels.stats;
   return markup`
     <p class="about">
       ${who} <b>Run here</b> shows the answer only on this page. <b>Run in Discord</b> also posts it

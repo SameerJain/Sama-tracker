@@ -7,6 +7,9 @@ export function setMasterClient(value) {
   client = value;
 }
 
+// the bot's own picture, once it's logged in
+export const botPicture = () => client?.user?.displayAvatarURL({ extension: 'png', size: 256 });
+
 export const connectedServer = (id) => client?.guilds.cache.get(id);
 
 // the bot's owner, or the team owner for an app a team owns

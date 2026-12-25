@@ -97,8 +97,8 @@ export const isMultiGuild = () => process.env.MULTI_GUILD === 'true';
 // funModel is the Claude model new fun posts are made with, one per bot like the queues, picked on /master. null is
 // the default in fun/generated.js.
 // billsMeta and sabresMeta each hold { lastImage, kinds }, so the team no-repeat and even photo/gif rotation survive a restart too.
-// newGroupsSet, setupGroupSet and feedbackGroupSet mean offWithTheRest below already ran on this file for those groups, so it
-// never runs twice.
+// newGroupsSet, setupGroupSet, feedbackGroupSet and wrappedGroupSet mean offWithTheRest below already ran on this file for
+// those groups, so it never runs twice.
 // emergency is the website's kill switch: { killed, awaiting, at }. killed stops every loop and command
 // (the page itself still answers, so it can be rolled back, deployed latest, or restarted from there).
 // awaiting is 'rollback' after a rollback until deploy latest clears it, so that button survives a restart.
@@ -142,10 +142,10 @@ const emptyGuild = {
 // read their guild's copy through the state proxy below. deploy is one per bot. the fun queues and the sports
 // rotation are one per bot too: posts get made ahead at startup, outside any server, so a per-server copy
 // would save them where no command reads them. dmsSent is one per bot since a DM goes to the person, not a server
-const GLOBAL_KEYS = new Set(['deploy', 'guilds', 'funQueue', 'funModel', 'billsMeta', 'sabresMeta', 'dmsSent', 'newGroupsSet', 'setupGroupSet', 'feedbackGroupSet', 'emergency', 'retention', 'ops', 'users', 'webSessions', 'audit', 'aiLimits', 'optedOut', 'blockedServers', 'perksSet']);
+const GLOBAL_KEYS = new Set(['deploy', 'guilds', 'funQueue', 'funModel', 'billsMeta', 'sabresMeta', 'dmsSent', 'newGroupsSet', 'setupGroupSet', 'feedbackGroupSet', 'wrappedGroupSet', 'emergency', 'retention', 'ops', 'users', 'webSessions', 'audit', 'aiLimits', 'optedOut', 'blockedServers', 'perksSet']);
 const empty = {
   ...structuredClone(emptyGuild),
-  deploy: null, guilds: {}, funQueue: {}, funModel: null, billsMeta: {}, sabresMeta: {}, dmsSent: [], newGroupsSet: true, setupGroupSet: true, feedbackGroupSet: true,
+  deploy: null, guilds: {}, funQueue: {}, funModel: null, billsMeta: {}, sabresMeta: {}, dmsSent: [], newGroupsSet: true, setupGroupSet: true, feedbackGroupSet: true, wrappedGroupSet: true,
   emergency: { killed: false, awaiting: null, at: null },
   retention: { days: 0 },
   ops: {},
@@ -217,6 +217,8 @@ export function cleanState(parsed) {
     if (!parsed?.newGroupsSet) offWithTheRest(server.messages, FIRST_GROUPS, NEW_GROUPS);
     if (!parsed?.setupGroupSet) offWithTheRest(server.messages, [...FIRST_GROUPS, ...NEW_BEFORE_PFP], ['setup']);
     if (!parsed?.feedbackGroupSet) offWithTheRest(server.messages, [...FIRST_GROUPS, ...NEW_BEFORE_PFP, 'setup'], ['pfp', 'feedback']);
+    // /wrapped was one of the stat lookups until 2026-12-25, so it starts out however those are
+    if (!parsed?.wrappedGroupSet) offWithTheRest(server.messages, ['stats'], ['wrapped']);
     // a server from before perks keeps everything it had
     if (!parsed?.perksSet) server.perks = { ai: true, unlimited: true };
     for (const key of RETIRED_KEYS) delete server[key];

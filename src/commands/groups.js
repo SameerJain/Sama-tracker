@@ -29,10 +29,12 @@ const COMMAND_GROUPS = {
   stats: {
     label: 'Stat lookups',
     commands: [
-      'my-stats', 'stats', 'rivals', 'milestones', 'compare', 'wrapped', 'recent', 'run', 'progress', 'h2h', 'predict', 'scout', 'doubles',
+      'my-stats', 'stats', 'rivals', 'milestones', 'compare', 'recent', 'run', 'progress', 'h2h', 'predict', 'scout', 'doubles',
       'characters', 'profile', MEMBER_H2H, MEMBER_SCOUT,
     ],
   },
+  // on its own, so a server can have it only at the end of the year
+  wrapped: { label: 'Wrapped', commands: ['wrapped'] },
   tournaments: {
     label: 'Tournament lookups',
     commands: ['tracked-upcoming', 'bracket-path', 'stream_link', 'who-registered', 'registration-warn'],
@@ -45,6 +47,9 @@ const COMMAND_GROUPS = {
   feedback: { label: 'Feedback', commands: ['feedback'] },
   setup: { label: 'TO setup', commands: ['t-o auto-posts', 't-o standings', 't-o schedule', 't-o channels', 't-o feature-select', 't-o role'] },
 };
+
+// the ones whose answers follow stat_replies and can have a channel of their own
+const STAT_COMMANDS = new Set([...COMMAND_GROUPS.stats.commands, ...COMMAND_GROUPS.wrapped.commands]);
 
 const groupNames = new Map(Object.entries(COMMAND_GROUPS)
   .flatMap(([group, { commands }]) => commands.map((name) => [name, group])));
@@ -100,5 +105,5 @@ function shownHere(path, name) {
 }
 
 export {
-  ANYWHERE, COMMAND_GROUPS, MEMBER_H2H, MEMBER_SCOUT, groupOf, notificationOption, shownHere, startingMessages, webOnlyCommand,
+  ANYWHERE, COMMAND_GROUPS, MEMBER_H2H, MEMBER_SCOUT, STAT_COMMANDS, groupOf, notificationOption, shownHere, startingMessages, webOnlyCommand,
 };

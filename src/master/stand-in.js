@@ -5,7 +5,7 @@ import { client, userOf } from './bot.js';
 import { atLeast } from './levels.js';
 import { readOptions } from './options.js';
 import { postsChannelId, state } from '../store.js';
-import { COMMAND_GROUPS } from '../commands/groups.js';
+import { STAT_COMMANDS } from '../commands/groups.js';
 import { funCommands } from '../fun/index.js';
 
 // these only make sense as a post in the channel: a ping for someone, or a fun post taken off its made-ahead queue.
@@ -48,7 +48,7 @@ const TO_POST = [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessag
 // where a command's public answer goes. the stats commands can have a channel of their own
 function answerChannel(command, guild, by) {
   const main = postsChannelId();
-  const isStats = COMMAND_GROUPS.stats.commands.includes(command.name);
+  const isStats = STAT_COMMANDS.has(command.name);
   const channel = guild?.channels.cache.get(main && isStats ? state.channels.stats ?? main : main);
   if (channel?.send) {
     if (atLeast(by.level, 'admin') || channel.permissionsFor(by.member)?.has(TO_POST)) return channel;

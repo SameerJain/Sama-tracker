@@ -46,11 +46,20 @@ test('a server that had every command group off gets the newer groups off too, o
   const off = (from, id) => from.guilds[id].messages.commandsOff;
   assert.deepEqual([...saved.messages.commandsOff].sort(), all);
   assert.deepEqual([...off(saved, 'lean')].sort(), all);
-  assert.deepEqual(off(saved, 'some'), firstGroups.slice(1));
+  // stat lookups are off here, so wrapped is too
+  assert.deepEqual(off(saved, 'some'), [...firstGroups.slice(1), 'wrapped']);
   assert.equal(off(saved, 'all'), undefined);
   // a TO who turns a newer one back on keeps it on through a restart
   saved.guilds.lean.messages.commandsOff = firstGroups;
   assert.deepEqual(off(cleanState(JSON.parse(JSON.stringify(saved))), 'lean'), firstGroups);
+});
+
+test('/wrapped starts out however the stat lookups were when it got its own switch, once', () => {
+  const off = (commandsOff, done) => cleanState({ newGroupsSet: true, messages: { commandsOff }, ...done }).messages.commandsOff;
+  assert.deepEqual(off(['fun', 'stats']), ['fun', 'stats', 'wrapped']);
+  assert.deepEqual(off(['fun']), ['fun']);
+  // turned back on by itself, it stays on through a restart
+  assert.deepEqual(off(['stats'], { wrappedGroupSet: true }), ['stats']);
 });
 
 test('a server with everything off when the setup commands got a switch has them off too, once', async () => {

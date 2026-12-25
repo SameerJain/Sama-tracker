@@ -3,7 +3,7 @@ import { inGuildContext, isMultiGuild, postsChannelId, state } from '../store.js
 import { activePause, commandsOn, commandsPaused, messageSettings, switchedOn, withSetup } from '../message-settings.js';
 import { t } from '../i18n/index.js';
 import { publicSite } from '../master/guard.js';
-import { ANYWHERE, COMMAND_GROUPS, MEMBER_SCOUT, groupOf, webOnlyCommand } from './groups.js';
+import { ANYWHERE, COMMAND_GROUPS, MEMBER_SCOUT, STAT_COMMANDS, groupOf, webOnlyCommand } from './groups.js';
 
 // whether a command can run here, right now, and who gets to see the answer. the website is let past every switch, since
 // those are for discord. interaction.site is how much that person can do there, see master/levels.js, and
@@ -11,7 +11,6 @@ import { ANYWHERE, COMMAND_GROUPS, MEMBER_SCOUT, groupOf, webOnlyCommand } from 
 
 // /scout, /run and Scout them always answer privately, whatever /t-o feature-select stat_replies says
 export const ALWAYS_PRIVATE = new Set(['scout', 'run', MEMBER_SCOUT]);
-export const STAT_COMMANDS = new Set(COMMAND_GROUPS.stats.commands);
 // the ones a TO needs before a bot channel is set
 const SETUP_COMMANDS = ['t-o pause', 't-o auto-posts', 't-o standings', 't-o schedule', 't-o channels', 't-o feature-select'];
 

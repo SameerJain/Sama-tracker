@@ -16,6 +16,7 @@ export const FEATURES = [
   { label: 'Slippi ranked', group: 'slippi', posts: ['slippi'] },
   { label: 'Discord events', posts: ['events'] },
   { label: 'Stat lookups', group: 'stats' },
+  { label: 'Wrapped', group: 'wrapped' },
   { label: 'Set results', posts: ['sets'] },
   { label: 'Stream notifications', posts: ['streams'] },
   { label: 'Registration reminders and DMs', posts: ['registration'] },

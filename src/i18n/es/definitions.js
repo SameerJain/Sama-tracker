@@ -198,6 +198,7 @@ export default {
   'Matchmaking': 'Matchmaking',
   'Slippi commands': 'Comandos de Slippi',
   'Stat lookups': 'Estadísticas',
+  'Wrapped': 'Wrapped',
   'On or off. Leave out to see them all': 'Activado o apagado. Déjalo vacío para verlos todos',
   'Tournament lookups': 'Consultas de torneos',
   'Player tracking': 'Seguir jugadores',

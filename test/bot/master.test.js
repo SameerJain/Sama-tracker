@@ -74,6 +74,12 @@ test('a link to the site shows its name, what it does and a picture', async () =
   assert.deepEqual([picture.protocol.startsWith('http'), Buffer.from(sent.body).subarray(1, 4).toString()], [true, 'PNG']);
 });
 
+test('the browser tab shows josh allen, on every kind of page', async () => {
+  for (const path of ['/', '/login', '/nope']) {
+    assert.match((await request(path)).body, /<link\s+rel="icon"[^>]+static\.clubs\.nfl\.com\/[^"]+\.png"/);
+  }
+});
+
 test('a page only runs its own files, nothing keeps a copy, and no other site may frame it', async () => {
   const cookie = logIn(OWNER);
   for (const path of ['/', '/login', '/servers', '/nope']) {
@@ -98,6 +104,15 @@ test('a query is read carefully, and a page address only answers a read', async 
   assert.equal((await request('/api/server?xid=other&id=home', { cookie })).json().current, 'home');
   assert.equal((await request('/api/server?id=%', { cookie })).status, 403);
   for (const path of ['/', '/servers', '/api/me', '/api/nope']) assert.equal((await request(path, { method: 'POST', cookie })).handled, false, path);
+});
+
+test('the login page has the bot\'s own picture once discord is up', async () => {
+  const pictures = async (path) => (await request(path)).body.match(/<img src="https:[^>]+>/g);
+  setMasterClient({ user: { displayAvatarURL: ({ extension }) => `https://cdn.example/bot.${extension}` } });
+  assert.deepEqual(await pictures('/login'), ['<img src="https://cdn.example/bot.png" alt="" width="96" height="96" />']);
+  assert.equal(await pictures('/privacy'), null);
+  setMasterClient(null);
+  assert.equal(await pictures('/login'), null);
 });
 
 test('before discord is up, a command still runs, with no server to look at', async () => {
