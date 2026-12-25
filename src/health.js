@@ -3,7 +3,7 @@ import { handleMaster } from './master/index.js';
 import { state } from './store.js';
 
 // railway asks /health before switching traffic to a new deploy, so it only answers 200 once the bot is logged in and
-// tracking. /master is served from the same port
+// tracking. the website is served from the same port
 let ready = false;
 let server;
 
@@ -22,7 +22,7 @@ export function setHealthReady(value) {
 }
 
 function healthStatus() {
-  // a killed bot is still up, and /master has to stay reachable to bring it back
+  // a killed bot is still up, and the website has to stay reachable to bring it back
   if (state.emergency.killed) return [200, 'killed'];
   return ready ? [200, 'ok'] : [503, 'starting'];
 }

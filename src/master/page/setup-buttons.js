@@ -5,7 +5,7 @@ import { markup } from './markup.js';
 import { serverName, tell } from './page.js';
 import { actions, button, plural, table } from './parts.js';
 
-// the overview's buttons that show what they'd do before doing it: server presets and tracking players in bulk
+// the buttons that show what they'd do before doing it: server presets and tracking players in bulk
 
 const ABOUT_PRESETS = {
   little: 'For following friends: their sets, placements and a weekly recap.',
@@ -40,7 +40,7 @@ function presetChanges(snap, { groups, posts, settings }) {
   ];
 }
 
-const moveOutToPresets = ({ $, out }) => $('view').querySelector('[data-preset-details]').append(out);
+const moveOutToPresets = ({ $, out }) => $('view').querySelector('[data-preset-details]')?.append(out);
 
 // a preset over a half saved switch could undo either one
 function stillSaving(page) {
@@ -83,7 +83,7 @@ export async function applyPreset(page, preset) {
   tell(page, 'Applying settings…');
   const { registered } = await act(page, 'apply-preset', { preset, confirmed: true, expires });
   if (page.snap.current !== server) return;
-  await load(page, false);
+  await load(page);
   if (page.snap.current !== server || page.open) return;
   moveOutToPresets(page);
   if (registered) return tell(page, `Applied ${page.snap.presets[preset].name} to ${serverName(page)}.`);
@@ -95,15 +95,17 @@ export async function previewTracking(page, source) {
   tell(page, 'Checking...');
   const found = await act(page, 'preview-tracking', { source, tournament: page.$('tournament-link').value });
   if (page.snap.current !== server) return;
-  const { name, total, matched, adding, tags, token } = found;
+  const { name, total, matched, adding, fits, tags, token } = found;
   const outOf = total == null ? '' : ` out of ${total}`;
-  tell(page, `${name} · ${matched} matched${outOf}. ${matched - adding} already tracked. ${adding} to add to ${serverName(page)}.`);
-  if (!adding) return;
+  let room = '';
+  if (fits < adding) room = fits ? ` There's only room for ${fits} more here.` : ' This server already tracks as many players as it can.';
+  tell(page, `${name} · ${matched} matched${outOf}. ${matched - adding} already tracked. ${adding} to add to ${serverName(page)}.${room}`);
+  if (!fits) return;
   page.out.insertAdjacentHTML(
     'beforeend',
     markup`
-    <p>${tags.join(', ')}${adding > tags.length && '…'}</p>
-    ${button(`Track ${plural(adding, 'player')}`, { 'data-track': token })}`,
+    <p>${tags.slice(0, fits).join(', ')}${fits > tags.length && '…'}</p>
+    ${button(`Track ${plural(fits, 'player')}`, { 'data-track': token })}`,
   );
 }
 
@@ -113,5 +115,5 @@ export async function trackPlayers(page, token) {
   const { added } = await act(page, 'track-players', { token });
   if (page.snap.current !== server) return;
   tell(page, `Added ${plural(added, 'player')} to ${serverName(page)}.`);
-  await load(page, false);
+  await load(page);
 }

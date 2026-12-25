@@ -1,4 +1,4 @@
-import { state } from './store.js';
+import { isMultiGuild, state } from './store.js';
 import { DEFAULT_RECAP_SCHEDULE, DEFAULT_UPCOMING_SCHEDULE } from './stats/reports.js';
 
 // /t-o standings adds separate posts without changing the saved-list filters.
@@ -28,6 +28,9 @@ export const SWITCHES = {
   ...STANDINGS,
 };
 export const MESSAGE_TYPES = Object.fromEntries(Object.entries(SWITCHES).map(([type, { label }]) => [type, label]));
+// what tracking a player or a tournament posts, when it's on
+export const PLAYER_POSTS = ['placements', 'sets', 'streams'];
+export const TOURNAMENT_POSTS = ['sets', 'streams', 'calls', 'next', 'starting', 'placements', 'top8', 'registration'];
 // what each one posts, in a line, so the switches read as different things
 export const SWITCH_ABOUT = Object.fromEntries(Object.entries(SWITCHES).map(([type, { about }]) => [type, about]));
 // where set results, stream alerts, match calls and next opponents go, named the way /t-o auto-posts lists them
@@ -59,7 +62,7 @@ export function messageEnabled(type, dueAt) {
   return dueAt == null || dueAt >= Math.max(messages.enabledAt?.[type] ?? 0, messages.pause?.until ?? 0);
 }
 
-// how often fun posts can go out, so a full channel can't be flooded with them. /master changes them per server.
+// how often fun posts can go out, so a full channel can't be flooded with them. the website changes them per server.
 // 0 turns one off
 export const FUN_LIMITS = {
   user: { label: 'Seconds between one person\'s fun posts', start: 30, max: 3600 },
@@ -125,13 +128,39 @@ export const CHANNEL_AREAS = {
 
 const DEFAULT_SWITCHES = Object.fromEntries(Object.entries(SWITCHES).map(([type, { startsOff }]) => [type, !startsOff]));
 
-// the password for the owner's web page, /master. none means there is no page
-export const masterKey = (env = process.env) => env.MASTER_KEY ?? env.ADMIN_SECRET ?? '';
+// the owner's recovery key for the website, for when discord can't log anyone in
+export const masterKey = () => process.env.MASTER_KEY ?? '';
+// whether anyone can get into the website: with discord, or the owner with the key
+export const hasWebsite = () => Boolean(process.env.DISCORD_CLIENT_SECRET || masterKey());
 
-// without the page, the setup commands are the only way to change anything, so they're always on
+// the commands that cost a claude answer. in a bot that's in many servers, its owner says which ones get them
+export const AI_GROUPS = ['fun', 'samai', 'ask'];
+export const aiAllowed = () => !isMultiGuild() || Boolean(state.perks?.ai);
+
+// how much one server can have tracked at once, since every server's checks share start.gg's 80 requests a minute. the
+// bot's owner can lift it for one. tournaments that are over don't count. entrants is the most in one event, since a live
+// one gets read whole every 30 seconds. socials is links in /socials, which only take up space
+export const TRACK_LIMITS = { players: 100, tournaments: 10, entrants: 256, socials: 50 };
+const isLimited = () => isMultiGuild() && !state.perks?.unlimited;
+export const isTooBig = (entrants) => isLimited() && (entrants ?? 0) > TRACK_LIMITS.entrants;
+export const hasTooBigEvent = ({ events }) => (events ?? []).some(({ numEntrants }) => isTooBig(numEntrants));
+const COUNTS = {
+  players: () => Object.keys(state.players).length,
+  tournaments: () => Object.values(state.tournaments).filter((tournament) => tournament.tracked && !tournament.resultsPosted).length,
+  socials: () => state.socials.length,
+};
+export const trackedCount = (kind) => COUNTS[kind]();
+// how many more this server can track. before is how many there were when something got removed, so an Undo in a server
+// that was already past the limit still puts everything back
+export function trackingRoom(kind, before = 0) {
+  if (!isLimited()) return Infinity;
+  return Math.max(0, Math.max(TRACK_LIMITS[kind], before) - trackedCount(kind));
+}
+
+// without the website, the setup commands are the only way to change anything, so they're always on
 function disabledCommands() {
   const { commandsOff } = state.messages;
-  return Array.isArray(commandsOff) ? commandsOff.filter((group) => group !== 'setup' || masterKey()) : [];
+  return Array.isArray(commandsOff) ? commandsOff.filter((group) => group !== 'setup' || hasWebsite()) : [];
 }
 
 export function messageSettings() {
@@ -145,8 +174,8 @@ export function messageSettings() {
   return {
     ...DEFAULT_SWITCHES, ...DEFAULT_RECAP_SCHEDULE, ...DEFAULT_UPCOMING_SCHEDULE, eventLength: DEFAULT_EVENT_LENGTH_HOURS, startingMax: DEFAULT_STARTING_MAX, autoTrackPlayers: 0,
     ...state.messages, threads, startingList, statReplies, regReminders, commandsOff: disabledCommands(), autoTrackNames,
-    // website-only controls leave Discord's picker, but only while the web page exists to change them on
-    webOnly: state.messages.webOnly === true && Boolean(masterKey()),
+    // website-only controls leave Discord's picker, but only while there's a website to change them on
+    webOnly: state.messages.webOnly === true && hasWebsite(),
     funLimits: { ...DEFAULT_FUN_LIMITS, ...state.messages.funLimits },
   };
 }
@@ -165,11 +194,14 @@ export const NOTIFICATION_POSTS = {
 };
 export const activeNotifications = () => Object.keys(NOTIFICATION_POSTS).filter((key) => switchedOn(NOTIFICATION_POSTS[key]));
 export const commandsOn = (group) => !disabledCommands().includes(group)
-  // /master is the only place to read it
-  && (group !== 'feedback' || Boolean(masterKey()))
+  // the website is the only place to read it
+  && (group !== 'feedback' || hasWebsite())
+  && (!AI_GROUPS.includes(group) || aiAllowed())
   && (group !== 'pings' || activeNotifications().length > 0);
-// adds how a TO changes something, unless the command for it is off in discord too, or website-only controls took it
-export const withSetup = (line, how) => (commandsOn('setup') && !(state.messages.webOnly === true && masterKey()) ? `${line} ${how}` : line);
+// whether TOs have the setup commands in discord: website-only controls take them, and so does their own switch
+export const setupInDiscord = () => commandsOn('setup') && !messageSettings().webOnly;
+// adds how a TO changes something, unless the command for it isn't there
+export const withSetup = (line, how) => (setupInDiscord() ? `${line} ${how}` : line);
 
 // the role /notification-settings registration hands out and reg reminders ping, so one ping reaches everyone
 // who opted in instead of naming each of them

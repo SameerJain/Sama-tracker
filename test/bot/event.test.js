@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { MessageFlags } from 'discord.js';
+import { MessageFlags, PermissionFlagsBits, PermissionsBitField } from 'discord.js';
 import { fakeInteraction } from '../helpers/interaction.js';
 import '../helpers/startgg.js';
 import { state } from '../../src/store.js';
@@ -70,7 +70,7 @@ globalThis.fetch = async (_url, options) => {
   throw new Error(`no fake for ${query.slice(0, 80)}`);
 };
 
-// a server whose scheduled events live in store. allowed is whether the bot has Manage Events. roles is the
+// a server whose scheduled events live in store. allowed is whether the bot has Create Events. roles is the
 // server's roles, edited what the sync changed
 function fakeGuild({ events = null, guildId = 'guild-1', allowed = true, roles = new Map() } = {}) {
   const created = [];
@@ -212,7 +212,7 @@ test('an already started tournament and one with no start time say so', async ()
   assert.match(edited(missing).content, /no start time/);
 });
 
-test('missing manage events permission says so instead of throwing', async () => {
+test('a missing create events permission says so instead of throwing', async () => {
   await reset();
   const run = interaction({ tournament: 'start.gg/tournament/soon' });
   run.guild.scheduledEvents.create = async () => {
@@ -221,7 +221,7 @@ test('missing manage events permission says so instead of throwing', async () =>
     throw err;
   };
   await handleCommand(run);
-  assert.match(edited(run).content, /Manage Events/);
+  assert.match(edited(run).content, /Create Events/);
 });
 
 test('making an event leaves tracking to /t-o tournament add', async () => {
@@ -332,14 +332,18 @@ test('with /settings posts events on, each upcoming tracked tournament gets one 
   assert.deepEqual(asked, ['registration 6', 'registration 10']);
 });
 
-test('without Manage Events, automatic events ask start.gg nothing', async () => {
+test('without Create Events, automatic events ask start.gg nothing, and Manage Events doesn\'t stand in for it', async () => {
   await reset();
   state.messages = { events: true };
   state.tournaments = trackedTournaments();
-  const { guild, created } = fakeGuild({ allowed: false });
+  const { guild, created } = fakeGuild();
+  guild.members.me.permissions = new PermissionsBitField(PermissionFlagsBits.ManageEvents);
   await tracker.makeTournamentEvents(guild);
   assert.equal(created.length, 0);
   assert.deepEqual(asked, []);
+  guild.members.me.permissions = new PermissionsBitField(PermissionFlagsBits.CreateEvents);
+  await tracker.makeTournamentEvents(guild);
+  assert.ok(created.length > 0);
   state.messages = {};
 });
 
@@ -626,7 +630,7 @@ test('discord turning an event down for permissions says so in the server\'s lan
     create: async () => { throw Object.assign(new Error('Missing Permissions'), { code: 50013 }); },
   } };
   try {
-    assert.match((await ensureDiscordEvent(soon, denied)).error, /Gestionar eventos/);
+    assert.match((await ensureDiscordEvent(soon, denied)).error, /Crear eventos/);
   } finally {
     state.messages.language = before;
   }

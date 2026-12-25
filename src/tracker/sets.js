@@ -6,7 +6,7 @@ import { messageEnabled, resultColors, setCounts } from '../message-settings.js'
 import { HOUR, secondsNow } from '../time.js';
 import { playingIn } from './pings.js';
 import { editPost, setIds, stillWatched, stopWatching, watchPost } from './posts.js';
-import { eventIds, eventsOf, named, tournamentOf, trackedLive } from './saved-tournament.js';
+import { eventIds, eventsToRead, named, tournamentOf, trackedLive } from './saved-tournament.js';
 import { CATCH_UP_HOURS, currentChannel, health } from './shared.js';
 import { tournamentPosts } from './threads.js';
 
@@ -62,7 +62,7 @@ async function finishedSets(players, checkedAt) {
   for (const tournament of trackedLive('sets', checkedAt)) {
     const theirs = windowFrom(tournament.lastCheck ?? checkedAt);
     try {
-      for (const set of await startgg.getEventSets(eventIds(eventsOf(tournament)), theirs - OVERLAP_SECONDS)) {
+      for (const set of await startgg.getEventSets(eventIds(eventsToRead(tournament)), theirs - OVERLAP_SECONDS)) {
         found.set(set.id, { set, from: Math.min(found.get(set.id)?.from ?? Infinity, theirs) });
       }
       tournaments.push(tournament);

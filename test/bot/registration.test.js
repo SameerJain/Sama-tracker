@@ -333,6 +333,13 @@ test('/t-o tournament add tracks the tournament following /t-o auto-posts, with 
   assert.match(edit[1].content, /^Tracking Local\.\n-# Every set, stream alert, match call, next opponent, top 8 and reg reminder that `\/t-o auto-posts` has on posts from it\.\nNo reg reminders\./);
   assert.deepEqual(edit[1].allowedMentions, { parse: [] });
 
+  // with every post it could make off, it says that instead
+  delete state.tournaments[5];
+  state.messages = Object.fromEntries(['sets', 'streams', 'calls', 'next', 'starting', 'placements', 'top8', 'registration'].map((type) => [type, false]));
+  const quiet = interaction('t-o', { tournament: 'start.gg/tournament/local' }, undefined, undefined, { group: 'tournament', subcommand: 'add' });
+  await handleCommand(quiet);
+  assert.match(quiet.calls.find(([kind]) => kind === 'edit')[1].content, /^Tracking Local\.\nThose posts are off here, so nothing posts yet\. A TO turns/);
+
   // a second time just says so
   const again = interaction('t-o', { tournament: 'local' }, undefined, undefined, { group: 'tournament', subcommand: 'add' });
   await handleCommand(again);

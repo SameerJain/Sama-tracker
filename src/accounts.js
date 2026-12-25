@@ -1,15 +1,28 @@
 import * as startgg from './startgg/index.js';
+import { hasTooBigEvent } from './message-settings.js';
 import { state, save } from './store.js';
 
 // about two majors' worth. the locals get seen again every reminder, so they stay in
 const MAX_ACCOUNTS = 5000;
+
+// people who deleted their data. the bot doesn't put their discord with a start.gg account again by itself, only once
+// they log in to the website or link themselves
+export const isOptedOut = (discordId) => state.optedOut.includes(discordId);
+export function optIn(discordId) {
+  if (!isOptedOut(discordId)) return;
+  state.optedOut = state.optedOut.filter((each) => each !== discordId);
+  save();
+}
+
+// a player or a slippi entry that Undo puts back, without the discord of someone who deleted their data in between
+export const asKept = (entry) => (isOptedOut(entry.discordId) ? { ...entry, discordId: undefined } : entry);
 
 // everyone in a participant list with discord connected, so /profile can find them later.
 // snowflakes are too big to be array indexes, so key order is the order they were last seen
 export function rememberAccounts(participants) {
   let changed = false;
   for (const { discordId, userId } of participants) {
-    if (!discordId || !userId) continue;
+    if (!discordId || !userId || isOptedOut(discordId)) continue;
     delete state.accounts[discordId];
     state.accounts[discordId] = userId;
     changed = true;
@@ -82,7 +95,7 @@ export function linkedElsewhere(discordId) {
 // the start.gg users saved for this one discord id: this server's first, then every other server's in a
 // multi-server build, so a server the bot just joined finds someone another server already knows. only ever
 // this discord id, and start.gg has to confirm it's connected, so it shows nothing else about another server
-function savedFor(discordId) {
+export function savedFor(discordId) {
   return [state, ...Object.values(state.guilds ?? {})].flatMap((place) => [
     ...Object.values(place.players ?? {}).filter((player) => player.discordId === discordId).map((player) => player.userId),
     place.links?.[discordId]?.userId,
@@ -91,7 +104,7 @@ function savedFor(discordId) {
 }
 
 // start.gg can't be searched by discord, so this tries the accounts the bot already has for it, then
-// everyone registered for a tracked tournament that isn't over. a match only counts if start.gg still has
+// everyone registered for a tournament this server tracks that isn't over. a match only counts if start.gg still has
 // this discord connected to it. null if nothing does
 export async function findAccount(discordId) {
   const found = await connected(discordId, savedFor(discordId));
@@ -102,17 +115,18 @@ export async function findAccount(discordId) {
     save();
   }
 
-  const participants = await registrations();
-  rememberAccounts(participants);
-  return connected(discordId, participants.filter((participant) => participant.discordId === discordId).map((participant) => participant.userId));
+  // only them, since most of these people are at other servers' tournaments
+  const theirs = (await registrations()).filter((participant) => participant.discordId === discordId);
+  rememberAccounts(theirs);
+  return connected(discordId, theirs.map((participant) => participant.userId));
 }
 
-// a tournament tracked by more than one server only costs one lookup
+// this server's only. everyone the others read is in their accounts already, and one person's command can't be allowed to
+// read every list the bot follows
 async function registrations() {
-  const servers = [state, ...Object.values(state.guilds)];
-  const ids = new Set(servers.flatMap((server) => Object.values(server.tournaments ?? {}))
-    .filter((tournament) => tournament.tracked && !tournament.resultsPosted).map((tournament) => tournament.id));
-  return (await Promise.all([...ids].map((id) => participantsOf(id).catch(() => [])))).flat();
+  const ids = Object.values(state.tournaments).filter((tournament) => tournament.tracked && !tournament.resultsPosted && !hasTooBigEvent(tournament))
+    .map((tournament) => tournament.id);
+  return (await Promise.all(ids.map((id) => participantsOf(id).catch(() => [])))).flat();
 }
 
 // Discord can check known IDs in batches. start.gg has no reverse lookup by Discord name or ID.

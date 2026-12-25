@@ -4,14 +4,14 @@ import { switchFunLanguage } from '../fun/index.js';
 import { LANGUAGES, listOf, permissionList, t } from '../i18n/index.js';
 import {
   MAX_AUTO_TRACK_NAME_LENGTH, MAX_AUTO_TRACK_NAMES, MAX_AUTO_TRACK_PLAYERS, MAX_EVENT_LENGTH_HOURS, MAX_STARTING_MAX, MESSAGE_TYPES,
-  MIN_EVENT_LENGTH_HOURS, MIN_STARTING_MAX, STARTING_LISTS, messageSettings,
+  MIN_EVENT_LENGTH_HOURS, MIN_STARTING_MAX, STARTING_LISTS, aiAllowed, messageSettings,
 } from '../message-settings.js';
 import { isMultiGuild, postsChannelId, state, save } from '../store.js';
 import { autoTrack, checkSportsNow, currentChannel, missingThreadPermissions } from '../tracker/index.js';
 import { setChannel } from '../tracker/shared.js';
 import { secondsNow } from '../time.js';
 import { channelChange, pinNote } from './channels.js';
-import { askFirst, confirmable } from './confirm.js';
+import { askFirst, confirmable, scopedKey } from './confirm.js';
 import { changesPicker, syncPicker } from './picker.js';
 import { replyEphemeral, replyInParts } from './replies.js';
 import { settingsLines } from './settings-text.js';
@@ -124,15 +124,17 @@ async function configureSettings(interaction) {
   if (changesPicker(changes)) await syncPicker(interaction);
 }
 
-// asked-about changes waiting on a button press, by the command's interaction id
+// asked-about changes waiting on a button press, by server, the command's interaction id and who ran it, since the
+// website can send a button with any id in it
 const pending = new Map();
 
 const postNames = (types) => listOf(types.map((type) => `**${t(MESSAGE_TYPES[type])}**`));
 
 function askToTurnOff(interaction, asked, turningOff, standings) {
   const target = String(interaction.id ?? Date.now());
-  pending.set(target, asked);
-  setTimeout(() => pending.delete(target), ASK_SECONDS * 1000).unref?.();
+  const key = scopedKey(interaction, target, interaction.user.id);
+  pending.set(key, asked);
+  setTimeout(() => pending.delete(key), ASK_SECONDS * 1000).unref?.();
   const question = t`Turn off ${postNames(turningOff)}? They stay off until a TO turns them back on, and what comes due meanwhile is skipped.`;
   return askFirst(interaction, standings ? 'standings' : 'settings', target, question, t('Turn them off'), { ephemeral: true });
 }
@@ -151,12 +153,13 @@ for (const [kind, command] of [['settings', '/t-o auto-posts'], ['standings', '/
     command,
     authorize: (press) => isTO(press),
     run: (target, press) => {
-      const asked = pending.get(target);
-      pending.delete(target);
+      const key = scopedKey(press, target, press.user.id);
+      const asked = pending.get(key);
+      pending.delete(key);
       return asked ? turnOff(asked, press, command) : { content: t`That button doesn't work anymore. Run \`${command}\` again.` };
     },
-    cancel: (target) => {
-      pending.delete(target);
+    cancel: (target, press) => {
+      pending.delete(scopedKey(press, target, press.user.id));
       return t('Nothing changed.');
     },
   });
@@ -186,7 +189,7 @@ function applySettings({ changes, channel }) {
     if (!isMultiGuild()) setChannel(channel);
   }
   save();
-  if (saved.language) switchFunLanguage(saved.language);
+  if (saved.language && aiAllowed()) switchFunLanguage(saved.language);
   if (reenabled.includes('bills') || reenabled.includes('sabres')) checkSportsNow();
   return autoTracked.length ? [t`Tracking now: ${listOf(autoTracked.map((tournament) => escapeMarkdown(tournament.name)))}.`] : [];
 }

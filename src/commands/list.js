@@ -1,6 +1,6 @@
 import { escapeMarkdown } from 'discord.js';
 import { state, save } from '../store.js';
-import { LIST_POSTS, savedList } from '../message-settings.js';
+import { LIST_POSTS, messageSettings, savedList, setupInDiscord } from '../message-settings.js';
 import { count, listOf, t } from '../i18n/index.js';
 import { readTracked, replyNotTracked } from './people.js';
 import { replyEphemeral, replyInParts } from './replies.js';
@@ -17,18 +17,21 @@ function change(changes) {
 // who's on it and which posts only cover them
 function summary() {
   const { name, userIds, posts } = savedList();
+  const { webOnly } = messageSettings();
   const players = userIds.map((id) => state.players[id]).filter(Boolean).sort((a, b) => a.tag.localeCompare(b.tag));
+  const nobody = webOnly
+    ? t('Nobody on it yet. A TO puts tracked players on it on the bot\'s website.')
+    : t('Nobody on it yet. `/t-o saved-list add` puts a tracked player on it.');
   const lines = [
     t`**${name ? escapeMarkdown(name) : t('Saved list')}** · ${count(players.length, 'player')}`,
-    listOf(players.map((player) => escapeMarkdown(player.tag))) || t('Nobody on it yet. `/t-o saved-list add` puts a tracked player on it.'),
+    listOf(players.map((player) => escapeMarkdown(player.tag))) || nobody,
     '',
   ];
-  if (!posts.length) {
-    lines.push(t('No posts are narrowed to it yet. Choose filters with `/t-o saved-list settings` or separate results with `/t-o standings`.'));
-    return lines;
-  }
-  lines.push(t`**Only covers the list:** ${posts.map((kind) => t(LIST_POSTS[kind])).join(', ')}`, t('-# Use `/t-o standings` for separate results.'));
-  if (!players.length) lines.push(t('-# Nobody is on it, so those posts won\'t go out until someone is.'));
+  if (posts.length) lines.push(t`**Only covers the list:** ${posts.map((kind) => t(LIST_POSTS[kind])).join(', ')}`);
+  else if (webOnly) lines.push(t('No posts are narrowed to it yet. A TO picks which ones on the bot\'s website.'));
+  else lines.push(t('No posts are narrowed to it yet. Choose which ones with `/t-o saved-list settings`.'));
+  if (setupInDiscord()) lines.push(t('-# Use `/t-o standings` for separate results.'));
+  if (posts.length && !players.length) lines.push(t('-# Nobody is on it, so those posts won\'t go out until someone is.'));
   return lines;
 }
 

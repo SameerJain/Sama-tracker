@@ -1,7 +1,7 @@
 import * as startgg from '../startgg/index.js';
 import { state, save } from '../store.js';
-import { BIG_EVENT_ATTENDEES, messageEnabled, messageSettings } from '../message-settings.js';
-import { registrants, serverMembers } from '../accounts.js';
+import { BIG_EVENT_ATTENDEES, hasTooBigEvent, messageEnabled, messageSettings, trackingRoom } from '../message-settings.js';
+import { isOptedOut, registrants, serverMembers } from '../accounts.js';
 import { cantMakeEvents, ensureDiscordEvent } from '../discord-events.js';
 import { DAY, HOUR, secondsNow } from '../time.js';
 import { correctPlacements, postResults, verifyTopEight } from './results.js';
@@ -49,8 +49,9 @@ export async function makeTournamentEvents(guild = currentChannel()?.guild) {
 // a tracked tournament's crew is everyone registered who's tracked, or has the discord on their start.gg in this
 // server. the ones who aren't tracked get saved with their tag so the Tournament starting post and placements can name them.
 // tracked players it finds go in userIds, in case their own upcoming list missed it. a hidden list, or start.gg or
-// discord failing, keeps whoever it had
+// discord failing, keeps whoever it had, and so does one that got too big for this server
 export async function refreshCrew(tournament, guild = currentChannel()?.guild) {
+  if (hasTooBigEvent(tournament)) return;
   try {
     const participants = await registrants(tournament.id);
     if (!participants.length) return;
@@ -60,7 +61,7 @@ export async function refreshCrew(tournament, guild = currentChannel()?.guild) {
       if (!userId) continue;
       if (state.players[userId]) {
         if (!tournament.userIds.some((id) => String(id) === String(userId))) tournament.userIds.push(userId);
-      } else if (slug && members.has(discordId)) {
+      } else if (slug && members.has(discordId) && !isOptedOut(discordId)) {
         crew[userId] = { userId, slug, tag };
       }
     }
@@ -73,7 +74,8 @@ export async function refreshCrew(tournament, guild = currentChannel()?.guild) {
 // /t-o auto-posts auto_track and auto_track_players: a tournament the crew entered gets tracked on its own, so a TO doesn't
 // have to remember /t-o tournament add every week. its name has one of the words, or enough tracked players registered.
 // one with an event of 128 or more, a major or regional, never does, since it would post thousands of sets. one a TO
-// stopped tracking stays stopped. tracking it from now on, so a tournament found partway through doesn't flood its thread
+// stopped tracking stays stopped, and a server at its limit has to stop tracking one first. tracking it from now on, so a
+// tournament found partway through doesn't flood its thread
 export function autoTrack(tournament, now = secondsNow()) {
   if (tournament.tracked || tournament.archivedAt || tournament.autoSkip || now > endTime(tournament)) return false;
   const { autoTrackNames, autoTrackPlayers } = messageSettings();
@@ -83,7 +85,7 @@ export function autoTrack(tournament, now = secondsNow()) {
   const enough = autoTrackPlayers > 0 && registered >= autoTrackPlayers;
   if (!word && !enough) return false;
   const biggest = Math.max(0, ...(tournament.events ?? []).map((event) => event.numEntrants ?? 0));
-  if (biggest >= BIG_EVENT_ATTENDEES) return false;
+  if (biggest >= BIG_EVENT_ATTENDEES || !trackingRoom('tournaments')) return false;
   trackTournament(tournament, 'auto', now);
   tournament.tracked.because = word ? { name: word } : { players: registered };
   return true;
@@ -97,7 +99,7 @@ async function findTournaments() {
       // bad end dates make old tournaments show up as upcoming
       if (secondsNow() > endTime(found)) continue;
       const tournament = state.tournaments[found.id] ??= { ...found, entries: [], userIds: [] };
-      // archived on /master, so it stays parked even though a tracked player is in it
+      // archived on the website, so it stays parked even though a tracked player is in it
       if (tournament.archivedAt || tournament.userIds.includes(userId)) continue;
       tournament.userIds.push(userId);
       // someone new signed up, so it gets looked at now even if it's far off
@@ -136,6 +138,9 @@ async function updateFinished(tournament) {
 
 // every check, or hourly while it's far off or only waiting on results
 function isDue(tournament) {
+  // not tracked and nobody tracked is in it, so nothing gets posted about it. it's kept until it's over for Undo and for
+  // auto-track, which leaves one a TO stopped alone
+  if (!tournament.tracked && !crewIds(tournament).length) return false;
   const now = secondsNow();
   const sinceLast = now - (tournament.checkedAt ?? 0);
   if (tournament.startAt - now > DAY) return sinceLast >= FAR_OFF_CHECK_HOURS * HOUR;

@@ -37,9 +37,9 @@ export function stage(page, entry) {
   page.stagedFor = page.snap.current;
 }
 
-// what a switch or a dropdown says beside itself
+// what a switch or a dropdown says beside itself. there's none when its page isn't the open one anymore
 export function note(input, text) {
-  input.closest('.switch').querySelector('small').textContent = text;
+  if (input) input.closest('.switch').querySelector('small').textContent = text;
 }
 
 // a saved list switch also says who its post covers
@@ -48,10 +48,11 @@ export function noteScope(input, { kind, on }) {
   input.closest('dd').querySelector('[data-scope]').textContent = on ? 'Only the saved list' : 'Everyone tracked';
 }
 
-// puts the staged switches back where they were left, after the overview is drawn again
+// puts the staged switches back where they were left, after a page is drawn again
 export function showStaged({ $, staged, saving }) {
   for (const entry of staged.values()) {
     const input = $('view').querySelector(entry.selector);
+    if (!input) continue;
     input.checked = entry.on;
     note(input, saving ? 'Saving…' : 'Not saved yet.');
     noteScope(input, entry);

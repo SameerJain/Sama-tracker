@@ -26,8 +26,8 @@ function savedPosts(name, size) {
 // posts made ahead of time so a command replies right away, kept full for busy servers. finished ones are saved
 // under the command's name, without their file bytes, so a restart serves them instead of throwing away paid-for
 // posts. make() resolves to a new post, toSaved(post) is the part of it that gets saved, and fromSaved(entry) gets
-// the post back from that, or null for an entry that can't be used anymore
-export function postQueue(name, { make, toSaved, fromSaved, size }) {
+// the post back from that, or null for an entry that can't be used anymore. while waits() is true none get made ahead
+export function postQueue(name, { make, toSaved, fromSaved, size, waits = () => false }) {
   const queue = [];
   const saved = savedPosts(name, size);
   let nextId = 0;
@@ -60,7 +60,7 @@ export function postQueue(name, { make, toSaved, fromSaved, size }) {
   }
 
   function fill() {
-    if (state.emergency?.killed) return;
+    if (state.emergency?.killed || waits()) return;
     while (queue.length < size) queueUp(make());
   }
 

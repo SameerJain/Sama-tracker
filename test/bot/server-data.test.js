@@ -1,10 +1,10 @@
-import { fakeServer, openPage, signIn } from '../helpers/master-page.js';
+import { openPage } from '../helpers/master-page.js';
+import { adminSees, asOwner, fakeServer, ownerSees, signIn } from '../helpers/website.js';
 import { stateDir } from '../helpers/bot.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test, { beforeEach } from 'node:test';
 import { COMMAND_GROUPS } from '../../src/commands/groups.js';
-import { masterAction, masterSnapshot } from '../../src/master/index.js';
 import { deleteLeftServers, markLeft } from '../../src/master/server-data.js';
 import { MESSAGE_TYPES, messageSettings } from '../../src/message-settings.js';
 import { flushSave, forGuild, migrateLegacyToGuild, state } from '../../src/store.js';
@@ -13,7 +13,7 @@ const DAY = 86_400;
 const now = Math.floor(Date.now() / 1000);
 const server = (id) => fakeServer({ id, name: `Server ${id}` });
 const files = () => ['state.json', 'state.json.bak'].map((name) => readFileSync(`${stateDir}/${name}`, 'utf8')).join('');
-const confirmed = (action) => masterAction('home', action, { confirmed: true });
+const confirmed = (action) => asOwner('home', action, { confirmed: true });
 
 let home;
 beforeEach(() => {
@@ -32,7 +32,7 @@ test('a reset puts settings back to a new server\'s, keeps what it tracks, and l
   signIn(guild);
   const pause = { what: 'posts', until: null };
   home.messages.pause = pause;
-  assert.match((await masterAction('home', 'reset-settings')).error, /confirm/);
+  assert.match((await asOwner('home', 'reset-settings')).error, /confirm/);
   assert.equal(home.messages.threads, 'event');
   assert.deepEqual(await confirmed('reset-settings'), { said: 'Reset the settings.' });
   assert.deepEqual(home.messages.commandsOff, Object.keys(COMMAND_GROUPS));
@@ -68,7 +68,7 @@ test('deleting a server clears it from the file and its backup, and a server it\
   // what a single-server build left on the root would come back on the next start
   state.players = { 1: { userId: 1, tag: 'Homebody' } };
   flushSave();
-  assert.match((await masterAction('home', 'delete-server')).error, /confirm/);
+  assert.match((await asOwner('home', 'delete-server')).error, /confirm/);
   assert.match(files(), /Homebody/);
   assert.equal((await confirmed('delete-server')).said, 'Deleted everything saved for this server.');
   assert.doesNotMatch(files(), /Homebody/);
@@ -83,7 +83,7 @@ test('discord turning down the new command list still says what was saved', asyn
   assert.match((await confirmed('delete-server')).said, /^Deleted everything.*didn't take the new command list/);
 });
 
-test('a server the bot left keeps its name and data until the number of days on /master', async (t) => {
+test('a server the bot left keeps its name and data until the number of days on the website', async (t) => {
   const logged = t.mock.method(console, 'log', () => {});
   markLeft('away', 'Road Trip');
   markLeft('away', 'Renamed');
@@ -91,14 +91,15 @@ test('a server the bot left keeps its name and data until the number of days on 
   assert.equal('nowhere' in state.guilds, false);
   signIn(server('home'));
   const { left } = state.guilds.away;
-  assert.deepEqual(masterSnapshot('away').servers.map(({ name }) => name), ['Server home', 'Road Trip (left)']);
-  assert.deepEqual(masterSnapshot('away').left, left);
+  const { servers } = await adminSees();
+  assert.deepEqual(servers.map(({ name, here, left: gone }) => [name, here, gone]), [['Server home', true, null], ['Road Trip (left)', false, left]]);
+  assert.equal((await ownerSees('away')).name, 'Road Trip (left)');
 
   const guilds = new Map([['home', {}]]);
   deleteLeftServers(guilds, left.at + 9999 * DAY);
   assert.ok(state.guilds.away, '0 days keeps it for good');
-  for (const days of ['7', undefined]) assert.match((await masterAction('home', 'retention', { days })).error, /Pick how long/);
-  assert.ok((await masterAction('home', 'retention', { days: '30' })).said);
+  for (const days of ['7', undefined]) assert.match((await asOwner('home', 'retention', { days })).error, /Pick how long/);
+  assert.ok((await asOwner('home', 'retention', { days: '30' })).said);
   assert.deepEqual(state.retention, { days: 30 });
   deleteLeftServers(guilds, left.at + 29 * DAY);
   deleteLeftServers(new Map([['away', {}]]), left.at + 31 * DAY);
@@ -106,7 +107,7 @@ test('a server the bot left keeps its name and data until the number of days on 
   // once discord has answered, an empty list means the bot is in no servers at all, which still counts
   deleteLeftServers(new Map(), left.at + 31 * DAY);
   assert.deepEqual(Object.keys(state.guilds), ['home']);
-  assert.deepEqual(logged.mock.calls.map(({ arguments: [line] }) => line), [
+  assert.deepEqual(logged.mock.calls.map(({ arguments: [line] }) => line).filter((line) => !line.startsWith('website: ')), [
     'deleted the saved data of Road Trip, 30 days after the bot left',
   ]);
 });
@@ -114,13 +115,13 @@ test('a server the bot left keeps its name and data until the number of days on 
 test('deleting a server the bot already left leaves no entry behind', async () => {
   markLeft('away');
   signIn(server('home'));
-  assert.equal(masterSnapshot('home').servers.at(-1).name, 'away (left)');
-  await masterAction('away', 'delete-server', { confirmed: true });
+  assert.equal((await adminSees()).servers.at(-1).name, 'away (left)');
+  await asOwner('away', 'delete-server', { confirmed: true });
   assert.deepEqual(Object.keys(state.guilds), ['home']);
 });
 
 test('the page asks before a reset, Cancel changes nothing, and a copy has only this server\'s data', async (t) => {
-  const { $, files: downloads, doc, click } = await openPage();
+  const { $, files: downloads, doc, click } = await openPage('/servers/home/settings');
   const made = t.mock.method(doc, 'createElement');
   await click('[data-act="reset-settings"]');
   assert.match($('out').innerHTML, /Reset the settings of Server home\?/);
@@ -132,17 +133,7 @@ test('the page asks before a reset, Cancel changes nothing, and a copy has only 
   assert.deepEqual([JSON.parse(copy).players[1].tag, JSON.parse(copy).messages.threads], ['Homebody', 'event']);
   assert.doesNotMatch(copy, /Traveler|"guilds"/);
   await click('[data-act="reset-settings"]');
-  await click('[data-act="reset-settings"]');
+  await click('[data-confirmed="yes"]');
   assert.match($('out').innerHTML, /Reset the settings\./);
   assert.equal(home.messages.threads, undefined);
-});
-
-test('the page says when a server the bot left gets deleted', async () => {
-  markLeft('home', 'Old Home');
-  signIn(server('away'));
-  const { view, find, click } = await openPage();
-  assert.match(view(), /The bot left on .*This stays until you delete it/);
-  find('[data-field="days"]').value = '30';
-  await click('[data-act="retention"]');
-  assert.match(view(), /This gets deleted on /);
 });

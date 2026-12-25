@@ -1,7 +1,7 @@
 import * as startgg from '../startgg/index.js';
 import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
-import { messageEnabled, messageSettings } from '../message-settings.js';
+import { hasTooBigEvent, messageEnabled, messageSettings } from '../message-settings.js';
 import { HOUR, secondsNow } from '../time.js';
 import { editPost, post, postRefs } from './posts.js';
 import { crewOf, named, runsUntil } from './saved-tournament.js';
@@ -15,10 +15,11 @@ export const ROLL_CALL_MIN_PLAYERS = 3;
 // who a Tournament starting post lists, by /t-o auto-posts starting_list: the people it names, and their entries for
 // grouping them by event. everyone and members only widen it at a tracked tournament, since that's where the bot
 // reads who's registered. everyone reads the entrant list again, and a bigger list than max is { over } before it
-// asks start.gg for each of their events. a hidden entrant list leaves the server members it already knows
+// asks start.gg for each of their events. a hidden entrant list, or one too big for this server, leaves the server
+// members it already knows
 async function startingList(tournament, { startingList: mode, startingMax: max }) {
   if (!tournament.tracked || mode === 'tracked') return { players: state.players, entries: tournament.entries };
-  if (mode === 'everyone' && tournament.id) {
+  if (mode === 'everyone' && tournament.id && !hasTooBigEvent(tournament)) {
     const participants = (await startgg.getParticipants(tournament.id)).filter((participant) => participant.userId && participant.slug);
     if (participants.length > max) return { over: participants.length };
     if (participants.length) {

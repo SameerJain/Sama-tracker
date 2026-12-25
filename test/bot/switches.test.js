@@ -111,9 +111,10 @@ const { handleCommand } = await import('../../src/commands/index.js');
 const { cleanState } = await import('../../src/store.js');
 const said = (calls) => calls.findLast(([kind]) => kind !== 'defer')[1].content;
 const to = 'to-discord';
-async function run(commandName, user, { group, subcommand, values, manage = true, master = false, guild = { id: 'guild' } } = {}) {
+// site is how much they can do on the website, when they run it there
+async function run(commandName, user, { group, subcommand, values, manage = true, site, guild = { id: 'guild' } } = {}) {
   const interaction = fakeInteraction([commandName, group, subcommand].filter(Boolean).join(' '), {
-    values, user, manager: manage, master, guild, member: { id: user, roles: { cache: new Map() } },
+    values, user, manager: manage, site, master: site === 'owner', guild, member: { id: user, roles: { cache: new Map() } },
     client: { user: { displayAvatarURL: () => 'https://cdn.example/avatar.png' } },
   });
   await handleCommand(interaction);
@@ -199,25 +200,26 @@ test('/t-o feature-select turns a group of commands off and on, and anyone can l
   assert.match(note.content, /^Saved, but Discord didn't take the new command list/);
 });
 
-test('only the web page switches the setup commands, and with them off no message sends anyone to one', async (t) => {
+test('only the website switches the setup commands, and with them off no message sends anyone to one', async (t) => {
   t.after(() => { delete process.env.MASTER_KEY; });
   process.env.MASTER_KEY = 'test-key';
   state.messages = {};
   const flip = (on, options) => run('t-o', to, { subcommand: 'feature-select', values: { group: 'setup', on }, ...options });
-  assert.match(said(await flip(false)), /Only the bot's owner can switch the setup commands, from `\/master`/);
+  assert.match(said(await flip(false)), /Someone with Manage Server can switch the setup commands, on the bot's website/);
+  assert.match(said(await flip(false, { site: 'to' })), /Someone with Manage Server can switch the setup commands/);
   assert.equal(state.messages.commandsOff, undefined);
-  assert.match(said(await flip(false, { master: true })), /^Turned off \*\*TO setup\*\*/);
+  assert.match(said(await flip(false, { site: 'manager' })), /^Turned off \*\*TO setup\*\*/);
 
   state.messages.commandsOff.push('fun');
   assert.equal(said(await run('melee', to)), "That's turned off in this server (**Fun commands**).");
   assert.match(said(await run('t-o', to, { subcommand: 'auto-posts' })), /turned off in this server \(\*\*TO setup\*\*\)\.$/);
-  // with no web page they're the only way to change anything, so the switch counts for nothing
+  // with no website they're the only way to change anything, so the switch counts for nothing
   delete process.env.MASTER_KEY;
   assert.match(said(await run('melee', to)), /A TO can turn it back on with `\/t-o feature-select`/);
   assert.doesNotMatch(said(await run('t-o', to, { subcommand: 'auto-posts' })), /turned off in this server/);
 });
 
-test('website-only controls take the TO controls out of Discord, and only while the web page exists', async (t) => {
+test('website-only controls take the TO controls out of Discord, and only while the website exists', async (t) => {
   t.after(() => { delete process.env.MASTER_KEY; });
   process.env.MASTER_KEY = 'test-key';
   state.messages = { webOnly: true };
@@ -227,22 +229,57 @@ test('website-only controls take the TO controls out of Discord, and only while 
   walk([], registeredCommands());
   for (const gone of ['t-o auto-posts', 't-o tournament add', 't-o role add', 't-o saved-list settings', 'matchmaking channel']) assert.ok(!names.includes(gone), gone);
   for (const kept of ['t-o pause', 't-o tournament list', 't-o saved-list show', 'player-track add', 'help']) assert.ok(names.includes(kept), kept);
-  assert.match(said(await run('t-o', to, { subcommand: 'auto-posts' })), /only changes from the bot's web page/);
-  assert.doesNotMatch(said(await run('t-o', to, { subcommand: 'auto-posts', master: true })), /only changes from the bot's web page/);
-  // with no web page to change them on, the mode counts for nothing
+  assert.match(said(await run('t-o', to, { subcommand: 'auto-posts' })), /only changes on the bot's website/);
+  assert.doesNotMatch(said(await run('t-o', to, { subcommand: 'auto-posts', site: 'to' })), /only changes on the bot's website/);
+  // with no website to change them on, the mode counts for nothing
   delete process.env.MASTER_KEY;
-  assert.doesNotMatch(said(await run('t-o', to, { subcommand: 'auto-posts' })), /only changes from the bot's web page/);
+  assert.doesNotMatch(said(await run('t-o', to, { subcommand: 'auto-posts' })), /only changes on the bot's website/);
 });
 
-test('a killed bot answers commands with stopped, except from /master, whose status card says so', async (t) => {
+test('with website-only controls on, no reply left in Discord names a command that mode hides', async (t) => {
+  t.after(() => { delete process.env.MASTER_KEY; });
+  const { webOnlyCommand } = await import('../../src/commands/groups.js');
+  const soon = Math.floor(Date.now() / 1000) + 3600;
+  // only in there because a tracked player entered it
+  const untracked = { 1: { id: 1, name: 'Local', slug: 'tournament/local', startAt: soon, userIds: [1] } };
+  Object.assign(state, { players: { 1: crewPlayer }, socials: [] });
+  const shown = async (messages, tournaments, savedList) => {
+    Object.assign(state, { messages, tournaments, savedList });
+    const replies = [];
+    for (const [name, options] of [
+      ['t-o', { group: 'saved-list', subcommand: 'show' }], ['t-o', { group: 'tournament', subcommand: 'list' }],
+      ['player-track', { subcommand: 'list' }], ['socials'], ['sama-status'], ['help'],
+    ]) replies.push(JSON.stringify(await run(name, to, options)));
+    return replies.join('\n');
+  };
+  const hidden = (text) => [...text.matchAll(/\/(t-o [a-z -]+|matchmaking [a-z]+)/g)].map(([, name]) => name.trim()).filter((name) => webOnlyCommand(name));
+  const empty = { name: null, userIds: [], posts: [] };
+  process.env.MASTER_KEY = 'test-key';
+  const here = await shown({ webOnly: true }, untracked, empty);
+  assert.deepEqual(hidden(here), []);
+  assert.match(here, /Nobody on it yet\. A TO puts tracked players on it on the bot's website\./);
+  assert.match(here, /No posts are narrowed to it yet\. A TO picks which ones on the bot's website\./);
+  assert.match(here, /None yet\. A TO can track one on the bot's website\./);
+  assert.match(here, /Nothing yet\. A TO can add a link on the bot's website\./);
+  const spanish = await shown({ webOnly: true, language: 'es' }, untracked, { ...empty, posts: ['sets'] });
+  assert.deepEqual(hidden(spanish), []);
+  assert.match(spanish, /Todavía no hay nadie\. Un TO agrega jugadores seguidos en el sitio web del bot\./);
+  // with no website to point to they name the commands again
+  delete process.env.MASTER_KEY;
+  const names = hidden(await shown({ webOnly: true }, untracked, empty));
+  for (const name of ['t-o saved-list add', 't-o saved-list settings', 't-o standings', 't-o tournament add', 't-o socials add']) assert.ok(names.includes(name), name);
+});
+
+test('a killed bot answers commands with stopped, except the owner on the website, whose status card says so', async (t) => {
   const before = state.emergency;
   t.after(() => { state.emergency = before; });
   state.emergency = { killed: true, awaiting: null, at: null };
-  assert.match(said(await run('help', to)), /stopped by its owner from the emergency section of `\/master`\./);
-  assert.doesNotMatch(JSON.stringify(await run('help', to, { master: true })), /stopped by its owner/);
-  assert.match(JSON.stringify(await run('sama-status', to, { master: true })), /Stopped:.*killed the bot from the emergency section/);
+  assert.match(said(await run('help', to)), /stopped by its owner right now\./);
+  assert.doesNotMatch(JSON.stringify(await run('help', to, { site: 'owner' })), /stopped by its owner/);
+  assert.match(said(await run('help', to, { site: 'manager' })), /stopped by its owner/);
+  assert.match(JSON.stringify(await run('sama-status', to, { site: 'owner' })), /Stopped:.*killed the bot from the emergency section/);
   state.emergency = { killed: false, awaiting: null, at: null };
-  assert.doesNotMatch(JSON.stringify(await run('sama-status', to, { master: true })), /Stopped:/);
+  assert.doesNotMatch(JSON.stringify(await run('sama-status', to, { site: 'owner' })), /Stopped:/);
 });
 
 test('a command or button from a group that\'s off answers privately that it\'s off', async () => {
@@ -270,13 +307,13 @@ test('a command or button from a group that\'s off answers privately that it\'s 
   state.messages = {};
 });
 
-test('one part of /t-o can be off while setup stays on, and the owner can still run it from /master', async () => {
+test('one part of /t-o can be off while setup stays on, and it still runs on the website', async () => {
   trackedLocal();
   state.messages = { commandsOff: ['tournament_tracking', 'tracking'] };
   const list = { group: 'tournament', subcommand: 'list' };
   assert.match(said(await run('t-o', to, list)), /turned off in this server \(\*\*Tournament tracking\*\*\)/);
   assert.doesNotMatch(JSON.stringify(await run('t-o', to, { subcommand: 'auto-posts' })), /turned off/);
-  assert.doesNotMatch(JSON.stringify(await run('t-o', to, { ...list, master: true })), /turned off/);
+  assert.doesNotMatch(JSON.stringify(await run('t-o', to, { ...list, site: 'to' })), /turned off/);
 
   // an Are you sure from before the switch went off doesn't go ahead, but Cancel still clears it
   state.players = { 7: { userId: 7, tag: 'Samatron' } };

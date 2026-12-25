@@ -23,7 +23,7 @@ function defaultLengthHours(found) {
   return messageSettings().eventLength;
 }
 
-const NO_PERMISSION = 'I need Manage Events permission to make Discord events.';
+const NO_PERMISSION = 'I need Create Events permission to make Discord events.';
 
 // discord external events need a location, 100 characters at most. the venue and its street address when
 // the TO put them on start.gg, the address alone when both don't fit
@@ -112,9 +112,10 @@ function remember(found, eventId, synced) {
 // why the bot can't make events in this server, or null when it can
 export function cantMakeEvents(guild) {
   if (!guild?.scheduledEvents?.create) return t('Couldn\'t make a Discord event here.');
-  // the bot's own member isn't always cached, and then discord says no on the create instead
+  // the bot's own member isn't always cached, and then discord says no on the create instead. Manage Events stopped
+  // counting for this on 2026-02-23, and is only for changing events someone else made
   const permissions = guild.members?.me?.permissions;
-  if (permissions && !permissions.has(PermissionFlagsBits.ManageEvents) && !permissions.has(PermissionFlagsBits.CreateEvents)) return t(NO_PERMISSION);
+  if (permissions && !permissions.has(PermissionFlagsBits.CreateEvents)) return t(NO_PERMISSION);
   return null;
 }
 

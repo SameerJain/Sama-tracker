@@ -1,10 +1,9 @@
-import { fakeChannel, fakeServer, openPage, signIn } from '../helpers/master-page.js';
-import '../helpers/startgg.js';
+import { openPage } from '../helpers/master-page.js';
+import { asOwner, fakeChannel, fakeServer, ownerSees, signIn } from '../helpers/website.js';
 import assert from 'node:assert/strict';
 import test, { beforeEach } from 'node:test';
 import { PermissionFlagsBits, PermissionsBitField } from 'discord.js';
 import { COMMAND_GROUPS } from '../../src/commands/groups.js';
-import { masterAction, masterSnapshot } from '../../src/master/index.js';
 import { configSummary, readiness } from '../../src/master/readiness.js';
 import { MESSAGE_TYPES, activePause, commandsOn } from '../../src/message-settings.js';
 import { checkToken, resetOutage } from '../../src/startgg/index.js';
@@ -29,7 +28,7 @@ test('a server the bot isn\'t in, or with no channel, says what to fix first', (
   assert.deepEqual(missing['Can send messages'], [false, 'No channel to check yet.']);
   assert.match(missing['Main bot channel picked'][1], /gone or hidden/);
   state.channelId = null;
-  assert.deepEqual(byLabel(server())['Main bot channel picked'], [false, 'Pick one under Channels.']);
+  assert.deepEqual(byLabel(server())['Main bot channel picked'], [false, 'Pick one under Posts and channels.']);
 });
 
 test('each missing permission names itself, and Attach Files says what goes without it', () => {
@@ -62,6 +61,19 @@ test('what\'s allowed elsewhere, still posting or paused is worth a look, not br
   assert.equal(byLabel(server())['Not paused'][1], 'Everything is paused.');
 });
 
+test('every post off is worth a look only once something is tracked', () => {
+  state.messages = Object.fromEntries(Object.keys(MESSAGE_TYPES).map((type) => [type, false]));
+  const posts = () => byLabel(server())['Automatic posts'];
+  assert.deepEqual(posts(), [true, 'All off']);
+  state.tournaments = { 1: { id: 1 } };
+  assert.deepEqual(posts(), [true, 'All off'], 'one nobody tracks');
+  state.players = { 1: { userId: 1 } };
+  assert.equal(posts()[0], null);
+  assert.match(posts()[1], /nothing posts about what's tracked here\. Turn some on under Features/);
+  state.messages.sets = true;
+  assert.deepEqual(posts(), [true, '1 on: Set results.']);
+});
+
 test('start.gg being down shows since when', async (t) => {
   // in the past, or the queue would wait for the real clock to catch up with this one
   t.mock.timers.enable({ apis: ['Date'], now: 1_000_000_000 });
@@ -75,7 +87,7 @@ test('start.gg being down shows since when', async (t) => {
 test('Trial Mode leaves nothing posting or tracking, keeps lookups as they were, and passes its own ready check', async () => {
   signIn(server());
   state.messages = { commandsOff: ['slippi', 'bills'], recapTime: '17:45' };
-  assert.deepEqual(await masterAction('home', 'apply-preset', { preset: 'trial', confirmed: true, expires: true }), { registered: true });
+  assert.deepEqual(await asOwner('home', 'apply-preset', { preset: 'trial', confirmed: true, expires: true }), { registered: true });
   assert.deepEqual(Object.keys(COMMAND_GROUPS).filter((group) => !commandsOn(group)).sort(), [
     'ask', 'matchmaking', 'pings', 'samai', 'saved_list', 'setup', 'slippi', 'tournament_tracking', 'tracking',
   ]);
@@ -85,14 +97,14 @@ test('Trial Mode leaves nothing posting or tracking, keeps lookups as they were,
     privateHelp: true, backOnline: false, sportsMainOnly: true, mentionsAnywhere: false, recapTime: '17:45',
   });
   assert.ok(Math.abs(trialEnds - now - 14 * 86400) < 60);
-  assert.deepEqual(masterSnapshot('home').readiness.filter(({ ok }) => !ok), []);
+  assert.deepEqual((await ownerSees()).readiness.filter(({ ok }) => !ok), []);
   assert.equal(activePause(), null);
   assert.equal(activePause(trialEnds + 1).trial, true);
   // without the box ticked it never ends, and another preset ends it
-  await masterAction('home', 'apply-preset', { preset: 'trial', confirmed: true });
+  await asOwner('home', 'apply-preset', { preset: 'trial', confirmed: true });
   assert.equal(state.messages.trialEnds, null);
   state.messages.trialEnds = 1;
-  await masterAction('home', 'apply-preset', { preset: 'little', confirmed: true });
+  await asOwner('home', 'apply-preset', { preset: 'little', confirmed: true });
   assert.equal(activePause(), null);
 });
 
@@ -107,7 +119,7 @@ test('the summary covers the setup and the check without anyone\'s name or id', 
   assert.match(text, /Commands off: Fun commands\n/);
   assert.match(text, /\/help answers: private\nFun posts: 30s per person, 5s apart, 10 a minute\n/);
   assert.match(text, /\nTracking: 1 player, 1 tournament\nTrial ends: /);
-  assert.match(text, /\nOK - Connected to Discord: Yes\n[\s\S]*Note - Automatic posts: /);
+  assert.match(text, /\nOK - Connected to Discord: Yes\n[\s\S]*OK - Automatic posts: /);
   assert.doesNotMatch(text, /Secret Tag|123456|300000000000000001/);
   Object.assign(state, { channelId: null, channels: {}, messages: { commandsOff: Object.keys(COMMAND_GROUPS) } });
   assert.match(configSummary(server()), /Main bot channel: not picked\nCommands on: None\n[\s\S]*\/help answers: public/);
@@ -116,8 +128,15 @@ test('the summary covers the setup and the check without anyone\'s name or id', 
 test('the page previews the trial, applies it with its end date, and shows each check and pause', async () => {
   signIn(server({ here: ['ViewChannel'] }));
   state.messages = { privateHelp: true };
-  const { $, copied, settle, click, view } = await openPage();
-  assert.match(view(), /Can send messages<\/td><td data-label="Status"><span class="err">Fix this/);
+  const page = await openPage();
+  const { $, copied, click, view } = page;
+  // what's broken is first, and what passed is folded away under it
+  const [open, folded] = view().split('<details>');
+  assert.match(open, /<tbody><tr><td data-label="Check">[^<]*<\/td><td data-label="Status"><span class="err">Fix\u00a0this/);
+  assert.match(open, /Can send messages<\/td><td data-label="Status"><span class="err">Fix\u00a0this/);
+  assert.match(folded, /^<summary>\d+ checks passed<\/summary>[\s\S]*Connected to Discord/);
+  assert.doesNotMatch(open, /Connected to Discord/);
+  await page.visit('/servers/home/features');
   await click('[data-preset="trial"]');
   const preview = $('out').innerHTML;
   assert.match(preview, /Apply Trial Mode to Buffalo Smash\?/);
@@ -128,21 +147,21 @@ test('the page previews the trial, applies it with its end date, and shows each 
   $('trial-expires').checked = true;
   await click('[data-apply-preset="trial"]');
   assert.match($('out').innerHTML, /Applied Trial Mode/);
-  assert.match(view(), /<dt>Trial<\/dt><dd>Everything pauses on /);
   await click('[data-preset="trial"]');
   assert.match($('out').innerHTML, /Already using these settings/);
+  await page.visit('/servers/home');
+  assert.match(view(), /<dt>Trial<\/dt><dd>Everything pauses on /);
   await click('[data-act="copy-summary"]');
   assert.match(copied[0], /^Sama-tracker in Buffalo Smash/);
   assert.match($('out').innerHTML, /Copied\. It has no names or ids/);
 
   state.messages = { trialEnds: 1 };
-  $('load').click();
-  await settle();
+  await page.reload();
   assert.match(view(), /The trial ended, so everything is paused\.<\/b> Until someone resumes it/);
   state.messages = { pause: { what: 'posts', until: now + 600 }, mentionsAnywhere: true, privateHelp: false, funLimits: { user: 0 } };
-  $('load').click();
-  await settle();
-  assert.match(view(), /Automatic posts are paused\.<\/b> Until \d/);
+  await page.reload();
+  assert.match(view(), /Automatic posts are paused\.<\/b> Until \w/);
+  await page.visit('/servers/home/features');
   await click('[data-preset="trial"]');
   for (const [name, becomes] of [
     ['Who sees /help', 'Only whoever asked'], ['Smash helper mentions', 'Main bot channel'],
@@ -151,7 +170,7 @@ test('the page previews the trial, applies it with its end date, and shows each 
 });
 
 test('a browser that blocks copying gets the text to select', async () => {
-  const { $, click } = await openPage({ clipboard: false });
+  const { $, click } = await openPage('/servers/home', { clipboard: false });
   await click('[data-act="copy-summary"]');
   assert.match($('out').innerHTML, /blocked the copy[\s\S]*<textarea[^>]*>Sama-tracker in/);
 });

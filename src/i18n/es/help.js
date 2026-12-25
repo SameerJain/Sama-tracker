@@ -14,6 +14,7 @@ export default {
   'A Project+ player who wants you on netplay': 'Un jugador de Project+ que te quiere en netplay',
   '-# `/help verbose:True` adds the options and automatic posts': '-# `/help verbose:True` agrega las opciones y las publicaciones automáticas',
   '-# `/help verbose:True` adds the TO commands, options and automatic posts': '-# `/help verbose:True` agrega los comandos de TO, las opciones y las publicaciones automáticas',
+  '-# [Website]({0}) · [Support server]({1}) · [Privacy]({2}/privacy)': '-# [Sitio web]({0}) · [Servidor de ayuda]({1}) · [Privacidad]({2}/privacy)',
   'Options on stat commands': 'Opciones de los comandos de estadísticas',
   '**verbose:True** The longer report': '**verbose:True** El reporte más largo',
   '**melee:True** Only Melee, with Slippi ranks': '**melee:True** Solo Melee, con rangos de Slippi',
@@ -25,5 +26,6 @@ export default {
   '-# Stat replies here are public. `/scout` and `/run` stay private.': '-# Aquí las respuestas de estadísticas son públicas. `/scout` y `/run` siguen en privado.',
   '-# Player boxes also take a start.gg link. Long-press someone, then Apps, for **H2H with me** and **Scout them**': '-# Como jugador también sirve un enlace de start.gg. Mantén presionado a alguien, luego Apps, para **H2H conmigo** y **Estudiar rival**',
   'Automatic posts': 'Publicaciones automáticas',
+  'Start here': 'Empieza aquí',
   '**Back online** How long the bot was down, after 10 minutes or more': '**De vuelta en línea** Cuánto tiempo estuvo caído el bot, si fueron 10 minutos o más',
 };

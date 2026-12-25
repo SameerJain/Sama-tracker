@@ -39,26 +39,30 @@ test('a killed bot answers health killed, so the page stays up to bring it back'
   assert.deepEqual(await get(await start(t), '/health'), [200, { status: 'killed' }]);
 });
 
-test('the control panel is on the same port, and anything it has no file for is a 404', async (t) => {
+test('the website is on the same port, and anything it has nothing for is a 404', async (t) => {
   const port = await start(t);
-  const page = await fetch(`http://127.0.0.1:${port}/master`);
-  assert.deepEqual([page.status, page.headers.get('content-type')], [200, 'text/html; charset=utf-8']);
-  assert.equal((await fetch(`http://127.0.0.1:${port}/api/master/snapshot`)).status, 503, 'locked until there is a MASTER_KEY');
-  for (const path of ['/', '/nope', '/master/', '/master/index.html', '/master/nope.js', '/master/sections', '/api/master/nope']) {
-    assert.deepEqual(await get(port, path), [404, { status: 'not found' }], path);
+  const page = async (path) => {
+    const res = await fetch(`http://127.0.0.1:${port}${path}`);
+    return [res.status, res.headers.get('content-type')];
+  };
+  for (const path of ['/', '/login', '/privacy', '/servers']) assert.deepEqual(await page(path), [200, 'text/html; charset=utf-8'], path);
+  assert.deepEqual(await get(port, '/api/me'), [401, { error: 'Log in to see this.' }]);
+  for (const path of ['/nope', '/master/', '/assets/index.html', '/assets/nope.js', '/assets/sections']) {
+    assert.deepEqual(await page(path), [404, 'text/html; charset=utf-8'], path);
   }
+  assert.deepEqual(await get(port, '/api/nope'), [404, { status: 'not found' }]);
 });
 
 test('every answer from the public port is locked down the same way', async (t) => {
   const port = await start(t);
-  for (const path of ['/health', '/master', '/master/main.js', '/api/master/snapshot', '/nope']) {
+  for (const path of ['/health', '/', '/assets/main.js', '/api/me', '/nope', '/api/nope']) {
     const { headers } = await fetch(`http://127.0.0.1:${port}${path}`);
     assert.match(headers.get('strict-transport-security'), /^max-age=\d{8}$/, path);
     assert.equal(headers.get('x-content-type-options'), 'nosniff', path);
     assert.equal(headers.get('cross-origin-opener-policy'), 'same-origin', path);
     assert.equal(headers.get('cross-origin-resource-policy'), 'same-origin', path);
     assert.match(headers.get('permissions-policy'), /camera=\(\).*geolocation=\(\).*microphone=\(\)/, path);
-    // the hub lets the panel copy the server summary, so this can't turn that off
+    // the page copies the server summary, so this can't turn that off
     assert.doesNotMatch(headers.get('permissions-policy'), /clipboard/, path);
   }
 });
@@ -77,7 +81,7 @@ function rawGet(port, path) {
 
 test('broken request paths get a 404 instead of taking the bot down', async (t) => {
   const port = await start(t);
-  for (const path of ['//[', '//a:b@[x', '//%zz', '/../../etc/passwd', '/master/../index.js', '/master/..%2findex.js']) {
+  for (const path of ['//[', '//a:b@[x', '//%zz', '/../../etc/passwd', '/assets/../index.js', '/assets/..%2findex.js']) {
     assert.equal(await rawGet(port, path), 'HTTP/1.1 404 Not Found', path);
   }
 });

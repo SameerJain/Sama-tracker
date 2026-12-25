@@ -2,9 +2,11 @@ import { escapeMarkdown } from 'discord.js';
 import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
 import { checkTournaments, newTracked } from '../tracker/index.js';
-import { findAccount, serverMembers } from '../accounts.js';
+import { asKept, findAccount, optIn, serverMembers } from '../accounts.js';
+import { PLAYER_POSTS, TRACK_LIMITS, trackedCount, trackingRoom } from '../message-settings.js';
 import { count, listOf, t } from '../i18n/index.js';
-import { askFirst, confirmable } from './confirm.js';
+import { nothingPosts } from './access.js';
+import { askFirst, confirmable, scopedKey } from './confirm.js';
 import { cantPick, findPlayer, isSelf, pickable, readTracked, replyNotTracked } from './people.js';
 import { answer, answerCard, replyEphemeral, replyEphemeralAfterDefer, sendEmbeds } from './replies.js';
 import { flag } from './shared.js';
@@ -40,15 +42,19 @@ async function trackAdd(interaction) {
       : t`If ${tag} is you, connect this Discord on your start.gg first.`;
     return replyEphemeralAfterDefer(interaction, t`Only TOs can track someone else. ${why}`);
   }
+  if (player.discordId === user.id) optIn(user.id);
   if (state.players[player.userId]) return answer(interaction, t`Already tracking ${escapeMarkdown(player.tag)}.`);
+  if (!trackingRoom('players')) return answer(interaction, tooMany());
 
   state.players[player.userId] = newTracked(player);
   save();
-  await answerCard(interaction, embeds.added(player));
+  await answerCard(interaction, embeds.added(player, nothingPosts(interaction, PLAYER_POSTS)));
 
   // don't wait for the next check for their tournaments to show up
   checkTournaments();
 }
+
+const tooMany = () => t`This server already tracks ${TRACK_LIMITS.players} players, the most one server can. Stop tracking someone first, or ask the bot's owner to lift the limit.`;
 
 // why there's nobody to track yet, for whoever ran it or the member a TO picked. a member's name, not a mention, so
 // nobody gets pinged
@@ -74,27 +80,29 @@ function trackRemove(interaction) {
 
 confirmable('untrack', {
   command: '/player-track remove',
-  authorize: (press, id, player = state.players[id]) => isSelf(press, player) || isTO(press),
+  authorize: (press, id, removed) => isSelf(press, removed?.player ?? state.players[id]) || isTO(press),
   run: (userId) => {
     const player = state.players[userId];
     if (!player) return { content: t('They aren\'t tracked anymore.') };
+    const before = trackedCount('players');
     delete state.players[userId];
     save();
-    return { content: t`Stopped tracking ${escapeMarkdown(player.tag)}.`, undo: player };
+    return { content: t`Stopped tracking ${escapeMarkdown(player.tag)}.`, undo: { player, before } };
   },
   cancel: (userId) => (state.players[userId] ? t`Still tracking ${escapeMarkdown(state.players[userId].tag)}.` : t('They aren\'t tracked anymore.')),
-  undo: (player) => {
+  undo: ({ player, before }) => {
     if (state.players[player.userId]) return t`${escapeMarkdown(player.tag)} is already tracked again.`;
-    state.players[player.userId] = player;
+    if (!trackingRoom('players', before)) return tooMany();
+    state.players[player.userId] = asKept(player);
     save();
     return t`Tracking ${escapeMarkdown(player.tag)} again, with the same settings as before.`;
   },
   tooLate: () => t('Too late to undo. Use `/player-track add` to track them again.'),
 });
 
-// who /t-o cleanup asked about, by the id its buttons carry, until someone presses one. a restart in between
-// loses it, and the button says to run it again. a question goes stale after a while, so an old button
-// can't untrack from an old list
+// who /t-o cleanup asked about, by server, the id its buttons carry and who ran it, until someone presses one. the
+// website can send a button with any id in it. a restart in between loses it, and the button says to run it again. a
+// question goes stale after a while, so an old button can't untrack from an old list
 const cleanups = new Map();
 const CLEANUP_SECONDS = 15 * 60;
 
@@ -120,8 +128,9 @@ async function trackCleanup(interaction) {
   if (!going.length) return answer(interaction, t`Everyone tracked has their start.gg Discord in this server.${kept}`);
 
   const target = String(interaction.id ?? Date.now());
-  cleanups.set(target, going.map((player) => player.userId));
-  setTimeout(() => cleanups.delete(target), CLEANUP_SECONDS * 1000).unref?.();
+  const key = scopedKey(interaction, target, interaction.user.id);
+  cleanups.set(key, going.map((player) => player.userId));
+  setTimeout(() => cleanups.delete(key), CLEANUP_SECONDS * 1000).unref?.();
   const names = going.slice(0, CLEANUP_NAMED).map((player) => escapeMarkdown(player.tag));
   if (going.length > CLEANUP_NAMED) names.push(t`${going.length - CLEANUP_NAMED} more`);
   const list = listOf(names);
@@ -134,22 +143,24 @@ async function trackCleanup(interaction) {
 confirmable('cleanup', {
   command: '/t-o cleanup',
   authorize: (press) => isTO(press),
-  run: (target) => {
-    const userIds = cleanups.get(target);
-    cleanups.delete(target);
+  run: (target, press) => {
+    const key = scopedKey(press, target, press.user.id);
+    const userIds = cleanups.get(key);
+    cleanups.delete(key);
     if (!userIds) return { content: t('That button doesn\'t work anymore. Run `/t-o cleanup` again.') };
+    const before = trackedCount('players');
     const removed = userIds.map((userId) => state.players[userId]).filter(Boolean);
     for (const player of removed) delete state.players[player.userId];
     save();
-    return { content: t`Untracked ${count(removed.length, 'player')}.`, undo: removed };
+    return { content: t`Untracked ${count(removed.length, 'player')}.`, undo: { removed, before } };
   },
-  cancel: (target) => {
-    cleanups.delete(target);
+  cancel: (target, press) => {
+    cleanups.delete(scopedKey(press, target, press.user.id));
     return t('Everyone stays tracked.');
   },
-  undo: (removed) => {
-    const back = removed.filter((player) => !state.players[player.userId]);
-    for (const player of back) state.players[player.userId] = player;
+  undo: ({ removed, before }) => {
+    const back = removed.filter((player) => !state.players[player.userId]).slice(0, trackingRoom('players', before));
+    for (const player of back) state.players[player.userId] = asKept(player);
     save();
     return t`Tracking ${count(back.length, 'player')} again, with the same settings as before.`;
   },

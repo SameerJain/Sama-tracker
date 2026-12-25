@@ -94,7 +94,7 @@ test('follow-ups stay private when the reply was', async () => {
   for (const ephemeral of [true, false]) {
     const followUps = [];
     await handleCommand({
-      commandName: 'socials', ephemeral,
+      commandName: 'socials', ephemeral, user: { id: 'viewer' },
       options: { getSubcommand: () => null },
       reply: async () => {}, followUp: async r => followUps.push(r),
     });

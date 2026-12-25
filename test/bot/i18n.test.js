@@ -143,9 +143,11 @@ test('only the languages servers use get fun posts made ahead', () => {
   process.env.MULTI_GUILD = 'true';
   try {
     assert.deepEqual(languagesInUse(), ['en'], 'nobody joined yet');
-    state.guilds = { one: { messages: { language: 'es' } }, two: { messages: {} } };
+    const spanish = { perks: { ai: true }, messages: { language: 'es' } };
+    state.guilds = { one: spanish, two: { perks: { ai: true }, messages: {} } };
     assert.deepEqual(languagesInUse().sort(), ['en', 'es']);
-    state.guilds = { one: { messages: { language: 'es' } } };
+    // the posts cost money, so a server they aren't open to doesn't count
+    state.guilds = { one: spanish, two: { perks: null, messages: {} } };
     assert.deepEqual(languagesInUse(), ['es']);
   } finally {
     delete process.env.MULTI_GUILD;

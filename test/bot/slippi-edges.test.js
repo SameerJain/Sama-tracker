@@ -173,9 +173,9 @@ test('a season nobody on the watchlist finished gets marked, with no card', asyn
   assert.deepEqual(state.slippiWrapped, ['Season 5']);
 });
 
-test('hide_inactive keeps pending players with one ranked set and never changes the watchlist', async () => {
-  const show = async (hide_inactive) => {
-    const { interaction } = command({ values: { hide_inactive } });
+test('the leaderboard leaves out whoever has no ranked sets this season, says how many, and keeps them on the watchlist', async () => {
+  const show = async () => {
+    const { interaction } = command();
     await slippiLeaderboard(interaction);
     const { embeds: [card], files: [badge] } = replies(interaction)[0];
     assert.equal(card.data.thumbnail.url, `attachment://${badge.name}`);
@@ -185,15 +185,16 @@ test('hide_inactive keeps pending players with one ranked set and never changes 
     idle: { name: 'Idle', code: 'IDLE#1', rank: 'Unranked', updates: 0, wins: 0, losses: 0 },
     active: { name: 'Playing', code: 'PLAY#1', rank: 'Pending', updates: 1, wins: 0, losses: 1 },
   };
-  const card = await show(true);
+  const card = await show();
   assert.match(card.title, /leaderboard · 1/);
   assert.match(card.description, /Playing.*0-1/);
   assert.doesNotMatch(card.description, /Idle/);
-  assert.doesNotMatch(card.description, /hide_inactive:True/);
-  const shownAll = await show(false);
-  assert.match(shownAll.description, /Idle/);
-  assert.match(shownAll.description, /hide_inactive:True/);
-  delete state.slippi.active;
-  assert.match((await show(true)).description, /Nobody on the watchlist has played/);
-  assert.match((await show(false)).description, /Idle/);
+  assert.match(card.description, /Not shown: 1 player with no ranked sets this season/);
+  assert.deepEqual(Object.keys(state.slippi), ['idle', 'active']);
+
+  const { active, idle } = state.slippi;
+  state.slippi = { active };
+  assert.doesNotMatch((await show()).description, /Not shown/);
+  state.slippi = { idle };
+  assert.match((await show()).description, /Nobody on the watchlist has played a ranked set this season\./);
 });

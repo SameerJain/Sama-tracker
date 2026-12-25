@@ -1,28 +1,32 @@
 import { markup } from './markup.js';
 
-// one opened control panel. every other file here is handed this page first, since everything it remembers belongs to it
+// one opened page. every other file here is handed this first, since everything it remembers belongs to it
 export function newPage(doc, win) {
   const $ = (id) => doc.getElementById(id);
   return {
     doc,
     win,
     $,
-    password: '',
-    // what the bot last sent about the picked server, and which request that came from
-    snap: null,
+    // who's logged in and the servers they can open
+    me: null,
+    // what the address says to show, see router.js
+    route: null,
+    // what the bot last sent for it, and which request that came from. current is the server's id, or the area it's for
+    snap: { current: null },
     loads: 0,
     // discord ids to the names people go by
     people: new Map(),
     // the names each list offers and the ids they stand for, so a box can show a name
     picks: {},
-    // the command whose page is open, or '' for the overview
+    // the command whose page is open, or ''
     open: '',
-    // the last answer. it goes under whatever asked for it, a command's Run button or the overview section the button is
-    // in. the overview is drawn again after each command, so home remembers which section
+    // the last answer. it goes under whatever asked for it, a command's Run button or the section the button is in. a page
+    // is drawn again after each change, so home remembers which section, and pressed which button
     out: $('out'),
     home: 0,
-    // the emergency button that's waiting for a yes
-    confirming: '',
+    pressed: null,
+    // the button that asked are you sure
+    asking: null,
     // waits for a pause in typing before asking for suggestions
     typing: null,
     // switches that were flipped and aren't saved yet, and the server they belong to
@@ -37,18 +41,16 @@ export const nameOf = (list, id) => list.find((each) => each.id === id)?.name ??
 export const channelTag = ({ snap }, id) => `#${nameOf(snap.channels, id)}`;
 export const roleTag = ({ snap }, id) => `@${nameOf(snap.roles, id)}`;
 export const personName = ({ people }, id) => people.get(id) ?? id;
-export const serverName = ({ snap }) => nameOf(snap.servers, snap.current) ?? 'this server';
+export const serverName = ({ snap }) => snap.name;
 export const commandOf = ({ snap }, name) => snap.commands.find((command) => command.name === name);
 export const sections = ({ $ }) => [...$('view').querySelectorAll('section')];
 
-// some in-app browsers block storage, which only costs typing the password again
-export function inStorage({ win }, use) {
-  try {
-    return use(win.sessionStorage);
-  } catch {
-    return null;
-  }
-}
+// where a page of the open server is
+export const serverPath = ({ snap }, tab) => `/servers/${snap.current}${tab && `/${tab}`}`;
+export const commandPath = (page, name) => serverPath(page, `commands/${name.replaceAll(' ', '/')}`);
+
+// whether the bot would let this person do something. it checks again when they do
+export const can = ({ snap }, action) => snap.can.includes(action);
 
 // a button stays greyed out until what it started is done, so a double click can't run it twice
 export async function once(button, work) {
@@ -71,4 +73,20 @@ export function say({ $ }, text, bad = false) {
 export function tell(page, text, bad = false) {
   say(page, text, bad);
   page.out.innerHTML = markup`<p class="${bad ? 'err' : 'mute'}">${text}</p>`;
+}
+
+// why something didn't work, with the way to log in again when that's all it takes
+export function failed(page, err) {
+  tell(page, err.message, true);
+  if (!err.again) return;
+  const again = `/login/start?again&next=${page.win.location.pathname}`;
+  page.out.insertAdjacentHTML('beforeend', markup`<p><a class="button" href="${again}">Log in again</a></p>`);
+}
+
+// an answer goes in the section of whatever asked for it, and the keyboard goes back there once the page is drawn again
+export function answerIn(page, asker) {
+  const home = asker.closest('section');
+  page.pressed = asker;
+  page.home = sections(page).indexOf(home);
+  home?.append(page.out);
 }

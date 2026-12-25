@@ -3,7 +3,7 @@ import * as startgg from '../startgg/index.js';
 import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
 import { isLive } from '../tracker/index.js';
-import { findAccount } from '../accounts.js';
+import { findAccount, optIn } from '../accounts.js';
 import { resultColors } from '../message-settings.js';
 import { secondsNow } from '../time.js';
 import { t } from '../i18n/index.js';
@@ -19,6 +19,7 @@ const RECENT_ALL_PLAYERS = 40;
 // only start.gg can identify the caller. looking someone else up never claims their profile
 function rememberProfile(discordId, player) {
   if (player.discordId !== discordId || !player.playerId) return;
+  optIn(discordId);
   const tracked = state.players[player.userId];
   if (tracked) tracked.discordId = discordId;
   else state.links[discordId] = player;
@@ -38,7 +39,7 @@ async function profile(interaction) {
   if (problem) return replyEphemeral(interaction, problem);
   const user = picked ?? interaction.user;
   const member = picked ? interaction.options.getMember('user') : interaction.member;
-  // /master runs this as the bot's owner, who might not be in the server
+  // the bot's staff can run this from the website, and might not be in the server
   if (!member) return replyEphemeral(interaction, t('Pick someone in this server.'));
 
   await interaction.deferReply();

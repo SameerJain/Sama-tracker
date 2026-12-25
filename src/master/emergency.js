@@ -1,5 +1,6 @@
 import { flushSave, state } from '../store.js';
 import { secondsNow } from '../time.js';
+import { audit } from './audit.js';
 import { deployLatest, restartService, rollbackDeployment } from './railway.js';
 
 function saveEmergency(changes) {
@@ -18,11 +19,25 @@ const RAILWAY = {
 
 let railwayBusy = false;
 
-export async function emergencyAction({ op }) {
+// what the bot's own log calls each, and what the page says once it's done
+const CALLED = {
+  kill: 'Stopped the bot', restart: 'Started the bot again', rollback: 'Rolled back to the last version', deploy: 'Deployed the newest version',
+  'restart-service': 'Restarted the service',
+};
+const SAID = {
+  kill: 'Stopped the bot. Nothing runs until you start it again here.',
+  restart: 'The bot is running again.',
+  rollback: 'Rolling back. This page can stop working for a minute.',
+  deploy: 'Deploying the newest version. This page can stop working for a minute.',
+  'restart-service': 'Restarting the bot. This page can stop working for a minute.',
+};
+
+export async function emergencyAction(viewer, { op }) {
   // the loops and handlers check this saved switch, so neither needs railway
   if (op === 'kill' || op === 'restart') {
     saveEmergency({ killed: op === 'kill' });
-    return { ok: true };
+    audit(viewer, CALLED[op]);
+    return { ok: true, said: SAID[op] };
   }
   if (!Object.hasOwn(RAILWAY, op)) return { error: `unknown emergency op ${op}` };
   // railway gets one change at a time, so a double click or a second tab can't roll back or deploy twice
@@ -30,9 +45,11 @@ export async function emergencyAction({ op }) {
   railwayBusy = true;
   const [change, saved] = RAILWAY[op];
   try {
+    // before it goes, since a deploy can end this process
+    audit(viewer, CALLED[op]);
     await change();
     if (saved) saveEmergency(saved);
-    return { ok: true };
+    return { ok: true, said: SAID[op] };
   } catch (err) {
     return { error: err.message };
   } finally {

@@ -1,10 +1,13 @@
+import { ask } from './api.js';
 import { clicked } from './buttons.js';
 import { pick, saveSetting } from './dropdowns.js';
 import { load } from './load.js';
-import { openOverview, showMenu } from './overview.js';
-import { inStorage, newPage, once } from './page.js';
+import { newPage, once, say } from './page.js';
+import { filterRows } from './parts.js';
 import { press } from './replies.js';
+import { followLink, openPath } from './router.js';
 import { flip, saveSwitches } from './saving.js';
+import { showMenu } from './views.js';
 
 function changed(page, { target }) {
   if (target.dataset.setting) return saveSetting(page, target);
@@ -17,26 +20,30 @@ function pressReply(page, event) {
   if (pressed) once(pressed, () => press(page, pressed));
 }
 
-const page = newPage(document, window);
-const { $ } = page;
+const logOut = (page) =>
+  ask(page, '/api/logout', {}).then(
+    () => page.win.location.replace('/'),
+    (err) => say(page, err.message, true),
+  );
 
-$('pw').value = inStorage(page, (storage) => storage.getItem('master_pw')) ?? '';
-$('pw').onkeydown = ({ key }) => {
-  if (key === 'Enter') load(page);
-};
-$('load').onclick = () => load(page);
-// forgets the password in this tab, for a shared phone or computer
-$('lock').onclick = () => {
-  inStorage(page, (storage) => storage.removeItem('master_pw'));
-  page.win.location.reload();
-};
-$('guild').onchange = () => load(page);
+const page = newPage(document, window);
+const { $, doc, win } = page;
+
 $('menu').onclick = () => showMenu(page, !$('layout').classList.contains('menu-open'));
 $('saveall').onclick = () => saveSwitches(page);
-$('nav').onclick = (event) => clicked(page, event);
 $('view').onclick = (event) => clicked(page, event);
 $('view').onchange = (event) => changed(page, event);
+$('view').oninput = ({ target }) => {
+  if ('filter' in target.dataset) filterRows(target);
+};
+$('view').onkeydown = ({ key }) => {
+  if (key === 'Escape') page.out.querySelector('[data-act="cancel"]')?.click();
+};
 page.out.onclick = (event) => pressReply(page, event);
-// the browser's Back lands here instead of leaving the panel, since opening a command pushed a history entry
-page.win.addEventListener('popstate', () => page.open && openOverview(page));
-if ($('pw').value) load(page);
+doc.addEventListener('click', (event) => {
+  if (event.target.closest('[data-again]')) return load(page);
+  const out = event.target.closest('[data-logout]');
+  return out ? once(out, () => logOut(page)) : followLink(page, event);
+});
+win.addEventListener('popstate', () => openPath(page));
+openPath(page, false);

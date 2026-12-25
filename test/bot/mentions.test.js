@@ -86,6 +86,8 @@ test('mentions use each guilds feature switch and language, and stay in the serv
     assert.equal(await handleMention(message({ guildId: 'outside', content: 'who made you' }), client), false);
     process.env.MULTI_GUILD = 'true';
     forGuild('enabled').channelId = 'posts';
+    // the bot's owner decides which servers get the AI
+    forGuild('enabled').perks = { ai: true, unlimited: false };
     forGuild('enabled').messages = { commandsOff: [], language: 'es' };
     forGuild('disabled').messages = { commandsOff: ['ask'], language: 'en', mentionsAnywhere: true };
     const yes = message({ guildId: 'enabled', content: 'how often did KingCoreyFTW attend' });

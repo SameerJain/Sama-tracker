@@ -92,6 +92,7 @@ test('a start fills in old saves, says how long it was off and runs every check'
     2: { userId: 2, playerId: 20, tag: 'Gone', slug: 'user/gone' },
   };
   state.links = { old: { userId: 1, discordId: 'old', tag: 'Former owner' } };
+  state.askHistory = [{ at: now() - 91 * 86400, question: 'an old one' }];
   state.tournaments = { 9: { id: 9, name: 'Old save', slug: 'tournament/old', startAt: now() + 86400, endAt: now() + 90000 } };
   const heartbeat = now() - 3600;
   writeHeartbeat(heartbeat);
@@ -120,6 +121,7 @@ test('a start fills in old saves, says how long it was off and runs every check'
   assert.deepEqual(state.links, {}, 'a Discord account disconnected on start.gg loses its cached identity');
   // nothing came back for this one, so it keeps what it had
   assert.equal(state.players[2].tag, 'Gone');
+  assert.deepEqual(state.askHistory, []);
   await until(() => bills.length === 1, 'the bills loop waiting');
   assert.equal(bills[0].ms, 24 * HOUR_MS);
 

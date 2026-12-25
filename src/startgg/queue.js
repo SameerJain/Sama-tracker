@@ -54,6 +54,7 @@ export const inBackground = (fn) => fromCommand.run(background, fn);
 export const isBackground = () => fromCommand.getStore() === background;
 const waitingIn = (list) => list.reduce((sum, queue) => sum + queue.length, 0);
 export const queueLength = () => servers.reduce((sum, server) => sum + waitingIn(server), background.length);
+export const waitingFor = (id) => waitingIn(servers.find((server) => server.id === id) ?? []);
 
 // for the command that calls it, a function that says how many requests it has sent and has waiting, and
 // about how many seconds until the last one goes out. its server's other commands get a slot for each of

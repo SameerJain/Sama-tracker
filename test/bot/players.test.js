@@ -566,10 +566,22 @@ test('/player-track add says their placements, set results and stream alerts pos
   // the second answer is for the tournament check it kicks off
   mockApi(({ query }) => (query.includes('user(slug:') ? { user: { id: 8, slug: 'user/new', player: { id: 80, gamerTag: 'New' } } } : {}));
   const reply = await run('player-track', 'to-discord', { profile: 'start.gg/user/new' }, 'add');
-  assert.match(reply.embeds[0].data.description, /^Now tracking \[New\].*\. Their placements, set results and stream alerts post here\.$/);
+  assert.match(reply.embeds[0].data.description, /^Now tracking \[New\].*\. Their placements, set results, and stream alerts post here\.$/);
   assert.ok(state.players[8].trackedAt > 0);
   assert.equal(state.players[8].callPings, undefined);
   await settle();
+
+  // only the ones that are on, and with none of them on, how to change that
+  const said = async (messages) => {
+    Object.assign(state, { players: {}, messages });
+    const { embeds: [card] } = await run('player-track', 'to-discord', { profile: 'start.gg/user/new' }, 'add');
+    await settle();
+    state.messages = {};
+    return card.data.description.replace(/\[New\]\([^)]*\)/, 'New');
+  };
+  assert.equal(await said({ sets: false }), 'Now tracking New. Their placements and stream alerts post here.');
+  const off = { placements: false, sets: false, streams: false };
+  assert.equal(await said(off), 'Now tracking New. Those posts are off here, so nothing posts yet. A TO turns them on with `/t-o auto-posts`.');
 });
 
 test('/player-track add and remove let anyone track or untrack themselves, and only TOs someone else', async () => {

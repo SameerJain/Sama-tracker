@@ -1,57 +1,27 @@
-import { readFileSync, readdirSync } from 'node:fs';
-import { extname } from 'node:path';
-import { masterAction } from './actions.js';
-import { refusal } from './auth.js';
-import { botAvatar } from './bot.js';
-import { pageSnapshot } from './snapshot.js';
+import { DiscordAPIError, HTTPError } from 'discord.js';
+import { failureMessage } from '../commands/replies.js';
+import { ApiError } from '../errors.js';
+import { CantAsk, viewerOf } from './access.js';
+import { accountAction, accountSnapshot } from './account.js';
+import { botAction, serverAction } from './actions.js';
+import { callerOf, limiter, notFromHere, tooMany } from './guard.js';
+import { logOut, loginCallback, loginStart, recoveryLogin } from './login.js';
+import { missingPage, pageFor } from './pages.js';
+import { adminSnapshot, mySnapshot, serverSnapshot } from './snapshot.js';
 
-export { masterAction } from './actions.js';
 export { setMasterClient } from './bot.js';
-export { masterSnapshot } from './snapshot.js';
 
-// the owner's web view at /master, on the health check's port. one password kept in the env goes along with every request
-// for data. the page itself holds none, so it needs no password
+// the bot's website, on the health check's port. anyone can open its pages. everything about a server or an account needs
+// a login, and access.js decides what that person can see and do every time they ask
 
-const PAGE_FOLDER = new URL('./page/', import.meta.url);
-const read = (name) => readFileSync(new URL(name, PAGE_FOLDER), 'utf8');
-const PAGE = read('index.html');
-
-// the page's own files by their address. a request only gets one by asking for exactly one of these, never by a path of
-// its own
-const TYPES = { '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8' };
-const FILES = new Map(readdirSync(PAGE_FOLDER, { recursive: true })
-  .filter((name) => TYPES[extname(name)])
-  .map((name) => name.replaceAll('\\', '/'))
-  .map((name) => [`/master/${name}`, { type: TYPES[extname(name)], body: read(name) }]));
-
-// the page only runs and looks like its own files, and talks only to this host. pictures come from start.gg, discord and
-// uploads shown as data. only the samatracker shell (web/) may frame it
-const POLICY = [
-  "default-src 'none'",
-  "script-src 'self'",
-  "style-src 'self'",
-  "base-uri 'none'",
-  "form-action 'none'",
-  'img-src https: data:',
-  "connect-src 'self'",
-  "frame-ancestors 'self' https://samatracker.vercel.app",
-].join('; ');
-
-// a snapshot is the server's data, so nothing in between keeps a copy, and a deploy shows on the page's next load
-function send(res, status, type, body, headers = {}) {
+// a snapshot is a server's data, so nothing in between keeps a copy, and a deploy shows on the next load
+function send(res, { status, type = 'text/plain; charset=utf-8', headers = {}, text = '' }) {
   res.writeHead(status, { 'content-type': type, 'cache-control': 'no-store', ...headers });
-  res.end(body);
+  res.end(text);
   return true;
 }
 
-const sendJson = (res, status, data, headers) => send(res, status, 'application/json', JSON.stringify(data), headers);
-
-function sendPage(res) {
-  // asked for each time, so a new picture on discord shows here on the next load
-  const avatar = botAvatar();
-  const body = PAGE.replace('<!-- bot-avatar -->', () => (avatar ? `<img src="${avatar}" alt="" width="96" height="96">` : ''));
-  return send(res, 200, 'text/html; charset=utf-8', body, { 'content-security-policy': POLICY, 'referrer-policy': 'no-referrer' });
-}
+const sendJson = (res, { status = 200, headers, body }) => send(res, { status, type: 'application/json', headers, text: JSON.stringify(body) });
 
 const BODY_LIMIT = 100_000;
 async function readJson(req) {
@@ -62,37 +32,92 @@ async function readJson(req) {
     bytes += chunk.length;
     if (bytes <= BODY_LIMIT) chunks.push(chunk);
   }
-  if (bytes > BODY_LIMIT) throw new Error('body too big');
+  if (bytes > BODY_LIMIT) return null;
   try {
-    return JSON.parse(Buffer.concat(chunks).toString() || '{}');
+    const read = JSON.parse(Buffer.concat(chunks).toString());
+    return read && typeof read === 'object' ? read : null;
   } catch {
-    throw new Error('bad json');
+    return null;
   }
 }
 
-const SNAPSHOT = '/api/master/snapshot';
-const ACTION = '/api/master/action';
+// what a logged in person can ask for and do, by method and address. each gets who they are and the query or body
+const API = {
+  'GET /api/me': (viewer) => mySnapshot(viewer),
+  'GET /api/server': (viewer, query) => serverSnapshot(viewer, query.get('id')),
+  'GET /api/account': (viewer) => accountSnapshot(viewer),
+  'GET /api/admin': (viewer) => adminSnapshot(viewer),
+  'POST /api/server': (viewer, { server, action, params }) => serverAction(viewer, server, action, params ?? {}),
+  'POST /api/account': (viewer, { action, params }) => accountAction(viewer, action, params ?? {}),
+  'POST /api/admin': (viewer, { action, params }) => botAction(viewer, action, params ?? {}),
+};
+
+// a name or an id sent as a list reads as text in some checks and not in others, so it could get past one of them. only a
+// command's boxes come as an object
+const isPlain = ({ action, params }) => typeof action === 'string'
+  && Object.entries(params ?? {}).every(([key, value]) => key === 'values' || value === null || typeof value !== 'object');
+
+// a page asks for a handful of things and a busy evening's changes are a few a minute, so nobody real gets near these. an
+// address is higher, since a venue full of people can share one
+const perAddress = limiter(600, 5);
+const perPerson = limiter(300, 5);
+
+function tooFast(limit, key) {
+  const wait = limit.over(key);
+  if (wait) return tooMany(wait, 'That was a lot at once.');
+  limit.note(key);
+}
+
+const CANT_READ = { status: 400, error: "The page sent something the bot can't read. Refresh it." };
+const LOGGED_OUT = { status: 401, error: 'Log in to see this.' };
+const BROKE = { status: 500, error: 'Something went wrong on the bot\'s side. Try again, and tell whoever runs it if it keeps happening.' };
+const answerOf = ({ status, headers, error, body, ...rest }) => (
+  error ? { status: status ?? 400, headers, body: { error, ...rest } } : { status, headers, body: body ?? rest });
+
+async function answerApi(req, route, query) {
+  const slow = tooFast(perAddress, callerOf(req));
+  if (slow) return slow;
+  const isChange = req.method === 'POST';
+  const refused = isChange && notFromHere(req);
+  if (refused) return refused;
+  const sent = isChange ? await readJson(req) : query;
+  if (!sent) return CANT_READ;
+  if (route === 'POST /api/recovery') return recoveryLogin(req, sent);
+  if (route === 'POST /api/logout') return logOut(req);
+  const viewer = viewerOf(req);
+  if (!viewer) return LOGGED_OUT;
+  if (isChange && !isPlain(sent)) return CANT_READ;
+  return tooFast(perPerson, viewer.id ?? viewer.sessionId) ?? API[route](viewer, sent);
+}
+
+const OPEN = ['POST /api/recovery', 'POST /api/logout'];
+const LOGINS = {
+  '/login/start': (req, query) => loginStart(req, query),
+  '/login/add': (req, query) => loginStart(req, query, { add: query.get('server') ?? '' }),
+  '/login/callback': loginCallback,
+  // where the owner's page used to be
+  '/master': () => ({ status: 303, headers: { location: '/servers' } }),
+};
 
 // http handler shared with health.js. true when this answered, false for other paths
 export async function handleMaster(req, res) {
   // not new URL(), which throws on a path like //[
-  const [path, query] = req.url.split('?');
-  if (req.method === 'GET' && path === '/master') return sendPage(res);
-  if (req.method === 'GET' && FILES.has(path)) return send(res, 200, FILES.get(path).type, FILES.get(path).body);
-  if (path !== SNAPSHOT && path !== ACTION) return false;
-  const refused = refusal(req);
-  if (refused) return sendJson(res, refused.status, { error: refused.error }, refused.headers);
-  try {
-    if (req.method === 'GET' && path === SNAPSHOT) {
-      return sendJson(res, 200, await pageSnapshot(new URLSearchParams(query).get('guildId') || undefined));
-    }
-    if (req.method === 'POST' && path === ACTION) {
-      const { guildId, action, params } = await readJson(req);
-      const result = await masterAction(guildId, action, params);
-      return sendJson(res, result.error ? 400 : 200, result);
-    }
-  } catch (err) {
-    return sendJson(res, 400, { error: err.message });
+  const [path, search = ''] = req.url.split('?');
+  const query = new URLSearchParams(search);
+  const route = `${req.method} ${path}`;
+  if (Object.hasOwn(API, route) || OPEN.includes(route)) {
+    const answer = await answerApi(req, route, query).catch((err) => {
+      if (err instanceof CantAsk) return { status: err.status, error: err.message };
+      // what went wrong stays in the log
+      console.error(`the website failed at ${route}:`, err);
+      if (err instanceof ApiError) return { status: 502, error: `Couldn't get that from ${err.source} right now. Try again in a few minutes.` };
+      // like a permission the bot is missing, which they can fix, or discord being down
+      return err instanceof DiscordAPIError || err instanceof HTTPError ? { status: 502, error: failureMessage(err) } : BROKE;
+    });
+    return sendJson(res, answerOf(answer));
   }
-  return false;
+  if (req.method !== 'GET' || path.startsWith('/api/')) return false;
+  if (Object.hasOwn(LOGINS, path)) return send(res, await LOGINS[path](req, query));
+  const loggedIn = Boolean(viewerOf(req));
+  return send(res, pageFor(path, query, loggedIn) ?? missingPage(loggedIn));
 }

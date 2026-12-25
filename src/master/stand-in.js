@@ -1,7 +1,8 @@
 import crypto from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import { MessageFlags } from 'discord.js';
-import { client, owner } from './bot.js';
+import { MessageFlags, PermissionFlagsBits } from 'discord.js';
+import { client, userOf } from './bot.js';
+import { atLeast } from './levels.js';
 import { readOptions } from './options.js';
 import { postsChannelId, state } from '../store.js';
 import { COMMAND_GROUPS } from '../commands/groups.js';
@@ -41,12 +42,18 @@ async function shown(payload, into = {}) {
   return into;
 }
 
+// what discord asks of someone before they can run a command in a channel
+const TO_POST = [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages];
+
 // where a command's public answer goes. the stats commands can have a channel of their own
-function answerChannel(command, guild) {
+function answerChannel(command, guild, by) {
   const main = postsChannelId();
   const isStats = COMMAND_GROUPS.stats.commands.includes(command.name);
   const channel = guild?.channels.cache.get(main && isStats ? state.channels.stats ?? main : main);
-  if (channel?.send) return channel;
+  if (channel?.send) {
+    if (atLeast(by.level, 'admin') || channel.permissionsFor(by.member)?.has(TO_POST)) return channel;
+    throw new Error(`You can't send messages in #${channel.name}, so this can't post there for you. Run it here instead.`);
+  }
   if (!POSTS.has(command.name)) return null;
   throw new Error('This one posts in the bot channel, and this server hasn\'t picked one yet. Pick it with /t-o auto-posts channel first.');
 }
@@ -73,13 +80,14 @@ function filledIn(command, read, members, focused) {
 
 // a stand-in for a discord interaction, so the page runs the bot's own handlers with their checks and wording. what they
 // reply collects in messages. with discord on, a public answer goes out in the server for real too, as the bot, the way
-// running it there would show it. off is a preview, which never posts and has no channel
-export async function standIn({ command, values = {}, customId = null, focused = null, discord = true }, guildId, guild) {
+// running it there would show it. off is a preview, which never posts and has no channel. by is who's running it and what
+// they can do, see actions.js: everyone but the bot's own staff has only what discord gives them
+export async function standIn({ command, values = {}, customId = null, focused = null, discord = true }, guildId, guild, by) {
   // a box being filled in asks for its choices before the required ones are
-  const { read, members } = command && !focused ? await readOptions(command, values, guild) : { read: {}, members: {} };
-  const user = await owner();
-  const member = await guild?.members.fetch(user.id).catch(() => null) ?? null;
-  const postsIn = discord && command ? answerChannel(command, guild) : null;
+  const { read, members } = command && !focused ? await readOptions(command, values, guild, by) : { read: {}, members: {} };
+  const isStaff = atLeast(by.level, 'admin');
+  const user = await userOf(by);
+  const postsIn = discord && command ? answerChannel(command, guild, by) : null;
 
   const messages = [];
   // the message in the channel behind each one on the page
@@ -108,14 +116,15 @@ export async function standIn({ command, values = {}, customId = null, focused =
   const pressed = () => (current?.replaces ? current : keep({}, { replaces: true }));
 
   const interaction = {
-    // tells isTO to let the owner through
-    master: true,
+    // lets them past the switches and checks that are only for discord
+    site: by.level,
+    master: isStaff,
     messages,
     choices: null,
     id: crypto.randomUUID(),
     guildId,
     guild,
-    member,
+    member: by.member,
     user,
     client: client ?? {},
     // a slow report's late answer goes to this channel, the way it would on discord
@@ -124,7 +133,7 @@ export async function standIn({ command, values = {}, customId = null, focused =
     commandName: command?.path[0] ?? null,
     customId,
     createdTimestamp: Date.now(),
-    memberPermissions: { has: () => true },
+    memberPermissions: isStaff ? { has: () => true } : by.member.permissions,
     // nothing uploads, the browser loads start.gg's pictures from their links
     appPermissions: { has: () => false },
     deferred: false,

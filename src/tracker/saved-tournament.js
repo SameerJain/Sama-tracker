@@ -1,5 +1,5 @@
 import { state } from '../store.js';
-import { messageEnabled } from '../message-settings.js';
+import { isTooBig, messageEnabled } from '../message-settings.js';
 import { DAY, HOUR, secondsNow } from '../time.js';
 
 // what a tournament in state.tournaments is up to: whether it's tracked, who's in it and when it's over
@@ -82,11 +82,19 @@ export function eventsOf(tournament) {
   }));
 }
 
+// the ones each check reads whole. one that got too big for this server since it was tracked is left to its tracked
+// players' own sets
+export const eventsToRead = (tournament) => eventsOf(tournament).filter(({ entrants }) => !isTooBig(entrants));
+
 // entries can share an event, and ones saved before event ids existed have none
 export const eventIds = (entries) => [...new Set(entries.map((entry) => entry.eventId).filter(Boolean))];
 
+// one nobody's in goes as soon as it's over, or tracking someone who was there would post its old placements. an archived one
+// waits for Restore
 export function shouldForgetTournament(tournament, now = secondsNow()) {
-  return !tournament.tracked && !tournament.resultsPosted && now > endTime(tournament) + TOURNAMENT_FORGOTTEN_DAYS * DAY;
+  if (tournament.tracked || tournament.resultsPosted) return false;
+  if (!tournament.archivedAt && !crewIds(tournament).length && now > runsUntil(tournament)) return true;
+  return now > endTime(tournament) + TOURNAMENT_FORGOTTEN_DAYS * DAY;
 }
 
 // Start at tracking time so a tournament added mid-bracket doesn't replay old sets.

@@ -1,11 +1,11 @@
 import { PermissionFlagsBits } from 'discord.js';
 import { postsChannelId, state } from '../store.js';
 import { startggDownSince } from '../startgg/index.js';
-import { CHANNEL_AREAS, SWITCHES, activePause, commandsOn, messageSettings, switchedOn } from '../message-settings.js';
+import { CHANNEL_AREAS, SWITCHES, activePause, commandsOn, messageSettings, switchedOn, trackedCount } from '../message-settings.js';
 import { COMMAND_GROUPS } from '../commands/groups.js';
 import { count } from '../format.js';
 
-// the Ready check on /master: what to look at before handing the bot to a server
+// the Ready check on the website: what to look at before handing the bot to a server
 
 const CHANNEL_PERMISSIONS = {
   ViewChannel: ['Can see the channel', 'Give it View Channel there.'],
@@ -42,8 +42,16 @@ const postsOn = () => Object.keys(SWITCHES).filter(switchedOn).map((type) => SWI
 
 function mainChannel(channel) {
   if (channel) return `#${channel.name}`;
-  if (postsChannelId()) return 'The saved one is gone or hidden from the bot. Pick another under Channels.';
-  return 'Pick one under Channels.';
+  if (postsChannelId()) return 'The saved one is gone or hidden from the bot. Pick another under Posts and channels.';
+  return 'Pick one under Posts and channels.';
+}
+
+// off is fine until there's something to post about
+function automaticPosts() {
+  const on = postsOn();
+  if (on.length) return { ok: true, say: `${on.length} on: ${on.join(', ')}.` };
+  const isTracking = trackedCount('players') + trackedCount('tournaments') > 0;
+  return isTracking ? { ok: null, say: "All off, so nothing posts about what's tracked here. Turn some on under Features." } : { ok: true, say: 'All off' };
 }
 
 function usedElsewhere() {
@@ -55,7 +63,7 @@ const PAUSED = { all: 'Everything is paused.', posts: 'Automatic posts are pause
 
 const must = (label, ok, problem) => ({ label, ok: Boolean(ok), say: ok ? 'Yes' : problem });
 // something to know about that isn't wrong, so its ok is null
-const note = (label, about, fine = 'Yes') => ({ label, ok: about ? null : true, say: about || fine });
+const note = (label, about) => ({ label, ok: about ? null : true, say: about || 'Yes' });
 
 // each line is { label, ok, say }
 export function readiness(guild) {
@@ -65,7 +73,6 @@ export function readiness(guild) {
   const down = startggDownSince();
   const downSince = new Date(down * 1000).toLocaleString('en-US', { timeZone: 'America/New_York' });
   const elsewhere = usedElsewhere();
-  const posts = postsOn();
   const extra = me ? permissionsToDrop(me) : [];
   return [
     must('Connected to Discord', guild, 'No. The bot isn\'t in this server, or it\'s still starting.'),
@@ -73,8 +80,10 @@ export function readiness(guild) {
     { label: 'Main bot channel picked', ok: Boolean(channel), say: mainChannel(channel) },
     ...Object.entries(CHANNEL_PERMISSIONS).map(([name, [label, why]]) => (
       must(label, allowed?.has(PermissionFlagsBits[name]), channel ? `No. ${why}` : 'No channel to check yet.'))),
+    ...(switchedOn('events')
+      ? [must('Can make Discord events', me?.permissions.has(PermissionFlagsBits.CreateEvents), 'No. Give its role Create Events.')] : []),
     note('Only used in the main channel', elsewhere.length > 0 && `Allowed anywhere: ${elsewhere.join(', ')}.`),
-    note('Automatic posts', posts.length > 0 && `${posts.length} on: ${posts.join(', ')}.`, 'All off'),
+    { label: 'Automatic posts', ...automaticPosts() },
     note('No extra permissions', extra.length > 0
       && `Doesn't need ${extra.join(', ')}. Take ${extra.length === 1 ? 'it' : 'them'} off its role.`),
     note('Not paused', PAUSED[activePause()?.what]),

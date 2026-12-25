@@ -1,4 +1,4 @@
-import { claudeClient } from '../ai/claude.js';
+import { OverBudget, claudeClient, overBudget } from '../ai/claude.js';
 import { LANGUAGES, language, languagesInUse } from '../i18n/index.js';
 import { state } from '../store.js';
 import { bag } from './pick.js';
@@ -11,7 +11,7 @@ const defaultClient = claudeClient(20_000, 'fun');
 // fun posts and the /samai spanish rewrite come from here, so old queued posts get remade on a switch; the smash helper stays on haiku
 export const MODEL = 'claude-sonnet-5-5';
 export const HELPER_MODEL = 'claude-haiku-5-5';
-// the model new fun posts are made with. /master picks it, one setting for the whole bot like the queues. the /samai
+// the model new fun posts are made with. the website picks it, one setting for the whole bot like the queues. the /samai
 // rewrite stays on MODEL either way
 export const funModel = () => state.funModel ?? MODEL;
 
@@ -33,6 +33,8 @@ export function makeFun({ name, line, category, scenarios = [], ...character }, 
   // the model is picked once, when the make starts, and stamped on the post: a pick made while it's being
   // written doesn't turn the finished post over
   async function makePost(lang) {
+    // here too, so nothing gets downloaded for a post claude won't write
+    if (overBudget()) throw new OverBudget();
     const model = funModel();
     const screenshot = await screenshots();
     const [text, image] = await Promise.all([write(lang, model), download(name, screenshot)]);
@@ -49,6 +51,8 @@ export function makeFun({ name, line, category, scenarios = [], ...character }, 
   // name:es. only the languages servers use fill at startup, so nobody pays for posts no server will see
   const queues = Object.fromEntries(Object.keys(LANGUAGES).map((lang) => [lang, postQueue(lang === 'en' ? name : `${name}:${lang}`, {
     size: 5,
+    // the first post taken on a day with budget left fills it again
+    waits: overBudget,
     make: () => makePost(lang),
     toSaved: ({ image, ...rest }) => rest,
     // a screenshot that won't download again falls back to a fresh post when taken.
@@ -63,7 +67,8 @@ export function makeFun({ name, line, category, scenarios = [], ...character }, 
   // move over rewritten rather than going to waste, and the rest get made fresh. a language another server
   // still reads keeps its own
   function useLanguage(lang) {
-    if (!client || !queues[lang]) return;
+    // out of budget, a rewrite would fail and lose the post it was for
+    if (!client || !queues[lang] || overBudget()) return;
     const inUse = languagesInUse();
     for (const [other, queue] of Object.entries(queues)) {
       if (other !== lang) queues[lang].fillFrom(queue, (post) => rewrite(post, lang), inUse.includes(other));
@@ -77,7 +82,7 @@ export function makeFun({ name, line, category, scenarios = [], ...character }, 
     for (const lang of languagesInUse()) useLanguage(lang);
   }
 
-  // throw every waiting post away and make fresh ones with the current model, for /master's clear button
+  // throw every waiting post away and make fresh ones with the current model, for the website's clear button
   function clearQueue() {
     for (const queue of Object.values(queues)) queue.clear();
     if (client) for (const lang of languagesInUse()) queues[lang].fill();

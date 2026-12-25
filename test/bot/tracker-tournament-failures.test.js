@@ -76,7 +76,7 @@ test('a new tournament on someone\'s upcoming list gets looked at, and one with 
 test('the check carries on past start.gg being out, for the upcoming list and each tournament', async (t) => {
   const said = logs(t);
   state.players = { 1: { userId: 1, playerId: 10, tag: 'Active', slug: 'user/active' } };
-  state.tournaments = { 5: saved(5) };
+  state.tournaments = { 5: saved(5, { userIds: [1] }) };
   startggSays(nothingGoes);
   await updateTournaments();
   const log = said.join('\n');
@@ -212,7 +212,7 @@ test('a list of events discord won\'t give doesn\'t stop one being made, and onl
 
   delete state.discordEvents[6];
   const refused = await ensureDiscordEvent(soonNow(), eventGuild({ create: async () => { throw Object.assign(new Error('Missing Permissions'), { code: 50013 }); } }));
-  assert.match(refused.error, /Manage Events/);
+  assert.match(refused.error, /Create Events/);
   await assert.rejects(
     ensureDiscordEvent(soonNow(), eventGuild({ create: async () => { throw new Error('Discord is out'); } })),
     /Discord is out/,

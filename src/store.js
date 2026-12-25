@@ -38,7 +38,7 @@ export const isMultiGuild = () => process.env.MULTI_GUILD === 'true';
 //   { channelId, messageId } posts to edit once they're final. an empty top8 list with top8Posted unset means nothing
 //   was reported yet, and the final goes out as a new message once every event is finished.
 //   top8Posted means its top 8 went out or was switched off, and top8Failed that it's being retried hourly for 3 days.
-//   archivedAt, on an untracked one, is when /master parked it: out of pickers and lists, still saved until the
+//   archivedAt, on an untracked one, is when the website parked it: out of pickers and lists, still saved until the
 //   month-past-end forget below takes it for good. messages.webOnly keeps TO controls off Discord's picker.
 //
 // socials are { name, url } in the order they were added. messages holds the /t-o auto-posts and /t-o standings switches, recap schedule and language,
@@ -80,11 +80,13 @@ export const isMultiGuild = () => process.env.MULTI_GUILD === 'true';
 // posts the kinds from LIST_POSTS that only cover them. someone untracked stays in userIds but doesn't count.
 // channels holds optional per-area channel ids from /t-o channels: { tournaments, updates, posts, stats }. unset areas
 // use the main posts channel.
-// left is { at, name } once the bot isn't in the server anymore, for /master's delete after so many days.
-// usage is what got run here per day, keyed by date, for /master's Usage section: { commands, within, people }, see usage.js.
+// left is { at, name } once the bot isn't in the server anymore, for the website's delete after so many days.
+// usage is what got run here per day, keyed by date, for the website's Usage section: { commands, within, people }, see usage.js.
 // feedback is what /feedback sent, the last 200: { id, at, by, name, type, message, status }.
-// activity is who changed this server's setup, the last 200, for /master: { id, at, by, name, what, changes, undone }, see activity.js.
+// activity is who changed this server's setup, the last 200, for the website: { id, at, by, name, what, changes, undone }, see activity.js.
 // askHistory is the last 50 /ask-me and mention replies: { at, by, name, kind, question, answer }.
+// perks is what the bot's owner allows a server past the usual: { ai, unlimited }, ai being the commands that cost Claude
+// answers and unlimited the tracking limits. null is neither, which is how a new server starts.
 //
 // and once per bot, in GLOBAL_KEYS below:
 //
@@ -97,12 +99,19 @@ export const isMultiGuild = () => process.env.MULTI_GUILD === 'true';
 // billsMeta and sabresMeta each hold { lastImage, kinds }, so the team no-repeat and even photo/gif rotation survive a restart too.
 // newGroupsSet, setupGroupSet and feedbackGroupSet mean offWithTheRest below already ran on this file for those groups, so it
 // never runs twice.
-// emergency is the /master kill switch: { killed, awaiting, at }. killed stops every loop and command
+// emergency is the website's kill switch: { killed, awaiting, at }. killed stops every loop and command
 // (the page itself still answers, so it can be rolled back, deployed latest, or restarted from there).
 // awaiting is 'rollback' after a rollback until deploy latest clears it, so that button survives a restart.
 // retention is { days }, how long a server's data stays after the bot leaves it. 0 is for good.
 // ops is the bot's own side of that, { since, days }, each day being { up, limited, ai }: minutes online, start.gg rate
 // limits and what claude's answers cost.
+// users are the people who logged in to the website, by discord id: { name, avatar, twoFactor, firstAt, lastAt, admin, blocked }.
+// webSessions are where they're logged in, by the hash of what's in that browser's cookie, see master/sessions.js.
+// audit is what the bot's owner and admins did on the website and who logged in, the last 1000: { at, by, name, what, about }.
+// aiLimits is { dollars, questions }: what claude can cost a day, and how many questions one person gets a day.
+// optedOut are discord ids that deleted their data and shouldn't be saved again from a tournament's list.
+// blockedServers are the ones the bot's owner keeps it out of, by id: { at, by, name, reason }.
+// perksSet means every server saved before perks already got them.
 // dmsSent are the 1-hour DMs that went out, as `discordId:tournamentId:reg|start:time` (1000 kept), so someone in two
 // servers that both track a tournament gets each DM once.
 const emptyGuild = {
@@ -126,19 +135,21 @@ const emptyGuild = {
   activity: [],
   left: null,
   usage: {},
+  perks: null,
 };
 
 // the root also keeps a copy of every guild key so old state files and tests keep working, and live servers
 // read their guild's copy through the state proxy below. deploy is one per bot. the fun queues and the sports
 // rotation are one per bot too: posts get made ahead at startup, outside any server, so a per-server copy
 // would save them where no command reads them. dmsSent is one per bot since a DM goes to the person, not a server
-const GLOBAL_KEYS = new Set(['deploy', 'guilds', 'funQueue', 'funModel', 'billsMeta', 'sabresMeta', 'dmsSent', 'newGroupsSet', 'setupGroupSet', 'feedbackGroupSet', 'emergency', 'retention', 'ops']);
+const GLOBAL_KEYS = new Set(['deploy', 'guilds', 'funQueue', 'funModel', 'billsMeta', 'sabresMeta', 'dmsSent', 'newGroupsSet', 'setupGroupSet', 'feedbackGroupSet', 'emergency', 'retention', 'ops', 'users', 'webSessions', 'audit', 'aiLimits', 'optedOut', 'blockedServers', 'perksSet']);
 const empty = {
   ...structuredClone(emptyGuild),
   deploy: null, guilds: {}, funQueue: {}, funModel: null, billsMeta: {}, sabresMeta: {}, dmsSent: [], newGroupsSet: true, setupGroupSet: true, feedbackGroupSet: true,
   emergency: { killed: false, awaiting: null, at: null },
   retention: { days: 0 },
   ops: {},
+  users: {}, webSessions: {}, audit: [], aiLimits: { dollars: 5, questions: 25 }, optedOut: [], blockedServers: {}, perksSet: true,
 };
 
 function isPlainObject(value) {
@@ -206,6 +217,8 @@ export function cleanState(parsed) {
     if (!parsed?.newGroupsSet) offWithTheRest(server.messages, FIRST_GROUPS, NEW_GROUPS);
     if (!parsed?.setupGroupSet) offWithTheRest(server.messages, [...FIRST_GROUPS, ...NEW_BEFORE_PFP], ['setup']);
     if (!parsed?.feedbackGroupSet) offWithTheRest(server.messages, [...FIRST_GROUPS, ...NEW_BEFORE_PFP, 'setup'], ['pfp', 'feedback']);
+    // a server from before perks keeps everything it had
+    if (!parsed?.perksSet) server.perks = { ai: true, unlimited: true };
     for (const key of RETIRED_KEYS) delete server[key];
     delete server.messages.commandChannels;
     renameSwitches(server.messages);
@@ -269,6 +282,8 @@ export function migrateLegacyToGuild(id, channelId = null) {
       if (key === 'channelId') continue;
       guild[key] = structuredClone(raw[key] ?? emptyGuild[key]);
     }
+    // it's the owner's own server
+    guild.perks ??= { ai: true, unlimited: true };
   }
   if (!guild.channelId && channelId) guild.channelId = channelId;
   return guild;
@@ -302,7 +317,8 @@ function load() {
     console.error(`no state file at ${FILE}, trying ${FILE}.bak`);
   } else return structuredClone(empty);
   try {
-    return read(`${FILE}.bak`);
+    // the backup can be from before someone logged out or got blocked, so everyone logs in again
+    return { ...read(`${FILE}.bak`), webSessions: {} };
   } catch {
     console.error(`couldn't read ${FILE}, fix or delete it and ${FILE}.bak to start over`);
     process.exit(1);
@@ -413,8 +429,10 @@ process.on('exit', () => {
 
 // write + fsync + rename so a crash can't leave it half written. 0600 so ids in it aren't world readable.
 // stringifies the raw file, not the guild-scoped proxy, so saving inside one server keeps the others.
-// writes now, with anything waiting, for shutdown and for tests that read the file
-export function flushSave() {
+// writes now, with anything waiting, for shutdown and for tests that read the file. backup writes the backup too, for a
+// change that a copy from an hour ago would take back, like logging someone out
+export function flushSave({ backup = false } = {}) {
+  if (backup) backedUpAt = 0;
   clearTimeout(waiting);
   waiting = null;
   lastWrite = Date.now();

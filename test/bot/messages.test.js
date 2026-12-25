@@ -70,6 +70,7 @@ test('status answers where everyone sees it', async () => {
   let reply;
   await handleCommand({
     commandName: 'sama-status',
+    user: { id: 'someone' },
     options: { getSubcommand: () => null },
     client: { user: { displayAvatarURL: () => 'https://cdn.example/avatar.png' } },
     reply: async (result) => { reply = result; },
@@ -313,14 +314,14 @@ test('team finals and Discord events start off server-wide, and turning match ca
   state.callPings = [];
 });
 
-test('turning Discord events on checks for Manage Events first', async () => {
+test('turning Discord events on checks for Create Events first', async () => {
   state.messages = {};
   const guild = (allowed) => ({
     scheduledEvents: { create: async () => ({}) },
     members: { me: { permissions: { has: () => allowed } } },
   });
   const refused = await configure({ events: true }, true, guild(false));
-  assert.match(refused.content, /Manage Events/);
+  assert.match(refused.content, /Create Events/);
   assert.equal(refused.flags, MessageFlags.Ephemeral);
   assert.equal(state.messages.events, undefined);
 

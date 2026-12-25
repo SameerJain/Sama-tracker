@@ -51,7 +51,7 @@ export function queued(check) {
     waiting = true;
     last = last.then(() => {
       waiting = false;
-      // the /master kill switch: checked when the run starts, so a kill mid-wait still stops it
+      // the website's kill switch: checked when the run starts, so a kill mid-wait still stops it
       if (state.emergency?.killed) return;
       return startgg.inBackground(check);
     }).catch(console.error);

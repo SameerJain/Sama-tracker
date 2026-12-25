@@ -1,16 +1,21 @@
-import { save, serverKeys, state } from '../store.js';
+import { isMultiGuild, save, serverKeys, state } from '../store.js';
 import { FUN_LIMITS } from '../message-settings.js';
 import { PRICES } from './usage.js';
-import { clearFunPosts } from '../fun/index.js';
+import { clearFunPosts, switchFunLanguage } from '../fun/index.js';
 import { refreshCommands } from '../commands/picker.js';
 import { applySettings } from '../commands/settings.js';
 import { count } from '../format.js';
+import { language } from '../i18n/index.js';
 import { secondsNow } from '../time.js';
+import { runsUntil } from '../tracker/saved-tournament.js';
 import { undoActivity } from './activity.js';
+import { audit } from './audit.js';
+import { connectedServer, serverName, servers } from './bot.js';
 import { configSummary } from './readiness.js';
 import { deleteServer, resetSettings } from './server-data.js';
+import { reasonOf } from './users.js';
 
-// how long /master can keep a server's data after the bot leaves it, in days
+// how long the bot can keep a server's data after the bot leaves it, in days
 export const RETENTION = {
   0: 'Keep it until I delete it',
   30: 'Delete it after 30 days',
@@ -22,9 +27,11 @@ export const RETENTION = {
 export const FEEDBACK_STATUSES = { open: 'Open', investigating: 'Investigating', resolved: 'Resolved' };
 
 // a preset changes too much to do by accident, and the rest can't be taken back. the page asks first and sends confirmed along
-export const NEEDS_YES = new Set(['apply-preset', 'reset-settings', 'delete-server', 'clear-fun-queue']);
+export const NEEDS_YES = new Set(['apply-preset', 'reset-settings', 'delete-server', 'clear-fun-queue', 'block-server']);
 
 const TOURNAMENT_GONE = 'That tournament isn\'t here anymore. Refresh the page.';
+// hasOwn, since the id comes from the browser and could be __proto__
+const savedTournament = (id) => (Object.hasOwn(state.tournaments, id) ? state.tournaments[id] : null);
 
 // the Not tracked list: still to come or going on, with a tracked player in it
 export const isUntracked = ({ tracked, archivedAt, resultsPosted, userIds, startAt, endAt }) => (
@@ -50,7 +57,7 @@ async function saidWith(said, guild) {
   return { said: sent ? said : `${said} Discord didn't take the new command list, so flip any command group to send it again.` };
 }
 
-// what only the owner's page can change, by the name its button or dropdown sends, called the way actions.js says. the ones
+// what only a server's pages can change, by the name its button or dropdown sends, called the way actions.js says. the ones
 // behind a button also get the boxes in its section as text, and answer with what to say
 export const pageActions = {
   'back-online': ({ on }) => {
@@ -77,21 +84,9 @@ export const pageActions = {
     saveSetting('funLimits', funLimits);
     return { said: 'Saved the fun post limits.' };
   },
-  // one setting for the whole bot, like the queues it switches between: only priced models can be picked, so the
-  // Usage cost for them is always worked out
-  'fun-model': ({ model }) => {
-    if (!Object.hasOwn(PRICES, model)) return { error: 'Pick a model from the list.' };
-    state.funModel = model;
-    save();
-    return { said: `Saved. New fun posts use ${model}. Clear the queue to remake the ones waiting.` };
-  },
-  'clear-fun-queue': () => {
-    clearFunPosts();
-    return { said: 'Cleared the fun post queue. New posts are being made.' };
-  },
   // parking an untracked tournament: out of Discord's pickers and both lists, still saved here to restore
   'archive-tournament': ({ id }) => {
-    const tournament = state.tournaments[id];
+    const tournament = savedTournament(id);
     if (!tournament) return { error: TOURNAMENT_GONE };
     if (tournament.tracked) return { error: 'That one is tracked. Stop tracking it instead.' };
     if (tournament.resultsPosted) return { error: 'That one already posted its results, so there\'s nothing to park.' };
@@ -100,11 +95,14 @@ export const pageActions = {
     return { said: `Archived ${tournament.name}.` };
   },
   'restore-tournament': ({ id }) => {
-    const tournament = state.tournaments[id];
+    const tournament = savedTournament(id);
     if (!tournament) return { error: TOURNAMENT_GONE };
     delete tournament.archivedAt;
+    // nobody wants the results of one from weeks ago
+    const isOver = secondsNow() > runsUntil(tournament);
+    if (isOver) tournament.resultsPosted = true;
     save();
-    return { said: `Restored ${tournament.name}.` };
+    return { said: `Restored ${tournament.name}.${isOver ? " It's already over, so nothing posts for it." : ''}` };
   },
   'archive-tournaments': () => {
     const untracked = Object.values(state.tournaments).filter(isUntracked);
@@ -119,8 +117,8 @@ export const pageActions = {
     save();
     return { said: `Marked it ${FEEDBACK_STATUSES[status].toLowerCase()}.` };
   },
-  'undo-activity': ({ id }, _, guild) => {
-    const { said, error } = undoActivity(id, guild, applySettings);
+  'undo-activity': ({ id }, _, guild, { level }) => {
+    const { said, error } = undoActivity(id, guild, applySettings, level);
     return error ? { error } : saidWith(said, guild);
   },
   'copy-summary': (_, id, guild) => ({ said: 'Copied. It has no names or ids in it.', copy: configSummary(guild) }),
@@ -137,10 +135,65 @@ export const pageActions = {
     deleteServer(id, Boolean(guild));
     return saidWith('Deleted everything saved for this server.', guild);
   },
-  retention: ({ days }) => {
+  // what the bot's owner allows this server past the usual
+  perks: async ({ ai = Boolean(state.perks?.ai), unlimited = Boolean(state.perks?.unlimited) }, _, guild) => {
+    if (typeof ai !== 'boolean' || typeof unlimited !== 'boolean') return { error: 'Turn both on or off.' };
+    state.perks = { ai, unlimited };
+    save();
+    // its fun posts get made ahead from now on
+    if (ai) switchFunLanguage(language());
+    return { ok: true, registered: await sendCommandList(guild) };
+  },
+};
+
+// 0 means claude never answers
+const AI_LIMITS = { dollars: ['Dollars a day', 1000], questions: ['Questions a day', 1000] };
+
+// what's set once for the whole bot. each gets who's asking and what the page sent, and answers with what to say
+export const botActions = {
+  // one setting like the queues it switches between: only priced models can be picked, so the cost of them is always
+  // worked out
+  'fun-model': (viewer, { model }) => {
+    if (!Object.hasOwn(PRICES, model)) return { error: 'Pick a model from the list.' };
+    state.funModel = model;
+    audit(viewer, 'Changed the fun post model', model);
+    return { said: `Saved. New fun posts use ${model}. Clear the queue to remake the ones waiting.` };
+  },
+  'clear-fun-queue': (viewer) => {
+    clearFunPosts();
+    audit(viewer, 'Cleared the fun post queue');
+    return { said: 'Cleared the fun post queue. New posts are being made.' };
+  },
+  'ai-limits': (viewer, params) => {
+    const limits = {};
+    for (const [key, [label, max]] of Object.entries(AI_LIMITS)) {
+      if (!/^\d{1,4}$/.test(params[key]) || Number(params[key]) > max) return { error: `${label} is 0 to ${max}, and 0 means none at all.` };
+      limits[key] = Number(params[key]);
+    }
+    state.aiLimits = limits;
+    audit(viewer, 'Changed the AI limits', `$${limits.dollars} and ${limits.questions} questions a day`);
+    return { said: 'Saved the AI limits.' };
+  },
+  retention: (viewer, { days }) => {
     if (!Object.hasOwn(RETENTION, days)) return { error: 'Pick how long to keep it from the list.' };
     state.retention = { days: Number(days) };
-    save();
+    audit(viewer, 'Changed how long data is kept', RETENTION[days]);
     return { said: 'Saved how long to keep a server\'s data.' };
+  },
+  // takes the bot out of a server and keeps it out, which that server's own managers can't undo. what's saved for it stays
+  'block-server': async (viewer, { id, reason }) => {
+    if (!isMultiGuild() || !servers().some((each) => each.id === id)) return { error: "That server isn't in the list anymore. Refresh the page." };
+    const name = serverName(id);
+    await connectedServer(id)?.leave();
+    state.blockedServers[id] = { at: secondsNow(), by: viewer.name, name, reason: reasonOf(reason) };
+    audit(viewer, 'Blocked a server', name);
+    return { said: `Blocked ${name}. If someone adds the bot back, it leaves again.` };
+  },
+  'unblock-server': (viewer, { id }) => {
+    if (!Object.hasOwn(state.blockedServers, id)) return { error: "That server isn't blocked anymore. Refresh the page." };
+    const { name } = state.blockedServers[id];
+    delete state.blockedServers[id];
+    audit(viewer, 'Unblocked a server', name);
+    return { said: `Unblocked ${name}. Someone with Manage Server there can add the bot again.` };
   },
 };

@@ -3,8 +3,8 @@ import * as embeds from '../embeds/index.js';
 import { funCommands, post } from '../fun/index.js';
 import { commandsFor } from '../i18n/index.js';
 import { actingAs } from '../master/activity.js';
-import { state } from '../store.js';
-import { commandName, forcePrivate, inGuild, needsPrivateReply, paused, stopped, turnedOff, wrongChannel } from './access.js';
+import { postsChannelId, state } from '../store.js';
+import { commandName, forcePrivate, inGuild, needsPrivateReply, noChannelYet, paused, stopped, turnedOff, wrongChannel } from './access.js';
 import { askMe, samAi, status, viewPfp } from './bot.js';
 import { configureChannels } from './channels.js';
 import { characters } from './characters.js';
@@ -51,7 +51,7 @@ export async function clearLeftoverCommands(managers) {
 }
 
 const handlers = new Map([
-  ['help', (interaction) => sendEmbeds(interaction, help(flag(interaction, 'verbose')))],
+  ['help', (interaction) => sendEmbeds(interaction, help(flag(interaction, 'verbose'), postsChannelId() ? null : noChannelYet(interaction)))],
   ['t-o auto-posts', configureSettings],
   ['t-o standings', configureSettings],
   ['t-o schedule', configureSchedule],

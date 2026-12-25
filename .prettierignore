@@ -2,6 +2,5 @@
 # everything else stays as it's written, since formatting it all adds about 18,000 lines
 *
 !*/
-!web/**
 !src/master/page/**
 .vercel/

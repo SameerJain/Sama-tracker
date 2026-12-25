@@ -1,10 +1,14 @@
 import { escapeMarkdown } from 'discord.js';
 import { baseEmbed, colors, count, linkTo, playerLink, t, thumbnail, withLines } from './shared.js';
 import { locationText } from './tournaments.js';
+import { messageSettings } from '../message-settings.js';
 
 // who and what the bot follows, for /player-track list, /t-o tournament list and /t-o role list
 
 const byStart = (a, b) => (a.startAt ?? Infinity) - (b.startAt ?? Infinity);
+const noneTracked = () => (messageSettings().webOnly
+  ? t('None yet. A TO can track one on the bot\'s website.')
+  : t('None yet. A TO can track one with `/t-o tournament add`.'));
 const startDate = ({ startAt }) => (startAt ? ` · <t:${startAt}:d>` : '');
 
 // tracked tournaments that aren't over, soonest first
@@ -47,15 +51,18 @@ export function tournamentList(tournaments, { now, reminders = {}, events = {}, 
     notes.push(...own.map(([, thread]) => `<#${thread.id}>`));
     return [`**${linkTo(tournament)}**`, notes.join(' · '), ''];
   });
-  if (!tracked.length) lines.push(t('None yet. A TO can track one with `/t-o tournament add`.'), '');
-  lines.push(t('-# Every set from these posts, whoever plays, along with whatever else `/t-o auto-posts` has on'));
+  if (!tracked.length) lines.push(noneTracked(), '');
+  lines.push(t('-# Every set from these posts, whoever plays, along with whatever other posts are on'));
 
   const others = untracked(tournaments, now).map((tournament) => {
     const who = tournament.userIds.map((id) => players[id]?.tag).filter(Boolean).map(escapeMarkdown);
     return `${linkTo(tournament)}${startDate(tournament)}${who.length ? ` · ${who.join(', ')}` : ''}`;
   });
   if (others.length) {
-    lines.push('', t('**Not tracked**'), t('-# Only tracked players\' sets post from these. `/t-o tournament add` one to post every set'), ...others);
+    const how = messageSettings().webOnly
+      ? t('-# Only tracked players\' sets post from these. A TO can track one on the bot\'s website to post every set')
+      : t('-# Only tracked players\' sets post from these. `/t-o tournament add` one to post every set');
+    lines.push('', t('**Not tracked**'), how, ...others);
   }
   const image = tracked.find((tournament) => tournament.images?.[0]?.url)?.images[0].url;
   return withLines(thumbnail(baseEmbed(colors.brand).setTitle(t`Tracked tournaments · ${tracked.length}`), image), lines);
@@ -66,7 +73,7 @@ export function trackedList(players, linked = 0, tournaments = {}) {
   const all = Object.values(players).sort((a, b) => a.tag.localeCompare(b.tag));
   const lines = all.map((player) => playerLink(player));
   if (!all.length) lines.push(t('Nobody yet. `/player-track add` with your start.gg profile link tracks you.'));
-  lines.push('', t('-# Their placements, sets and streams get posted here, at any tournament. Anyone can track or untrack themselves, and TOs can do it for anyone. Players with no reported sets in 6 months come off the list on their own, and `/t-o cleanup` untracks anyone whose start.gg Discord isn\'t in this server. Connect Discord on start.gg for personal lookups without tracking'));
+  lines.push('', t('-# Their placements, sets and streams get posted here, at any tournament. Anyone can track or untrack themselves, and TOs can do it for anyone. Players with no reported sets in 6 months come off the list on their own, and TOs can untrack anyone whose start.gg Discord isn\'t in this server. Connect Discord on start.gg for personal lookups without tracking'));
   if (linked) lines.push(t`-# ${count(linked, 'more person', 'more people')} linked, for lookups only`);
 
   const tracked = stillTracked(tournaments);
@@ -74,7 +81,7 @@ export function trackedList(players, linked = 0, tournaments = {}) {
     const notes = trackedNotes(tournament).map((note) => ` · ${note}`).join('');
     return `${linkTo(tournament)}${startDate(tournament)}${notes}`;
   });
-  if (!tracked.length) tournamentLines.push(t('None yet. A TO can track one with `/t-o tournament add`.'));
+  if (!tracked.length) tournamentLines.push(noneTracked());
   tournamentLines.push('', t('-# Every set from these posts, whoever plays. Anywhere else only tracked players\' sets do. `/t-o tournament list` has more on each'));
   return [
     ...withLines(baseEmbed(colors.brand).setTitle(t`Tracking ${all.length}`), lines),

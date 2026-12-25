@@ -3,6 +3,7 @@ import * as startgg from '../startgg/index.js';
 import * as embeds from '../embeds/index.js';
 import { askSmash } from '../ai/ask.js';
 import { logAskHistory } from '../ai/ask-history.js';
+import { countQuestion } from '../ai/daily-limit.js';
 import { askSamAi, SAM_AI } from '../ai/samai.js';
 import { switchedOn } from '../message-settings.js';
 import { state } from '../store.js';
@@ -51,6 +52,8 @@ export async function samAi(interaction) {
     return replyEphemeral(interaction, t('That doesn\'t look like a picture. Pick an image file.'));
   }
   if (!prompt && !image) return replyEphemeral(interaction, t('Ask something, or add a picture.'));
+  const noMore = countQuestion(interaction);
+  if (noMore) return replyEphemeral(interaction, noMore);
   await interaction.deferReply();
   const said = await askSamAi(prompt, interaction.id, undefined, image?.url);
   await sendEmbeds(interaction, embeds.samAi(prompt, said, image?.url));
@@ -61,6 +64,8 @@ export async function askMe(interaction) {
   const { guildId, channelId, user } = interaction;
   const question = interaction.options.getString('prompt', true).trim().slice(0, 2000);
   if (!question) return replyEphemeral(interaction, t('Ask something, like "how often did Tea attend" or "how do I beat Snake".'));
+  const noMore = countQuestion(interaction);
+  if (noMore) return replyEphemeral(interaction, noMore);
   await interaction.deferReply();
   const said = await askSmash(question, {
     scope: `${guildId}:${user.id}`,

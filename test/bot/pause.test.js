@@ -2,10 +2,7 @@ import assert from 'node:assert/strict';
 import test, { after, beforeEach } from 'node:test';
 import { Collection, MessageFlags, PermissionFlagsBits, PermissionsBitField } from 'discord.js';
 import { fakeInteraction, replies } from '../helpers/interaction.js';
-import '../helpers/bot.js';
-
-process.env.MASTER_KEY = 'test-key';
-process.env.GUILD_ID = 'guild-1';
+import { asOwner, fakeServer, ownerSees, signIn } from '../helpers/website.js';
 
 const { state } = await import('../../src/store.js');
 const { handleAutocomplete } = await import('../../src/commands/autocomplete.js');
@@ -13,16 +10,15 @@ const { handleButton } = await import('../../src/commands/buttons.js');
 const { handleCommand } = await import('../../src/commands/index.js');
 const { activePause, commandsPaused, messageEnabled, switchedOn } = await import('../../src/message-settings.js');
 const { registeredCommands } = await import('../../src/commands/definitions.js');
-const { masterAction, masterSnapshot, setMasterClient } = await import('../../src/master/index.js');
 
 const now = () => Math.floor(Date.now() / 1000);
 const MOD = PermissionFlagsBits.ManageGuild;
 beforeEach(() => { state.messages = {}; state.toRole = { id: 'gone', members: [] }; state.channelId = 'bots'; });
 
-async function run(command, { values, permissions = 0n, roles = [], channelId = 'bots', master = false } = {}) {
+async function run(command, { values, permissions = 0n, roles = [], channelId = 'bots', site } = {}) {
   const guild = { id: 'guild-1', roles: { cache: new Collection([['to', { id: 'to', name: 'TO' }]]) } };
   const interaction = fakeInteraction(command, {
-    values, user: 'sam', guildId: 'guild-1', guild, channelId, channel: { id: channelId, isThread: () => false }, master,
+    values, user: 'sam', guildId: 'guild-1', guild, channelId, channel: { id: channelId, isThread: () => false }, site,
     member: { roles: { cache: new Map(roles.map((id) => [id, { id }])) } }, memberPermissions: new PermissionsBitField(permissions), client: { user: { id: 'bot' } },
   });
   await handleCommand(interaction);
@@ -60,8 +56,8 @@ test('a full pause stops commands, buttons, pickers and posts, says why once, an
   assert.equal(messageEnabled('sets'), false);
   assert.equal(switchedOn('sets'), true);
   assert.deepEqual(registeredCommands().map(({ name }) => name), before);
-  // the owner's page still answers
-  assert.match(JSON.stringify(await run('help', { master: true })), /Sama-tracker|\/help/);
+  // the website still answers
+  assert.match(JSON.stringify(await run('help', { site: 'to' })), /Sama-tracker|\/help/);
 });
 
 test('pausing only the posts leaves commands working', async () => {
@@ -107,13 +103,12 @@ test('pausing again after a trial ended replaces the trial pause', async () => {
   assert.equal(activePause(at + 3601), null);
 });
 
-test('/master says it\'s paused and won\'t post into a paused server', async (t) => {
-  setMasterClient({ guilds: { cache: new Map([['guild-1', { id: 'guild-1', name: 'Here', channels: { cache: new Map() }, roles: { cache: new Map() }, members: { cache: new Map(), fetch: async () => { throw new Error('unknown member'); } } }]]) }, application: { owner: { id: 'owner' } }, user: { id: 'bot', displayAvatarURL: () => '' }, users: { fetch: async () => ({ id: 'owner' }) } });
-  t.after(() => setMasterClient(null));
+test('the website says it\'s paused and won\'t post into a paused server', async () => {
+  signIn(fakeServer());
   state.messages = { pause: { what: 'posts', until: null } };
-  assert.deepEqual(masterSnapshot('guild-1').pause, { what: 'posts', until: null });
-  assert.match((await masterAction('guild-1', 'force', { type: 'sets' })).error, /paused/);
+  assert.deepEqual((await ownerSees()).pause, { what: 'posts', until: null });
+  assert.match((await asOwner('home', 'force', { type: 'sets' })).error, /paused/);
   state.messages.pause.what = 'all';
-  assert.match((await masterAction('guild-1', 'command', { name: 'buffalo-data', discord: true })).error, /paused/);
-  assert.equal((await masterAction('guild-1', 'command', { name: 'buffalo-data', discord: false })).ok, true);
+  assert.match((await asOwner('home', 'command', { name: 'buffalo-data', discord: true })).error, /paused/);
+  assert.equal((await asOwner('home', 'command', { name: 'buffalo-data', discord: false })).ok, true);
 });

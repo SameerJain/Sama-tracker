@@ -36,7 +36,7 @@ const MATCHMAKING = {
 // every game at once, for /matchmaking channel only. never saved, it stands for each key of MATCHMAKING
 const ALL_GAMES = 'all';
 
-// what /feedback can be about. /master shows them by these names too
+// what /feedback can be about. the website shows them by these names too
 const FEEDBACK_TYPES = { bug: 'Bug', feature: 'Feature request', incorrect: 'Incorrect data', general: 'General feedback' };
 
 const gameOption = (description = 'Ultimate if left out') => whole('game', description, {

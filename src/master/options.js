@@ -1,5 +1,6 @@
-import { ApplicationCommandOptionType as Option } from 'discord.js';
+import { ApplicationCommandOptionType as Option, PermissionFlagsBits } from 'discord.js';
 import { client } from './bot.js';
+import { atLeast } from './levels.js';
 import { state } from '../store.js';
 
 // discord checks every option against its definition before a handler sees it, and the handlers count on that, like
@@ -7,6 +8,12 @@ import { state } from '../store.js';
 // become the objects discord would send
 
 const fetchUser = (id) => client?.users.fetch(id).catch(() => null);
+
+// members whose discord name starts with this. the bot only knows the ones it came across since it started, so discord looks
+export async function searchMembers(guild, name) {
+  const found = name && await guild?.members.search({ query: name, limit: 100 }).catch(() => null);
+  return [...(found?.values() ?? [])];
+}
 
 // someone by the start.gg tag the page lists them under, or a server member by their discord name
 async function userByName(raw, guild) {
@@ -20,8 +27,9 @@ async function userByName(raw, guild) {
     const user = await fetchUser(id);
     if (user) return user;
   }
-  const members = [...(guild?.members.cache.values() ?? [])];
-  return members.find(({ displayName, user }) => [displayName, user.username, user.displayName].some(matches))?.user;
+  const isThem = ({ displayName, user }) => [displayName, user.username, user.displayName].some(matches);
+  const known = [...(guild?.members.cache.values() ?? [])].find(isThem);
+  return (known ?? (await searchMembers(guild, wanted)).find(isThem))?.user;
 }
 
 function readNumber({ type, min_value: min = -Infinity, max_value: max = Infinity }, raw) {
@@ -30,9 +38,13 @@ function readNumber({ type, min_value: min = -Infinity, max_value: max = Infinit
   return fits && value >= min && value <= max ? value : null;
 }
 
-function readChannel({ channel_types: types }, raw, guild) {
+// discord only offers someone the channels they can see
+export const canSee = (channel, { level, member }) => (
+  atLeast(level, 'admin') || Boolean(channel.permissionsFor(member)?.has(PermissionFlagsBits.ViewChannel)));
+
+function readChannel({ channel_types: types }, raw, guild, by) {
   const channel = guild?.channels.cache.get(String(raw));
-  return channel && (!types || types.includes(channel.type)) ? channel : null;
+  return channel && (!types || types.includes(channel.type)) && canSee(channel, by) ? channel : null;
 }
 
 // a picture already up on discord, by its link, since sam.ai only takes discord's own
@@ -58,7 +70,7 @@ const READERS = {
 };
 
 // what a command's boxes came in as, by option name: the values, and the server member behind each user
-export async function readOptions(command, values, guild) {
+export async function readOptions(command, values, guild, by) {
   const read = {};
   const members = {};
   for (const option of command.options) {
@@ -68,9 +80,10 @@ export async function readOptions(command, values, guild) {
       if (required) throw new Error(`${name} is needed`);
       continue;
     }
-    const value = await READERS[type](option, raw, guild) ?? null;
+    const value = await READERS[type](option, raw, guild, by) ?? null;
     if (value === null || (choices && !choices.some((choice) => choice.value === value))) {
-      throw new Error(`${name} can't be ${String(raw).slice(0, 60)}`);
+      const said = String(raw).slice(0, 60);
+      throw new Error(type === Option.User ? `Nobody here goes by ${said}. Try their exact Discord name or their ID.` : `${name} can't be ${said}`);
     }
     read[name] = value;
     if (type === Option.User) members[name] = await guild?.members.fetch(value.id).catch(() => null);

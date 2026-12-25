@@ -5,6 +5,7 @@ import { answer, fakeInteraction } from '../helpers/interaction.js';
 import '../helpers/bot.js';
 import { state } from '../../src/store.js';
 import { handleButton } from '../../src/commands/buttons.js';
+import { nothingPosts } from '../../src/commands/access.js';
 import { handleCommand } from '../../src/commands/index.js';
 import { forgetFunPosts } from '../../src/fun/index.js';
 
@@ -19,7 +20,7 @@ const guild = (...ids) => ({ id: 'server', channels: { cache: new Map(ids.map((i
 // a long answer's follow-ups are joined onto the reply
 async function run(command, { channelId = 'general', parent = null, values, server = guild('bots', 'stats', 'general') } = {}) {
   const channel = { id: channelId, parentId: parent, isThread: () => Boolean(parent) };
-  const interaction = fakeInteraction(command, { values, user: 'someone', channelId, channel, guild: server });
+  const interaction = fakeInteraction(command, { values, user: 'someone', guildId: 'server', channelId, channel, guild: server });
   await handleCommand(interaction);
   return answer(interaction);
 }
@@ -42,8 +43,52 @@ test('settings remain available privately anywhere, including before a channel i
   const reply = await settings({});
   assert.match(reply.content, /Posts channel:\*\* <#bots>/);
   assert.ok(reply.flags & MessageFlags.Ephemeral);
+});
+
+test('with no bot channel yet, /help works anywhere, just for whoever ran it, and says where to start', async (t) => {
+  t.after(() => { for (const name of ['MASTER_KEY', 'DISCORD_CLIENT_SECRET', 'SITE_URL', 'RAILWAY_PUBLIC_DOMAIN']) delete process.env[name]; });
   state.channelId = null;
-  assert.match((await run('help')).content, /t-o auto-posts channel:/);
+  const start = async () => {
+    const reply = await run('help');
+    assert.ok(reply.flags & MessageFlags.Ephemeral);
+    return reply.embeds[0].data.description.split('\n').slice(0, 2);
+  };
+  const line = 'This server has no bot channel yet. A TO picks it with `/t-o auto-posts channel:`.';
+  assert.deepEqual(await start(), ['### Start here', line]);
+  // a website only this computer can open isn't worth a link, and neither is one only the owner's recovery key opens
+  process.env.DISCORD_CLIENT_SECRET = 'not a real one';
+  assert.deepEqual(await start(), ['### Start here', line]);
+  process.env.RAILWAY_PUBLIC_DOMAIN = 'bot.up.railway.app';
+  delete process.env.DISCORD_CLIENT_SECRET;
+  process.env.MASTER_KEY = 'a key';
+  assert.deepEqual(await start(), ['### Start here', line]);
+  process.env.DISCORD_CLIENT_SECRET = 'not a real one';
+  const page = 'Someone with Manage Server can set the bot up here: https://bot.up.railway.app/servers/server';
+  assert.deepEqual(await start(), ['### Start here', `${line} ${page}`]);
+  process.env.SITE_URL = 'https://bot.example/';
+  assert.match((await start())[1], /here: https:\/\/bot\.example\/servers\/server$/);
+  // /help ends with where the website, the support server and the privacy page are
+  const last = (await run('help')).embeds.at(-1).data.description.split('\n').at(-1);
+  assert.match(last, /^-# \[Website\]\(https:\/\/bot\.example\) · \[Support server\]\(https:\/\/discord\.gg\/\w+\) · \[Privacy\]\(https:\/\/bot\.example\/privacy\)$/);
+  // and tracking something while its posts are off links to the switches
+  assert.equal(nothingPosts({ guildId: 'server' }, ['sets', 'bills']), null);
+  state.messages = { sets: false };
+  assert.match(nothingPosts({ guildId: 'server' }, ['sets', 'bills']), /can turn them on here: https:\/\/bot\.example\/servers\/server\/features$/);
+  state.messages = {};
+  // anything else still waits for a channel, and says the same
+  const refused = await run('sama-status');
+  assert.ok(refused.flags & MessageFlags.Ephemeral);
+  assert.match(refused.content, /^This server has no bot channel yet\. .*bot\.example\/servers\/server$/);
+  // with the setup commands off there's only the website
+  state.messages = { commandsOff: ['setup'] };
+  assert.match((await start())[1], /^This server has no bot channel yet\. Someone with Manage Server can set the bot up here: \S+$/);
+  // and with no website at all, nothing but the command
+  delete process.env.DISCORD_CLIENT_SECRET;
+  delete process.env.MASTER_KEY;
+  assert.deepEqual(await start(), ['### Start here', line]);
+
+  state.channelId = 'bots';
+  assert.doesNotMatch((await run('help', { channelId: 'bots' })).embeds[0].data.description, /Start here|\[Website\]/);
 });
 
 test('the separate command-channel options are gone in both modes', async () => {

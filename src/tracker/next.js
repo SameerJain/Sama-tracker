@@ -6,7 +6,7 @@ import { messageEnabled } from '../message-settings.js';
 import { secondsNow } from '../time.js';
 import { alertOnce, linkedTo, playingIn } from './pings.js';
 import { crossOut, setIds, stillWatched, stopWatching } from './posts.js';
-import { eventIds, eventsOf, isLive, named, trackedFor, trackedLive } from './saved-tournament.js';
+import { eventIds, eventsToRead, isLive, named, trackedFor, trackedLive } from './saved-tournament.js';
 import { currentChannel } from './shared.js';
 
 // cards get looked at this long for the TO putting someone else in the set
@@ -47,7 +47,7 @@ function soonest(sets, complete) {
 // every unplayed set at a tracked tournament
 async function unplayedSets(tournament) {
   try {
-    const events = eventIds(eventsOf(tournament).filter((entry) => entry.started && !entry.done));
+    const events = eventIds(eventsToRead(tournament).filter((entry) => entry.started && !entry.done));
     return events.length ? await startgg.getUnplayedEventSets(events) : [];
   } catch (err) {
     console.error(`checking next opponents at ${named(tournament)} failed:`, err.message);

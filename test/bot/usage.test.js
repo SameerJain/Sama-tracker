@@ -1,10 +1,11 @@
-// what /master's Usage section counts, and what it must never keep
-import { openPage, signIn, fakeServer } from '../helpers/master-page.js';
+// what the website's usage pages count, and what they must never keep
+import { openPage } from '../helpers/master-page.js';
+import { KEY, fakeServer, signIn } from '../helpers/website.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { claudeClient } from '../../src/ai/claude.js';
 import { HELPER_MODEL, MODEL } from '../../src/fun/generated.js';
-import { PRICES, countAnswer, countMinute, countRun, ownerId, usageReport } from '../../src/master/usage.js';
+import { PRICES, botUsage, countAnswer, countMinute, countRun, ownerId, spentToday, usageReport } from '../../src/master/usage.js';
 import { state } from '../../src/store.js';
 
 const client = { application: { owner: { id: 'samatron' } } };
@@ -31,16 +32,19 @@ test('commands, people and how long 95% took add up over days, without anyone\'s
   assert.ok(!JSON.stringify(report).includes(code), 'the codes for people stay off the page too');
 });
 
-test('the owner, DMs and a bot with no page don\'t count', (t) => {
+test('the owner, DMs and a bot with no website don\'t count, but what claude costs always does', (t) => {
   run({ userId: 'samatron' });
   run({ guildId: null });
   assert.equal(ownerId({ application: { owner: { id: 'team', ownerId: 'captain' } } }), 'captain');
-  t.after(() => { process.env.MASTER_KEY = 'test-key'; });
+  t.after(() => Object.assign(process.env, { MASTER_KEY: KEY, DISCORD_CLIENT_SECRET: 'client-secret' }));
   delete process.env.MASTER_KEY;
+  delete process.env.DISCORD_CLIENT_SECRET;
   run();
   countMinute({ online: true, limited: 1 });
-  countAnswer(MODEL, {});
   assert.deepEqual([state.usage, state.ops], [{}, {}]);
+  // the daily limit goes by it
+  countAnswer(MODEL, { input_tokens: 1_000_000 });
+  assert.equal(spentToday(), PRICES[MODEL].input);
 });
 
 test('counting that fails only gets logged', (t) => {
@@ -69,22 +73,22 @@ test('uptime is the share of minutes since counting started, across midnight and
   for (let minute = 120; minute < 180; minute++) {
     countMinute({ online: minute < 150, limited: minute === 130 ? 3 : 0 }, start + minute * 60_000);
   }
-  const report = usageReport(start + 3 * HOUR);
+  const report = botUsage(start + 3 * HOUR);
   assert.deepEqual(report.days.slice(0, 3).map(({ uptime }) => uptime), [0.5, 0.5, null]);
   assert.equal(report.uptime, 0.5);
   assert.equal(report.limited, 3);
   // the 23 hour day in march and the 25 hour one in november are both whole
   for (const [day, minutes] of [['2026-03-08', 23 * 60], ['2026-11-01', 25 * 60]]) {
     state.ops = { since: 0, days: { [day]: { up: minutes, limited: 0, ai: {} } } };
-    const { days } = usageReport(Date.parse(day) + 36 * HOUR);
+    const { days } = botUsage(Date.parse(day) + 36 * HOUR);
     assert.equal(days.find((each) => each.day === day).uptime, 1, day);
   }
   state.ops = {};
-  assert.equal(usageReport(EVENING).uptime, null);
+  assert.equal(botUsage(EVENING).uptime, null);
 });
 
-const cost = () => usageReport(EVENING).cost.toFixed(4);
-const kinds = () => usageReport(EVENING).kinds.map((each) => [each.kind, each.answers, each.cost.toFixed(4)]);
+const cost = () => botUsage(EVENING).cost.toFixed(4);
+const kinds = () => botUsage(EVENING).kinds.map((each) => [each.kind, each.answers, each.cost.toFixed(4)]);
 
 test('AI cost follows each model\'s prices, long haiku prompts and web searches', () => {
   for (const model of [MODEL, HELPER_MODEL]) assert.ok(PRICES[model], `${model} has no price`);
@@ -98,7 +102,7 @@ test('AI cost follows each model\'s prices, long haiku prompts and web searches'
   countAnswer('claude-haiku-5-5', { input_tokens: 100_001, output_tokens: 10_000, ...searched }, EVENING);
   assert.equal(cost(), '0.1100');
   countAnswer('claude-next', million, EVENING);
-  assert.deepEqual(usageReport(EVENING).models.map(({ model, answers, priced }) => [model, answers, priced]), [
+  assert.deepEqual(botUsage(EVENING).models.map(({ model, answers, priced }) => [model, answers, priced]), [
     ['claude-haiku-5-5', 2, true], ['claude-next', 1, false],
   ]);
 });
@@ -126,16 +130,19 @@ test('every answer from a claude client gets counted', async (t) => {
   });
   const answer = await claudeClient(1000).messages.create({ model: MODEL, max_tokens: 10, messages: [] });
   assert.equal(answer.content[0].text, 'hi');
-  assert.equal(usageReport().models[0].cost.toFixed(4), '0.0030');
+  assert.equal(botUsage().models[0].cost.toFixed(4), '0.0030');
   // a client made for one kind counts there instead
   await claudeClient(1000, 'fun').messages.create({ model: HELPER_MODEL, max_tokens: 10, messages: [] });
-  assert.deepEqual(usageReport().kinds.map(({ kind, answers }) => [kind, answers]), [['fun', 1], ['other', 1]]);
+  assert.deepEqual(botUsage().kinds.map(({ kind, answers }) => [kind, answers]), [['fun', 1], ['other', 1]]);
 });
 
 test('the page shows the totals, and says when there\'s nothing yet', async () => {
   signIn(fakeServer());
-  const { $, view, settle } = await openPage();
-  assert.match(view(), /<dt>Commands<\/dt><dd>0<\/dd><dt>Uptime<\/dt><dd><span class="mute">Not counted/);
+  const page = await openPage('/servers/home/usage');
+  const { view } = page;
+  assert.match(view(), /<dt>Commands<\/dt><dd>0<\/dd>[\s\S]*Nothing run yet/);
+  await page.visit('/admin/usage');
+  assert.match(view(), /<dt>Uptime<\/dt><dd><span class="mute">Not counted/);
   assert.match(view(), /\$0\.00, estimated<small>No answers yet/);
 
   const now = Date.now();
@@ -144,21 +151,20 @@ test('the page shows the totals, and says when there\'s nothing yet', async () =
   countAnswer(MODEL, { input_tokens: 100 }, now);
   countAnswer(MODEL, { input_tokens: 100 }, now, 'fun');
   countAnswer('claude-<next>', {}, now);
-  $('load').click();
-  await settle();
-  assert.match(view(), /<dt>People<\/dt><dd>1 today, 1 this week, 1 this month<small>0 came back/);
-  assert.match(view(), /<dd>12<small>91\.6% worked/);
-  assert.match(view(), /0\.9s on average<small>95% within 1s/);
+  await page.visit('/servers/home/usage');
+  assert.match(view(), /<dt>People<\/dt><dd>\s*1 today, 1 this week, 1 this month\s*<small>0 came back/);
+  assert.match(view(), /<code>command0<\/code>[\s\S]*And 1 more command\./);
+  assert.match(view(), /<dd>12\s*<small>91\.6% worked/);
+  assert.match(view(), /0\.9s on average\s*<small>95% within 1s/);
+  await page.visit('/admin/usage');
   const ai = [
     'claude-sonnet-5-5: 2 answers, Under $0.01', 'claude-&lt;next&gt;: 1 answer, no price saved for it',
     'Fun posts: 1 answer, Under $0.01', 'Everything else: 2 answers, Under $0.01',
   ];
   assert.ok(view().includes(`Under $0.01, estimated<small>${ai.join('<br>')}</small>`));
-  assert.match(view(), /<code>command0<\/code>[\s\S]*And 1 more command\./);
 
   state.usage = {};
   run({ ms: 1_000_000 }, now);
-  $('load').click();
-  await settle();
+  await page.visit('/servers/home/usage');
   assert.match(view(), /Over 1 in 20 took more than 15 minutes/);
 });

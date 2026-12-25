@@ -1,6 +1,7 @@
 import { baseEmbed, colors, withSections } from '../embeds/shared.js';
 import { SWITCHES, commandsOn, messageSettings, switchedOn } from '../message-settings.js';
 import { t } from '../i18n/index.js';
+import { SUPPORT, publicSite } from '../master/guard.js';
 import { availableCommands, commandList } from './definitions.js';
 
 // the picker only has these games' catchphrases, which don't say what you get
@@ -45,10 +46,14 @@ function postLines() {
   return lines.length ? [`### ${t('Automatic posts')}`, ...lines] : [];
 }
 
-// /help. full adds every /t-o command, the options and what posts on its own. the README has the rest
-export function help(full = false) {
+// /help. full adds every /t-o command, the options and what posts on its own. the README has the rest. next is what a
+// server that isn't set up yet has to do first
+export function help(full = false, next = null) {
   const sections = commandSections(full);
+  if (next) sections.unshift([`### ${t('Start here')}`, next]);
   if (full) sections.push(...(commandsOn('stats') ? [optionLines()] : []), postLines());
   else sections.push([availableCommands().some(({ name }) => name === 't-o') ? t('-# `/help verbose:True` adds the TO commands, options and automatic posts') : t('-# `/help verbose:True` adds the options and automatic posts')]);
+  const site = publicSite();
+  if (site) sections.push([t`-# [Website](${site}) · [Support server](${SUPPORT}) · [Privacy](${site}/privacy)`]);
   return withSections(baseEmbed(colors.brand).setTitle(t('Sama-tracker')), sections);
 }

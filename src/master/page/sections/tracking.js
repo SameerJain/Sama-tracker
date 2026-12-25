@@ -1,14 +1,14 @@
 import { markup } from '../markup.js';
-import { personName } from '../page.js';
+import { can, personName, serverPath } from '../page.js';
 import {
   actionButton,
   actions,
   button,
+  commandLink,
   dateTime,
   facts,
   folded,
   mute,
-  openButton,
   plural,
   runButton,
   section,
@@ -17,32 +17,43 @@ import {
   toggle,
 } from '../parts.js';
 
+// tracking alone posts nothing
+const allOff = (page, tracked) =>
+  page.snap.postsOff[tracked] &&
+  markup`<p class="warn">Those posts are all off, so nothing gets posted yet. <a href="${serverPath(page, 'features')}">Turn some on</a></p>`;
+
 const profile = (player) => startggLink(player.slug, player.tag);
+
+const bulkTrack = folded(
+  'Track players in bulk',
+  markup`
+    <p class="about">Find everyone at a tournament, or everyone in this server with Discord connected on start.gg.
+      You see who before anyone is added.</p>
+    ${actions(
+      markup`<input id="tournament-link" aria-label="Tournament link or slug" placeholder="start.gg/tournament/…">`,
+      button('Preview tournament', { 'data-preview': 'tournament' }),
+      button('Preview server members', { 'data-preview': 'server' }),
+    )}`,
+);
 
 export function trackedPlayers(page) {
   const players = Object.values(page.snap.players);
   const rows = players.map((player) => [
     profile(player),
     player.discordId ? personName(page, player.discordId) : mute('Not connected'),
-    runButton('player-track remove', 'Stop tracking', { player: player.userId }),
+    runButton('player-track remove', 'Stop tracking', { player: player.userId }, player.tag),
   ]);
   return section(
     `Tracked players (${players.length})`,
     'Their sets, streams and placements get posted from every tournament they enter.',
     markup`
+      ${allOff(page, 'players')}
       ${table(['Player', 'Discord', ''], rows, 'Nobody yet.')}
-      ${actions(openButton('player-track add', 'Track a player'), openButton('t-o cleanup', "Untrack people who aren't in this server"))}
-      ${folded(
-        'Track players in bulk',
-        markup`
-        <p class="about">Find everyone at a tournament, or everyone in this server with Discord connected on start.gg.
-          You see who before anyone is added.</p>
-        ${actions(
-          markup`<input id="tournament-link" aria-label="Tournament link or slug" placeholder="start.gg/tournament/…">`,
-          button('Preview tournament', { 'data-preview': 'tournament' }),
-          button('Preview server members', { 'data-preview': 'server' }),
-        )}`,
-      )}`,
+      ${actions(
+        commandLink(page, 'player-track add', 'Track a player'),
+        commandLink(page, 't-o cleanup', "Untrack people who aren't in this server"),
+      )}
+      ${can(page, 'track-players') && bulkTrack}`,
   );
 }
 
@@ -60,21 +71,26 @@ function autoTrackRules({ autoTrackNames: names, autoTrackPlayers: players }) {
   return rules.filter(Boolean).join(', or ') || mute('Off');
 }
 
-export function trackedTournaments({ snap }) {
+export function trackedTournaments(page) {
+  const { snap } = page;
   const tracked = snap.tournaments.filter((tournament) => tournament.tracked);
   const rows = tracked.map((tournament) => {
     const event = snap.discordEvents[tournament.id];
     return [
       ...nameAndStart(tournament),
-      trackedBy(tournament.tracked),
+      markup`${trackedBy(tournament.tracked)}${
+        tournament.tooBig &&
+        markup`<small>One event got too big for this server's limits, so only your players' sets in it get posted.</small>`
+      }`,
       event?.eventId && !event.gone ? 'Made' : mute('None'),
-      runButton('t-o tournament remove', 'Stop tracking', { tournament: tournament.id }),
+      runButton('t-o tournament remove', 'Stop tracking', { tournament: tournament.id }, tournament.name),
     ];
   });
   return section(
     `Tracked tournaments (${tracked.length})`,
     'Every set at these gets posted, whoever is playing.',
     markup`
+      ${allOff(page, 'tournaments')}
       ${table(['Tournament', 'Starts', 'Tracked', 'Discord event', ''], rows, 'None yet.')}
       ${facts([
         'Auto-track',
@@ -84,9 +100,9 @@ export function trackedTournaments({ snap }) {
           To change it, fill in auto_track or auto_track_players.</small>`,
       ])}
       ${actions(
-        openButton('t-o tournament add', 'Track a tournament'),
-        openButton('t-o auto-posts', 'Change auto-track'),
-        openButton('t-o tournament event', 'Make a Discord event'),
+        commandLink(page, 't-o tournament add', 'Track a tournament'),
+        commandLink(page, 't-o auto-posts', 'Change auto-track'),
+        commandLink(page, 't-o tournament event', 'Make a Discord event'),
       )}`,
   );
 }
@@ -102,10 +118,10 @@ export function untrackedTournaments({ snap }) {
   const rows = untracked.map((tournament) => [
     ...nameAndStart(tournament),
     playersIn(tournament) || mute('Nobody now'),
-    markup`
-      ${runButton('t-o tournament add', 'Track it', { tournament: tournament.slug })} ${actionButton('archive-tournament', 'Archive', {
-        id: tournament.id,
-      })}`,
+    actions(
+      runButton('t-o tournament add', 'Track it', { tournament: tournament.slug }, tournament.name),
+      actionButton('archive-tournament', 'Archive', { id: tournament.id, about: tournament.name }),
+    ),
   ]);
   return section(
     `Not tracked (${untracked.length})`,
@@ -113,11 +129,14 @@ export function untrackedTournaments({ snap }) {
       Track one to post every set, or archive one to park it out of the pickers.`,
     markup`
       ${table(['Tournament', 'Starts', 'Tracked players in it', ''], rows, 'None right now.')}
-      ${actions(
-        actionButton('archive-tournaments', 'Archive all shown', {
-          ask: 'Archive every tournament shown above? Each one stays saved below and can be restored.',
-        }),
-      )}`,
+      ${
+        untracked.length > 0 &&
+        actions(
+          actionButton('archive-tournaments', 'Archive all of these', {
+            ask: 'Archive every tournament in this list? Each one stays saved below and can be restored.',
+          }),
+        )
+      }`,
   );
 }
 
@@ -126,7 +145,7 @@ export function archivedTournaments({ snap }) {
   const rows = archived.map((tournament) => [
     ...nameAndStart(tournament),
     dateTime(tournament.archivedAt),
-    actionButton('restore-tournament', 'Restore', { id: tournament.id }),
+    actionButton('restore-tournament', 'Restore', { id: tournament.id, about: tournament.name }),
   ]);
   return section(
     `Archived tournaments (${archived.length})`,
@@ -135,13 +154,17 @@ export function archivedTournaments({ snap }) {
   );
 }
 
-export function savedList({ snap }) {
+export function savedList(page) {
+  const { snap } = page;
   const { name, userIds, posts } = snap.savedList;
   const players = userIds
     .map((id) => snap.players[id])
     .filter(Boolean)
     .sort((a, b) => a.tag.localeCompare(b.tag));
-  const rows = players.map((player) => [profile(player), runButton('t-o saved-list remove', 'Remove', { player: player.userId })]);
+  const rows = players.map((player) => [
+    profile(player),
+    runButton('t-o saved-list remove', 'Remove', { player: player.userId }, player.tag),
+  ]);
   const postSwitch = ([post, label]) => [
     label,
     markup`
@@ -154,7 +177,7 @@ export function savedList({ snap }) {
     markup`
       ${table(['Player', ''], rows, 'Nobody on it yet.')}
       ${facts(...Object.entries(snap.listPosts).map(postSwitch))}
-      ${actions(openButton('t-o saved-list add', 'Add a player'), openButton('t-o saved-list settings', 'Rename it'))}`,
+      ${actions(commandLink(page, 't-o saved-list add', 'Add a player'), commandLink(page, 't-o saved-list settings', 'Rename it'))}`,
   );
 }
 
@@ -165,13 +188,13 @@ export function slippiWatchlist(page) {
     code,
     rank,
     discordId && personName(page, discordId),
-    runButton('slippi remove', 'Remove', { player: uid }),
+    runButton('slippi remove', 'Remove', { player: uid }, name),
   ]);
   return section(
     `Slippi watchlist (${watchlist.length})`,
     'Melee netplay players. Their rank changes and season wrap-ups get posted.',
     markup`
       ${table(['Name', 'Code', 'Rank', 'Whose', ''], rows, 'Nobody yet.')}
-      ${actions(openButton('slippi add', 'Add a connect code'), runButton('slippi leaderboard', 'Show the leaderboard'))}`,
+      ${actions(commandLink(page, 'slippi add', 'Add a connect code'), runButton('slippi leaderboard', 'Show the leaderboard'))}`,
   );
 }

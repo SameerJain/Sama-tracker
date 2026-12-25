@@ -11,11 +11,12 @@ import { badToken, checkToken } from './startgg/index.js';
 import { missingThreadPermissions, startTracking, stopTracking, dropGuildChannel } from './tracker/index.js';
 import { handleMention } from './ai/mentions.js';
 import { messageSettings } from './message-settings.js';
-import { setFallbackImage } from './embeds/index.js';
+import { setFallbackImage, welcome } from './embeds/index.js';
 import { warmFunPosts } from './fun/index.js';
 import { setHealthReady, startHealth, stopHealth } from './health.js';
+import { publicSite } from './master/guard.js';
 import { setMasterClient } from './master/index.js';
-import { markLeft } from './master/server-data.js';
+import { leaveBlocked, markLeft } from './master/server-data.js';
 import { countRun } from './master/usage.js';
 import { closeHistory, openHistory } from './commands/history-store.js';
 import { flushSave, forGuild, guildLocal, isMultiGuild, migrateLegacyToGuild, postsChannelId, save, state, stateDir } from './store.js';
@@ -148,6 +149,14 @@ async function registerGuild(guild) {
   await guildLocal.run(guild.id, () => registerCommands(guild.commands, guild.id));
 }
 
+// one card in the channel discord puts its own join messages in, for a server that just added the bot. it's only a hello,
+// so a server without that channel, or one the bot can't post in, just doesn't get it
+async function sayHello(guild) {
+  const channel = guild.systemChannel;
+  if (!channel || missingPosting(channel).length) return;
+  await channel.send({ embeds: welcome(publicSite(`/servers/${guild.id}`)) }).catch(() => {});
+}
+
 // every server the bot is in, each posting in the channel /t-o auto-posts picked there
 async function bootMulti() {
   // before the first await, since a command that lands while the commands register makes the server's entry,
@@ -156,7 +165,7 @@ async function bootMulti() {
   await client.application.fetch().catch(() => null);
   if (!await registerAnywhere(client.application.commands)) await clearLeftoverCommands([client.application.commands]);
 
-  const guilds = [...client.guilds.cache.values()];
+  const guilds = [...client.guilds.cache.values()].filter((guild) => !leaveBlocked(guild));
   for (const guild of guilds) await registerGuild(guild);
   // servers that removed the bot while it was off. discord has answered by now, so an empty list is real: the bot
   // is in no servers, and every saved one counts as left
@@ -220,10 +229,13 @@ client.once(Events.ClientReady, () => (isMultiGuild() ? bootMulti() : bootSingle
 // Start optional commands off for new servers. Rejoining servers keep their saved settings.
 if (isMultiGuild()) {
   client.on(Events.GuildCreate, async (guild) => {
+    if (leaveBlocked(guild)) return;
+    const isNew = !state.guilds[guild.id];
     await registerGuild(guild);
+    if (isNew) await sayHello(guild);
     console.log(`joined ${guild.name}, run /t-o auto-posts channel:#channel there`);
   });
-  // the saved entry stays for a rejoin, for as long as /master says, but checks skip it and the channel cache goes,
+  // the saved entry stays for a rejoin, for as long as the website says, but checks skip it and the channel cache goes,
   // so a server the bot left costs no fetches until it's back
   client.on(Events.GuildDelete, (guild) => {
     dropGuildChannel(guild.id);

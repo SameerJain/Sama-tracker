@@ -18,7 +18,7 @@ const UNDO_SECONDS = 60;
 //     { content, afterUpdate }, for work that's too slow to do before the reply
 //   authorize(press, target, record): recheck permission at the press. Undo has the removed record
 //     because it no longer appears in the list
-//   cancel(target): the reply when they press Cancel
+//   cancel(target, press): the reply when they press Cancel
 //   undo(record, discordId, press): puts record back, returning the reply
 //   tooLate(): the reply when Undo is pressed after the minute
 // each returns its text already in the server's language, worked out at the press, not at import
@@ -40,6 +40,8 @@ function confirmable(kind, spec) {
 }
 
 const isChoice = (customId) => CHOICES.includes(customId.split(':')[0]);
+// the command behind one of these buttons, for the website, which has checks of its own
+const choiceCommand = (customId) => kinds.get(customId.split(':')[1])?.command.slice(1);
 
 function choiceButton(choice, kind, target, discordId, label, style) {
   return new ButtonBuilder().setCustomId([choice, kind, target, discordId].join(':')).setLabel(label).setStyle(style);
@@ -84,7 +86,7 @@ async function handleChoice(interaction) {
   if (parts.length < 4 || !target || !spec) return replyEphemeral(interaction, t('That button doesn\'t work anymore.'));
   if (interaction.user.id !== discordId) return replyEphemeral(interaction, t`Only whoever ran \`${spec.command}\` can press this.`);
 
-  if (choice === 'cancel') return interaction.update({ content: spec.cancel(target), components: [], ...NO_PINGS });
+  if (choice === 'cancel') return interaction.update({ content: spec.cancel(target, interaction), components: [], ...NO_PINGS });
   return choice === 'confirm' ? confirm(interaction, spec, kind, target) : undo(interaction, spec, kind, target);
 }
 
@@ -132,4 +134,4 @@ async function undo(interaction, spec, kind, target) {
   return answerChoice(interaction, undone.content ? undone : { content: undone });
 }
 
-export { confirmable, isChoice, askFirst, undoRow, handleChoice };
+export { confirmable, isChoice, choiceCommand, askFirst, scopedKey, undoRow, handleChoice };

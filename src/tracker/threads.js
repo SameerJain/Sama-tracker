@@ -24,7 +24,7 @@ export function missingThreadPermissions(postChannel = currentChannel()) {
 function threadMode(set) {
   const { threads } = messageSettings();
   const tournament = tournamentOf(set);
-  // parked on /master, so a player's own post there lands in the channel, not a new thread
+  // parked on the website, so a player's own post there lands in the channel, not a new thread
   if (tournament?.archivedAt && !tournament.tracked) return 'off';
   // a tracked tournament posts every set, so it gets its own thread even with threads off
   return threads === 'off' && tournament?.tracked ? 'tournament' : threads;

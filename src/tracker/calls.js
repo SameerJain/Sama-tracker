@@ -5,7 +5,7 @@ import { state, save } from '../store.js';
 import { secondsNow } from '../time.js';
 import { alertOnce, linkedTo, playingIn } from './pings.js';
 import { crossOut, setIds, stillWatched, stopWatching } from './posts.js';
-import { eventIds, eventsOf, named, trackedLive } from './saved-tournament.js';
+import { eventIds, eventsToRead, named, trackedLive } from './saved-tournament.js';
 import { currentChannel } from './shared.js';
 
 // calls get looked at this long for going back to waiting
@@ -31,7 +31,7 @@ function callSet(set, people, postChannel) {
 
 async function calledSets(tournament) {
   try {
-    const events = eventIds(eventsOf(tournament));
+    const events = eventIds(eventsToRead(tournament));
     const sets = events.length ? await startgg.getCalledEventSets(events) : [];
     return sets.sort((a, b) => (a.updatedAt ?? 0) - (b.updatedAt ?? 0));
   } catch (err) {

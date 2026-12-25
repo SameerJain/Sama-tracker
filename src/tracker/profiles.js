@@ -1,3 +1,4 @@
+import { isOptedOut } from '../accounts.js';
 import * as startgg from '../startgg/index.js';
 import { state, save } from '../store.js';
 import { DAY, secondsNow } from '../time.js';
@@ -5,10 +6,13 @@ import { playingIn } from './pings.js';
 
 const PRUNE_AFTER_DAYS = 6 * 30;
 
+// the discord on their start.gg, unless they deleted their data here
+const discordOf = ({ discordId }) => (isOptedOut(discordId) ? undefined : discordId);
+
 // tracked from now, so nobody's old sets post
 export function newTracked(player) {
   const now = secondsNow();
-  return { ...player, lastCheck: now, trackedAt: now };
+  return { ...player, discordId: discordOf(player), lastCheck: now, trackedAt: now };
 }
 
 // picks up tag, avatar and connected discord changes for tracked and connected profiles, 20 a request
@@ -25,7 +29,7 @@ export async function updateProfiles() {
       if (!profile) continue;
       record.tag = profile.tag;
       record.image = profile.image;
-      record.discordId = profile.discordId;
+      record.discordId = discordOf(profile);
     }
   } catch (err) {
     console.error('refreshing profiles failed:', err.message);

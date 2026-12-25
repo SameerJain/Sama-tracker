@@ -16,7 +16,7 @@ export class FakeElement {
     this.listeners = {};
     this.hidden = false;
     this.value = '';
-    this.textContent = '';
+    this.ownText = '';
     this.open = false;
     this.disabled = false;
     this.checked = false;
@@ -28,6 +28,12 @@ export class FakeElement {
       toggle: (name, on) => { if (on) element.classes.add(name); else element.classes.delete(name); },
       contains: (name) => element.classes.has(name),
     };
+  }
+  // its own text first, then what's in the elements inside it
+  get textContent() { return this.ownText + this.children.map((child) => child.textContent).join(''); }
+  set textContent(text) {
+    this.children = [];
+    this.ownText = String(text);
   }
   get className() { return [...this.classes].join(' '); }
   set className(value) { this.classes = new Set(String(value).split(/\s+/).filter(Boolean)); }
@@ -45,7 +51,7 @@ export class FakeElement {
   addEventListener(type, listener) { (this.listeners[type] ??= []).push(listener); }
   // listeners here, then on up the tree, then the matching on* property, the way a real click reaches a page's delegation
   dispatch(type, event = {}) {
-    const fired = { target: this, ...event };
+    const fired = { target: this, preventDefault() { fired.defaultPrevented = true; }, ...event };
     for (let node = this; node; node = node.parentNode) {
       for (const listener of node.listeners[type] ?? []) listener(fired);
       node[`on${type}`]?.(fired);
@@ -53,7 +59,7 @@ export class FakeElement {
     return fired;
   }
   click() { return this.dispatch('click'); }
-  focus() { this.ownerDocument.focused = this; }
+  focus() { this.ownerDocument.activeElement = this; }
   scrollIntoView() { this.ownerDocument.scrolledTo = this; }
   getBoundingClientRect() { return this.rect ?? { left: 0, right: 100, top: 0, bottom: 100 }; }
   showModal() { this.open = true; }
@@ -87,6 +93,7 @@ export class FakeElement {
   set innerHTML(html) {
     this.html = String(html);
     this.children = [];
+    this.ownText = '';
     parseInto(this, this.html);
     this.ownerDocument.onChange?.(this);
   }
@@ -121,7 +128,7 @@ const TAGS = new RegExp([
 function parseInto(root, html) {
   const stack = [root];
   for (const [whole, closing, name, attrs, selfClosed, text] of html.matchAll(TAGS)) {
-    if (text !== undefined) stack.at(-1).textContent += text;
+    if (text !== undefined) stack.at(-1).ownText += text;
     else if (whole.startsWith('<script') || whole.startsWith('<style') || whole.startsWith('<!--')) continue;
     else if (closing) {
       if (stack.length > 1) stack.pop();
@@ -138,6 +145,7 @@ function parseInto(root, html) {
 export function fakeDocument() {
   const doc = new FakeElement('html', null);
   doc.ownerDocument = doc;
+  doc.documentElement = doc;
   const ids = new Map();
   doc.body = new FakeElement('body', doc);
   doc.head = new FakeElement('head', doc);

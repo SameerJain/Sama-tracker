@@ -18,13 +18,16 @@ export const forgetChannels = () => channelCache.clear();
 // the servers the bot is in, as discord.js keeps them. undefined before it's logged in
 export const joinedServers = () => botClient?.guilds?.cache;
 
-// a fetched channel only counts while it's still the saved one, so picking another takes effect on the next check
+// a fetched channel only counts while it's still the saved one, so picking another takes effect on the next check.
+// the key starts with the server it's for, and another server's channel never counts
 async function savedChannel(key, channelId, client = botClient) {
   const cached = channelCache.get(key);
   if (cached?.id === channelId) return cached;
   try {
     const found = await client.channels.fetch(channelId);
     if (!found?.isTextBased()) return null;
+    const server = key.split(':')[0];
+    if (server !== 'single' && found.guildId && found.guildId !== server) return null;
     channelCache.set(key, found);
     return found;
   } catch {

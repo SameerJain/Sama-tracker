@@ -1,8 +1,7 @@
-import { setTimeout as sleep } from 'node:timers/promises';
 import * as startgg from '../startgg/index.js';
 import * as embeds from '../embeds/index.js';
 import { t } from '../i18n/index.js';
-import { state, save } from '../store.js';
+import { guildId, state, save } from '../store.js';
 import { playersFor, messageEnabled, setCounts } from '../message-settings.js';
 import { secondsNow } from '../time.js';
 import { linkedTo, pingIds, playingIn, sendAlert } from './pings.js';
@@ -42,6 +41,12 @@ async function streamedNow() {
 
 // TOs misclick a set onto stream and take it back seconds later, so a new one has to still be there after this
 const STREAM_CONFIRM_MS = 30_000;
+// that's also how far apart the checks are, and how long the servers before this one took moves each by a few seconds, so
+// the next one still counts when it comes early
+const EARLY_MS = 10_000;
+// the sets each server is waiting on, by id: { streamName, at }, at being when one was first seen on that stream. in memory,
+// since a restart only starts the wait over
+const firstSeen = new Map();
 
 export const streamAlert = (set) => ({ text: t('on stream'), card: embeds.onStream(set, state.players) });
 
@@ -82,21 +87,26 @@ export async function postStreamAlerts(postChannel = currentChannel(), confirmAf
   const seen = current.filter((set) => !state.streamed.includes(set.id));
   for (const set of current.filter((each) => !seen.includes(each))) await pingLate(postChannel, set);
 
-  if (seen.length) {
-    await sleep(confirmAfter);
-    const still = await streamedNow();
-    for (const { id, stream } of seen) {
-      const set = still.get(id);
-      // taken off stream or moved to another one. the next check looks again once it settles
-      if (!set || set.stream.streamName !== stream.streamName) continue;
-      const ids = streamPingIds(set);
-      if (!await announce(postChannel, set, ids)) continue;
-      state.streamPinged.push({ setId: id, discordIds: ids });
-      state.streamed.push(id);
-      // saved per set so a crash can't ping it again
-      save();
-    }
+  const before = firstSeen.get(guildId());
+  // only what's on stream now, so one taken off again is forgotten
+  const waiting = new Map();
+  firstSeen.set(guildId(), waiting);
+  for (const set of seen) {
+    const { streamName } = set.stream;
+    const last = before?.get(set.id);
+    // moved to another stream, so it waits again
+    const first = last?.streamName === streamName ? last : { streamName, at: Date.now() };
+    waiting.set(set.id, first);
+    if (Date.now() - first.at < confirmAfter - EARLY_MS) continue;
+    const ids = streamPingIds(set);
+    if (!await announce(postChannel, set, ids)) continue;
+    waiting.delete(set.id);
+    state.streamPinged.push({ setId: set.id, discordIds: ids });
+    state.streamed.push(set.id);
+    // saved per set so a crash can't ping it again
+    save();
   }
+  if (!waiting.size) firstSeen.delete(guildId());
 
   state.streamed = state.streamed.slice(-200);
   state.streamPinged = state.streamPinged.filter((each) => state.streamed.includes(each.setId)).slice(-200);

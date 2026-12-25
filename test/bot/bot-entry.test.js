@@ -181,7 +181,7 @@ test('every command gets a line in the logs with its start.gg requests and its t
   assert.match(quick.out, /\/help: 0 start\.gg requests in \d+\.\ds/);
 });
 
-test('with a /master page, commands, buttons and mentions get counted, and the owner\'s don\'t', async (t) => {
+test('with a website, commands, buttons and mentions get counted, and the owner\'s don\'t', async (t) => {
   const { readFileSync } = await import('node:fs');
   const dir = mkdtempSync(join(tmpdir(), 'sama-bot-usage-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
@@ -266,6 +266,45 @@ test('a multi-server start goes through each server\'s channel, skipping what it
   assert.ok(guilds.left.left.at > 1);
   assert.equal(guilds.back.left, null);
   assert.match(out, /left nameless, keeping its saved entry/);
+});
+
+test('a blocked server gets no commands and no hello, only the bot leaving again', async (t) => {
+  const { writeFileSync } = await import('node:fs');
+  const dir = mkdtempSync(join(tmpdir(), 'sama-bot-blocked-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const entry = { at: 1, by: 'Sammy', name: 'Bad', reason: null };
+  writeFileSync(join(dir, 'state.json'), JSON.stringify({ blockedServers: { bad: entry, back: entry, stuck: entry } }));
+  const { status, out, err } = runBot(t, { ...MULTI, STATE_DIR: dir }, {
+    guilds: [{ id: 'bad', name: 'Bad' }, { id: 'stuck', name: 'Stuck', leave: { message: 'Discord is out' } }],
+    joins: [{ id: 'back', name: 'Back', systemChannel: { id: 'system-back', name: 'general' } }],
+    settle: 60,
+  });
+  assert.equal(status, 0, err);
+  assert.deepEqual(out.match(/FAKE left .*/g), ['FAKE left "bad"', 'FAKE left "back"']);
+  assert.match(err, /couldn't leave Stuck, which is blocked \(Discord is out\)/);
+  assert.doesNotMatch(out, /FAKE sent|joined Back/);
+});
+
+test('a server that just added the bot gets one hello in its system channel, where the bot can post', (t) => {
+  const hello = (id) => ({ id: `system-${id}`, name: 'general' });
+  const { status, out, err } = runBot(t, { ...MULTI, DISCORD_CLIENT_SECRET: 'not-a-real-one', SITE_URL: 'https://bot.example' }, {
+    guilds: [{ id: 'here', name: 'Here', systemChannel: hello('here') }],
+    joins: [
+      { id: 'new', name: 'New', systemChannel: hello('new') }, { id: 'here', name: 'Here', systemChannel: hello('here') }, { id: 'quiet', name: 'Quiet' },
+      { id: 'locked', name: 'Locked', systemChannel: { ...hello('locked'), denied: ['SendMessages'] } },
+      { id: 'refusing', name: 'Refusing', systemChannel: { ...hello('refusing'), refuses: { message: 'Discord is out' } } },
+    ],
+    settle: 60,
+  });
+  assert.equal(status, 0, err);
+  const sent = out.match(/FAKE sent .*/g);
+  assert.equal(sent.length, 1, sent.join('\n'));
+  assert.match(sent[0], /Thanks for adding me\..*Manage Server.*https:\/\/bot\.example\/servers\/new/);
+  assert.match(out, /joined Refusing/);
+  assert.doesNotMatch(err, /Discord is out/);
+
+  const noSite = runBot(t, MULTI, { joins: [{ id: 'new', name: 'New', systemChannel: hello('new') }], settle: 60 });
+  assert.match(noSite.out, /FAKE sent .*pick a channel with `\/t-o auto-posts channel:`/);
 });
 
 test('switching to multi-server keeps the old server\'s data, moved over on its first start', async (t) => {

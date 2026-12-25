@@ -5,7 +5,7 @@ import '../helpers/bot.js';
 
 // someone's commands taking turns. start.gg requests go out 800ms apart, a fake clock gets through them right away
 mock.timers.enable({ apis: ['setTimeout', 'Date'], now: Date.now() });
-const { inTurn, QUEUED_GLOBAL_MAX, QUEUED_PER_PERSON } = await import('../../src/commands/turns.js');
+const { inTurn, QUEUED_PER_PERSON, QUEUED_PER_SERVER } = await import('../../src/commands/turns.js');
 const { reportButton } = await import('../../src/commands/report-buttons.js');
 const startgg = await import('../../src/startgg/index.js');
 after(() => mock.timers.reset());
@@ -167,9 +167,10 @@ test('the waiting room is per server: a full line in one turns away nobody in an
   await Promise.all(going);
 });
 
-test('with too much waiting for start.gg in all, a new command is turned away', async () => {
-  const waiting = Promise.all(Array.from({ length: QUEUED_GLOBAL_MAX + 5 }, () => startgg.checkToken()));
-  const extra = fake({ user: 'busy' });
+test('with too much waiting for start.gg in one server, its next command is turned away and no other server\'s', async () => {
+  const waiting = startgg.asCommand(() => Promise.all(Array.from({ length: QUEUED_PER_SERVER + 5 }, () => startgg.checkToken())), undefined, 'g1');
+  assert.equal(await inTurn(fake({ user: 'busy', guildId: 'g2' }), () => {}), true);
+  const extra = fake({ user: 'busy', guildId: 'g1' });
   assert.equal(await inTurn(extra, () => {}), false);
   const [[, turnedAway]] = extra.calls;
   assert.match(turnedAway.content, /backed up/);

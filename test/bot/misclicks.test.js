@@ -582,7 +582,7 @@ test('stopping a tournament ends an event that is going, skips one a mod took do
 
   const errors = t.mock.method(console, 'error', () => {});
   const refused = await stopWithEvent(eventServer({ id: '60', status: 1 }, async () => { throw new Error('Missing Permissions'); }));
-  assert.equal(refused.stopped.calls[1][1].content, 'Stopped tracking Soon, but I couldn\'t cancel its Discord event. Check that I have Manage Events, or cancel it in Discord.');
+  assert.equal(refused.stopped.calls[1][1].content, 'Stopped tracking Soon, but I couldn\'t cancel its Discord event. Check that I have Create Events, and Manage Events if a mod made it, or cancel it in Discord.');
   assert.ok(state.discordEvents[6], 'still followed, since it is still up');
   assert.equal(errors.mock.callCount(), 1);
   state.discordEvents = {};
@@ -718,6 +718,35 @@ test('/t-o cleanup untracks players whose start.gg discord is not in the server,
   assert.equal(refused.calls[0][1].content, 'Only TOs can clean up the track list.');
 });
 
+// the website sends whatever button id it's asked to, so an id seen in another server or under someone else's name
+// can't be allowed to do what that question asked
+test('a question only takes its answer from the server and the person it was asked', async (t) => {
+  t.after(() => { state.messages = {}; });
+  state.players = { 1: { ...crew }, 2: { userId: 2, playerId: 20, tag: 'Away', slug: 'user/away', discordId: 'away-discord' } };
+  state.messages = {};
+  const guild = { members: { fetch: async () => new Map([['crew-discord', {}]]) } };
+  const questions = [
+    [{ subcommand: 'cleanup' }, 'Untrack them', () => state.players[2] === undefined],
+    [{ subcommand: 'auto-posts', values: { sets: false, streams: false } }, 'Turn them off', () => state.messages.sets === false],
+  ];
+  for (const [options, label, done] of questions) {
+    const run = Object.assign(command('t-o', { ...options, guildId: 'here' }), { guild });
+    await handleCommand(run);
+    const asked = answer(run).components ? answer(run) : run.calls.at(-1)[1];
+    const button = asked.components[0].toJSON().components.find((each) => each.label === label);
+    const pressed = async (id, user, guildId) => {
+      const { calls } = await press({ components: [{ toJSON: () => ({ components: [{ ...button, custom_id: id }] }) }] }, label, user, guildId);
+      return calls[0][1].content;
+    };
+    const mine = button.custom_id;
+    assert.match(await pressed(mine, 'runner', 'elsewhere'), /doesn't work anymore/);
+    assert.match(await pressed(mine.replace(/runner$/, 'someone-else'), 'someone-else', 'here'), /doesn't work anymore/);
+    assert.equal(done(), false);
+    assert.doesNotMatch(await pressed(mine, 'runner', 'here'), /doesn't work anymore/);
+    assert.equal(done(), true);
+  }
+});
+
 test('a name that matches nobody suggests the closest tracked, linked or watchlisted one', async () => {
   state.players = { 1: { ...crew, tag: 'Tea | Leo' }, 2: { userId: 2, playerId: 20, tag: 'Rival', slug: 'user/rival' } };
   state.links = {};
@@ -741,7 +770,7 @@ test('a name that matches nobody suggests the closest tracked, linked or watchli
 
   assert.equal(await answer('slippi', { subcommand: 'remove', values: { player: 'Crw' } }), 'They aren\'t on the Slippi watchlist. Did you mean **Crew (CREW#1)**?');
   assert.equal(await answer('slippi', { subcommand: 'remove', values: { player: 'CREW#2' } }), 'They aren\'t on the Slippi watchlist. Did you mean **Crew (CREW#1)**?');
-  assert.match(await answer('slippi', { subcommand: 'remove', values: { player: 'Falco' } }), /`\/slippi leaderboard` shows who is/);
+  assert.match(await answer('slippi', { subcommand: 'remove', values: { player: 'Falco' } }), /Pick someone from the list\./);
   assert.equal(await answer('slippi', { subcommand: 'rank', values: { player: 'Crewe' } }), 'Nobody on the watchlist goes by that. Did you mean **Crew (CREW#1)**?');
 });
 

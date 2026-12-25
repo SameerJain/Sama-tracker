@@ -29,7 +29,9 @@ import { addDiscordEvent, withoutEvent } from '../tracker/tournaments.js';
 // run would. a kind that never went out here, like one that's always been off, uses the latest set or tournament
 // it could have posted. with none of those either, the page shows why and nothing goes out
 
-const nothing = (why) => new Error(`Nothing to post. ${why}`);
+// the only errors here that are written for whoever pressed the button
+export class CantPost extends Error {}
+const nothing = (why) => new CantPost(`Nothing to post. ${why}`);
 
 // the latest finished set any tracked player was in, looking further back only when there's nothing newer
 async function lastSet(fits = () => true) {
@@ -73,7 +75,7 @@ function forceNext(channel) {
   });
 }
 
-// the saved tournament that sorts last by at, leaving out ones parked on /master
+// the saved tournament that sorts last by at, leaving out ones parked on the website
 const latest = (fits, at) => Object.values(state.tournaments).filter((each) => !each.archivedAt && fits(each)).sort((a, b) => at(b) - at(a))[0];
 
 function forceStarting(channel) {
@@ -125,7 +127,7 @@ async function forceRegistration(channel) {
 
 async function forceEvents(channel, guild) {
   const cant = cantMakeEvents(guild);
-  if (cant) throw new Error(cant);
+  if (cant) throw new CantPost(cant);
   const made = [];
   for (const tournament of withoutEvent()) if (await addDiscordEvent(tournament, guild)) made.push(tournament);
   await syncDiscordEvents(guild);
@@ -218,7 +220,7 @@ const POSTS = {
 
 // how many messages or events it made
 export async function forcePost(type, guild, channel) {
-  if (!Object.hasOwn(POSTS, type)) throw new Error(`unknown post ${type}`);
+  if (!Object.hasOwn(POSTS, type)) throw new CantPost(`unknown post ${type}`);
   const sent = await POSTS[type](channel, guild);
   return Array.isArray(sent) ? sent.length : 1;
 }

@@ -65,7 +65,7 @@ function settingsLines(standings) {
   lines.push('', ...weeklyLines(settings),
     t('-# Every tracked tournament follows these. `auto_track` and `auto_track_players` track tournaments on their own, never ones with 128+ entrants.'),
     t('-# Stream alerts, match calls and next opponents still going on post when switched back on. Anything else missed while off stays skipped. Schedule changes apply to the next recap, weekly standings and Upcoming this week.'),
-    t('-# `events` makes a Discord event for each upcoming tracked tournament, once each. Needs Manage Events'),
+    t('-# `events` makes a Discord event for each upcoming tracked tournament, once each. Needs Create Events'),
     t('-# `threads` has three modes for set results, stream alerts, match calls and next opponents. Off posts them here, except a tracked tournament\'s, which always get a thread. One per tournament gives each tournament a thread, and one per event gives each event its own, like Genesis 11 · Ultimate Singles. Each thread pins its channel card until the tournament ends.'),
     t('-# `set_colors` paints set result cards green for a tracked win, red for a loss, gold when two tracked players meet and blue when nobody tracked played. Off leaves every card blue.'),
     t('-# `event_length` is how long a Discord event runs when start.gg has no end time. A major or regional with no end time still gets 12 hours.'),

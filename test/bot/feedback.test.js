@@ -1,13 +1,14 @@
-// /feedback, and the Feedback and Activity sections it and every settings change show up in on /master
-import { fakeChannel, fakeServer, openPage, signIn } from '../helpers/master-page.js';
+// /feedback, and the Feedback and Activity sections it and every settings change show up in on the website
+import { openPage } from '../helpers/master-page.js';
+import { KEY, OWNER, asOwner, fakeChannel, fakeServer, ownerSees, signIn } from '../helpers/website.js';
 import { answer, fakeInteraction } from '../helpers/interaction.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Collection, MessageFlags } from 'discord.js';
 import { COMMAND_GROUPS } from '../../src/commands/groups.js';
 import { handleCommand } from '../../src/commands/index.js';
-import { masterAction, masterSnapshot } from '../../src/master/index.js';
 import { commandsOn, messageEnabled, messageSettings } from '../../src/message-settings.js';
+import { dateTime } from '../../src/master/page/parts.js';
 import { cleanState, save, state } from '../../src/store.js';
 
 process.env.CHANNEL_ID = 'bots';
@@ -24,7 +25,7 @@ async function run(command, values, { user = 'sam', channelId = 'bots' } = {}) {
   await handleCommand(interaction);
   return answer(interaction);
 }
-const undo = (entry) => masterAction('home', 'undo-activity', { id: entry.id });
+const undo = (entry) => asOwner('home', 'undo-activity', { id: entry.id });
 
 test('/feedback answers privately in any channel, saves who sent it, and stops after 5 in a day', async () => {
   const send = (message, options) => run('feedback', { type: 'bug', message }, options);
@@ -45,10 +46,12 @@ test('/feedback answers privately in any channel, saves who sent it, and stops a
   assert.equal(state.feedback.length, 7);
 });
 
-test('/feedback is off with no page to read it on, and starts off where everything else is', (t) => {
+test('/feedback is off with no website to read it on, and starts off where everything else is', (t) => {
   assert.equal(commandsOn('feedback'), true);
-  t.after(() => { process.env.MASTER_KEY = 'test-key'; });
+  t.after(() => Object.assign(process.env, { MASTER_KEY: KEY, DISCORD_CLIENT_SECRET: 'client-secret' }));
   delete process.env.MASTER_KEY;
+  assert.equal(commandsOn('feedback'), true, 'logging in with discord is a way to read it');
+  delete process.env.DISCORD_CLIENT_SECRET;
   assert.equal(commandsOn('feedback'), false);
   const migrated = (commandsOff, done) => cleanState({ messages: { commandsOff }, ...done }).messages.commandsOff;
   const older = Object.keys(COMMAND_GROUPS).filter((group) => group !== 'feedback');
@@ -62,16 +65,23 @@ test('/feedback is off with no page to read it on, and starts off where everythi
 
 test('the page lists feedback, moves it along, and keeps what people typed as text', async () => {
   await run('feedback', { type: 'feature', message: '<img src=x onerror=alert(1)>' });
-  const { $, view, click } = await openPage();
-  assert.match(view(), /<h2>Feedback \(1\)<\/h2>[\s\S]*Name of sam[\s\S]*Feature request[\s\S]*&lt;img src=x[\s\S]*Open/);
+  const { $, view, click } = await openPage('/admin/feedback');
+  assert.match(view(), /<h2>Not resolved yet \(1\)<\/h2>[\s\S]*Name of sam[\s\S]*Feature request[\s\S]*&lt;img src=x[\s\S]*Open/);
   await click('[data-status="investigating"]');
   assert.equal(state.feedback[0].status, 'investigating');
   assert.match($('out').innerHTML, /Marked it investigating/);
   await click('[data-status="resolved"]');
-  assert.match(view(), /<h2>Feedback \(0\)<\/h2>[\s\S]*Resolved \(1\)/);
-  for (const wrong of [{ id: 'nope', status: 'open' }, { id: state.feedback[0].id, status: 'constructor' }]) {
-    assert.match((await masterAction('home', 'feedback-status', wrong)).error, /isn't here anymore/);
+  assert.match(view(), /<h2>Not resolved yet \(0\)<\/h2>[\s\S]*Resolved \(1\)/);
+});
+
+test('feedback only moves along when it\'s still there, to a status there is', async () => {
+  await run('feedback', { type: 'bug', message: 'It broke' });
+  const [{ id }] = state.feedback;
+  assert.deepEqual(await asOwner('home', 'feedback-status', { id, status: 'investigating' }), { said: 'Marked it investigating.' });
+  for (const wrong of [{ id: 'nope', status: 'open' }, { id, status: 'constructor' }]) {
+    assert.match((await asOwner('home', 'feedback-status', wrong)).error, /isn't here anymore/);
   }
+  assert.equal(state.feedback[0].status, 'investigating');
 });
 
 test('a settings change says who made it, and undo puts it back unless it changed again', async () => {
@@ -101,10 +111,10 @@ test('a settings change says who made it, and undo puts it back unless it change
 test('undoing a preset puts every switch, setting and post back, without sending what came due meanwhile', async () => {
   state.messages = { commandsOff: ['fun'], sets: true, privateHelp: false };
   state.matchmakingChannels = { ult: 'news' };
-  await masterAction('home', 'apply-preset', { preset: 'trial', confirmed: true, expires: true });
+  await asOwner('home', 'apply-preset', { preset: 'trial', confirmed: true, expires: true });
   assert.equal(state.messages.sets, false);
   const [entry] = state.activity;
-  assert.deepEqual([entry.what, entry.by], ['Trial Mode', null]);
+  assert.deepEqual([entry.what, entry.by], ['Trial Mode', OWNER]);
   await undo(entry);
   const { commandsOff, sets, enabledAt, trialEnds } = state.messages;
   assert.deepEqual([commandsOff, sets, trialEnds], [['fun'], true, null]);
@@ -118,7 +128,7 @@ test('undoing a pause ends it now, so what came due during it stays skipped', as
   await undo(state.activity.at(-1));
   assert.equal(state.messages.pause.what, 'posts');
   assert.ok(Math.abs(state.messages.pause.until - now) < 5);
-  assert.equal(masterSnapshot('home').pause, null);
+  assert.equal((await ownerSees()).pause, null);
   assert.equal(messageEnabled('sets', now - 60), false);
   assert.equal(messageEnabled('sets', now + 60), true);
 
@@ -134,7 +144,7 @@ test('undoing a pause ends it now, so what came due during it stays skipped', as
 
 test('the main channel goes back only to one discord still has, and never to none', async () => {
   await run('t-o auto-posts', { channel: news });
-  assert.equal(masterSnapshot('home').activity[0].canUndo, false);
+  assert.equal((await ownerSees()).activity[0].canUndo, false);
   await run('t-o auto-posts', { channel: bots });
   await undo(state.activity.at(-1));
   assert.equal(state.channelId, 'news');
@@ -156,10 +166,10 @@ const LINES = {
   'Language: Spanish': ['settings', 'language', 'en', 'es'],
   'Auto-track names: weekly, monthly': ['settings', 'autoTrackNames', [], ['weekly', 'monthly']],
   'Auto-track names: None': ['settings', 'autoTrackNames', ['a'], []],
-  [`Pause: Everything until ${new Date(AT * 1000).toLocaleString()}`]: ['settings', 'pause', null, { what: 'all', until: AT }],
+  [`Pause: Everything until ${dateTime(AT)}`]: ['settings', 'pause', null, { what: 'all', until: AT }],
   'Pause: Automatic posts': ['settings', 'pause', null, { what: 'posts', until: null }],
   'Pause: Off': ['settings', 'pause', {}, null],
-  [`Trial ends: ${new Date(AT * 1000).toLocaleString()}`]: ['settings', 'trialEnds', null, AT],
+  [`Trial ends: ${dateTime(AT)}`]: ['settings', 'trialEnds', null, AT],
   'Trial ends: Not set': ['settings', 'trialEnds', AT, null],
   'Fun posts: 1 seconds a person, 2 seconds apart, 3 a minute': ['settings', 'funLimits', {}, { user: 1, server: 2, minute: 3 }],
   'Discord event length in hours: 6': ['settings', 'eventLength', 5, 6],
@@ -207,12 +217,11 @@ test('the activity list reads like sentences, and nothing in it can run', async 
     entry('newer', 0, 1),
     entry('newest', 0, 1),
   ];
-  const { $, view, click } = await openPage();
-  const [, list] = view().split('<h2>Activity</h2>');
-  for (const line of [...Object.keys(LINES), 'and 1 more', 'You, on this page', 'Undone', '&lt;b&gt;Sam', 'Older (1)']) {
-    assert.ok(list.includes(line), line);
+  const { $, view: list, click } = await openPage('/servers/home/activity');
+  for (const line of [...Object.keys(LINES), 'and 1 more', 'The bot\'s owner', 'Undone', '&lt;b&gt;Sam']) {
+    assert.ok(list().includes(line), line);
   }
-  assert.doesNotMatch(list, /<b>Sam/);
+  assert.doesNotMatch(list(), /<b>Sam/);
   // the button sends its own entry along
   await click('[data-id="mine"]');
   assert.match($('out').innerHTML, /changed again since/);
@@ -225,7 +234,7 @@ test('the Activity section has a name for every setting there is', async () => {
   const keys = Object.keys(settings).filter((key) => !elsewhere.includes(key));
   state.activity = keys.map((key) => (
     { id: key, at: 1, what: '/t-o auto-posts', changes: [change(['settings', key, null, settings[key]])] }));
-  const { all } = await openPage();
+  const { all } = await openPage('/servers/home/activity');
   const shown = all('td').filter((cell) => cell.getAttribute('data-label') === 'What changed').map((cell) => cell.textContent);
   assert.equal(shown.length, keys.length);
   assert.ok(shown.includes('Website-only controls: Off'));

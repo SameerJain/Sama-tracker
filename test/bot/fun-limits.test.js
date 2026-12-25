@@ -1,18 +1,14 @@
 import assert from 'node:assert/strict';
 import test, { beforeEach } from 'node:test';
 import { MessageFlags } from 'discord.js';
-import '../helpers/bot.js';
-
-process.env.MASTER_KEY = 'test-key';
-process.env.GUILD_ID = 'guild-1';
+import { asOwner, signIn } from '../helpers/website.js';
 
 const { state } = await import('../../src/store.js');
 const { forgetFunPosts, post, takeTurn } = await import('../../src/fun/index.js');
-const { masterAction } = await import('../../src/master/index.js');
 const { messageSettings } = await import('../../src/message-settings.js');
 
 const LIMITS = { user: 30, server: 5, minute: 10 };
-beforeEach(() => { forgetFunPosts(); state.messages = {}; });
+beforeEach(() => { forgetFunPosts(); signIn({ id: 'home', name: 'Here' }); });
 
 test('one person waits 30 seconds, anyone else 5, and a server gets 10 a minute', () => {
   assert.equal(takeTurn('g1', 'sam', LIMITS, 1000), 0);
@@ -52,15 +48,15 @@ test('two at once can\'t both post, the second is told privately, and a dm count
   assert.deepEqual(dm.replies, ['wavedash']);
 });
 
-test('the owner\'s page is never held back and doesn\'t use up anyone\'s turn', async () => {
+test('the owner on the website is never held back and doesn\'t use up anyone\'s turn', async () => {
   for (const each of [interaction({ master: true }), interaction({ master: true }), interaction()]) {
     await post(each, fun);
     assert.deepEqual(each.replies, ['wavedash']);
   }
 });
 
-test('/master saves the limits for the server and turns down anything out of range', async () => {
-  const save = (params) => masterAction('guild-1', 'fun-limits', params);
+test('the website saves the limits for the server and turns down anything out of range', async () => {
+  const save = (params) => asOwner('home', 'fun-limits', params);
   assert.deepEqual(messageSettings().funLimits, LIMITS);
   assert.deepEqual(await save({ user: '60', server: '0', minute: '3' }), { said: 'Saved the fun post limits.' });
   assert.deepEqual(messageSettings().funLimits, { user: 60, server: 0, minute: 3 });
@@ -70,16 +66,15 @@ test('/master saves the limits for the server and turns down anything out of ran
   assert.deepEqual(messageSettings().funLimits, { user: 60, server: 0, minute: 3 }, 'nothing saves unless all three are fine');
 });
 
-test('/master picks the fun post model, turns down unpriced ones, and clears the queue', async () => {
-  assert.deepEqual(await masterAction('guild-1', 'fun-model', { model: 'claude-haiku-5-5' }), { said: 'Saved. New fun posts use claude-haiku-5-5. Clear the queue to remake the ones waiting.' });
+test('the website picks the fun post model, turns down unpriced ones, and clears the queue', async () => {
+  assert.deepEqual(await asOwner('home', 'fun-model', { model: 'claude-haiku-5-5' }), { said: 'Saved. New fun posts use claude-haiku-5-5. Clear the queue to remake the ones waiting.' });
   assert.equal(state.funModel, 'claude-haiku-5-5');
-  assert.match((await masterAction('guild-1', 'fun-model', { model: 'claude-next' })).error, /Pick a model from the list\./);
+  assert.match((await asOwner('home', 'fun-model', { model: 'claude-next' })).error, /Pick a model from the list\./);
   assert.equal(state.funModel, 'claude-haiku-5-5', 'nothing saves on a bad pick');
 
   state.funQueue.melee = [{ id: 1, text: 'waiting' }];
-  assert.match((await masterAction('guild-1', 'clear-fun-queue', {})).error, /confirm this action/);
+  assert.match((await asOwner('home', 'clear-fun-queue', {})).error, /confirm this one/);
   assert.deepEqual(state.funQueue.melee, [{ id: 1, text: 'waiting' }], 'nothing clears without the confirm');
-  assert.deepEqual(await masterAction('guild-1', 'clear-fun-queue', { confirmed: true }), { said: 'Cleared the fun post queue. New posts are being made.' });
+  assert.deepEqual(await asOwner('home', 'clear-fun-queue', { confirmed: true }), { said: 'Cleared the fun post queue. New posts are being made.' });
   assert.deepEqual(state.funQueue.melee, []);
-  state.funModel = null;
 });

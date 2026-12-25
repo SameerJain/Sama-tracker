@@ -14,10 +14,10 @@ export function language() {
 
 export const locale = () => LOCALES[language()];
 
-// every server's language, english for one that never picked, for the fun posts made ahead outside any server.
-// a multi-server build nobody has joined yet gets english
+// the language of every server that gets the fun posts, english for one that never picked, since they're made ahead outside
+// any server. a multi-server build with none of them yet gets english
 export function languagesInUse() {
-  const servers = isMultiGuild() ? Object.values(state.guilds ?? {}) : [state];
+  const servers = isMultiGuild() ? Object.values(state.guilds).filter(({ perks }) => perks?.ai) : [state];
   const picked = servers.map((server) => (Object.hasOwn(LANGUAGES, server?.messages?.language) ? server.messages.language : 'en'));
   return picked.length ? [...new Set(picked)] : ['en'];
 }

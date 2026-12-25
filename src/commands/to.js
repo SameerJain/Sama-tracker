@@ -4,6 +4,7 @@ import { state, save } from '../store.js';
 import { serverMembers } from '../accounts.js';
 import { REG_ROLE } from '../message-settings.js';
 import { t } from '../i18n/index.js';
+import { atLeast } from '../master/levels.js';
 import { MATCHMAKING } from './options.js';
 import { NO_PINGS, answer, replyEphemeral, sendEmbeds } from './replies.js';
 
@@ -16,7 +17,9 @@ const KNOWN_KEPT = 100;
 const TO_POWERS = 'TOs can control automatic messages, track, untrack, change posts and set pings for anyone, take anyone off the Slippi watchlist, and use `/t-o tournament` and `/t-o cleanup`.';
 
 // for the settings that don't go by the TO role, like picking which role that is
-const managesServer = (interaction) => Boolean(interaction.memberPermissions?.has(PermissionFlagsBits.ManageGuild));
+// the website already worked it out, along with whether their server wants two-factor on for it
+const managesServer = ({ site, memberPermissions }) => (
+  site ? atLeast(site, 'manager') : Boolean(memberPermissions?.has(PermissionFlagsBits.ManageGuild)));
 
 // a role people give themselves can't be the TO role, or anyone could make themselves a TO
 function selfService(role) {
@@ -80,8 +83,8 @@ function forget(discordId) {
 // whoever ran it has the TO role. until the server has one, Manage Server counts, so a bot that can't make the
 // role doesn't lock everyone out. someone handed the role in server settings gets remembered for /t-o role list
 function isTO(interaction) {
-  // the master web view runs commands as the bot's owner, whoever's TO in the server
-  if (interaction.master) return true;
+  // the website only lets in TOs and up
+  if (interaction.site) return true;
   const role = findRole(interaction.guild);
   if (!role) return managesServer(interaction);
   const yes = hasRole(interaction.member, role);

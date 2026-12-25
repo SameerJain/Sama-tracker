@@ -44,8 +44,8 @@ export default {
   '-# Weekly standings use the recap time even when the recap is off. Turn them on with `/t-o standings`.':
     '-# Las clasificaciones semanales usan el horario del resumen aunque esté apagado. Actívalas con `/t-o standings`.',
   'next opponents off': 'próximos rivales desactivados',
-  '-# `events` makes a Discord event for each upcoming tracked tournament, once each. Needs Manage Events':
-    '-# `events` crea un evento de Discord para cada próximo torneo seguido, una vez por torneo. Necesita Gestionar eventos',
+  '-# `events` makes a Discord event for each upcoming tracked tournament, once each. Needs Create Events':
+    '-# `events` crea un evento de Discord para cada próximo torneo seguido, una vez por torneo. Necesita Crear eventos',
   '-# `threads` has three modes for set results, stream alerts, match calls and next opponents. Off posts them here, except a tracked tournament\'s, which always get a thread. One per tournament gives each tournament a thread, and one per event gives each event its own, like Genesis 11 · Ultimate Singles. Each thread pins its channel card until the tournament ends.':
     '-# `threads` tiene tres modos para los resultados de sets, avisos de stream, llamados de partida y próximos rivales. Apagado los publica aquí, salvo los de un torneo seguido, que siempre tienen hilo. Uno por torneo le da un hilo a cada torneo, y uno por evento le da el suyo a cada evento, como Genesis 11 · Ultimate Singles. Cada hilo fija su tarjeta en el canal hasta que termina el torneo.',
   '-# `set_colors` paints set result cards green for a tracked win, red for a loss, gold when two tracked players meet and blue when nobody tracked played. Off leaves every card blue.':
@@ -110,6 +110,7 @@ export default {
   'That isn\'t a web link. Paste the profile, channel or page link.': 'Eso no es un enlace web. Pega el enlace del perfil, canal o página.',
   'Links can be up to {0} characters.': 'Los enlaces pueden tener hasta {0} caracteres.',
   'That link is already in `/socials` under {0}.': 'Ese enlace ya está en `/socials`, bajo {0}.',
+  '`/socials` can have {0} links. Remove one first.': '`/socials` puede tener {0} enlaces. Quita uno primero.',
   'Added {0} under {1}.': 'Agregué {0} bajo {1}.',
   'That link isn\'t in `/socials`. Pick one from the list.': 'Ese enlace no está en `/socials`. Elige uno de la lista.',
   'Removed {0} from {1}.': 'Quité {0} de {1}.',

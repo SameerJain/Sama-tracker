@@ -1,4 +1,4 @@
-import { MessageFlags, escapeMarkdown } from 'discord.js';
+import { MessageFlags, RESTJSONErrorCodes, escapeMarkdown } from 'discord.js';
 import { state, save } from '../store.js';
 import { REG_ROLE, activeNotifications, switchedOn } from '../message-settings.js';
 import { t } from '../i18n/index.js';
@@ -137,4 +137,17 @@ function notify(interaction) {
   return notifyPlayer(interaction, changes);
 }
 
-export { notify };
+// someone deleting their data comes off the reminder role in this server too, or its next post would still ping them. false
+// when it's still on them
+async function leaveReminders(guild, id) {
+  if (!state.regPings.includes(id)) return true;
+  try {
+    await setRegRole(guild, await guild.members.fetch(id), false);
+    return true;
+  } catch (err) {
+    // leaving the server took the role off already
+    return err.code === RESTJSONErrorCodes.UnknownMember;
+  }
+}
+
+export { leaveReminders, notify };

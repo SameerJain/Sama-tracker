@@ -636,7 +636,7 @@ test('posts queued under another model get remade on sonnet instead of served', 
   assert.ok(saved.every((each) => each.text.startsWith('fresh-')));
 });
 
-test('the model picked on /master makes new posts, and the default model\'s queued ones get remade', async (t) => {
+test('the model picked on the website makes new posts, and the default model\'s queued ones get remade', async (t) => {
   fakeSites();
   t.mock.method(Math, 'random', () => 0.5);
   assert.equal(funModel(), MODEL);

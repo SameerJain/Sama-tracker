@@ -283,7 +283,7 @@ test('the matchmaking check drops what it can\'t ever finish and keeps what migh
 
 const account = (id, tag, discordId) => ({ id, slug: `user/${tag.toLowerCase()}`, images: [], player: { id: id * 10, gamerTag: tag }, authorizations: discordId ? [{ externalId: discordId }] : [] });
 
-test('/profile for yourself in a server you aren\'t in, the way /master can run it, says to pick someone', async () => {
+test('/profile for yourself in a server you aren\'t in, the way the website can run it, says to pick someone', async () => {
   const { run, text } = command();
   await profile(run);
   assert.match(text(), /Pick someone in this server\./);

@@ -2,13 +2,14 @@ import { escapeMarkdown } from 'discord.js';
 import * as startgg from '../startgg/index.js';
 import { postsChannelId, state, save } from '../store.js';
 import { cancelDiscordEvent, ensureDiscordEvent, hasDiscordEvent } from '../discord-events.js';
-import { switchedOn } from '../message-settings.js';
+import { TOURNAMENT_POSTS, TRACK_LIMITS, hasTooBigEvent, switchedOn, trackedCount, trackingRoom } from '../message-settings.js';
 import {
   checkRegReminders, checkTournaments, missingThreadPermissions, nextRegReminder, regDeadline, regReminderSchedule, runsUntil, trackTournament,
 } from '../tracker/index.js';
 import * as embeds from '../embeds/index.js';
 import { count, listOf, permissionList, t } from '../i18n/index.js';
 import { HOUR, secondsNow } from '../time.js';
+import { nothingPosts } from './access.js';
 import { askFirst, confirmable } from './confirm.js';
 import { lookup } from './people.js';
 import { tournamentSlug, typedTournament } from './registration.js';
@@ -53,7 +54,7 @@ function trackLines(interaction, found, now) {
   delete tournament.autoSkip;
   return [
     t`Tracking ${name}.`,
-    t('-# Every set, stream alert, match call, next opponent, top 8 and reg reminder that `/t-o auto-posts` has on posts from it.'),
+    nothingPosts(interaction, TOURNAMENT_POSTS) ?? t('-# Every set, stream alert, match call, next opponent, top 8 and reg reminder that `/t-o auto-posts` has on posts from it.'),
     startReminders(tournament, found, now),
     threadWarning(interaction),
   ].filter(Boolean);
@@ -75,6 +76,8 @@ function startReminders(tournament, found, now) {
   return t`Everyone with \`/notification-settings registration\` on gets pinged ${when} before registration ends, starting <t:${firstAt}:R>.`;
 }
 
+const tooMany = () => t`This server already tracks ${TRACK_LIMITS.tournaments} tournaments that aren't over, the most one server can. Stop tracking one first, or ask the bot's owner to lift the limit.`;
+
 // /t-o tournament is TOs only. discord shows it to everyone, since the TO role is the bot's to check
 async function tournamentAdd(interaction) {
   if (!isTO(interaction)) return notTO(interaction, t('track tournaments'));
@@ -87,6 +90,12 @@ async function tournamentAdd(interaction) {
   const addEvent = interaction.options.getString('add_event') === 'on';
   if (state.tournaments[found.id]?.tracked && !addEvent) {
     return answer(interaction, t`${name} is already tracked. \`/t-o auto-posts\` changes what every tournament posts.`);
+  }
+  if (!state.tournaments[found.id]?.tracked) {
+    if (!trackingRoom('tournaments')) return answer(interaction, tooMany());
+    if (hasTooBigEvent(found)) {
+      return answer(interaction, t`${name} has an event with more than ${TRACK_LIMITS.entrants} people in it, the most this server can track. The bot's owner can lift the limit.`);
+    }
   }
 
   const lines = trackLines(interaction, found, now);
@@ -122,7 +131,7 @@ async function cancelItsEvent(press, tournament, kept) {
     content = t`[tournament] Stopped tracking ${name} and cancelled its Discord event.`;
   } catch (err) {
     console.error(`cancelling the discord event for ${tournament.name} failed:`, err.message);
-    content = t`[tournament] Stopped tracking ${name}, but I couldn't cancel its Discord event. Check that I have Manage Events, or cancel it in Discord.`;
+    content = t`[tournament] Stopped tracking ${name}, but I couldn't cancel its Discord event. Check that I have Create Events, and Manage Events if a mod made it, or cancel it in Discord.`;
   }
   await answer(press, content);
 }
@@ -142,7 +151,8 @@ confirmable('untrack_tournament', {
   run: (id, press) => {
     const tournament = state.tournaments[id];
     if (!tournament?.tracked) return { content: t('It isn\'t tracked anymore.') };
-    const kept = { id: tournament.id, tracked: tournament.tracked, reminder: tournament.reminder, crew: tournament.crew };
+    // back to as many as before at most, like an undone /player-track remove
+    const kept = { before: trackedCount('tournaments'), id: tournament.id, tracked: tournament.tracked, reminder: tournament.reminder, crew: tournament.crew };
     delete tournament.tracked;
     delete tournament.reminder;
     delete tournament.crew;
@@ -161,6 +171,7 @@ confirmable('untrack_tournament', {
     // its placements went out and it got cleared in the minute since, which the next check would redo anyway
     if (!tournament) return t('Too late to undo, it\'s over. `/t-o tournament add` it again.');
     if (tournament.tracked) return t`[tournament] ${escapeMarkdown(tournament.name)} is already tracked again.`;
+    if (!trackingRoom('tournaments', kept.before)) return tooMany();
     Object.assign(tournament, { tracked: kept.tracked, reminder: kept.reminder, crew: kept.crew });
     delete tournament.autoSkip;
     save();

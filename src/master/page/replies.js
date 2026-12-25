@@ -2,7 +2,7 @@ import { act } from './api.js';
 import { load } from './load.js';
 import { markdown } from './markdown.js';
 import { markup } from './markup.js';
-import { say, tell } from './page.js';
+import { failed, say, tell } from './page.js';
 import { actions, button, link, webAddress } from './parts.js';
 
 const ATTACHMENT = 'attachment://';
@@ -66,19 +66,22 @@ function show(page, title, messages) {
 // nothing posts in discord unless Run in Discord was pressed
 export async function run(page, name, values, { quiet = false, discord = false } = {}) {
   const update = quiet ? say : tell;
+  const { route } = page;
   update(page, `Running /${name}...`);
   try {
     const { messages } = await act(page, 'command', { name, values, discord });
-    if (!quiet) {
+    // its answer belongs to a page they left
+    if (!quiet && page.route === route) {
       page.out.innerHTML = '';
       show(page, `/${name}`, messages);
     }
     const posted = messages.find((reply) => reply.posted)?.posted;
     say(page, posted ? `Posted /${name} in #${posted}.` : `Ran /${name}.`);
-    await load(page, false);
+    await load(page);
     return messages;
   } catch (err) {
-    update(page, err.message, true);
+    if (quiet) say(page, err.message, true);
+    else failed(page, err);
   }
 }
 
@@ -101,5 +104,5 @@ export async function press(page, pressed) {
     show(page, 'Button', [{ content: err.message }]);
     return say(page, err.message, true);
   }
-  await load(page, false);
+  await load(page);
 }

@@ -340,7 +340,7 @@ const commands = [
       sub('rank', 'Rank, rating, record, characters and past seasons', [
         text('player', 'Player on the watchlist or any connect code. Leave out for yourself', { autocomplete: true }),
       ]),
-      sub('leaderboard', 'Everyone on the watchlist, best rank first', [yesNo('hide_inactive', 'Hide players with no ranked sets this season')]),
+      sub('leaderboard', 'Everyone on the watchlist with ranked sets this season, best rank first'),
     ],
   },
   { name: 'sama-status', description: 'Uptime, latest version and the last start.gg and Slippi checks' },
@@ -408,8 +408,8 @@ const AREAS = [
     't-o cleanup', 'sama-status', 'socials', 't-o socials',
   ]],
   ['Players', ['player-track', 't-o saved-list', 'notification-settings']],
-  ['Tournaments', ['today', 't-o tournament', 'tracked-upcoming', 'bracket-path', 'stream_link', 'who-registered', 'registration-warn']],
-  ['Buffalo', ['local-leaderboard', 'upsets', 'random-stat', 'buffalo-data']],
+  ['Tournaments', ['t-o tournament', 'tracked-upcoming', 'bracket-path', 'stream_link', 'who-registered', 'registration-warn']],
+  ['Buffalo', ['today', 'local-leaderboard', 'upsets', 'random-stat', 'buffalo-data']],
   ['Stats', [
     'my-stats', 'profile', 'stats', 'rivals', 'milestones', 'compare', 'wrapped', 'recent', 'run', 'progress', 'h2h', 'predict', 'scout',
     'doubles', 'characters',

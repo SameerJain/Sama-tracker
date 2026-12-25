@@ -27,7 +27,7 @@ function choicesFor({ snap }, { type, choices, channel_types: channelTypes }) {
 }
 
 function hintFor({ type, min_value: min, max_value: max }) {
-  if (type === USER) return 'Discord name or start.gg tag';
+  if (type === USER) return 'Discord name, start.gg tag or ID';
   if (type === ATTACHMENT) return 'Link to a picture in Discord';
   if (NUMBERS.includes(type) && min !== undefined) return `${min} to ${max}`;
 }
@@ -90,10 +90,24 @@ export function offer({ $, picks }, list, choices) {
   )}`;
 }
 
-// asks the bot's own autocomplete. each box starts with its first choices, and typing narrows them
+// everyone the page has a name for
+export function offerPeople(page) {
+  offer(
+    page,
+    'people',
+    [...page.people].map(([value, name]) => ({ name, value })),
+  );
+}
+
+// asks the bot's own autocomplete. each box starts with its first choices, and typing narrows them. a box for a person only
+// adds to the names it had
 export async function suggest(page, input) {
   const name = page.open;
   const { opt: option } = input.dataset;
   const { choices } = await act(page, 'autocomplete', { name, option, value: input.value }).catch(() => ({ choices: [] }));
-  if (page.open === name) offer(page, `ac-${option}`, choices);
+  if (page.open !== name) return;
+  const list = input.getAttribute('list');
+  if (list !== 'people') return offer(page, list, choices);
+  for (const { name: found, value } of choices) if (!page.people.has(value)) page.people.set(value, found);
+  offerPeople(page);
 }

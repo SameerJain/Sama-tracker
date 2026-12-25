@@ -458,7 +458,7 @@ test('/t-o auto-posts threads checks CHANNEL_ID, not the channel the command ran
   state.messages = {};
   let reply;
   await handleCommand({
-    commandName: 't-o', channelId: 'elsewhere', channel: fakeChannel(),
+    commandName: 't-o', channelId: 'elsewhere', channel: fakeChannel(), user: { id: 'someone' },
     memberPermissions: { has: permission => permission === PermissionFlagsBits.ManageGuild },
     client: { channels: { cache: new Map([['posts', fakeChannel({ allowed: [] })], ['elsewhere', fakeChannel()]]) } },
     options: {
@@ -588,8 +588,8 @@ test('a tracked tournament announces everything in its stream queue, with nobody
     return { ok: true, json: async () => ({ data: { tournament: { streamQueue: [{ stream: { streamName: 'local', streamSource: 'TWITCH' }, sets: [queued] }] } } }) };
   };
   await tracker.postStreamAlerts(channel, 0);
-  // nobody has alerts on, so only the queue gets asked about, again for the confirm
-  assert.deepEqual(asked, ['queue', 'queue']);
+  // nobody has alerts on, so only the queue gets asked about
+  assert.deepEqual(asked, ['queue']);
   const [thread] = channel.threads.all.values();
   assert.equal(thread.sent.length, 1);
   assert.match(thread.sent[0].embeds[0].data.title, /^Stream alert · /);
@@ -604,7 +604,7 @@ test('a tracked tournament announces everything in its stream queue, with nobody
   // turning it back on mid-tournament catches a set still on stream
   state.messages = {};
   await tracker.postStreamAlerts(channel, 0);
-  assert.deepEqual(asked, ['queue', 'queue']);
+  assert.deepEqual(asked, ['queue']);
   assert.equal(thread.sent.length, 2);
   globalThis.fetch = async () => ({ ok: true, json: async () => ({ data: { p10: { sets: { nodes: sets } } } }) });
 });

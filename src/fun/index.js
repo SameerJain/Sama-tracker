@@ -22,7 +22,7 @@ export function warmFunPosts() {
   for (const fun of Object.values(funCommands)) fun.warmPosts?.();
 }
 
-// /master's clear button: the paid-for meme posts waiting go, and fresh ones get made. the team photo queues
+// the website's clear button: the paid-for meme posts waiting go, and fresh ones get made. the team photo queues
 // have no Claude posts in them, so they keep theirs
 export function clearFunPosts() {
   for (const fun of Object.values(funCommands)) fun.clearQueue?.();

@@ -162,11 +162,21 @@ export default {
   'Your question is queued. Position: {0}.': 'Tu pregunta está en espera. Posición: {0}.',
   'Sama-tracker is typing...': 'Sama-tracker está escribiendo...',
   'Error code 67.': 'Código de error 67.',
+  'The bot has used up its AI budget for today. Try again tomorrow.': 'El bot ya gastó su presupuesto de IA de hoy. Vuelve a intentarlo mañana.',
+  '-# The bot has used up its AI budget for today, so this one stays in English. Try again tomorrow.':
+    '-# El bot ya gastó su presupuesto de IA de hoy, así que esta respuesta se queda en inglés. Vuelve a intentarlo mañana.',
+  'You\'ve used up your AI questions for today. Try again tomorrow.': 'Ya usaste tus preguntas de IA de hoy. Vuelve a intentarlo mañana.',
   'I couldn\'t finish that answer. Please try again, or use `/help` for bot commands.': 'No pude terminar esa respuesta. Vuelve a intentarlo o usa `/help` para ver los comandos del bot.',
   '{0}{1}: {2} recorded tournaments, {3} bracket wins, best placement {4}; sets {5}-{6}; scored games {7}-{8}.': '{0}{1}: {2} torneos registrados, {3} brackets ganados, mejor puesto {4}; sets {5}-{6}; juegos con marcador {7}-{8}.',
   'Pick a non-staff role below my role, not a managed role or @everyone. People can give themselves this role.': 'Elige un rol sin permisos de moderación y debajo del mío, no uno administrado ni @everyone. Cualquiera puede darse este rol.',
   'Make this role mentionable in Discord first, then select it again.': 'Primero permite que se mencione este rol en Discord y luego selecciónalo otra vez.',
+  'This server already tracks {0} players, the most one server can. Stop tracking someone first, or ask the bot\'s owner to lift the limit.':
+    'Este servidor ya sigue a {0} jugadores, el máximo por servidor. Deja de seguir a alguien primero o pídele al dueño del bot que quite el límite.',
   // tournaments.js
+  'This server already tracks {0} tournaments that aren\'t over, the most one server can. Stop tracking one first, or ask the bot\'s owner to lift the limit.':
+    'Este servidor ya sigue {0} torneos que no han terminado, el máximo por servidor. Deja de seguir uno primero o pídele al dueño del bot que quite el límite.',
+  '{0} has an event with more than {1} people in it, the most this server can track. The bot\'s owner can lift the limit.':
+    '{0} tiene un evento con más de {1} personas, el máximo que este servidor puede seguir. El dueño del bot puede quitar el límite.',
   'Match calls': 'Llamados de partida',
   'Threads can\'t be started in <#{0}>, so its sets, stream alerts, match calls and next opponents post there instead.':
     'No se pueden abrir hilos en <#{0}>, así que sus sets, avisos de stream, llamados de partida y próximos rivales se publican ahí directamente.',
@@ -190,8 +200,8 @@ export default {
   '[tournament] Already tracking {0}.': 'Ya sigo {0}.',
   '[tournament] Stopped tracking {0}.': 'Dejé de seguir {0}.',
   '[tournament] Stopped tracking {0} and cancelled its Discord event.': 'Dejé de seguir {0} y cancelé su evento de Discord.',
-  '[tournament] Stopped tracking {0}, but I couldn\'t cancel its Discord event. Check that I have Manage Events, or cancel it in Discord.':
-    'Dejé de seguir {0}, pero no pude cancelar su evento de Discord. Revisa que tenga Gestionar eventos o cancélalo en Discord.',
+  '[tournament] Stopped tracking {0}, but I couldn\'t cancel its Discord event. Check that I have Create Events, and Manage Events if a mod made it, or cancel it in Discord.':
+    'Dejé de seguir {0}, pero no pude cancelar su evento de Discord. Revisa que tenga Crear eventos, y Gestionar eventos si lo creó un moderador, o cancélalo en Discord.',
   '[tournament] Still tracking {0}.': 'Sigo siguiendo {0}.',
   '[tournament] {0} is already tracked again.': 'Ya volví a seguir {0}.',
   '[tournament] Tracking {0} again, with the same settings as before.': 'Vuelvo a seguir {0}, con los mismos ajustes de antes.',
@@ -284,7 +294,7 @@ export default {
   'You aren\'t on the Slippi watchlist. Pick someone to take off, if you\'re a TO.':
     'No estás en la lista de Slippi. Si eres TO, elige a quién quitar.',
   'They aren\'t on the Slippi watchlist.{0}': 'No está en la lista de Slippi.{0}',
-  ' `/slippi leaderboard` shows who is.': ' `/slippi leaderboard` muestra quiénes están.',
+  ' Pick someone from the list.': ' Elige a alguien de la lista.',
   'take someone else off the watchlist. Leave out `player` to take yourself off':
     'quitar a otra persona de la lista de Slippi. Deja `player` vacío para quitarte tú',
   'Took {0} ({1}) off the Slippi watchlist.': 'Quité a {0} ({1}) de la lista de Slippi.',
@@ -362,6 +372,10 @@ export default {
   'Use stat commands in <#{0}>.': 'Usa los comandos de estadísticas en <#{0}>.',
   'A TO picks that channel with `/t-o channels`.': 'Un TO elige ese canal con `/t-o channels`.',
   'This server has no bot channel yet.': 'Este servidor todavía no tiene un canal para el bot.',
+  'Someone with Manage Server can set the bot up here: {0}': 'Alguien con el permiso Gestionar servidor puede configurar el bot aquí: {0}',
+  'Those posts are off here, so nothing posts yet.': 'Esas publicaciones están apagadas aquí, así que todavía no se publica nada.',
+  'A TO turns them on with `/t-o auto-posts`.': 'Un TO las enciende con `/t-o auto-posts`.',
+  'Someone with Manage Server can turn them on here: {0}': 'Alguien con el permiso Gestionar servidor puede encenderlas aquí: {0}',
   'A TO picks it with `/t-o auto-posts channel:`.': 'Un TO lo elige con `/t-o auto-posts channel:`.',
   'Couldn\'t find a start.gg with your Discord connected. Connect Discord on start.gg, then paste your link in `/profile player:`.': 'No encontré una cuenta de start.gg con tu Discord conectado. Conecta Discord en start.gg y pega el enlace de tu perfil en `/profile player:`.',
   'Couldn\'t find a start.gg with {0}\'s Discord connected.\n-# Paste their link in `/profile player:`. They need to connect Discord on start.gg for `user:` to find them': 'No encontré una cuenta de start.gg con el Discord de {0} conectado.\n-# Pega el enlace en `/profile player:`. Debe conectar Discord en start.gg para que `user:` pueda encontrarlo',
@@ -370,16 +384,20 @@ export default {
   'Ask something, or add a picture.': 'Pregunta algo o agrega una foto.',
   'Talk to sam.ai here: {0}': 'Habla con sam.ai aquí: {0}',
   'That\'s turned off in this server (**{0}**).': 'Eso está apagado en este servidor (**{0}**).',
-  'That one only changes from the bot\'s web page (`/master`) now, so Discord doesn\'t offer it.': 'Eso solo se cambia desde la página web del bot (`/master`) ahora, así que Discord no lo ofrece.',
+  'That one only changes on the bot\'s website now, so Discord doesn\'t offer it.': 'Eso ahora solo se cambia en el sitio web del bot, así que Discord no lo ofrece.',
   'A TO can turn it back on with `/t-o feature-select`.': 'Un TO puede volver a encenderlo con `/t-o feature-select`.',
-  'Only the bot\'s owner can switch the setup commands, from `/master`.': 'Solo el dueño del bot puede encender o apagar los comandos de configuración, desde `/master`.',
-  'The bot is stopped by its owner from the emergency section of `/master`.': 'El bot está detenido por su dueño desde la sección de emergencia de `/master`.',
+  'Someone with Manage Server can switch the setup commands, on the bot\'s website.': 'Alguien con el permiso Gestionar servidor puede encender o apagar los comandos de configuración en el sitio web del bot.',
+  'AI commands aren\'t open to this server yet. Ask the bot\'s owner.': 'Los comandos de IA todavía no están abiertos para este servidor. Pídeselo al dueño del bot.',
+  'The bot is stopped by its owner right now.': 'Su dueño tiene el bot detenido ahora mismo.',
   '-# Every set, stream alert, match call, next opponent, top 8 and reg reminder that `/t-o auto-posts` has on posts from it.': '-# Cada set, aviso de stream, llamado de partida, próximo rival, top 8 y recordatorio de inscripción que tenga activado `/t-o auto-posts` se publica de este torneo.',
   '{0} is already tracked. `/t-o auto-posts` changes what every tournament posts.': '{0} ya está seguido. `/t-o auto-posts` cambia lo que publican todos los torneos.',
   'Saved list': 'Lista guardada',
   'Nobody on it yet. `/t-o saved-list add` puts a tracked player on it.': 'Todavía no hay nadie. `/t-o saved-list add` agrega a un jugador seguido.',
-  'No posts are narrowed to it yet. Choose filters with `/t-o saved-list settings` or separate results with `/t-o standings`.':
-    'Todavía no hay publicaciones limitadas a la lista. Elige filtros con `/t-o saved-list settings` o resultados separados con `/t-o standings`.',
+  'Nobody on it yet. A TO puts tracked players on it on the bot\'s website.': 'Todavía no hay nadie. Un TO agrega jugadores seguidos en el sitio web del bot.',
+  'No posts are narrowed to it yet. Choose which ones with `/t-o saved-list settings`.':
+    'Todavía no hay publicaciones limitadas a la lista. Elige cuáles con `/t-o saved-list settings`.',
+  'No posts are narrowed to it yet. A TO picks which ones on the bot\'s website.':
+    'Todavía no hay publicaciones limitadas a la lista. Un TO elige cuáles en el sitio web del bot.',
   '**Only covers the list:** {0}': '**Solo cubre la lista:** {0}',
   '-# Use `/t-o standings` for separate results.': '-# Usa `/t-o standings` para publicar resultados por separado.',
   '-# Nobody is on it, so those posts won\'t go out until someone is.': '-# No hay nadie en la lista, así que esas publicaciones no saldrán hasta que haya alguien.',

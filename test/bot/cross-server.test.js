@@ -57,14 +57,23 @@ test('/scout\'s caller check takes a link from another server, but still asks st
   assert.equal(await guildLocal.run('second', () => verifiedCaller('me-discord')), null);
 });
 
-test('the account finder looks at every server\'s tracked tournaments, once each', async () => {
-  const tournament = { id: 5, name: 'Local', slug: 'tournament/local', tracked: { by: 'manual', at: 0, posts: {} } };
-  forGuild('first').tournaments[5] = tournament;
-  forGuild('second').tournaments[5] = { ...tournament };
-  const registered = [{ gamerTag: 'Me', user: { id: 7, slug: 'user/me', authorizations: [{ externalId: 'me-discord' }] } }];
+test('the account finder looks through this server\'s tracked tournaments, but not a huge one\'s or another server\'s', async () => {
+  const tournament = (id, more) => ({ id, name: 'Local', slug: `tournament/${id}`, tracked: { by: 'manual', at: 0, posts: {} }, ...more });
+  forGuild('first').tournaments[5] = tournament(5);
+  Object.assign(forGuild('second').tournaments, {
+    6: tournament(6), 7: tournament(7, { events: [{ numEntrants: 257 }] }), 8: tournament(8, { resultsPosted: true }),
+  });
+  const registered = [
+    { gamerTag: 'Me', user: { id: 7, slug: 'user/me', authorizations: [{ externalId: 'me-discord' }] } },
+    { gamerTag: 'Stranger', user: { id: 8, slug: 'user/stranger', authorizations: [{ externalId: 'stranger-discord' }] } },
+  ];
   const asked = startgg7('me-discord', registered);
-  // a third server tracks nothing, and still finds them
-  const found = await guildLocal.run('third', () => findAccount('me-discord'));
-  assert.equal(found?.userId, '7');
-  assert.equal(asked.filter((query) => query.includes('participants(')).length, 1);
+  const listsRead = () => asked.filter((query) => query.includes('participants(')).length;
+  forGuild('third');
+  assert.equal(await guildLocal.run('third', () => findAccount('me-discord')), null);
+  assert.equal(listsRead(), 0);
+  const found = await guildLocal.run('second', () => findAccount('me-discord'));
+  assert.deepEqual([found?.userId, listsRead()], ['7', 1]);
+  // only whoever asked gets saved, not everyone registered
+  assert.deepEqual(forGuild('second').accounts, { 'me-discord': 7 });
 });

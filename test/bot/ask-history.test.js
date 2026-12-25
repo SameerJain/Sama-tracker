@@ -1,4 +1,5 @@
-import { openPage, request } from '../helpers/master-page.js';
+import { openPage } from '../helpers/master-page.js';
+import { fakeServer, ownerSees, signIn } from '../helpers/website.js';
 import { mockApi } from '../helpers/startgg.js';
 import { fakeInteraction, replies } from '../helpers/interaction.js';
 import assert from 'node:assert/strict';
@@ -6,7 +7,8 @@ import test from 'node:test';
 import { ASK_HISTORY_KEPT, logAskHistory } from '../../src/ai/ask-history.js';
 import { handleMention } from '../../src/ai/mentions.js';
 import { handleCommand } from '../../src/commands/index.js';
-import { state } from '../../src/store.js';
+import { dateTime } from '../../src/master/page/parts.js';
+import { forGuild, state } from '../../src/store.js';
 
 process.env.CHANNEL_ID = 'posts';
 mockApi(() => ({}));
@@ -37,7 +39,14 @@ test('it saves who asked, when and the answer, capped at 50', () => {
   assert.ok(Number.isInteger(at) && at > 0);
 });
 
-test('the feed includes /ask-me replies sent in Discord, but leaves /samai and dashboard previews out', async () => {
+test('someone who deleted their data while the helper was answering isn\'t in it', (t) => {
+  t.after(() => { state.optedOut = []; });
+  state.optedOut = ['user-1'];
+  logAskHistory({ kind: 'ask-me', question: 'q', answer: 'a', by: 'user-1', name: 'Asker' });
+  assert.deepEqual([state.askHistory.at(-1).by, state.askHistory.at(-1).name], [null, 'Someone who deleted their data']);
+});
+
+test('the feed includes /ask-me replies sent in Discord, but leaves /samai and the bot\'s own staff on the website out', async () => {
   await handleCommand(ask('how do I use the bot'));
   const [{ kind, by, name, question }] = state.askHistory;
   assert.deepEqual([kind, by, name, question], ['ask-me', 'user-1', 'Asker', 'how do I use the bot']);
@@ -62,11 +71,17 @@ test('a failed Discord reply, a disabled helper and an empty ping leave no quest
 test('a mention only reaches the feed of the server that received the reply', async (t) => {
   process.env.MULTI_GUILD = 'true';
   t.after(() => { delete process.env.MULTI_GUILD; });
+  forGuild('home').perks = { ai: true, unlimited: false };
   const message = mention('<@1> how do I use the bot');
   assert.equal(await handleMention(message, client), true);
   const [{ kind, by, name, question, answer }] = state.guilds.home.askHistory;
   assert.deepEqual([kind, by, name, question, answer], ['mention', 'user-2', 'pinger', 'how do I use the bot', message.sent[0]]);
   assert.deepEqual(state.askHistory, []);
+});
+
+test('the website gets the questions to the helper, and never another service\'s', async () => {
+  state.askHistory = ['ask-me', 'mention', 'samai'].map((kind) => ({ at: 1, kind, question: kind }));
+  assert.deepEqual((await ownerSees()).askHistory.map(({ kind }) => kind), ['ask-me', 'mention']);
 });
 
 test('the page lists the questions with who asked and the answer, and never another service\'s', async () => {
@@ -77,15 +92,13 @@ test('the page lists the questions with who asked and the answer, and never anot
     { by: '', kind: 'mention', question: 'anyone?', answer: 'yes' },
     { kind: 'samai', question: 'other service' },
   ];
-  assert.equal(JSON.parse((await request('/api/master/snapshot')).body).askHistory.length, 3);
-  const { all, view } = await openPage();
-  assert.match(view(), /<h2>Questions \(3\)<\/h2>/);
-  const questions = all('section').find((section) => /^Questions/.test(section.querySelector('h2').textContent));
-  const rows = questions.querySelectorAll('tr').slice(1).map((row) => row.children.slice(0, 3).map((cell) => cell.textContent));
+  signIn(fakeServer());
+  const { all, view } = await openPage('/servers/home/questions');
+  const rows = all('tr').slice(1).map((row) => row.children.slice(0, 3).map((cell) => cell.textContent));
   assert.deepEqual(rows, [
     ['', 'Someone', '@mention'],
     ['', 'user-2', '@mention'],
-    [new Date(at * 1000).toLocaleString(), 'Asker', '/ask-me'],
+    [dateTime(at), 'Asker', '/ask-me'],
   ]);
   assert.match(view(), /how do I beat <b>Snake<\/b>\?<\/td><td data-label="Answer">shield &lt;more&gt;/);
 });

@@ -76,8 +76,9 @@ function byRank(a, b) {
   return RANKS.indexOf(b.rank) - RANKS.indexOf(a.rank) || (b.rating ?? 0) - (a.rating ?? 0) || b.updates - a.updates;
 }
 
+// only who has played a ranked set this season, a pending rank included
 export function leaderboardOrder(entries) {
-  return Object.values(entries).sort(byRank);
+  return Object.values(entries).filter((entry) => entry.updates > 0).sort(byRank);
 }
 
 // 1. Foo · **Gold 2** · 1600.0 · 12-8 · Fox
@@ -88,10 +89,11 @@ function rankedRow(entry, i, players) {
 
 // the leader's rank badge goes on top, the slippi logo when there's nobody. each line has their most played
 // character, since there's one picture a card
-export function slippiLeaderboard(entries, players, inactive = false) {
+export function slippiLeaderboard(entries, players) {
   const all = leaderboardOrder(entries);
+  const inactive = Object.keys(entries).length - all.length;
   const embed = baseEmbed(colors.slippi, SLIPPI_FOOTER).setTitle(t`Slippi leaderboard · ${all.length}`);
-  if (inactive || !all.length) {
+  if (!all.length) {
     return [embed.setThumbnail(`attachment://${LOGO.name}`).setDescription(inactive
       ? t('Nobody on the watchlist has played a ranked set this season.')
       : t('Nobody on the watchlist yet. `/slippi add` a connect code, or wait for the daily search to find tracked players\' codes on start.gg.'))];
@@ -99,7 +101,7 @@ export function slippiLeaderboard(entries, players, inactive = false) {
   embed.setThumbnail(`attachment://${rankImage(all[0].rank).name}`);
   const lines = all.slice(0, LEADERBOARD_SHOWN).map((entry, i) => rankedRow(entry, i, players));
   if (all.length > LEADERBOARD_SHOWN) lines.push(t`-# ${count(all.length - LEADERBOARD_SHOWN, 'more player')} not shown`);
-  if (all.some((entry) => !entry.updates)) lines.push(t`-# Add \`hide_inactive:True\` to hide players with no ranked sets this season.`);
+  if (inactive) lines.push(t`-# Not shown: ${count(inactive, 'player')} with no ranked sets this season`);
   const checked = Math.min(...all.map((entry) => entry.checkedAt ?? 0));
   lines.push(checked
     ? t`-# This season's ranked ratings and records, as of ${`<t:${checked}:R>`}. Rank changes get posted here`

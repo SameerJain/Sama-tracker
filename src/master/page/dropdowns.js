@@ -1,9 +1,9 @@
 import { act } from './api.js';
 import { load } from './load.js';
-import { drawOverview } from './overview.js';
 import { channelTag, once, say } from './page.js';
 import { run } from './replies.js';
 import { note } from './switches.js';
+import { draw } from './views.js';
 
 // the dropdowns that run a command: which one with what, and whether the change is in the snapshot after it
 const COMMANDS = {
@@ -52,11 +52,11 @@ export async function pick(page, select) {
     );
   }
   if (page.open) return;
-  drawOverview(page);
+  draw(page);
   note(page.$('view').querySelector(`[data-picker="${picker}"]`), page.$('msg').textContent);
 }
 
-// what only this page can change, by the action it sends: the name its value goes by, and what to say once it's saved
+// what only the website can change, by the action it sends: the name its value goes by, and what to say once it's saved
 const PAGE_SETTINGS = {
   'help-replies': ['visibility', 'Saved who sees /help.'],
   'web-only': ['on', "Saved. Discord's picker is updated."],
@@ -64,22 +64,26 @@ const PAGE_SETTINGS = {
   'mention-channel': ['channel', 'Saved where the Smash helper answers mentions.'],
   'sports-channel': ['channel', 'Saved the channel for Bills and Sabres fan commands.'],
   'fun-model': ['model', 'Saved the fun post model.'],
+  'perks ai': ['ai', 'Saved whether AI answers there.'],
+  'perks unlimited': ['unlimited', 'Saved whether the limits count there.'],
 };
 
 export function saveSetting(page, input) {
-  const action = input.dataset.setting;
-  const [option, saved] = PAGE_SETTINGS[action];
+  const { setting, server } = input.dataset;
+  const [option, saved] = PAGE_SETTINGS[setting];
+  const [action] = setting.split(' ');
   const value = input.getAttribute('role') === 'switch' ? input.checked : input.value;
-  const server = page.snap.current;
+  const { current } = page.snap;
+  page.pressed = input;
   return once(input, async () => {
     try {
-      const { registered } = await act(page, action, { [option]: value });
-      if (page.snap.current !== server) return;
+      const { registered } = await act(page, action, { [option]: value }, server);
+      if (page.snap.current !== current) return;
       say(page, registered === false ? "Saved, but Discord didn't take the new command list yet." : saved);
     } catch (err) {
-      if (page.snap.current !== server) return;
+      if (page.snap.current !== current) return;
       say(page, err.message, true);
     }
-    await load(page, false);
+    await load(page);
   });
 }

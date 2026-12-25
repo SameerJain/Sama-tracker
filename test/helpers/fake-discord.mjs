@@ -56,7 +56,11 @@ function fakeChannel(spec = {}) {
       missing: (needed) => Object.keys(PermissionFlagsBits).filter((name) => denied.includes(name) && needed.includes(PermissionFlagsBits[name])),
       has: (flag) => !denied.some((name) => PermissionFlagsBits[name] === flag),
     }),
-    send: async (message) => { say('sent', message.content ?? 'card'); return { id: 'm', channelId: spec.id ?? 'posts' }; },
+    send: async (message) => {
+      if (spec.refuses) throw failure(spec.refuses);
+      say('sent', message.content ?? message.embeds?.[0].data.description ?? 'card');
+      return { id: 'm', channelId: spec.id ?? 'posts' };
+    },
   };
 }
 
@@ -66,6 +70,11 @@ function fakeGuild(spec = {}) {
     members: { fetch: async () => { throw new Error('nobody in this fake server'); } },
     roles: { cache: new Map() },
     commands: commandManager(spec.register),
+    leave: async () => {
+      if (spec.leave) throw failure(spec.leave);
+      say('left', spec.id);
+    },
+    systemChannel: spec.systemChannel ? fakeChannel(spec.systemChannel) : null,
   };
 }
 

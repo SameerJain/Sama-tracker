@@ -23,7 +23,7 @@ export default {
   'start.gg is down, lookups wait until it\'s back': 'start.gg está caído, las búsquedas esperan a que vuelva',
   // discord-events.js
   'Couldn\'t make a Discord event here.': 'No pude crear un evento de Discord aquí.',
-  'I need Manage Events permission to make Discord events.': 'Necesito el permiso Gestionar eventos para crear eventos de Discord.',
+  'I need Create Events permission to make Discord events.': 'Necesito el permiso Crear eventos para crear eventos de Discord.',
   '{0} on start.gg': '{0} en start.gg',
   'Streams: {0}': 'Streams: {0}',
   'Registration closes {0}': 'La inscripción cierra {0}',

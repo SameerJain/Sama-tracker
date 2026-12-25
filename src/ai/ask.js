@@ -5,7 +5,7 @@ import { availableCommands } from '../commands/definitions.js';
 import { HELPER_MODEL } from '../fun/generated.js';
 import { language, t } from '../i18n/index.js';
 import { inAskQueue } from './ask-queue.js';
-import { claudeClient } from './claude.js';
+import { OverBudget, claudeClient } from './claude.js';
 import { fitResult } from './fit-result.js';
 import { CHECK_ANSWER, SYSTEM, TRY_AGAIN } from './helper-prompt.js';
 import { TOOLS, lookUp as realLookUp } from './lookups.js';
@@ -14,6 +14,7 @@ const defaultClient = claudeClient(90_000);
 const resources = JSON.parse(readFileSync(new URL('../buffalo/smash-resources.json', import.meta.url), 'utf8'));
 const FAILED = 'I couldn\'t finish that answer. Please try again, or use `/help` for bot commands.';
 const NO_CREDITS = 'Error code 67.';
+const OVER_BUDGET = 'The bot has used up its AI budget for today. Try again tomorrow.';
 const NO_ANSWER = { error: 'Source did not answer. Do not guess the missing result.' };
 const MAX_TURNS = 6;
 const LOOKUPS_PER_TURN = 4;
@@ -57,7 +58,7 @@ export async function askSmash(text, {
     });
     try {
       const answer = await Promise.race([answerOrFallback(question, { client, lookUp, history, signal }), outOfTime]);
-      const answered = !signal.aborted && !answer.startsWith(t(FAILED)) && answer !== t(NO_CREDITS);
+      const answered = !signal.aborted && !answer.startsWith(t(FAILED)) && ![t(NO_CREDITS), t(OVER_BUDGET)].includes(answer);
       if (contextKey && answered) remember(contextKey, [...history, { question, answer }]);
       return answer;
     } finally {
@@ -70,6 +71,7 @@ async function answerOrFallback(question, options) {
   try {
     return await answerQuestion(question, options) ?? localAnswer(question);
   } catch (err) {
+    if (err instanceof OverBudget) return t(OVER_BUDGET);
     console.error('ask-me failed:', err.status ?? err.name);
     // out of credits comes as a 400 saying so, though anthropic documents 402 for billing. nothing works until someone tops up
     const outOfCredits = err.status === 402 || /credit balance is too low/i.test(err.message);

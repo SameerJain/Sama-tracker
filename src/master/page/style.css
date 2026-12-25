@@ -1,39 +1,32 @@
+/* light-dark() takes the first color in light mode and the second in dark. the page follows the device until theme.js puts
+   data-theme on it */
 :root {
   color-scheme: light dark;
-  --bg: #f5f6f8;
-  --panel: #fff;
-  --side: #eceff4;
-  --line: #dadfe6;
-  --text: #16181d;
-  --mute: #5a6170;
-  --accent: #00338d;
-  --accent-ink: #fff;
-  --accent-soft: #e5ebf6;
-  --on: #0b6634;
-  --off: #e8eaee;
-  --bad: #b3261e;
-  --warn: #7a4f00;
+  --bg: light-dark(#f5f6f8, #0f1115);
+  --panel: light-dark(#fff, #161920);
+  --side: light-dark(#eceff4, #12151b);
+  --line: light-dark(#dadfe6, #2a2f39);
+  --edge: light-dark(#7b8494, #6b7484);
+  --text: light-dark(#16181d, #e8eaef);
+  --mute: light-dark(#5a6170, #a0a8b6);
+  --accent: light-dark(#00338d, #86a8f0);
+  --accent-ink: light-dark(#fff, #0b1020);
+  --accent-soft: light-dark(#e5ebf6, #1b2643);
+  --on: light-dark(#0b6634, #74d9a0);
+  --off: light-dark(#e8eaee, #252a34);
+  --bad: light-dark(#b3261e, #ff8a80);
+  --warn: light-dark(#7a4f00, #f2c661);
   --border: 1px solid var(--line);
   --code: 13px ui-monospace, SFMono-Regular, Consolas, monospace;
   --head: 57px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f1115;
-    --panel: #161920;
-    --side: #12151b;
-    --line: #2a2f39;
-    --text: #e8eaef;
-    --mute: #a0a8b6;
-    --accent: #86a8f0;
-    --accent-ink: #0b1020;
-    --accent-soft: #1b2643;
-    --on: #74d9a0;
-    --off: #252a34;
-    --bad: #ff8a80;
-    --warn: #f2c661;
-  }
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
 }
 
 /* text */
@@ -52,6 +45,9 @@
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   margin: 0;
   background: var(--bg);
   color: var(--text);
@@ -62,6 +58,19 @@ body {
     Roboto,
     sans-serif;
   accent-color: var(--accent);
+}
+
+h1 {
+  margin: 0 0 14px;
+  font-size: 26px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+/* the keyboard starts here on every page, which needs no ring */
+h1:focus,
+#out:focus {
+  outline: none;
 }
 
 h2 {
@@ -117,54 +126,74 @@ small.tiny {
 }
 
 .warn,
-.posts,
 .posted,
 #savecount {
   color: var(--warn);
   font-weight: 600;
 }
 
-/* header and sign-in */
+/* header and footer */
 
 header {
   position: sticky;
   top: 0;
   z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  min-height: var(--head);
+  padding: 8px 20px;
   background: var(--panel);
   border-bottom: var(--border);
 }
 
-.bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 16px;
-  align-items: center;
-  min-height: var(--head);
-  padding: 10px 20px;
-}
-
 .brand {
+  display: flex;
+  gap: 8px;
+  align-items: center;
   margin-right: auto;
+  color: var(--text);
   font-size: 16px;
   font-weight: 700;
+  text-decoration: none;
 }
 
-.brand span {
-  color: var(--mute);
-  font-weight: 400;
-}
-
-.server {
+#account {
   display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+#account a {
+  display: inline-flex;
   gap: 8px;
   align-items: center;
-  color: var(--mute);
+  color: var(--text);
+  text-decoration: none;
 }
 
-.signin {
+#account a:hover,
+#account a[aria-current] {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+#theme {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+footer {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px 20px;
+  margin-top: auto;
+  padding: 16px 20px calc(16px + env(safe-area-inset-bottom));
+  color: var(--mute);
+  border-top: var(--border);
+  font-size: 14px;
 }
 
 .skip {
@@ -184,8 +213,8 @@ header {
   left: 8px;
 }
 
-#msg {
-  min-height: 38px;
+#msg,
+.notice {
   margin: 0;
   padding: 8px 20px;
   background: var(--panel);
@@ -196,72 +225,154 @@ header {
   display: none;
 }
 
-.intro {
-  max-width: 680px;
-  margin: 48px auto;
-  padding: 0 20px;
+.notice,
+.problem {
+  color: var(--warn);
+  font-weight: 600;
 }
 
-.intro img {
+/* a server or a person beside their name */
+
+.face {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 2px;
+  font-weight: 700;
+}
+
+.named {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.servers {
+  max-width: 640px;
+  margin: 0;
+  padding: 0;
+  border-top: var(--border);
+  list-style: none;
+}
+
+.servers a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 8px;
+  color: var(--text);
+  border-bottom: var(--border);
+  text-decoration: none;
+}
+
+.servers a:hover {
+  background: var(--accent-soft);
+}
+
+.servers small {
   display: block;
-  margin: 0 0 20px;
-  border-radius: 50%;
+  color: var(--mute);
 }
 
-.intro h1 {
-  margin: 0 0 14px;
-  font-size: 26px;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+/* the pages anyone can read */
+
+.home,
+.narrow,
+.article {
+  width: 100%;
+  margin: 0 auto;
 }
 
-.intro p {
-  margin: 0 0 12px;
+.narrow {
+  padding-top: 48px;
 }
 
-/* the command list beside the open page */
+.narrow > *,
+.article > * {
+  max-width: 68ch;
+}
+
+.article h2 {
+  margin-top: 28px;
+}
+
+.pitch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+  gap: 32px 48px;
+  align-items: start;
+  padding: 24px 0 12px;
+}
+
+.pitch h1 {
+  font-size: 34px;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.pitch figure {
+  margin: 0;
+}
+
+.pitch figcaption {
+  font-size: 13px;
+}
+
+/* the page list beside the open page */
 
 #layout {
   display: grid;
-  grid-template-columns: 250px minmax(0, 1fr);
+  grid-template-columns: 230px minmax(0, 1fr);
   align-items: start;
 }
 
-#nav {
+#layout.alone {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.alone .side {
+  display: none;
+}
+
+.side {
   position: sticky;
   top: var(--head);
-  min-height: calc(100vh - var(--head));
-  max-height: calc(100vh - var(--head));
-  padding: 14px 10px 40px;
+  height: calc(100vh - var(--head));
   overflow: auto;
   background: var(--side);
   border-right: var(--border);
 }
 
-#nav h3 {
-  margin: 16px 10px 4px;
-  color: var(--mute);
-  font-size: 12px;
-  font-weight: 600;
+#nav {
+  padding: 14px 10px 40px;
 }
 
-#nav .item {
+#nav .server {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 0 0 12px;
+  padding: 0 10px;
+  overflow-wrap: anywhere;
+}
+
+#nav a {
   display: block;
-  width: 100%;
-  padding: 5px 10px;
-  background: none;
+  padding: 6px 10px;
   color: var(--text);
-  border: 0;
   border-radius: 2px;
-  font-size: 14px;
-  text-align: left;
+  text-decoration: none;
 }
 
-#nav .item:hover {
+#nav a:hover {
   background: var(--line);
 }
 
-#nav .item[aria-current] {
+#nav a[aria-current] {
   background: var(--accent-soft);
   color: var(--accent);
   font-weight: 600;
@@ -273,7 +384,7 @@ header {
 
 #view {
   min-width: 0;
-  max-width: 1000px;
+  max-width: 1040px;
   padding: 24px 32px 64px;
 }
 
@@ -281,6 +392,13 @@ section {
   margin-top: 30px;
   padding-top: 22px;
   border-top: var(--border);
+}
+
+/* the page's name is enough of a break */
+h1 + section {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 
 #out {
@@ -293,11 +411,22 @@ dl {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
   gap: 8px 20px;
+  align-items: baseline;
   margin: 12px 0;
 }
 
 dt {
   color: var(--mute);
+}
+
+/* a list of things with what each one is for, where the name matters more */
+dl.wide {
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+}
+
+dl.wide dt {
+  color: var(--text);
+  font-weight: 600;
 }
 
 dd {
@@ -331,6 +460,15 @@ td {
   vertical-align: middle;
 }
 
+/* the next section's line ends the list */
+.servers li:last-child a,
+.list:last-child tbody tr:last-child,
+.list:last-child tbody tr:last-child td,
+.list:has(+ #out:empty) tbody tr:last-child,
+.list:has(+ #out:empty) tbody tr:last-child td {
+  border-bottom: 0;
+}
+
 th {
   color: var(--mute);
   font-size: 13px;
@@ -345,8 +483,13 @@ button,
 textarea,
 a.button {
   color: inherit;
-  border: var(--border);
+  border: 1px solid var(--edge);
   border-radius: 2px;
+}
+
+.list > input {
+  width: 260px;
+  margin: 4px 0;
 }
 
 input,
@@ -377,13 +520,20 @@ a.button {
 }
 
 a.button {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   padding: 7px 10px;
+  font-size: 14px;
   text-decoration: none;
 }
 
-button:hover {
+button:hover,
+a.button:hover {
   border-color: var(--accent);
+}
+
+button.danger {
+  color: var(--bad);
 }
 
 button:disabled {
@@ -394,12 +544,15 @@ button:disabled {
 input:focus-visible,
 select:focus-visible,
 button:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
 a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
 }
 
-.primary {
+.primary,
+a.button.primary {
   background: var(--accent);
   color: var(--accent-ink);
   border-color: var(--accent);
@@ -485,8 +638,8 @@ a:focus-visible {
   height: 26px;
   margin: 9px 2px;
   background: var(--off);
-  border: var(--border);
-  border-radius: 13px;
+  border: 1px solid var(--edge);
+  border-radius: 2px;
   transition: background 0.15s;
 }
 
@@ -497,8 +650,8 @@ a:focus-visible {
   width: 20px;
   height: 20px;
   background: var(--panel);
-  border: var(--border);
-  border-radius: 50%;
+  border: 1px solid var(--edge);
+  border-radius: 2px;
   content: '';
   transition: left 0.15s;
 }
@@ -611,8 +764,11 @@ a:focus-visible {
     min-height: 44px;
   }
 
-  #nav .item {
-    padding: 10px;
+  #nav a,
+  #account a,
+  footer a {
+    padding-top: 11px;
+    padding-bottom: 11px;
   }
 
   summary {
@@ -620,70 +776,120 @@ a:focus-visible {
   }
 }
 
-/* the command list folds away behind the Commands button */
+/* the page list folds away behind the Menu button */
 @media (max-width: 800px) {
-  .bar {
-    padding: 10px 16px;
-  }
-
   .menu {
     display: inline-block;
+    margin: 12px 0;
   }
 
   #layout {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  #nav {
+  .side {
     position: static;
-    display: none;
-    min-height: 0;
-    max-height: none;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 14px;
+    align-items: center;
+    height: auto;
+    padding: 0 16px;
+    background: none;
     border-right: 0;
+  }
+
+  .menu-open .side {
+    padding-bottom: 12px;
     border-bottom: var(--border);
   }
 
-  #layout.menu-open #nav {
+  /* the server's name stays beside the Menu button, so nobody changes the wrong one */
+  #nav {
+    display: contents;
+  }
+
+  #nav .server {
+    flex: 1;
+    margin: 0;
+    padding: 0;
+  }
+
+  #nav a {
+    display: none;
+    flex-basis: 100%;
+  }
+
+  .menu-open #nav a {
     display: block;
   }
 
   #view {
-    padding: 20px 16px 40px;
+    padding: 16px 16px 40px;
+  }
+
+  .pitch {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
-/* table rows stack, each cell under its column's name */
+/* a row's buttons line up on the right */
+@media (min-width: 641px) {
+  td:not([data-label]) {
+    padding-right: 0;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  td:not([data-label]) .row {
+    justify-content: flex-end;
+    margin: 0;
+  }
+}
+
+/* the header keeps to one line, and table rows stack, each cell under its column's name */
 @media (max-width: 640px) {
-  .bar {
-    gap: 8px;
+  header {
+    gap: 8px 12px;
     padding: 8px 14px;
   }
 
-  .brand span {
+  #account {
+    gap: 12px;
+  }
+
+  .logout {
     display: none;
   }
 
-  .server {
-    order: 1;
-    width: 100%;
+  /* still there for a screen reader */
+  #account a span:not(.face),
+  #theme-name,
+  header:has([href='/admin']) .brand span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
-  #guild {
-    flex: 1;
-    min-width: 0;
+  .pitch h1 {
+    font-size: 28px;
   }
 
-  #view {
-    padding: 16px 14px 32px;
-  }
-
-  dl {
+  dl,
+  dl.wide {
     grid-template-columns: minmax(0, 1fr);
     gap: 2px 0;
   }
 
   dt {
     margin-top: 10px;
+  }
+
+  .list > input {
+    width: 100%;
   }
 
   .scroll {
@@ -703,7 +909,7 @@ a:focus-visible {
     border-bottom: var(--border);
   }
 
-  tr.head,
+  thead,
   td:empty {
     display: none;
   }

@@ -1,3 +1,5 @@
+import { listOf } from '../i18n/index.js';
+import { switchedOn } from '../message-settings.js';
 import { startggUrl } from '../startgg/index.js';
 import { CHARACTERS_SHOWN, FOOTER, baseEmbed, characterRank, colors, count, playerCard, playerLink, t, thumbnail } from './shared.js';
 
@@ -49,7 +51,10 @@ export function profile(account, member) {
     .setDescription(`[${url.replace('https://www.', '')}](${url})\n${t('-# Discord connected on start.gg')}`);
 }
 
-export function added(player) {
-  const text = t`Now tracking ${playerLink(player)}. Their placements, set results and stream alerts post here.`;
+// off is what to do when none of their posts are on
+export function added(player, off) {
+  const kinds = { placements: t('placements'), sets: t('set results'), streams: t('stream alerts') };
+  const on = listOf(Object.keys(kinds).filter(switchedOn).map((type) => kinds[type]));
+  const text = off ? `${t`Now tracking ${playerLink(player)}.`} ${off}` : t`Now tracking ${playerLink(player)}. Their ${on} post here.`;
   return thumbnail(baseEmbed(colors.brand).setDescription(text), player.image);
 }

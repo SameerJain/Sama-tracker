@@ -3,6 +3,7 @@ import { inGuildContext, isMultiGuild, postsChannelId, state } from '../store.js
 import { commandsOn, commandsPaused } from '../message-settings.js';
 import { askSmash } from './ask.js';
 import { logAskHistory } from './ask-history.js';
+import { countQuestion } from './daily-limit.js';
 import { split } from '../embeds/shared.js';
 import { t } from '../i18n/index.js';
 import { asCommand } from '../startgg/index.js';
@@ -32,6 +33,11 @@ export async function handleMention(message, client) {
     const q = String(message.content ?? '').replace(/<@!?\d+>/g, '').trim();
     if (!q) {
       await message.reply(payload(t('Ask me with your question after the ping, like "@Sama-tracker how often did Tea attend"')));
+      return true;
+    }
+    const noMore = countQuestion({ user: message.author, client });
+    if (noMore) {
+      await message.reply(payload(noMore));
       return true;
     }
     const typing = () => canAnswer(message) && message.channel.sendTyping().catch(() => {});

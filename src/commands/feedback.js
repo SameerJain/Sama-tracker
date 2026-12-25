@@ -7,7 +7,7 @@ import { replyEphemeral } from './replies.js';
 const PER_DAY = 5;
 const KEPT = 200;
 
-// goes to /master, where the owner marks it investigating or resolved. it answers privately, so it works in any channel
+// goes to the website, where the owner marks it investigating or resolved. it answers privately, so it works in any channel
 function feedback(interaction) {
   const { user } = interaction;
   const message = interaction.options.getString('message').trim();

@@ -280,41 +280,6 @@ test('a stream alert links the queue the set is in, not a stream it was moved of
   assert.ok(!card.includes('winters_hq'));
 });
 
-test('a set put on stream by mistake and taken back before the confirm look is not posted', async () => {
-  const now = Math.floor(Date.now() / 1000);
-  const sent = [];
-  const channel = { send: async payload => sent.push(payload) };
-  state.messages = {};
-  state.players = { 1: { ...crewPlayer, lastCheck: now } };
-  state.streamed = [];
-  state.tournaments = {};
-  const on = streamName => ({ ...node('flub', null), state: 2, updatedAt: now, stream: { streamName, streamSource: 'TWITCH' } });
-  // each check asks twice: what's on stream, then again after the wait
-  let answers = [[on('local')], []];
-  mockApi(() => ({ p10: { sets: { nodes: answers.shift() ?? [] } } }));
-  await tracker.postStreamAlerts(channel, 0);
-  assert.equal(sent.length, 0);
-  assert.ok(!state.streamed.includes('flub'));
-
-  // moved to another stream during the wait, so it waits for it to settle
-  answers = [[on('local')], [on('other')]];
-  await tracker.postStreamAlerts(channel, 0);
-  assert.equal(sent.length, 0);
-
-  // put back on stream later and left there
-  answers = [[on('other')], [on('other')]];
-  await tracker.postStreamAlerts(channel, 0);
-  assert.equal(sent.length, 1);
-  assert.ok(JSON.stringify(sent[0].embeds).includes('twitch.tv/other'));
-  assert.ok(state.streamed.includes('flub'));
-
-  // nothing new, so no second look
-  let asked = 0;
-  mockApi(() => (asked++, { p10: { sets: { nodes: [on('other')] } } }));
-  await tracker.postStreamAlerts(channel, 0);
-  assert.equal(asked, 1);
-});
-
 test('stream alerts ping only whoever is playing with /notification-settings streams on', async () => {
   const now = Math.floor(Date.now() / 1000);
   const sent = [];

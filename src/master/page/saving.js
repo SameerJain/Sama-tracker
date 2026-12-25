@@ -1,8 +1,8 @@
-import { act, getSnapshot } from './api.js';
-import { drawOverview } from './overview.js';
+import { act, getServer } from './api.js';
 import { say } from './page.js';
 import { plural } from './parts.js';
 import { commandFor, drawSaveBar, isSaved, note, noteScope, readSwitch, stage } from './switches.js';
+import { draw } from './views.js';
 
 const RETRY_MS = 500;
 
@@ -19,15 +19,15 @@ export function flip(page, input) {
   else saveSwitches(page);
 }
 
-// a 502, 503 or 504 from the edge or a dropped connection can mean the save never arrived. setting the same switch again
-// is harmless, so it gets one more try before it lands on the Retry button
+// a request that got lost can mean the save never arrived. setting the same switch again is harmless, so it gets one more
+// try before it lands on the Retry button
 async function send(page, entry, guildId) {
   const [name, values] = commandFor(page, entry);
   const save = () => act(page, 'command', { name, values, discord: false }, guildId);
   try {
     return await save();
   } catch (err) {
-    if (!/error 50[234]\b/.test(err.message) && !(err instanceof TypeError)) throw err;
+    if (!err.lost) throw err;
     await new Promise((resolve) => page.win.setTimeout(resolve, RETRY_MS));
     return save();
   }
@@ -54,7 +54,7 @@ async function sendStaged(page, guildId) {
 
 async function refreshSnapshot(page, guildId) {
   if (page.snap.current !== guildId) return false;
-  const fresh = await getSnapshot(page, guildId).catch(() => null);
+  const fresh = await getServer(page, guildId).catch(() => null);
   if (!fresh || page.snap.current !== guildId) return false;
   page.snap = fresh;
   return true;
@@ -70,7 +70,7 @@ function answerFor(page, { entry, messages: [reply, more] }) {
   // the background checks skip a server whose bot channel was never picked or got deleted
   const { channels, channelId } = page.snap;
   if (entry.kind === 'settings' && entry.on && !channels.some(({ id }) => id === channelId)) {
-    return 'Saved, but nothing posts until you pick a main bot channel under Channels.';
+    return 'Saved, but nothing posts until you pick a main bot channel under Posts and channels.';
   }
 }
 
@@ -86,7 +86,7 @@ export async function saveSwitches(page) {
   const answers = refreshed ? sent.map((each) => ({ ...each.entry, text: answerFor(page, each) })).filter(({ text }) => text) : [];
   page.saving = false;
   if (!page.open && page.snap.current === guildId) {
-    drawOverview(page);
+    draw(page);
     for (const { selector, text } of answers) note(page.$('view').querySelector(selector), text);
   }
   const problem = failed ? `Couldn't save everything. ${failed.message}` : '';

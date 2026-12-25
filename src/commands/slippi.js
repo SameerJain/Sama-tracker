@@ -4,11 +4,11 @@ import * as slippi from '../slippi/index.js';
 import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
 import { slippiEntry } from '../tracker/index.js';
+import { asKept } from '../accounts.js';
 import { t } from '../i18n/index.js';
 import { confirmable, undoRow } from './confirm.js';
 import { didYouMean, linkedPlayer } from './people.js';
 import { NO_PINGS, answer, replyEphemeral, replyEphemeralAfterDefer, sendEmbeds } from './replies.js';
-import { flag } from './shared.js';
 import { isTO, notTO } from './to.js';
 
 const NOT_A_CODE = 'That isn\'t a connect code. Use the one Slippi Launcher shows, like ABCD#123.';
@@ -149,7 +149,7 @@ function slippiRemove(interaction) {
   }
   const entry = watched(typed);
   if (!entry) {
-    const near = nearestWatched(typed) || t(' `/slippi leaderboard` shows who is.');
+    const near = nearestWatched(typed) || t(' Pick someone from the list.');
     return replyEphemeral(interaction, t`They aren't on the Slippi watchlist.${near}`);
   }
   if (!ownedBy(interaction.user.id, entry) && !isTO(interaction)) return notTO(interaction, t('take someone else off the watchlist. Leave out `player` to take yourself off'));
@@ -173,7 +173,7 @@ confirmable('slippi_remove', {
   authorize: (press, _uid, entry) => ownedBy(press.user.id, entry) || isTO(press),
   undo: (entry) => {
     if (state.slippi[entry.uid]) return t`${escapeMarkdown(entry.name)} is already back on the Slippi watchlist.`;
-    putOn(entry);
+    putOn(asKept(entry));
     return t`Put ${escapeMarkdown(entry.name)} (${entry.code}) back on the Slippi watchlist, with the same rank history as before.`;
   },
   tooLate: () => t('Too late to undo. `/slippi add` them again.'),
@@ -207,14 +207,11 @@ async function slippiRank(interaction) {
   return sendEmbeds(interaction, embeds.slippiRank(profile, { entry: listed, players: state.players, characterFile }), [], files);
 }
 
-// the leader's rank badge goes with it, or the slippi logo when the watchlist is empty
+// the leader's rank badge goes with it, or the slippi logo when there's nobody to show
 function slippiLeaderboard(interaction) {
-  const watchlist = Object.values(state.slippi);
-  const entries = flag(interaction, 'hide_inactive') ? watchlist.filter((entry) => entry.updates > 0) : watchlist;
-  const [leader] = embeds.leaderboardOrder(entries);
-  const allHidden = !leader && watchlist.length > 0;
+  const [leader] = embeds.leaderboardOrder(state.slippi);
   const badge = leader ? slippi.rankImage(leader.rank) : slippi.LOGO;
-  return sendEmbeds(interaction, embeds.slippiLeaderboard(entries, state.players, allHidden), [], [badge]);
+  return sendEmbeds(interaction, embeds.slippiLeaderboard(state.slippi, state.players), [], [badge]);
 }
 
 // watchlist picks for remove and rank, matching names, codes and start.gg tags. rank also takes a typed code

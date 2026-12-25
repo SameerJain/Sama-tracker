@@ -20,6 +20,8 @@ const { sendEmbeds } = await import('../../src/commands/replies.js');
 const startgg = await import('../../src/startgg/index.js');
 const slippi = await import('../../src/slippi/index.js');
 slippi.setRequestGap(0);
+// a server needs the bot's owner to allow the ones that cost a claude answer
+state.perks = { ai: true, unlimited: true };
 
 const now = Math.floor(Date.now() / 1000);
 const event = {
@@ -195,7 +197,7 @@ const runs = [
   ['buffalo-data', {}, /Monday Night SmashBall.*monday-night-smashball\.vercel\.app.*University at Buffalo Smash.*ub-smash\.vercel\.app/],
   ['t-o', { group: 'socials', subcommand: 'add', values: { name: '716 Esports', link: 'twitch.tv/716esports' } }, /Added https:\/\/twitch\.tv\/716esports under 716 Esports/],
   ['t-o', { group: 'socials', subcommand: 'remove', values: { link: 'https://twitch.tv/716esports' } }, /Removed/],
-  ['player-track', { subcommand: 'add', values: { profile: 'start.gg/user/opponent' } }, /Now tracking \[Opponent\].*Their placements, set results and stream alerts post here/],
+  ['player-track', { subcommand: 'add', values: { profile: 'start.gg/user/opponent' } }, /Now tracking \[Opponent\].*Those posts are off here, so nothing posts yet/],
   ['player-track', { subcommand: 'list' }, /Tracking 3.*Tracked tournaments · 0/],
   // press answers the Are you sure the command asked
   ['player-track', { subcommand: 'remove', values: { player: '3' }, press: 'Stop tracking' }, /Stop tracking Opponent\?.*"update",\{"content":"Stopped tracking Opponent\.".*"label":"Undo"/],

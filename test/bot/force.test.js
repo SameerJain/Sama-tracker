@@ -2,21 +2,17 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Collection } from 'discord.js';
 import { node, playedThisWeek } from '../helpers/fixtures.js';
-import '../helpers/startgg.js';
+import { BOT_CHANNEL, MEMBER, OWNER, asOwner } from '../helpers/website.js';
 
-process.env.MASTER_KEY = 'test-key';
 process.env.STARTGG_TOKEN = 'fake-token';
-process.env.GUILD_ID = 'guild-1';
 
 const { state } = await import('../../src/store.js');
 const startgg = await import('../../src/startgg/index.js');
-const master = await import('../../src/master/index.js');
+const { MESSAGE_TYPES } = await import('../../src/message-settings.js');
+const { setMasterClient } = await import('../../src/master/index.js');
 const { forcePost } = await import('../../src/master/force.js');
 const { weeklyPeriod } = await import('../../src/stats/reports.js');
 
-const OWNER = '300000000000000001';
-const MEMBER = '300000000000000002';
-const TEXT = '100000000000000001';
 const ROLE = '200000000000000001';
 const nowSec = Math.floor(Date.now() / 1000);
 
@@ -101,7 +97,7 @@ const sent = [];
 const createdEvents = [];
 const everything = { has: () => true, missing: () => [] };
 const guild = {
-  id: 'guild-1', name: 'Buffalo Smash',
+  id: 'home', name: 'Buffalo Smash',
   channels: { cache: new Map() },
   roles: { cache: new Collection([[ROLE, { id: ROLE, name: 'Reg Reminders' }]]) },
   members: { cache: new Map(), fetch: async (id) => ({ id }) },
@@ -111,22 +107,22 @@ const guild = {
   },
 };
 const channel = {
-  id: TEXT, name: 'bot', type: 0, guild, isTextBased: () => true, isThread: () => false, permissionsFor: () => everything,
+  id: BOT_CHANNEL, name: 'bot', type: 0, guild, isTextBased: () => true, isThread: () => false, permissionsFor: () => everything,
   send: async (payload) => {
     sent.push(payload);
-    const message = { id: `m${sent.length}`, channelId: TEXT, edit: async () => message, delete: async () => {} };
+    const message = { id: `m${sent.length}`, channelId: BOT_CHANNEL, edit: async () => message, delete: async () => {} };
     return message;
   },
 };
-guild.channels.cache.set(TEXT, channel);
+guild.channels.cache.set(BOT_CHANNEL, channel);
 const client = {
-  guilds: { cache: new Map([['guild-1', guild]]) },
+  guilds: { cache: new Map([['home', guild]]) },
   users: { fetch: async (id) => ({ id, username: `u${id}` }) },
   application: { owner: { id: OWNER } },
   user: { id: 'bot', displayAvatarURL: () => 'https://cdn.example/avatar.png' },
   channels: { cache: guild.channels.cache },
 };
-master.setMasterClient(client);
+setMasterClient(client);
 
 const entry = { userId: 1, event: 'Singles', eventSlug: 'tournament/local/event/singles', eventId: 42, entrants: 32, started: true, final: true, done: true, placement: 1, seed: 9 };
 const finished = {
@@ -168,7 +164,7 @@ function reset() {
   state.billsPosted = [];
   state.sabresPosted = [];
   state.deploy = null;
-  state.channelId = TEXT;
+  state.channelId = BOT_CHANNEL;
   state.buttons = [];
   state.threads = {};
   state.messages = {};
@@ -186,7 +182,7 @@ function reset() {
   createdEvents.length = 0;
 }
 
-const force = (type) => master.masterAction('guild-1', 'force', { type });
+const force = (type) => asOwner('home', 'force', { type });
 const titles = () => sent.map((payload) => payload.embeds?.[0]?.data?.title ?? '');
 
 test('force with nothing saved says so for every kind, and an unknown kind never reaches them', async () => {
@@ -198,11 +194,11 @@ test('force with nothing saved says so for every kind, and an unknown kind never
   }
   assert.equal(sent.length, 0);
   await assert.rejects(forcePost('nope', guild, channel), /unknown post nope/);
-  master.setMasterClient(null);
+  setMasterClient(null);
   try {
     assert.match((await force('sets')).error, /connect/);
   } finally {
-    master.setMasterClient(client);
+    setMasterClient(client);
   }
 });
 
@@ -254,7 +250,7 @@ test('force streams, calls and next repost their last card with its pings', asyn
 
 test('force has something to send for a post that has always been off', async () => {
   reset();
-  state.messages = Object.fromEntries(Object.keys(master.masterSnapshot().switches).map((type) => [type, false]));
+  state.messages = Object.fromEntries(Object.keys(MESSAGE_TYPES).map((type) => [type, false]));
   // nothing this week, so it looks further back
   const old = { ...node('202', nowSec - 30 * 86400), state: 3, stream: { streamName: 'Twitch', streamSource: 'TWITCH' } };
   const windows = [];
@@ -289,10 +285,10 @@ test('force has something to send for a post that has always been off', async ()
 
 test('pressing force again while it is still looking waits on the same post, and the page can ask how far it is', async () => {
   reset();
-  assert.deepEqual(await master.masterAction('guild-1', 'force-progress', { type: 'sets' }), { ok: true });
+  assert.deepEqual(await asOwner('home', 'force-progress', { type: 'sets' }), { ok: true });
   const both = [force('sets'), force('sets')];
   await new Promise((resolve) => setImmediate(resolve));
-  const { sent: asked, waiting } = await master.masterAction('guild-1', 'force-progress', { type: 'sets' });
+  const { sent: asked, waiting } = await asOwner('home', 'force-progress', { type: 'sets' });
   assert.equal(asked + waiting, 1);
   assert.deepEqual((await Promise.all(both)).map((each) => each.sent), [1, 1]);
   assert.equal(sent.length, 1);
@@ -374,7 +370,7 @@ test('force events makes the missing Discord events, logs the ones it cannot, an
     console.error = originalError;
   }
   assert.equal(createdEvents.length, 1);
-  assert.match(logged.join('\n'), /Manage Events permission/);
+  assert.match(logged.join('\n'), /Create Events permission/);
 
   reset();
   state.tournaments = { 7: upcomingTracked };

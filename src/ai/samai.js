@@ -1,6 +1,6 @@
-import { claudeClient } from './claude.js';
+import { OverBudget, claudeClient } from './claude.js';
 import { ApiError } from '../errors.js';
-import { language } from '../i18n/index.js';
+import { language, t } from '../i18n/index.js';
 import { MODEL } from '../fun/generated.js';
 
 // sam.ai is Samatron's own chat site. it only answers its own page, which it checks by the Origin header
@@ -45,6 +45,9 @@ export async function askSamAi(prompt, id, client = defaultClient, imageUrl = nu
     return response.content.filter((block) => block.type === 'text').map((block) => block.text).join('').trim() || answer;
   } catch (err) {
     // the english answer beats none
+    if (err instanceof OverBudget) {
+      return `${answer}\n\n${t('-# The bot has used up its AI budget for today, so this one stays in English. Try again tomorrow.')}`;
+    }
     console.error('sam.ai spanish rewrite failed:', err.message);
     return answer;
   }

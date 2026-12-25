@@ -132,7 +132,7 @@ const REGISTRATION_FIELDS = `
   venueAddress
   isOnline
   images { type url }
-  events { id name slug }
+  events { id name slug numEntrants }
   streams { streamName streamSource }
 `;
 

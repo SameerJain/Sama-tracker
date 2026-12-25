@@ -1,9 +1,11 @@
 import { attributes, markup } from './markup.js';
+import { commandPath } from './page.js';
 
-// the pieces the page's sections are put together from
+// the pieces the pages are put together from
 
 export const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
-export const dateTime = (at) => new Date(at * 1000).toLocaleString();
+export const dateTime = (at) => new Date(at * 1000).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+export const dateOnly = (at) => new Date(at * 1000).toLocaleDateString([], { dateStyle: 'medium' });
 export const mute = (text) => markup`<span class="mute">${text}</span>`;
 export const actions = (...buttons) => markup`<div class="row">${buttons}</div>`;
 export const folded = (title, body) => markup`<details><summary>${title}</summary>${body}</details>`;
@@ -21,23 +23,45 @@ export const link = (url, text) =>
   webAddress(url) ? markup`<a href="${url}" target="_blank" rel="noopener noreferrer">${text}</a>` : text;
 export const startggLink = (slug, text) => link(slug && `https://www.start.gg/${slug}`, text);
 
+// a server's or a person's picture, or their first letter without one
+export const face = (url, name) =>
+  url
+    ? markup`<img class="face" src="${url}" alt="" width="32" height="32" loading="lazy">`
+    : markup`<span class="face" aria-hidden="true">${[...name][0]}</span>`;
+export const avatarOf = ({ id, avatar }) => avatar && `https://cdn.discordapp.com/avatars/${id}/${avatar}.png?size=64`;
+
 // names beside their values. a row that's false is left out
 export const facts = (...rows) => markup`
   <dl>
     ${rows.filter(Boolean).map(([name, value]) => markup`<dt>${name}</dt><dd>${value}</dd>`)}
   </dl>`;
 
+// a longer table gets a box that narrows it down
+const LONG = 20;
+const FILTER = markup`<input type="search" data-filter aria-label="Filter this list" placeholder="Filter this list">`;
+
 // each cell carries its column's name, which a phone shows above it once the rows stack
 export function table(heads, rows, empty = '') {
   if (!rows.length) return markup`<p class="mute">${empty}</p>`;
   const cell = (value, column) => markup`<td${attributes({ 'data-label': heads[column] || false })}>${value}</td>`;
   return markup`
-    <div class="scroll">
-      <table>
-        <tr class="head">${heads.map((head) => markup`<th>${head}</th>`)}</tr>
-        ${rows.map((cells) => markup`<tr>${cells.map(cell)}</tr>`)}
-      </table>
+    <div class="list">
+      ${rows.length > LONG && FILTER}
+      <div class="scroll">
+        <table>
+          <thead><tr>${heads.map((head) => (head ? markup`<th scope="col">${head}</th>` : markup`<td></td>`))}</tr></thead>
+          <tbody>${rows.map((cells) => markup`<tr>${cells.map(cell)}</tr>`)}</tbody>
+        </table>
+      </div>
     </div>`;
+}
+
+// leaves only the rows with what's typed in them
+export function filterRows(box) {
+  const wanted = box.value.trim().toLowerCase();
+  for (const row of box.closest('.list').querySelector('tbody').querySelectorAll('tr')) {
+    row.hidden = !row.textContent.toLowerCase().includes(wanted);
+  }
 }
 
 export const options = (choices, picked) =>
@@ -61,15 +85,29 @@ export const toggle = (attrs, label, on) => markup`
     <small role="status"></small>
   </span>`;
 
-export const button = (label, attrs) => markup`<button${attributes(attrs)}>${label}</button>`;
-const withData = (values) => Object.fromEntries(Object.entries(values).map(([key, value]) => [`data-${key}`, value]));
+export const button = (label, attrs) => markup`<button type="button"${attributes(attrs)}>${label}</button>`;
+export const withData = (values) => Object.fromEntries(Object.entries(values).map(([key, value]) => [`data-${key}`, value]));
+// a list has the same button on every row, so a screen reader gets told whose it is
+const forWho = (label, about) => about && `${label}: ${about}`;
 
 // opens a command's page
-export const openButton = (name, label) => button(label, { 'data-open': name });
+export const commandLink = (page, name, label) => markup`<a class="button" href="${commandPath(page, name)}">${label}</a>`;
 // runs a command with these options
-export const runButton = (name, label, values = {}) =>
-  button(label, { 'data-run': name, ...withData(values), class: /^(Remove|Stop)/.test(label) && 'danger' });
-// does something only this page can, with the boxes in its section that have a data-field. one with a question asks it
-// first, and the answer to that is what sends it
-export const actionButton = (action, label, { ask, ...values } = {}) =>
-  button(label, { 'data-act': action, 'data-ask': ask, class: Boolean(ask) && 'danger', ...withData(values) });
+export const runButton = (name, label, values = {}, about = false) =>
+  button(label, {
+    'data-run': name,
+    ...withData(values),
+    'aria-label': forWho(label, about),
+    class: /^(Remove|Stop)/.test(label) && 'danger',
+  });
+// does something only the website can, with the boxes in its section that have a data-field. one with a question asks it
+// first, and the answer to that is what sends it. reason also asks why, for the bot's own log
+export const actionButton = (action, label, { ask, reason, about, ...values } = {}) =>
+  button(label, {
+    'data-act': action,
+    'data-ask': ask,
+    'data-reason': reason,
+    'aria-label': forWho(label, about),
+    class: Boolean(ask) && 'danger',
+    ...withData(values),
+  });

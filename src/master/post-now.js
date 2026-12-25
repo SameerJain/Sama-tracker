@@ -2,7 +2,7 @@ import { postsChannelId } from '../store.js';
 import * as startgg from '../startgg/index.js';
 import { MESSAGE_TYPES, activePause } from '../message-settings.js';
 import { areaChannel, checkDmReminders, checkRegReminders, checkTournaments } from '../tracker/index.js';
-import { forcePost } from './force.js';
+import { CantPost, forcePost } from './force.js';
 
 // the page's Post now button and its background checks
 
@@ -30,7 +30,7 @@ export async function postNow({ type }, guildId, guild) {
   // a discord event isn't a message, so it needs no channel
   if (type !== 'events') {
     const main = guild.channels.cache.get(postsChannelId());
-    if (!main?.send) return { error: 'This server hasn\'t picked a bot channel yet. Pick one under Channels first.' };
+    if (!main?.send) return { error: 'This server hasn\'t picked a bot channel yet. Pick one under Posts and channels first.' };
     channel = await areaChannel(areaOf(type), main);
   }
   const key = keyOf(type, guildId);
@@ -43,16 +43,22 @@ export async function postNow({ type }, guildId, guild) {
   try {
     return { ok: true, type, sent: await posting.get(key).job };
   } catch (err) {
-    return { error: err.message };
+    if (err instanceof CantPost) return { error: err.message };
+    throw err;
   } finally {
     posting.delete(key);
   }
 }
 
-const CHECKS = { tournaments: checkTournaments, reminders: checkRegReminders, dms: checkDmReminders };
+const CHECKS = {
+  tournaments: [checkTournaments, 'Checked the tournaments.'],
+  reminders: [checkRegReminders, 'Sent the registration reminders that were due, if any.'],
+  dms: [checkDmReminders, 'Sent the 1-hour DMs that were due, if any.'],
+};
 
 export async function checkNow({ name }) {
   if (!Object.hasOwn(CHECKS, name)) return { error: 'pick tournaments, reminders or dms' };
-  await CHECKS[name]();
-  return { ok: true };
+  const [check, said] = CHECKS[name];
+  await check();
+  return { ok: true, said };
 }

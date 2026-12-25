@@ -2,6 +2,7 @@ import { MessageFlags, escapeMarkdown } from 'discord.js';
 import { state, save } from '../store.js';
 import { linkSafe } from '../embeds/shared.js';
 import { t } from '../i18n/index.js';
+import { TRACK_LIMITS, trackedCount, trackingRoom } from '../message-settings.js';
 import { confirmable, undoRow } from './confirm.js';
 import { NO_PINGS, replyEphemeral } from './replies.js';
 import { isTO, notTO } from './to.js';
@@ -35,6 +36,8 @@ function socialsAdd(interaction) {
   const listed = state.socials.find((social) => social.url === url);
   if (listed) return reply(t`That link is already in \`/socials\` under ${escapeMarkdown(listed.name)}.`);
 
+  if (!trackingRoom('socials')) return reply(tooMany());
+
   // "716 esports" goes on the same line as "716 Esports", spelled like the first one
   const name = state.socials.find((social) => social.name.toLowerCase() === typed.toLowerCase())?.name ?? typed;
   state.socials.push({ name, url });
@@ -49,17 +52,19 @@ function socialsRemove(interaction) {
   const social = state.socials.find((each) => each.url === url);
   if (!social) return replyEphemeral(interaction, t('That link isn\'t in `/socials`. Pick one from the list.'));
 
-  const at = state.socials.indexOf(social);
+  const kept = { social, at: state.socials.indexOf(social), before: trackedCount('socials') };
   state.socials = state.socials.filter((each) => each !== social);
   save();
   // the link can be too long for a button id, so the button goes by this command instead
   return interaction.reply({
     content: t`Removed ${social.url} from ${escapeMarkdown(social.name)}.`,
-    components: undoRow(interaction, 'social', String(interaction.id), { social, at }),
+    components: undoRow(interaction, 'social', String(interaction.id), kept),
     flags: MessageFlags.Ephemeral,
     ...NO_PINGS,
   });
 }
+
+const tooMany = () => t`\`/socials\` can have ${TRACK_LIMITS.socials} links. Remove one first.`;
 
 // for the link box on remove
 function socialChoices(typed) {
@@ -73,8 +78,9 @@ function socialChoices(typed) {
 confirmable('social', {
   command: '/t-o socials remove',
   authorize: isTO,
-  undo: ({ social, at }) => {
+  undo: ({ social, at, before }) => {
     if (state.socials.some((each) => each.url === social.url)) return t('That link is back in `/socials` already.');
+    if (!trackingRoom('socials', before)) return tooMany();
     state.socials.splice(at, 0, social);
     save();
     return t`Put ${social.url} back under ${escapeMarkdown(social.name)}.`;

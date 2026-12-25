@@ -3,7 +3,7 @@ import { syncDiscordEvents } from '../discord-events.js';
 import { messageEnabled } from '../message-settings.js';
 import { warmHistory } from '../commands/lookup-cache.js';
 import { checkMatchmakingExpiry } from '../commands/matchmaking.js';
-import { deleteLeftServers } from '../master/server-data.js';
+import { deleteLeftServers, forgetOldHistories } from '../master/server-data.js';
 import { DAY, HOUR, secondsNow } from '../time.js';
 import { followCalls, postMatchCalls } from './calls.js';
 import { eachServer, forgetChannels, joinedServers, runInArea, runScoped, setBotClient } from './channels.js';
@@ -61,6 +61,7 @@ const CHECKS = [
   [queued(() => runScoped(() => syncDiscordEvents(currentChannel()?.guild))), 15 * MINUTE],
   [checkMatchmaking, MINUTE],
   [queued(async () => deleteLeftServers(joinedServers())), DAY],
+  [queued(async () => forgetOldHistories()), DAY],
   [warmHistory, MINUTE],
 ];
 

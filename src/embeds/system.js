@@ -1,7 +1,8 @@
 import { escapeMarkdown } from 'discord.js';
 import { SAM_AI } from '../ai/samai.js';
 import { DAY, HOUR } from '../time.js';
-import { FOOTER, baseEmbed, colors, count, t, withLines } from './shared.js';
+import { FOOTER, baseEmbed, colors, count, t, withImage, withLines } from './shared.js';
+import { messageSettings, withSetup } from '../message-settings.js';
 
 const SITES = {
   'x.com': 'X', 'twitter.com': 'X', 'twitch.tv': 'Twitch', 'youtube.com': 'YouTube', 'youtu.be': 'YouTube',
@@ -31,9 +32,25 @@ export function dataPages() {
   return [baseEmbed(colors.brand).setTitle(t('Buffalo data')).setDescription(lines.join('\n'))];
 }
 
+// what a server gets once, when it adds the bot. setupPage is its page on the website, or null without one to open
+export function welcome(setupPage) {
+  const start = setupPage
+    ? t`Everything is off to start with. Someone with Manage Server can pick a channel and what posts there: ${setupPage}`
+    : t('Everything is off to start with. Someone with Manage Server can pick a channel with `/t-o auto-posts channel:`, then what posts there.');
+  return withImage([baseEmbed(colors.brand).setTitle(t('Sama-tracker')).setDescription([
+    t('Thanks for adding me. I follow Smash players and tournaments on start.gg, post how they do and answer commands with stats.'),
+    start,
+    t('-# `/help` lists the commands'),
+  ].join('\n\n'))]);
+}
+
 export function socials(links) {
   const embed = baseEmbed(colors.brand).setTitle(t('Socials'));
-  if (!links.length) return [embed.setDescription(t('Nothing yet. Add a link with `/t-o socials add`.'))];
+  if (!links.length) {
+    return [embed.setDescription(messageSettings().webOnly
+      ? t('Nothing yet. A TO can add a link on the bot\'s website.')
+      : t('Nothing yet. Add a link with `/t-o socials add`.'))];
+  }
   // a line per name, in the order they were added
   const lines = [...Map.groupBy(links, (link) => link.name)]
     .map(([name, group]) => `**${escapeMarkdown(name)}** · ${group.map((link) => socialLink(link.url)).join(' · ')}`);
@@ -47,7 +64,7 @@ const checked = (at, error) => (error ? `${ago(at)}${t`, last try failed (${esca
 
 function finalsLine(team, name, info) {
   if (info[`${team}On`]) return t`**${name} finals checked:** ${checked(info[`${team}Check`], info[`${team}Error`])}`;
-  return t`**${name} finals:** off. \`/t-o auto-posts ${team}:True\` turns them on`;
+  return withSetup(t`**${name} finals:** off.`, t`\`/t-o auto-posts ${team}:True\` turns them on`);
 }
 
 function statusTitle(info) {
@@ -57,8 +74,8 @@ function statusTitle(info) {
 
 export function status(info) {
   const lines = [info.host ? t`**Started:** ${ago(info.startedAt)} on ${escapeMarkdown(info.host)}` : t`**Started:** ${ago(info.startedAt)}`];
-  // only reachable from /master while killed, since handleCommand refuses sama-status otherwise
-  if (info.killed) lines.push(t('**Stopped:** the owner killed the bot from the emergency section of `/master`. Nothing runs until it is restarted from there'));
+  // only reachable from the website while killed, since handleCommand refuses sama-status otherwise
+  if (info.killed) lines.push(t('**Stopped:** the owner killed the bot from the emergency section of the bot\'s website. Nothing runs until it is restarted from there'));
   if (info.deployedAt) lines.push(t`**Latest version deployed:** <t:${info.deployedAt}:R>`);
   if (info.deployMessage) lines.push(t`**Last commit:** ${escapeMarkdown(info.deployMessage)}`);
   lines.push(

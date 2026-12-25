@@ -2,6 +2,7 @@ import { DEFAULT_FUN_LIMITS, MESSAGE_TYPES, messageSettings } from '../message-s
 import { refreshCommands } from '../commands/picker.js';
 import { applySettings } from '../commands/settings.js';
 import { secondsNow } from '../time.js';
+import { atLeast } from './levels.js';
 
 const TRIAL_SECONDS = 14 * 86400;
 
@@ -44,8 +45,10 @@ const trial = {
 
 export const PRESETS = { little, big, trial };
 
-export async function applyPreset({ preset: key, expires }, guildId, guild) {
+export async function applyPreset({ preset: key, expires }, guildId, guild, { level }) {
   if (!guild?.commands || !Object.hasOwn(PRESETS, key)) return { error: 'Pick a connected server and a preset.' };
+  // it's for the bot's owner to show the bot off with
+  if (key === 'trial' && !atLeast(level, 'admin')) return { status: 403, error: "You can't change that here." };
   const { groups, posts, settings } = PRESETS[key];
   const untouched = messageSettings().commandsOff.filter((group) => !(group in groups));
   const off = Object.keys(groups).filter((group) => !groups[group]);

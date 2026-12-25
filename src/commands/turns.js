@@ -1,14 +1,14 @@
 import { MessageFlags } from 'discord.js';
-import { asCommand, commandProgress, queueLength } from '../startgg/index.js';
+import { asCommand, commandProgress, waitingFor } from '../startgg/index.js';
 import { t } from '../i18n/index.js';
 import { roughly } from './replies.js';
 import { commandLabel } from './report-buttons.js';
 
 // besides the one running. more than this and the newest gets turned away
 const QUEUED_PER_PERSON = 3;
-// waiting start.gg requests across everyone past this, and the newest command is
-// turned away instead of queueing for minutes behind the rest
-const QUEUED_GLOBAL_MAX = 200;
+// a server's waiting start.gg requests past this, and its newest command is turned away instead of queueing for
+// minutes behind the rest. servers take turns, so one's line says nothing about how long another's waits
+const QUEUED_PER_SERVER = 200;
 // the time left on the one ahead only shows once it's this long
 const LEFT_SHOWN_SECONDS = 10;
 
@@ -32,9 +32,7 @@ async function inTurn(interaction, run) {
   const ahead = line.at(-1);
   const turn = { label: commandLabel(interaction), finished: false, progress: null };
   turn.done = new Promise((resolve) => { turn.finish = resolve; });
-  // the global check runs before this command takes a slot, so a backed-up
-  // start.gg turns the newest away instead of queueing it for minutes
-  if (!ahead && queueLength() >= QUEUED_GLOBAL_MAX) {
+  if (!ahead && waitingFor(interaction.guildId ?? '') >= QUEUED_PER_SERVER) {
     await interaction.reply({ content: t('start.gg is backed up right now, try again in a minute.'), flags: MessageFlags.Ephemeral });
     return false;
   }
@@ -65,4 +63,4 @@ async function showQueued(interaction, ahead) {
   await interaction.editReply(t`**Queued** behind your ${ahead.label}${left}. This one starts when it's done.`).catch(() => {});
 }
 
-export { inTurn, QUEUED_PER_PERSON, QUEUED_GLOBAL_MAX };
+export { inTurn, QUEUED_PER_PERSON, QUEUED_PER_SERVER };

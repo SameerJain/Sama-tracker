@@ -13,8 +13,8 @@ const ANYWHERE = ['go-bills', 'go-sabres'];
 
 // groups of commands a server can turn off with /t-o feature-select, so a big server can run a lean bot and a small one
 // everything. a name covers the subcommands under it, so one part of /t-o can have a switch. /help is in no group, and
-// neither is /t-o pause, so a server can always stop the bot itself. setup is the owner's to switch, from /master, since
-// nobody in discord could turn it back on
+// neither is /t-o pause, so a server can always stop the bot itself. setup only switches on the website, by someone with
+// Manage Server, since nobody in discord could turn it back on
 const COMMAND_GROUPS = {
   fun: { label: 'Fun commands', commands: Object.keys(funCommands).filter((name) => !ANYWHERE.includes(name)) },
   pfp: { label: 'Profile picture', commands: ['view_pfp'] },
@@ -22,7 +22,7 @@ const COMMAND_GROUPS = {
   sabres: { label: 'Sabres fan posts', commands: ['go-sabres'] },
   samai: { label: 'sam.ai', commands: ['samai'] },
   ask: { label: 'Smash helper', commands: ['ask-me'] },
-  data: { label: 'Buffalo data', commands: ['buffalo-data', 'local-leaderboard', 'upsets', 'random-stat'] },
+  data: { label: 'Buffalo data', commands: ['today', 'buffalo-data', 'local-leaderboard', 'upsets', 'random-stat'] },
   socials: { label: 'Socials', commands: ['socials', 't-o socials'] },
   matchmaking: { label: 'Matchmaking', commands: ['matchmaking', 't-o role set-matchmaking'] },
   slippi: { label: 'Slippi commands', commands: ['slippi'] },
@@ -35,7 +35,7 @@ const COMMAND_GROUPS = {
   },
   tournaments: {
     label: 'Tournament lookups',
-    commands: ['today', 'tracked-upcoming', 'bracket-path', 'stream_link', 'who-registered', 'registration-warn'],
+    commands: ['tracked-upcoming', 'bracket-path', 'stream_link', 'who-registered', 'registration-warn'],
   },
   tracking: { label: 'Player tracking', commands: ['player-track', 't-o cleanup'] },
   saved_list: { label: 'Saved list', commands: ['t-o saved-list'] },
@@ -67,7 +67,7 @@ function startingMessages() {
   return { commandsOff: Object.keys(COMMAND_GROUPS), backOnline: false, ...postsOff };
 }
 
-// with website-only controls on, these TO controls leave Discord's picker and /help and only change on /master.
+// with website-only controls on, these TO controls leave Discord's picker and /help and only change on the website.
 // /t-o pause, /t-o tournament list and /t-o saved-list show stay, and so does everyone's own tracking and pings
 const WEB_ONLY = new Set([
   't-o auto-posts', 't-o standings', 't-o schedule', 't-o channels', 't-o feature-select', 't-o role', 't-o cleanup',

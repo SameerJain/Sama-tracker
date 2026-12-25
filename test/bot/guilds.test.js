@@ -180,6 +180,12 @@ test('/t-o auto-posts moving the posts channel takes effect on the next check, w
   assert.equal((await tracker.guildChannel('moving')).id, 'old-posts');
   assert.match((await setup('moving', channels['new-posts'])).content, /Automatic posts go in <#new-posts>\./);
   assert.equal((await tracker.guildChannel('moving')).id, 'new-posts');
+  // one in another server never counts, whatever got saved
+  channels['not-ours'] = Object.assign(fakeChannel('not-ours'), { guildId: 'someone-elses' });
+  forGuild('moving').channelId = 'not-ours';
+  assert.equal(await tracker.guildChannel('moving'), null);
+  channels['not-ours'].guildId = 'moving';
+  assert.equal((await tracker.guildChannel('moving')).id, 'not-ours');
 });
 
 test('anyone can see the settings, but only a TO changes the posts channel', async () => {
