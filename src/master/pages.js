@@ -2,20 +2,21 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { extname } from 'node:path';
 import { isMultiGuild, state } from '../store.js';
 import { ownPage } from './discord-login.js';
+import { siteUrl } from './guard.js';
 
 // the website's pages and files. every page is one layout with its own middle part. none of them has anything private in it:
 // the ones for a logged in person ask for that once they're open
 
 const FOLDER = new URL('./page/', import.meta.url);
-const read = (name) => readFileSync(new URL(name, FOLDER), 'utf8');
+const read = (name, encoding = 'utf8') => readFileSync(new URL(name, FOLDER), encoding);
 
 // the page's own files by their address. a request only gets one by asking for exactly one of these, never by a path of
 // its own
-const TYPES = { '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml' };
+const TYPES = { '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png' };
 const FILES = new Map(readdirSync(FOLDER, { recursive: true })
   .filter((name) => TYPES[extname(name)])
   .map((name) => name.replaceAll('\\', '/'))
-  .map((name) => [`/assets/${name}`, { type: TYPES[extname(name)], body: read(name) }]));
+  .map((name) => [`/assets/${name}`, { type: TYPES[extname(name)], body: read(name, extname(name) === '.png' ? null : 'utf8') }]));
 
 // the pages only run and look like the site's own files, and talk only to this host. pictures come from start.gg, discord
 // and uploads shown as data. no other site can put one in a frame, where it could trick someone into pressing something
@@ -35,9 +36,18 @@ const LAYOUT = read('layout.html');
 // only the pages that are the same for everyone belong in a search engine
 const HIDDEN = '<meta name="robots" content="noindex,nofollow" />';
 const page = (file, title, robots = HIDDEN) => LAYOUT.replace('<!-- title -->', () => title)
-  .replace('<!-- robots -->', () => robots)
+  .replace('<!-- robots -->', () => `${robots}${preview(title)}`)
   .replace('<!-- page -->', () => read(`${file}.html`));
-const PITCH = '<meta name="description" content="A Discord bot that posts Smash results, streams and match calls from start.gg and answers with stats." />';
+const ABOUT = 'A Discord bot that posts Smash results, streams and match calls from start.gg and answers with stats.';
+const PITCH = `<meta name="description" content="${ABOUT}" />`;
+
+// what discord shows under a link to the site. it needs the picture's whole address, and can't show an svg
+const preview = (title) => `
+    <meta property="og:site_name" content="Sama-tracker" />
+    <meta property="og:title" content="${title}" />
+    <meta property="og:description" content="${ABOUT}" />
+    <meta property="og:image" content="${siteUrl()}/assets/preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />`;
 
 const NAME = 'Sama-tracker';
 const PAGES = {

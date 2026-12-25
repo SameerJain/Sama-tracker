@@ -47,10 +47,10 @@ test('made-up addresses can\'t fill the memory: the oldest one goes, along with 
 });
 
 test('every file the pages ask for is served with its type, and nothing else in the folder is left over', async () => {
-  const TYPES = { css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8', svg: 'image/svg+xml' };
+  const TYPES = { css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8', svg: 'image/svg+xml', png: 'image/png' };
   const found = new Set();
   for (const path of ['/', '/login', '/login/help', '/login/recovery', '/privacy', '/terms', '/servers', '/nope']) {
-    for (const [, address] of (await request(path)).body.matchAll(/\b(?:src|href)="(\/assets\/[^"]+)"/g)) found.add(address);
+    for (const [, address] of (await request(path)).body.matchAll(/\b(?:src|href|content)="(?:https?:\/\/[^/"]+)?(\/assets\/[^"]+)"/g)) found.add(address);
   }
   for (const address of found) {
     const { handled, status, headers, body } = await request(address);
@@ -60,8 +60,18 @@ test('every file the pages ask for is served with its type, and nothing else in 
     const imports = body.matchAll(/\b(?:from|import)\s*['"]([^'"]+)['"]/g);
     for (const [, name] of imports) found.add(new URL(name, `http://bot${address}`).pathname);
   }
-  const files = readdirSync('src/master/page', { recursive: true }).filter((name) => /\.(js|css|svg)$/.test(name));
+  const files = readdirSync('src/master/page', { recursive: true }).filter((name) => /\.(js|css|svg|png)$/.test(name));
   assert.deepEqual([...found].sort(), files.map((name) => `/assets/${name.replaceAll('\\', '/')}`).sort());
+});
+
+test('a link to the site shows its name, what it does and a picture', async () => {
+  const { body } = await request('/privacy');
+  const tag = (name) => body.match(new RegExp(`<meta property="og:${name}" content="([^"]+)"`))[1];
+  assert.equal(tag('title'), 'Privacy | Sama-tracker');
+  assert.match(tag('description'), /Discord bot/);
+  const picture = new URL(tag('image'));
+  const sent = await request(picture.pathname);
+  assert.deepEqual([picture.protocol.startsWith('http'), Buffer.from(sent.body).subarray(1, 4).toString()], [true, 'PNG']);
 });
 
 test('a page only runs its own files, nothing keeps a copy, and no other site may frame it', async () => {
