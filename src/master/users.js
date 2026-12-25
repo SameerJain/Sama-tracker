@@ -3,7 +3,7 @@ import { optIn } from '../accounts.js';
 import { DAY, secondsNow } from '../time.js';
 import { audit } from './audit.js';
 import { client } from './bot.js';
-import { endSessions, sessionsOf } from './sessions.js';
+import { endSessions, sessionCounts, sessionsOf } from './sessions.js';
 import { ownerId } from './usage.js';
 
 // everyone who logged in to the website. discord says who they are, so there's no password here to lose or steal
@@ -52,7 +52,7 @@ export const userActions = {
     user.admin = false;
     logOut(id);
     audit(viewer, 'Blocked an account', user.name);
-    return { said: `Blocked ${user.name} and logged them out.` };
+    return { said: `Blocked ${user.name} and logged them out. The bot won't join a server they own from now on.` };
   },
   unblock(viewer, { id }) {
     const user = find(id);
@@ -91,6 +91,10 @@ export const userActions = {
 };
 
 // the list on the Users page. a session's id stays here
-export const userList = () => Object.entries(state.users)
-  .map(([id, user]) => ({ id, ...user, isOwner: id === ownerId(client), sessions: sessionsOf(id).length }))
-  .sort((a, b) => b.lastAt - a.lastAt);
+export function userList() {
+  // counted once, since going through every login again for each account froze the bot with thousands of them
+  const sessions = sessionCounts();
+  return Object.entries(state.users)
+    .map(([id, user]) => ({ id, ...user, isOwner: id === ownerId(client), sessions: sessions[id] ?? 0 }))
+    .sort((a, b) => b.lastAt - a.lastAt);
+}

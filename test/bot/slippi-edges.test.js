@@ -4,13 +4,14 @@ import { fakeInteraction, replies } from '../helpers/interaction.js';
 import '../helpers/startgg.js';
 
 // the corners of /slippi and the slippi checks: what they say when there's nothing to find, and failures
-const { state } = await import('../../src/store.js');
+const { inGuildContext, state } = await import('../../src/store.js');
+const { handleButton } = await import('../../src/commands/buttons.js');
 const slippi = await import('../../src/slippi/index.js');
 slippi.setRequestGap(0);
 const startgg = await import('../../src/startgg/index.js');
 const { postRankChanges, findSlippiCodes, health } = await import('../../src/tracker/index.js');
 const { postSeasonWrapUp } = await import('../../src/tracker/slippi.js');
-const { slippiAdd, slippiRank, slippiChoices, slippiLeaderboard } = await import('../../src/commands/slippi.js');
+const { slippiAdd, slippiRank, slippiChoices, slippiLeaderboard, slippiRemove } = await import('../../src/commands/slippi.js');
 
 const now = () => Math.floor(Date.now() / 1000);
 
@@ -99,6 +100,52 @@ test('/slippi rank says when slippi no longer has someone on the watchlist', asy
   const { interaction, said } = command({ values: { player: 'gone' } });
   await slippiRank(interaction);
   assert.match(said(), /Slippi doesn't have Gone \(GONE#1\) anymore\./);
+});
+
+test('a rank check gets every other request while commands wait, so one server can\'t hold it up', async () => {
+  users.crew = user({ uid: 'crew', code: 'CREW#1' });
+  const order = [];
+  const as = (who, code) => slippi.getProfileByCode(code).then(() => order.push(who));
+  const commands = Array.from({ length: 6 }, () => startgg.asCommand(() => as('command', 'CREW#1')));
+  const check = startgg.inBackground(() => as('background', 'CREW#1'));
+  await Promise.all([...commands, check]);
+  assert.ok(order.indexOf('background') < 2, order.join());
+});
+
+test('a server stops at 100 on the watchlist, by hand, by the weekly search and by Undo', async (t) => {
+  t.after(() => { delete process.env.MULTI_GUILD; state.guilds = {}; });
+  process.env.MULTI_GUILD = 'true';
+  users.crew = user({ uid: 'crew', code: 'CREW#1' });
+  const watchlist = (count) => Object.fromEntries(Array.from({ length: count }, (_, i) => [`p${i}`, { uid: `p${i}`, code: `P#${i}`, name: `P${i}`, discordId: 'me' }]));
+  await inGuildContext('busy', async () => {
+    Object.assign(state, { slippi: watchlist(100), slippiSkipped: [], messages: {}, perks: null });
+    const full = command({ to: true, values: { code: 'CREW#1' } });
+    await slippiAdd(full.interaction);
+    assert.match(full.said(), /already has 100 people on the Slippi watchlist, the most one server can/);
+    state.players = { 1: { userId: 1, playerId: 10, tag: 'Crew' } };
+    startggAnswer = () => ({ p10: { sets: { nodes: [{ slots: [{ entrant: { participants: [{ player: { id: 10 }, connectedAccounts: { slippi: { value: 'CREW#1' } } }] } }] }] } } });
+    await findSlippiCodes();
+    assert.equal(state.slippi.crew, undefined);
+
+    // someone else took the spot, so there's nowhere to put them back
+    const removal = command({ to: true, values: { player: 'p1' } });
+    await slippiRemove(removal.interaction);
+    assert.equal(Object.keys(state.slippi).length, 99);
+    const added = command({ to: true, values: { code: 'CREW#1' } });
+    await slippiAdd(added.interaction);
+    assert.ok(state.slippi.crew);
+    const { custom_id: customId } = replies(removal.interaction)[0].components[0].toJSON().components[0];
+    const undo = async () => {
+      const said = [];
+      await handleButton({
+        customId, guildId: 'busy', user: { id: 'me' }, isButton: () => true, memberPermissions: { has: () => true },
+        update: async (body) => { said.push(body.content); }, reply: async (body) => { said.push(body.content); }, editReply: async () => {},
+      });
+      return said[0];
+    };
+    assert.match(await undo(), /most one server can/);
+    assert.equal(Object.keys(state.slippi).length, 100);
+  });
 });
 
 test('the watchlist picker matches names, codes and tags, starts-with first', () => {

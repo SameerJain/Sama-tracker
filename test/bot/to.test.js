@@ -59,9 +59,9 @@ const guild = {
 };
 
 // a command run by someone in the server. manager is Manage Server. picked is the member or role an option picked
-async function run(commandName, user, { group = commandName === 't-o' ? 'role' : null, subcommand, values, manager = false, picked = null, pickedRole = null } = {}) {
+async function run(commandName, user, { group = commandName === 't-o' ? 'role' : null, subcommand, values, manager = false, site, picked = null, pickedRole = null } = {}) {
   const interaction = fakeInteraction([commandName, group, subcommand].filter(Boolean).join(' '), {
-    user, manager, guild, member: members.get(user) ?? member(user),
+    user, manager, site, guild, member: members.get(user) ?? member(user),
     values: {
       ...values, role: pickedRole, member: picked?.bot ? null : picked,
       user: picked && { id: picked.id, bot: Boolean(picked.bot), displayName: picked.displayName },
@@ -89,7 +89,7 @@ test('until the server has a TO role Manage Server counts as one, and /t-o role 
   const x = member('x-discord');
   members.set(x.id, x);
   const first = said(await run('t-o', 'admin-discord', { subcommand: 'add', manager: true, picked: x }));
-  assert.equal(first.content, 'x is a TO now. TOs can control automatic messages, track, untrack, change posts and set pings for anyone, take anyone off the Slippi watchlist, and use `/t-o tournament` and `/t-o cleanup`.');
+  assert.equal(first.content, 'x is a TO now. TOs can control automatic messages, track, untrack, change posts and set pings for anyone, take anyone off the Slippi watchlist, and use `/t-o tournament` and `/t-o cleanup`.\n-# To let TOs see `/t-o` in Discord, allow their role on it in Server Settings > Integrations.');
   assert.equal(first.private, false);
   assert.deepEqual([...roles.values()], [{ id: 'made-role', name: 'TO' }]);
   assert.ok(x.roles.cache.has('made-role'));
@@ -100,8 +100,16 @@ test('until the server has a TO role Manage Server counts as one, and /t-o role 
   const y = member('y-discord');
   members.set(y.id, y);
   const refused = said(await run('t-o', 'admin-discord', { subcommand: 'add', manager: true, picked: y }));
-  assert.deepEqual(refused, { content: 'Only TOs can add TOs.', private: true });
-  assert.equal(said(await run('t-o', 'x-discord', { subcommand: 'add', picked: y })).content.split('.')[0], 'y is a TO now');
+  assert.deepEqual(refused, { content: 'Only TOs can add TOs. You manage this server, so give yourself the TO role first.', private: true });
+  Object.assign(process.env, { DISCORD_CLIENT_SECRET: 'not a real one', SITE_URL: 'https://bot.example' });
+  const { content } = said(await run('t-o', 'admin-discord', { subcommand: 'add', manager: true, picked: y }));
+  assert.match(content, /^Only TOs can add TOs\. You manage this server, so you can do it here: https:\/\/bot\.example\/servers\/\S+$/);
+  // nobody gets told a TO can change settings while only Manage Server can. with setup off this only runs from the website
+  state.messages = { commandsOff: ['setup'] };
+  assert.match(said(await run('t-o', 'admin-discord', { subcommand: 'add', site: 'manager', picked: y })).content, /^y is a TO now\.[^]*\n-# Changing settings needs Manage Server until \*\*TO setup\*\* is switched on, on the website\.$/);
+  state.messages = {};
+  delete process.env.DISCORD_CLIENT_SECRET;
+  delete process.env.SITE_URL;
   assert.ok(y.roles.cache.has('made-role'));
 
   assert.deepEqual(said(await run('t-o', 'x-discord', { subcommand: 'add', picked: y })), { content: 'y is already a TO.', private: true });

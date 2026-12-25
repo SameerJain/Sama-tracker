@@ -3,7 +3,7 @@ import { startggUrl } from '../startgg/index.js';
 import { readCode } from '../slippi/shared.js';
 import { secondsNow } from '../time.js';
 import {
-  FOOTER, MAJOR_UPSET, baseEmbed, colors, linkSafe, linkTo, scoreText, setUrl, t, thumbnail, twitchUrl, upsetFactor,
+  STARTGG_FOOTER, MAJOR_UPSET, baseEmbed, colors, linkSafe, linkTo, scoreText, setUrl, t, thumbnail, twitchUrl, upsetFactor,
 } from './shared.js';
 import { tournamentEmbed } from './tournaments.js';
 
@@ -22,7 +22,7 @@ function setEmbed(set, color, player, { author = true } = {}) {
   const { round, event } = set;
   const { tournament } = event;
   const game = event.videogame?.displayName;
-  const embed = baseEmbed(color, game ? `${FOOTER} · ${game}` : undefined)
+  const embed = baseEmbed(color, game ? `${STARTGG_FOOTER} · ${game}` : undefined)
     .setDescription(`**${round}** · ${escapeMarkdown(event.name)}\n${linkTo(tournament)}`);
   if (player && author) embed.setAuthor({ name: player.tag, iconURL: player.image, url: startggUrl(player.slug) });
   // the player's picture big when the tournament has none

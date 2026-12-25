@@ -164,6 +164,7 @@ export const STAYS = [
   "What the bot's owner and admins did here stays in the bot's own log.",
   'A matchmaking role you took for a while stays on you in Discord until you take it off with /matchmaking role.',
   "Registration warnings you sent or got stay until they're a day old, so nobody gets around the daily limit.",
+  'Questions and pictures you sent with /samai stay in sam.ai\'s own log, without your name or ID. Ask in the support server to have them taken out.',
 ];
 
 // every copy of a server's data. the root's is the only one in a single-server build, and can be left over from one in

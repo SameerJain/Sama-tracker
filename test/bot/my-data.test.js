@@ -166,7 +166,7 @@ test('their page counts what\'s saved, and hands over a copy of it', async () =>
     { label: 'Pings and DMs you turned on', count: 6 },
     { label: "TO lists you're on", count: 1 },
   ]);
-  assert.match(stays.join(' '), /keeps tracking your start\.gg account.*Your Discord ID goes on a list/);
+  assert.match(stays.join(' '), /keeps tracking your start\.gg account.*Your Discord ID goes on a list.*stay in sam\.ai's own log/);
 
   const post = (action, params) => request('/api/account', { method: 'POST', cookie, body: { action, params } });
   const copy = (await post('download-data')).json();

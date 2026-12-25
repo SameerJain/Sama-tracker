@@ -5,6 +5,8 @@ import { run } from './replies.js';
 import { note } from './switches.js';
 import { draw } from './views.js';
 
+const NEW_YORK = 'America/New_York';
+
 // the dropdowns that run a command: which one with what, and whether the change is in the snapshot after it
 const COMMANDS = {
   'stat-replies': (value) => ({
@@ -40,6 +42,12 @@ export async function pick(page, select) {
   const before = page.snap;
   const messages = await run(page, name, values, { quiet: true });
   if (page.snap.current !== before.current) return;
+  // a new server's weekly posts go by New York time until someone says otherwise, so setting it up says so
+  const { timeZone } = new Intl.DateTimeFormat().resolvedOptions();
+  if (kind === 'main-channel' && !before.channelId && page.snap.channelId && page.snap.settings.timezone === NEW_YORK && timeZone !== NEW_YORK) {
+    const set = await run(page, 't-o schedule', { timezone: timeZone }, { quiet: true });
+    if (set) say(page, `Saved. Weekly posts go by your time zone, ${timeZone}.`);
+  }
   // a request that failed has already said why
   if (messages && page.snap !== before) {
     const saved = isSaved(page.snap);

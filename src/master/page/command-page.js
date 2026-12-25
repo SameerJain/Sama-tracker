@@ -13,7 +13,8 @@ function runNote(page) {
   const at = (tab, name) => markup`<a href="${serverPath(page, tab)}">${name}</a>`;
   if (snap.stopped) return warn('The bot is stopped, so commands have to wait until its owner starts it again.');
   if (snap.off.includes(open)) {
-    return warn(markup`Turned off in this server, so it can't run in Discord. Turn it on under ${at('features', 'Features')}.`);
+    return warn(markup`Turned off in this server, so it can't run in Discord. Turn it
+      on under ${at('features', 'Features')}. <b>Run here</b> still works, and shows the answer only on this page.`);
   }
   if (!snap.channelId) {
     return warn(markup`This server has no bot channel yet, so nothing can post in Discord.

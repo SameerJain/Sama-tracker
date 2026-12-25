@@ -6,6 +6,7 @@ import { TRACK_LIMITS, isTooBig, trackingRoom } from '../message-settings.js';
 import { keptPromises } from '../commands/lookup-cache.js';
 import { tournamentSlug } from '../commands/registration.js';
 import { newTracked } from '../tracker/index.js';
+import { SUPPORT } from './guard.js';
 
 // tracking everyone at a tournament or in the server at once: a preview first, then the same people get added. the browser
 // only sends back the preview's token, never who's in it
@@ -26,7 +27,7 @@ async function serverPeople(guild) {
 async function tournamentPeople(slug) {
   const found = await startgg.getRegistration(slug);
   if (!found) return { error: 'Tournament not found on start.gg.' };
-  if (isTooBig(found.numAttendees)) return { error: `That one has more than ${TRACK_LIMITS.entrants} people, the most this server can add from. The bot's owner can lift the limit.` };
+  if (isTooBig(found.numAttendees)) return { error: `That one has more than ${TRACK_LIMITS.entrants} people, the most this server can add from. Ask for more in the support server: ${SUPPORT}` };
   const participants = await startgg.getParticipants(found.id);
   if (startgg.attendeesHidden(found, participants)) return { error: 'The tournament has hidden its registration list.' };
   const ids = new Set(participants.map((player) => player.userId).filter(Boolean).map(String));

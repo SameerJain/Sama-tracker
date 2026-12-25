@@ -54,7 +54,7 @@ const OPTIONS = [
   {
     option: 'auto_track', get: 'getString', key: 'autoTrackNames', parse: parseNames,
     allowed: (names) => names.length <= MAX_AUTO_TRACK_NAMES && names.every((name) => name.length <= MAX_AUTO_TRACK_NAME_LENGTH),
-    problem: () => t`Auto-track takes up to ${MAX_AUTO_TRACK_NAMES} names of up to ${MAX_AUTO_TRACK_NAME_LENGTH} characters, comma-separated, like MNSB, Monday Night.`,
+    problem: () => t`Auto-track takes up to ${MAX_AUTO_TRACK_NAMES} names of up to ${MAX_AUTO_TRACK_NAME_LENGTH} characters, comma-separated, like Smash Weekly, Monday Night.`,
   },
   {
     option: 'auto_track_players', get: 'getInteger', key: 'autoTrackPlayers',

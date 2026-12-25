@@ -18,8 +18,8 @@ function canAnswer(message) {
 export async function handleMention(message, client) {
   if (!message.guildId || message.author?.bot || message.webhookId) return false;
   if (!isMultiGuild() && process.env.GUILD_ID && message.guildId !== process.env.GUILD_ID) return false;
-  const direct = message.mentions?.users?.has(client.user.id) ?? message.mentions?.has(client.user);
-  if (!direct) return false;
+  // only a ping someone typed. replying to a post pings the bot too, and "lol he got washed" isn't a question for it
+  if (!message.mentions?.has(client.user, { ignoreRepliedUser: true, ignoreRoles: true, ignoreEveryone: true })) return false;
   let progress;
   const payload = (content) => ({ content, allowedMentions: { parse: [], repliedUser: false } });
   const onStatus = async (content) => {

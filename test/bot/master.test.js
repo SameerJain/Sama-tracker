@@ -176,8 +176,11 @@ test('commands run the bot\'s own handlers as the owner, so they do what discord
   assert.equal(state.players[1].tag, 'Crew');
   assert.match(textOf(await command('t-o tournament add', { tournament: 'start.gg/tournament/local' })), /Tracking Local/);
   assert.ok(state.tournaments[7].reminder.deadline);
-  await command('notification-settings', { user: MEMBER, dm_start: 'on' });
-  assert.deepEqual(state.startDmPings, [MEMBER]);
+  // DMs are the member's own to turn on, so from here they only go off
+  state.startDmPings = [MEMBER];
+  assert.match(textOf(await command('notification-settings', { user: MEMBER, dm_registration: 'on' })), /DMs are theirs to turn on/);
+  await command('notification-settings', { user: MEMBER, dm_start: 'off' });
+  assert.deepEqual([state.regDmPings, state.startDmPings], [[], []]);
 
   // a picture uploaded from disk comes along as data, and a link stays a link
   const pictures = async (name) => Object.values((await command(name, {})).messages[0].files);

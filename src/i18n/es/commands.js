@@ -57,10 +57,10 @@ export default {
     'Elige un jugador, o conecta Discord en start.gg y busca tu perfil con `/profile player:`.',
   'Nobody tracked goes by `{0}`.{1}': 'No sigo a nadie llamado `{0}`.{1}',
   'Nobody tracked or linked goes by `{0}`.{1}': 'No hay nadie seguido ni vinculado llamado `{0}`.{1}',
-  'Couldn\'t find a start.gg player for `{0}`. Use their profile link, like start.gg/user/f64a83c8.':
-    'No encontré un jugador de start.gg para `{0}`. Usa el enlace de su perfil, como start.gg/user/f64a83c8.',
-  ' Pick a tracked or linked player, or use a profile link or ID like start.gg/user/f64a83c8.':
-    ' Elige un jugador seguido o vinculado, o usa un enlace o ID de perfil como start.gg/user/f64a83c8.',
+  'Couldn\'t find a start.gg player for `{0}`. Use their profile link, like start.gg/user/abcd1234.':
+    'No encontré un jugador de start.gg para `{0}`. Usa el enlace de su perfil, como start.gg/user/abcd1234.',
+  ' Pick a tracked or linked player, or use a profile link or ID like start.gg/user/abcd1234.':
+    ' Elige un jugador seguido o vinculado, o usa un enlace o ID de perfil como start.gg/user/abcd1234.',
   'Couldn\'t find a start.gg player for `{0}`.{1}': 'No encontré un jugador de start.gg para `{0}`.{1}',
   // confirm.js
   Cancel: 'Cancelar',
@@ -125,8 +125,8 @@ export default {
   'Untracked {0}.': 'Dejé de seguir a {0}.',
   'Everyone stays tracked.': 'Sigo siguiendo a todos.',
   'Too late to undo. `/player-track add` anyone you want back.': 'Ya es tarde para deshacer. Agrega con `/player-track add` a quien quieras de vuelta.',
-  'Couldn\'t find a start.gg with this Discord connected among the accounts I\'ve seen. Connect it on your start.gg profile if you haven\'t, then run `/player-track add` with your profile link, like start.gg/user/f64a83c8.':
-    'No encontré un start.gg con este Discord conectado entre las cuentas que he visto. Conéctalo en tu perfil de start.gg si no lo has hecho y usa `/player-track add` con el enlace de tu perfil, como start.gg/user/f64a83c8.',
+  'Couldn\'t find a start.gg with this Discord connected among the accounts I\'ve seen. Connect it on your start.gg profile if you haven\'t, then run `/player-track add` with your profile link, like start.gg/user/abcd1234.':
+    'No encontré un start.gg con este Discord conectado entre las cuentas que he visto. Conéctalo en tu perfil de start.gg si no lo has hecho y usa `/player-track add` con el enlace de tu perfil, como start.gg/user/abcd1234.',
   'Bots don\'t have start.gg accounts.': 'Los bots no tienen cuentas de start.gg.',
   'No sets found.': 'No encontré sets.',
   '{0} has no current tournament run on start.gg.': '{0} no tiene un torneo en curso en start.gg.',
@@ -156,7 +156,7 @@ export default {
   'You need Manage Server permission to set the reg reminders role.': 'Necesitas el permiso Gestionar servidor para elegir el rol de recordatorios.',
   'Using {0} for reg reminder pings now.': 'Usando {0} para los pings de recordatorios.',
   'Ask something, like "how often did Tea attend" or "how do I beat Snake".': 'Pregunta algo, como "cuántas veces fue Tea" o "cómo le gano a Snake".',
-  'I don\'t answer that. `/help` lists what I can do, or try `/ask-me` with a Smash question.': 'Eso no lo respondo. `/help` lista lo que hago, o prueba `/ask-me` con una pregunta de Smash.',
+  'I\'m an AI, and beyond that I don\'t answer that. `/help` lists what I can do, or try `/ask-me` with a Smash question.': 'Soy una IA, y más allá de eso no respondo eso. `/help` muestra lo que puedo hacer, o prueba `/ask-me` con una pregunta de Smash.',
   'Ask me with your question after the ping, like "@Sama-tracker how often did Tea attend"': 'Mencióname con tu pregunta después del ping, como "@Sama-tracker cuántas veces fue Tea"',
   'You already have several questions queued. Let one finish before sending another.': 'Ya hay varias preguntas en espera. Deja que termine una antes de enviar otra.',
   'Your question is queued. Position: {0}.': 'Tu pregunta está en espera. Posición: {0}.',
@@ -170,13 +170,13 @@ export default {
   '{0}{1}: {2} recorded tournaments, {3} bracket wins, best placement {4}; sets {5}-{6}; scored games {7}-{8}.': '{0}{1}: {2} torneos registrados, {3} brackets ganados, mejor puesto {4}; sets {5}-{6}; juegos con marcador {7}-{8}.',
   'Pick a non-staff role below my role, not a managed role or @everyone. People can give themselves this role.': 'Elige un rol sin permisos de moderación y debajo del mío, no uno administrado ni @everyone. Cualquiera puede darse este rol.',
   'Make this role mentionable in Discord first, then select it again.': 'Primero permite que se mencione este rol en Discord y luego selecciónalo otra vez.',
-  'This server already tracks {0} players, the most one server can. Stop tracking someone first, or ask the bot\'s owner to lift the limit.':
-    'Este servidor ya sigue a {0} jugadores, el máximo por servidor. Deja de seguir a alguien primero o pídele al dueño del bot que quite el límite.',
+  'This server already tracks {0} players, the most one server can. Stop tracking someone first, or ask for more in the support server: {1}': 'Este servidor ya sigue a {0} jugadores, el máximo por servidor. Deja de seguir a alguien primero o pide más en el servidor de soporte: {1}',
+  'This server already has {0} people on the Slippi watchlist, the most one server can. Take someone off first, or ask for more in the support server: {1}': 'Este servidor ya tiene a {0} personas en la lista de Slippi, el máximo por servidor. Quita a alguien primero o pide más en el servidor de soporte: {1}',
+  '{0} has more than {1} people, the most this server can look up. Ask for more in the support server: {2}': '{0} tiene más de {1} personas, el máximo que este servidor puede consultar. Pide más en el servidor de soporte: {2}',
   // tournaments.js
-  'This server already tracks {0} tournaments that aren\'t over, the most one server can. Stop tracking one first, or ask the bot\'s owner to lift the limit.':
-    'Este servidor ya sigue {0} torneos que no han terminado, el máximo por servidor. Deja de seguir uno primero o pídele al dueño del bot que quite el límite.',
-  '{0} has an event with more than {1} people in it, the most this server can track. The bot\'s owner can lift the limit.':
-    '{0} tiene un evento con más de {1} personas, el máximo que este servidor puede seguir. El dueño del bot puede quitar el límite.',
+  'This server already has {0} upcoming Discord events from me, the most one server can. Make another once one starts, or ask for more in the support server: {1}': 'Este servidor ya tiene {0} próximos eventos de Discord creados por mí, el máximo por servidor. Crea otro cuando empiece alguno o pide más en el servidor de soporte: {1}',
+  'This server already tracks {0} tournaments that aren\'t over, the most one server can. Stop tracking one first, or ask for more in the support server: {1}': 'Este servidor ya sigue {0} torneos que no han terminado, el máximo por servidor. Deja de seguir uno primero o pide más en el servidor de soporte: {1}',
+  '{0} has an event with more than {1} people in it, the most this server can track. Ask for more in the support server: {2}': '{0} tiene un evento con más de {1} personas, el máximo que este servidor puede seguir. Pide más en el servidor de soporte: {2}',
   'Match calls': 'Llamados de partida',
   'Threads can\'t be started in <#{0}>, so its sets, stream alerts, match calls and next opponents post there instead.':
     'No se pueden abrir hilos en <#{0}>, así que sus sets, avisos de stream, llamados de partida y próximos rivales se publican ahí directamente.',
@@ -326,8 +326,8 @@ export default {
   'Look up {0}': 'Buscar {0}',
   'Look up {0} on start.gg': 'Buscar {0} en start.gg',
   'Nobody tracked or linked matches "{0}". Paste their start.gg profile link': 'Nadie seguido o vinculado coincide con "{0}". Pega su enlace de perfil de start.gg',
-  'Nobody tracked or linked goes by `{0}`. Paste their start.gg profile link or ID, like start.gg/user/f64a83c8.':
-    'Nadie seguido o vinculado se llama `{0}`. Pega su enlace o ID de perfil de start.gg, como start.gg/user/f64a83c8.',
+  'Nobody tracked or linked goes by `{0}`. Paste their start.gg profile link or ID, like start.gg/user/abcd1234.':
+    'Nadie seguido o vinculado se llama `{0}`. Pega su enlace o ID de perfil de start.gg, como start.gg/user/abcd1234.',
   'Nobody is tracked yet. Paste a start.gg profile link to look anyone up': 'Todavía no sigo a nadie. Pega un enlace de perfil de start.gg para buscar a quien sea',
   'Nobody on the watchlist matches "{0}"': 'Nadie en la lista de Slippi coincide con "{0}"',
   'Nobody on the Slippi watchlist yet, /slippi add someone first':
@@ -387,10 +387,10 @@ export default {
   'That one only changes on the bot\'s website now, so Discord doesn\'t offer it.': 'Eso ahora solo se cambia en el sitio web del bot, así que Discord no lo ofrece.',
   'A TO can turn it back on with `/t-o feature-select`.': 'Un TO puede volver a encenderlo con `/t-o feature-select`.',
   'Someone with Manage Server can switch the setup commands, on the bot\'s website.': 'Alguien con el permiso Gestionar servidor puede encender o apagar los comandos de configuración en el sitio web del bot.',
-  'AI commands aren\'t open to this server yet. Ask the bot\'s owner.': 'Los comandos de IA todavía no están abiertos para este servidor. Pídeselo al dueño del bot.',
+  'AI commands aren\'t open to this server yet. Ask in the support server: {0}': 'Los comandos de IA todavía no están abiertos para este servidor. Pregunta en el servidor de soporte: {0}',
   'The bot is stopped by its owner right now.': 'Su dueño tiene el bot detenido ahora mismo.',
-  '-# Every set, stream alert, match call, next opponent, top 8 and reg reminder that `/t-o auto-posts` has on posts from it.': '-# Cada set, aviso de stream, llamado de partida, próximo rival, top 8 y recordatorio de inscripción que tenga activado `/t-o auto-posts` se publica de este torneo.',
-  '{0} is already tracked. `/t-o auto-posts` changes what every tournament posts.': '{0} ya está seguido. `/t-o auto-posts` cambia lo que publican todos los torneos.',
+  '-# Every set, stream alert, match call, next opponent, top 8 and reg reminder that\'s switched on here posts from it.': '-# De este torneo se publica cada set, aviso de stream, llamado de partida, próximo rival, top 8 y recordatorio de inscripción que esté activado aquí.',
+  '{0} is already tracked.': '{0} ya está seguido.',
   'Saved list': 'Lista guardada',
   'Nobody on it yet. `/t-o saved-list add` puts a tracked player on it.': 'Todavía no hay nadie. `/t-o saved-list add` agrega a un jugador seguido.',
   'Nobody on it yet. A TO puts tracked players on it on the bot\'s website.': 'Todavía no hay nadie. Un TO agrega jugadores seguidos en el sitio web del bot.',
@@ -414,4 +414,15 @@ export default {
   // personal.js
   'Going through your sets': 'Revisando tus sets',
   'Comparing {0} and {1}': 'Comparando {0} y {1}',
+  '`/t-o auto-posts` changes what every tournament posts.': '`/t-o auto-posts` cambia lo que publican todos los torneos.',
+  'Everything is still off. Someone with Manage Server can turn on what this server wants here: {0}': 'Todavía está todo apagado. Alguien con el permiso Gestionar servidor puede encender lo que quiera este servidor aquí: {0}',
+  'I follow Smash players and tournaments on start.gg and post their results in your server, with stats, match calls and reminders.': 'Sigo a jugadores y torneos de Smash en start.gg y publico sus resultados en tu servidor, con estadísticas, llamados de partida y recordatorios.',
+  'Add me to a server: {0}': 'Agrégame a un servidor: {0}',
+  'I work in servers. Run `/help` in one I\'m in to see what I do there.': 'Funciono en servidores. Usa `/help` en uno donde esté para ver qué hago ahí.',
+  'You manage this server, so you can do it here: {0}': 'Administras este servidor, así que puedes hacerlo aquí: {0}',
+  'You manage this server, so give yourself the TO role first.': 'Administras este servidor, así que primero date el rol de TO.',
+  '-# To let TOs see `/t-o` in Discord, allow their role on it in Server Settings > Integrations.': '-# Para que los TO vean `/t-o` en Discord, permite su rol en Ajustes del servidor > Integraciones.',
+  '-# Changing settings needs Manage Server until **TO setup** is switched on, on the website.': '-# Cambiar los ajustes requiere el permiso Gestionar servidor hasta que se encienda **Configuración de TO** en el sitio web.',
+  'Reg reminders post {0} before registration ends, starting <t:{1}:R>. Nobody can ask for a ping until pings are switched on.': 'Los recordatorios de inscripción se publican {0} antes de que cierre la inscripción, empezando <t:{1}:R>. Nadie puede pedir una mención hasta que se enciendan las menciones.',
+  'A lot of people are asking right now. Try again in a minute.': 'Hay mucha gente preguntando ahora mismo. Inténtalo de nuevo en un minuto.',
 };

@@ -183,7 +183,11 @@ export async function cancelDiscordEvent(id, guild) {
 // venue, close time, streams or event list gets edited in, and a tournament deleted or unpublished on start.gg cancels
 // its event. once it's going, until it ends, only the description and place, so a stream a TO adds mid-tournament
 // still shows. it goes by tournament id, since a TO can change the link. an event a mod deleted, ended or cancelled
-// is left alone. nothing gets posted, and each event costs one start.gg request a run
+// is left alone. nothing gets posted, and each event costs one start.gg request a run, or one every 6 hours while it's
+// more than 2 days off
+const SOON = 2 * DAY;
+const FAR_OFF_EVERY = 6 * HOUR;
+const isFresh = ({ startAt, checkedAt }, now) => startAt - now > SOON && now - (checkedAt ?? 0) < FAR_OFF_EVERY;
 export async function syncDiscordEvents(guild, now = secondsNow()) {
   let changed = false;
   for (const [id, saved] of Object.entries(state.discordEvents)) {
@@ -213,7 +217,12 @@ export async function syncDiscordEvents(guild, now = secondsNow()) {
           changed = true;
           continue;
         }
+        if (isFresh(saved, now)) continue;
         const found = await getRegistrationById(id);
+        if (saved.startAt - now > SOON) {
+          saved.checkedAt = now;
+          changed = true;
+        }
         if (!found) {
           await cancelEvent(guild, event);
           saved.gone = true;

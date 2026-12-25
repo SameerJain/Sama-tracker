@@ -1,7 +1,7 @@
 import { escapeMarkdown } from 'discord.js';
 import { startggUrl } from '../startgg/index.js';
 import { FORM_SETS, chanceOf } from '../stats/odds.js';
-import { FOOTER, OPPONENTS_SHOWN, bold, count, filterLine, percent, section, t, topText, versusCard, withLines } from './shared.js';
+import { STARTGG_FOOTER, OPPONENTS_SHOWN, bold, count, filterLine, percent, section, t, topText, versusCard, withLines } from './shared.js';
 
 const factorName = (key) => ({ h2h: t('Head-to-head'), common: t('Common opponents'), seeding: t('Seeding and form'), slippi: t('Slippi ranked') })[key];
 
@@ -36,7 +36,7 @@ export function shareBar(share) {
 export function prediction(a, b, odds, full, filters = {}) {
   const chanceA = chancePercent(odds);
   const title = `${escapeMarkdown(a.tag)} ${chanceA}% · ${100 - chanceA}% ${escapeMarkdown(b.tag)}`;
-  const embed = versusCard(a, b, title, { melee: odds.game === 'Melee', footer: `${FOOTER} · ${odds.game}` });
+  const embed = versusCard(a, b, title, { melee: odds.game === 'Melee', footer: `${STARTGG_FOOTER} · ${odds.game}` });
   const tags = [bold(a.tag), bold(b.tag)];
   // slippi only shows on a melee:True report
   const withSlippi = Boolean(filters.melee);

@@ -4,6 +4,7 @@ import { BIG_EVENT_ATTENDEES, hasTooBigEvent, messageEnabled, messageSettings, t
 import { isOptedOut, registrants, serverMembers } from '../accounts.js';
 import { cantMakeEvents, ensureDiscordEvent } from '../discord-events.js';
 import { DAY, HOUR, secondsNow } from '../time.js';
+import { askTogether } from './channels.js';
 import { correctPlacements, postResults, verifyTopEight } from './results.js';
 import { crewIds, endTime, named, overAt, shouldForgetTournament, trackTournament } from './saved-tournament.js';
 import { currentChannel, health } from './shared.js';
@@ -91,10 +92,20 @@ export function autoTrack(tournament, now = secondsNow()) {
   return true;
 }
 
+// with a lot of players across the servers, each one's sign-ups get read less often, up to every half hour, or that alone
+// would fill start.gg's line. someone new still gets read on the next check
+const PLAYERS_PER_WAIT = 500;
+const LONGEST_WAIT = 25 * 60;
+const signUpsWait = () => Math.min(LONGEST_WAIT, 5 * 60 * Math.floor((startgg.currentPass()?.everyone.size ?? 0) / PLAYERS_PER_WAIT));
+
 // tournaments tracked players signed up for since the last check
 async function findTournaments() {
-  const tracked = Object.values(state.players).map((player) => player.userId);
-  for (const [userId, tournaments] of await startgg.getUpcomingTournaments(tracked)) {
+  const now = secondsNow();
+  const wait = signUpsWait();
+  const due = () => Object.values(state.players).filter((player) => now - (player.signUpsAt ?? 0) >= wait).map((player) => player.userId);
+  const found = await askTogether('signUps', due, async (ids) => new Map(await startgg.getUpcomingTournaments(ids)));
+  for (const userId of found.keys()) if (state.players[userId]) state.players[userId].signUpsAt = now;
+  for (const [userId, tournaments] of found) {
     for (const found of tournaments) {
       // bad end dates make old tournaments show up as upcoming
       if (secondsNow() > endTime(found)) continue;

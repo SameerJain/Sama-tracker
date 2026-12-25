@@ -454,17 +454,35 @@ test('someone in two servers that track the same tournament gets each DM once', 
   }
   assert.deepEqual(sent.map((each) => each.to).sort(), ['fan', 'only-server-a', 'only-server-b']);
 
-  // a TO moving the start makes it a new DM, from whichever server sees it first
+  // a TO moving the start a little sends nothing, or they could DM everyone every 5 minutes
   const moved = startAt + 600;
   mockApi(() => latest(moved));
   const again = [];
-  for (const server of ['server-b', 'server-a']) {
-    await guildLocal.run(server, async () => {
-      state.tournaments[1].startAt = moved;
-      await tracker.postDmReminders(dmChannel(again));
-    });
-  }
+  const checkBoth = async () => {
+    for (const server of ['server-b', 'server-a']) {
+      await guildLocal.run(server, async () => {
+        Object.assign(state.tournaments[1], { startAt: moved, dmStartSentFor: startAt });
+        await tracker.postDmReminders(dmChannel(again));
+      });
+    }
+  };
+  await checkBoth();
+  assert.deepEqual(again, []);
+  // an hour or more makes it a new DM, from whichever server sees it first
+  state.dmsSent = state.dmsSent.map((key) => key.replace(String(startAt), String(moved - 3600)));
+  await checkBoth();
   assert.deepEqual(again.map((each) => each.to).sort(), ['fan', 'only-server-a', 'only-server-b']);
+});
+
+test('no DMs go out while /notification-settings is switched off, since nobody could turn theirs off', async () => {
+  reset();
+  state.startDmPings = ['fan'];
+  state.tournaments = { 1: { id: 1, name: 'Local', slug: 'tournament/local', startAt: Math.floor(Date.now() / 1000) + 1800, tracked: { ...tracked }, reminder: {} } };
+  state.messages = { commandsOff: ['pings'] };
+  mockApi(() => assert.fail('no lookup'));
+  const sent = [];
+  await tracker.postDmReminders(dmChannel(sent));
+  assert.deepEqual([sent, state.tournaments[1].dmStartSentFor], [[], undefined]);
 });
 
 test('a start DM gets edited to past tense once the tournament starts', async () => {

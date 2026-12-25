@@ -1,4 +1,4 @@
-import { baseEmbed, colors, withSections } from '../embeds/shared.js';
+import { FOOTER, baseEmbed, colors, withSections } from '../embeds/shared.js';
 import { SWITCHES, commandsOn, messageSettings, switchedOn } from '../message-settings.js';
 import { t } from '../i18n/index.js';
 import { SUPPORT, publicSite } from '../master/guard.js';
@@ -46,6 +46,16 @@ function postLines() {
   return lines.length ? [`### ${t('Automatic posts')}`, ...lines] : [];
 }
 
+const links = (site) => t`-# [Website](${site}) · [Support server](${SUPPORT}) · [Privacy](${site}/privacy)`;
+
+// /help in a DM or group chat, where there's no server to go by
+export function aboutBot() {
+  const site = publicSite();
+  const lines = [t('I follow Smash players and tournaments on start.gg and post their results in your server, with stats, match calls and reminders.')];
+  lines.push(site ? t`Add me to a server: ${site}` : t('I work in servers. Run `/help` in one I\'m in to see what I do there.'));
+  return withSections(baseEmbed(colors.brand, FOOTER).setTitle(t('Sama-tracker')), [lines, ...(site ? [[links(site)]] : [])]);
+}
+
 // /help. full adds every /t-o command, the options and what posts on its own. the README has the rest. next is what a
 // server that isn't set up yet has to do first
 export function help(full = false, next = null) {
@@ -54,6 +64,6 @@ export function help(full = false, next = null) {
   if (full) sections.push(...(commandsOn('stats') ? [optionLines()] : []), postLines());
   else sections.push([availableCommands().some(({ name }) => name === 't-o') ? t('-# `/help verbose:True` adds the TO commands, options and automatic posts') : t('-# `/help verbose:True` adds the options and automatic posts')]);
   const site = publicSite();
-  if (site) sections.push([t`-# [Website](${site}) · [Support server](${SUPPORT}) · [Privacy](${site}/privacy)`]);
-  return withSections(baseEmbed(colors.brand).setTitle(t('Sama-tracker')), sections);
+  if (site) sections.push([links(site)]);
+  return withSections(baseEmbed(colors.brand, FOOTER).setTitle(t('Sama-tracker')), sections);
 }

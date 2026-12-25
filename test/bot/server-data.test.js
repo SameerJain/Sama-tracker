@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test, { beforeEach } from 'node:test';
 import { COMMAND_GROUPS } from '../../src/commands/groups.js';
+import { BOT_ACTIONS, needsRecentLogin } from '../../src/master/levels.js';
 import { deleteLeftServers, markLeft } from '../../src/master/server-data.js';
 import { MESSAGE_TYPES, messageSettings } from '../../src/message-settings.js';
 import { flushSave, forGuild, migrateLegacyToGuild, state } from '../../src/store.js';
@@ -96,9 +97,10 @@ test('a server the bot left keeps its name and data until the number of days on 
   assert.equal((await ownerSees('away')).name, 'Road Trip (left)');
 
   const guilds = new Map([['home', {}]]);
-  deleteLeftServers(guilds, left.at + 9999 * DAY);
-  assert.ok(state.guilds.away, '0 days keeps it for good');
-  for (const days of ['7', undefined]) assert.match((await asOwner('home', 'retention', { days })).error, /Pick how long/);
+  deleteLeftServers(guilds, left.at + 89 * DAY);
+  assert.ok(state.guilds.away, 'three months unless the owner picked less');
+  // start.gg's terms don't allow keeping it for good, which used to be a choice
+  for (const days of ['0', '7', undefined]) assert.match((await asOwner('home', 'retention', { days })).error, /Pick how long/);
   assert.ok((await asOwner('home', 'retention', { days: '30' })).said);
   assert.deepEqual(state.retention, { days: 30 });
   deleteLeftServers(guilds, left.at + 29 * DAY);
@@ -118,6 +120,18 @@ test('deleting a server the bot already left leaves no entry behind', async () =
   assert.equal((await adminSees()).servers.at(-1).name, 'away (left)');
   await asOwner('away', 'delete-server', { confirmed: true });
   assert.deepEqual(Object.keys(state.guilds), ['home']);
+});
+
+test('the owner can download everything but the logins, and nobody else can', async (t) => {
+  const { files: downloads, doc, click, said } = await openPage('/admin/controls');
+  const made = t.mock.method(doc, 'createElement');
+  await click('[data-act="download-everything"]');
+  assert.match(made.mock.calls[0].result.download, /^sama-tracker-\d{4}-\d\d-\d\d\.json$/);
+  const copy = JSON.parse(await downloads[0].text());
+  assert.deepEqual([copy.guilds.home.players[1].tag, copy.guilds.away.players[2].tag, copy.webSessions], ['Homebody', 'Traveler', undefined]);
+  assert.match(said(), /Downloaded a copy of everything saved/);
+  assert.equal(state.audit[0].what, 'Downloaded a copy of everything saved');
+  assert.deepEqual([BOT_ACTIONS['download-everything'], needsRecentLogin('download-everything', {})], ['owner', true]);
 });
 
 test('the page asks before a reset, Cancel changes nothing, and a copy has only this server\'s data', async (t) => {

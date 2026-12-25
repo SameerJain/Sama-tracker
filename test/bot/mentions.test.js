@@ -7,7 +7,7 @@ import { forGuild, state } from '../../src/store.js';
 state.channelId = 'posts';
 
 const client = { user: { id: 'bot-id', username: 'Sama-tracker' } };
-function message({ content, author = 'someone', mentioned = true, guildId = 'guild-1' }) {
+function message({ content, author = 'someone', mentioned = true, replied = false, guildId = 'guild-1' }) {
   const sent = [];
   // discord's reply returns a message, which has its own reply for the follow-ups
   const followUp = async (payload) => {
@@ -16,7 +16,8 @@ function message({ content, author = 'someone', mentioned = true, guildId = 'gui
   };
   return {
     sent, content, guildId, channelId: 'posts', author: { id: author, bot: author === 'bot' },
-    mentions: { has: (user) => mentioned && user?.id === 'bot-id' },
+    // discord counts a reply with its ping on unless it's told not to
+    mentions: { has: (user, { ignoreRepliedUser }) => user?.id === 'bot-id' && (mentioned || (replied && !ignoreRepliedUser)) },
     channel: { sendTyping: async () => {} },
     reply: followUp,
   };
@@ -25,6 +26,8 @@ function message({ content, author = 'someone', mentioned = true, guildId = 'gui
 test("bots and messages without a ping are ignored", async () => {
   assert.equal(await handleMention(message({ author: 'bot' }), client), false);
   assert.equal(await handleMention(message({ mentioned: false }), client), false);
+  // someone answering a post isn't asking anything, and what they said is never read
+  assert.equal(await handleMention(message({ mentioned: false, replied: true, content: 'lol he got washed' }), client), false);
 });
 
 test('an empty ping points at help, a made question gets refused', async () => {

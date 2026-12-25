@@ -17,10 +17,8 @@ import { reasonOf } from './users.js';
 
 // how long the bot can keep a server's data after the bot leaves it, in days
 export const RETENTION = {
-  0: 'Keep it until I delete it',
   30: 'Delete it after 30 days',
   90: 'Delete it after 90 days',
-  365: 'Delete it after a year',
 };
 
 // where a piece of /feedback stands
@@ -173,6 +171,12 @@ export const botActions = {
     state.aiLimits = limits;
     audit(viewer, 'Changed the AI limits', `$${limits.dollars} and ${limits.questions} questions a day`);
     return { said: 'Saved the AI limits.' };
+  },
+  // the one copy that isn't on the host. logins stay out of it
+  'download-everything': (viewer) => {
+    const { webSessions: _logins, ...data } = state;
+    audit(viewer, 'Downloaded a copy of everything saved');
+    return { said: 'Downloaded a copy of everything saved.', file: `sama-tracker-${new Date().toISOString().slice(0, 10)}.json`, data };
   },
   retention: (viewer, { days }) => {
     if (!Object.hasOwn(RETENTION, days)) return { error: 'Pick how long to keep it from the list.' };

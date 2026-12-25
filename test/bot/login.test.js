@@ -193,7 +193,11 @@ test('logging in again swaps the token, and a 6th browser ends the oldest one', 
   await back(await start('/login/start?again', { cookie: first }));
   assert.equal((await request('/api/me', { cookie: first })).status, 401);
   assert.equal(Object.keys(state.webSessions).length, 1);
-  for (let i = 0; i < 6; i += 1) logIn(MEMBER);
+  // only one that logs another out has to reach the backup
+  const backup = join(stateDir, 'state.json.bak');
+  const isIn = (cookie) => readFileSync(backup, 'utf8').includes(createHash('sha256').update(cookie.split('=')[1]).digest('base64url'));
+  assert.equal(isIn(logIn(MEMBER)), false);
+  for (let i = 0; i < 5; i += 1) logIn(MEMBER);
   assert.equal(Object.keys(state.webSessions).length, 5);
 });
 

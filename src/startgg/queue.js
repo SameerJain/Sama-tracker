@@ -1,8 +1,10 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
+import { alertOwner } from '../alert.js';
 import { ApiError } from '../errors.js';
 import { secondsNow } from '../time.js';
 
 const API_URL = 'https://api.start.gg/gql/alpha';
+const TOKEN_ADVICE = 'Nothing from start.gg works until there\'s a new one. Each lasts a year. Make one in start.gg Settings > Developer Settings and save it as STARTGG_TOKEN where the bot runs.';
 
 export const ULTIMATE = 1386;
 export const MELEE = 1;
@@ -26,17 +28,24 @@ const fromCommand = new AsyncLocalStorage();
 // each server with commands waiting, in turn order, holding its commands' queues in their turn order.
 // a server is in here only while one of its commands has a request waiting
 const servers = [];
+// the background checks. sets being called, streamed and finished right now go ahead of the slow checks, like looking for
+// new tournaments, which get every third turn. they shared one line until 100 servers' slow checks made results minutes late
+const live = [];
 const background = [];
+const isCheck = (queue) => queue === live || queue === background;
 let requestGap = 800;
 let nextSlot = 0;
 let timer;
 let dispatched = 0;
+let checksSent = 0;
 let limitedCount = 0;
 
 // tests run through hundreds of queued requests, so commands.test.js sets this to 0.
 // the rate limit itself is still covered by requests.test.js and queue.test.js on the real gap
 export function setRequestGap(ms) {
   requestGap = ms;
+  // a test that moved the clock ahead leaves this there, and the next one would really wait for it
+  nextSlot = 0;
 }
 
 // a command's queue also counts what it sent and how often start.gg said to slow down. wait, when given,
@@ -47,28 +56,32 @@ export const asCommand = (fn, wait, server = '') => fromCommand.run(Object.assig
 // the oldest saved copy a command has answered from, so its reply can say how old that is
 export function answeredFrom(at) {
   const queue = fromCommand.getStore();
-  if (queue && queue !== background) queue.savedAt = Math.min(queue.savedAt ?? at, at);
+  if (queue && !isCheck(queue)) queue.savedAt = Math.min(queue.savedAt ?? at, at);
 }
 export const savedAt = () => fromCommand.getStore()?.savedAt;
-export const inBackground = (fn) => fromCommand.run(background, fn);
+export const inBackground = (fn, { isLive = false } = {}) => fromCommand.run(isLive ? live : background, fn);
 // slippi.js keeps its own line the same way
-export const isBackground = () => fromCommand.getStore() === background;
+export const isBackground = () => isCheck(fromCommand.getStore());
 const waitingIn = (list) => list.reduce((sum, queue) => sum + queue.length, 0);
-export const queueLength = () => servers.reduce((sum, server) => sum + waitingIn(server), background.length);
+const checksWaiting = () => live.length + background.length;
+export const queueLength = () => servers.reduce((sum, server) => sum + waitingIn(server), checksWaiting());
 export const waitingFor = (id) => waitingIn(servers.find((server) => server.id === id) ?? []);
 
 // for the command that calls it, a function that says how many requests it has sent and has waiting, and
 // about how many seconds until the last one goes out. its server's other commands get a slot for each of
-// its own that's left, and every other server gets one for each of its server's turns
+// its own that's left, every other server gets one for each of its server's turns, and the background checks
+// get as many as all of those
 export function commandProgress() {
   const queue = fromCommand.getStore();
   return () => {
-    if (!queue || queue === background) return { sent: 0, waiting: 0, limited: 0, seconds: 0 };
+    if (!queue || isCheck(queue)) return { sent: 0, waiting: 0, limited: 0, seconds: 0 };
     if (!queue.length) return { sent: queue.sent, waiting: 0, limited: queue.limited, seconds: 0 };
     const home = servers.find((server) => server.id === queue.server) ?? [queue];
     const turns = home.reduce((sum, other) => sum + (other === queue ? queue.length : Math.min(other.length, queue.length)), 0);
     const elsewhere = servers.reduce((sum, server) => sum + (server === home ? 0 : Math.min(waitingIn(server), turns)), 0);
-    const seconds = Math.max(0, nextSlot - Date.now()) / 1000 + ((turns + elsewhere) * requestGap) / 1000;
+    // the background checks get every other slot while they have something waiting
+    const slots = turns + elsewhere + Math.min(checksWaiting(), turns + elsewhere);
+    const seconds = Math.max(0, nextSlot - Date.now()) / 1000 + (slots * requestGap) / 1000;
     return { sent: queue.sent, waiting: queue.length, limited: queue.limited, seconds };
   };
 }
@@ -94,10 +107,15 @@ function lineUp(queue) {
 function takeTurn() {
   const queue = fromCommand.getStore() ?? background;
   return new Promise((resolve) => {
-    if (queue !== background && !queue.length) lineUp(queue);
+    if (!isCheck(queue) && !queue.length) lineUp(queue);
     queue.push(resolve);
     sendNext();
   });
+}
+
+function checksTurn() {
+  if (!live.length || !background.length) return live.length ? live : background;
+  return checksSent % 3 === 2 ? background : live;
 }
 
 function sendNext() {
@@ -106,11 +124,11 @@ function sendNext() {
     timer = null;
     // a 429 pushed everything back since this was scheduled
     if (Date.now() < nextSlot) return sendNext();
-    // commands go ahead, but every 10th slot goes to the background checks when
-    // they have something waiting, so a busy night can't starve match calls
+    // commands go first, but every other slot goes to the background checks when they have something waiting. they're
+    // match calls and results for every server, and it was every 10th until one person's slow report held them all up
     dispatched++;
-    const server = dispatched % 10 === 0 && background.length ? null : servers.shift();
-    const queue = server ? server.shift() : background;
+    const server = dispatched % 2 === 0 && checksWaiting() ? null : servers.shift();
+    const queue = server ? server.shift() : checksTurn();
     const next = queue.shift();
     if (!next) return;
     // the command goes to the back of its server's line, and the server to the back of everyone's
@@ -118,7 +136,7 @@ function sendNext() {
       queue.sent++;
       if (queue.length) server.push(queue);
       if (server.length) servers.push(server);
-    }
+    } else checksSent++;
     nextSlot = Date.now() + requestGap;
     next();
     sendNext();
@@ -161,7 +179,7 @@ export function resetOutage() {
 // see if it's back. background checks and anything outside a command always go through
 function skipWhileDown() {
   const queue = fromCommand.getStore();
-  if (!queue || queue === background || !startggDownSince()) return false;
+  if (!queue || isCheck(queue) || !startggDownSince()) return false;
   if (Date.now() - lastProbe >= PROBE_EVERY_MS) {
     lastProbe = Date.now();
     return false;
@@ -174,8 +192,11 @@ function skipWhileDown() {
 // answer whichever server asked. each caller gets its own copy, so one server changing what it got can't change
 // another's. a pass is one check, so nothing is kept longer than that
 const sharedPass = new AsyncLocalStorage();
-export const sharingAcrossServers = (fn, everyone = []) => sharedPass.run({ answers: new Map(), everyone, startedAt: secondsNow() }, fn);
-// the pass going on: when it started, which is how old an answer in it can be, and the player ids every server in it tracks
+export const sharingAcrossServers = (fn, { everyone = [], fromEveryServer } = {}) => sharedPass.run({
+  answers: new Map(), everyone: new Set(everyone), fromEveryServer, startedAt: secondsNow(),
+}, fn);
+// the pass going on: when it started, which is how old an answer in it can be, the player ids every server in it tracks,
+// and fromEveryServer, which collects something else from each
 export const currentPass = () => sharedPass.getStore();
 
 // what commands are asking right now, so two asking the same thing at once share the answer
@@ -196,7 +217,7 @@ export async function query(text, variables, retries = 2) {
   // first, so a command ahead of this one can't join a request that's waiting for it to finish. only with a
   // wait, since any other request has to be in line by the time this returns for queueLength to count it
   if (queue?.wait) await myTurn();
-  const shared = sharedPass.getStore()?.answers ?? (queue && queue !== background ? pending : null);
+  const shared = sharedPass.getStore()?.answers ?? (queue && !isCheck(queue) ? pending : null);
   if (!shared || typeof variables === 'function') return ask(text, variables, retries);
   const key = JSON.stringify([text, variables ?? null, retries]);
   let answer = shared.get(key);
@@ -240,13 +261,14 @@ async function ask(text, variables, retries) {
   if (res.status === 429) limitedCount++;
   if (res.status === 429 && retries > 0) {
     const queue = fromCommand.getStore();
-    if (queue && queue !== background) queue.limited++;
+    if (queue && !isCheck(queue)) queue.limited++;
     nextSlot = Date.now() + 15_000;
     return ask(text, variables, retries - 1);
   }
   // start.gg's servers hiccup now and then, so a 502 gets the same retries as a timeout
   if (res.status >= 500 && retries > 0) return ask(text, variables, retries - 1);
   const body = await res.json().catch(() => ({}));
+  if ([401, 403].includes(res.status)) alertOwner('start.gg turned down the bot\'s token', TOKEN_ADVICE);
   if (!res.ok) throw new ApiError('start.gg', `start.gg: ${body.message ?? `HTTP ${res.status}`}`, res.status);
   if (body.errors) throw new ApiError('start.gg', `start.gg: ${body.errors[0].message}`, res.status);
   return body.data;

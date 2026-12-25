@@ -62,4 +62,9 @@ export const PINGS = {
   },
 };
 
+// a DM reaches someone outside the server, so only they can turn theirs on. TOs can still turn it off. splits off what
+// a TO can't change for someone else
+export const dmsAreTheirs = () => t('DMs are theirs to turn on, with `/notification-settings`.');
+export const isTheirs = (ping, on) => on && ping.startsWith('dm_');
+
 export const pingsOff = () => withSetup(t('Those notifications are off in this server.'), t('A TO can enable them in `/t-o auto-posts`.'));

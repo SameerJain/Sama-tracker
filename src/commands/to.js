@@ -2,8 +2,9 @@ import { PermissionFlagsBits, RESTJSONErrorCodes, escapeMarkdown } from 'discord
 import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
 import { serverMembers } from '../accounts.js';
-import { REG_ROLE } from '../message-settings.js';
+import { REG_ROLE, commandsOn } from '../message-settings.js';
 import { t } from '../i18n/index.js';
+import { publicSite } from '../master/guard.js';
 import { atLeast } from '../master/levels.js';
 import { MATCHMAKING } from './options.js';
 import { NO_PINGS, answer, replyEphemeral, sendEmbeds } from './replies.js';
@@ -93,9 +94,12 @@ function isTO(interaction) {
 }
 
 // the private no for someone who isn't a TO. doing finishes "Only TOs can", like "untrack someone else". no pointer
-// to /t-o role list, since /t-o is hidden from them
+// to /t-o role list, since /t-o is hidden from them. whoever runs the server can get in both ways, so it says how
 function notTO(interaction, doing) {
-  return replyEphemeral(interaction, t`Only TOs can ${doing}.`);
+  const line = t`Only TOs can ${doing}.`;
+  if (!managesServer(interaction)) return replyEphemeral(interaction, line);
+  const page = publicSite(`/servers/${interaction.guildId}`);
+  return replyEphemeral(interaction, `${line} ${page ? t`You manage this server, so you can do it here: ${page}` : t('You manage this server, so give yourself the TO role first.')}`);
 }
 
 // the member picked in user:, or a reply saying why there's nobody to change. null when it replied
@@ -141,7 +145,9 @@ async function toAdd(interaction) {
   const given = await changeRole(async () => member.roles.add(role ?? await makeRole(interaction.guild), 'added with /t-o role add'));
   if (!given) return answer(interaction, t`I couldn't give ${name} the TO role. That needs Manage Roles, with my role above TO.`);
   remember(user.id);
-  return answer(interaction, t`${name} is a TO now. ${t(TO_POWERS)}`);
+  const lines = [t`${name} is a TO now. ${t(TO_POWERS)}`, t('-# To let TOs see `/t-o` in Discord, allow their role on it in Server Settings > Integrations.')];
+  if (!commandsOn('setup')) lines.push(t('-# Changing settings needs Manage Server until **TO setup** is switched on, on the website.'));
+  return answer(interaction, lines.join('\n'));
 }
 
 // /t-o role set: a server manager can point the bot at a role that already exists

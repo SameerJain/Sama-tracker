@@ -24,7 +24,8 @@ const LONG_PROMPT = 100_000;
 const WEB_SEARCH = 0.01;
 
 // a day is buffalo's, so one evening's bracket doesn't land on two
-export const dayOf = (at) => new Date(at).toLocaleDateString('en-CA', { timeZone: DEFAULT_RECAP_SCHEDULE.timezone });
+const buffaloDay = new Intl.DateTimeFormat('en-CA', { timeZone: DEFAULT_RECAP_SCHEDULE.timezone });
+export const dayOf = (at) => buffaloDay.format(at);
 const daysBefore = (day, days) => new Date(Date.parse(day) - days * DAY_MS).toISOString().slice(0, 10);
 
 // when a day starts there. midnight is 4 or 5 hours behind utc's, whichever side of daylight saving it's on
@@ -158,8 +159,10 @@ function claudeTotals(days) {
 }
 
 const lastDays = (count, now) => Array.from({ length: count }, (_, i) => daysBefore(dayOf(now), i));
-const savedIn = (saved = {}, count, now) => Object.keys(saved)
-  .filter((day) => day > daysBefore(dayOf(now), count)).map((day) => saved[day]);
+function savedIn(saved = {}, count, now) {
+  const oldest = daysBefore(dayOf(now), count);
+  return Object.keys(saved).filter((day) => day > oldest).map((day) => saved[day]);
+}
 const runsIn = (day) => sum(Object.values(day?.commands ?? {}), ({ runs }) => runs);
 
 // how much one server uses the bot, for the server this runs in. the codes for people stay here

@@ -1,16 +1,17 @@
 // every feature the bot has, in the order they're usually listed, each with its /t-o feature-select command group and its
 // /t-o auto-posts and /t-o standings switches, so one row on the page turns a whole feature on or off. every group and every
-// post switch is in here once, which the test checks
+// post switch is in here once, which the test checks. local ones are about Buffalo, where the bot started, and get a table
+// of their own
 export const FEATURES = [
   { label: 'Meme posts', group: 'fun' },
   { label: 'Profile picture', group: 'pfp' },
-  { label: 'sam.ai', group: 'samai' },
+  { label: 'sam.ai', group: 'samai', local: true },
   { label: 'Smash helper', group: 'ask' },
   { label: 'Player tracking', group: 'tracking' },
   { label: 'Saved list', group: 'saved_list' },
   { label: 'Tournament tracking', group: 'tournament_tracking' },
   { label: 'Pings', group: 'pings' },
-  { label: 'Buffalo data', group: 'data' },
+  { label: 'Buffalo data', group: 'data', local: true },
   { label: 'Socials', group: 'socials' },
   { label: 'Matchmaking', group: 'matchmaking' },
   { label: 'Slippi ranked', group: 'slippi', posts: ['slippi'] },
@@ -27,10 +28,10 @@ export const FEATURES = [
   { label: 'Standings', posts: ['saved_results', 'weekly_results', 'saved_weekly'] },
   { label: 'Weekly recap for tracked players', posts: ['recap'] },
   { label: 'Upcoming this week', posts: ['upcoming'] },
-  { label: 'Bills fan posts', group: 'bills' },
-  { label: 'Sabres fan posts', group: 'sabres' },
-  { label: 'Bills game results', posts: ['bills'] },
-  { label: 'Sabres game results', posts: ['sabres'] },
+  { label: 'Bills fan posts', group: 'bills', local: true },
+  { label: 'Sabres fan posts', group: 'sabres', local: true },
+  { label: 'Bills game results', posts: ['bills'], local: true },
+  { label: 'Sabres game results', posts: ['sabres'], local: true },
   { label: 'Bot status and updates', group: 'status', posts: ['updates', 'archive_updates'] },
   { label: 'Feedback', group: 'feedback' },
   { label: 'TO setup', group: 'setup' },

@@ -130,6 +130,9 @@ async function registrations() {
 }
 
 // Discord can check known IDs in batches. start.gg has no reverse lookup by Discord name or ID.
+// shortcut: 2,000 people a preview, this server's own first, since a bot in 100 servers can know 500,000 and asking about
+// that many stalls every server's connection. check more in the background if a big server misses people
+const CHECKED_PER_PREVIEW = 2000;
 export async function serverAccounts(guild) {
   const candidates = new Map();
   function add(discordId, userId) {
@@ -137,12 +140,14 @@ export async function serverAccounts(guild) {
     if (!candidates.has(discordId)) candidates.set(discordId, new Set());
     candidates.get(discordId).add(String(userId));
   }
+  const registered = await registrations();
   for (const server of [state, ...Object.values(state.guilds)]) {
-    for (const [id, userId] of Object.entries(server.accounts ?? {})) add(id, userId);
     for (const [id, player] of Object.entries(server.links ?? {})) add(id, player.userId);
     for (const player of Object.values(server.players ?? {})) add(player.discordId, player.userId);
+    if (server === state) for (const player of registered) add(player.discordId, player.userId);
+    for (const [id, userId] of Object.entries(server.accounts ?? {})) add(id, userId);
   }
-  for (const player of await registrations()) add(player.discordId, player.userId);
+  for (const id of [...candidates.keys()].slice(CHECKED_PER_PREVIEW)) candidates.delete(id);
   const members = await serverMembers(guild, [...candidates.keys()]);
   for (const id of candidates.keys()) {
     if (!members.has(id) || members.get(id).user?.bot) candidates.delete(id);

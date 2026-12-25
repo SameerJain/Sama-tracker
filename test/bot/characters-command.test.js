@@ -39,7 +39,7 @@ async function characters(sets, values = {}) {
   await handleCommand(run);
   assert.equal(run.ephemeral, false, 'everyone in the channel sees it');
   const reply = replies(run).at(-1);
-  return reply.embeds.map((embed) => ({ game: embed.data.footer.text.replace('Sama-tracker by Samatron · ', ''), author: embed.data.author.name, text: embed.data.description }));
+  return reply.embeds.map((embed) => ({ game: embed.data.footer.text.replace('Sama-tracker by Samatron · start.gg · ', ''), author: embed.data.author.name, text: embed.data.description }));
 }
 
 test('game is an optional choice of ultimate or melee', () => {

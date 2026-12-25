@@ -24,8 +24,8 @@ export function gameDelay(nextDate, now = secondsNow()) {
 const RECENT_HOURS = 12;
 
 // the final without its box score when ESPN doesn't have one
-export async function finalCard(team, game) {
-  const details = await espn.getDetails(team, game.id).catch((err) => console.error(`${team} details for ${game.id} failed:`, err.message));
+export async function finalCard(team, game, asked = espn.getDetails(team, game.id)) {
+  const details = await asked.catch((err) => console.error(`${team} details for ${game.id} failed:`, err.message));
   return embeds.gameFinal(team, game, details);
 }
 
@@ -40,7 +40,7 @@ export async function postGameResults(team, postChannel = currentChannel(), sche
       const recent = game.date >= checkedAt - RECENT_HOURS * HOUR;
       if (sent.includes(game.id) || (!recent && posted.includes(game.id))) continue;
       if (messageEnabled(team, game.date + RECENT_HOURS * HOUR)) {
-        const card = await finalCard(team, game);
+        const card = await finalCard(team, game, schedules[`${team} ${game.id}`] ??= espn.getDetails(team, game.id));
         if (!messageEnabled(team, game.date + RECENT_HOURS * HOUR)) continue;
         await sendCard(postChannel, card);
         sent.push(game.id);

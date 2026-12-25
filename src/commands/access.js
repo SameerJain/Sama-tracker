@@ -3,7 +3,7 @@ import { inGuildContext, isMultiGuild, postsChannelId, state } from '../store.js
 import { activePause, commandsOn, commandsPaused, messageSettings, switchedOn, withSetup } from '../message-settings.js';
 import { t } from '../i18n/index.js';
 import { publicSite } from '../master/guard.js';
-import { ANYWHERE, COMMAND_GROUPS, MEMBER_SCOUT, STAT_COMMANDS, groupOf, webOnlyCommand } from './groups.js';
+import { ANYWHERE, COMMAND_GROUPS, MEMBER_SCOUT, STAT_COMMANDS, everythingOff, groupOf, webOnlyCommand } from './groups.js';
 
 // whether a command can run here, right now, and who gets to see the answer. the website is let past every switch, since
 // those are for discord. interaction.site is how much that person can do there, see master/levels.js, and
@@ -69,6 +69,13 @@ export function noChannelYet({ guildId }) {
   const line = withSetup(t('This server has no bot channel yet.'), t('A TO picks it with `/t-o auto-posts channel:`.'));
   const page = publicSite(`/servers/${guildId}`);
   return page ? `${line} ${t`Someone with Manage Server can set the bot up here: ${page}`}` : line;
+}
+
+// what /help says to do first in a server that isn't set up yet, or null
+export function startHere(interaction) {
+  if (!postsChannelId()) return noChannelYet(interaction);
+  const page = publicSite(`/servers/${interaction.guildId}/features`);
+  return page && everythingOff() ? t`Everything is still off. Someone with Manage Server can turn on what this server wants here: ${page}` : null;
 }
 
 // what to do when every post about what just got tracked is off here, or null when one is on

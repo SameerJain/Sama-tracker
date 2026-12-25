@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import { AsyncLocalStorage } from 'node:async_hooks';
+import { alertOwner } from './alert.js';
 
 // where state.json lives. STATE_DIR works anywhere, Railway sets its own when a volume is attached,
 // and anything else is wiped on redeploy, so the fallback is only for local runs. one file holds every
@@ -21,6 +22,7 @@ export const isMultiGuild = () => process.env.MULTI_GUILD === 'true';
 //
 // players are tracked players keyed by start.gg user id. links cache profiles by the Discord id connected
 // on start.gg. accounts are start.gg user ids keyed by the discord id connected to them, from participant lists.
+// signUpsAt on a player is when their upcoming tournaments were last read.
 // posted, streamed, called and dqs are set and entrant ids already announced.
 // regPings, streamPings and callPings are discord ids with /notification-settings registration, streams or calls on. regDmPings and
 // startDmPings are the same for the 1-hour DMs before registration closes and before the start.
@@ -28,7 +30,8 @@ export const isMultiGuild = () => process.env.MULTI_GUILD === 'true';
 //
 // tournaments are keyed by id: the ones tracked players are in, and tracked ones.
 //   tracked: { by, at, because? }. All tournaments use the server's automatic post settings.
-//   reminder: { deadline, next } is its reg reminder progress, next is the index in REG_REMINDER_HOURS.
+//   reminder: { deadline, next, askedAt } is its reg reminder progress, next is the index in REG_REMINDER_HOURS and askedAt when
+//   start.gg last said the close time.
 //   dmRegSentFor and dmStartSentFor are the close and start times its 1-hour DMs went out for.
 //   startDms are [channelId, messageId] of its start DMs, kept until they get edited to past tense once it starts.
 //   events are all its events from start.gg. notableUpsets are tracked players' big upset wins, saved as their sets
@@ -102,7 +105,8 @@ export const isMultiGuild = () => process.env.MULTI_GUILD === 'true';
 // emergency is the website's kill switch: { killed, awaiting, at }. killed stops every loop and command
 // (the page itself still answers, so it can be rolled back, deployed latest, or restarted from there).
 // awaiting is 'rollback' after a rollback until deploy latest clears it, so that button survives a restart.
-// retention is { days }, how long a server's data stays after the bot leaves it. 0 is for good.
+// retention is { days }, how long a server's data stays after the bot leaves it. start.gg's and discord's terms want it gone
+// once a server is done with the bot, so there's no keeping it for good.
 // ops is the bot's own side of that, { since, days }, each day being { up, limited, ai }: minutes online, start.gg rate
 // limits and what claude's answers cost.
 // users are the people who logged in to the website, by discord id: { name, avatar, twoFactor, firstAt, lastAt, admin, blocked }.
@@ -147,7 +151,7 @@ const empty = {
   ...structuredClone(emptyGuild),
   deploy: null, guilds: {}, funQueue: {}, funModel: null, billsMeta: {}, sabresMeta: {}, dmsSent: [], newGroupsSet: true, setupGroupSet: true, feedbackGroupSet: true, wrappedGroupSet: true,
   emergency: { killed: false, awaiting: null, at: null },
-  retention: { days: 0 },
+  retention: { days: 90 },
   ops: {},
   users: {}, webSessions: {}, audit: [], aiLimits: { dollars: 5, questions: 25 }, optedOut: [], blockedServers: {}, perksSet: true,
 };
@@ -160,17 +164,34 @@ function sameShape(value, fallback, key) {
   if (key === 'channelId' || key === 'regRole' || key === 'funModel') return value === null || typeof value === 'string';
   if (Array.isArray(fallback)) return Array.isArray(value);
   if (isPlainObject(fallback)) return isPlainObject(value);
+  if (typeof fallback === 'boolean') return typeof value === 'boolean';
   // what's left are null defaults like weeklyRecap and deploy, which are null or an object
   return value === null || isPlainObject(value);
 }
 
+// the lists where every entry is an object. one that isn't used to stop the whole bot from starting
+const LISTS_OF_OBJECTS = ['players', 'links', 'slippi', 'tournaments', 'discordEvents', 'users', 'webSessions'];
+
 // a valid file with the wrong shape shouldn't stick: one bad key falls back to its default instead of
-// crashing whoever reads it later
-function withDefaults(parsed, defaults) {
-  if (!isPlainObject(parsed)) return structuredClone(defaults);
+// crashing whoever reads it later, and one bad entry goes. where is whose data it is, for the log
+function withDefaults(parsed, defaults, where, dropped) {
+  if (!isPlainObject(parsed)) {
+    dropped.push(`everything in ${where}`);
+    return structuredClone(defaults);
+  }
   const out = { ...structuredClone(defaults), ...parsed };
   for (const [key, fallback] of Object.entries(defaults)) {
-    if (out[key] === undefined || !sameShape(out[key], fallback, key)) out[key] = structuredClone(fallback);
+    if (out[key] === undefined || !sameShape(out[key], fallback, key)) {
+      if (out[key] !== undefined) dropped.push(`${key} in ${where}`);
+      out[key] = structuredClone(fallback);
+    }
+  }
+  for (const key of LISTS_OF_OBJECTS) {
+    for (const [id, entry] of Object.entries(out[key] ?? {})) {
+      if (isPlainObject(entry)) continue;
+      dropped.push(`${key} ${id} in ${where}`);
+      delete out[key][id];
+    }
   }
   return out;
 }
@@ -207,9 +228,10 @@ function offWithTheRest(messages, older, added) {
 }
 
 export function cleanState(parsed) {
-  const out = withDefaults(parsed, empty);
+  const dropped = [];
+  const out = withDefaults(parsed, empty, 'the main data', dropped);
   for (const [id, guild] of Object.entries(out.guilds)) {
-    out.guilds[id] = withDefaults(guild, emptyGuild);
+    out.guilds[id] = withDefaults(guild, emptyGuild, `server ${id}`, dropped);
     // a server saved before these were one per bot had its own copy, which nothing reads now
     for (const key of GLOBAL_KEYS) delete out.guilds[id][key];
   }
@@ -226,8 +248,14 @@ export function cleanState(parsed) {
     renameSwitches(server.messages);
     // Older refreshes could leave a disconnected profile under its former Discord ID.
     for (const [id, player] of Object.entries(server.links)) {
-      if (player?.discordId !== id) delete server.links[id];
+      if (player.discordId !== id) delete server.links[id];
     }
+  }
+  // it used to have a for good and a year, which those terms don't allow
+  if (![30, 90].includes(out.retention.days)) out.retention = structuredClone(empty.retention);
+  if (dropped.length) {
+    console.error(`dropped saved data that had the wrong shape: ${dropped.join(', ')}`);
+    alertOwner('Some saved data had the wrong shape and was dropped', 'What went is in the host\'s log. A backup from the host may still have it.');
   }
   return out;
 }
@@ -318,6 +346,7 @@ function load() {
   } else if (fs.existsSync(`${FILE}.bak`)) {
     console.error(`no state file at ${FILE}, trying ${FILE}.bak`);
   } else return structuredClone(empty);
+  alertOwner('Started from the backup', 'The saved file was missing or unreadable, so up to the last hour of changes is gone and everyone has to log in again.');
   try {
     // the backup can be from before someone logged out or got blocked, so everyone logs in again
     return { ...read(`${FILE}.bak`), webSessions: {} };
@@ -389,8 +418,11 @@ export function syncToDisk(file, sync = fs.fsyncSync) {
 // a check saves after every set it posts, so a crash can't post it again, and each save rewrites the whole file,
 // which took a few hundred ms with many servers. so a save writes now unless the last write was under a second
 // ago, and the saves in that second share one write at its end. a crash in that second can repost what it
-// covered. what's still waiting gets written at exit
+// covered. what's still waiting gets written at exit.
+// shortcut: nothing else runs during a save, about 40ms at 100 servers and a second at 1,000 busy ones. the gap grows
+// with it, so saving stays under a tenth of the time. past that, give each server its own row in sqlite
 const SAVE_EVERY_MS = 1000;
+let gap = SAVE_EVERY_MS;
 let lastWrite = 0;
 let waiting = null;
 
@@ -408,7 +440,7 @@ export function save() {
   }
   const since = Date.now() - lastWrite;
   // a clock that went backwards writes now instead of waiting it out
-  if (since >= SAVE_EVERY_MS || since < 0) return flushSave();
+  if (since >= gap || since < 0) return flushSave();
   waiting ??= setTimeout(() => {
     try {
       flushSave();
@@ -416,7 +448,7 @@ export function save() {
       // the next save tries again
       console.error(`couldn't save state (${err.message})`);
     }
-  }, SAVE_EVERY_MS - since);
+  }, gap - since);
   waiting.unref?.();
 }
 
@@ -433,16 +465,28 @@ process.on('exit', () => {
 // stringifies the raw file, not the guild-scoped proxy, so saving inside one server keeps the others.
 // writes now, with anything waiting, for shutdown and for tests that read the file. backup writes the backup too, for a
 // change that a copy from an hour ago would take back, like logging someone out
-export function flushSave({ backup = false } = {}) {
+export function flushSave(options) {
+  try {
+    writeState(options);
+  } catch (err) {
+    alertOwner('Nothing the bot saves is getting written', err.message);
+    throw err;
+  }
+}
+
+function writeState({ backup = false } = {}) {
   if (backup) backedUpAt = 0;
   clearTimeout(waiting);
   waiting = null;
   lastWrite = Date.now();
+  const began = performance.now();
   fs.mkdirSync(stateDir, { recursive: true });
-  const text = JSON.stringify(raw, null, 2);
+  // not indented: that took seven times as long with 100 servers
+  const text = JSON.stringify(raw);
   fs.writeFileSync(`${FILE}.tmp`, text, { mode: 0o600 });
   syncToDisk(`${FILE}.tmp`);
   fs.renameSync(`${FILE}.tmp`, FILE);
+  gap = Math.max(SAVE_EVERY_MS, (performance.now() - began) * 10);
   saveCount++;
   if (Date.now() - backedUpAt > BACKUP_HOURS * 60 * 60 * 1000) {
     backedUpAt = Date.now();

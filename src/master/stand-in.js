@@ -55,7 +55,7 @@ function answerChannel(command, guild, by) {
     throw new Error(`You can't send messages in #${channel.name}, so this can't post there for you. Run it here instead.`);
   }
   if (!POSTS.has(command.name)) return null;
-  throw new Error('This one posts in the bot channel, and this server hasn\'t picked one yet. Pick it with /t-o auto-posts channel first.');
+  throw new Error('This one posts in the bot channel, and this server hasn\'t picked one yet. Pick it under Posts and channels first.');
 }
 
 // a command's name and boxes the way discord.js hands them to a handler. focused is a box still being typed in

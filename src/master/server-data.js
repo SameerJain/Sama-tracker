@@ -15,10 +15,12 @@ export function markLeft(id, name = null) {
   save();
 }
 
-// whether the bot's owner blocked this server, and then the bot is on its way out of it again
+// whether the bot's owner blocked this server, and then the bot is on its way out of it again. it won't join one whose
+// server owner has a blocked account either, but it stays in the ones it was already in
 // not async, since a wait here would let a quick add and remove finish in the wrong order
-export function leaveBlocked(guild) {
-  if (!Object.hasOwn(state.blockedServers, guild.id)) return false;
+export function leaveBlocked(guild, { joining = false } = {}) {
+  const ownerBlocked = joining && state.users[guild.ownerId]?.blocked;
+  if (!ownerBlocked && !Object.hasOwn(state.blockedServers, guild.id)) return false;
   guild.leave().catch((err) => console.error(`couldn't leave ${guild.name}, which is blocked (${err.message})`));
   return true;
 }
@@ -51,11 +53,11 @@ export function deleteServer(id, stillIn) {
   flushSave();
 }
 
-// deletes servers the bot left more days ago than its owner picked. 0 keeps them for good. guilds are the ones it's
-// in now. no guilds at all means no client has answered yet, which isn't the same as being in none
+// deletes servers the bot left more days ago than its owner picked. guilds are the ones it's in now. no guilds at all means no client
+// has answered yet, which isn't the same as being in none
 export function deleteLeftServers(guilds, now = secondsNow()) {
   const { days } = state.retention;
-  if (!isMultiGuild() || !days || !guilds) return;
+  if (!isMultiGuild() || !guilds) return;
   for (const [id, { left }] of Object.entries(state.guilds)) {
     if (!left || guilds.has(id) || left.at + days * DAY > now) continue;
     deleteServer(id, false);

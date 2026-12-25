@@ -40,9 +40,12 @@ export function organizers(page) {
     const name = personName(page, id);
     return [name, runButton('t-o role remove', 'Remove', { user: id }, name)];
   });
+  const tosCan = page.snap.settings.commandsOff.includes('setup')
+    ? 'TOs can change who the bot tracks. Switch on TO setup under Features to let them change its settings too.'
+    : "TOs can change the bot's settings and who it tracks.";
   return section(
     'TOs',
-    "TOs can change the bot's settings and who it tracks, in Discord and on this website. Anyone with Manage Server can too.",
+    `${tosCan} Anyone with Manage Server can do both on this website. To let TOs see /t-o in Discord, allow their role on it in Server Settings > Integrations.`,
     markup`
       ${facts(['Role', can(page, 'web-only') ? rolePicker(page) : toRole.id ? roleTag(page, toRole.id) : mute('Not made yet')])}
       ${table(['TO', ''], rows, 'None yet.')}

@@ -6,8 +6,10 @@ import '../helpers/bot.js';
 import { state } from '../../src/store.js';
 import { handleButton } from '../../src/commands/buttons.js';
 import { nothingPosts } from '../../src/commands/access.js';
-import { handleCommand } from '../../src/commands/index.js';
+import { COMMAND_GROUPS, worksInDMs } from '../../src/commands/groups.js';
+import { anywhereCommands, handleCommand } from '../../src/commands/index.js';
 import { forgetFunPosts } from '../../src/fun/index.js';
+import { MESSAGE_TYPES } from '../../src/message-settings.js';
 
 beforeEach(() => {
   state.messages = {};
@@ -89,6 +91,34 @@ test('with no bot channel yet, /help works anywhere, just for whoever ran it, an
 
   state.channelId = 'bots';
   assert.doesNotMatch((await run('help', { channelId: 'bots' })).embeds[0].data.description, /Start here|\[Website\]/);
+});
+
+test('/help in a new server with a channel says where to turn things on, until something is', async (t) => {
+  Object.assign(process.env, { DISCORD_CLIENT_SECRET: 'not a real one', SITE_URL: 'https://bot.example' });
+  t.after(() => { delete process.env.DISCORD_CLIENT_SECRET; delete process.env.SITE_URL; });
+  state.channelId = 'bots';
+  state.messages = { commandsOff: Object.keys(COMMAND_GROUPS), ...Object.fromEntries(Object.keys(MESSAGE_TYPES).map((type) => [type, false])) };
+  const opening = async () => (await run('help', { channelId: 'bots' })).embeds[0].data.description;
+  assert.match(await opening(), /### Start here\nEverything is still off\. Someone with Manage Server can turn on what this server wants here: https:\/\/bot\.example\/servers\/server\/features/);
+  state.messages.commandsOff = state.messages.commandsOff.filter((group) => group !== 'stats');
+  assert.doesNotMatch(await opening(), /Start here/);
+});
+
+test('/help in a DM says what the bot is and where to add it, and nothing else runs there', async (t) => {
+  const inDM = async (command) => {
+    const interaction = fakeInteraction(command, { guildId: null, guild: null });
+    await handleCommand(interaction);
+    return answer(interaction);
+  };
+  const about = (reply) => reply.embeds[0].data.description;
+  // nothing on it came from start.gg, which every other card credits
+  assert.equal((await inDM('help')).embeds[0].data.footer.text, 'Sama-tracker by Samatron');
+  assert.match(about(await inDM('help')), /I work in servers\. Run `\/help` in one I'm in/);
+  Object.assign(process.env, { DISCORD_CLIENT_SECRET: 'not a real one', SITE_URL: 'https://bot.example' });
+  t.after(() => { delete process.env.DISCORD_CLIENT_SECRET; delete process.env.SITE_URL; });
+  assert.match(about(await inDM('help')), /Add me to a server: https:\/\/bot\.example\n[\s\S]*\[Privacy\]\(https:\/\/bot\.example\/privacy\)/);
+  assert.deepEqual(anywhereCommands().map(({ name }) => name), ['help', 'go-bills', 'go-sabres']);
+  assert.equal(worksInDMs({ commandName: 'stats' }), false);
 });
 
 test('the separate command-channel options are gone in both modes', async () => {

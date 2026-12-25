@@ -1,7 +1,7 @@
 import * as startgg from '../startgg/index.js';
 import * as embeds from '../embeds/index.js';
 import { t } from '../i18n/index.js';
-import { state, save } from '../store.js';
+import { guildId, state, save } from '../store.js';
 import { messageEnabled } from '../message-settings.js';
 import { secondsNow } from '../time.js';
 import { alertOnce, linkedTo, playingIn } from './pings.js';
@@ -13,6 +13,23 @@ import { currentChannel } from './shared.js';
 const NEXT = { type: 'next', name: 'a next opponent', posted: 'nextPosted', watched: 'nextPosts', minutes: 60 };
 // which unplayed set needs a player soonest: called, queued, ready, then waiting
 const SOONEST = [6, 7, 4, 1];
+
+// someone with nothing to play gets looked at this often instead of on every check, unless they're in a saved tournament
+// that's going on. idle is each server's people who had nothing, by player id, and it's in memory since a restart can
+// just look again
+const IDLE_SECONDS = 5 * 60;
+const idle = new Map();
+
+function worthAsking(people, now) {
+  const server = guildId() ?? '';
+  if (!(now - idle.get(server)?.since < IDLE_SECONDS)) idle.set(server, { since: now, ids: new Set() });
+  const { ids } = idle.get(server);
+  const entered = new Set(Object.values(state.tournaments).filter((each) => isLive(each, now)).flatMap((each) => each.userIds ?? []).map(String));
+  return people.filter((person) => !ids.has(person.playerId) || entered.has(String(person.userId)));
+}
+
+// for tests
+export const forgetIdle = () => idle.clear();
 
 // who is in a set, the same whichever order start.gg lists the slots or a team's players in. posting builds it
 // from the set and the follow-up from getSetPairings, so the two compare
@@ -69,13 +86,15 @@ async function candidates(people) {
     }
   }
 
-  const playerIds = people.map((player) => player.playerId);
+  const playerIds = worthAsking(people, now).map((player) => player.playerId);
   let more = new Set();
   if (playerIds.length) {
     try {
       const next = await startgg.getNextSets(playerIds);
       more = next.more;
       for (const set of next.sets) found.set(set.id, set);
+      const playing = new Set(next.sets.filter((set) => live(set, now)).flatMap((set) => set.sides.flatMap((side) => side.playerIds)));
+      for (const id of playerIds) if (!playing.has(id)) idle.get(guildId() ?? '').ids.add(id);
       // a full page can leave sets out, like the rest of a round-robin pool, and start.gg doesn't say what order it
       // lists them in. so those players get their own sets read whole in each event going on now, unless a tracked
       // tournament's whole event was just read

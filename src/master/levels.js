@@ -55,6 +55,7 @@ export const BOT_ACTIONS = {
   'fun-model': 'owner',
   'clear-fun-queue': 'owner',
   'ai-limits': 'owner',
+  'download-everything': 'owner',
   retention: 'owner',
   'block-server': 'owner',
   'unblock-server': 'owner',
@@ -64,5 +65,5 @@ export const BOT_ACTIONS = {
 // can't be told to ask for a password again, so it doesn't stop someone at the owner's own computer. stopping the bot isn't
 // here, since that can't wait
 export const needsRecentLogin = (action, { op } = {}) => (
-  ['delete-server', 'export-server', 'make-admin', 'remove-admin'].includes(action)
+  ['delete-server', 'export-server', 'download-everything', 'make-admin', 'remove-admin'].includes(action)
   || (action === 'emergency' && ['rollback', 'deploy'].includes(op)));

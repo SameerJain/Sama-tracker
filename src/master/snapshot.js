@@ -168,6 +168,8 @@ export async function mySnapshot(viewer) {
   const theirs = viewer.owner || viewer.admin ? everyone : everyone.filter(({ id }) => guilds.some((guild) => guild.id === id));
   let unsure = false;
   const checked = await Promise.all(theirs.map(async (server) => {
+    // staff open every server whatever discord says, so asking it about each one would only hold everything else up
+    if (viewer.owner || viewer.admin) return { ...server, level: viewer.owner ? 'owner' : 'admin' };
     const access = await accessIn(viewer, server.id).catch(() => {
       unsure = true;
     });

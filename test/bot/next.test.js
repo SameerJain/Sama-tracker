@@ -8,6 +8,7 @@ import { state, flushSave } from '../../src/store.js';
 import * as tracker from '../../src/tracker/index.js';
 import { colors } from '../../src/embeds/shared.js';
 import * as startgg from '../../src/startgg/index.js';
+import { forgetIdle } from '../../src/tracker/next.js';
 
 // next opponent cards: a set with both players known that hasn't started, for /notification-settings next and tracked tournaments
 
@@ -107,6 +108,8 @@ const run = async (channel) => {
 const titles = (channel) => channel.sent.map((each) => each.embeds[0]?.data.title);
 
 beforeEach(() => {
+  startgg.setRequestGap(0);
+  forgetIdle();
   Object.assign(state, {
     messages: {}, players: {}, links: {}, tournaments: {}, nextPings: [], nextPosted: [], nextPosts: [], buttons: [],
     threads: { 'tournament/weekly': { id: 'thread-7', at: now, channelId: 'c1', messageId: 'starter', pinned: false } },
@@ -141,6 +144,28 @@ test('a /notification-settings next person gets their first opponent with a ping
   assert.deepEqual(state.nextPosts.map(({ setId, key, channelId, messageId, discordIds, text }) => [setId, key, channelId, messageId, discordIds, text]),
     [['501', '501:10:99', 'c1', 'm1', ['d10'], 'Next opponent']]);
   assert.deepEqual(state.buttons.map(({ setId, messageId }) => [setId, messageId]), [['501', 'm1']]);
+});
+
+test('someone with nothing to play is asked about every 5 minutes, and on every check once they\'re in one', async (t) => {
+  state.links = Object.fromEntries([[1, 10], [2, 20], [3, 30]].map(([userId, playerId]) => [`d${playerId}`, { userId, playerId, tag: NAMES[playerId], discordId: `d${playerId}` }]));
+  state.nextPings = ['d10', 'd20', 'd30'];
+  // 20 is in a saved tournament that's going on, and only 10 has a set
+  state.tournaments = { 8: { id: 8, ...elsewhere, entries: [], userIds: [2] } };
+  serve({ next: { 10: [unplayed('501', [10, 99], { tournament: elsewhere })] } });
+  const channel = fakeChannel();
+  const askedNow = async () => {
+    asked = [];
+    await tracker.postNextOpponents(channel);
+    return asked;
+  };
+  assert.deepEqual(await askedNow(), ['p10', 'p20', 'p30']);
+  assert.deepEqual(await askedNow(), ['p10', 'p20']);
+  // someone who just turned the ping on is new to it
+  state.links.d40 = { userId: 4, playerId: 40, tag: 'Last', discordId: 'd40' };
+  state.nextPings.push('d40');
+  assert.deepEqual(await askedNow(), ['p10', 'p20', 'p40']);
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() + 5 * 60_000 });
+  assert.deepEqual(await askedNow(), ['p10', 'p20', 'p30', 'p40']);
 });
 
 test('a tracked tournament posts everyone\'s next opponent but leaves round 1 out', async () => {
@@ -251,6 +276,7 @@ test('a finished set from start.gg is never a next opponent', async () => {
 
   // and they don't count toward which set is soonest
   api.next[10].push(unplayed('663', [10, 40], { round: 3, tournament: elsewhere }));
+  forgetIdle();
   await run(channel);
   assert.deepEqual(titles(channel), ['Next opponent · Active vs Last']);
 });

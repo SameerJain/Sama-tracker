@@ -2,7 +2,9 @@
 // process, loaded with node --import. FAKE_BOT in the env is the scenario, as json. nothing here can reach the
 // real discord: login never connects, and fetch only ever answers from this file
 import { mkdirSync } from 'node:fs';
+import { syncBuiltinESMExports } from 'node:module';
 import { join } from 'node:path';
+import timers from 'node:timers/promises';
 import { Client, Events, PermissionFlagsBits } from 'discord.js';
 
 const GIVE_UP_MS = 20_000;
@@ -18,10 +20,22 @@ console.log = (...line) => {
   realLog(...line);
 };
 
+// the bot waits a minute before giving up on a login, which a test only needs to know about
+const realWait = timers.setTimeout;
+timers.setTimeout = (ms, ...rest) => {
+  say('waits', ms);
+  return realWait(0, ...rest);
+};
+syncBuiltinESMExports();
+
 const { setRequestGap } = await import('../../src/startgg/queue.js');
 setRequestGap(0);
 
 globalThis.fetch = async (url, options) => {
+  if (url === process.env.ALERT_WEBHOOK) {
+    say('alert', JSON.parse(options.body).content);
+    return { ok: true };
+  }
   if (String(url).includes('api.anthropic.com')) {
     const request = JSON.parse(options.body);
     return new Response(JSON.stringify({
@@ -137,7 +151,7 @@ async function afterBoot(client) {
   for (const spec of scenario.messages ?? []) {
     const message = {
       guildId: process.env.GUILD_ID, channelId: process.env.CHANNEL_ID, content: spec.content, author: { id: 'mentioner' },
-      mentions: { users: { has: () => true } }, channel: { sendTyping: async () => say('typing') },
+      mentions: { has: () => true }, channel: { sendTyping: async () => say('typing') },
       reply: async (payload) => {
         if (spec.fails) throw Error('missing reply permission');
         say('mention', payload);
@@ -148,6 +162,8 @@ async function afterBoot(client) {
   }
   for (const guild of scenario.joins ?? []) client.emit(Events.GuildCreate, fakeGuild(guild));
   for (const guild of scenario.leaves ?? []) client.emit(Events.GuildDelete, fakeGuild(guild));
+  for (const guildId of scenario.channelsGone ?? []) client.emit(Events.ChannelDelete, { guildId });
+  if (scenario.disconnect) client.emit(Events.ShardDisconnect, { code: scenario.disconnect }, 0);
   await new Promise((resolve) => setTimeout(resolve, scenario.settle ?? 30));
   // a folder where the temp file goes makes the save on the way out throw
   if (scenario.saveFails) mkdirSync(join(process.env.STATE_DIR, 'state.json.tmp'));

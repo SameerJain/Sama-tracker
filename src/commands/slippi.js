@@ -3,9 +3,11 @@ import * as startgg from '../startgg/index.js';
 import * as slippi from '../slippi/index.js';
 import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
+import { TRACK_LIMITS, trackedCount, trackingRoom } from '../message-settings.js';
 import { slippiEntry } from '../tracker/index.js';
 import { asKept } from '../accounts.js';
 import { t } from '../i18n/index.js';
+import { SUPPORT } from '../master/guard.js';
 import { confirmable, undoRow } from './confirm.js';
 import { didYouMean, linkedPlayer } from './people.js';
 import { NO_PINGS, answer, replyEphemeral, replyEphemeralAfterDefer, sendEmbeds } from './replies.js';
@@ -100,6 +102,7 @@ async function slippiAdd(interaction) {
   if (!profile) return;
 
   const existing = state.slippi[profile.uid];
+  if (!existing && !trackingRoom('slippi')) return answer(interaction, tooMany());
   // the rank check moves an existing entry's numbers, so a rank change can't go unposted
   const entry = existing ?? slippiEntry(profile);
   if (player) entry.userId = player.userId;
@@ -117,6 +120,8 @@ async function slippiAdd(interaction) {
   const cards = embeds.slippiRank(profile, { entry, players: state.players, characterFile });
   await answer(interaction, lines.join('\n'), { embeds: cards, files });
 }
+
+const tooMany = () => t`This server already has ${TRACK_LIMITS.slippi} people on the Slippi watchlist, the most one server can. Take someone off first, or ask for more in the support server: ${SUPPORT}`;
 
 function hasAnotherCode({ name: saved, code }, { who, self, to }) {
   const name = escapeMarkdown(saved);
@@ -158,21 +163,23 @@ function slippiRemove(interaction) {
 
 // an Undo button puts them back for a minute after, with the saved rank and season that /slippi add would start over
 function takeOff(interaction, entry) {
+  const kept = { entry, before: trackedCount('slippi') };
   delete state.slippi[entry.uid];
   state.slippiSkipped.push(entry.uid);
   save();
   return interaction.reply({
     content: t`Took ${escapeMarkdown(entry.name)} (${entry.code}) off the Slippi watchlist.`,
-    components: undoRow(interaction, 'slippi_remove', entry.uid, entry),
+    components: undoRow(interaction, 'slippi_remove', entry.uid, kept),
     ...NO_PINGS,
   });
 }
 
 confirmable('slippi_remove', {
   command: '/slippi remove',
-  authorize: (press, _uid, entry) => ownedBy(press.user.id, entry) || isTO(press),
-  undo: (entry) => {
+  authorize: (press, _uid, { entry }) => ownedBy(press.user.id, entry) || isTO(press),
+  undo: ({ entry, before }) => {
     if (state.slippi[entry.uid]) return t`${escapeMarkdown(entry.name)} is already back on the Slippi watchlist.`;
+    if (!trackingRoom('slippi', before)) return tooMany();
     putOn(asKept(entry));
     return t`Put ${escapeMarkdown(entry.name)} (${entry.code}) back on the Slippi watchlist, with the same rank history as before.`;
   },

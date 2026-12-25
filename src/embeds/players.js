@@ -1,12 +1,12 @@
 import { listOf } from '../i18n/index.js';
 import { switchedOn } from '../message-settings.js';
 import { startggUrl } from '../startgg/index.js';
-import { CHARACTERS_SHOWN, FOOTER, baseEmbed, characterRank, colors, count, playerCard, playerLink, t, thumbnail } from './shared.js';
+import { CHARACTERS_SHOWN, STARTGG_FOOTER, baseEmbed, characterRank, colors, count, playerCard, playerLink, t, thumbnail } from './shared.js';
 
 // file is the uploaded art of their main. no game means it covers every game. note goes at the bottom.
 // searched is how many sets got looked through across every game
 export function characters(player, usage, { game, file, note, searched = 0 } = {}) {
-  const embed = playerCard(player, undefined, game ? `${FOOTER} · ${game}` : undefined)
+  const embed = playerCard(player, undefined, game ? `${STARTGG_FOOTER} · ${game}` : undefined)
     .setAuthor({ name: game === 'Melee' ? t('Melee characters') : t('Characters') });
   if (file) embed.setThumbnail(`attachment://${file}`);
   if (!usage.reported) {

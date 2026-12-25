@@ -1,5 +1,6 @@
 import { buffaloContext, eastern } from '../buffalo/stats.js';
 import { eventHistory } from '../commands/history.js';
+import { commandsOn } from '../message-settings.js';
 import {
   attendeesHidden, findUpcomingTournaments, getParticipants, getPlayer, getPlayerById, getRegistration, getSetHistory, getTopEight,
   startggUrl,
@@ -43,6 +44,7 @@ async function upcomingTournaments({ name, gameId } = {}, question) {
   }
   const upstate = /\bupstate\s+(?:ny|new york)\b/i.test(question);
   const title = /^(?:super\s*)?(?:majors?|regionals?)$/i.test(name?.trim()) ? undefined : name?.trim();
+  if (!title && !upstate && !commandsOn('data')) return { error: 'This needs a tournament or series name here. For a city or a region, use web_search.' };
   const gameIds = gameId ? [gameId] : SMASH_GAMES;
   const found = await findUpcomingTournaments({ name: title, addrState: upstate ? 'NY' : undefined, gameIds });
   let scope = 'Upcoming Smash tournaments within 60 miles of Buffalo. Check other regions and tiers with web_search.';

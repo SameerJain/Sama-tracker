@@ -224,7 +224,11 @@ test('the last call waits until 6 hours before registration closes', async () =>
   assert.equal(state.tournaments[1].reminder.next, 3);
   assert.equal(tracker.nextRegReminder(closesAt), 3);
 
+  // with it hours away, start.gg isn't asked again until an hour has passed, which is how a TO moving it gets noticed
   closesAt = now + 5 * 3600;
+  await tracker.postRegReminders(channel);
+  assert.equal(sent.length, 0);
+  state.tournaments[1].reminder.askedAt -= 3600;
   await tracker.postRegReminders(channel);
   assert.equal(sent.length, 1);
   assert.equal(sent[0].content, '<@fan> last call');
@@ -251,6 +255,8 @@ test('the last-call reminder preset sends only the 6 hour call', async () => {
   assert.equal(sent.length, 0);
   assert.equal(state.tournaments[1].reminder.next, 0);
 
+  // 5 minutes from due by the time it saved, so it's asked about again right away
+  state.tournaments[1].reminder.deadline = now + 6 * 3600 + 300;
   closesAt = now + 5 * 3600;
   await tracker.postRegReminders(channel);
   assert.equal(sent.length, 1);

@@ -90,6 +90,15 @@ export const retention = ({ snap }) =>
     ),
   );
 
+export const backup = () =>
+  section(
+    'Backup',
+    "A copy of every server's data, for if the host ever loses it. To go back to it, save it as state.json where the bot keeps its data.",
+    markup`
+      ${actions(actionButton('download-everything', 'Download everything'))}
+      <p class="mute">It has people's Discord IDs and questions in it, so keep it private.</p>`,
+  );
+
 export function developerStats({ snap: { uptime, deploy, railwayProject, siteUrl } }) {
   const railway = railwayProject ? `https://railway.com/project/${encodeURIComponent(railwayProject)}` : 'https://railway.com/dashboard';
   return section(

@@ -1,5 +1,6 @@
 import { isMultiGuild, state } from './store.js';
 import { DEFAULT_RECAP_SCHEDULE, DEFAULT_UPCOMING_SCHEDULE } from './stats/reports.js';
+import { secondsNow } from './time.js';
 
 // /t-o standings adds separate posts without changing the saved-list filters.
 export const STANDINGS = {
@@ -139,14 +140,17 @@ export const aiAllowed = () => !isMultiGuild() || Boolean(state.perks?.ai);
 
 // how much one server can have tracked at once, since every server's checks share start.gg's 80 requests a minute. the
 // bot's owner can lift it for one. tournaments that are over don't count. entrants is the most in one event, since a live
-// one gets read whole every 30 seconds. socials is links in /socials, which only take up space
-export const TRACK_LIMITS = { players: 100, tournaments: 10, entrants: 256, socials: 50 };
+// one gets read whole every 30 seconds. slippi is the watchlist, which shares one request a second. events is discord events
+// still to come, each kept up with start.gg. socials is links in /socials, which only take up space
+export const TRACK_LIMITS = { players: 100, tournaments: 10, entrants: 256, slippi: 100, events: 20, socials: 50 };
 const isLimited = () => isMultiGuild() && !state.perks?.unlimited;
 export const isTooBig = (entrants) => isLimited() && (entrants ?? 0) > TRACK_LIMITS.entrants;
 export const hasTooBigEvent = ({ events }) => (events ?? []).some(({ numEntrants }) => isTooBig(numEntrants));
 const COUNTS = {
   players: () => Object.keys(state.players).length,
   tournaments: () => Object.values(state.tournaments).filter((tournament) => tournament.tracked && !tournament.resultsPosted).length,
+  slippi: () => Object.keys(state.slippi).length,
+  events: () => Object.values(state.discordEvents).filter(({ gone, startAt }) => !gone && startAt > secondsNow()).length,
   socials: () => state.socials.length,
 };
 export const trackedCount = (kind) => COUNTS[kind]();

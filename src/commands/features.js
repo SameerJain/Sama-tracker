@@ -1,6 +1,7 @@
 import { state, save } from '../store.js';
 import { AI_GROUPS, STAT_REPLY_MODES, aiAllowed, messageSettings } from '../message-settings.js';
 import { t } from '../i18n/index.js';
+import { SUPPORT } from '../master/guard.js';
 import { atLeast } from '../master/levels.js';
 import { COMMAND_GROUPS } from './groups.js';
 import { syncPicker } from './picker.js';
@@ -32,7 +33,7 @@ async function commandGroups(interaction) {
   if (!isTO(interaction)) return notTO(interaction, t('turn commands on or off'));
   // off, there'd be nothing left in discord to turn it back on with
   if (on !== null && group === 'setup' && !atLeast(interaction.site, 'manager')) return replyEphemeral(interaction, t('Someone with Manage Server can switch the setup commands, on the bot\'s website.'));
-  if (on && AI_GROUPS.includes(group) && !aiAllowed()) return replyEphemeral(interaction, t('AI commands aren\'t open to this server yet. Ask the bot\'s owner.'));
+  if (on && AI_GROUPS.includes(group) && !aiAllowed()) return replyEphemeral(interaction, t`AI commands aren't open to this server yet. Ask in the support server: ${SUPPORT}`);
   const changed = [];
   const next = { ...state.messages };
   if (on !== null) {

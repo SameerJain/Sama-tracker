@@ -3,7 +3,7 @@ import { characterUsage } from '../stats/characters.js';
 import { againstSeed, averageFinish, bestFinish, biggestUpsets, placementLine, sized, upsetLine } from './results.js';
 import { DAY } from '../time.js';
 import {
-  FOOTER, LEANS_SHOWN, baseEmbed, bold, closeLine, colors, count, gameCount, playerCard, section, seedLine, shortRecord,
+  STARTGG_FOOTER, LEANS_SHOWN, baseEmbed, bold, closeLine, colors, count, gameCount, playerCard, section, seedLine, shortRecord,
   sparkline, streaks, sweepLine, t, thumbnail, topText, winLetter, winLoss, withLines,
 } from './shared.js';
 
@@ -28,7 +28,7 @@ export function progress(player, periods, { verbose = false, characterSets = nul
   }
   return games.flatMap((game) => {
     const lines = gameLines(periods, game, { days, verbose, characterSets });
-    return withLines(playerCard(player, title, `${FOOTER} · ${game}`), lines);
+    return withLines(playerCard(player, title, `${STARTGG_FOOTER} · ${game}`), lines);
   });
 }
 

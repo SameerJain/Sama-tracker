@@ -9,6 +9,7 @@ import { groupOf, webOnlyCommand } from '../commands/groups.js';
 import { handleCommand } from '../commands/index.js';
 import { failureMessage } from '../commands/replies.js';
 import { inTurn } from '../commands/turns.js';
+import { SUPPORT } from './guard.js';
 import { atLeast } from './levels.js';
 import { searchMembers } from './options.js';
 import { standIn } from './stand-in.js';
@@ -77,7 +78,7 @@ export const DISCORD_ONLY = ['registration-warn', 'matchmaking search'];
 function cantRun({ name }, { level }, discord) {
   const group = groupOf(name);
   if (!discord && DISCORD_ONLY.includes(name)) return `/${name} pings people, so it only runs in Discord.`;
-  if (AI_GROUPS.includes(group) && !aiAllowed() && !atLeast(level, 'owner')) return `/${name} isn't open to this server yet. Ask the bot's owner.`;
+  if (AI_GROUPS.includes(group) && !aiAllowed() && !atLeast(level, 'owner')) return `/${name} isn't open to this server yet. Ask in the support server: ${SUPPORT}`;
   if (group === 'setup') return setupLocked(level);
 }
 

@@ -7,7 +7,8 @@ import { language, t } from '../i18n/index.js';
 import { inAskQueue } from './ask-queue.js';
 import { OverBudget, claudeClient } from './claude.js';
 import { fitResult } from './fit-result.js';
-import { CHECK_ANSWER, SYSTEM, TRY_AGAIN } from './helper-prompt.js';
+import { commandsOn } from '../message-settings.js';
+import { CHECK_ANSWER, NOT_BUFFALO, SYSTEM, TRY_AGAIN } from './helper-prompt.js';
 import { TOOLS, lookUp as realLookUp } from './lookups.js';
 
 const defaultClient = claudeClient(90_000);
@@ -45,7 +46,7 @@ export async function askSmash(text, {
   const question = String(text ?? '').trim().slice(0, 2000);
   if (!question) return t('Ask something, like "how often did Tea attend" or "how do I beat Snake".');
   if (/how (?:were|are) (?:you|u) made|who (?:made|created|built) you/i.test(question)) {
-    return t('I don\'t answer that. `/help` lists what I can do, or try `/ask-me` with a Smash question.');
+    return t('I\'m an AI, and beyond that I don\'t answer that. `/help` lists what I can do, or try `/ask-me` with a Smash question.');
   }
   if (!client) return localAnswer(question);
   return inAskQueue(async () => {
@@ -83,17 +84,19 @@ const textOf = (content) => content.filter((block) => block.type === 'text').map
 
 // null when claude runs out of turns, or its second try still isn't about the question
 async function answerQuestion(question, { client, lookUp, history, signal }) {
+  // a server without the Buffalo commands isn't in Buffalo
+  const local = commandsOn('data');
   const messages = [{ role: 'user', content: JSON.stringify({
     question, previousHelperExchanges: history,
-    localPlayers: matchBuffaloPlayers(question).map(buffaloPlayerLine), coverage: buffaloTotals(),
+    ...(local && { localPlayers: matchBuffaloPlayers(question).map(buffaloPlayerLine), coverage: buffaloTotals() }),
     commands: availableCommands().map(({ name, description, options }) => ({ name, description, options })),
     resources,
   }) }];
-  const system = `${SYSTEM}\nCurrent UTC time: ${new Date().toISOString()}. Server language: ${language()}.`;
+  const system = `${SYSTEM}${local ? '' : `\n${NOT_BUFFALO}`}\nCurrent UTC time: ${new Date().toISOString()}. Server language: ${language()}.`;
   let triedAgain = false;
   for (let turn = 0; turn < MAX_TURNS; turn++) {
     signal.throwIfAborted();
-    const request = { model: HELPER_MODEL, max_tokens: 16000, system, tools: TOOLS, messages };
+    const request = { model: HELPER_MODEL, max_tokens: 16000, system, tools: local ? TOOLS : TOOLS.filter(({ name }) => name !== 'buffalo_stats'), messages };
     const { content, stop_reason: stopReason } = await client.messages.create(request, { signal });
     const calls = content.filter((block) => block.type === 'tool_use');
     if (calls.length) {

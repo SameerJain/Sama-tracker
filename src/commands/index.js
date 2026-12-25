@@ -3,16 +3,16 @@ import * as embeds from '../embeds/index.js';
 import { funCommands, post } from '../fun/index.js';
 import { commandsFor } from '../i18n/index.js';
 import { actingAs } from '../master/activity.js';
-import { postsChannelId, state } from '../store.js';
-import { commandName, forcePrivate, inGuild, needsPrivateReply, noChannelYet, paused, stopped, turnedOff, wrongChannel } from './access.js';
+import { state } from '../store.js';
+import { commandName, forcePrivate, inGuild, needsPrivateReply, paused, startHere, stopped, turnedOff, wrongChannel } from './access.js';
 import { askMe, samAi, status, viewPfp } from './bot.js';
 import { configureChannels } from './channels.js';
 import { characters } from './characters.js';
 import { commands } from './definitions.js';
 import { commandGroups } from './features.js';
 import { feedback } from './feedback.js';
-import { ANYWHERE, MEMBER_H2H, MEMBER_SCOUT } from './groups.js';
-import { help } from './help.js';
+import { ANYWHERE, MEMBER_H2H, MEMBER_SCOUT, worksInDMs } from './groups.js';
+import { aboutBot, help } from './help.js';
 import { listAdd, listRemove, listSettings, listShow } from './list.js';
 import { localLeaderboard, localUpsets, randomStat, today } from './local.js';
 import { matchmakingChannel, matchmakingRole, matchmakingSearch } from './matchmaking.js';
@@ -35,10 +35,11 @@ import { tournamentAdd, tournamentEvent, tournamentList, tournamentRemove } from
 import { trackAdd, trackCleanup, trackList, trackRemove } from './tracking.js';
 import { upcoming } from './upcoming.js';
 
-// the DM and group chat versions of the team commands
+// the DM and group chat versions of the team commands, and a /help that says where to add the bot
 export function anywhereCommands() {
   const teams = commands.filter((command) => ANYWHERE.includes(command.name));
-  return commandsFor(teams, 'en').map((command) => ({
+  const about = { name: 'help', description: 'What the bot does and how to add it to a server' };
+  return commandsFor([about, ...teams], 'en').map((command) => ({
     ...command,
     integration_types: [ApplicationIntegrationType.GuildInstall, ApplicationIntegrationType.UserInstall],
     contexts: [InteractionContextType.BotDM, InteractionContextType.PrivateChannel],
@@ -51,7 +52,7 @@ export async function clearLeftoverCommands(managers) {
 }
 
 const handlers = new Map([
-  ['help', (interaction) => sendEmbeds(interaction, help(flag(interaction, 'verbose'), postsChannelId() ? null : noChannelYet(interaction)))],
+  ['help', (interaction) => sendEmbeds(interaction, help(flag(interaction, 'verbose'), startHere(interaction)))],
   ['t-o auto-posts', configureSettings],
   ['t-o standings', configureSettings],
   ['t-o schedule', configureSchedule],
@@ -127,6 +128,7 @@ export async function handleCommand(interaction) {
   if (halted) return replyEphemeral(interaction, halted);
   // A team command in a DM, a group chat or a server the bot isn't in has no server to go by, so it just posts
   if (ANYWHERE.includes(interaction.commandName) && !interaction.guild) return handlers.get(interaction.commandName)(interaction);
+  if (interaction.commandName === 'help' && worksInDMs(interaction)) return sendEmbeds(interaction, aboutBot());
   return inGuild(interaction, () => {
     const name = commandName(interaction);
     const refusal = paused(interaction, name) ?? turnedOff(interaction, name) ?? wrongChannel(interaction);

@@ -330,7 +330,7 @@ test('/t-o tournament add tracks the tournament following /t-o auto-posts, with 
   assert.ok(tracked.reminder.next >= 3);
   const edit = run.calls.find(([kind]) => kind === 'edit');
   // reg reminders are off in /t-o auto-posts here, so it says so instead of sending the last call
-  assert.match(edit[1].content, /^Tracking Local\.\n-# Every set, stream alert, match call, next opponent, top 8 and reg reminder that `\/t-o auto-posts` has on posts from it\.\nNo reg reminders\./);
+  assert.match(edit[1].content, /^Tracking Local\.\n-# Every set, stream alert, match call, next opponent, top 8 and reg reminder that's switched on here posts from it\.\nNo reg reminders\./);
   assert.deepEqual(edit[1].allowedMentions, { parse: [] });
 
   // with every post it could make off, it says that instead
@@ -377,7 +377,8 @@ test('/t-o tournament commands go by the TO role once the server has one, and Ma
   for (const options of [{ manager: true, to: false }, { manager: false }]) {
     const refused = interaction('t-o', { tournament: 'local' }, undefined, undefined, { group: 'tournament', subcommand: 'add', ...options });
     await handleCommand(refused);
-    assert.deepEqual(refused.calls, [['reply', { content: 'Only TOs can track tournaments.', flags: MessageFlags.Ephemeral, allowedMentions: { parse: [] } }]]);
+    const how = options.manager ? ' You manage this server, so give yourself the TO role first.' : '';
+    assert.deepEqual(refused.calls, [['reply', { content: `Only TOs can track tournaments.${how}`, flags: MessageFlags.Ephemeral, allowedMentions: { parse: [] } }]]);
   }
   assert.deepEqual(state.tournaments, {});
   // the role's saved, so renaming it in server settings keeps it

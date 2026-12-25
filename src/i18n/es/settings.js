@@ -171,6 +171,7 @@ export default {
   'You\'ll get a DM 1 hour before the tournament starts, with the link, location and tournament image.': 'Te llegará un DM 1 hora antes de que empiece el torneo, con el enlace, el lugar y la imagen del torneo.',
   'They\'ll get a DM 1 hour before the tournament starts, with the link, location and tournament image.': 'Le llegará un DM 1 hora antes de que empiece el torneo, con el enlace, el lugar y la imagen del torneo.',
   'No more start DMs.': 'Ya no habrá DMs de inicio.',
+  'DMs are theirs to turn on, with `/notification-settings`.': 'Los DMs solo los activa cada persona, con `/notification-settings`.',
   '-# I couldn\'t change your {0} role though, that needs Manage Roles and my role above it.': '-# Pero no pude cambiar tu rol {0}: necesita Gestionar roles y que mi rol esté por encima.',
   '-# I couldn\'t change their {0} role though, that needs Manage Roles and my role above it.': '-# Pero no pude cambiar su rol {0}: necesita Gestionar roles y que mi rol esté por encima.',
   // notify bulk and everyone
@@ -217,7 +218,7 @@ export default {
   'turn commands on or off': 'activar o apagar comandos',
   'Turned on {0}.': 'Activé {0}.',
   'so set results and stream alerts post here': 'así que sus resultados de sets y avisos de stream se publican aquí',
-  'Auto-track takes up to {0} names of up to {1} characters, comma-separated, like MNSB, Monday Night.': 'El seguimiento automático acepta hasta {0} nombres de hasta {1} caracteres, separados por comas, como MNSB, Monday Night.',
+  'Auto-track takes up to {0} names of up to {1} characters, comma-separated, like Smash Weekly, Monday Night.': 'El seguimiento automático acepta hasta {0} nombres de hasta {1} caracteres, separados por comas, como Smash Weekly, Monday Night.',
   'Auto-track by players is 0 to {0} tracked players, and 0 turns it off.': 'El seguimiento automático por jugadores va de 0 a {0} jugadores seguidos, y 0 lo apaga.',
   'Tracking now: {0}.': 'Ahora sigo: {0}.',
   'names with {0}': 'nombres con {0}',

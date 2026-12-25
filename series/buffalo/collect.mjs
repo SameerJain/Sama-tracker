@@ -1,7 +1,8 @@
 // the public bracket archive for Buffalo and the counties around it, which the bot's local commands read. every bracket saves
 // as it comes, so a rerun goes on from there instead of paying for it twice
 // usage: node --env-file=.env series/buffalo/collect.mjs [--max-events=80] [--redo] [--aggregate-only] [--discover-only]
-import { mkdirSync } from 'node:fs';
+//    or: node series/buffalo/collect.mjs --remove=user/abcd1234, for someone who asked to be taken out
+import { existsSync, mkdirSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { setRequestGap } from '../../src/startgg/queue.js';
 import { namedGame } from '../../src/startgg/sets.js';
@@ -44,8 +45,39 @@ async function eventsOf(file, tournament, isSettled, api) {
   return events;
 }
 
-async function pullBracket(file, saved, { tournament, event, api, now }) {
-  const bracket = await api.bracket(event.id);
+// the start.gg player ids of people who asked to be out of the archive, which every new bracket leaves out too
+const removedFile = (dir) => path.join(dir, 'removed.json');
+
+// a bracket without them. their opponents keep the sets, against nobody
+function withoutPlayers(bracket, ids) {
+  if (!ids.length) return bracket;
+  const isGone = ({ id }) => ids.includes(String(id));
+  const left = (players) => (players ?? []).filter((player) => !isGone(player));
+  const row = (each) => (each.players?.some(isGone) ? { ...each, name: null, players: left(each.players) } : each);
+  const sides = (each) => ({ ...each, wPlayers: left(each.wPlayers), lPlayers: left(each.lPlayers) });
+  return {
+    ...bracket, entrants: bracket.entrants.map(row), standings: bracket.standings.map(row), sets: bracket.sets.map(sides), games: bracket.games.map(sides),
+  };
+}
+
+function removePlayer(root, dir, who) {
+  const events = path.join(dir, 'events');
+  const files = existsSync(events) ? readdirSync(events).map((name) => path.join(events, name)) : [];
+  const brackets = files.map((file) => [file, readJSON(file)]);
+  const known = brackets.flatMap(([, { entrants }]) => entrants.flatMap(({ players }) => players ?? []));
+  const found = known.find(({ id, slug }) => String(id) === who || slug === who);
+  if (!found) throw new Error(`nobody in the archive has the start.gg profile ${who}`);
+  const id = String(found.id);
+  writeJSON(removedFile(dir), [...new Set([...readJSON(removedFile(dir), []), id])]);
+  for (const [file, bracket] of brackets) {
+    const without = withoutPlayers(bracket, [id]);
+    if (JSON.stringify(without) !== JSON.stringify(bracket)) writeJSON(file, without);
+  }
+  return aggregate(root);
+}
+
+async function pullBracket(file, saved, { tournament, event, api, now, removed }) {
+  const bracket = withoutPlayers(await api.bracket(event.id), removed);
   const isEmpty = !bracket.entrants.length || !bracket.standings.length || (saved?.sets.length && !bracket.sets.length);
   if (isEmpty) throw new Error('empty reply would replace saved results');
   writeJSON(file, { tournament, event, ...bracket, complete: true, fetchedAt: now, source: 'start.gg' });
@@ -77,6 +109,7 @@ async function pullArchive(root, dir, options) {
   if (discoverOnly) return { tournaments: tournaments.length };
 
   mkdirSync(path.join(dir, 'events'), { recursive: true });
+  const removed = readJSON(removedFile(dir), []);
   for (const tournament of tournaments) {
     if (pulled >= maxEvents) break;
     const isSettled = now - tournament.startAt * 1000 >= RECENT_DAYS * DAY && !redo;
@@ -90,7 +123,7 @@ async function pullArchive(root, dir, options) {
       if (old?.complete && !redo && (isSettled || now - old.fetchedAt < DAY)) continue;
       pulled++;
       await attempt(`Kept ${tournament.name} / ${event.name}`, async () => {
-        await pullBracket(file, old, { tournament, event, api, now });
+        await pullBracket(file, old, { tournament, event, api, now, removed });
         log(`Saved ${tournament.name} / ${event.name}`);
       });
     }
@@ -109,6 +142,7 @@ export async function collect(root = ROOT, options = {}) {
   if (!release) throw new Error('Buffalo collection is already running');
   try {
     if (options.aggregateOnly) return aggregate(root);
+    if (options.remove !== undefined) return removePlayer(root, dir, options.remove);
     return await pullArchive(root, dir, { api: LIVE, maxEvents: Infinity, now: Date.now(), log: console.log, ...options });
   } finally {
     release();
@@ -121,6 +155,7 @@ export async function run(args, root = ROOT) {
   const maxEvents = max ? Number(max.split('=')[1]) : Infinity;
   if (max && (!Number.isInteger(maxEvents) || maxEvents < 1 || maxEvents > 1000)) throw new Error('--max-events must be 1 to 1000');
   return collect(root, {
+    remove: args.find((arg) => arg.startsWith('--remove='))?.split('=')[1],
     redo: args.includes('--redo'),
     aggregateOnly: args.includes('--aggregate-only'),
     discoverOnly: args.includes('--discover-only'),

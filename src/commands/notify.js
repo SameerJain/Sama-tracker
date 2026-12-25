@@ -5,7 +5,7 @@ import { t } from '../i18n/index.js';
 import { notifyEveryone } from './notify-all.js';
 import { linkedPlayer, readTracked, replyNotTracked } from './people.js';
 import { findRegRole } from './ping-roles.js';
-import { PINGS, pingsOff } from './pings.js';
+import { PINGS, dmsAreTheirs, isTheirs, pingsOff } from './pings.js';
 import { answer, replyEphemeral } from './replies.js';
 import { onOff } from './shared.js';
 import { changeRole, isTO, notTO } from './to.js';
@@ -37,6 +37,7 @@ function notifyText(discordId, me, name = null) {
 function changePings(discordId, changes, linked, self, roleName) {
   const lines = [];
   for (const [ping, on] of Object.entries(changes)) {
+    if (!self && isTheirs(ping, on)) continue;
     if (PINGS[ping].unlinked && on && !linked) {
       lines.push(PINGS[ping].unlinked(self));
       continue;
@@ -46,6 +47,7 @@ function changePings(discordId, changes, linked, self, roleName) {
     if (on) state[list].push(discordId);
     lines.push(on ? PINGS[ping].on(self, roleName) : PINGS[ping].off());
   }
+  if (!self && Object.entries(changes).some(([ping, on]) => isTheirs(ping, on))) lines.push(dmsAreTheirs());
   save();
   return lines;
 }
@@ -92,7 +94,7 @@ async function notifyPlayer(interaction, changes) {
   if (!Object.keys(changes).length) return replyEphemeral(interaction, notifyText(id ?? '', id && (linkedPlayer(id) ?? player), tag));
   if (!id) return replyEphemeral(interaction, t`${tag} has no Discord connected on start.gg, so there is nobody to ping.`);
   const findMember = () => interaction.guild.members.fetch(id).catch(() => null);
-  return savePings(interaction, { discordId: id, linked: linkedPlayer(id), self: false, findMember }, changes);
+  return savePings(interaction, { discordId: id, linked: linkedPlayer(id), self: id === interaction.user.id, findMember }, changes);
 }
 
 // yours, or a member's picked with user:, which only TOs can do

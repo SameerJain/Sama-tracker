@@ -2,7 +2,7 @@
   <h1>Privacy</h1>
   <p>
     Sama-tracker follows Smash players and tournaments for Discord servers. This page says what it saves about people, why, and how to get
-    it deleted. Last changed December 23, 2026.
+    it deleted. Last changed December 25, 2026.
   </p>
 
   <h2>What it saves about you</h2>
@@ -24,18 +24,30 @@
     </dd>
     <dt>If you use its commands</dt>
     <dd>
-      The pings you turned on, the last 5 players you looked up, your Slippi code if you added it, questions you asked the Smash helper (the
+      The pings you turned on, the last 5 players you looked up, questions you asked the Smash helper with your name and its answers (the
       last 50 in a server), feedback you sent, changes you made to a server's settings, whether you're one of its TOs, a matchmaking role
       you took for a while, and which reminder DMs you got. Questions, changes and feedback that's been dealt with are deleted after 90
       days, and registration warnings after a day. Command counts are kept for 35 days under a code, not your name.
     </dd>
+    <dt>If you play on Slippi</dt>
+    <dd>
+      Your connect code and rank, if you or a TO added it, or if a server tracks you and start.gg shows the code you signed up to an online
+      tournament with.
+    </dd>
   </dl>
-  <p>It doesn't read or save your messages. It only sees ones that mention it.</p>
+  <p>
+    Pings, Slippi codes and start.gg accounts stay until you turn them off, take them off or delete them below, or until the server's data is
+    deleted. Your IP address is only held in memory for a few minutes, to stop floods.
+  </p>
+  <p>
+    It only reads a message when someone types a mention of the bot in it. That message is a question to the Smash helper, and is saved like
+    the ones above. It doesn't read or save any others.
+  </p>
 
   <h2>Who can see it</h2>
   <p>
     The people in charge of a server see what's saved for that server, including questions asked to the Smash helper there. The people who
-    run the bot can see every server. Nobody sells it or uses it for ads.
+    run the bot can see every server, and keep a private copy in case the host loses it. Nobody sells it or uses it for ads.
   </p>
 
   <h2>Who it's shared with</h2>
@@ -43,10 +55,21 @@
     <li>Railway runs the bot and stores its data.</li>
     <li>start.gg and Slippi are asked about the players and codes people look up.</li>
     <li>
-      Anthropic's Claude writes the Smash helper's answers. It gets your question and the results needed to answer it, without your Discord
-      name or ID.
+      Anthropic's Claude writes the Smash helper's answers. It gets your question, your last 2 questions there from the past 10 minutes and
+      the results needed to answer it, without your Discord name or ID. In a server set to Spanish it also puts sam.ai's answers in Spanish.
     </li>
-    <li><code>/samai</code> questions and pictures go to sam.ai, which keeps its own log of them.</li>
+    <li>
+      <code>/samai</code> questions and pictures go to sam.ai, which keeps its own log of them without your Discord name or ID. Deleting your
+      data here doesn't reach that log, so ask in the support server.
+    </li>
+    <li>
+      The fun posts and the Smash helper find videos through YouTube API Services, which come under
+      <a href="https://policies.google.com/privacy">Google's privacy policy</a>. Nothing about you is sent.
+    </li>
+    <li>
+      Pictures on this site load from Discord, start.gg and the Buffalo Bills' website, which see your IP address the way any site you open
+      does.
+    </li>
   </ul>
 
   <h2>Cookies</h2>
@@ -60,12 +83,12 @@
     Log in and open <a href="/account">your account</a>. It counts what's saved about you, and you can download it or delete it from every
     server at once. Your Discord ID stays on a list of people not to save again, until you log in or link yourself. A server that tracks
     your start.gg account keeps following its public results, without your Discord ID. If this site blocked your account you can't log in,
-    so ask in the support server. Backups are replaced right away, and the host's logs are deleted on its own schedule.
+    so ask in the support server. The bot's backup is replaced right away, and the host's own backups and logs are deleted on its schedule.
   </p>
   <p>
     Public tournament results stay on start.gg, and the bot's archive of past Buffalo tournaments keeps the tags in it. Ask in the
-    <a href="https://discord.gg/DZr28HYrWM" target="_blank" rel="noopener noreferrer">support server</a> if you want your tag out of the
-    archive.
+    <a href="https://discord.gg/DZr28HYrWM" target="_blank" rel="noopener noreferrer">support server</a><!-- email --> if you want your tag
+    out of the archive.
   </p>
 
   <h2>Servers</h2>
@@ -79,7 +102,7 @@
 
   <h2>Questions</h2>
   <p>
-    Ask in the <a href="https://discord.gg/DZr28HYrWM" target="_blank" rel="noopener noreferrer">support server</a>. If this page changes in
-    a way that matters, that's where it gets announced.
+    Ask in the <a href="https://discord.gg/DZr28HYrWM" target="_blank" rel="noopener noreferrer">support server</a><!-- email -->. If this
+    page changes in a way that matters, the support server is where it gets announced.
   </p>
 </main>

@@ -3,7 +3,7 @@ import { attributes, markup } from './markup.js';
 import { commandOf, sections, serverName } from './page.js';
 import { avatarOf, face, filterRows } from './parts.js';
 import { data, profile, sessions } from './sections/account.js';
-import { aiLimits, developerStats, emergency, funPosts, log, retention } from './sections/controls.js';
+import { aiLimits, backup, developerStats, emergency, funPosts, log, retention } from './sections/controls.js';
 import { activity, feedback, latestChanges, questions } from './sections/history.js';
 import { matchmaking, organizers, pings, socialLinks } from './sections/people.js';
 import { addServer, blockedServers, everyServer, myServers } from './sections/servers.js';
@@ -45,7 +45,7 @@ const TABS = {
     { tab: 'servers', name: 'Servers', parts: [everyServer, blockedServers, checks] },
     { tab: 'feedback', name: 'Feedback', parts: [feedback] },
     { tab: 'usage', name: 'Usage', parts: [botUsage], needs: 'usage' },
-    { tab: 'controls', name: 'Controls', parts: [emergency, funPosts, aiLimits, retention, developerStats], needs: 'emergency' },
+    { tab: 'controls', name: 'Controls', parts: [emergency, funPosts, aiLimits, retention, backup, developerStats], needs: 'emergency' },
     { tab: 'log', name: 'Log', parts: [log], needs: 'audit' },
   ],
 };

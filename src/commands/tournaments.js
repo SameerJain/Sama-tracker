@@ -2,13 +2,14 @@ import { escapeMarkdown } from 'discord.js';
 import * as startgg from '../startgg/index.js';
 import { postsChannelId, state, save } from '../store.js';
 import { cancelDiscordEvent, ensureDiscordEvent, hasDiscordEvent } from '../discord-events.js';
-import { TOURNAMENT_POSTS, TRACK_LIMITS, hasTooBigEvent, switchedOn, trackedCount, trackingRoom } from '../message-settings.js';
+import { TOURNAMENT_POSTS, TRACK_LIMITS, commandsOn, hasTooBigEvent, switchedOn, trackedCount, trackingRoom, withSetup } from '../message-settings.js';
 import {
   checkRegReminders, checkTournaments, missingThreadPermissions, nextRegReminder, regDeadline, regReminderSchedule, runsUntil, trackTournament,
 } from '../tracker/index.js';
 import * as embeds from '../embeds/index.js';
 import { count, listOf, permissionList, t } from '../i18n/index.js';
 import { HOUR, secondsNow } from '../time.js';
+import { SUPPORT } from '../master/guard.js';
 import { nothingPosts } from './access.js';
 import { askFirst, confirmable } from './confirm.js';
 import { lookup } from './people.js';
@@ -54,7 +55,7 @@ function trackLines(interaction, found, now) {
   delete tournament.autoSkip;
   return [
     t`Tracking ${name}.`,
-    nothingPosts(interaction, TOURNAMENT_POSTS) ?? t('-# Every set, stream alert, match call, next opponent, top 8 and reg reminder that `/t-o auto-posts` has on posts from it.'),
+    nothingPosts(interaction, TOURNAMENT_POSTS) ?? t('-# Every set, stream alert, match call, next opponent, top 8 and reg reminder that\'s switched on here posts from it.'),
     startReminders(tournament, found, now),
     threadWarning(interaction),
   ].filter(Boolean);
@@ -73,10 +74,11 @@ function startReminders(tournament, found, now) {
   if (!open) return t('Registration is closed, so no reg reminders.');
   if (firstAt <= now) return t`Registration ends <t:${deadline}:R>, sending the last call now.`;
   const when = listOf(schedule.slice(next).map(inWords));
+  if (!commandsOn('pings')) return t`Reg reminders post ${when} before registration ends, starting <t:${firstAt}:R>. Nobody can ask for a ping until pings are switched on.`;
   return t`Everyone with \`/notification-settings registration\` on gets pinged ${when} before registration ends, starting <t:${firstAt}:R>.`;
 }
 
-const tooMany = () => t`This server already tracks ${TRACK_LIMITS.tournaments} tournaments that aren't over, the most one server can. Stop tracking one first, or ask the bot's owner to lift the limit.`;
+const tooMany = () => t`This server already tracks ${TRACK_LIMITS.tournaments} tournaments that aren't over, the most one server can. Stop tracking one first, or ask for more in the support server: ${SUPPORT}`;
 
 // /t-o tournament is TOs only. discord shows it to everyone, since the TO role is the bot's to check
 async function tournamentAdd(interaction) {
@@ -89,12 +91,12 @@ async function tournamentAdd(interaction) {
   // with add_event it still makes the event
   const addEvent = interaction.options.getString('add_event') === 'on';
   if (state.tournaments[found.id]?.tracked && !addEvent) {
-    return answer(interaction, t`${name} is already tracked. \`/t-o auto-posts\` changes what every tournament posts.`);
+    return answer(interaction, withSetup(t`${name} is already tracked.`, t('`/t-o auto-posts` changes what every tournament posts.')));
   }
   if (!state.tournaments[found.id]?.tracked) {
     if (!trackingRoom('tournaments')) return answer(interaction, tooMany());
     if (hasTooBigEvent(found)) {
-      return answer(interaction, t`${name} has an event with more than ${TRACK_LIMITS.entrants} people in it, the most this server can track. The bot's owner can lift the limit.`);
+      return answer(interaction, t`${name} has an event with more than ${TRACK_LIMITS.entrants} people in it, the most this server can track. Ask for more in the support server: ${SUPPORT}`);
     }
   }
 
@@ -199,6 +201,9 @@ async function tournamentEvent(interaction) {
   if (!isTO(interaction)) return notTO(interaction, t('make Discord events'));
   const found = await typedTournament(interaction);
   if (!found) return;
+  if (!hasDiscordEvent(found.id) && !trackingRoom('events')) {
+    return answer(interaction, t`This server already has ${TRACK_LIMITS.events} upcoming Discord events from me, the most one server can. Make another once one starts, or ask for more in the support server: ${SUPPORT}`);
+  }
   const line = await eventLine(interaction, found);
   // the event id, so the sync can find it
   save();

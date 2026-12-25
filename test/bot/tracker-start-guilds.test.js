@@ -78,6 +78,21 @@ test('the first multi-server start moves the old root to its server, and every s
   assert.equal(guildLocal.run('g2', () => state.players[2].tag), 'Second');
 });
 
+test('one server\'s saved data being odd is logged, and the others still start', async (t) => {
+  const said = [];
+  t.mock.method(console, 'error', (...line) => said.push(line.join(' ')));
+  holdTimers(t);
+  globalThis.fetch = async () => ({ ok: true, status: 200, json: async () => ({ data: {}, events: [] }) });
+  const channels = { c2: fakeChannel('c2') };
+  // breaks the first time it's read, which is bringing it up to date
+  const odd = { get 1() { delete odd[1]; throw new Error('an odd player'); } };
+  guildLocal.run('g1', () => { state.players = odd; });
+  guildLocal.run('g2', () => { state.channelId = 'c2'; state.players = { 2: { userId: 2, tag: 'Second', slug: 'user/second' } }; });
+  tracker.startTracking(fakeClient(channels, ['g1', 'g2']));
+  assert.match(said.join('\n'), /couldn't bring server g1's saved data up to date/);
+  assert.ok(guildLocal.run('g2', () => state.players[2].trackedAt), 'g2 came after the broken one and still got brought up to date');
+});
+
 test('one server\'s check blowing up is logged and the others still run', async (t) => {
   const said = [];
   t.mock.method(console, 'error', (...line) => said.push(line.join(' ')));
@@ -99,6 +114,11 @@ test('a channel discord won\'t fetch reads as no channel, and one found is kept 
   assert.equal(await tracker.guildChannel('g3'), null);
   assert.equal(await tracker.guildChannel('g2'), channels.c2);
   client.channels.fetch = async () => { throw new Error('should have used the cache'); };
+  assert.equal(await tracker.guildChannel('g2'), channels.c2);
+  // nothing gets looked up for a channel that would turn the post down, until it takes them again
+  channels.c2.permissionsFor = () => ({ has: () => false });
+  assert.equal(await tracker.guildChannel('g2'), null);
+  channels.c2.permissionsFor = () => ({ has: () => true });
   assert.equal(await tracker.guildChannel('g2'), channels.c2);
   tracker.dropGuildChannel('g2');
   assert.equal(await tracker.guildChannel('g2'), null);

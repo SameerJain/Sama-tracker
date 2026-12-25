@@ -52,10 +52,12 @@ export const OPPONENTS_SHOWN = 8;
 export const GAMES_SHOWN = 6;
 export const LEANS_SHOWN = 3;
 
-// on the bottom of every card. a game or source goes after it
+// on the bottom of every card. a game or source goes after it. start.gg's terms ask for a credit wherever its data shows,
+// which is most cards, so a card that has none of it passes FOOTER or its own source
 export const FOOTER = 'Sama-tracker by Samatron';
+export const STARTGG_FOOTER = `${FOOTER} · start.gg`;
 
-export function baseEmbed(color, footer = FOOTER) {
+export function baseEmbed(color, footer = STARTGG_FOOTER) {
   return new EmbedBuilder().setColor(color).setFooter({ text: footer });
 }
 
@@ -65,12 +67,12 @@ export function thumbnail(embed, url) {
 }
 
 // a card about one player: their picture, and a title that links their start.gg
-export function playerCard(player, title = escapeMarkdown(player.tag), footer = FOOTER) {
+export function playerCard(player, title = escapeMarkdown(player.tag), footer = STARTGG_FOOTER) {
   return thumbnail(baseEmbed(colors.brand, footer).setTitle(title).setURL(startggUrl(player.slug)), player.image);
 }
 
 // a card about two players facing off, one named on top and the other pictured
-export function versusCard(a, b, title, { melee = false, footer = FOOTER } = {}) {
+export function versusCard(a, b, title, { melee = false, footer = STARTGG_FOOTER } = {}) {
   const name = melee ? `${a.tag} · Melee` : a.tag;
   const card = baseEmbed(colors.clash, footer).setAuthor({ name, iconURL: a.image, url: startggUrl(a.slug) }).setTitle(title);
   return thumbnail(card, b.image);

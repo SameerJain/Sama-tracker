@@ -5,6 +5,7 @@ import { checkTournaments, newTracked } from '../tracker/index.js';
 import { asKept, findAccount, optIn, serverMembers } from '../accounts.js';
 import { PLAYER_POSTS, TRACK_LIMITS, trackedCount, trackingRoom } from '../message-settings.js';
 import { count, listOf, t } from '../i18n/index.js';
+import { SUPPORT } from '../master/guard.js';
 import { nothingPosts } from './access.js';
 import { askFirst, confirmable, scopedKey } from './confirm.js';
 import { cantPick, findPlayer, isSelf, pickable, readTracked, replyNotTracked } from './people.js';
@@ -54,13 +55,13 @@ async function trackAdd(interaction) {
   checkTournaments();
 }
 
-const tooMany = () => t`This server already tracks ${TRACK_LIMITS.players} players, the most one server can. Stop tracking someone first, or ask the bot's owner to lift the limit.`;
+const tooMany = () => t`This server already tracks ${TRACK_LIMITS.players} players, the most one server can. Stop tracking someone first, or ask for more in the support server: ${SUPPORT}`;
 
 // why there's nobody to track yet, for whoever ran it or the member a TO picked. a member's name, not a mention, so
 // nobody gets pinged
 function noStartgg(interaction, picked) {
   if (!picked || picked.id === interaction.user.id) {
-    return t`Couldn't find a start.gg with this Discord connected among the accounts I've seen. Connect it on your start.gg profile if you haven't, then run \`/player-track add\` with your profile link, like start.gg/user/f64a83c8.`;
+    return t`Couldn't find a start.gg with this Discord connected among the accounts I've seen. Connect it on your start.gg profile if you haven't, then run \`/player-track add\` with your profile link, like start.gg/user/abcd1234.`;
   }
   const name = escapeMarkdown(interaction.options.getMember('user')?.displayName ?? picked.displayName ?? picked.username);
   return t`Couldn't find a start.gg with ${name}'s Discord connected. Use \`profile:\` with their start.gg link, or ask them to connect Discord on start.gg.`;

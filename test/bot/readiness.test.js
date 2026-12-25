@@ -21,6 +21,10 @@ function server({ here = POSTING, role = POSTING } = {}) {
 }
 const byLabel = (guild) => Object.fromEntries(readiness(guild).map(({ label, ok, say }) => [label, [ok, say]]));
 beforeEach(() => { state.channelId = 'bots'; });
+// how a new server starts
+const allOff = () => ({
+  commandsOff: Object.keys(COMMAND_GROUPS), ...Object.fromEntries(Object.keys(MESSAGE_TYPES).map((type) => [type, false])),
+});
 
 test('a server the bot isn\'t in, or with no channel, says what to fix first', () => {
   const missing = byLabel(undefined);
@@ -39,14 +43,19 @@ test('each missing permission names itself, and Attach Files says what goes with
   assert.match(checks['Can attach pictures'][1], /Without Attach Files/);
 });
 
-test('permissions nothing needs get named, counting the ones only a feature that\'s off used', () => {
+test('permissions nothing needs get named, but never one the invite asked for', () => {
   const extra = (role) => byLabel(server({ role }))['No extra permissions'];
-  assert.deepEqual(extra(['ManageRoles', 'ManageEvents']), [true, 'Yes'], 'matchmaking and tournaments use these');
-  state.messages = { commandsOff: ['setup', 'matchmaking', 'pings', 'tournament_tracking'] };
-  assert.deepEqual(extra(['ManageRoles', 'ManageEvents', 'BanMembers']), [
-    null, 'Doesn\'t need Ban Members, Manage Roles, Manage Events. Take them off its role.',
-  ]);
+  state.messages = { commandsOff: Object.keys(COMMAND_GROUPS) };
+  assert.deepEqual(extra(['ManageRoles', 'ManageEvents']), [true, 'Yes']);
+  assert.deepEqual(extra(['ManageRoles', 'ManageEvents', 'BanMembers', 'KickMembers']), [null, 'Doesn\'t need Kick Members, Ban Members. Take them off its role.']);
   assert.equal(extra(['Administrator'])[1], 'Doesn\'t need Administrator. Take it off its role.');
+});
+
+test('a new server gets told everything is off and where to turn it on', () => {
+  state.messages = allOff();
+  assert.deepEqual(byLabel(server())['Automatic posts'], [null, 'Everything is still off. Turn on what this server wants under Features.']);
+  state.messages.commandsOff = state.messages.commandsOff.filter((group) => group !== 'stats');
+  assert.notEqual(byLabel(server())['Automatic posts'][1], 'Everything is still off. Turn on what this server wants under Features.');
 });
 
 test('what\'s allowed elsewhere, still posting or paused is worth a look, not broken', () => {
@@ -57,6 +66,9 @@ test('what\'s allowed elsewhere, still posting or paused is worth a look, not br
   ]);
   assert.match(checks['Automatic posts'][1], /^\d+ on: Set results, /);
   assert.deepEqual(checks['Not paused'], [null, 'Automatic posts are paused.']);
+  // nothing can be used elsewhere while it's off, and a new server gets told where to start
+  Object.assign(state.messages, allOff());
+  assert.deepEqual(byLabel(server())['Only used in the main channel'], [true, 'Yes']);
   state.messages.pause.what = 'all';
   assert.equal(byLabel(server())['Not paused'][1], 'Everything is paused.');
 });
@@ -81,7 +93,7 @@ test('start.gg being down shows since when', async (t) => {
   globalThis.fetch = async () => { throw new Error('fetch failed'); };
   await checkToken().catch(() => {});
   t.mock.timers.tick(2 * 60 * 1000);
-  assert.deepEqual(byLabel(server())['start.gg is answering'], [false, 'Not since 1/12/1970, 8:46:40 AM.']);
+  assert.deepEqual(byLabel(server())['start.gg is answering'], [false, 'Not since 1/12/1970, 8:46:40 AM EST.']);
 });
 
 test('Trial Mode leaves nothing posting or tracking, keeps lookups as they were, and passes its own ready check', async () => {

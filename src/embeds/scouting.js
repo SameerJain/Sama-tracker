@@ -5,7 +5,7 @@ import { chancePercent, commonOpponentLines } from './prediction.js';
 import { opponentsOf } from './results.js';
 import { lifetimeStats } from './stats.js';
 import {
-  CHARACTERS_SHOWN, FOOTER, GAMES_SHOWN, GRAND_FINALS, LEANS_SHOWN, baseEmbed, bold, characterRank, closeLine, colors,
+  CHARACTERS_SHOWN, STARTGG_FOOTER, GAMES_SHOWN, GRAND_FINALS, LEANS_SHOWN, baseEmbed, bold, characterRank, closeLine, colors,
   count, filterLine, gameName, meetingLine, playerCard, recordOf, recordsByGame, scoreText, section, seedLine, setLink,
   sweepLine, t, versusCard, vodLink, winLetter, winLoss, winsOf, withLines,
 } from './shared.js';
@@ -122,7 +122,7 @@ export function scout(player, opponent, mine, theirs, characterSets, { melee = f
   const line = filterLine(filters);
   if (line) lines.push(line);
   const title = melee ? t`Melee scouting ${escapeMarkdown(opponent.tag)}` : t`Scouting ${escapeMarkdown(opponent.tag)}`;
-  return withLines(playerCard(opponent, title, melee ? `${FOOTER} · Melee` : FOOTER), lines);
+  return withLines(playerCard(opponent, title, melee ? `${STARTGG_FOOTER} · Melee` : STARTGG_FOOTER), lines);
 }
 
 function addCharacters(lines, characterSets, melee) {

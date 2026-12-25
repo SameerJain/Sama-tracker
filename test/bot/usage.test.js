@@ -5,14 +5,33 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { claudeClient } from '../../src/ai/claude.js';
 import { HELPER_MODEL, MODEL } from '../../src/fun/generated.js';
-import { PRICES, botUsage, countAnswer, countMinute, countRun, ownerId, spentToday, usageReport } from '../../src/master/usage.js';
-import { state } from '../../src/store.js';
+import { adminSnapshot } from '../../src/master/snapshot.js';
+import { PRICES, botUsage, countAnswer, countMinute, countRun, dayOf, ownerId, spentToday, usageReport } from '../../src/master/usage.js';
+import { forGuild, state } from '../../src/store.js';
 
 const client = { application: { owner: { id: 'samatron' } } };
 const HOUR = 3_600_000;
 // 8pm in buffalo, which is already the next day in utc
 const EVENING = Date.parse('2026-12-10T01:00:00Z');
 const run = (extra, now = EVENING) => countRun({ client, guildId: 'home', userId: 'sam', name: 'stats', ms: 900, ...extra }, now);
+
+// this took 40 seconds before, and nothing else in the bot ran while it did
+test('the admin pages open in about a second with a thousand servers and five thousand accounts', async () => {
+  signIn();
+  for (let i = 0; i < 1000; i++) {
+    const { usage } = forGuild(`s${i}`);
+    for (let day = 0; day < 30; day++) usage[dayOf(Date.now() - day * 24 * HOUR)] = { commands: { h2h: { runs: 1 } }, within: {}, people: ['a'] };
+  }
+  const at = Math.floor(Date.now() / 1000);
+  for (let i = 0; i < 5000; i++) {
+    state.users[`u${i}`] = { name: `u${i}`, firstAt: 1, lastAt: i };
+    state.webSessions[`h${i}`] = { user: `u${i}`, at, seenAt: at };
+  }
+  const began = performance.now();
+  const { users } = await adminSnapshot({ owner: true, id: 'samatron', sessionId: 'none' });
+  assert.ok(performance.now() - began < 8000, `took ${performance.now() - began}ms`);
+  assert.deepEqual([users.length, users[0].sessions], [5000, 1]);
+});
 
 test('commands, people and how long 95% took add up over days, without anyone\'s id', () => {
   for (let i = 0; i < 18; i++) run({ requests: 2 });

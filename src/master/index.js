@@ -61,6 +61,8 @@ const isPlain = ({ action, params }) => typeof action === 'string'
 // address is higher, since a venue full of people can share one
 const perAddress = limiter(600, 5);
 const perPerson = limiter(300, 5);
+// for tests, which are one person opening hundreds of pages
+export const forgetRequests = (id) => perPerson.forget(id);
 
 function tooFast(limit, key) {
   const wait = limit.over(key);

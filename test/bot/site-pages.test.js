@@ -109,6 +109,8 @@ test('each person only sees the pages and buttons their level can use', async ()
     return { features, menu, notices, isStaff, posts, settings: page.view() };
   };
   const to = await seen({ isTO: true });
+  // what's only for Buffalo sits apart, so a server anywhere else can skip it
+  assert.match(to.features, /What it does here[\s\S]*Matchmaking[\s\S]*Buffalo extras[\s\S]*Buffalo data[\s\S]*Sabres game results/);
   assert.ok(to.menu.length < everything.length && to.menu.every((name) => everything.includes(name)), to.menu.join());
   assert.match(to.notices, /Setup is switched off here for TOs/);
   assert.doesNotMatch(to.features, /Start from a preset|Website-only controls|Fun post limits/);
@@ -123,6 +125,7 @@ test('each person only sees the pages and buttons their level can use', async ()
   assert.match(manager.features, /Start from a preset/);
   assert.doesNotMatch(manager.features, /Trial Mode|Fun post limits/);
   assert.match(manager.settings, /Reset settings[\s\S]*Only the server's owner can delete everything/);
+  assert.match(manager.settings, /TOs can change who the bot tracks\. Switch on TO setup under Features[^<]*Anyone with Manage Server can do both/);
   assert.doesNotMatch(manager.settings, /Download a copy/);
 
   server.ownerId = MEMBER;
@@ -247,7 +250,7 @@ test('admins look after accounts, and the bot\'s owner looks after admins', asyn
   await press('block', MEMBER);
   page.find('[data-field="reason"]').value = 'Spam';
   await page.click('[data-confirmed="yes"]');
-  assert.deepEqual([page.said(), state.users[MEMBER].blocked.reason], ['Blocked Crew and logged them out.', 'Spam']);
+  assert.deepEqual([page.said(), state.users[MEMBER].blocked.reason], ["Blocked Crew and logged them out. The bot won't join a server they own from now on.", 'Spam']);
   assert.match(page.view(), /Blocked<\/span><small>By Sammy on [^<]*: Spam/);
   await press('unblock', MEMBER);
   assert.equal(state.users[MEMBER].blocked, null);
@@ -288,7 +291,7 @@ test('the owner opens AI answers to one server from the list of them all', async
   await page.settle();
   assert.match(page.said(), /Discord didn't take the new command list/);
 
-  assert.match((await request('/privacy')).body, /server's data is kept in case it comes back/);
+  assert.match((await request('/privacy')).body, /server's data is deleted after 90 days/);
   await page.visit('/admin/controls');
   page.find('[data-field="days"]').value = '30';
   await page.click('[data-act="retention"]');

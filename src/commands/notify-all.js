@@ -2,7 +2,7 @@ import { state, save } from '../store.js';
 import { activeNotifications } from '../message-settings.js';
 import { count, listOf, t } from '../i18n/index.js';
 import { askFirst, confirmable } from './confirm.js';
-import { PINGS, pingsOff } from './pings.js';
+import { PINGS, dmsAreTheirs, isTheirs, pingsOff } from './pings.js';
 import { replyEphemeral } from './replies.js';
 import { isTO } from './to.js';
 
@@ -49,12 +49,15 @@ function decodeNotifyChanges(target) {
   return changes;
 }
 
+const forOthers = (changes) => Object.fromEntries(Object.entries(changes).filter(([ping, on]) => !isTheirs(ping, on)));
+
 // bulk only adds or removes the tracked discord ids, so someone outside the track list keeps theirs
 function applyNotifyBulk(changes) {
   if (Object.keys(changes).some((ping) => !activeNotifications().includes(ping))) return { content: pingsOff() };
   const eligible = eligibleNotify();
   const ids = new Set(eligible.map((player) => player.discordId));
-  for (const [ping, on] of Object.entries(changes)) {
+  // a question from before DMs were left out can still be waiting for its press
+  for (const [ping, on] of Object.entries(forOthers(changes))) {
     const list = PINGS[ping].list;
     state[list] = state[list].filter((each) => !ids.has(each));
     if (on) state[list].push(...ids);
@@ -90,9 +93,12 @@ function notifyEveryone(interaction, changes) {
     return replyEphemeral(interaction, lines.join('\n'));
   }
   if (!eligible.length) return replyEphemeral(interaction, t('No tracked players have Discord connected on start.gg, so there is nobody to ping.'));
-  const base = t`Change /notification-settings for ${count(eligible.length, 'tracked player')}? ${notifyChangesText(changes)}.`;
+  const theirs = forOthers(changes);
+  if (!Object.keys(theirs).length) return replyEphemeral(interaction, dmsAreTheirs());
+  const base = t`Change /notification-settings for ${count(eligible.length, 'tracked player')}? ${notifyChangesText(theirs)}.`;
   const question = base + (skipped ? t` ${count(skipped, 'tracked player')} without Discord on start.gg will be skipped.` : '');
-  return askFirst(interaction, 'notify_all', encodeNotifyChanges(changes), question, t('Change pings'));
+  const dms = Object.keys(theirs).length < Object.keys(changes).length ? ` ${dmsAreTheirs()}` : '';
+  return askFirst(interaction, 'notify_all', encodeNotifyChanges(theirs), question + dms, t('Change pings'));
 }
 
 export { notifyEveryone };

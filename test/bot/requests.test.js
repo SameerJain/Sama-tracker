@@ -102,7 +102,43 @@ test('a timed-out request retries instead of failing the command', async () => {
   assert.equal(startgg.queueLength(), 0);
 });
 
-test("a command's requests go ahead of the background checks", async () => {
+test('commands and background checks take every other request, and a command\'s wait counts both', async () => {
+  const order = [];
+  globalThis.fetch = async (_url, options) => {
+    order.push(JSON.parse(options.body).query.includes('currentUser') ? 'command' : 'background');
+    return { ok: true, status: 200, json: async () => ({ data: { u1: null } }) };
+  };
+  // one person's slow report used to leave the checks one request in 10
+  const checks = Array.from({ length: 5 }, () => startgg.inBackground(() => startgg.getProfiles(['1'])));
+  let progress;
+  const report = startgg.asCommand(() => {
+    const pages = Array.from({ length: 10 }, () => startgg.checkToken());
+    progress = startgg.commandProgress()();
+    return Promise.all(pages);
+  });
+  assert.equal(progress.waiting, 10);
+  assert.ok(progress.seconds >= 15 * 0.8 - 0.01 && progress.seconds < 16 * 0.8 + 0.8, `${progress.seconds}s`);
+  await settle(Promise.all([...checks, report]));
+  assert.equal(order.slice(0, 10).filter((who) => who === 'background').length, 5);
+  assert.equal(order.length, 15);
+});
+
+test('sets going on now go ahead of the slow checks, which still get every third turn', async () => {
+  const order = [];
+  globalThis.fetch = async (_url, options) => {
+    order.push(JSON.parse(options.body).query.includes('currentUser') ? 'live' : 'slow');
+    return { ok: true, status: 200, json: async () => ({ data: { u1: null } }) };
+  };
+  const slow = Array.from({ length: 6 }, () => startgg.inBackground(() => startgg.getProfiles(['1'])));
+  const live = Array.from({ length: 6 }, () => startgg.inBackground(() => startgg.checkToken(), { isLive: true }));
+  await settle(Promise.all([...slow, ...live]));
+  // asked for after the slow ones, and out before most of them
+  assert.equal(order.slice(0, 9).filter((who) => who === 'live').length, 6);
+  assert.equal(order.slice(0, 6).filter((who) => who === 'slow').length, 2);
+  assert.equal(order.length, 12);
+});
+
+test('a command and a check asked at once both get through', async () => {
   const order = [];
   globalThis.fetch = async (_url, options) => {
     order.push(JSON.parse(options.body).query.includes('currentUser') ? 'command' : 'background');
@@ -111,7 +147,7 @@ test("a command's requests go ahead of the background checks", async () => {
   const background = startgg.inBackground(() => startgg.getProfiles(['1']));
   const command = startgg.asCommand(() => startgg.checkToken());
   const [profiles] = await settle(Promise.all([background, command]));
-  assert.deepEqual(order, ['command', 'background']);
+  assert.deepEqual(order.toSorted(), ['background', 'command']);
   assert.equal(profiles[0][1].tag, 'T');
   assert.equal(startgg.queueLength(), 0);
 });

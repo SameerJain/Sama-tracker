@@ -54,13 +54,21 @@ export async function postRegReminders(postChannel = currentChannel()) {
   save();
 }
 
+// its close time gets read again this often, in case a TO moves it, and on every check once a reminder is about to be due.
+// asking every time about tournaments weeks away was the most start.gg requests the bot made
+const NEARLY_DUE_SECONDS = 10 * 60;
+const waitsOn = ({ askedAt, deadline, next }, schedule) => next != null && secondsNow() - (askedAt ?? 0) < HOUR
+  && secondsNow() < deadline - schedule[next] * HOUR - NEARLY_DUE_SECONDS;
+
 async function remindOf(tournament, postChannel) {
   const { reminder } = tournament;
   const schedule = regReminderSchedule();
   // past the last call, or started, means none are left
   if (reminder.next >= schedule.length || secondsNow() > tournament.startAt) return;
+  if (waitsOn(reminder, schedule)) return;
   // TOs move the close time, so always go off the latest. a deleted one is the tournament check's to drop
   const latest = await startgg.getRegistration(tournament.slug);
+  reminder.askedAt = secondsNow();
   if (!latest) return;
   const deadline = regDeadline(latest);
   reminder.deadline = deadline;

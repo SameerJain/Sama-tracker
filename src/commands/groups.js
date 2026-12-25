@@ -10,6 +10,8 @@ const MEMBER_SCOUT = 'Scout them';
 
 // These also register for DMs and group chats.
 const ANYWHERE = ['go-bills', 'go-sabres'];
+// those in a DM or group chat, and /help, which only says what the bot is there. a server's own /help never counts
+const worksInDMs = ({ commandName, guild, guildId }) => !guild && !guildId && [...ANYWHERE, 'help'].includes(commandName);
 
 // groups of commands a server can turn off with /t-o feature-select, so a big server can run a lean bot and a small one
 // everything. a name covers the subcommands under it, so one part of /t-o can have a switch. /help is in no group, and
@@ -104,6 +106,10 @@ function shownHere(path, name) {
   return true;
 }
 
+// how a new server starts: every command and automatic post off
+const everythingOff = () => !Object.keys(SWITCHES).some(switchedOn) && !Object.keys(COMMAND_GROUPS).some(commandsOn);
+
 export {
-  ANYWHERE, COMMAND_GROUPS, MEMBER_H2H, MEMBER_SCOUT, STAT_COMMANDS, groupOf, notificationOption, shownHere, startingMessages, webOnlyCommand,
+  ANYWHERE, COMMAND_GROUPS, MEMBER_H2H, MEMBER_SCOUT, STAT_COMMANDS, everythingOff, groupOf, notificationOption, shownHere, startingMessages, webOnlyCommand,
+  worksInDMs,
 };

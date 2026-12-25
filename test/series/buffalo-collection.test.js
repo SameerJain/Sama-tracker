@@ -167,6 +167,31 @@ test('summaries separate games, sets, titles and attendance; DQs are not wins', 
   assert.equal(dq.players[0].setWins, 0);
 });
 
+test('someone who asked to be out of the archive leaves every bracket, and a new one never brings them back', async (t) => {
+  t.after(() => setRequestGap(0));
+  const root = tempFolder(t);
+  const a = { ...person(1, 'A'), slug: 'user/aaaa1111' };
+  const withNames = {
+    ...bracket,
+    entrants: [{ name: 'Team | A', players: [a] }, { name: 'B', players: [person(2, 'B')] }],
+    games: [{ wChar: 'Fox', lChar: 'Marth', wPlayers: [a], lPlayers: [person(2, 'B')], setId: 's' }],
+  };
+  const api = { discover: async () => [tournament], events: async () => [event], bracket: async () => withNames };
+  await assert.rejects(run(['--remove=user/aaaa1111'], root), /nobody in the archive/);
+  await collect(root, { api, now: 1000_000 });
+  await assert.rejects(run(['--remove=user/bbbb2222'], root), /nobody in the archive has the start\.gg profile user\/bbbb2222/);
+  // a name left off is never a whole refresh
+  await assert.rejects(run(['--remove='], root), /nobody in the archive/);
+  const result = await run(['--remove=user/aaaa1111'], root);
+  assert.deepEqual(result.players.map(({ tag, setLosses }) => [tag, setLosses]), [['B', 1]]);
+  const isClean = () => assert.doesNotMatch(JSON.stringify(readBracket(root)), /"A"|Team|aaaa1111/);
+  isClean();
+  assert.equal(readBracket(root).games[0].wChar, 'Fox');
+  await collect(root, { api, redo: true, now: 1000_000 });
+  isClean();
+  assert.deepEqual(JSON.parse(readFileSync(path.join(root, 'src/buffalo/removed.json'), 'utf8')), ['1']);
+});
+
 test('collection resumes, only accepts game ids, and failed refresh keeps the saved bracket', async (t) => {
   const root = tempFolder(t);
   let requests = 0;

@@ -29,7 +29,7 @@ export function dataPages() {
     '',
     t('-# Every tournament in each series: attendance over time, biggest crowds, winners, who came to the most events, Ultimate or Melee, and characters reported on start.gg'),
   ];
-  return [baseEmbed(colors.brand).setTitle(t('Buffalo data')).setDescription(lines.join('\n'))];
+  return [baseEmbed(colors.brand, FOOTER).setTitle(t('Buffalo data')).setDescription(lines.join('\n'))];
 }
 
 // what a server gets once, when it adds the bot. setupPage is its page on the website, or null without one to open
@@ -37,7 +37,7 @@ export function welcome(setupPage) {
   const start = setupPage
     ? t`Everything is off to start with. Someone with Manage Server can pick a channel and what posts there: ${setupPage}`
     : t('Everything is off to start with. Someone with Manage Server can pick a channel with `/t-o auto-posts channel:`, then what posts there.');
-  return withImage([baseEmbed(colors.brand).setTitle(t('Sama-tracker')).setDescription([
+  return withImage([baseEmbed(colors.brand, FOOTER).setTitle(t('Sama-tracker')).setDescription([
     t('Thanks for adding me. I follow Smash players and tournaments on start.gg, post how they do and answer commands with stats.'),
     start,
     t('-# `/help` lists the commands'),
@@ -45,7 +45,7 @@ export function welcome(setupPage) {
 }
 
 export function socials(links) {
-  const embed = baseEmbed(colors.brand).setTitle(t('Socials'));
+  const embed = baseEmbed(colors.brand, FOOTER).setTitle(t('Socials'));
   if (!links.length) {
     return [embed.setDescription(messageSettings().webOnly
       ? t('Nothing yet. A TO can add a link on the bot\'s website.')
@@ -90,7 +90,7 @@ export function status(info) {
   if (info.threadError) lines.push(t`**Threads:** last post went in the channel (${escapeMarkdown(info.threadError)})`);
   if (info.queued) lines.push(t`**Waiting on start.gg:** ${count(info.queued, 'request')}`);
   if (info.startggDownSince) lines.push(t`**start.gg:** not answering since <t:${info.startggDownSince}:R>. Commands that need it say so right away until it's back`);
-  return baseEmbed(colors.system).setTitle(statusTitle(info)).setThumbnail(info.avatar).setDescription(lines.join('\n'));
+  return baseEmbed(colors.system, FOOTER).setTitle(statusTitle(info)).setThumbnail(info.avatar).setDescription(lines.join('\n'));
 }
 
 // how long the bot was off, in words
@@ -118,12 +118,12 @@ export function deployUpdate(deploy, outage = null, catchUpHours = 3) {
   const lines = [t`**Latest version deployed:** <t:${deploy.at}:R>`];
   if (deploy.message) lines.push(escapeMarkdown(deploy.message));
   if (outage) lines.push('', ...outageLines(outage, catchUpHours));
-  return baseEmbed(colors.system).setTitle(t('Bot updated')).setDescription(lines.join('\n'));
+  return baseEmbed(colors.system, FOOTER).setTitle(t('Bot updated')).setDescription(lines.join('\n'));
 }
 
 // the bot starting again after being off long enough that people noticed, with no new version to explain it
 export function backOnline(outage, catchUpHours = 3) {
-  return baseEmbed(colors.system).setTitle(t('Back online')).setDescription(outageLines(outage, catchUpHours).join('\n'));
+  return baseEmbed(colors.system, FOOTER).setTitle(t('Back online')).setDescription(outageLines(outage, catchUpHours).join('\n'));
 }
 
 // a /matchmaking search ping. a mention in a card never pings, so this one is just a name to click
@@ -131,7 +131,7 @@ export function matchmaking({ label, color, discordId, avatar, message }) {
   const lines = [t`<@${discordId}> is looking for ${label} games.`];
   if (message) lines.push(`> ${message}`);
   lines.push(t`-# \`/matchmaking role game:${label}\` gets you these pings, or stops them`);
-  return baseEmbed(color).setTitle(t`${label} matchmaking`).setThumbnail(avatar).setDescription(lines.join('\n'));
+  return baseEmbed(color, FOOTER).setTitle(t`${label} matchmaking`).setThumbnail(avatar).setDescription(lines.join('\n'));
 }
 
 export function fun(name, title, { text, screenshot, image }) {

@@ -1,6 +1,7 @@
 import * as startgg from '../startgg/index.js';
 import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
+import { commandsOn } from '../message-settings.js';
 import { serverMembers } from '../accounts.js';
 import { HOUR, secondsNow } from '../time.js';
 import { mentionable } from './posts.js';
@@ -16,14 +17,14 @@ const DMS_KEPT = 1000;
 
 // 1-hour DMs for tracked tournaments with reminders on, to whoever turned them on with /notification-settings, and nothing else
 // decides. reg DMs skip anyone registered. when registration closes within an hour of the start there's one DM,
-// the start one, since it carries the register link too. each goes once per close time and start time, so a
-// TO moving one sends it again for the new time
+// the start one, since it carries the register link too. each goes once, and again only when a TO moves the time by an
+// hour or more. none go out while /notification-settings is switched off, since nobody could turn theirs off
 export async function postDmReminders(postChannel = currentChannel()) {
   const { client, guild } = postChannel ?? {};
   // before the checks below, since start DMs already sent still get edited after people turn them off
   if (client) await pastTenseStartDms(client);
   // DMs only go to members of the posts channel's server, so with no server to check against nobody gets one
-  if (!client || !guild || (!state.regDmPings.length && !state.startDmPings.length)) return;
+  if (!client || !guild || !commandsOn('pings') || (!state.regDmPings.length && !state.startDmPings.length)) return;
 
   for (const tournament of Object.values(state.tournaments)) {
     if (!posting(tournament, 'registration') || !dmSoon(tournament)) continue;
@@ -103,12 +104,13 @@ async function stillInServer(guild, ids) {
 }
 
 // the ones of these discord ids this DM hasn't gone to yet from any server, marked as sent. someone in two servers
-// that both track the tournament would otherwise get it twice. a TO moving the time makes it a new DM
+// that both track the tournament would otherwise get it twice. a TO moving the time by an hour or more makes it a new DM.
+// less doesn't, or moving it a minute at a time would DM everyone every 5 minutes
 function notSentYet(ids, tournament, kind, at) {
-  const key = (id) => `${id}:${tournament.id}:${kind}:${at}`;
-  const sent = new Set(state.dmsSent);
-  const to = ids.filter((id) => !sent.has(key(id)));
-  state.dmsSent = [...state.dmsSent, ...to.map(key)].slice(-DMS_KEPT);
+  const about = (id) => `${id}:${tournament.id}:${kind}:`;
+  const isSent = (id) => state.dmsSent.some((key) => key.startsWith(about(id)) && Math.abs(key.slice(about(id).length) - at) < HOUR);
+  const to = ids.filter((id) => !isSent(id));
+  state.dmsSent = [...state.dmsSent, ...to.map((id) => about(id) + at)].slice(-DMS_KEPT);
   return to;
 }
 

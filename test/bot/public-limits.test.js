@@ -12,6 +12,7 @@ import { handleCommand } from '../../src/commands/index.js';
 import { makeFun } from '../../src/fun/generated.js';
 import { post } from '../../src/fun/index.js';
 import { readiness } from '../../src/master/readiness.js';
+import { leaveBlocked } from '../../src/master/server-data.js';
 import { countAnswer } from '../../src/master/usage.js';
 import { inGuildContext, state } from '../../src/store.js';
 import { autoTrack, postMatchCalls, postNewSets, postNextOpponents, refreshCrew } from '../../src/tracker/index.js';
@@ -208,7 +209,7 @@ async function press(message, label) {
   return calls[0];
 }
 
-const full = /^This server already tracks 100 players, the most one server can\. Stop tracking someone first, or ask the bot's owner to lift the limit\.$/;
+const full = /^This server already tracks 100 players, the most one server can\. Stop tracking someone first, or ask for more in the support server: https:\/\/discord\.gg\/\w+$/;
 const profile = (id) => ({ id, slug: `user/${id}`, images: [], player: { id, gamerTag: `P${id}` }, authorizations: [] });
 const answerProfiles = ({ query }) => {
   if (query.includes('participants(')) return roster([register(100), register(101), register(102)]);
@@ -376,6 +377,60 @@ test('/socials stops at 50 links, by hand and by Undo, but only where there are 
   delete process.env.MULTI_GUILD;
   state.socials = links(50);
   assert.match(await add('example.com/fifty'), /^Added/);
+});
+
+test('a server\'s own preview checks 2,000 people at most, its own first', async () => {
+  const asked = [];
+  const busy = fakeServer({ id: 'busy' });
+  busy.members.fetch = async ({ user }) => { if (Array.isArray(user)) asked.push(...user); return new Map(); };
+  signIn(busy);
+  process.env.MULTI_GUILD = 'true';
+  state.guilds.calm = { accounts: Object.fromEntries(Array.from({ length: 3000 }, (_, i) => [`calm-${i}`, i + 1])) };
+  await inGuildContext('busy', async () => { state.links = { mine: { userId: 9, tag: 'Mine' } }; });
+  await asOwner('busy', 'preview-tracking', { source: 'server' });
+  assert.deepEqual([asked.length, asked[0]], [2000, 'mine']);
+  delete state.guilds.calm;
+});
+
+test('/who-registered and /registration-warn turn down a tournament with more than 256 people', async () => {
+  let lists = 0;
+  let people = 257;
+  mockApi((sent) => {
+    if (sent.query.includes('participants(')) lists += 1;
+    const answered = answerProfiles(sent);
+    if (answered.tournament?.numAttendees) answered.tournament.numAttendees = people;
+    return answered;
+  });
+  await inBusyServer({}, async () => {
+    const turnedDown = 'Big One has more than 256 people, the most this server can look up. Ask for more in the support server: https://discord.gg/DZr28HYrWM';
+    assert.equal((await ask('who-registered', { tournament: 'big-one' })).content, turnedDown);
+    assert.equal((await ask('registration-warn', { tournament: 'big-one', user: { id: 'someone', displayName: 'Someone' } })).content, turnedDown);
+    assert.equal(lists, 0);
+    people = 256;
+    await ask('who-registered', { tournament: 'big-one' });
+    assert.equal(lists, 1);
+  });
+});
+
+test('a server stops at 20 upcoming Discord events, and one that started frees a spot', async () => {
+  mockApi(answerProfiles);
+  const events = (count, at) => Object.fromEntries(Array.from({ length: count }, (_, i) => [i + 1, { eventId: `e${i}`, slug: `tournament/w${i}`, startAt: at }]));
+  await inBusyServer({ discordEvents: events(20, startAt) }, async () => {
+    assert.match((await ask('t-o tournament event', { tournament: 'big-one' })).content, /^This server already has 20 upcoming Discord events from me/);
+    state.discordEvents[1].startAt = 1;
+    assert.doesNotMatch((await ask('t-o tournament event', { tournament: 'big-one' })).content, /already has/);
+  });
+});
+
+test('the bot won\'t join a server whose owner has a blocked account, and stays where it already was', () => {
+  const left = [];
+  const server = { id: 'theirs', name: 'Theirs', ownerId: 'troll', leave: async () => { left.push('theirs'); } };
+  state.users.troll = { name: 'Troll', blocked: { at: 1, by: 'Sammy', reason: null } };
+  assert.deepEqual([leaveBlocked(server), leaveBlocked(server, { joining: true })], [false, true]);
+  state.users.troll.blocked = null;
+  assert.equal(leaveBlocked(server, { joining: true }), false);
+  assert.deepEqual(left, ['theirs']);
+  delete state.users.troll;
 });
 
 test('a server gets one preview at a time, however many tabs ask', async () => {

@@ -19,10 +19,10 @@ const lastHour = () => secondsNow() - HOUR;
 // question failed or this one goes further back
 async function playingInPass(playerIds, since) {
   const pass = currentPass();
-  if (!pass?.everyone.length || !(since >= pass.startedAt - HOUR)) return playerIds;
-  pass.playing ??= getActivePlayers(pass.everyone, pass.startedAt - HOUR, { state: [2, 3, 6] }).catch(() => null);
+  if (!pass?.everyone.size || !(since >= pass.startedAt - HOUR)) return playerIds;
+  pass.playing ??= getActivePlayers([...pass.everyone], pass.startedAt - HOUR, { state: [2, 3, 6] }).catch(() => null);
   const playing = await pass.playing;
-  return playing ? playerIds.filter((id) => playing.has(id) || !pass.everyone.includes(id)) : playerIds;
+  return playing ? playerIds.filter((id) => playing.has(id) || !pass.everyone.has(id)) : playerIds;
 }
 
 // their newest finished sets, or the ones in other states

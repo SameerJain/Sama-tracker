@@ -42,8 +42,9 @@ export const inChannel = (postChannel, fn) => channelLocal.run(postChannel, fn);
 
 // one run at a time so nothing posts twice. if a run is already waiting, extra calls
 // get dropped since it'll see the latest players anyway. background even when a
-// command kicks it off, so it doesn't cut in front of other commands
-export function queued(check) {
+// command kicks it off, so it doesn't cut in front of other commands. isLive is for sets going on now, which go ahead of
+// the slower checks
+export function queued(check, line) {
   let last = Promise.resolve();
   let waiting = false;
   return () => {
@@ -53,7 +54,7 @@ export function queued(check) {
       waiting = false;
       // the website's kill switch: checked when the run starts, so a kill mid-wait still stops it
       if (state.emergency?.killed) return;
-      return startgg.inBackground(check);
+      return startgg.inBackground(check, line);
     }).catch(console.error);
     // whoever kicked a check off (the master view's buttons) can await the run that covers it instead
     // of being told it finished while it was only queued

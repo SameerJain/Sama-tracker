@@ -34,10 +34,12 @@ export async function slippiArt(profile) {
   return { files: [rankImage(rankOf(profile).name), character].filter(Boolean), characterFile: character?.name ?? null };
 }
 
-// commands go ahead of the background check, the same way start.gg requests do
+// commands go ahead of the background check, which gets every other turn while it's waiting, the same way start.gg
+// requests do
 const commandQueue = [];
 const backgroundQueue = [];
 let nextSlot = 0;
+let sent = 0;
 let timer;
 
 function takeTurn() {
@@ -51,7 +53,8 @@ function sendNext() {
   if (timer) return;
   timer = setTimeout(() => {
     timer = null;
-    const next = commandQueue.shift() ?? backgroundQueue.shift();
+    const [first, second] = ++sent % 2 ? [commandQueue, backgroundQueue] : [backgroundQueue, commandQueue];
+    const next = first.shift() ?? second.shift();
     if (!next) return;
     nextSlot = Date.now() + requestGap;
     next();

@@ -9,7 +9,8 @@ process.env.MULTI_GUILD = 'true';
 const startgg = await import('../../src/startgg/index.js');
 const { query } = await import('../../src/startgg/queue.js');
 const tracker = await import('../../src/tracker/index.js');
-const { forGuild } = await import('../../src/store.js');
+const { forGuild, state } = await import('../../src/store.js');
+const { askTogether } = await import('../../src/tracker/channels.js');
 
 // start.gg answering with whatever reply gives back for each request body, counting them
 let asked = [];
@@ -142,6 +143,55 @@ test('when that first question fails, each server asks about its own players', a
   assert.deepEqual(asked.map(players), [[10, 11, 20], [10, 11, 20], [10, 11, 20], [10, 11], [20]]);
 });
 
+test('sign-ups are read for every server in one request, and each server only gets its own players\'', async () => {
+  twoServers(0);
+  const upcoming = (id) => ({ id: 7, name: 'Weekly', slug: 'tournament/weekly', startAt: Math.floor(Date.now() / 1000) + 9 * 86400, images: [], enteredBy: id });
+  const users = ({ query: text }) => [...text.matchAll(/user\(id: (\d+)\)/g)].map(([, id]) => Number(id));
+  answer((body) => Object.fromEntries(users(body).map((id) => [`u${id}`, { tournaments: { nodes: id === 11 ? [] : [upcoming(id)] } }])));
+  const seen = {};
+  const signUps = () => startgg.inBackground(() => tracker.eachGuild(async (id) => {
+    seen[id] = await askTogether('signUps', () => Object.keys(state.players).map(Number), async (ids) => new Map(await startgg.getUpcomingTournaments(ids)));
+  }));
+  await signUps();
+  assert.deepEqual(asked.map(users), [[10, 11, 20]]);
+  assert.deepEqual([[...seen['server-a'].keys()], [...seen['server-b'].keys()]], [[10, 11], [20]]);
+  // each server's copy is its own
+  seen['server-a'].get(10)[0].name = 'Changed';
+  await signUps();
+  assert.equal(seen['server-a'].get(10)[0].name, 'Weekly');
+});
+
+test('with a lot of players, their sign-ups are read less often, and someone new right away', async () => {
+  twoServers(0);
+  const { players: tracked } = forGuild('server-a');
+  for (let id = 1000; id < 1600; id++) tracked[id] = { userId: id, playerId: id, tag: `P${id}`, lastCheck: 0 };
+  answer(() => ({}));
+  const usersAsked = () => asked.reduce((sum, { query: text }) => sum + (text.match(/user\(id: /g) ?? []).length, 0);
+  const check = async () => {
+    asked = [];
+    await tracker.checkTournaments();
+    return usersAsked();
+  };
+  assert.equal(await check(), 603);
+  tracked[5] = { userId: 5, playerId: 5, tag: 'New', lastCheck: 0 };
+  assert.equal(await check(), 1);
+});
+
+test('a server whose messages hang doesn\'t hold up the others', async () => {
+  twoServers(0);
+  let letGo;
+  const done = [];
+  const pass = startgg.inBackground(() => tracker.eachGuild(async (id) => {
+    if (id === 'server-a') await new Promise((resolve) => { letGo = resolve; });
+    done.push(id);
+  }));
+  while (!done.length) await new Promise(setImmediate);
+  assert.deepEqual(done, ['server-b']);
+  letGo();
+  await pass;
+  assert.deepEqual(done, ['server-b', 'server-a']);
+});
+
 test('commands take turns by server, so one busy server can\'t hold up another', async () => {
   answer(() => ({}));
   const order = [];
@@ -175,8 +225,9 @@ test('separate commands share only matching in-flight requests and get independe
   assert.equal(calls, 3);
 });
 
-// last, since moving the clock leaves start.gg's line waiting for that time
 test('a server late in a long check still counts as checked from when the check started', async (t) => {
+  // moving the clock leaves start.gg's line waiting for that time
+  t.after(() => startgg.setRequestGap(0));
   // just ahead of start.gg's line, which would wait forever on a stopped clock behind it
   const start = Math.floor(Date.now() / 1000) + 2;
   t.mock.timers.enable({ apis: ['Date'], now: start * 1000 });

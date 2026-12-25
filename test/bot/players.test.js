@@ -255,7 +255,7 @@ test('h2h and predict stop at the first link that matches nobody', async () => {
     };
     await handleCommand(interaction);
     assert.equal(lookups, 1, commandName);
-    assert.deepEqual(replies, ['Couldn\'t find a start.gg player for `start.gg/user/nope1`. Pick a tracked or linked player, or use a profile link or ID like start.gg/user/f64a83c8.']);
+    assert.deepEqual(replies, ['Couldn\'t find a start.gg player for `start.gg/user/nope1`. Pick a tracked or linked player, or use a profile link or ID like start.gg/user/abcd1234.']);
   }
 });
 
@@ -476,11 +476,14 @@ test('/notification-settings lets TOs look at and change anyone\'s pings', async
   const seen = await run('notification-settings', 'to-discord', { user: as('crew-discord'), member: membership('Crew') });
   assert.match(seen.content, /^\*\*Crew's pings\*\*\n\*\*Match calls:\*\* off.*-# They're tracked as Crew, so set results and stream alerts post here/s);
 
-  // DMs opt in the same way, and everything turns back off.
+  // DMs are theirs to turn on, and a TO can still turn them off
   const all = await run('notification-settings', 'to-discord', { user: as('me-discord'), member: membership('Me'), all: 'on' });
-  assert.match(all.content, /They'll get pinged when their match is called\..*They'll get a DM 1 hour before the tournament starts,/s);
-  assert.deepEqual(state.regDmPings, ['me-discord']);
+  assert.match(all.content, /They'll get pinged when their match is called\..*DMs are theirs to turn on, with `\/notification-settings`\.$/s);
+  assert.deepEqual([state.regDmPings, state.startDmPings], [[], []]);
+  await run('notification-settings', 'me-discord', { dm_start: 'on' });
   assert.deepEqual(state.startDmPings, ['me-discord']);
+  assert.equal((await run('notification-settings', 'to-discord', { user: as('me-discord'), member: membership('Me'), dm_start: 'off' })).content, 'No more start DMs.');
+  assert.deepEqual(state.startDmPings, []);
 
   // registration hands them the role, taking it off when it's turned back off
   const member = membership('Me');
@@ -807,7 +810,7 @@ test('h2h shows 10 sets by default and everything with splits and streaks when v
   assert.match(full, /Grand finals:\*\* \*\*A\*\* 0-1/);
   assert.match(full, /Streak:\*\* \*\*A\*\* has won the last 2/);
   assert.match(full, /First played:.*T11/);
-  assert.equal(embeds.headToHead(a, b, sets)[0].data.footer.text, 'Sama-tracker by Samatron');
+  assert.equal(embeds.headToHead(a, b, sets)[0].data.footer.text, 'Sama-tracker by Samatron · start.gg');
 });
 
 test('h2h set lines link the VOD only when the TO added one', () => {
@@ -824,7 +827,7 @@ test('h2h melee says so in the footer and how many sets in other games it left o
   const [card] = embeds.headToHead(a, b, [meeting(0, true, { game: 'Melee' })], { melee: true, otherGames: 3 });
   assert.equal(card.data.title, 'A 1-0 B');
   assert.equal(card.data.author.name, 'A · Melee');
-  assert.equal(card.data.footer.text, 'Sama-tracker by Samatron · Melee');
+  assert.equal(card.data.footer.text, 'Sama-tracker by Samatron · start.gg · Melee');
   assert.match(card.data.description, /\n-# Melee only, 3 sets in other games left out$/);
   // ultimate stays the default with nothing at the top
   assert.equal(embeds.headToHead(a, b, [meeting(0, true)])[0].data.author.name, 'A');
@@ -860,7 +863,7 @@ test('h2h fetches only meetings with the selected opponent and filters Melee fro
 
   const melee = (await run('h2h', 'crew-discord', { opponent: '2', melee: true })).embeds[0].data;
   assert.equal(melee.title, 'Crew 2-0 B');
-  assert.equal(melee.footer.text, 'Sama-tracker by Samatron · Melee');
+  assert.equal(melee.footer.text, 'Sama-tracker by Samatron · start.gg · Melee');
   assert.equal(melee.description.match(/^\*\*[WL]\*\* /gm).length, 2);
   assert.match(melee.description, /Melee only, 1 set in other games left out/);
   assert.equal((await run('h2h', 'crew-discord', { opponent: '2', melee: false })).embeds[0].data.title, 'Crew 2-1 B');
@@ -873,7 +876,7 @@ test('h2h melee and verbose combine: splits and streaks come from the Melee sets
   ];
   const meleeSets = sets.filter(({ event }) => event.videogame.displayName === 'Melee');
   const [card] = embeds.headToHead(a, b, meleeSets, { verbose: true, melee: true, otherGames: 2 });
-  assert.equal(card.data.footer.text, 'Sama-tracker by Samatron · Melee');
+  assert.equal(card.data.footer.text, 'Sama-tracker by Samatron · start.gg · Melee');
   assert.match(card.data.description, /Seeded above B:\*\* \*\*A\*\* 1-0/);
   assert.match(card.data.description, /Seeded below B:\*\* \*\*A\*\* 0-1/);
   assert.match(card.data.description, /First played:.*T1/);

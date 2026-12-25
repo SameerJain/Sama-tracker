@@ -1,4 +1,5 @@
 import { forGuild, guildIds, guildLocal, isMultiGuild, migrateLegacyToGuild, state, save } from '../store.js';
+import { alertOwner } from '../alert.js';
 import { syncDiscordEvents } from '../discord-events.js';
 import { messageEnabled } from '../message-settings.js';
 import { warmHistory } from '../commands/lookup-cache.js';
@@ -36,11 +37,23 @@ const checkSets = queued(() => runInArea('tournaments', async () => {
   await followNextOpponents();
   await postNextOpponents();
   await clearFinishedButtons();
-}));
+}), { isLive: true });
 export const checkTournaments = queued(() => runInArea('tournaments', updateTournaments));
 export const checkRegReminders = queued(() => runInArea('posts', postRegReminders));
 export const checkDmReminders = queued(() => runScoped(postDmReminders));
 export const checkMatchmaking = queued(() => eachServer(checkMatchmakingExpiry));
+
+// the slow ones go by when they last ran, saved, and get looked at every hour. every restart used to run them all in every
+// server, which with a lot of servers filled start.gg's line for minutes after each deploy
+function every(seconds, name, check) {
+  return [() => {
+    const ran = state.ops.ran ??= {};
+    if (state.emergency.killed || secondsNow() - (ran[name] ?? 0) < seconds) return;
+    ran[name] = secondsNow();
+    save();
+    return check();
+  }, HOUR];
+}
 
 // every check and how often it runs, in seconds. tuned for one server, where start.gg's 80 requests a minute have room to
 // spare. commands still go ahead of these in start.gg's line, and a check that runs long just starts again when it's
@@ -48,20 +61,20 @@ export const checkMatchmaking = queued(() => eachServer(checkMatchmakingExpiry))
 const CHECKS = [
   [checkTournaments, 5 * MINUTE],
   [checkSets, 30],
-  [queued(() => runScoped(updateProfiles)), DAY],
+  every(DAY, 'profiles', queued(() => runScoped(updateProfiles))),
   [checkRegReminders, 5 * MINUTE],
   [checkDmReminders, 5 * MINUTE],
   [queued(() => runInArea('posts', postWeeklyRecap)), MINUTE],
   [queued(() => runInArea('posts', postWeeklyUpcoming)), MINUTE],
-  [queued(() => runScoped(findSlippiCodes)), DAY],
+  every(DAY, 'slippiCodes', queued(() => runScoped(findSlippiCodes))),
   // slippi ranks only change after ranked sets, and its API isn't public, so it gets asked less than start.gg
   [queued(() => runInArea('posts', postRankChanges)), 10 * MINUTE],
   // it only looks at dates, so every two weeks is plenty
-  [queued(() => runScoped(pruneInactive)), 14 * DAY],
+  every(14 * DAY, 'inactive', queued(() => runScoped(pruneInactive))),
   [queued(() => runScoped(() => syncDiscordEvents(currentChannel()?.guild))), 15 * MINUTE],
   [checkMatchmaking, MINUTE],
-  [queued(async () => deleteLeftServers(joinedServers())), DAY],
-  [queued(async () => forgetOldHistories()), DAY],
+  every(DAY, 'leftServers', queued(async () => deleteLeftServers(joinedServers()))),
+  every(DAY, 'oldHistories', queued(async () => forgetOldHistories())),
   [warmHistory, MINUTE],
 ];
 
@@ -86,8 +99,15 @@ function loadServers(client) {
   if (process.env.GUILD_ID && client?.guilds.cache.has(process.env.GUILD_ID) !== false) migrateLegacyToGuild(process.env.GUILD_ID, process.env.CHANNEL_ID);
   for (const guild of client?.guilds.cache.values() ?? []) forGuild(guild.id);
   return guildIds().flatMap((id) => guildLocal.run(id, () => {
-    migrateSaved();
-    return lastChecks();
+    // one server's data being odd is never why the rest don't start
+    try {
+      migrateSaved();
+      return lastChecks();
+    } catch (err) {
+      console.error(`couldn't bring server ${id}'s saved data up to date:`, err);
+      alertOwner('A server\'s saved data couldn\'t be read at startup', `Server ${id}: ${err.message}`);
+      return [];
+    }
   }));
 }
 

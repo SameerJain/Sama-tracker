@@ -42,20 +42,37 @@ for (const name of ['GUILD_ID', 'CHANNEL_ID']) {
   });
 }
 
-test('a token start.gg turns down stops it, and start.gg being down only gets logged', (t) => {
-  const bad = runBot(t, SINGLE, { startgg: 'bad-token' });
-  assert.equal(bad.status, 1);
-  assert.match(bad.err, /bad STARTGG_TOKEN/);
+const ALERTS = { ALERT_WEBHOOK: 'https://discord.example/hook' };
+
+test('a token start.gg turns down gets an alert and start.gg being down gets logged, and both still start', (t) => {
+  const bad = runBot(t, { ...SINGLE, ...ALERTS }, { startgg: 'bad-token', settle: 10 });
+  assert.equal(bad.status, 0);
+  assert.match(bad.err, /bad STARTGG_TOKEN .*nothing from start\.gg works/);
+  assert.match(bad.out, /FAKE alert "\*\*start\.gg turned down the bot's token/);
+  assert.match(bad.out, /logged in as Bot#0, posting in #posts/);
   const down = runBot(t, SINGLE, { startgg: 'down', settle: 10 });
   assert.equal(down.status, 0);
   assert.match(down.err, /couldn't check STARTGG_TOKEN .*starting anyway/);
   assert.match(down.out, /logged in as Bot#0, posting in #posts/);
 });
 
-test('a login discord turns down stops it', (t) => {
-  const { status, err } = runBot(t, SINGLE, { login: { message: 'An invalid token was provided' } });
+test('a login discord turns down stops it, right away for a bad token and after a minute for anything else', (t) => {
+  const bad = runBot(t, { ...SINGLE, ...ALERTS }, { login: { message: 'An invalid token was provided', code: 'TokenInvalid' } });
+  assert.equal(bad.status, 1);
+  assert.match(bad.err, /discord login failed: An invalid token was provided/);
+  assert.match(bad.out, /FAKE alert "\*\*The bot stopped\*\*\\ndiscord login failed/);
+  assert.doesNotMatch(bad.out, /FAKE waits/);
+  const down = runBot(t, SINGLE, { login: { message: 'fetch failed' } });
+  assert.equal(down.status, 1);
+  assert.match(down.out, /FAKE waits 60000/);
+  assert.match(down.err, /discord login failed: fetch failed/);
+});
+
+test('a connection discord won\'t take back stops the bot, so the host starts it again', (t) => {
+  const { status, err, out } = runBot(t, { ...SINGLE, ...ALERTS }, { disconnect: 4004, settle: 500 });
   assert.equal(status, 1);
-  assert.match(err, /discord login failed: An invalid token was provided/);
+  assert.match(err, /discord closed the connection for good \(4004\), check DISCORD_TOKEN/);
+  assert.match(out, /FAKE alert "\*\*The bot stopped/);
 });
 
 test('a single-server start says what\'s wrong with the server or channel, and stops', (t) => {
@@ -218,7 +235,7 @@ test('a rejected team DM registration logs a warning and falls back to server-on
     register: { once: true, message: 'User Install disabled' }, guilds: [{ id: 'guild' }],
   });
   assert.equal(status, 0, err);
-  assert.match(err, /couldn't register \/go-bills and \/go-sabres for DMs and group chats/);
+  assert.match(err, /couldn't register \/help, \/go-bills and \/go-sabres for DMs and group chats/);
   assert.match(out, /FAKE registered \d+/);
 });
 

@@ -446,7 +446,10 @@ test('everyone gets the servers they can open and the ones they could add the bo
   const { servers, addable, unsure } = await mine(cookieFor(MEMBER, { guilds }));
   // the one they were kicked from since logging in isn't listed
   assert.deepEqual([servers.map(({ id, level: can }) => [id, can]), addable, unsure], [[['home', 'manager']], [{ id: 'new', name: 'New one' }], false]);
-  assert.deepEqual((await mine(cookieFor(OWNER))).servers.map(({ id }) => id).sort(), ['away', 'home', 'secret']);
+  // the owner's list never waits on discord, since the level is theirs whatever it says
+  const asked = t.mock.method(client.guilds.cache.get('secret').members, 'fetch');
+  assert.deepEqual((await mine(cookieFor(OWNER))).servers.map(({ id, level: can }) => [id, can]).sort(), [['away', 'owner'], ['home', 'owner'], ['secret', 'owner']]);
+  assert.equal(asked.mock.callCount(), 0);
 
   t.mock.method(console, 'error', () => {});
   client.guilds.cache.get('away').members.fetch = async () => { throw new Error('503'); };

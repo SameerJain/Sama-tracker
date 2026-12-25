@@ -44,7 +44,7 @@ const AUTO_POSTS_OPTIONS = [
   text('threads', 'Where set results, stream alerts, match calls and next opponents go: the channel or a thread', { choices: choicesOf(THREAD_MODES) }),
   text('starting_list', 'Who Tournament starting posts list at a tracked tournament', { choices: choicesOf(STARTING_LISTS) }),
   whole('starting_max', 'Skip a Tournament starting post past this many people, 3 to 100', { min_value: MIN_STARTING_MAX, max_value: MAX_STARTING_MAX }),
-  text('auto_track', 'Track tournaments on their own whose name has one of these, like MNSB. none clears', { max_length: 400 }),
+  text('auto_track', 'Track tournaments on their own whose name has one of these, like Smash Weekly. none clears', { max_length: 400 }),
   whole('auto_track_players', 'Track tournaments on their own once this many tracked players register. 0 is off', {
     min_value: 0, max_value: MAX_AUTO_TRACK_PLAYERS,
   }),
@@ -165,7 +165,7 @@ const commands = [
       ]),
       subGroup('socials', 'Add or remove links shown by /socials', [
         sub('add', 'Add a link to /socials', [
-          text('name', 'Whose link it is, like 716 Esports. Links with the same name share a line', { required: true, max_length: 50 }),
+          text('name', 'Whose link it is, like Smash Club. Links with the same name share a line', { required: true, max_length: 50 }),
           text('link', 'Profile, channel or page link', REQUIRED),
         ]),
         sub('remove', 'Remove a link from /socials', [text('link', 'Link to remove', { required: true, autocomplete: true })]),
@@ -176,7 +176,7 @@ const commands = [
         sub('add', 'Put a tracked player on the saved list. TOs only', [playerOption('Tracked player')]),
         sub('remove', 'Take a player off the saved list. TOs only', [playerOption('Player on the saved list')]),
         sub('settings', 'The list\'s name and which posts only cover it. TOs only', [
-          text('name', 'What to call the list, like Buffalo', { max_length: 40 }),
+          text('name', 'What to call the list, like Regulars', { max_length: 40 }),
           scopeOption('streams', 'Stream alerts: only sets with someone on the list'),
           scopeOption('sets', 'Set results: only sets with someone on the list'),
           scopeOption('placements', 'Tracked player placements for the saved list only'),
@@ -377,7 +377,7 @@ const commands = [
   },
   {
     name: 'ask-me',
-    description: 'Ask about players, matchups, Buffalo stats or how to use the bot',
+    description: 'Ask the AI helper about players, matchups or how to use the bot',
     options: [text('prompt', 'What to ask, like how often did Tea attend or how do I beat Snake', { required: true, max_length: 2000 })],
   },
   { name: 'view_pfp', description: 'My profile picture, full size' },

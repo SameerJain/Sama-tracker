@@ -4,8 +4,10 @@ import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
 import { endTime, regDeadline, runsUntil } from '../tracker/index.js';
 import { registrants, serverMembers } from '../accounts.js';
+import { TRACK_LIMITS, isTooBig } from '../message-settings.js';
 import { DAY, HOUR, secondsNow } from '../time.js';
 import { listOf, t } from '../i18n/index.js';
+import { SUPPORT } from '../master/guard.js';
 import { answer, replyEphemeral, replyEphemeralAfterDefer, sendEmbeds } from './replies.js';
 import { flag } from './shared.js';
 import { isTO } from './to.js';
@@ -125,10 +127,13 @@ async function streamLink(interaction) {
   return sendEmbeds(interaction, shown.flatMap((tournament) => embeds.streamLinks(tournament, streams.get(String(tournament.id)))));
 }
 
+const tooBig = ({ name }) => t`${escapeMarkdown(name)} has more than ${TRACK_LIMITS.entrants} people, the most this server can look up. Ask for more in the support server: ${SUPPORT}`;
+
 // like /tracked-upcoming for one tournament, but anyone in the server instead of the tracked list
 async function registered(interaction) {
   const found = await typedTournament(interaction);
   if (!found) return;
+  if (isTooBig(found.numAttendees)) return answer(interaction, tooBig(found));
 
   const participants = await registrants(found.id);
   if (startgg.attendeesHidden(found, participants)) {
@@ -156,6 +161,7 @@ async function regWarn(interaction) {
   // private, so a warning that doesn't go out only tells whoever ran it. one that does posts on its own below
   const tournament = await typedTournament(interaction, { flags: MessageFlags.Ephemeral });
   if (!tournament) return;
+  if (isTooBig(tournament.numAttendees)) return answer(interaction, tooBig(tournament));
 
   const participants = await registrants(tournament.id);
   const name = escapeMarkdown(interaction.options.getMember('user')?.displayName ?? user.displayName);

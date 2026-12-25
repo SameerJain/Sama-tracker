@@ -152,7 +152,7 @@ test('a command\'s page says where its answer goes, and hides the button that wo
   assert.deepEqual(await reads('stats'), [here.replace('#bot', '#reports'), true, true]);
   state.messages = { commandsOff: ['stats'] };
   assert.deepEqual(await reads('stats'), [
-    'Turned off in this server, so it can\'t run in Discord. Turn it on under Features.', true, false,
+    'Turned off in this server, so it can\'t run in Discord. Turn it on under Features. Run here still works, and shows the answer only on this page.', true, false,
   ]);
   state.channelId = null;
   assert.deepEqual((await reads('help'))[0], 'This server has no bot channel yet, so nothing can post in Discord. Pick one under Posts and channels.');
@@ -452,6 +452,21 @@ test('dropdowns that run a command save quietly, and an empty one follows the ma
   assert.equal(selected(page, picker('stat-replies')), 'both');
   await page.choose(picker('stat-replies'), 'private');
   assert.deepEqual([state.messages.statReplies, selected(page, picker('stat-replies'))], ['private', 'private']);
+});
+
+test('the first channel pick also saves the browser\'s timezone, unless the server already has one', async (t) => {
+  let timeZone = 'America/Los_Angeles';
+  t.mock.method(Intl.DateTimeFormat.prototype, 'resolvedOptions', () => ({ timeZone }));
+  const pick = async (messages) => {
+    Object.assign(state, { channelId: null, messages });
+    const page = await openPage(on('posts'));
+    await page.choose(picker('main-channel'), BOT_CHANNEL);
+    return [page.said(), state.messages.timezone];
+  };
+  assert.deepEqual(await pick({}), ['Saved. Weekly posts go by your time zone, America/Los_Angeles.', 'America/Los_Angeles']);
+  assert.deepEqual((await pick({ timezone: 'Europe/London' }))[1], 'Europe/London');
+  timeZone = 'America/New_York';
+  assert.deepEqual((await pick({}))[1], undefined);
 });
 
 test('a dropdown the bot turns down goes back to what\'s saved, with the reason beside it', async () => {
@@ -853,7 +868,7 @@ test('tracking the whole server only takes its own members, and can\'t undo what
   });
   const page = await openPage(on('players'));
   await page.click('[data-preview="server"]');
-  assert.match(page.$('out').innerHTML, /2 matched\. .*Crew, Registered/);
+  assert.match(page.$('out').innerHTML, /2 matched\. .*Registered, Crew/);
   const { track: token } = page.find('[data-track]').dataset;
   assert.match((await asOwner('other', 'track-players', { token })).error, /Preview/);
   here.players[1] = { userId: 1, tag: 'Added while waiting' };

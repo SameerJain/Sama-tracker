@@ -114,11 +114,11 @@ test('keys nothing reads anymore come out of old files, root and servers alike',
   assert.equal(cleaned.guilds.old.messages?.commandChannels, undefined);
 });
 
-test('only team cheers are registered globally, for DMs and group chats', () => {
+test('only /help and the team cheers are registered globally, for DMs and group chats', () => {
   assert.ok(commands.every((command) => command.contexts === undefined));
-  const teams = anywhereCommands();
-  assert.deepEqual(teams.map((team) => team.name), ['go-bills', 'go-sabres']);
-  for (const team of teams) assert.deepEqual(team.contexts, [InteractionContextType.BotDM, InteractionContextType.PrivateChannel]);
+  const anywhere = anywhereCommands();
+  assert.deepEqual(anywhere.map(({ name }) => name), ['help', 'go-bills', 'go-sabres']);
+  for (const { contexts } of anywhere) assert.deepEqual(contexts, [InteractionContextType.BotDM, InteractionContextType.PrivateChannel]);
 });
 
 test('/t-o auto-posts includes the posts channel and shows in help', async () => {

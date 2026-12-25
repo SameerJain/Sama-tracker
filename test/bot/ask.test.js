@@ -6,6 +6,7 @@ import { askSmash } from '../../src/ai/ask.js';
 import { fitResult } from '../../src/ai/fit-result.js';
 import { lookUp } from '../../src/ai/lookups.js';
 import { HELPER_MODEL } from '../../src/fun/generated.js';
+import { state } from '../../src/store.js';
 
 // no key, so the helper answers from the committed buffalo file instead of calling claude
 
@@ -125,6 +126,25 @@ test('coaching drops trailing research notes before checking and remembering the
   }
   assert.equal(seen[1].answer, tip);
   assert.equal(seen[2].previousHelperExchanges[0].answer, tip);
+});
+
+test('a server with the Buffalo commands off gets no Buffalo data, and is told not to assume it\'s there', async (t) => {
+  t.after(() => { state.messages = {}; });
+  const requests = [];
+  const client = { messages: { create: async (request) => {
+    requests.push(request);
+    return { content: [{ type: 'text', text: request.system.startsWith('Check whether') ? 'YES' : 'An answer.' }] };
+  } } };
+  const ask = async () => {
+    requests.length = 0;
+    await askSmash('how often did KingCoreyFTW attend', { client });
+    const [{ system, tools, messages }] = requests;
+    return [/This server is not in Buffalo/.test(system), tools.some(({ name }) => name === 'buffalo_stats'), 'localPlayers' in JSON.parse(messages[0].content)];
+  };
+  assert.deepEqual(await ask(), [false, true, true]);
+  state.messages = { commandsOff: ['data'] };
+  assert.deepEqual(await ask(), [true, false, false]);
+  assert.match((await lookUp({ name: 'upcoming_tournaments', input: {} }, 'any locals this week?')).error, /needs a tournament or series name here/);
 });
 
 test('the relevance failsafe repairs an unrelated reply once and rejects a second bad reply', async () => {

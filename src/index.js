@@ -1,10 +1,11 @@
-import { ActivityType, Client, Events, GatewayIntentBits, MessageFlags, PermissionFlagsBits, RESTJSONErrorCodes } from 'discord.js';
+import { setTimeout as wait } from 'node:timers/promises';
+import { ActivityType, Client, Events, GatewayIntentBits, MessageFlags, Options, PermissionFlagsBits, RESTJSONErrorCodes } from 'discord.js';
 import { anywhereCommands, clearLeftoverCommands, handleCommand } from './commands/index.js';
 import { buttonFailed, handleButton } from './commands/buttons.js';
 import { commandName } from './commands/access.js';
 import { handleAutocomplete } from './commands/autocomplete.js';
 import { registeredCommands } from './commands/definitions.js';
-import { ANYWHERE, startingMessages } from './commands/groups.js';
+import { startingMessages, worksInDMs } from './commands/groups.js';
 import { inTurn } from './commands/turns.js';
 import { failureMessage } from './commands/replies.js';
 import { badToken, checkToken } from './startgg/index.js';
@@ -20,6 +21,7 @@ import { leaveBlocked, markLeft } from './master/server-data.js';
 import { countRun } from './master/usage.js';
 import { closeHistory, openHistory } from './commands/history-store.js';
 import { flushSave, forGuild, guildLocal, isMultiGuild, migrateLegacyToGuild, postsChannelId, save, state, stateDir } from './store.js';
+import { alertBug, alertOwner } from './alert.js';
 
 // answered until the bot is logged in and tracking, so railway only switches
 // traffic to a new deploy once it can post. set in service settings as the healthcheck path
@@ -50,6 +52,12 @@ function quit(message) {
   process.exit(1);
 }
 
+// for a problem someone has to look at. the alert goes first, since quitting would cut it off
+async function quitLoudly(message) {
+  await alertOwner('The bot stopped', message);
+  quit(message);
+}
+
 for (const name of ['DISCORD_TOKEN', 'STARTGG_TOKEN']) {
   if (!process.env[name]) quit(`${name} isn't set, put it in .env or the host's environment variables`);
 }
@@ -61,11 +69,11 @@ if (!isMultiGuild()) {
   }
 }
 
-// a token start.gg turns down never works, so that stops here. start.gg being down or slow at boot doesn't, since
-// quitting over it can outlast the host's restart limit, and every check retries on its own once start.gg is back
+// never worth quitting over: start.gg being down passes, and a token it turns down, which each one is after a year, would
+// take the website, matchmaking and slippi with it once the host stops restarting the bot
 await checkToken().catch((err) => {
-  if (badToken(err)) quit(`bad STARTGG_TOKEN (${err.message}), make a new one in start.gg Settings > Developer Settings`);
-  console.error(`couldn't check STARTGG_TOKEN (${err.message}), starting anyway`);
+  if (badToken(err)) console.error(`bad STARTGG_TOKEN (${err.message}), so nothing from start.gg works. make a new one in start.gg Settings > Developer Settings`);
+  else console.error(`couldn't check STARTGG_TOKEN (${err.message}), starting anyway`);
 });
 
 // discord's codes for the bot not being in a server, or not seeing a channel
@@ -81,6 +89,8 @@ const client = new Client({
   intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages],
   presence: { activities: [{ name: 'playing melee', type: ActivityType.Custom }] },
   allowedMentions: { parse: [] },
+  // nothing here reads old messages, and discord.js keeps 200 a channel, about 200MB for 100 busy servers
+  makeCache: Options.cacheWithLimits({ ...Options.DefaultMakeCacheSettings, MessageManager: 0 }),
 });
 
 // replaces whatever was registered before, so old commands go away
@@ -96,14 +106,14 @@ async function registerCommands(manager, guildId) {
   });
 }
 
-// /go-bills and /go-sabres in DMs and group chats too. never worth quitting over, since without it everything else still works:
+// /help, /go-bills and /go-sabres in DMs and group chats too. never worth quitting over, since without it everything else still works:
 // false when discord turned it down, usually User Install being off in the Developer Portal
 async function registerAnywhere(manager) {
   try {
     await manager.set(anywhereCommands());
     return true;
   } catch (err) {
-    console.error(`couldn't register /go-bills and /go-sabres for DMs and group chats, so they only work in servers (${err.message})`);
+    console.error(`couldn't register /help, /go-bills and /go-sabres for DMs and group chats, so they only work in servers (${err.message})`);
     return false;
   }
 }
@@ -234,7 +244,7 @@ client.once(Events.ClientReady, () => (isMultiGuild() ? bootMulti() : bootSingle
 // Start optional commands off for new servers. Rejoining servers keep their saved settings.
 if (isMultiGuild()) {
   client.on(Events.GuildCreate, async (guild) => {
-    if (leaveBlocked(guild)) return;
+    if (leaveBlocked(guild, { joining: true })) return;
     const isNew = !state.guilds[guild.id];
     openGuild(guild);
     await registerGuild(guild);
@@ -243,6 +253,7 @@ if (isMultiGuild()) {
   });
   // the saved entry stays for a rejoin, for as long as the website says, but checks skip it and the channel cache goes,
   // so a server the bot left costs no fetches until it's back
+  client.on(Events.ChannelDelete, (channel) => dropGuildChannel(channel.guildId));
   client.on(Events.GuildDelete, (guild) => {
     dropGuildChannel(guild.id);
     markLeft(guild.id, guild.name);
@@ -263,9 +274,9 @@ client.on(Events.MessageCreate, async (message) => {
 
 client.on(Events.InteractionCreate, async (interaction) => {
   // everything the bot does is about a server, and an answer outside one would be a DM to someone who may not
-  // be in it. the commands only show in servers, but a button on an old DM could still be pressed. /go-bills and /go-sabres
-  // work anywhere
-  if (!interaction.inGuild() && !(interaction.isChatInputCommand() && ANYWHERE.includes(interaction.commandName))) return;
+  // be in it. the commands only show in servers, but a button on an old DM could still be pressed. /go-bills, /go-sabres
+  // and a short /help work anywhere
+  if (!interaction.inGuild() && !(interaction.isChatInputCommand() && worksInDMs(interaction))) return;
   if (interaction.isAutocomplete()) {
     await handleAutocomplete(interaction).catch(console.error);
     return;
@@ -293,6 +304,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
     });
   } catch (err) {
     console.error(`${described(interaction)} failed:`, err);
+    alertBug(`${described(interaction)} failed`, err);
     // detail stays in the logs. users get a plain line saying whether start.gg, slippi, discord or the bot
     // itself went wrong, since the raw text would otherwise land in the channel on a public deferred reply
     const message = failureMessage(err);
@@ -319,4 +331,15 @@ function described(interaction) {
 client.on(Events.Error, console.error);
 process.on('unhandledRejection', console.error);
 
-client.login(process.env.DISCORD_TOKEN).catch((err) => quit(`discord login failed: ${err.message}`));
+// only for a connection discord won't take back, like after the token got reset. discord.js stops trying then, so without
+// this the bot would sit offline and still look healthy to the host
+client.on(Events.ShardDisconnect, ({ code }) => {
+  if (!stopping) quitLoudly(`discord closed the connection for good (${code}), check DISCORD_TOKEN`);
+});
+
+// discord being down for a minute shouldn't use up the host's restarts, so anything but a bad token waits before quitting
+const LOGIN_WAIT_MS = 60_000;
+client.login(process.env.DISCORD_TOKEN).catch(async (err) => {
+  if (err.code !== 'TokenInvalid') await wait(LOGIN_WAIT_MS);
+  await quitLoudly(`discord login failed: ${err.message}`);
+});

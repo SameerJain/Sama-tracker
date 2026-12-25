@@ -4,6 +4,7 @@ import { isMultiGuild, state } from '../store.js';
 import { botPicture } from './bot.js';
 import { ownPage } from './discord-login.js';
 import { siteUrl } from './guard.js';
+import { escapeHtml } from './page/markup.js';
 
 // the website's pages and files. every page is one layout with its own middle part. none of them has anything private in it:
 // the ones for a logged in person ask for that once they're open
@@ -85,10 +86,13 @@ function pageAt(path) {
 
 const ADD = '<a class="button primary" href="/login/add">Add to Discord</a>';
 
-// /privacy has to say what the owner picked under Admin, Controls
-const keptFor = ({ days }) => (days
+// /privacy has to say what the owner picked under Admin, Controls. a bot in one server has nothing to come back to
+const keptFor = ({ days }) => (isMultiGuild()
   ? `the server's data is deleted after ${days} days, and the support server is where to ask for it sooner`
-  : "the server's data is kept in case it comes back, and the support server is where to ask for it to be deleted");
+  : 'the support server is where to ask for its data to be deleted');
+
+// CONTACT_EMAIL is for people who can't or won't use the support server
+const byEmail = (address) => (address ? `, or email <a href="mailto:${escapeHtml(address)}">${escapeHtml(address)}</a>` : '');
 
 function filledIn(html, query, loggedIn) {
   const [problem, next] = [query.get('problem'), query.get('next')];
@@ -97,6 +101,7 @@ function filledIn(html, query, loggedIn) {
     .replace('<!-- account -->', () => (loggedIn ? '<a href="/servers">Your servers</a>' : '<a href="/login">Log in</a>'))
     .replace('<!-- bot-picture -->', () => (picture ? `<img src="${picture}" alt="" width="96" height="96" />` : ''))
     .replace('<!-- kept -->', () => keptFor(state.retention))
+    .replaceAll('<!-- email -->', () => byEmail(process.env.CONTACT_EMAIL))
     // a single-server build has nowhere else to go
     .replace('<!-- add -->', () => (isMultiGuild() ? ADD : ''))
     .replace('href="/login/start"', () => (next ? `href="/login/start?next=${ownPage(next)}"` : 'href="/login/start"'))

@@ -642,7 +642,10 @@ test('/notification-settings player:all all:on fits discord\'s button limit and 
   const run = command('notification-settings', { values: { player: 'all', all: 'on' }, user: 'runner-with-a-long-discord-id-1234567890' });
   await handleCommand(run);
   const asked = run.calls[0][1];
-  assert.match(asked.content, /Change \/notification-settings for 2 tracked players\?.*Match calls on.*next opponents on.*stream alerts on.*reg reminders on.*registration DMs on.*start DMs on/);
+  assert.match(asked.content, /Change \/notification-settings for 2 tracked players\?.*Match calls on.*next opponents on.*stream alerts on.*reg reminders on\. .*DMs are theirs to turn on/);
+  const onlyDms = command('notification-settings', { values: { player: 'all', dm_start: 'on' }, user: 'runner' });
+  await handleCommand(onlyDms);
+  assert.equal(onlyDms.calls[0][1].content, 'DMs are theirs to turn on, with `/notification-settings`.');
   for (const row of asked.components) {
     for (const button of row.toJSON().components) assert.ok(button.custom_id.length <= 100, `button id too long: ${button.custom_id.length}`);
   }
@@ -652,8 +655,7 @@ test('/notification-settings player:all all:on fits discord\'s button limit and 
   assert.deepEqual(state.nextPings.toSorted(), ['crew-discord', 'rival-discord']);
   assert.deepEqual(state.streamPings.toSorted(), ['crew-discord', 'rival-discord']);
   assert.deepEqual(state.regPings.toSorted(), ['crew-discord', 'rival-discord']);
-  assert.deepEqual(state.regDmPings.toSorted(), ['crew-discord', 'rival-discord']);
-  assert.deepEqual(state.startDmPings.toSorted(), ['crew-discord', 'rival-discord']);
+  assert.deepEqual([state.regDmPings, state.startDmPings], [[], []]);
 });
 
 test('a Change pings button from before next opponents still changes what it said', async () => {
@@ -762,7 +764,7 @@ test('a name that matches nobody suggests the closest tracked, linked or watchli
   assert.equal(await answer('stats', { values: { player: 'Tea Loe' } }), 'Nobody tracked or linked goes by `Tea Loe`. Did you mean **Tea | Leo**?');
   assert.equal(await answer('player-track', { subcommand: 'remove', values: { player: 'Rivl' } }), 'Nobody tracked goes by `Rivl`. Did you mean **Rival**?');
   // nothing close, or an id from a list that's changed since
-  assert.equal(await answer('stats', { values: { player: 'zzzz' } }), 'Nobody tracked or linked goes by `zzzz`. Paste their start.gg profile link or ID, like start.gg/user/f64a83c8.');
+  assert.equal(await answer('stats', { values: { player: 'zzzz' } }), 'Nobody tracked or linked goes by `zzzz`. Paste their start.gg profile link or ID, like start.gg/user/abcd1234.');
   assert.match(await answer('stats', { values: { player: '12345' } }), /^Nobody tracked or linked goes by `12345`. Paste their start.gg profile link/);
   // the matchup commands answer a typo the same way, without asking start.gg
   assert.equal(await answer('h2h', { values: { player: '1', opponent: 'Rivl' } }), 'Nobody tracked or linked goes by `Rivl`. Did you mean **Rival**?');

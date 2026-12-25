@@ -2,7 +2,7 @@ import { PermissionFlagsBits } from 'discord.js';
 import { postsChannelId, state } from '../store.js';
 import { startggDownSince } from '../startgg/index.js';
 import { CHANNEL_AREAS, SWITCHES, activePause, commandsOn, messageSettings, switchedOn, trackedCount } from '../message-settings.js';
-import { COMMAND_GROUPS } from '../commands/groups.js';
+import { COMMAND_GROUPS, everythingOff } from '../commands/groups.js';
 import { count } from '../format.js';
 
 // the Ready check on the website: what to look at before handing the bot to a server
@@ -14,7 +14,8 @@ const CHANNEL_PERMISSIONS = {
   AttachFiles: ['Can attach pictures', 'Without Attach Files, character art, rank badges and fun posts have no picture.'],
 };
 
-// nothing in the bot uses these, so a role with one gives it more power than it needs
+// nothing in the bot uses these, so a role with one gives it more power than it needs. Manage Roles and Manage Events stay
+// out: the invite asks for them, and a feature that needs one can be switched on later
 const NEVER_NEEDED = {
   Administrator: 'Administrator',
   ManageGuild: 'Manage Server',
@@ -28,15 +29,10 @@ const NEVER_NEEDED = {
   MentionEveryone: 'Mention Everyone',
 };
 
-function permissionsToDrop(me) {
-  // false so an Administrator role doesn't count as having every one of them
-  const has = (name) => me.permissions.has(PermissionFlagsBits[name], false);
-  const extra = Object.keys(NEVER_NEEDED).filter(has).map((name) => NEVER_NEEDED[name]);
-  // these two only matter to features that can all be off
-  if (has('ManageRoles') && !['setup', 'matchmaking', 'pings'].some(commandsOn)) extra.push('Manage Roles');
-  if (has('ManageEvents') && !switchedOn('events') && !commandsOn('tournament_tracking')) extra.push('Manage Events');
-  return extra;
-}
+// false so an Administrator role doesn't count as having every one of them
+const permissionsToDrop = (me) => Object.keys(NEVER_NEEDED)
+  .filter((name) => me.permissions.has(PermissionFlagsBits[name], false))
+  .map((name) => NEVER_NEEDED[name]);
 
 const postsOn = () => Object.keys(SWITCHES).filter(switchedOn).map((type) => SWITCHES[type].label);
 
@@ -46,9 +42,10 @@ function mainChannel(channel) {
   return 'Pick one under Posts and channels.';
 }
 
-// off is fine until there's something to post about
+// off is fine until there's something to post about, unless the commands are all off too, like in a new server
 function automaticPosts() {
   const on = postsOn();
+  if (everythingOff()) return { ok: null, say: 'Everything is still off. Turn on what this server wants under Features.' };
   if (on.length) return { ok: true, say: `${on.length} on: ${on.join(', ')}.` };
   const isTracking = trackedCount('players') + trackedCount('tournaments') > 0;
   return isTracking ? { ok: null, say: "All off, so nothing posts about what's tracked here. Turn some on under Features." } : { ok: true, say: 'All off' };
@@ -56,7 +53,10 @@ function automaticPosts() {
 
 function usedElsewhere() {
   const { sportsMainOnly, mentionsAnywhere } = messageSettings();
-  return [!sportsMainOnly && 'Bills and Sabres fan commands', mentionsAnywhere && 'Smash helper mentions'].filter(Boolean);
+  return [
+    !sportsMainOnly && ['bills', 'sabres'].some(commandsOn) && 'Bills and Sabres fan commands',
+    mentionsAnywhere && commandsOn('ask') && 'Smash helper mentions',
+  ].filter(Boolean);
 }
 
 const PAUSED = { all: 'Everything is paused.', posts: 'Automatic posts are paused.' };
@@ -71,7 +71,7 @@ export function readiness(guild) {
   const me = guild?.members?.me;
   const allowed = channel?.permissionsFor(me);
   const down = startggDownSince();
-  const downSince = new Date(down * 1000).toLocaleString('en-US', { timeZone: 'America/New_York' });
+  const downSince = new Date(down * 1000).toLocaleString('en-US', { timeZone: 'America/New_York', timeZoneName: 'short' });
   const elsewhere = usedElsewhere();
   const extra = me ? permissionsToDrop(me) : [];
   return [

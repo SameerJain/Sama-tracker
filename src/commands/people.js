@@ -155,17 +155,17 @@ function notAPlayer(typed) {
   const near = didYouMean(Object.values(pickable()), typed);
   return near
     ? t`Nobody tracked or linked goes by \`${inCode(typed)}\`.${near}`
-    : t`Nobody tracked or linked goes by \`${inCode(typed)}\`. Paste their start.gg profile link or ID, like start.gg/user/f64a83c8.`;
+    : t`Nobody tracked or linked goes by \`${inCode(typed)}\`. Paste their start.gg profile link or ID, like start.gg/user/abcd1234.`;
 }
 
-// the player behind start.gg/user/f64a83c8 or just f64a83c8
+// the player behind start.gg/user/abcd1234 or just abcd1234
 const typedPlayer = (input) => startgg.getPlayer(input.match(/user\/([\w-]+)/)?.[1] ?? input.trim());
 
 // the player behind a typed link or ID, for handlers that deferred first. null and a reply when
 // start.gg has nobody for it
 async function findPlayer(interaction, input) {
   const player = await typedPlayer(input);
-  if (!player) await answer(interaction, t`Couldn't find a start.gg player for \`${inCode(input)}\`. Use their profile link, like start.gg/user/f64a83c8.`);
+  if (!player) await answer(interaction, t`Couldn't find a start.gg player for \`${inCode(input)}\`. Use their profile link, like start.gg/user/abcd1234.`);
   return player;
 }
 
@@ -178,7 +178,7 @@ async function fetchPlayer(interaction, input) {
   }
   const player = await typedPlayer(input);
   if (!player) {
-    const near = didYouMean(Object.values(pickable()), input) || t(' Pick a tracked or linked player, or use a profile link or ID like start.gg/user/f64a83c8.');
+    const near = didYouMean(Object.values(pickable()), input) || t(' Pick a tracked or linked player, or use a profile link or ID like start.gg/user/abcd1234.');
     await replyEphemeralAfterDefer(interaction, t`Couldn't find a start.gg player for \`${inCode(input)}\`.${near}`);
   }
   return player;

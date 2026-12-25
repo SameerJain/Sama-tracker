@@ -163,7 +163,7 @@ test('once the server has a TO role, a TO without Manage Server makes one, and M
   const manager = interaction({ tournament: 'start.gg/tournament/soon' }, { user: 'manager-discord', manager: true, to: false });
   await handleCommand(manager);
   assert.equal(manager.created.length, 0);
-  assert.match(manager.calls[0][1].content, /^Only TOs can make Discord events/);
+  assert.match(manager.calls[0][1].content, /^Only TOs can make Discord events\. You manage this server, so give yourself the TO role first\.$/);
 });
 
 test('anyone else is told privately, with no lookup', async () => {
@@ -502,6 +502,22 @@ test('the sync moves a discord event when the TO moves the tournament on start.g
   // once synced, the same start.gg details don't edit it again
   await syncDiscordEvents(guild);
   assert.equal(edited.length, 1);
+});
+
+test('an event more than 2 days off asks start.gg every 6 hours, and one a mod deletes is still noticed', async (t) => {
+  await reset();
+  const { guild } = await madeEvent();
+  state.discordEvents[6].startAt = now + 5 * 86400;
+  byId = { 6: { ...soon, startAt: now + 5 * 86400, endAt: now + 5 * 86400 + 3600 } };
+  await syncDiscordEvents(guild);
+  await syncDiscordEvents(guild);
+  await syncDiscordEvents(guild, now + 5 * 3600);
+  assert.deepEqual(asked, ['registration 6']);
+  await syncDiscordEvents(guild, now + 7 * 3600);
+  assert.deepEqual(asked, ['registration 6', 'registration 6']);
+  t.mock.method(guild.scheduledEvents, 'fetch', async () => new Map());
+  await syncDiscordEvents(guild, now + 8 * 3600);
+  assert.equal(state.discordEvents[6].gone, true);
 });
 
 test('the sync edits in a new cover photo when the TO changes it on start.gg', async () => {

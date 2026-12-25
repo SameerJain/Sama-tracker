@@ -53,16 +53,19 @@ export const presets = (page) =>
 // one row per feature: its commands with their /t-o feature-select switch, and its automatic posts with their
 // /t-o auto-posts and /t-o standings switches. a post's switch is also the default for every tracked tournament
 export function features(page) {
-  const rows = page.snap.features.map(({ label, group, posts = [] }) => [
-    label,
-    group && commandCell(page, group),
-    posts.map((post) => postCell(page, post)),
-  ]);
-  return section(
-    'What it does here',
-    'Switches save as soon as you flip them. Turning commands off hides them in Discord, and nothing you saved is lost.',
-    table(['Feature', 'Commands', 'Automatic posts'], rows),
-  );
+  const listed = (isLocal) => {
+    const rows = page.snap.features
+      .filter(({ local = false }) => local === isLocal)
+      .map(({ label, group, posts = [] }) => [label, group && commandCell(page, group), posts.map((post) => postCell(page, post))]);
+    return table(['Feature', 'Commands', 'Automatic posts'], rows);
+  };
+  return markup`
+    ${section(
+      'What it does here',
+      'Switches save as soon as you flip them. Turning commands off hides them in Discord, and nothing you saved is lost.',
+      listed(false),
+    )}
+    ${section('Buffalo extras', 'Made for Buffalo, New York, where the bot started. Leave them off anywhere else.', listed(true))}`;
 }
 
 // who sees the bot's answers, and what it leaves to this website

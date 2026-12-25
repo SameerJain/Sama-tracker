@@ -80,6 +80,7 @@ async function until(ready, what) {
 function fresh() {
   Object.assign(state, { players: {}, links: {}, tournaments: {}, messages: {}, posted: [], deploy: null, deployNotice: null, billsPosted: [] });
   Object.assign(tracker.health, { downSince: null, skippedBefore: null });
+  delete state.ops.ran;
 }
 
 test('a start fills in old saves, says how long it was off and runs every check', async (t) => {
@@ -127,9 +128,10 @@ test('a start fills in old saves, says how long it was off and runs every check'
 
   // the schedule the docs give: heartbeat and notices, then each check's own
   const every = repeating.map(({ ms }) => ms / 1000);
-  // sets every 30 seconds, tournaments and reminders every 5 minutes, slippi 10, discord events 15, profiles daily
-  for (const seconds of [30, 60, 5 * 60, 10 * 60, 15 * 60, 86400]) assert.ok(every.includes(seconds), `nothing runs every ${seconds}s`);
-  assert.ok(!every.includes(120) && !every.includes(3600), 'an old, slower interval is still running');
+  // sets every 30 seconds, tournaments and reminders every 5 minutes, slippi 10, discord events 15, and an hourly look at
+  // whether the daily ones are due
+  for (const seconds of [30, 60, 5 * 60, 10 * 60, 15 * 60, 3600]) assert.ok(every.includes(seconds), `nothing runs every ${seconds}s`);
+  assert.ok(!every.includes(120), 'an old, slower interval is still running');
 });
 
 test('every loop can fire again, and a shutdown leaves the bills waiting on nothing', async (t) => {
@@ -158,6 +160,39 @@ test('every loop can fire again, and a shutdown leaves the bills waiting on noth
   tracker.stopTracking();
   await last;
   assert.equal(bills.length, 3);
+});
+
+test('the daily checks go by when they last ran, so a restart doesn\'t run them all again', async (t) => {
+  t.mock.method(console, 'error', () => {});
+  const { repeating } = timers(t);
+  fresh();
+  let asked = 0;
+  let requests = 0;
+  startggAnswers({ u1: profile });
+  const answers = globalThis.fetch;
+  globalThis.fetch = async (url, options) => {
+    requests += 1;
+    if (options?.body?.includes('authorizations')) asked += 1;
+    return answers(url, options);
+  };
+  state.players = { 1: { userId: 1, playerId: 10, tag: 'Old tag', slug: 'user/old', lastCheck: now() } };
+  tracker.startTracking(null, fakeChannel());
+  await until(() => state.players[1].tag === 'New tag', 'the profiles refreshing');
+  assert.ok(state.ops.ran.profiles >= now() - 5);
+  // the test before this one can still have a refresh in line
+  const once = asked;
+  const hourly = repeating.filter(({ ms }) => ms === HOUR_MS);
+  assert.equal(hourly.length, 5);
+  for (const { fn } of hourly) fn();
+  tracker.stopTracking();
+  const before = requests;
+  tracker.startTracking(null, fakeChannel());
+  await until(() => requests >= before + 2, 'the next start\'s checks');
+  assert.equal(asked, once);
+  // a day later it's due again
+  state.ops.ran.profiles = now() - 86400;
+  repeating.filter(({ ms }) => ms === HOUR_MS).at(-5).fn();
+  await until(() => asked > once, 'the next day\'s refresh');
 });
 
 test('a start with nothing saved says nothing, and with no deploy id there\'s no bot update', async (t) => {

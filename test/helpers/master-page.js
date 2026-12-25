@@ -2,6 +2,7 @@
 import { fakeDocument } from './fake-dom.js';
 import { logIn, request } from './website.js';
 import { client } from '../../src/master/bot.js';
+import { forgetRequests } from '../../src/master/index.js';
 import { ownerId } from '../../src/master/usage.js';
 
 let opened = 0;
@@ -9,6 +10,7 @@ let opened = 0;
 // opens the site at an address and waits for it, logged in as the bot's owner unless it's given someone else's cookie.
 // answers are handed back instead of the bot's own, one per action, and sent has every action it asked for
 export async function openPage(path = '/servers/home', { cookie = logIn(ownerId(client), { name: 'Sammy' }), clipboard = true } = {}) {
+  forgetRequests(ownerId(client));
   const doc = fakeDocument();
   const page = { doc, answers: [], sent: [], files: [], copied: [], intervals: [], scrolls: 0, wentTo: null, fetch: ask };
   const ip = `page-${opened += 1}`;

@@ -2,7 +2,7 @@ import { escapeMarkdown } from 'discord.js';
 import { fromSide } from '../startgg/index.js';
 import { chancePercent } from './prediction.js';
 import {
-  FOOTER, GRAND_FINALS, bold, count, filterLine, filtersOn, gameCount, gameName, meetingLine, percent, recordOf, recordsByGame, setLink, streaks, t,
+  STARTGG_FOOTER, GRAND_FINALS, bold, count, filterLine, filtersOn, gameCount, gameName, meetingLine, percent, recordOf, recordsByGame, setLink, streaks, t,
   versusCard, vodLink, winsOf, withLines,
 } from './shared.js';
 
@@ -29,7 +29,7 @@ export function headToHead(a, b, sets, { verbose = false, melee = false, otherGa
   const playedGames = [...new Set(sets.map(({ event }) => gameName(event)))];
   const game = melee ? 'Melee' : playedGames.length === 1 && playedGames[0];
   const between = results.length ? `${wins}-${losses}` : 'vs';
-  const embed = versusCard(a, b, `${escapeMarkdown(a.tag)} ${between} ${escapeMarkdown(b.tag)}`, { melee, footer: game ? `${FOOTER} · ${game}` : FOOTER });
+  const embed = versusCard(a, b, `${escapeMarkdown(a.tag)} ${between} ${escapeMarkdown(b.tag)}`, { melee, footer: game ? `${STARTGG_FOOTER} · ${game}` : STARTGG_FOOTER });
 
   const chance = odds && chancePercent(odds);
   const oddsLine = odds && t`**Predicted:** ${bold(a.tag)} ${chance}% · ${100 - chance}% ${bold(b.tag)} in ${escapeMarkdown(odds.game)}`;

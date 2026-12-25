@@ -39,6 +39,13 @@ export const sessionsOf = (user, now = secondsNow()) => Object.entries(state.web
   .map(([id, session]) => ({ id, ...session }))
   .sort((a, b) => b.seenAt - a.seenAt);
 
+// how many logins each account has going
+export function sessionCounts(now = secondsNow()) {
+  const counts = {};
+  for (const session of Object.values(state.webSessions)) if (!isOver(session, now)) counts[session.user] = (counts[session.user] ?? 0) + 1;
+  return counts;
+}
+
 // written to the backup too, or a crash could bring one back
 export function endSessions(ids) {
   for (const id of ids) delete state.webSessions[id];
@@ -54,7 +61,10 @@ export function startSession({ user, browser, recovery = false, guilds = [] }) {
   const id = recovery ? recoveryIdOf(token) : idOf(token);
   state.webSessions[id] = { user, at: now, seenAt: now, browser, recovery, guilds };
   const others = sessionsOf(user, now).map((session) => session.id).filter((each) => each !== id);
-  endSessions(others.slice(PER_PERSON - 1));
+  // logging out writes the file on the spot and the backup too, so only when there's one to log out
+  const over = others.slice(PER_PERSON - 1);
+  if (over.length) endSessions(over);
+  else save();
   return setCookie(token, recovery ? RECOVERY : LONGEST);
 }
 

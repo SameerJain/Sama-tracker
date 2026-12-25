@@ -38,7 +38,8 @@ test('the global queue is bounded, and a failed job or progress edit never wedge
   const running = [0, 1, 2].map(() => inAskQueue(() => new Promise((resolve) => releases.push(resolve))));
   await nextTurn();
   const waiting = Array.from({ length: 20 }, () => inAskQueue(async () => 'done'));
-  assert.match(await inAskQueue(async () => 'overflow'), /several questions queued/);
+  // everyone else filled it, so it doesn't blame whoever asked next
+  assert.match(await inAskQueue(async () => 'overflow', { scope: 'someone' }), /A lot of people are asking right now/);
   releases.forEach((release) => release());
   await Promise.all([...running, ...waiting]);
   await assert.rejects(inAskQueue(async () => { throw Error('failed job'); }), /failed job/);

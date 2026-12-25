@@ -2,8 +2,9 @@ import * as startgg from '../startgg/index.js';
 import * as slippi from '../slippi/index.js';
 import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
-import { messageEnabled } from '../message-settings.js';
+import { messageEnabled, trackingRoom } from '../message-settings.js';
 import { DAY, secondsNow } from '../time.js';
+import { askTogether } from './channels.js';
 import { sendQuietly } from './posts.js';
 import { currentChannel, health } from './shared.js';
 
@@ -41,7 +42,7 @@ export async function findSlippiCodes() {
       if (!profile || state.slippiSkipped.includes(profile.uid)) continue;
       // already on it from /slippi add. the rank check moves its numbers, or a rank change would go unposted
       if (state.slippi[profile.uid]) state.slippi[profile.uid].userId = player.userId;
-      else state.slippi[profile.uid] = { ...slippiEntry(profile), userId: player.userId };
+      else if (trackingRoom('slippi')) state.slippi[profile.uid] = { ...slippiEntry(profile), userId: player.userId };
     }
     // only once it worked, so a failed search goes again tomorrow
     for (const player of due) player.slippiSearchedAt = now;
@@ -61,7 +62,7 @@ export async function postRankChanges(postChannel = currentChannel()) {
   if (!entries.length) return;
   const checkedAt = secondsNow();
   try {
-    const latest = await slippi.getProfiles(entries.map((entry) => entry.uid));
+    const latest = await askTogether('slippiProfiles', () => Object.values(state.slippi).map((entry) => entry.uid), slippi.getProfiles);
     for (const entry of entries) {
       const profile = latest.get(entry.uid);
       // removed while this was running, or gone from slippi. kept in case slippi only hiccuped
