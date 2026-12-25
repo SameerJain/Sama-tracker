@@ -222,6 +222,13 @@ test('a rejected team DM registration logs a warning and falls back to server-on
   assert.match(out, /FAKE registered \d+/);
 });
 
+test('a multi-server start goes live before every server\'s commands are sent, and splits its connection when discord says to', (t) => {
+  const { status, out, err } = runBot(t, MULTI, { guilds: [{ id: 'slow', register: { never: true } }, { id: 'good' }] });
+  assert.equal(status, 0, err);
+  assert.match(out, /FAKE shards "auto"/);
+  assert.doesNotMatch(out, /never went live/);
+});
+
 test('a multi-server start goes through each server\'s channel, skipping what it can\'t use', async (t) => {
   const { readFileSync, writeFileSync } = await import('node:fs');
   const dir = mkdtempSync(join(tmpdir(), 'sama-bot-multi-'));

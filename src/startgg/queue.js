@@ -1,5 +1,6 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { ApiError } from '../errors.js';
+import { secondsNow } from '../time.js';
 
 const API_URL = 'https://api.start.gg/gql/alpha';
 
@@ -173,8 +174,9 @@ function skipWhileDown() {
 // answer whichever server asked. each caller gets its own copy, so one server changing what it got can't change
 // another's. a pass is one check, so nothing is kept longer than that
 const sharedPass = new AsyncLocalStorage();
-export const sharingAcrossServers = (fn) => sharedPass.run(new Map(), fn);
-export const isSharing = () => Boolean(sharedPass.getStore());
+export const sharingAcrossServers = (fn, everyone = []) => sharedPass.run({ answers: new Map(), everyone, startedAt: secondsNow() }, fn);
+// the pass going on: when it started, which is how old an answer in it can be, and the player ids every server in it tracks
+export const currentPass = () => sharedPass.getStore();
 
 // what commands are asking right now, so two asking the same thing at once share the answer
 const pending = new Map();
@@ -194,7 +196,7 @@ export async function query(text, variables, retries = 2) {
   // first, so a command ahead of this one can't join a request that's waiting for it to finish. only with a
   // wait, since any other request has to be in line by the time this returns for queueLength to count it
   if (queue?.wait) await myTurn();
-  const shared = sharedPass.getStore() ?? (queue && queue !== background ? pending : null);
+  const shared = sharedPass.getStore()?.answers ?? (queue && queue !== background ? pending : null);
   if (!shared || typeof variables === 'function') return ask(text, variables, retries);
   const key = JSON.stringify([text, variables ?? null, retries]);
   let answer = shared.get(key);

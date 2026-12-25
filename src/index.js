@@ -76,6 +76,8 @@ const NOT_THERE = [RESTJSONErrorCodes.UnknownGuild, RESTJSONErrorCodes.UnknownCh
 // server from any reply that forgot its own allowedMentions. the posts that ping list their user or role ids
 // discord exposes content on direct bot mentions without the privileged message content intent.
 const client = new Client({
+  // discord turns down a login on one connection from 2,500 servers, so it says how many to open
+  shards: 'auto',
   intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages],
   presence: { activities: [{ name: 'playing melee', type: ActivityType.Custom }] },
   allowedMentions: { parse: [] },
@@ -137,7 +139,7 @@ function goLive(singleChannel) {
   setHealthReady(true);
 }
 
-async function registerGuild(guild) {
+function openGuild(guild) {
   if (!state.guilds[guild.id]) {
     forGuild(guild.id).messages = startingMessages();
     save();
@@ -146,8 +148,9 @@ async function registerGuild(guild) {
     state.guilds[guild.id].left = null;
     save();
   }
-  await guildLocal.run(guild.id, () => registerCommands(guild.commands, guild.id));
 }
+
+const registerGuild = (guild) => guildLocal.run(guild.id, () => registerCommands(guild.commands, guild.id));
 
 // one card in the channel discord puts its own join messages in, for a server that just added the bot. it's only a hello,
 // so a server without that channel, or one the bot can't post in, just doesn't get it
@@ -166,13 +169,17 @@ async function bootMulti() {
   if (!await registerAnywhere(client.application.commands)) await clearLeftoverCommands([client.application.commands]);
 
   const guilds = [...client.guilds.cache.values()].filter((guild) => !leaveBlocked(guild));
-  for (const guild of guilds) await registerGuild(guild);
+  guilds.forEach(openGuild);
   // servers that removed the bot while it was off. discord has answered by now, so an empty list is real: the bot
   // is in no servers, and every saved one counts as left
   for (const id of Object.keys(state.guilds)) if (!client.guilds.cache.has(id)) markLeft(id);
   if (!guilds.length) console.error('bot isn\'t in any server yet, invite it with the invite link in the README, then run /t-o auto-posts there');
+  // live first. one server's commands take discord a moment, so with a lot of servers the host would give up on the
+  // health check before the last one. until then each server keeps the commands from the last start
+  goLive();
 
   for (const guild of guilds) {
+    await registerGuild(guild);
     const channelId = postsChannelId(guild.id);
     const postChannel = channelId && await client.channels.fetch(channelId).catch((err) => {
       if (!NOT_THERE.includes(err.code)) console.error(`couldn't load posts channel for ${guild.name} (${err.message})`);
@@ -195,8 +202,6 @@ async function bootMulti() {
     console.log(`posting in ${where}`);
     warnPosting(postChannel, where, guildLocal.run(guild.id, () => messageSettings().threads !== 'off'));
   }
-
-  goLive();
 }
 
 // one server and one channel, both from the env
@@ -231,6 +236,7 @@ if (isMultiGuild()) {
   client.on(Events.GuildCreate, async (guild) => {
     if (leaveBlocked(guild)) return;
     const isNew = !state.guilds[guild.id];
+    openGuild(guild);
     await registerGuild(guild);
     if (isNew) await sayHello(guild);
     console.log(`joined ${guild.name}, run /t-o auto-posts channel:#channel there`);

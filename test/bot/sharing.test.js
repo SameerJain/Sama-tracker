@@ -103,6 +103,45 @@ test('a background check across two servers asks once for a tournament both trac
   assert.equal(asked.length, 1);
 });
 
+// two servers with a channel, each tracking its own players
+function twoServers(lastCheck) {
+  const channel = (id) => ({ id, client: { user: { id: 'bot' } }, isTextBased: () => true, permissionsFor: () => ({ has: () => true }), send: async () => ({}) });
+  tracker.setBotClient({ channels: { fetch: async (id) => channel(id) } });
+  for (const [id, playerIds] of [['server-a', [10, 11]], ['server-b', [20]]]) {
+    const server = forGuild(id);
+    server.channelId = `posts-${id}`;
+    server.players = Object.fromEntries(playerIds.map((playerId) => [playerId, { userId: playerId, playerId, tag: `P${playerId}`, lastCheck }]));
+  }
+}
+const players = ({ query: text }) => [...text.matchAll(/player\(id: (\d+)\)/g)].map(([, id]) => Number(id));
+
+test('a check across servers asks about every player at once, and then only about the ones playing', async () => {
+  const now = Math.floor(Date.now() / 1000);
+  twoServers(now - 40);
+  answer((body) => Object.fromEntries(players(body).map((id) => [`p${id}`, { sets: { nodes: id === 11 ? [{ id: 5 }] : [] } }])));
+  const seen = {};
+  await startgg.inBackground(() => tracker.eachGuild(async (id) => {
+    const theirs = id === 'server-a' ? [10, 11] : [20];
+    // 99 isn't tracked anywhere, like someone who only turned match call pings on
+    await startgg.getCalledSets(id === 'server-b' ? [...theirs, 99] : theirs);
+    seen[id] = asked.length;
+  }));
+  assert.deepEqual(asked.map(players), [[10, 11, 20], [11], [99]]);
+  assert.deepEqual(seen, { 'server-a': 2, 'server-b': 3 });
+
+  // further back than the shared question goes, so it asks about everyone it was given
+  await startgg.inBackground(() => tracker.eachGuild((id) => id === 'server-b' && startgg.getSets([20], { since: now - 7200 })));
+  assert.deepEqual(asked.slice(3).map(players), [[20]]);
+});
+
+test('when that first question fails, each server asks about its own players', async () => {
+  twoServers(Math.floor(Date.now() / 1000) - 40);
+  answer((body) => (players(body).length === 3 ? new Error('down') : {}));
+  await startgg.inBackground(() => tracker.eachGuild((id) => startgg.getStreamedSets(id === 'server-a' ? [10, 11] : [20])));
+  // three tries, once for the whole check
+  assert.deepEqual(asked.map(players), [[10, 11, 20], [10, 11, 20], [10, 11, 20], [10, 11], [20]]);
+});
+
 test('commands take turns by server, so one busy server can\'t hold up another', async () => {
   answer(() => ({}));
   const order = [];
@@ -134,4 +173,19 @@ test('separate commands share only matching in-flight requests and get independe
   assert.deepEqual(b.nested, [1]);
   await ask(1);
   assert.equal(calls, 3);
+});
+
+// last, since moving the clock leaves start.gg's line waiting for that time
+test('a server late in a long check still counts as checked from when the check started', async (t) => {
+  // just ahead of start.gg's line, which would wait forever on a stopped clock behind it
+  const start = Math.floor(Date.now() / 1000) + 2;
+  t.mock.timers.enable({ apis: ['Date'], now: start * 1000 });
+  twoServers(start - 40);
+  // the servers before it took five minutes, and what they were told can be that old by the time it's this one's turn
+  answer(() => ({}));
+  await startgg.inBackground(() => tracker.eachGuild(async (id) => {
+    if (id === 'server-b') t.mock.timers.setTime((start + 300) * 1000);
+    await tracker.postNewSets();
+  }));
+  assert.equal(forGuild('server-b').players[20].lastCheck, start);
 });

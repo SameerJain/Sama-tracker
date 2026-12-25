@@ -1,5 +1,5 @@
 import { HOUR, secondsNow } from '../time.js';
-import { aliases, allPages, cleanId, fitPage, isSharing, lookupMany, pagesOf, query } from './queue.js';
+import { aliases, allPages, cleanId, currentPass, fitPage, lookupMany, pagesOf, query } from './queue.js';
 import { CALLED_FIELDS, SET_FIELDS, SET_SLOTS, UNPLAYED_FIELDS, outcomeOf, toSet, toSets, uniqueSets } from './sets.js';
 
 // sets at tournaments going on now: just finished, called, on stream or still to play
@@ -14,9 +14,20 @@ export const UNPLAYED_STATES = [1, 4, 6, 7];
 // sets get left called or in progress forever, so the ones going on now are the last hour's
 const lastHour = () => secondsNow() - HOUR;
 
+// a check across servers asks once which of all their players had a set called, on stream or finished in the last hour,
+// so a server where nobody's playing costs nothing. players it didn't cover stay in, and so does everyone when that
+// question failed or this one goes further back
+async function playingInPass(playerIds, since) {
+  const pass = currentPass();
+  if (!pass?.everyone.length || !(since >= pass.startedAt - HOUR)) return playerIds;
+  pass.playing ??= getActivePlayers(pass.everyone, pass.startedAt - HOUR, { state: [2, 3, 6] }).catch(() => null);
+  const playing = await pass.playing;
+  return playing ? playerIds.filter((id) => playing.has(id) || !pass.everyone.includes(id)) : playerIds;
+}
+
 // their newest finished sets, or the ones in other states
 export async function getSets(playerIds, { since, perPage = 10, states = [3], fields = SET_FIELDS }) {
-  const data = await lookupMany(playerIds, (group) => `
+  const data = await lookupMany(await playingInPass(playerIds, since), (group) => `
     query ($perPage: Int!, $filters: SetFilters) {
       ${aliases(group, 'p', 'player', `sets(perPage: $perPage, page: 1, filters: $filters) { nodes { ${fields} } }`)}
     }
@@ -37,14 +48,14 @@ export function getCalledSets(playerIds) {
   return getSets(playerIds, { since: lastHour(), perPage: 3, states: [6], fields: CALLED_FIELDS });
 }
 
-// the ones with a finished singles set updated since then. a set finished then was updated then too, so
-// nobody who played gets missed. one id each, so 50 players fit in a request
-export async function getActivePlayers(playerIds, since) {
+// the ones with a set matching filters updated since then, finished singles unless it says otherwise. a set finished then
+// was updated then too, so nobody who played gets missed. one id each, so 50 players fit in a request
+export async function getActivePlayers(playerIds, since, filters = { state: [3], entrantSize: [1] }) {
   const data = await lookupMany(playerIds, (group) => `
     query ($filters: SetFilters) {
       ${aliases(group, 'p', 'player', 'sets(perPage: 1, page: 1, filters: $filters) { nodes { id } }')}
     }
-  `, { filters: { state: [3], entrantSize: [1], updatedAfter: since - 1 } }, 50);
+  `, { filters: { ...filters, updatedAfter: since - 1 } }, 50);
   return new Set(playerIds.filter((id) => data[`p${id}`]?.sets?.nodes?.length));
 }
 
@@ -82,7 +93,7 @@ const EVENT_SETS_PER_PAGE = 10;
 async function setsInEvents(eventIds, filters, { fields = SET_FIELDS, perPage = EVENT_SETS_PER_PAGE } = {}) {
   // the sets between the rounded time and the real one come back off below, so nobody gets more than they asked for
   const { updatedAfter } = filters;
-  const rounded = updatedAfter && isSharing();
+  const rounded = updatedAfter && currentPass();
   const asked = rounded ? { ...filters, updatedAfter: updatedAfter - (updatedAfter % SHARED_SINCE_STEP) } : filters;
   const firstPage = `
     sets(perPage: ${perPage}, page: 1, sortType: RECENT, filters: $filters) { pageInfo { totalPages } nodes { ${fields} } }

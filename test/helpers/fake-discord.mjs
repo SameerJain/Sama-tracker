@@ -82,6 +82,7 @@ function commandManager(fails) {
   let left = fails?.once ? 1 : Infinity;
   return {
     set: async (list) => {
+      if (fails?.never) return new Promise(() => {});
       if (fails && left-- > 0) throw failure(fails);
       say('registered', list.length);
     },
@@ -159,6 +160,7 @@ Client.prototype.destroy = async function destroy() { say('destroyed'); };
 
 Client.prototype.login = async function login() {
   if (scenario.login) throw failure(scenario.login);
+  say('shards', this.options.shards);
   this.user = { id: 'bot', tag: 'Bot#0', displayAvatarURL: () => 'https://example.com/bot.png', setPresence: () => {} };
   const channels = Object.fromEntries((scenario.channels ?? [{ id: process.env.CHANNEL_ID ?? 'posts' }]).map((spec) => [spec.id, spec]));
   this.channels = {

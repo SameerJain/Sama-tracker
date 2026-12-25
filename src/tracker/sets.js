@@ -109,7 +109,8 @@ async function postSet(postChannel, { set, from }, players) {
 
 export async function postNewSets(postChannel = currentChannel()) {
   const players = Object.values(state.players);
-  const checkedAt = secondsNow();
+  // across servers an answer can be as old as the pass, and one that took minutes would skip what finished since
+  const checkedAt = startgg.currentPass()?.startedAt ?? secondsNow();
   // start.gg only hands back sets updated since the last check, so a set that didn't go out holds that back to
   // when it finished, or it would never come back. CATCH_UP_HOURS still ends it for one discord keeps refusing
   let retryFrom = checkedAt;

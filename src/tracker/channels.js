@@ -81,12 +81,13 @@ async function inEveryServer(run) {
 
 // multi-server only: every server's checks run in one pass, in its own guild entry, with its
 // own channel. the servers' parts share one pass of start.gg answers, so a tournament two servers track gets asked
-// about once
+// about once, and who's playing gets asked for all of them together
 export function eachGuild(fn) {
+  const everyone = serverIds().filter((id) => postsChannelId(id)).flatMap((id) => inGuildContext(id, () => Object.values(state.players)));
   return startgg.sharingAcrossServers(() => inEveryServer(async (id) => {
     const postChannel = await guildChannel(id);
     if (postChannel) await inChannel(postChannel, () => fn(id, postChannel));
-  }));
+  }), [...new Set(everyone.map((player) => player.playerId))]);
 }
 
 // for checks that only need the server, so one with no usable posts channel still gets them

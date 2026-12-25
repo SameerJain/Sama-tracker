@@ -2,7 +2,7 @@
 // the queue in queue.js
 export {
   ULTIMATE, MELEE, startggUrl, setRequestGap, asCommand, inBackground, isBackground, answeredFrom, savedAt, myTurn, queueLength, waitingFor,
-  commandProgress, forgetMisses, checkToken, badToken, startggDownSince, resetOutage, limitedSinceLast, sharingAcrossServers,
+  commandProgress, forgetMisses, checkToken, badToken, startggDownSince, resetOutage, limitedSinceLast, currentPass, sharingAcrossServers,
 } from './queue.js';
 export { fromSide, isMelee, namedGame, outcomeOf, singles } from './sets.js';
 export {
