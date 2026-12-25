@@ -1,6 +1,6 @@
 import { MessageFlags } from 'discord.js';
 import { inGuildContext, isMultiGuild, postsChannelId, state } from '../store.js';
-import { activePause, commandsOn, commandsPaused, messageSettings, switchedOn, withSetup } from '../message-settings.js';
+import { activePause, commandsOn, commandsPaused, messageSettings, switchedOn, withSetup, wrappedClosed } from '../message-settings.js';
 import { t } from '../i18n/index.js';
 import { publicSite } from '../master/guard.js';
 import { ANYWHERE, COMMAND_GROUPS, MEMBER_SCOUT, STAT_COMMANDS, everythingOff, groupOf, webOnlyCommand } from './groups.js';
@@ -47,6 +47,7 @@ export function turnedOff(interaction, name) {
   }
   const group = groupOf(name);
   if (!group || commandsOn(group)) return null;
+  if (group === 'wrapped' && wrappedClosed()) return wrappedClosed();
   return withSetup(t`That's turned off in this server (**${t(COMMAND_GROUPS[group].label)}**).`, t('A TO can turn it back on with `/t-o feature-select`.'));
 }
 

@@ -24,7 +24,7 @@ const COMMAND_GROUPS = {
   sabres: { label: 'Sabres fan posts', commands: ['go-sabres'] },
   samai: { label: 'sam.ai', commands: ['samai'] },
   ask: { label: 'Smash helper', commands: ['ask-me'] },
-  data: { label: 'Buffalo data', commands: ['today', 'buffalo-data', 'local-leaderboard', 'upsets', 'random-stat'] },
+  data: { label: 'Buffalo data', commands: ['today', 'buffalo-data', 'random-stat'] },
   socials: { label: 'Socials', commands: ['socials', 't-o socials'] },
   matchmaking: { label: 'Matchmaking', commands: ['matchmaking', 't-o role set-matchmaking'] },
   slippi: { label: 'Slippi commands', commands: ['slippi'] },
@@ -35,7 +35,7 @@ const COMMAND_GROUPS = {
       'characters', 'profile', MEMBER_H2H, MEMBER_SCOUT,
     ],
   },
-  // on its own, so a server can have it only at the end of the year
+  // only open around new year's, see wrappedClosed in message-settings.js
   wrapped: { label: 'Wrapped', commands: ['wrapped'] },
   tournaments: {
     label: 'Tournament lookups',

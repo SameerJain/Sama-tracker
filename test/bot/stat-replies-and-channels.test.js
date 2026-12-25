@@ -196,7 +196,8 @@ test('stat buttons stay private in Private mode and when pressed on a private me
   assert.match(wrongBtn.calls[0][1].content, /Use stat commands in <#stats-ch>/);
 });
 
-test('/wrapped has its own switch, and its answers still go where the other stat lookups do', async () => {
+test('/wrapped has its own switch, and its answers still go where the other stat lookups do', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2026, 11, 20) });
   setupPlayersAndApi();
   state.channels = { stats: 'stats-ch' };
   const ask = async (name) => {

@@ -1,5 +1,6 @@
 import { isMultiGuild, state } from './store.js';
-import { DEFAULT_RECAP_SCHEDULE, DEFAULT_UPCOMING_SCHEDULE } from './stats/reports.js';
+import { t } from './i18n/index.js';
+import { DEFAULT_RECAP_SCHEDULE, DEFAULT_UPCOMING_SCHEDULE, wrappedYear } from './stats/reports.js';
 import { secondsNow } from './time.js';
 
 // /t-o standings adds separate posts without changing the saved-list filters.
@@ -190,6 +191,9 @@ export const MAX_AUTO_TRACK_NAMES = 10;
 export const MAX_AUTO_TRACK_NAME_LENGTH = 40;
 export const MAX_AUTO_TRACK_PLAYERS = 20;
 
+// why /wrapped can't be used or turned on right now, or null while it's open. a server that left it on gets it back in december
+export const wrappedClosed = () => (wrappedYear(messageSettings().timezone) ? null : t('Wrapped is only open from December 16 through January 31.'));
+
 // whether a command group is on in this server. /t-o feature-select turns them off, by its key in COMMAND_GROUPS
 // The two one-hour DMs and the role ping all go through registration reminders.
 export const NOTIFICATION_POSTS = {
@@ -201,6 +205,7 @@ export const commandsOn = (group) => !disabledCommands().includes(group)
   // the website is the only place to read it
   && (group !== 'feedback' || hasWebsite())
   && (!AI_GROUPS.includes(group) || aiAllowed())
+  && (group !== 'wrapped' || !wrappedClosed())
   && (group !== 'pings' || activeNotifications().length > 0);
 // whether TOs have the setup commands in discord: website-only controls take them, and so does their own switch
 export const setupInDiscord = () => commandsOn('setup') && !messageSettings().webOnly;

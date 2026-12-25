@@ -1,5 +1,5 @@
 import { ApplicationCommandOptionType } from 'discord.js';
-import { AI_GROUPS, activePause, aiAllowed, commandsOn, messageSettings } from '../message-settings.js';
+import { AI_GROUPS, activePause, aiAllowed, commandsOn, messageSettings, wrappedClosed } from '../message-settings.js';
 import { turnedOff } from '../commands/access.js';
 import { handleAutocomplete } from '../commands/autocomplete.js';
 import { handleButton } from '../commands/buttons.js';
@@ -79,6 +79,7 @@ function cantRun({ name }, { level }, discord) {
   const group = groupOf(name);
   if (!discord && DISCORD_ONLY.includes(name)) return `/${name} pings people, so it only runs in Discord.`;
   if (AI_GROUPS.includes(group) && !aiAllowed() && !atLeast(level, 'owner')) return `/${name} isn't open to this server yet. Ask in the support server: ${SUPPORT}`;
+  if (group === 'wrapped') return wrappedClosed();
   if (group === 'setup') return setupLocked(level);
 }
 

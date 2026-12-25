@@ -213,6 +213,7 @@ export default {
   'New bot versions and back-online posts': 'Nuevas versiones del bot y avisos de vuelta en línea',
   'Registration reminders, Slippi, weekly recap and standings, Upcoming this week, Bills and Sabres finals': 'Recordatorios de inscripción, Slippi, resumen y clasificaciones semanales, próximos torneos, Bills y Sabres',
   'Stat lookup commands and their buttons only work here': 'Los comandos de estadísticas y sus botones solo funcionan aquí',
+  'Wrapped is only open from December 16 through January 31.': 'Wrapped solo está abierto del 16 de diciembre al 31 de enero.',
   'Pick a `group` to turn on or off.': 'Elige un `group` para activar o apagar.',
   'Saved, but Discord didn\'t take the new command list, so its command picker hasn\'t changed yet. Flip it again later to try again.': 'Quedó guardado, pero Discord no aceptó la nueva lista de comandos, así que su selector de comandos todavía no cambió. Vuelve a cambiarlo más tarde para intentarlo de nuevo.',
   'turn commands on or off': 'activar o apagar comandos',

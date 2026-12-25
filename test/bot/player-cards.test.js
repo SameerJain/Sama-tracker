@@ -5,9 +5,9 @@ import { DAY, crewPlayer, descriptions, node, result } from '../helpers/fixtures
 import { mockApi } from '../helpers/startgg.js';
 import { state } from '../../src/store.js';
 import { handleCommand } from '../../src/commands/index.js';
-import { BOARDS, RATE_SETS, findTournaments, leaderboard, upsets } from '../../src/buffalo/boards.js';
+import { upsets } from '../../src/buffalo/boards.js';
 import { periodRange } from '../../src/stats/reports.js';
-import { MELEE, ULTIMATE } from '../../src/startgg/index.js';
+import { ULTIMATE } from '../../src/startgg/index.js';
 import * as embeds from '../../src/embeds/index.js';
 
 const now = Math.floor(Date.now() / 1000);
@@ -119,62 +119,12 @@ test('compare looks at the same 12 months for both unless it\'s given a date', a
   assert.ok(asked.some(({ filters }) => Math.abs(filters?.updatedAfter - Date.UTC(2020, 0, 1) / 1000) <= 1));
 });
 
-// these read the brackets that ship with the bot, so they check what has to hold for any of them
-test('every leaderboard is in order, ranks ties the same and finds your own row', () => {
-  for (const gameId of [ULTIMATE, MELEE]) {
-    for (const [by, { value }] of Object.entries(BOARDS)) {
-      const { top } = leaderboard({ by, gameId });
-      assert.ok(top.length >= 10, by);
-      for (const [i, row] of top.entries()) {
-        if (!i) continue;
-        assert.ok(value(top[i - 1]) >= value(row), `${by} is in order`);
-        assert.equal(row.rank === top[i - 1].rank, value(row) === value(top[i - 1]), `${by} ties share a rank`);
-      }
-      if (by === 'rate') assert.ok(top.every(({ wins, losses }) => wins + losses >= RATE_SETS));
-    }
-  }
-  const { top } = leaderboard({ by: 'wins', gameId: ULTIMATE });
-  assert.equal(leaderboard({ by: 'wins', gameId: ULTIMATE, playerId: top[0].id }).own, null, 'already on it');
-  const loser = leaderboard({ by: 'nights', gameId: ULTIMATE, playerId: upsets({ gameId: ULTIMATE }).at(-1).winner.id });
-  assert.ok(loser.own ? loser.own.rank > loser.top.at(-1).rank : loser.top.length);
-});
-
-test('a period only counts brackets inside it, and one with none says so', async () => {
-  const { brackets } = leaderboard({ by: 'wins', gameId: ULTIMATE });
-  const middle = brackets[Math.floor(brackets.length / 2)].tournament.startAt;
-  const older = leaderboard({ by: 'wins', gameId: ULTIMATE, until: middle }).brackets;
-  const newer = leaderboard({ by: 'wins', gameId: ULTIMATE, since: middle }).brackets;
-  assert.equal(older.length + newer.length, brackets.length);
-  assert.ok(older.every(({ tournament }) => tournament.startAt < middle));
-  const empty = leaderboard({ by: 'wins', gameId: ULTIMATE, since: 1, until: 2 });
-  assert.match(descriptions(embeds.leaderboard(empty, { by: 'wins', game: 'Ultimate', period: 'This month' })), /Try a longer period/);
-  assert.match(descriptions((await run('local-leaderboard', { by: 'rate', game: MELEE })).at(-1).embeds), /Takes 20 sets to be on it/);
-});
-
-test('upsets are all under 30%, least likely first, with each pair once per bracket', async () => {
-  const all = upsets({ gameId: ULTIMATE });
+// this reads the brackets that ship with the bot, so it checks what has to hold for any of them
+test('upsets are all under 30%, least likely first, with each pair once per bracket', () => {
+  const all = upsets(ULTIMATE);
   assert.ok(all.length > 10);
   assert.ok(all.every(({ chance }, i) => chance < 0.3 && (!i || chance >= all[i - 1].chance)));
   assert.equal(new Set(all.map(({ event, winner, loser }) => [event.id, winner.id, loser.id].join())).size, all.length);
-
-  const { tournament } = all[0];
-  const one = upsets({ gameId: ULTIMATE, tournamentId: String(tournament.id) });
-  assert.ok(one.length && one.every((each) => each.tournament.id === tournament.id));
-  // by the id autocomplete sends, by link and by name
-  for (const typed of [String(tournament.id), `https://www.start.gg/${tournament.slug}/details`, tournament.name]) {
-    assert.ok(findTournaments(typed).some(({ id }) => id === tournament.id), typed);
-  }
-  const [card] = (await run('upsets', { tournament: String(tournament.id) })).at(-1).embeds.map((each) => each.data);
-  assert.ok(card.url.endsWith(tournament.slug));
-  // a night with only melee shows melee without being asked, and a game that's picked stays picked
-  const ultimate = new Set(leaderboard({ by: 'wins', gameId: ULTIMATE }).brackets.map((each) => each.tournament.id));
-  const melee = String(upsets({ gameId: MELEE }).find((each) => !ultimate.has(each.tournament.id)).tournament.id);
-  const shown = async (values) => (await run('upsets', { tournament: melee, ...values })).at(-1).embeds[0].data;
-  assert.match((await shown({})).author.name, /Melee/);
-  assert.match((await shown({})).description, /beat/);
-  assert.match((await shown({ game: ULTIMATE })).description, /No big upsets saved/);
-  assert.match(JSON.stringify(await run('upsets', { tournament: 'no such tournament' })), /No saved Buffalo tournament matches/);
-  assert.match(descriptions(embeds.localUpsets([], { game: 'Melee', period: 'This month' })), /No big upsets saved/);
 });
 
 test('today puts each tournament in one section and leaves out archived ones', async () => {
@@ -209,5 +159,4 @@ test('periods start and end at midnight where the server is, across a clock chan
   // the clocks go forward on march 14th 2027, so that day is 23 hours and that month starts at 5 and ends at 4 utc
   assert.deepEqual(periodRange('today', zone, at('2027-03-14T12:00:00Z')), { since: at('2027-03-14T05:00:00Z'), until: at('2027-03-15T04:00:00Z') });
   assert.deepEqual(periodRange('month', zone, at('2027-03-20T12:00:00Z')), { since: at('2027-03-01T05:00:00Z'), until: at('2027-04-01T04:00:00Z') });
-  assert.deepEqual(periodRange('all', zone), { since: 0, until: Infinity });
 });

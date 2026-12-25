@@ -2,7 +2,7 @@ import { escapeMarkdown } from 'discord.js';
 import * as embeds from '../embeds/index.js';
 import { locale, t } from '../i18n/index.js';
 import { messageSettings } from '../message-settings.js';
-import { periodRange } from '../stats/reports.js';
+import { periodRange, wrappedYear } from '../stats/reports.js';
 import * as startgg from '../startgg/index.js';
 import { state } from '../store.js';
 import { DAY, secondsNow } from '../time.js';
@@ -70,18 +70,19 @@ async function compare(interaction) {
 }
 
 async function wrapped(interaction) {
-  const period = interaction.options.getString('period') ?? 'year';
   const { timezone } = messageSettings();
+  const period = interaction.options.getString('period') ?? wrappedYear(timezone) ?? 'last-year';
   const { since, until } = periodRange(period, timezone);
   const career = await careerOf(interaction, ({ playerId, userId }) => [
-    eventHistory(userId, since), startgg.getPeriodHistory(playerId, since, until),
+    // not the saved copy the other reports share, so a result counts as soon as start.gg has it
+    startgg.getEventHistory(userId, { since }), startgg.getPeriodHistory(playerId, since, until),
   ]);
   if (!career) return null;
   const [player, events, sets] = career;
   const month = period.endsWith('month') && { month: 'long' };
   const what = new Date(since * 1000).toLocaleDateString(locale(), { timeZone: timezone, year: 'numeric', ...month });
   const inside = events.filter(({ event }) => event.startAt >= since && event.startAt < until);
-  return sendEmbeds(interaction, embeds.wrapped(player, inside, sets, { what, players: state.players }));
+  return sendEmbeds(interaction, embeds.wrapped(player, inside, sets, { what, players: state.players, ongoing: until > secondsNow() }));
 }
 
 export { compare, milestones, myStats, rivals, wrapped };

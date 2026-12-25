@@ -233,22 +233,11 @@ export default {
   'What to ask, like how often did Tea attend or how do I beat Snake': 'Qué preguntar, como cuántas veces fue Tea o cómo le gano a Snake',
 
   // local and personal commands
-  'Top 10 in Buffalo by set wins, win rate, tournaments, brackets won or top 8s': 'Top 10 en Buffalo por sets ganados, tasa de victorias, torneos, brackets ganados o top 8s',
-  'What to rank by. Set wins if left out': 'Qué ordenar. Sets ganados si se deja vacío',
-  'Set wins': 'Sets ganados',
-  'Tournaments entered': 'Torneos jugados',
-  'Brackets won': 'Brackets ganados',
-  'Ultimate if left out': 'Ultimate si se deja vacío',
-  'Which brackets count. All time if left out': 'Qué brackets cuentan. Todos si se deja vacío',
-  'All time': 'Todos',
+  'Which month or year. Left out, the year that\'s wrapping up': 'Qué mes o año. Si se deja vacío, el año que se está cerrando',
   'This month': 'Este mes',
   'Last month': 'Mes pasado',
   'This year': 'Este año',
   'Last year': 'Año pasado',
-  'The biggest upsets in Buffalo, or at one tournament': 'Los mayores upsets de Buffalo, o de un torneo',
-  'One saved Buffalo tournament, by name or start.gg link': 'Un torneo de Buffalo guardado, por nombre o enlace de start.gg',
-  'Ultimate if left out, or for one tournament, whichever has upsets': 'Ultimate si se deja vacío o, para un torneo, el que tenga upsets',
-  'Which brackets count. All time if left out, and ignored for one tournament': 'Qué brackets cuentan. Todos si se deja vacío, y se ignora para un torneo',
   'A random fact from Buffalo Smash history': 'Un dato al azar de la historia de Smash de Buffalo',
   'Tournaments near Buffalo today and this week, and registration about to close': 'Torneos cerca de Buffalo hoy y esta semana, e inscripciones por cerrar',
   'Your record, latest results, who you play most and what\'s coming up': 'Tu récord, últimos resultados, contra quien más juegas y lo que viene',
@@ -258,6 +247,5 @@ export default {
   'Count from this date instead of the last 12 months, like 2024-01-01. Going way back is slow':
     'Contar desde esta fecha y no los últimos 12 meses, como 2024-01-01. Ir muy atrás es lento',
   'Someone\'s month or year of Smash on one card': 'El mes o el año de Smash de alguien en una tarjeta',
-  'Which month or year. This year if left out': 'Qué mes o año. Este año si se deja vacío',
   'Buffalo': 'Buffalo',
 };

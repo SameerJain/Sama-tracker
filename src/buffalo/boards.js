@@ -2,10 +2,10 @@ import { escapeMarkdown } from 'discord.js';
 import { linkTo } from '../embeds/shared.js';
 import { archive } from './stats.js';
 import { count, ordinal, t } from '../i18n/index.js';
-import { percent, topWithTies } from '../format.js';
+import { percent } from '../format.js';
 import { MELEE, ULTIMATE } from '../startgg/index.js';
 
-// rankings, upsets and facts from the saved Buffalo brackets, singles only. nothing here asks start.gg
+// facts from the saved Buffalo brackets, singles only. nothing here asks start.gg
 
 // seeds aren't saved with a bracket, so a plain elo over every set in date order says who was expected to win. K came
 // from trying a few on every set between two players with MIN_SETS already: at 56, the underdogs it gave 15%, 25% and 35%
@@ -15,18 +15,6 @@ const MIN_SETS = 10;
 const START = 1500;
 // the same line the Buffalo pages draw for a notable upset
 const UPSET = 0.3;
-const SHOWN = 10;
-// a 3-0 night isn't the best win rate in town
-const RATE_SETS = 20;
-
-const BOARDS = {
-  wins: { label: 'Set wins', value: ({ wins }) => wins },
-  rate: { label: 'Win rate', value: ({ wins, losses }) => (wins + losses >= RATE_SETS ? wins / (wins + losses) : 0) },
-  nights: { label: 'Tournaments entered', value: ({ nights }) => nights.size },
-  titles: { label: 'Brackets won', value: ({ titles }) => titles },
-  top8s: { label: 'Top 8s', value: ({ top8s }) => top8s },
-};
-
 // a game's saved singles brackets, oldest first. they ship with the bot, so they never change while it runs
 const saved = new Map();
 function brackets(gameId) {
@@ -37,7 +25,6 @@ function brackets(gameId) {
   return saved.get(gameId);
 }
 const played = ({ sets }) => sets.filter(({ dq, wPlayers, lPlayers }) => !dq && wPlayers.length === 1 && lPlayers.length === 1);
-const within = ({ since = 0, until = Infinity }) => ({ tournament }) => tournament.startAt >= since && tournament.startAt < until;
 
 // every set two players with enough behind them have played, with the chance its winner had going in
 const rated = new Map();
@@ -69,10 +56,10 @@ function ratedSets(gameId) {
 }
 
 // the biggest upsets, least likely first. grands going to a second set is the same upset twice
-function upsets({ gameId, tournamentId = null, ...period }) {
+function upsets(gameId) {
   const seen = new Set();
   return ratedSets(gameId)
-    .filter((one) => one.chance < UPSET && (tournamentId ? String(one.tournament.id) === tournamentId : within(period)(one)))
+    .filter(({ chance }) => chance < UPSET)
     .sort((a, b) => a.chance - b.chance)
     .filter(({ event, winner, loser }) => {
       const key = [event.id, winner.id, loser.id].join(':');
@@ -83,14 +70,13 @@ function upsets({ gameId, tournamentId = null, ...period }) {
 function everyone(list) {
   const rows = new Map();
   const of = (player) => {
-    if (!rows.has(player.id)) rows.set(player.id, { id: player.id, wins: 0, losses: 0, nights: new Set(), titles: 0, top8s: 0, first: Infinity });
+    if (!rows.has(player.id)) rows.set(player.id, { id: player.id, nights: new Set(), titles: 0, first: Infinity });
     // newer brackets come later, so this ends on the tag they go by now
     return Object.assign(rows.get(player.id), { tag: player.tag, ...(player.slug && { slug: player.slug }) });
   };
   for (const { tournament, entrants, standings, ...bracket } of list) {
-    const sets = played(bracket);
     // a bracket nobody has played yet has everyone tied
-    if (!sets.length) continue;
+    if (!played(bracket).length) continue;
     for (const { players } of entrants) for (const player of players ?? []) {
       const row = of(player);
       row.nights.add(tournament.id);
@@ -98,38 +84,9 @@ function everyone(list) {
     }
     for (const { placement, players } of standings) for (const player of players ?? []) {
       if (placement === 1) of(player).titles++;
-      // top 8 of an 8 person bracket doesn't count
-      if (placement >= 1 && placement <= 8 && entrants.length > 8) of(player).top8s++;
-    }
-    for (const { wPlayers, lPlayers } of sets) {
-      of(wPlayers[0]).wins++;
-      of(lPlayers[0]).losses++;
     }
   }
   return [...rows.values()];
-}
-
-// a board's top 10 and whoever ties for last on it, and one person's own row wherever they are. each row has its rank
-function leaderboard({ by, gameId, playerId = null, ...period }) {
-  const list = brackets(gameId).filter(within(period));
-  const { value } = BOARDS[by];
-  const rows = everyone(list).filter((row) => value(row) > 0).sort((a, b) => value(b) - value(a) || a.tag.localeCompare(b.tag));
-  for (const [i, row] of rows.entries()) row.rank = i && value(rows[i - 1]) === value(row) ? rows[i - 1].rank : i + 1;
-  const top = topWithTies(rows, SHOWN, value);
-  return { top, own: rows.slice(top.length).find(({ id }) => String(id) === String(playerId)) ?? null, brackets: list };
-}
-
-// saved tournaments whose name has this in it, or the one a link goes to, newest first
-function findTournaments(text) {
-  const typed = text.trim().toLowerCase();
-  const slug = typed.match(/tournament\/[\w-]+/)?.[0];
-  const found = new Map();
-  for (const gameId of [ULTIMATE, MELEE]) {
-    for (const { tournament } of brackets(gameId)) {
-      if (slug ? tournament.slug === slug : String(tournament.id) === typed || tournament.name.toLowerCase().includes(typed)) found.set(tournament.id, tournament);
-    }
-  }
-  return [...found.values()].sort((a, b) => b.startAt - a.startAt);
 }
 
 const bold = (player) => `**${escapeMarkdown(player.tag)}**`;
@@ -168,7 +125,7 @@ const FACTS = [
     return t`${bold(row)} has won ${count(row.titles, 'bracket')} of Buffalo ${game}.`;
   },
   ({ game, gameId, pick }) => {
-    const { set, winner, loser, tournament, chance } = pick(upsets({ gameId }), 40);
+    const { set, winner, loser, tournament, chance } = pick(upsets(gameId), 40);
     const score = set.wScore === null ? '' : ` ${set.wScore}-${set.lScore}`;
     return t`${bold(winner)} beat ${bold(loser)}${score} in ${game} at ${linkTo(tournament)} on ${day(tournament.startAt)}, with about a ${percent(chance, 1)} chance going in.`;
   },
@@ -207,4 +164,4 @@ function randomFact(random = Math.random) {
   });
 }
 
-export { BOARDS, RATE_SETS, findTournaments, leaderboard, randomFact, upsets };
+export { randomFact, upsets };

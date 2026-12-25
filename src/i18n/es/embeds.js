@@ -541,17 +541,6 @@ export default {
   '{0} of {1} of Buffalo {2} went to the last game.': '{0} de {1} de Buffalo {2} llegaron a la última partida.',
 
   // embeds/local.js
-  'Buffalo {0} · {1}': 'Buffalo {0} · {1}',
-  'No saved Buffalo brackets have that yet. Try a longer period.': 'Todavía no hay brackets de Buffalo guardados con eso. Prueba un período más largo.',
-  'You: {0}': 'Tú: {0}',
-  'From {0}, {1} to {2}': 'De {0}, {1} a {2}',
-  '{0}. Takes {1} to be on it': '{0}. Se necesitan {1} para aparecer',
-  'Biggest {0} upsets': 'Mayores upsets de {0}',
-  'Biggest Buffalo {0} upsets': 'Mayores upsets de Buffalo {0}',
-  'No big upsets saved there. Both players need 10 earlier sets for the bot to say who was favored.': 'No hay upsets grandes guardados ahí. Ambos jugadores necesitan 10 sets anteriores para que el bot sepa quién era favorito.',
-  '{0} beat {1}{2}': '{0} venció a {1}{2}',
-  '-# The percentage is the winner\'s chance going in, worked out from every Buffalo set before it, not from seeds':
-    '-# El porcentaje es la probabilidad del ganador antes del set, calculada con todos los sets anteriores de Buffalo, no con seeds',
   'Buffalo Smash history': 'Historia de Smash de Buffalo',
   'Smash around Buffalo': 'Smash en los alrededores de Buffalo',
   'Today': 'Hoy',
@@ -589,6 +578,7 @@ export default {
   '{0} and {1}': '{0} y {1}',
   'Against the {0} they share': 'Contra los {0} que comparten',
   '{0}\'s {1} Wrapped': 'Wrapped de {0} · {1}',
+  '-# Up to date as of <t:{0}:t>. Run it again to add newer results.': '-# Al día a las <t:{0}:t>. Ejecútalo de nuevo para sumar resultados más nuevos.',
   'Nothing finished on start.gg in that time.': 'Nada terminado en start.gg en ese tiempo.',
   '**Tournaments:** {0}': '**Torneos:** {0}',
   '**Brackets won:** {0}': '**Brackets ganados:** {0}',

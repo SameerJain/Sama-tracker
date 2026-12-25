@@ -409,7 +409,6 @@ export default {
   'Saved.': 'Guardado.',
 
   // local.js
-  'No saved Buffalo tournament matches that. New ones get added a day or so after they finish.': 'Ningún torneo de Buffalo guardado coincide. Los nuevos se agregan un día después de terminar.',
 
   // personal.js
   'Going through your sets': 'Revisando tus sets',

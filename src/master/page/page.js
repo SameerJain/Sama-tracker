@@ -90,3 +90,7 @@ export function answerIn(page, asker) {
   page.home = sections(page).indexOf(home);
   home?.append(page.out);
 }
+
+// /wrapped only runs and turns on around new year's
+export const WRAPPED_DATES = 'Only open from December 16 through January 31.';
+export const outOfSeason = ({ snap }, group) => group === 'wrapped' && !snap.allowed.wrapped;

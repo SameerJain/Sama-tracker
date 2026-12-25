@@ -36,9 +36,6 @@ export function count(n, word, plural = `${word}s`) {
   return `${n} ${n === 1 ? word : plural}`;
 }
 
-// the first n of a sorted list, plus anyone level with the last of them
-export const topWithTies = (rows, n, valueOf) => rows.filter((row, i) => i < n || (rows.length > n && valueOf(row) === valueOf(rows[n - 1])));
-
 export function scoreText(me, them) {
   if (me.score === -1 || them.score === -1) return 'DQ'; // start.gg's DQ score
   if (me.score === null || them.score === null) return 'vs';

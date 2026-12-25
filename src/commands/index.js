@@ -14,7 +14,7 @@ import { feedback } from './feedback.js';
 import { ANYWHERE, MEMBER_H2H, MEMBER_SCOUT, worksInDMs } from './groups.js';
 import { aboutBot, help } from './help.js';
 import { listAdd, listRemove, listSettings, listShow } from './list.js';
-import { localLeaderboard, localUpsets, randomStat, today } from './local.js';
+import { randomStat, today } from './local.js';
 import { matchmakingChannel, matchmakingRole, matchmakingSearch } from './matchmaking.js';
 import { headToHead, memberHeadToHead, memberScout, predict, scout } from './matchups.js';
 import { notify } from './notify.js';
@@ -94,8 +94,6 @@ const handlers = new Map([
   ['milestones', milestones],
   ['compare', compare],
   ['wrapped', wrapped],
-  ['local-leaderboard', localLeaderboard],
-  ['upsets', localUpsets],
   ['random-stat', randomStat],
   ['today', today],
   ['doubles', doubles],

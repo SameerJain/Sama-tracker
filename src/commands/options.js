@@ -39,7 +39,7 @@ const ALL_GAMES = 'all';
 // what /feedback can be about. the website shows them by these names too
 const FEEDBACK_TYPES = { bug: 'Bug', feature: 'Feature request', incorrect: 'Incorrect data', general: 'General feedback' };
 
-const gameOption = (description = 'Ultimate if left out') => whole('game', description, {
+const gameOption = (description) => whole('game', description, {
   choices: PICKABLE_GAMES.map(({ id, displayName }) => ({ name: displayName, value: id })),
 });
 
@@ -49,9 +49,7 @@ function matchmakingGame(description, { all = false } = {}) {
   return text('game', description, { required: true, choices });
 }
 
-const periodOption = (description, periods = Object.keys(PERIODS)) => text('period', description, {
-  choices: periods.map((value) => ({ name: PERIODS[value], value })),
-});
+const periodOption = (description) => text('period', description, { choices: choicesOf(PERIODS) });
 
 const playerOption = (description) => text('player', description, { required: true, autocomplete: true });
 

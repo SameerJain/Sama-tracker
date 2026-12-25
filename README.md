@@ -6,7 +6,7 @@ A Discord bot that follows tracked Smash players and local tournaments on start.
 
 <img src="screenshots/predict.png" alt="/predict" width="62%"> <img src="screenshots/h2h.png" alt="/h2h" width="36%">
 
-<img src="screenshots/local-leaderboard.png" alt="/local-leaderboard" width="48%"> <img src="screenshots/my-stats.png" alt="/my-stats" width="50%">
+<img src="screenshots/my-stats.png" alt="/my-stats" width="62%">
 
 <img src="screenshots/sm4sh.png" alt="/sm4sh" width="33%"> <img src="screenshots/recent.png" alt="/recent" width="65%">
 
@@ -176,7 +176,7 @@ Open a server on the website and pick **Features**. A switch applies as soon as 
 | Tournament tracking | `/t-o tournament` |
 | Pings, Bot status | `/notification-settings` and `/sama-status` |
 | Slippi commands, Stat lookups, Tournament lookups | Slippi watchlist and ranks, player reports, and upcoming tournaments, brackets, streams and registration |
-| Wrapped | `/wrapped`, on its own switch so a server can have it only at the end of the year |
+| Wrapped | `/wrapped`, only from December 16 through January 31 |
 | Set results, Stream alerts, Match calls, Next opponents | Live tournament posts and their pings |
 | Tournament starting, Tracked player placements, Top 8s | Upcoming tournament roll calls and bracket results |
 | Registration reminders, Discord events | Registration reminders and 1-hour DMs, and automatic Discord events for tracked start.gg tournaments |
@@ -312,7 +312,6 @@ The bot makes each matchmaking role the first time someone asks for it, with no 
 | `/rivals [player:<name>] [user:<member>]` | Who someone plays most, and their closest and toughest matchups. Those need 5 sets together. | — |
 | `/milestones [player:<name>] [user:<member>]` | First event, first set win, first top 8, first bracket win, best finish and the next 100-set mark. | — |
 | `/compare [opponent:<name or link/ID>] [player:<name>] [user:<member>] [since:<date>] [venue:<venue>]` | Two players side by side over the last 12 months, or since a date you pick: record, finishes and streaks, plus their record against opponents they share. | — |
-| `/wrapped [period:<month or year>] [player:<name>] [user:<member>]` | One card of someone's month or year: tournaments, wins, bracket wins, sets, streak, most played, bracket demon and biggest upset. | — |
 | `/stats [user:<member>]` | Recent record, placements and biggest upset. | Lifetime results, opponents and seed performance. |
 | `/doubles [user:<member>]` | Recent 2v2 record, top partners, best finish, biggest upset and latest events. | Up to 600 doubles sets: every partner's record and best finish together, teams played and lost to most, seeds, close sets and best finishes. |
 | `/h2h opponent:<name or link/ID> [user:<member>]` | Overall record, last 10 meetings and one-line predicted odds. | Every meeting, splits, streaks and the same one-line odds. |
@@ -329,6 +328,14 @@ Add `player:` to look up someone else, like `/h2h opponent:Sparg0 player:Leo`. `
 > On a phone, skip the typing. Long-press a server member (right-click on desktop), open **Apps**, and pick **H2H with me** for `/h2h` or **Scout them** for `/scout`. Both find the member's start.gg the way `/profile` does, so the member has to be tracked, linked, or registered for a tournament the bot checks. Both also need you tracked or linked.
 
 These reports count singles and leave DQs out of set records. `/scout`'s game 3 rate counts best-of-3 sets that went to game 3, and its game 5 rate best-of-5 sets that went to game 5, by the final score, so a best-of-5's game 3 never counts as a game 3. Sets without a reported score stay out. `/doubles` counts 2v2 sets only, for one player, with whoever they teamed with. Its placements come from the events those sets were in, so an event where they never played a set doesn't show. Characters and stages appear only when the TO reports them. `/characters` picks whichever of Ultimate or Melee has more reported games, or more sets if neither has reported characters.
+
+### Wrapped
+
+| Command | What it does |
+| --- | --- |
+| `/wrapped [period:<month or year>] [player:<name>] [user:<member>]` | One card of someone's month or year: tournaments, wins, bracket wins, sets, streak, most played, bracket demon and biggest upset. |
+
+It's open from December 16 through January 31, by the clock in the server's timezone. Outside those dates it's hidden and nobody can turn it on, and a server that left it on gets it back in December. Each run reads start.gg again, so a December card includes everything finished so far. Left out, `period` is the year that's wrapping up, which in January is the one that just ended.
 
 ### Slippi ranked
 
@@ -409,7 +416,7 @@ Connect Discord on start.gg so the bot recognizes your registration and skips yo
 | --- | --- |
 | `/help` | One line per command, without the ones this server has off. `verbose:True` adds the `/t-o` commands, the options on stat commands and the automatic posts that are on. **Who sees /help** on the website controls who can see either reply. |
 | `/ask-me prompt:<question>` | Plain-text Smash help, sourced matchup research, player lookups from a partial tag, saved Buffalo results, live start.gg profiles, upcoming tournaments and registration checks. The **Smash helper** switch controls both `/ask-me` and direct mentions. |
-| `/t-o feature-select` | Which groups of commands are on in this server: Fun commands (`/64`, `/melee`, `/brawl`, `/sm4sh`, `/ult`, `/pplus`), Profile picture (`/view_pfp`), Bills fan posts (`/go-bills`), Sabres fan posts (`/go-sabres`), sam.ai, Buffalo data (`/today`, `/buffalo-data`, `/local-leaderboard`, `/upsets`, `/random-stat`), Socials (`/socials`, `/t-o socials`), Matchmaking (`/matchmaking`, `/t-o role set-matchmaking`), Player tracking (`/player-track`, `/t-o cleanup`), Saved list (`/t-o saved-list`), Tournament tracking (`/t-o tournament`), Pings (`/notification-settings`), Bot status (`/sama-status`), Feedback (`/feedback`), Slippi commands, Stat lookups (`/my-stats`, `/stats`, `/rivals`, `/milestones`, `/compare`, `/recent`, `/run`, `/progress`, `/h2h`, `/predict`, `/scout`, `/doubles`, `/characters`, `/profile`), Wrapped (`/wrapped`), Tournament lookups (`/tracked-upcoming`, `/bracket-path`, `/stream_link`, `/who-registered`, `/registration-warn`). `group:` and `on:` turn one on or off. `stat_replies:` sets whether stat lookup answers are **Public, unless they ask for private** (the default), **Always private**, or **Always public**. Discord only offers `private:` in the first mode. `/scout`, `/run` and **Scout them** always answer privately. Anyone can look, only TOs can change them. Off groups are removed from the server's picker and help. Stale commands and buttons answer privately that the group is off. The setup commands can only be switched on the website, and only `/help` and `/t-o pause` have no switch. |
+| `/t-o feature-select` | Which groups of commands are on in this server: Fun commands (`/64`, `/melee`, `/brawl`, `/sm4sh`, `/ult`, `/pplus`), Profile picture (`/view_pfp`), Bills fan posts (`/go-bills`), Sabres fan posts (`/go-sabres`), sam.ai, Buffalo data (`/today`, `/buffalo-data`, `/random-stat`), Socials (`/socials`, `/t-o socials`), Matchmaking (`/matchmaking`, `/t-o role set-matchmaking`), Player tracking (`/player-track`, `/t-o cleanup`), Saved list (`/t-o saved-list`), Tournament tracking (`/t-o tournament`), Pings (`/notification-settings`), Bot status (`/sama-status`), Feedback (`/feedback`), Slippi commands, Stat lookups (`/my-stats`, `/stats`, `/rivals`, `/milestones`, `/compare`, `/recent`, `/run`, `/progress`, `/h2h`, `/predict`, `/scout`, `/doubles`, `/characters`, `/profile`), Wrapped (`/wrapped`, which only turns on from December 16 through January 31), Tournament lookups (`/tracked-upcoming`, `/bracket-path`, `/stream_link`, `/who-registered`, `/registration-warn`). `group:` and `on:` turn one on or off. `stat_replies:` sets whether stat lookup answers are **Public, unless they ask for private** (the default), **Always private**, or **Always public**. Discord only offers `private:` in the first mode. `/scout`, `/run` and **Scout them** always answer privately. Anyone can look, only TOs can change them. Off groups are removed from the server's picker and help. Stale commands and buttons answer privately that the group is off. The setup commands can only be switched on the website, and only `/help` and `/t-o pause` have no switch. |
 | `/t-o auto-posts` | Automatic posts, auto-track, threads, set colors, Discord event length, language and the main bot channel. Standings have their own switches below. Settings replies are private and work anywhere. Anyone can view them; only TOs can change them. It was called `/t-o settings`. |
 | `/t-o standings` | [Automatic standings](#automatic-standings) for tournaments and the week. Anyone can check the switches privately. Only TOs can change them. |
 | `/t-o schedule` | Day, time and timezone for the weekly recap and standings (`day`, `time`), Upcoming this week (`upcoming_day`, `upcoming_time`, `timezone`) and when registration reminders go out (`reg_reminders`). Replies are private and work anywhere; only TOs can change them. |
@@ -417,8 +424,6 @@ Connect Discord on start.gg so the bot recognizes your registration and skips yo
 | `/sama-status` | **Active** while running, **Down** while start.gg isn't answering, or **Stopped** on the website after its owner stops it. Shows uptime, deployment time and **Last commit**, the last start.gg, Slippi, Bills and Sabres checks, which team posts are off, player and tournament counts, requests waiting on start.gg, and why a post last missed its thread. A copy run on another computer also shows that computer's name. |
 | `/profile` | Look up a start.gg profile. Pick a member with `user:`, enter a name, profile link or ID with `player:`, or leave both blank for yourself. |
 | `/buffalo-data` | Links to both series data pages: the [Monday Night SmashBall data page](https://monday-night-smashball.vercel.app) and the [University at Buffalo Smash history and data page](https://ub-smash.vercel.app), with every tournament's attendance, winners, who came to the most events, counting Ultimate and Melee, and characters. |
-| `/local-leaderboard [by:<wins, rate, tournaments, brackets won or top 8s>] [game:<game>] [period:<period>]` | Top 10 in the saved Buffalo brackets. Your row is added when the bot recognizes your start.gg. Win rate needs 20 sets. |
-| `/upsets [tournament:<name>] [game:<game>] [period:<period>]` | The 10 biggest upsets in the saved Buffalo brackets, or at one saved tournament. Left out, `game` is Ultimate, or for one tournament, whichever has upsets. Both players need 10 earlier sets for the bot to know who was favored. |
 | `/random-stat` | One fact from the saved Buffalo brackets. |
 | `/feedback type:<bug, feature, incorrect or general> message:<message>` | Send a report to whoever runs the bot, with your name on it. Only available when the website is set up. |
 | `/socials` | Saved streams and social links. |
@@ -632,7 +637,7 @@ Every card message has a picture: the player's or tournament's start.gg image wh
 
 start.gg can leave out scores, seeds, characters and stages, and the bot leaves them unknown. Sets link their VOD when the TO adds one on start.gg.
 
-`/local-leaderboard`, `/upsets` and `/random-stat` read the saved Buffalo archive, not start.gg, so they answer right away. New brackets get added about a day after they finish. The leaderboard lists 10 people, win rate needs 20 sets, and upsets list 10 sets where both players had at least 10 earlier saved sets. The percentage on an upset is the winner's chance from those earlier sets, not from seeds. `/today` looks 60 miles around Buffalo for the next 7 days and shares one start.gg search between everyone who asks within 5 minutes. `/my-stats` covers the last 90 days and `/compare` the last 12 months unless you set `since:`. `/rivals` and `/milestones` read every finished set, so the first one for someone can take a minute. Rivals and closest or toughest matchups need 5 sets together.
+`/random-stat` reads the saved Buffalo archive, not start.gg, so it answers right away. New brackets get added about a day after they finish. The percentage on an upset is the winner's chance from the sets before it, not from seeds, and both players need 10 of those. `/wrapped` asks start.gg every time instead of using saved histories. `/today` looks 60 miles around Buffalo for the next 7 days and shares one start.gg search between everyone who asks within 5 minutes. `/my-stats` covers the last 90 days and `/compare` the last 12 months unless you set `since:`. `/rivals` and `/milestones` read every finished set, so the first one for someone can take a minute. Rivals and closest or toughest matchups need 5 sets together.
 
 Predictions are for Ultimate unless `melee:True` asks for Melee. They estimate odds from head-to-head results, common opponents, seeding, and Slippi ratings when both players are ranked and the game is Melee. With no Melee sets, the odds come from Slippi alone. Newer sets count more, and thin data pulls the odds toward 50%.
 

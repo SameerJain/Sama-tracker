@@ -48,8 +48,8 @@ function clock(timezone) {
   return { parts, at };
 }
 
-// what /wrapped, /local-leaderboard and /upsets can cover. wrapped leaves out all
-export const PERIODS = { all: 'All time', month: 'This month', 'last-month': 'Last month', year: 'This year', 'last-year': 'Last year' };
+// what /wrapped can cover
+export const PERIODS = { month: 'This month', 'last-month': 'Last month', year: 'This year', 'last-year': 'Last year' };
 
 // one of those, or today, as unix seconds from midnight to midnight in the server's timezone
 export function periodRange(period, timezone = DEFAULT_RECAP_SCHEDULE.timezone, now = Date.now() / 1000) {
@@ -57,7 +57,6 @@ export function periodRange(period, timezone = DEFAULT_RECAP_SCHEDULE.timezone, 
   const { year, month, day } = parts(now);
   const midnight = (...date) => at(Date.UTC(...date) / 1000);
   const [since, until] = {
-    all: () => [0, Infinity],
     today: () => [midnight(year, month - 1, day), midnight(year, month - 1, day + 1)],
     month: () => [midnight(year, month - 1, 1), midnight(year, month, 1)],
     'last-month': () => [midnight(year, month - 2, 1), midnight(year, month - 1, 1)],
@@ -65,6 +64,13 @@ export function periodRange(period, timezone = DEFAULT_RECAP_SCHEDULE.timezone, 
     'last-year': () => [midnight(year - 1, 0, 1), midnight(year, 0, 1)],
   }[period]();
   return { since, until };
+}
+
+// the year /wrapped is wrapping up, as one of those periods, or null outside december 16 through january 31
+export function wrappedYear(timezone, now = Date.now() / 1000) {
+  const { month, day } = clock(timezone).parts(now);
+  if (month === 1) return 'last-year';
+  return month === 12 && day >= 16 ? 'year' : null;
 }
 
 // the week that ended at the latest recap time, going by the clock in the recap's timezone so

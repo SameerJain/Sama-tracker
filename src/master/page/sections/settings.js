@@ -1,16 +1,17 @@
 import { DAYS } from '../changes.js';
 import { attributes, markup } from '../markup.js';
-import { can } from '../page.js';
+import { WRAPPED_DATES, outOfSeason, can } from '../page.js';
 import { actionButton, actions, button, commandLink, dropdown, facts, runButton, section, table, toggle } from '../parts.js';
 
 // discord's numbers for the channels a post can go in
 const TEXT = 0;
 const ANNOUNCEMENT = 5;
 
-// a group the bot's owner hasn't opened to this server can't run there, whatever its switch says
-const notOpen = ({ snap }, group) => snap.aiGroups.includes(group) && !snap.allowed.ai;
+// a group the bot's owner hasn't opened to this server, or /wrapped outside its season, can't run there whatever its switch says
+const notOpen = (page, group) => outOfSeason(page, group) || (page.snap.aiGroups.includes(group) && !page.snap.allowed.ai);
 
 function lockedBecause(page, group) {
+  if (outOfSeason(page, group)) return WRAPPED_DATES;
   if (notOpen(page, group)) {
     return page.me.viewer.owner
       ? markup`Not open to this server yet. Turn on AI answers for it under <a href="/admin/servers">Servers</a>.`

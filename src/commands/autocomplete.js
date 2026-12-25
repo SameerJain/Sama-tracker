@@ -1,7 +1,6 @@
 import { t } from '../i18n/index.js';
 import { state } from '../store.js';
 import { commandName, inGuild, paused, stopped, turnedOff } from './access.js';
-import { savedTournamentChoices } from './local.js';
 import { looksLikeProfile, nameMatches, pickable, recentPicks } from './people.js';
 import { tournamentChoices } from './registration.js';
 import { timezoneChoices } from './schedule.js';
@@ -37,7 +36,6 @@ function choicesFor(interaction) {
   if (stopped(interaction) || paused(interaction, name) || turnedOff(interaction, name)) return [];
   const focused = interaction.options.getFocused();
   if (Object.hasOwn(TAKES_TOURNAMENT, name)) return tournamentChoices(focused, { only: TAKES_TOURNAMENT[name] });
-  if (name === 'upsets') return savedTournamentChoices(focused);
   if (name === 'slippi remove' || name === 'slippi rank') return slippiChoices(focused, { anyCode: name === 'slippi rank' });
   if (name === 't-o schedule' && interaction.options.getFocused(true).name === 'timezone') return timezoneChoices(focused);
   if (name === 't-o socials remove') return socialChoices(focused);

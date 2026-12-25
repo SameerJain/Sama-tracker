@@ -8,7 +8,7 @@ export { progress } from './progress.js';
 export { weeklyRecap, weeklyStandings, weeklyUpcoming } from './weekly.js';
 export { doubles, doublesReport } from './doubles.js';
 export { compare, milestones, myStats, rivals, wrapped } from './personal.js';
-export { leaderboard, randomStat, today, upsets as localUpsets } from './local.js';
+export { randomStat, today } from './local.js';
 export { scout, scoutReport } from './scouting.js';
 export { headToHead } from './head-to-head.js';
 export { prediction } from './prediction.js';

@@ -1,5 +1,5 @@
 import { state, save } from '../store.js';
-import { AI_GROUPS, STAT_REPLY_MODES, aiAllowed, messageSettings } from '../message-settings.js';
+import { AI_GROUPS, STAT_REPLY_MODES, aiAllowed, messageSettings, wrappedClosed } from '../message-settings.js';
 import { t } from '../i18n/index.js';
 import { SUPPORT } from '../master/guard.js';
 import { atLeast } from '../master/levels.js';
@@ -15,7 +15,7 @@ function commandGroupLines() {
   const lines = Object.entries(COMMAND_GROUPS).map(([key, { label, commands }]) => {
     // the Apps menu ones have capitals in their names and no slash
     const names = commands.map((name) => (/[A-Z]/.test(name) ? t(name) : `\`/${name}\``)).join(' ');
-    return t`**${t(label)}:** ${onOff(!commandsOff.includes(key))} · ${names}`;
+    return t`**${t(label)}:** ${onOff(!commandsOff.includes(key) && !(key === 'wrapped' && wrappedClosed()))} · ${names}`;
   });
   lines.push('', t`**Who sees stat answers:** ${t(STAT_REPLY_MODES[statReplies])}`);
   return lines;
@@ -34,6 +34,7 @@ async function commandGroups(interaction) {
   // off, there'd be nothing left in discord to turn it back on with
   if (on !== null && group === 'setup' && !atLeast(interaction.site, 'manager')) return replyEphemeral(interaction, t('Someone with Manage Server can switch the setup commands, on the bot\'s website.'));
   if (on && AI_GROUPS.includes(group) && !aiAllowed()) return replyEphemeral(interaction, t`AI commands aren't open to this server yet. Ask in the support server: ${SUPPORT}`);
+  if (on && group === 'wrapped' && wrappedClosed()) return replyEphemeral(interaction, wrappedClosed());
   const changed = [];
   const next = { ...state.messages };
   if (on !== null) {

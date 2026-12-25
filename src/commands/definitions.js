@@ -1,12 +1,10 @@
 import { ApplicationCommandType, PermissionFlagsBits } from 'discord.js';
-import { BOARDS } from '../buffalo/boards.js';
 import { funCommands } from '../fun/index.js';
 import { commandsFor, language } from '../i18n/index.js';
 import {
   CHANNEL_AREAS, MAX_AUTO_TRACK_PLAYERS, MAX_EVENT_LENGTH_HOURS, MAX_STARTING_MAX, MIN_EVENT_LENGTH_HOURS, MIN_STARTING_MAX, PAUSES,
   PAUSE_LENGTHS, REG_REMINDER_LABELS, STANDINGS, STARTING_LISTS, STAT_REPLY_MODES, SWITCHES, THREAD_MODES, WEEKDAYS, commandsOn,
 } from '../message-settings.js';
-import { PERIODS } from '../stats/reports.js';
 import { COMMAND_GROUPS, MEMBER_H2H, MEMBER_SCOUT, groupOf, shownHere } from './groups.js';
 import {
   FEEDBACK_TYPES, MATCHMAKING, PRIVATE, VENUE, channel, choicesOf, gameOption, isSub, labelsOf, matchmakingGame, meleeOption, member, number,
@@ -73,23 +71,6 @@ const commands = [
     options: [verboseOption('Adds the TO commands, options and automatic posts')],
   },
   { name: 'buffalo-data', description: 'The MNSB and UB Smash data pages' },
-  {
-    name: 'local-leaderboard',
-    description: 'Top 10 in Buffalo by set wins, win rate, tournaments, brackets won or top 8s',
-    options: [
-      text('by', 'What to rank by. Set wins if left out', { choices: labelsOf(BOARDS) }),
-      gameOption(), periodOption('Which brackets count. All time if left out'),
-    ],
-  },
-  {
-    name: 'upsets',
-    description: 'The biggest upsets in Buffalo, or at one tournament',
-    options: [
-      text('tournament', 'One saved Buffalo tournament, by name or start.gg link', { autocomplete: true }),
-      gameOption('Ultimate if left out, or for one tournament, whichever has upsets'),
-      periodOption('Which brackets count. All time if left out, and ignored for one tournament'),
-    ],
-  },
   { name: 'random-stat', description: 'A random fact from Buffalo Smash history' },
   { name: 'today', description: 'Tournaments near Buffalo today and this week, and registration about to close' },
   { name: 'socials', description: 'Streams and social links saved for this server' },
@@ -283,7 +264,7 @@ const commands = [
     name: 'wrapped',
     description: 'Someone\'s month or year of Smash on one card',
     options: [
-      periodOption('Which month or year. This year if left out', Object.keys(PERIODS).filter((period) => period !== 'all')),
+      periodOption('Which month or year. Left out, the year that\'s wrapping up'),
       ...WHO, PRIVATE,
     ],
   },
@@ -409,11 +390,12 @@ const AREAS = [
   ]],
   ['Players', ['player-track', 't-o saved-list', 'notification-settings']],
   ['Tournaments', ['t-o tournament', 'tracked-upcoming', 'bracket-path', 'stream_link', 'who-registered', 'registration-warn']],
-  ['Buffalo', ['today', 'local-leaderboard', 'upsets', 'random-stat', 'buffalo-data']],
+  ['Buffalo', ['today', 'random-stat', 'buffalo-data']],
   ['Stats', [
-    'my-stats', 'profile', 'stats', 'rivals', 'milestones', 'compare', 'wrapped', 'recent', 'run', 'progress', 'h2h', 'predict', 'scout',
+    'my-stats', 'profile', 'stats', 'rivals', 'milestones', 'compare', 'recent', 'run', 'progress', 'h2h', 'predict', 'scout',
     'doubles', 'characters',
   ]],
+  ['Wrapped', ['wrapped']],
   ['Slippi', ['slippi']],
   ['Matchmaking', ['matchmaking']],
   ['Smash helper', ['ask-me']],

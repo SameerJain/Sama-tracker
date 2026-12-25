@@ -1,7 +1,7 @@
 import { escapeMarkdown } from 'discord.js';
 import { singles } from '../startgg/index.js';
 import { bestFinish, biggestUpsets, opponentsOf, placementLine, topEights, typicalFinish } from './results.js';
-import { DAY } from '../time.js';
+import { DAY, secondsNow } from '../time.js';
 import {
   baseEmbed, bold, colors, count, filterLine, linkTo, listOf, ordinal, playerCard, playerLink, recordOf, scoreText, section, seedLine,
   setLink, streaks, t, thumbnail, winLetter, winLoss, withLines,
@@ -111,8 +111,8 @@ export function compare([a, b], events, sets, { players, filters, now }) {
   return [embed];
 }
 
-// what: 2026, or December 2026
-export function wrapped(player, events, sets, { what, players }) {
+// what: 2026, or December 2026. ongoing while it isn't over yet, so more can still count
+export function wrapped(player, events, sets, { what, players, ongoing = false }) {
   const played = singles(sets, player);
   const entered = entries(events);
   const embed = playerCard(player, t`${escapeMarkdown(player.tag)}'s ${what} Wrapped`);
@@ -137,5 +137,6 @@ export function wrapped(player, events, sets, { what, players }) {
   ];
   const games = [...new Set(played.map(({ set }) => set.event.videogame?.displayName).filter(Boolean))];
   if (games.length > 1) lines.push(`-# ${listOf(games)}`);
+  if (ongoing) lines.push(t`-# Up to date as of <t:${secondsNow()}:t>. Run it again to add newer results.`);
   return withLines(embed, lines.filter(Boolean));
 }

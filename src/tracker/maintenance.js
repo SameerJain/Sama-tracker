@@ -4,6 +4,7 @@ import { syncDiscordEvents } from '../discord-events.js';
 import { messageEnabled } from '../message-settings.js';
 import { warmHistory } from '../commands/lookup-cache.js';
 import { checkMatchmakingExpiry } from '../commands/matchmaking.js';
+import { followWrappedSeason } from '../commands/picker.js';
 import { deleteLeftServers, forgetOldHistories } from '../master/server-data.js';
 import { DAY, HOUR, secondsNow } from '../time.js';
 import { followCalls, postMatchCalls } from './calls.js';
@@ -73,6 +74,7 @@ const CHECKS = [
   every(14 * DAY, 'inactive', queued(() => runScoped(pruneInactive))),
   [queued(() => runScoped(() => syncDiscordEvents(currentChannel()?.guild))), 15 * MINUTE],
   [checkMatchmaking, MINUTE],
+  [queued(() => eachServer(followWrappedSeason)), 5 * MINUTE],
   every(DAY, 'leftServers', queued(async () => deleteLeftServers(joinedServers()))),
   every(DAY, 'oldHistories', queued(async () => forgetOldHistories())),
   [warmHistory, MINUTE],

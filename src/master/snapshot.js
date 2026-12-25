@@ -3,7 +3,7 @@ import { serverMembers } from '../accounts.js';
 import { inGuildContext, isMultiGuild, postsChannelId, state } from '../store.js';
 import {
   AI_GROUPS, CHANNEL_AREAS, FUN_LIMITS, LIST_POSTS, MESSAGE_TYPES, PLAYER_POSTS, REG_REMINDER_LABELS, STARTING_LISTS, STAT_REPLY_MODES,
-  SWITCH_ABOUT, THREAD_MODES, TOURNAMENT_POSTS, activePause, aiAllowed, hasTooBigEvent, messageSettings, savedList, switchedOn,
+  SWITCH_ABOUT, THREAD_MODES, TOURNAMENT_POSTS, activePause, aiAllowed, hasTooBigEvent, messageSettings, savedList, switchedOn, wrappedClosed,
 } from '../message-settings.js';
 import { COMMAND_GROUPS, STAT_COMMANDS, notificationOption } from '../commands/groups.js';
 import { FEEDBACK_TYPES } from '../commands/options.js';
@@ -78,7 +78,7 @@ const savedData = (guild, level) => ({
   },
   toRole: state.toRole,
   stopped: Boolean(state.emergency.killed),
-  allowed: { ai: aiAllowed(), unlimited: !isMultiGuild() || Boolean(state.perks?.unlimited) },
+  allowed: { ai: aiAllowed(), wrapped: !wrappedClosed(), unlimited: !isMultiGuild() || Boolean(state.perks?.unlimited) },
   socials: state.socials,
   discordEvents: state.discordEvents,
   matchmaking: state.matchmaking,

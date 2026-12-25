@@ -1,6 +1,6 @@
 import { field, readValues, suggest } from './fields.js';
 import { markup } from './markup.js';
-import { channelTag, commandOf, once, serverPath } from './page.js';
+import { WRAPPED_DATES, channelTag, commandOf, once, outOfSeason, serverPath } from './page.js';
 import { actions, button } from './parts.js';
 import { run } from './replies.js';
 
@@ -12,6 +12,7 @@ function runNote(page) {
   const warn = (text) => markup`<p class="warn">${text}</p>`;
   const at = (tab, name) => markup`<a href="${serverPath(page, tab)}">${name}</a>`;
   if (snap.stopped) return warn('The bot is stopped, so commands have to wait until its owner starts it again.');
+  if (outOfSeason(page, open)) return warn(WRAPPED_DATES);
   if (snap.off.includes(open)) {
     return warn(markup`Turned off in this server, so it can't run in Discord. Turn it
       on under ${at('features', 'Features')}. <b>Run here</b> still works, and shows the answer only on this page.`);
@@ -60,7 +61,7 @@ export function openCommand(page, name) {
     ${runNote(page)}
     <div id="opts"></div>
     ${actions(
-      button('Run here', { id: 'here', hidden: snap.discordOnly.includes(name) }),
+      button('Run here', { id: 'here', hidden: snap.discordOnly.includes(name) || outOfSeason(page, name) }),
       button('Run in Discord', { id: 'run', class: 'primary', hidden: snap.off.includes(name) }),
     )}`;
   $('view').append(out);

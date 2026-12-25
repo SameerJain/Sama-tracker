@@ -532,12 +532,14 @@ test('a flipped switch saves itself without moving the page, one save at a time'
 
 test('flipping every group off empties the Discord command list and /help, one save at a time', async (t) => {
   const set = t.mock.method(server.commands, 'set');
+  // wrapped can only be flipped around new year's, see wrapped.test.js
+  state.messages = { commandsOff: ['wrapped'] };
   const page = await openPage(on('features'));
-  const groups = Object.keys((await ownerSees()).groups);
+  const groups = Object.keys((await ownerSees()).groups).filter((key) => key !== 'wrapped');
   for (const key of groups) flipWithoutWaiting(page, group(key), false);
   await page.settle();
   assert.equal(set.mock.callCount(), groups.length);
-  assert.deepEqual(state.messages.commandsOff, groups);
+  assert.deepEqual(state.messages.commandsOff, ['wrapped', ...groups]);
   // the page itself turns them back on, and /t-o pause has no switch
   assert.deepEqual(set.mock.calls.at(-1).arguments[0].map(({ name }) => name), ['help', 't-o']);
   assert.doesNotMatch(textOf(await command('help')), /player-track|notification-settings|matchmaking/);

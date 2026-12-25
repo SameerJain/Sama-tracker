@@ -27,8 +27,6 @@ export const nouns = {
   event: ['evento', 'eventos'],
   bracket: ['bracket', 'brackets'],
   entrant: ['inscrito', 'inscritos'],
-  'top 8': ['top 8', 'top 8s'],
-  'saved singles bracket': ['bracket de singles guardado', 'brackets de singles guardados'],
   'more set win': ['set ganado más', 'sets ganados más'],
   opponent: ['rival', 'rivales'],
   rating: ['rating', 'ratings'],

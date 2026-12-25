@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import test from 'node:test';
+import test, { mock } from 'node:test';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { EmbedBuilder, MessageFlags } from 'discord.js';
 import { fakeInteraction } from '../helpers/interaction.js';
@@ -186,7 +186,7 @@ const runs = [
   ['help', {}, /\/help verbose:True/], ['help', { values: { verbose: true } }, /notification-settings/],
   ['sama-status', {}, /Status/],
   ['feedback', { values: { type: 'bug', message: 'It broke' } }, /Sent to whoever runs the bot/],
-  ['local-leaderboard', {}, /Buffalo/], ['upsets', {}, /upsets/i], ['random-stat', {}, /Buffalo Smash history/], ['today', {}, /Today|Next 7 days/],
+  ['random-stat', {}, /Buffalo Smash history/], ['today', {}, /Today|Next 7 days/],
   ['my-stats', {}, /Latest results|Played most|Coming up/], ['rivals', {}, /rivals/i], ['milestones', {}, /milestones/i],
   ['compare', { values: { opponent: '2' } }, /Crew and Rival/], ['wrapped', {}, /Wrapped/],
   ['t-o', { subcommand: 'auto-posts', values: { channel: { id: 'channel-9', isTextBased: () => true }, events: false, language: 'en' } }, /Automatic posts.*Automatic posts go in <#channel-9>/s],
@@ -366,8 +366,17 @@ test('every command and subcommand answers without throwing', async () => {
     const previous = state.messages;
     forgetFunPosts();
     if (name === 'notification-settings') state.messages = { ...previous, calls: true, next: true, streams: true, registration: true };
+    // the only one that isn't open all year
+    if (name === 'wrapped') {
+      mock.timers.enable({ apis: ['Date'], now: Date.UTC(new Date().getUTCFullYear(), 11, 20) });
+      startgg.setRequestGap(0);
+    }
     const run = interaction(name, options);
     await runningCommand.run(run, () => handleCommand(run));
+    if (name === 'wrapped') {
+      mock.timers.reset();
+      startgg.setRequestGap(0);
+    }
     if (options.press) {
       // a command that looked something up first asks in its deferred reply
       const asked = run.calls.find(([kind, result]) => ['reply', 'edit'].includes(kind) && result?.components?.length)?.[1];
