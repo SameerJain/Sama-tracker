@@ -1,0 +1,112 @@
+[
+  {
+    "id": 966085,
+    "name": "Melee Amateur Bracket",
+    "slug": "tournament/quit-your-friendlies-5-buffalo-smash-fgc-regional/event/melee-amateur-bracket",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  {
+    "id": 926099,
+    "name": "Melee Doubles(8/19)",
+    "slug": "tournament/quit-your-friendlies-5-buffalo-smash-fgc-regional/event/melee-doubles-8-19",
+    "numEntrants": 12,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  {
+    "id": 926098,
+    "name": "Ult Doubles(8/19)",
+    "slug": "tournament/quit-your-friendlies-5-buffalo-smash-fgc-regional/event/ult-doubles-8-19",
+    "numEntrants": 17,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 918573,
+    "name": "Ultimate Singles (8/19)",
+    "slug": "tournament/quit-your-friendlies-5-buffalo-smash-fgc-regional/event/ultimate-singles-8-19",
+    "numEntrants": 90,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 918574,
+    "name": "Melee Singles (8/19)",
+    "slug": "tournament/quit-your-friendlies-5-buffalo-smash-fgc-regional/event/melee-singles-8-19",
+    "numEntrants": 35,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  {
+    "id": 918576,
+    "name": "Rivals of Aether Singles (8/19)",
+    "slug": "tournament/quit-your-friendlies-5-buffalo-smash-fgc-regional/event/rivals-of-aether-singles-8-19",
+    "numEntrants": 5,
+    "videogame": {
+      "id": 24,
+      "displayName": "Rivals of Aether"
+    }
+  },
+  {
+    "id": 966084,
+    "name": "Ultimate Amateur Bracket",
+    "slug": "tournament/quit-your-friendlies-5-buffalo-smash-fgc-regional/event/ultimate-amateur-bracket",
+    "numEntrants": 13,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 918581,
+    "name": "KOF XV (8/20)",
+    "slug": "tournament/quit-your-friendlies-5-buffalo-smash-fgc-regional/event/kof-xv-8-20",
+    "numEntrants": 7,
+    "videogame": {
+      "id": 36963,
+      "displayName": "The King of Fighters XV"
+    }
+  },
+  {
+    "id": 918575,
+    "name": "Street Fighter 6 (8/20)",
+    "slug": "tournament/quit-your-friendlies-5-buffalo-smash-fgc-regional/event/street-fighter-6-8-20",
+    "numEntrants": 67,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  },
+  {
+    "id": 918577,
+    "name": "Tekken 7 (8/20)",
+    "slug": "tournament/quit-your-friendlies-5-buffalo-smash-fgc-regional/event/tekken-7-8-20",
+    "numEntrants": 34,
+    "videogame": {
+      "id": 17,
+      "displayName": "TEKKEN 7"
+    }
+  },
+  {
+    "id": 918579,
+    "name": "Guilty Gear: Strive (8/20)",
+    "slug": "tournament/quit-your-friendlies-5-buffalo-smash-fgc-regional/event/guilty-gear-strive-8-20",
+    "numEntrants": 28,
+    "videogame": {
+      "id": 33945,
+      "displayName": "Guilty Gear: Strive"
+    }
+  }
+]

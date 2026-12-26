@@ -1,0 +1,1426 @@
+{
+  "tournament": {
+    "id": 553601,
+    "name": "Quit Your Friendlies 5: Buffalo Smash & FGC Regional",
+    "slug": "tournament/quit-your-friendlies-5-buffalo-smash-fgc-regional",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "359 Ganson St, Buffalo, NY 14203, USA",
+    "numAttendees": 217,
+    "startAt": 1692453600,
+    "endAt": 1692586800,
+    "isOnline": false,
+    "lat": 42.869909,
+    "lng": -78.872102,
+    "owner": {
+      "id": 103566
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 926098,
+    "name": "Ult Doubles(8/19)",
+    "slug": "tournament/quit-your-friendlies-5-buffalo-smash-fgc-regional/event/ult-doubles-8-19",
+    "numEntrants": 17,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Clibs / PikaPika!",
+      "players": [
+        {
+          "id": 21279,
+          "tag": "PikaPika!",
+          "slug": "user/069e636b"
+        },
+        {
+          "id": 1055253,
+          "tag": "Clibs",
+          "slug": "user/10e4bb31"
+        }
+      ]
+    },
+    {
+      "name": "Twisted Ego / ZG",
+      "players": [
+        {
+          "id": 67578,
+          "tag": "twisted",
+          "slug": "user/c8b1cf00"
+        },
+        {
+          "id": 358345,
+          "tag": "ZG",
+          "slug": "user/15ab4bbf"
+        }
+      ]
+    },
+    {
+      "name": "iModerz / Amaryllis",
+      "players": [
+        {
+          "id": 172486,
+          "tag": "iModerz",
+          "slug": "user/70cef5eb"
+        },
+        {
+          "id": 261992,
+          "tag": "Amaryllis",
+          "slug": "user/910621d4"
+        }
+      ]
+    },
+    {
+      "name": "SassyFlygon / Kenneth",
+      "players": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon",
+          "slug": "user/50cc0b3b"
+        },
+        {
+          "id": 2867178,
+          "tag": "Bing Bong",
+          "slug": "user/a2c86f04"
+        }
+      ]
+    },
+    {
+      "name": "SWISH / DKbill",
+      "players": [
+        {
+          "id": 20728,
+          "tag": "Grandmaster Bill",
+          "slug": "user/b487d175"
+        },
+        {
+          "id": 148134,
+          "tag": "SWISH",
+          "slug": "user/b325655c"
+        }
+      ]
+    },
+    {
+      "name": "JoStorr / TanTaco",
+      "players": [
+        {
+          "id": 7044,
+          "tag": "TanTaco",
+          "slug": "user/592871a1"
+        },
+        {
+          "id": 379505,
+          "tag": "JoStorr",
+          "slug": "user/325b99ac"
+        }
+      ]
+    },
+    {
+      "name": "winters / Final",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "Pirate token",
+          "slug": "user/7564dbcc"
+        },
+        {
+          "id": 2373699,
+          "tag": "Final",
+          "slug": "user/72d6bf00"
+        }
+      ]
+    },
+    {
+      "name": "Yann / BOG",
+      "players": [
+        {
+          "id": 29280,
+          "tag": "BOG",
+          "slug": "user/87ba1d75"
+        },
+        {
+          "id": 230152,
+          "tag": "Yann",
+          "slug": "user/ab7db7b8"
+        }
+      ]
+    },
+    {
+      "name": "Tone / Szadubi",
+      "players": [
+        {
+          "id": 1285997,
+          "tag": "Tone",
+          "slug": "user/4f0fe1f4"
+        },
+        {
+          "id": 3233312,
+          "tag": "Szadubiii",
+          "slug": "user/4f5ee124"
+        }
+      ]
+    },
+    {
+      "name": "THE HEAD RIPPEROFFER / prashantinator",
+      "players": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER",
+          "slug": "user/034f0f69"
+        },
+        {
+          "id": 1689702,
+          "tag": "prashantinator",
+          "slug": "user/fd12fa2a"
+        }
+      ]
+    },
+    {
+      "name": "Aureo / Virgo",
+      "players": [
+        {
+          "id": 1714813,
+          "tag": "Aureo",
+          "slug": "user/089dee86"
+        },
+        {
+          "id": 2324329,
+          "tag": "Virgo",
+          "slug": "user/a2837709"
+        }
+      ]
+    },
+    {
+      "name": "Joesooriginal / Tribal chief",
+      "players": [
+        {
+          "id": 3557443,
+          "tag": "Tribal chief",
+          "slug": "user/dbdb12dd"
+        },
+        {
+          "id": 3557504,
+          "tag": "Joesooriginal29",
+          "slug": "user/53d1b89f"
+        }
+      ]
+    },
+    {
+      "name": "shleffles / mattress",
+      "players": [
+        {
+          "id": 3570815,
+          "tag": "shleffles",
+          "slug": "user/b11d1d29"
+        },
+        {
+          "id": 3570821,
+          "tag": "mattress",
+          "slug": "user/2e286def"
+        }
+      ]
+    },
+    {
+      "name": "Crisis / boshikoopa",
+      "players": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87",
+          "slug": "user/f51ce922"
+        },
+        {
+          "id": 3277080,
+          "tag": "boshikoopa",
+          "slug": "user/7f5f04f8"
+        }
+      ]
+    },
+    {
+      "name": "DG / CSS",
+      "players": [
+        {
+          "id": 2450682,
+          "tag": "DG",
+          "slug": "user/8f20fe51"
+        },
+        {
+          "id": 2874224,
+          "tag": "CSS",
+          "slug": "user/aedeff24"
+        }
+      ]
+    },
+    {
+      "name": "Interstellar / MRW",
+      "players": [
+        {
+          "id": 297614,
+          "tag": "MRW",
+          "slug": "user/81aaff42"
+        },
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW",
+          "slug": "user/4c99d3df"
+        }
+      ]
+    },
+    {
+      "name": "J64 / Donny!",
+      "players": [
+        {
+          "id": 130693,
+          "tag": "J64",
+          "slug": "user/68540870"
+        },
+        {
+          "id": 949547,
+          "tag": "Donny!",
+          "slug": "user/1dde641b"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "JoStorr / TanTaco",
+      "players": [
+        {
+          "id": 7044,
+          "tag": "TanTaco",
+          "slug": "user/592871a1"
+        },
+        {
+          "id": 379505,
+          "tag": "JoStorr",
+          "slug": "user/325b99ac"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Interstellar / MRW",
+      "players": [
+        {
+          "id": 297614,
+          "tag": "MRW",
+          "slug": "user/81aaff42"
+        },
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW",
+          "slug": "user/4c99d3df"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "SassyFlygon / Kenneth",
+      "players": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon",
+          "slug": "user/50cc0b3b"
+        },
+        {
+          "id": 2867178,
+          "tag": "Bing Bong",
+          "slug": "user/a2c86f04"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "SWISH / DKbill",
+      "players": [
+        {
+          "id": 20728,
+          "tag": "Grandmaster Bill",
+          "slug": "user/b487d175"
+        },
+        {
+          "id": 148134,
+          "tag": "SWISH",
+          "slug": "user/b325655c"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "iModerz / Amaryllis",
+      "players": [
+        {
+          "id": 172486,
+          "tag": "iModerz",
+          "slug": "user/70cef5eb"
+        },
+        {
+          "id": 261992,
+          "tag": "Amaryllis",
+          "slug": "user/910621d4"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Clibs / PikaPika!",
+      "players": [
+        {
+          "id": 21279,
+          "tag": "PikaPika!",
+          "slug": "user/069e636b"
+        },
+        {
+          "id": 1055253,
+          "tag": "Clibs",
+          "slug": "user/10e4bb31"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "THE HEAD RIPPEROFFER / prashantinator",
+      "players": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER",
+          "slug": "user/034f0f69"
+        },
+        {
+          "id": 1689702,
+          "tag": "prashantinator",
+          "slug": "user/fd12fa2a"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Aureo / Virgo",
+      "players": [
+        {
+          "id": 1714813,
+          "tag": "Aureo",
+          "slug": "user/089dee86"
+        },
+        {
+          "id": 2324329,
+          "tag": "Virgo",
+          "slug": "user/a2837709"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "winters / Final",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "Pirate token",
+          "slug": "user/7564dbcc"
+        },
+        {
+          "id": 2373699,
+          "tag": "Final",
+          "slug": "user/72d6bf00"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "DG / CSS",
+      "players": [
+        {
+          "id": 2450682,
+          "tag": "DG",
+          "slug": "user/8f20fe51"
+        },
+        {
+          "id": 2874224,
+          "tag": "CSS",
+          "slug": "user/aedeff24"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Twisted Ego / ZG",
+      "players": [
+        {
+          "id": 67578,
+          "tag": "twisted",
+          "slug": "user/c8b1cf00"
+        },
+        {
+          "id": 358345,
+          "tag": "ZG",
+          "slug": "user/15ab4bbf"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Tone / Szadubi",
+      "players": [
+        {
+          "id": 1285997,
+          "tag": "Tone",
+          "slug": "user/4f0fe1f4"
+        },
+        {
+          "id": 3233312,
+          "tag": "Szadubiii",
+          "slug": "user/4f5ee124"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "J64 / Donny!",
+      "players": [
+        {
+          "id": 130693,
+          "tag": "J64",
+          "slug": "user/68540870"
+        },
+        {
+          "id": 949547,
+          "tag": "Donny!",
+          "slug": "user/1dde641b"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "shleffles / mattress",
+      "players": [
+        {
+          "id": 3570815,
+          "tag": "shleffles",
+          "slug": "user/b11d1d29"
+        },
+        {
+          "id": 3570821,
+          "tag": "mattress",
+          "slug": "user/2e286def"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Joesooriginal / Tribal chief",
+      "players": [
+        {
+          "id": 3557443,
+          "tag": "Tribal chief",
+          "slug": "user/dbdb12dd"
+        },
+        {
+          "id": 3557504,
+          "tag": "Joesooriginal29",
+          "slug": "user/53d1b89f"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Yann / BOG",
+      "players": [
+        {
+          "id": 29280,
+          "tag": "BOG",
+          "slug": "user/87ba1d75"
+        },
+        {
+          "id": 230152,
+          "tag": "Yann",
+          "slug": "user/ab7db7b8"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Crisis / boshikoopa",
+      "players": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87",
+          "slug": "user/f51ce922"
+        },
+        {
+          "id": 3277080,
+          "tag": "boshikoopa",
+          "slug": "user/7f5f04f8"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "64064606",
+      "wPlayers": [
+        {
+          "id": 7044,
+          "tag": "TanTaco"
+        },
+        {
+          "id": 379505,
+          "tag": "JoStorr"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        },
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64064605",
+      "wPlayers": [
+        {
+          "id": 7044,
+          "tag": "TanTaco"
+        },
+        {
+          "id": 379505,
+          "tag": "JoStorr"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        },
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64064668",
+      "wPlayers": [
+        {
+          "id": 7044,
+          "tag": "TanTaco"
+        },
+        {
+          "id": 379505,
+          "tag": "JoStorr"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        },
+        {
+          "id": 2867178,
+          "tag": "Bing Bong"
+        }
+      ],
+      "wScore": null,
+      "lScore": null,
+      "dq": false
+    },
+    {
+      "id": "64064667",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        },
+        {
+          "id": 2867178,
+          "tag": "Bing Bong"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 20728,
+          "tag": "Grandmaster Bill"
+        },
+        {
+          "id": 148134,
+          "tag": "SWISH"
+        }
+      ],
+      "wScore": null,
+      "lScore": null,
+      "dq": false
+    },
+    {
+      "id": "64064666",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        },
+        {
+          "id": 2867178,
+          "tag": "Bing Bong"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 172486,
+          "tag": "iModerz"
+        },
+        {
+          "id": 261992,
+          "tag": "Amaryllis"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64064664",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        },
+        {
+          "id": 2867178,
+          "tag": "Bing Bong"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1714813,
+          "tag": "Aureo"
+        },
+        {
+          "id": 2324329,
+          "tag": "Virgo"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64064665",
+      "wPlayers": [
+        {
+          "id": 20728,
+          "tag": "Grandmaster Bill"
+        },
+        {
+          "id": 148134,
+          "tag": "SWISH"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 21279,
+          "tag": "PikaPika!"
+        },
+        {
+          "id": 1055253,
+          "tag": "Clibs"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64064663",
+      "wPlayers": [
+        {
+          "id": 21279,
+          "tag": "PikaPika!"
+        },
+        {
+          "id": 1055253,
+          "tag": "Clibs"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        },
+        {
+          "id": 1689702,
+          "tag": "prashantinator"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64064662",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        },
+        {
+          "id": 2867178,
+          "tag": "Bing Bong"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 67578,
+          "tag": "twisted"
+        },
+        {
+          "id": 358345,
+          "tag": "ZG"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64064604",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        },
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 7044,
+          "tag": "TanTaco"
+        },
+        {
+          "id": 379505,
+          "tag": "JoStorr"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64064660",
+      "wPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        },
+        {
+          "id": 1689702,
+          "tag": "prashantinator"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2450682,
+          "tag": "DG"
+        },
+        {
+          "id": 2874224,
+          "tag": "CSS"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64064659",
+      "wPlayers": [
+        {
+          "id": 21279,
+          "tag": "PikaPika!"
+        },
+        {
+          "id": 1055253,
+          "tag": "Clibs"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1285997,
+          "tag": "Tone"
+        },
+        {
+          "id": 3233312,
+          "tag": "Szadubiii"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64064603",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        },
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 20728,
+          "tag": "Grandmaster Bill"
+        },
+        {
+          "id": 148134,
+          "tag": "SWISH"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64064602",
+      "wPlayers": [
+        {
+          "id": 7044,
+          "tag": "TanTaco"
+        },
+        {
+          "id": 379505,
+          "tag": "JoStorr"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 172486,
+          "tag": "iModerz"
+        },
+        {
+          "id": 261992,
+          "tag": "Amaryllis"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64064658",
+      "wPlayers": [
+        {
+          "id": 67578,
+          "tag": "twisted"
+        },
+        {
+          "id": 358345,
+          "tag": "ZG"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 130693,
+          "tag": "J64"
+        },
+        {
+          "id": 949547,
+          "tag": "Donny!"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64064655",
+      "wPlayers": [
+        {
+          "id": 1285997,
+          "tag": "Tone"
+        },
+        {
+          "id": 3233312,
+          "tag": "Szadubiii"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 29280,
+          "tag": "BOG"
+        },
+        {
+          "id": 230152,
+          "tag": "Yann"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64064598",
+      "wPlayers": [
+        {
+          "id": 172486,
+          "tag": "iModerz"
+        },
+        {
+          "id": 261992,
+          "tag": "Amaryllis"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        },
+        {
+          "id": 1689702,
+          "tag": "prashantinator"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64064661",
+      "wPlayers": [
+        {
+          "id": 1714813,
+          "tag": "Aureo"
+        },
+        {
+          "id": 2324329,
+          "tag": "Virgo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 997342,
+          "tag": "Pirate token"
+        },
+        {
+          "id": 2373699,
+          "tag": "Final"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64064600",
+      "wPlayers": [
+        {
+          "id": 20728,
+          "tag": "Grandmaster Bill"
+        },
+        {
+          "id": 148134,
+          "tag": "SWISH"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        },
+        {
+          "id": 2867178,
+          "tag": "Bing Bong"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64064656",
+      "wPlayers": [
+        {
+          "id": 2450682,
+          "tag": "DG"
+        },
+        {
+          "id": 2874224,
+          "tag": "CSS"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3557443,
+          "tag": "Tribal chief"
+        },
+        {
+          "id": 3557504,
+          "tag": "Joesooriginal29"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64064590",
+      "wPlayers": [
+        {
+          "id": 172486,
+          "tag": "iModerz"
+        },
+        {
+          "id": 261992,
+          "tag": "Amaryllis"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 67578,
+          "tag": "twisted"
+        },
+        {
+          "id": 358345,
+          "tag": "ZG"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64064647",
+      "wPlayers": [
+        {
+          "id": 1285997,
+          "tag": "Tone"
+        },
+        {
+          "id": 3233312,
+          "tag": "Szadubiii"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87"
+        },
+        {
+          "id": 3277080,
+          "tag": "boshikoopa"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64064591",
+      "wPlayers": [
+        {
+          "id": 496484,
+          "tag": "THE HEAD RIPPEROFFER"
+        },
+        {
+          "id": 1689702,
+          "tag": "prashantinator"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 130693,
+          "tag": "J64"
+        },
+        {
+          "id": 949547,
+          "tag": "Donny!"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64064657",
+      "wPlayers": [
+        {
+          "id": 997342,
+          "tag": "Pirate token"
+        },
+        {
+          "id": 2373699,
+          "tag": "Final"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3570815,
+          "tag": "shleffles"
+        },
+        {
+          "id": 3570821,
+          "tag": "mattress"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64064601",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        },
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1714813,
+          "tag": "Aureo"
+        },
+        {
+          "id": 2324329,
+          "tag": "Virgo"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64064599",
+      "wPlayers": [
+        {
+          "id": 7044,
+          "tag": "TanTaco"
+        },
+        {
+          "id": 379505,
+          "tag": "JoStorr"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 21279,
+          "tag": "PikaPika!"
+        },
+        {
+          "id": 1055253,
+          "tag": "Clibs"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64064594",
+      "wPlayers": [
+        {
+          "id": 171589,
+          "tag": "MissyMygon"
+        },
+        {
+          "id": 2867178,
+          "tag": "Bing Bong"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3557443,
+          "tag": "Tribal chief"
+        },
+        {
+          "id": 3557504,
+          "tag": "Joesooriginal29"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64064575",
+      "wPlayers": [
+        {
+          "id": 67578,
+          "tag": "twisted"
+        },
+        {
+          "id": 358345,
+          "tag": "ZG"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87"
+        },
+        {
+          "id": 3277080,
+          "tag": "boshikoopa"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64064597",
+      "wPlayers": [
+        {
+          "id": 1714813,
+          "tag": "Aureo"
+        },
+        {
+          "id": 2324329,
+          "tag": "Virgo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1285997,
+          "tag": "Tone"
+        },
+        {
+          "id": 3233312,
+          "tag": "Szadubiii"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64064595",
+      "wPlayers": [
+        {
+          "id": 20728,
+          "tag": "Grandmaster Bill"
+        },
+        {
+          "id": 148134,
+          "tag": "SWISH"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2450682,
+          "tag": "DG"
+        },
+        {
+          "id": 2874224,
+          "tag": "CSS"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64064593",
+      "wPlayers": [
+        {
+          "id": 7044,
+          "tag": "TanTaco"
+        },
+        {
+          "id": 379505,
+          "tag": "JoStorr"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 997342,
+          "tag": "Pirate token"
+        },
+        {
+          "id": 2373699,
+          "tag": "Final"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64064596",
+      "wPlayers": [
+        {
+          "id": 297614,
+          "tag": "MRW"
+        },
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 29280,
+          "tag": "BOG"
+        },
+        {
+          "id": 230152,
+          "tag": "Yann"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64064592",
+      "wPlayers": [
+        {
+          "id": 21279,
+          "tag": "PikaPika!"
+        },
+        {
+          "id": 1055253,
+          "tag": "Clibs"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3570815,
+          "tag": "shleffles"
+        },
+        {
+          "id": 3570821,
+          "tag": "mattress"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1798299967541,
+  "source": "start.gg"
+}

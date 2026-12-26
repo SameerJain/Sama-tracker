@@ -1,0 +1,22 @@
+[
+  {
+    "id": 986399,
+    "name": "Redemption Bracket",
+    "slug": "tournament/ub-smash-club-off-week-1-fall-2023/event/redemption-bracket",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 986398,
+    "name": "Ultimate Singles",
+    "slug": "tournament/ub-smash-club-off-week-1-fall-2023/event/ultimate-singles",
+    "numEntrants": 32,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

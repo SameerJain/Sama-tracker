@@ -1,0 +1,575 @@
+{
+  "tournament": {
+    "id": 553601,
+    "name": "Quit Your Friendlies 5: Buffalo Smash & FGC Regional",
+    "slug": "tournament/quit-your-friendlies-5-buffalo-smash-fgc-regional",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "359 Ganson St, Buffalo, NY 14203, USA",
+    "numAttendees": 217,
+    "startAt": 1692453600,
+    "endAt": 1692586800,
+    "isOnline": false,
+    "lat": 42.869909,
+    "lng": -78.872102,
+    "owner": {
+      "id": 103566
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 966085,
+    "name": "Melee Amateur Bracket",
+    "slug": "tournament/quit-your-friendlies-5-buffalo-smash-fgc-regional/event/melee-amateur-bracket",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Buffalo Soldier",
+      "players": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS",
+          "slug": "user/99fd1616"
+        }
+      ]
+    },
+    {
+      "name": "Blooky",
+      "players": [
+        {
+          "id": 936252,
+          "tag": "Blooky",
+          "slug": "user/cc325bca"
+        }
+      ]
+    },
+    {
+      "name": "HitchHikr",
+      "players": [
+        {
+          "id": 64672,
+          "tag": "Birdie",
+          "slug": "user/3bed08d8"
+        }
+      ]
+    },
+    {
+      "name": "Skitter",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    },
+    {
+      "name": "Logarithm",
+      "players": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm",
+          "slug": "user/ce80402a"
+        }
+      ]
+    },
+    {
+      "name": "firestarW",
+      "players": [
+        {
+          "id": 2357405,
+          "tag": "firestarW",
+          "slug": "user/572924a1"
+        }
+      ]
+    },
+    {
+      "name": "Tsunami",
+      "players": [
+        {
+          "id": 66963,
+          "tag": "Tsunami",
+          "slug": "user/dd92b099"
+        }
+      ]
+    },
+    {
+      "name": "Swoggles",
+      "players": [
+        {
+          "id": 704402,
+          "tag": "Swoggles",
+          "slug": "user/22590b9b"
+        }
+      ]
+    },
+    {
+      "name": "BigRigBlues",
+      "players": [
+        {
+          "id": 2161187,
+          "tag": "BigRigBlues",
+          "slug": "user/bb8abd8b"
+        }
+      ]
+    },
+    {
+      "name": "OCULUS",
+      "players": [
+        {
+          "id": 1513381,
+          "tag": "OCULUS",
+          "slug": "user/1a616593"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "HitchHikr",
+      "players": [
+        {
+          "id": 64672,
+          "tag": "Birdie",
+          "slug": "user/3bed08d8"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Skitter",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Logarithm",
+      "players": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm",
+          "slug": "user/ce80402a"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Swoggles",
+      "players": [
+        {
+          "id": 704402,
+          "tag": "Swoggles",
+          "slug": "user/22590b9b"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Blooky",
+      "players": [
+        {
+          "id": 936252,
+          "tag": "Blooky",
+          "slug": "user/cc325bca"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Tsunami",
+      "players": [
+        {
+          "id": 66963,
+          "tag": "Tsunami",
+          "slug": "user/dd92b099"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "firestarW",
+      "players": [
+        {
+          "id": 2357405,
+          "tag": "firestarW",
+          "slug": "user/572924a1"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Buffalo Soldier",
+      "players": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS",
+          "slug": "user/99fd1616"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BigRigBlues",
+      "players": [
+        {
+          "id": 2161187,
+          "tag": "BigRigBlues",
+          "slug": "user/bb8abd8b"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "OCULUS",
+      "players": [
+        {
+          "id": 1513381,
+          "tag": "OCULUS",
+          "slug": "user/1a616593"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "64098070",
+      "wPlayers": [
+        {
+          "id": 64672,
+          "tag": "Birdie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64098101",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64098100",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 704402,
+          "tag": "Swoggles"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64098098",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 936252,
+          "tag": "Blooky"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64098096",
+      "wPlayers": [
+        {
+          "id": 936252,
+          "tag": "Blooky"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64098099",
+      "wPlayers": [
+        {
+          "id": 704402,
+          "tag": "Swoggles"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 66963,
+          "tag": "Tsunami"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64098069",
+      "wPlayers": [
+        {
+          "id": 64672,
+          "tag": "Birdie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64098097",
+      "wPlayers": [
+        {
+          "id": 704402,
+          "tag": "Swoggles"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2357405,
+          "tag": "firestarW"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64098092",
+      "wPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2161187,
+          "tag": "BigRigBlues"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64098067",
+      "wPlayers": [
+        {
+          "id": 64672,
+          "tag": "Birdie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64098094",
+      "wPlayers": [
+        {
+          "id": 2357405,
+          "tag": "firestarW"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1513381,
+          "tag": "OCULUS"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64098063",
+      "wPlayers": [
+        {
+          "id": 64672,
+          "tag": "Birdie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 704402,
+          "tag": "Swoggles"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64098056",
+      "wPlayers": [
+        {
+          "id": 704402,
+          "tag": "Swoggles"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2161187,
+          "tag": "BigRigBlues"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64098068",
+      "wPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 66963,
+          "tag": "Tsunami"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64098065",
+      "wPlayers": [
+        {
+          "id": 66963,
+          "tag": "Tsunami"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 936252,
+          "tag": "Blooky"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64098066",
+      "wPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64098060",
+      "wPlayers": [
+        {
+          "id": 66963,
+          "tag": "Tsunami"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1513381,
+          "tag": "OCULUS"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64098064",
+      "wPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2357405,
+          "tag": "firestarW"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1798299967541,
+  "source": "start.gg"
+}

@@ -3,8 +3,20 @@
     "id": 591606,
     "name": "UB Playing Melee #6",
     "slug": "tournament/ub-playing-melee-6",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Mary Talbert Way #150, Buffalo, NY 14228, USA",
+    "numAttendees": 10,
     "startAt": 1695252600,
-    "isOnline": false
+    "endAt": 1695265200,
+    "isOnline": false,
+    "lat": 43.0011595,
+    "lng": -78.7861882,
+    "owner": {
+      "id": 171588
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 987597,
@@ -204,6 +216,28 @@
           "id": 1278911,
           "tag": "bufu",
           "slug": "user/c5eb14bf"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "IBMA | ayeMerks",
+      "players": [
+        {
+          "id": 1536812,
+          "tag": "ayeMerks",
+          "slug": "user/8d6a2ea4"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Smelvin",
+      "players": [
+        {
+          "id": 2994432,
+          "tag": "Smelvin",
+          "slug": "user/808d0794"
         }
       ]
     }
@@ -897,6 +931,7 @@
       "setId": "65360086"
     }
   ],
-  "complete": false,
-  "source": "research_notes/ub-smash-royale"
+  "complete": true,
+  "fetchedAt": 1798299967541,
+  "source": "start.gg"
 }

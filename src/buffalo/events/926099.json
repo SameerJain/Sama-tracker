@@ -1,0 +1,985 @@
+{
+  "tournament": {
+    "id": 553601,
+    "name": "Quit Your Friendlies 5: Buffalo Smash & FGC Regional",
+    "slug": "tournament/quit-your-friendlies-5-buffalo-smash-fgc-regional",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "359 Ganson St, Buffalo, NY 14203, USA",
+    "numAttendees": 217,
+    "startAt": 1692453600,
+    "endAt": 1692586800,
+    "isOnline": false,
+    "lat": 42.869909,
+    "lng": -78.872102,
+    "owner": {
+      "id": 103566
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 926099,
+    "name": "Melee Doubles(8/19)",
+    "slug": "tournament/quit-your-friendlies-5-buffalo-smash-fgc-regional/event/melee-doubles-8-19",
+    "numEntrants": 12,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Skitter / HotSauce",
+      "players": [
+        {
+          "id": 11847,
+          "tag": "HotSauce",
+          "slug": "user/0c3dcb0f"
+        },
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    },
+    {
+      "name": "Question / magnumgunn3r",
+      "players": [
+        {
+          "id": 54390,
+          "tag": "Question",
+          "slug": "user/076cb880"
+        },
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r",
+          "slug": "user/09da061a"
+        }
+      ]
+    },
+    {
+      "name": "Jank / Asylum",
+      "players": [
+        {
+          "id": 14579,
+          "tag": "Jank",
+          "slug": "user/85f4b8dd"
+        },
+        {
+          "id": 297788,
+          "tag": "Asylum",
+          "slug": "user/737ddaf0"
+        }
+      ]
+    },
+    {
+      "name": "Poseidon / Deleted user",
+      "players": [
+        {
+          "id": 158055,
+          "tag": "Poseidon",
+          "slug": "user/32aace73"
+        },
+        {
+          "id": 15809,
+          "tag": "Deleted user",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "MOOSE / LordTet",
+      "players": [
+        {
+          "id": 23728,
+          "tag": "LordTet",
+          "slug": "user/7c33f341"
+        },
+        {
+          "id": 63992,
+          "tag": "MOOSE",
+          "slug": "user/fda325a3"
+        }
+      ]
+    },
+    {
+      "name": "firestarW / PRIONBOIL",
+      "players": [
+        {
+          "id": 2357405,
+          "tag": "firestarW",
+          "slug": "user/572924a1"
+        },
+        {
+          "id": 2929029,
+          "tag": "PRIONBOIL",
+          "slug": "user/a6e51cec"
+        }
+      ]
+    },
+    {
+      "name": "Pig / Agent",
+      "players": [
+        {
+          "id": 4557,
+          "tag": "Pig",
+          "slug": "user/cedf5ccd"
+        },
+        {
+          "id": 25950,
+          "tag": "Agent",
+          "slug": "user/a709f899"
+        }
+      ]
+    },
+    {
+      "name": "Logarithm / BigRigBlues",
+      "players": [
+        {
+          "id": 2161187,
+          "tag": "BigRigBlues",
+          "slug": "user/bb8abd8b"
+        },
+        {
+          "id": 3208968,
+          "tag": "Logarithm",
+          "slug": "user/ce80402a"
+        }
+      ]
+    },
+    {
+      "name": "Swoggles / boon",
+      "players": [
+        {
+          "id": 704402,
+          "tag": "Swoggles",
+          "slug": "user/22590b9b"
+        },
+        {
+          "id": 1910402,
+          "tag": "boon",
+          "slug": "user/a3668e9a"
+        }
+      ]
+    },
+    {
+      "name": "Joesooriginal / Tribal chief",
+      "players": [
+        {
+          "id": 3557443,
+          "tag": "Tribal chief",
+          "slug": "user/dbdb12dd"
+        },
+        {
+          "id": 3557504,
+          "tag": "Joesooriginal29",
+          "slug": "user/53d1b89f"
+        }
+      ]
+    },
+    {
+      "name": "AyeVee / Legion",
+      "players": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie",
+          "slug": "user/e3e3095f"
+        },
+        {
+          "id": 180890,
+          "tag": "Legion",
+          "slug": "user/c31f47c4"
+        }
+      ]
+    },
+    {
+      "name": "HitchHikr / Blooky",
+      "players": [
+        {
+          "id": 64672,
+          "tag": "Birdie",
+          "slug": "user/3bed08d8"
+        },
+        {
+          "id": 936252,
+          "tag": "Blooky",
+          "slug": "user/cc325bca"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Pig / Agent",
+      "players": [
+        {
+          "id": 4557,
+          "tag": "Pig",
+          "slug": "user/cedf5ccd"
+        },
+        {
+          "id": 25950,
+          "tag": "Agent",
+          "slug": "user/a709f899"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "AyeVee / Legion",
+      "players": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie",
+          "slug": "user/e3e3095f"
+        },
+        {
+          "id": 180890,
+          "tag": "Legion",
+          "slug": "user/c31f47c4"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "MOOSE / LordTet",
+      "players": [
+        {
+          "id": 23728,
+          "tag": "LordTet",
+          "slug": "user/7c33f341"
+        },
+        {
+          "id": 63992,
+          "tag": "MOOSE",
+          "slug": "user/fda325a3"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Jank / Asylum",
+      "players": [
+        {
+          "id": 14579,
+          "tag": "Jank",
+          "slug": "user/85f4b8dd"
+        },
+        {
+          "id": 297788,
+          "tag": "Asylum",
+          "slug": "user/737ddaf0"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Question / magnumgunn3r",
+      "players": [
+        {
+          "id": 54390,
+          "tag": "Question",
+          "slug": "user/076cb880"
+        },
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r",
+          "slug": "user/09da061a"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Poseidon / Deleted user",
+      "players": [
+        {
+          "id": 158055,
+          "tag": "Poseidon",
+          "slug": "user/32aace73"
+        },
+        {
+          "id": 15809,
+          "tag": "Deleted user",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "HitchHikr / Blooky",
+      "players": [
+        {
+          "id": 64672,
+          "tag": "Birdie",
+          "slug": "user/3bed08d8"
+        },
+        {
+          "id": 936252,
+          "tag": "Blooky",
+          "slug": "user/cc325bca"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Skitter / HotSauce",
+      "players": [
+        {
+          "id": 11847,
+          "tag": "HotSauce",
+          "slug": "user/0c3dcb0f"
+        },
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Swoggles / boon",
+      "players": [
+        {
+          "id": 704402,
+          "tag": "Swoggles",
+          "slug": "user/22590b9b"
+        },
+        {
+          "id": 1910402,
+          "tag": "boon",
+          "slug": "user/a3668e9a"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Joesooriginal / Tribal chief",
+      "players": [
+        {
+          "id": 3557443,
+          "tag": "Tribal chief",
+          "slug": "user/dbdb12dd"
+        },
+        {
+          "id": 3557504,
+          "tag": "Joesooriginal29",
+          "slug": "user/53d1b89f"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "firestarW / PRIONBOIL",
+      "players": [
+        {
+          "id": 2357405,
+          "tag": "firestarW",
+          "slug": "user/572924a1"
+        },
+        {
+          "id": 2929029,
+          "tag": "PRIONBOIL",
+          "slug": "user/a6e51cec"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Logarithm / BigRigBlues",
+      "players": [
+        {
+          "id": 2161187,
+          "tag": "BigRigBlues",
+          "slug": "user/bb8abd8b"
+        },
+        {
+          "id": 3208968,
+          "tag": "Logarithm",
+          "slug": "user/ce80402a"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "64069872",
+      "wPlayers": [
+        {
+          "id": 4557,
+          "tag": "Pig"
+        },
+        {
+          "id": 25950,
+          "tag": "Agent"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        },
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "64069903",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        },
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 23728,
+          "tag": "LordTet"
+        },
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "64069871",
+      "wPlayers": [
+        {
+          "id": 4557,
+          "tag": "Pig"
+        },
+        {
+          "id": 25950,
+          "tag": "Agent"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 23728,
+          "tag": "LordTet"
+        },
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "64069902",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        },
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        },
+        {
+          "id": 297788,
+          "tag": "Asylum"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64069900",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        },
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 158055,
+          "tag": "Poseidon"
+        },
+        {
+          "id": 15809,
+          "tag": "Deleted user"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64069898",
+      "wPlayers": [
+        {
+          "id": 158055,
+          "tag": "Poseidon"
+        },
+        {
+          "id": 15809,
+          "tag": "Deleted user"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        },
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64069901",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        },
+        {
+          "id": 297788,
+          "tag": "Asylum"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 54390,
+          "tag": "Question"
+        },
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64069899",
+      "wPlayers": [
+        {
+          "id": 54390,
+          "tag": "Question"
+        },
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 64672,
+          "tag": "Birdie"
+        },
+        {
+          "id": 936252,
+          "tag": "Blooky"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64069897",
+      "wPlayers": [
+        {
+          "id": 64672,
+          "tag": "Birdie"
+        },
+        {
+          "id": 936252,
+          "tag": "Blooky"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2161187,
+          "tag": "BigRigBlues"
+        },
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64069895",
+      "wPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        },
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3557443,
+          "tag": "Tribal chief"
+        },
+        {
+          "id": 3557504,
+          "tag": "Joesooriginal29"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64069896",
+      "wPlayers": [
+        {
+          "id": 54390,
+          "tag": "Question"
+        },
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2357405,
+          "tag": "firestarW"
+        },
+        {
+          "id": 2929029,
+          "tag": "PRIONBOIL"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64069870",
+      "wPlayers": [
+        {
+          "id": 4557,
+          "tag": "Pig"
+        },
+        {
+          "id": 25950,
+          "tag": "Agent"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        },
+        {
+          "id": 297788,
+          "tag": "Asylum"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64069894",
+      "wPlayers": [
+        {
+          "id": 158055,
+          "tag": "Poseidon"
+        },
+        {
+          "id": 15809,
+          "tag": "Deleted user"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 704402,
+          "tag": "Swoggles"
+        },
+        {
+          "id": 1910402,
+          "tag": "boon"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64069867",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        },
+        {
+          "id": 297788,
+          "tag": "Asylum"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        },
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64069869",
+      "wPlayers": [
+        {
+          "id": 23728,
+          "tag": "LordTet"
+        },
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        },
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "wScore": 1,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64069866",
+      "wPlayers": [
+        {
+          "id": 23728,
+          "tag": "LordTet"
+        },
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 54390,
+          "tag": "Question"
+        },
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64069868",
+      "wPlayers": [
+        {
+          "id": 4557,
+          "tag": "Pig"
+        },
+        {
+          "id": 25950,
+          "tag": "Agent"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 158055,
+          "tag": "Poseidon"
+        },
+        {
+          "id": 15809,
+          "tag": "Deleted user"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64069865",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        },
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 64672,
+          "tag": "Birdie"
+        },
+        {
+          "id": 936252,
+          "tag": "Blooky"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64069862",
+      "wPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        },
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2357405,
+          "tag": "firestarW"
+        },
+        {
+          "id": 2929029,
+          "tag": "PRIONBOIL"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64069858",
+      "wPlayers": [
+        {
+          "id": 64672,
+          "tag": "Birdie"
+        },
+        {
+          "id": 936252,
+          "tag": "Blooky"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 704402,
+          "tag": "Swoggles"
+        },
+        {
+          "id": 1910402,
+          "tag": "boon"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64069860",
+      "wPlayers": [
+        {
+          "id": 54390,
+          "tag": "Question"
+        },
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3557443,
+          "tag": "Tribal chief"
+        },
+        {
+          "id": 3557504,
+          "tag": "Joesooriginal29"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64069864",
+      "wPlayers": [
+        {
+          "id": 158055,
+          "tag": "Poseidon"
+        },
+        {
+          "id": 15809,
+          "tag": "Deleted user"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2161187,
+          "tag": "BigRigBlues"
+        },
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1798299967541,
+  "source": "start.gg"
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "id": 987597,
+    "name": "Melee Singles",
+    "slug": "tournament/ub-playing-melee-6/event/melee-singles",
+    "numEntrants": 10,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  }
+]

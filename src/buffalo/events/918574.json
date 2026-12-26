@@ -1,0 +1,2000 @@
+{
+  "tournament": {
+    "id": 553601,
+    "name": "Quit Your Friendlies 5: Buffalo Smash & FGC Regional",
+    "slug": "tournament/quit-your-friendlies-5-buffalo-smash-fgc-regional",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "359 Ganson St, Buffalo, NY 14203, USA",
+    "numAttendees": 217,
+    "startAt": 1692453600,
+    "endAt": 1692586800,
+    "isOnline": false,
+    "lat": 42.869909,
+    "lng": -78.872102,
+    "owner": {
+      "id": 103566
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 918574,
+    "name": "Melee Singles (8/19)",
+    "slug": "tournament/quit-your-friendlies-5-buffalo-smash-fgc-regional/event/melee-singles-8-19",
+    "numEntrants": 35,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Asylum",
+      "players": [
+        {
+          "id": 297788,
+          "tag": "Asylum",
+          "slug": "user/737ddaf0"
+        }
+      ]
+    },
+    {
+      "name": "MOOSE",
+      "players": [
+        {
+          "id": 63992,
+          "tag": "MOOSE",
+          "slug": "user/fda325a3"
+        }
+      ]
+    },
+    {
+      "name": "OCULUS",
+      "players": [
+        {
+          "id": 1513381,
+          "tag": "OCULUS",
+          "slug": "user/1a616593"
+        }
+      ]
+    },
+    {
+      "name": "NICK | PRIONBOIL",
+      "players": [
+        {
+          "id": 2929029,
+          "tag": "PRIONBOIL",
+          "slug": "user/a6e51cec"
+        }
+      ]
+    },
+    {
+      "name": "C2F | Agent",
+      "players": [
+        {
+          "id": 25950,
+          "tag": "Agent",
+          "slug": "user/a709f899"
+        }
+      ]
+    },
+    {
+      "name": "Pig",
+      "players": [
+        {
+          "id": 4557,
+          "tag": "Pig",
+          "slug": "user/cedf5ccd"
+        }
+      ]
+    },
+    {
+      "name": "ROC | killerrobo",
+      "players": [
+        {
+          "id": 1153543,
+          "tag": "killerrobo",
+          "slug": "user/b60ce482"
+        }
+      ]
+    },
+    {
+      "name": "HotSauce",
+      "players": [
+        {
+          "id": 11847,
+          "tag": "HotSauce",
+          "slug": "user/0c3dcb0f"
+        }
+      ]
+    },
+    {
+      "name": "boon",
+      "players": [
+        {
+          "id": 1910402,
+          "tag": "boon",
+          "slug": "user/a3668e9a"
+        }
+      ]
+    },
+    {
+      "name": "UMF | Patches",
+      "players": [
+        {
+          "id": 409339,
+          "tag": "Patches",
+          "slug": "user/773d423e"
+        }
+      ]
+    },
+    {
+      "name": "CR2 LG | Question",
+      "players": [
+        {
+          "id": 54390,
+          "tag": "Question",
+          "slug": "user/076cb880"
+        }
+      ]
+    },
+    {
+      "name": "Tribal chief",
+      "players": [
+        {
+          "id": 3557443,
+          "tag": "Tribal chief",
+          "slug": "user/dbdb12dd"
+        }
+      ]
+    },
+    {
+      "name": "Joesooriginal29",
+      "players": [
+        {
+          "id": 3557504,
+          "tag": "Joesooriginal29",
+          "slug": "user/53d1b89f"
+        }
+      ]
+    },
+    {
+      "name": "Swoggles",
+      "players": [
+        {
+          "id": 704402,
+          "tag": "Swoggles",
+          "slug": "user/22590b9b"
+        }
+      ]
+    },
+    {
+      "name": "BigRigBlues",
+      "players": [
+        {
+          "id": 2161187,
+          "tag": "BigRigBlues",
+          "slug": "user/bb8abd8b"
+        }
+      ]
+    },
+    {
+      "name": "Logarithm",
+      "players": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm",
+          "slug": "user/ce80402a"
+        }
+      ]
+    },
+    {
+      "name": "Ryan \"ArStar\" Allen",
+      "players": [
+        {
+          "id": 1760355,
+          "tag": "ArStar",
+          "slug": "user/a9b476c4"
+        }
+      ]
+    },
+    {
+      "name": "LordTet",
+      "players": [
+        {
+          "id": 23728,
+          "tag": "LordTet",
+          "slug": "user/7c33f341"
+        }
+      ]
+    },
+    {
+      "name": "firestarW",
+      "players": [
+        {
+          "id": 2357405,
+          "tag": "firestarW",
+          "slug": "user/572924a1"
+        }
+      ]
+    },
+    {
+      "name": "Seagulls",
+      "players": [
+        {
+          "id": 1600756,
+          "tag": "Seagulls",
+          "slug": "user/f8e2ae29"
+        }
+      ]
+    },
+    {
+      "name": "AyeVee",
+      "players": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie",
+          "slug": "user/e3e3095f"
+        }
+      ]
+    },
+    {
+      "name": "Legion",
+      "players": [
+        {
+          "id": 180890,
+          "tag": "Legion",
+          "slug": "user/c31f47c4"
+        }
+      ]
+    },
+    {
+      "name": "Gnasty",
+      "players": [
+        {
+          "id": 2893430,
+          "tag": "Gnasty",
+          "slug": "user/7c3fa9d0"
+        }
+      ]
+    },
+    {
+      "name": "Blooky",
+      "players": [
+        {
+          "id": 936252,
+          "tag": "Blooky",
+          "slug": "user/cc325bca"
+        }
+      ]
+    },
+    {
+      "name": "HitchHikr",
+      "players": [
+        {
+          "id": 64672,
+          "tag": "Birdie",
+          "slug": "user/3bed08d8"
+        }
+      ]
+    },
+    {
+      "name": "Grandpa | Jank",
+      "players": [
+        {
+          "id": 14579,
+          "tag": "Jank",
+          "slug": "user/85f4b8dd"
+        }
+      ]
+    },
+    {
+      "name": "MonkHB",
+      "players": [
+        {
+          "id": 478482,
+          "tag": "MonkHB",
+          "slug": "user/ce6a92cb"
+        }
+      ]
+    },
+    {
+      "name": "IBMA | InsertURL",
+      "players": [
+        {
+          "id": 3312121,
+          "tag": "InsertURL",
+          "slug": "user/bb6534dc"
+        }
+      ]
+    },
+    {
+      "name": "Tsunami",
+      "players": [
+        {
+          "id": 66963,
+          "tag": "Tsunami",
+          "slug": "user/dd92b099"
+        }
+      ]
+    },
+    {
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "name": "DG | Poseidon",
+      "players": [
+        {
+          "id": 158055,
+          "tag": "Poseidon",
+          "slug": "user/32aace73"
+        }
+      ]
+    },
+    {
+      "name": "truecustoms.gg | True",
+      "players": [
+        {
+          "id": 479991,
+          "tag": "True",
+          "slug": "user/ee4e567e"
+        }
+      ]
+    },
+    {
+      "name": "Buffalo Soldier",
+      "players": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS",
+          "slug": "user/99fd1616"
+        }
+      ]
+    },
+    {
+      "name": "Skitter",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    },
+    {
+      "name": "magnumgunn3r",
+      "players": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r",
+          "slug": "user/09da061a"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "C2F | Agent",
+      "players": [
+        {
+          "id": 25950,
+          "tag": "Agent",
+          "slug": "user/a709f899"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "LordTet",
+      "players": [
+        {
+          "id": 23728,
+          "tag": "LordTet",
+          "slug": "user/7c33f341"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Pig",
+      "players": [
+        {
+          "id": 4557,
+          "tag": "Pig",
+          "slug": "user/cedf5ccd"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Asylum",
+      "players": [
+        {
+          "id": 297788,
+          "tag": "Asylum",
+          "slug": "user/737ddaf0"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "CR2 LG | Question",
+      "players": [
+        {
+          "id": 54390,
+          "tag": "Question",
+          "slug": "user/076cb880"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Grandpa | Jank",
+      "players": [
+        {
+          "id": 14579,
+          "tag": "Jank",
+          "slug": "user/85f4b8dd"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "ROC | killerrobo",
+      "players": [
+        {
+          "id": 1153543,
+          "tag": "killerrobo",
+          "slug": "user/b60ce482"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "DG | Poseidon",
+      "players": [
+        {
+          "id": 158055,
+          "tag": "Poseidon",
+          "slug": "user/32aace73"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Seagulls",
+      "players": [
+        {
+          "id": 1600756,
+          "tag": "Seagulls",
+          "slug": "user/f8e2ae29"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Legion",
+      "players": [
+        {
+          "id": 180890,
+          "tag": "Legion",
+          "slug": "user/c31f47c4"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "AyeVee",
+      "players": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie",
+          "slug": "user/e3e3095f"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "MOOSE",
+      "players": [
+        {
+          "id": 63992,
+          "tag": "MOOSE",
+          "slug": "user/fda325a3"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "HitchHikr",
+      "players": [
+        {
+          "id": 64672,
+          "tag": "Birdie",
+          "slug": "user/3bed08d8"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "NICK | PRIONBOIL",
+      "players": [
+        {
+          "id": 2929029,
+          "tag": "PRIONBOIL",
+          "slug": "user/a6e51cec"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "truecustoms.gg | True",
+      "players": [
+        {
+          "id": 479991,
+          "tag": "True",
+          "slug": "user/ee4e567e"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Ryan \"ArStar\" Allen",
+      "players": [
+        {
+          "id": 1760355,
+          "tag": "ArStar",
+          "slug": "user/a9b476c4"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Tsunami",
+      "players": [
+        {
+          "id": 66963,
+          "tag": "Tsunami",
+          "slug": "user/dd92b099"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Buffalo Soldier",
+      "players": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS",
+          "slug": "user/99fd1616"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "magnumgunn3r",
+      "players": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r",
+          "slug": "user/09da061a"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Blooky",
+      "players": [
+        {
+          "id": 936252,
+          "tag": "Blooky",
+          "slug": "user/cc325bca"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Gnasty",
+      "players": [
+        {
+          "id": 2893430,
+          "tag": "Gnasty",
+          "slug": "user/7c3fa9d0"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "boon",
+      "players": [
+        {
+          "id": 1910402,
+          "tag": "boon",
+          "slug": "user/a3668e9a"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Logarithm",
+      "players": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm",
+          "slug": "user/ce80402a"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "HotSauce",
+      "players": [
+        {
+          "id": 11847,
+          "tag": "HotSauce",
+          "slug": "user/0c3dcb0f"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "UMF | Patches",
+      "players": [
+        {
+          "id": 409339,
+          "tag": "Patches",
+          "slug": "user/773d423e"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "firestarW",
+      "players": [
+        {
+          "id": 2357405,
+          "tag": "firestarW",
+          "slug": "user/572924a1"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "MonkHB",
+      "players": [
+        {
+          "id": 478482,
+          "tag": "MonkHB",
+          "slug": "user/ce6a92cb"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Skitter",
+      "players": [
+        {
+          "id": 13995,
+          "tag": "Skitter",
+          "slug": "user/e706a0d3"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Swoggles",
+      "players": [
+        {
+          "id": 704402,
+          "tag": "Swoggles",
+          "slug": "user/22590b9b"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "OCULUS",
+      "players": [
+        {
+          "id": 1513381,
+          "tag": "OCULUS",
+          "slug": "user/1a616593"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "BigRigBlues",
+      "players": [
+        {
+          "id": 2161187,
+          "tag": "BigRigBlues",
+          "slug": "user/bb8abd8b"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "IBMA | InsertURL",
+      "players": [
+        {
+          "id": 3312121,
+          "tag": "InsertURL",
+          "slug": "user/bb6534dc"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "Joesooriginal29",
+      "players": [
+        {
+          "id": 3557504,
+          "tag": "Joesooriginal29",
+          "slug": "user/53d1b89f"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "Tribal chief",
+      "players": [
+        {
+          "id": 3557443,
+          "tag": "Tribal chief",
+          "slug": "user/dbdb12dd"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "64096702",
+      "wPlayers": [
+        {
+          "id": 25950,
+          "tag": "Agent"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 23728,
+          "tag": "LordTet"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64096717",
+      "wPlayers": [
+        {
+          "id": 23728,
+          "tag": "LordTet"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4557,
+          "tag": "Pig"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64096716",
+      "wPlayers": [
+        {
+          "id": 23728,
+          "tag": "LordTet"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297788,
+          "tag": "Asylum"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64096701",
+      "wPlayers": [
+        {
+          "id": 25950,
+          "tag": "Agent"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4557,
+          "tag": "Pig"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64096715",
+      "wPlayers": [
+        {
+          "id": 297788,
+          "tag": "Asylum"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "64096714",
+      "wPlayers": [
+        {
+          "id": 23728,
+          "tag": "LordTet"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 54390,
+          "tag": "Question"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "64096700",
+      "wPlayers": [
+        {
+          "id": 4557,
+          "tag": "Pig"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 54390,
+          "tag": "Question"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "64096699",
+      "wPlayers": [
+        {
+          "id": 25950,
+          "tag": "Agent"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 297788,
+          "tag": "Asylum"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64096713",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 158055,
+          "tag": "Poseidon"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64096712",
+      "wPlayers": [
+        {
+          "id": 23728,
+          "tag": "LordTet"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1153543,
+          "tag": "killerrobo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64077358",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64077356",
+      "wPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 479991,
+          "tag": "True"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64077357",
+      "wPlayers": [
+        {
+          "id": 158055,
+          "tag": "Poseidon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64077355",
+      "wPlayers": [
+        {
+          "id": 158055,
+          "tag": "Poseidon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2929029,
+          "tag": "PRIONBOIL"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64077352",
+      "wPlayers": [
+        {
+          "id": 2929029,
+          "tag": "PRIONBOIL"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2893430,
+          "tag": "Gnasty"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64074850",
+      "wPlayers": [
+        {
+          "id": 23728,
+          "tag": "LordTet"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1600756,
+          "tag": "Seagulls"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64074849",
+      "wPlayers": [
+        {
+          "id": 1153543,
+          "tag": "killerrobo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64077354",
+      "wPlayers": [
+        {
+          "id": 479991,
+          "tag": "True"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1910402,
+          "tag": "boon"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64077353",
+      "wPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64077349",
+      "wPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "wScore": null,
+      "lScore": null,
+      "dq": false
+    },
+    {
+      "id": "64074848",
+      "wPlayers": [
+        {
+          "id": 1600756,
+          "tag": "Seagulls"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 64672,
+          "tag": "Birdie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64074845",
+      "wPlayers": [
+        {
+          "id": 64672,
+          "tag": "Birdie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 936252,
+          "tag": "Blooky"
+        }
+      ],
+      "wScore": null,
+      "lScore": null,
+      "dq": false
+    },
+    {
+      "id": "64077294",
+      "wPlayers": [
+        {
+          "id": 54390,
+          "tag": "Question"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64077350",
+      "wPlayers": [
+        {
+          "id": 1910402,
+          "tag": "boon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64077290",
+      "wPlayers": [
+        {
+          "id": 54390,
+          "tag": "Question"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2929029,
+          "tag": "PRIONBOIL"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64074787",
+      "wPlayers": [
+        {
+          "id": 297788,
+          "tag": "Asylum"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64074846",
+      "wPlayers": [
+        {
+          "id": 1600756,
+          "tag": "Seagulls"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64077283",
+      "wPlayers": [
+        {
+          "id": 2929029,
+          "tag": "PRIONBOIL"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 13995,
+          "tag": "Skitter"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64077295",
+      "wPlayers": [
+        {
+          "id": 4557,
+          "tag": "Pig"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64074847",
+      "wPlayers": [
+        {
+          "id": 1153543,
+          "tag": "killerrobo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1760355,
+          "tag": "ArStar"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64077343",
+      "wPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3557443,
+          "tag": "Tribal chief"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "64077348",
+      "wPlayers": [
+        {
+          "id": 2893430,
+          "tag": "Gnasty"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2161187,
+          "tag": "BigRigBlues"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64077292",
+      "wPlayers": [
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 479991,
+          "tag": "True"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64074785",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 936252,
+          "tag": "Blooky"
+        }
+      ],
+      "wScore": 1,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64077351",
+      "wPlayers": [
+        {
+          "id": 158055,
+          "tag": "Poseidon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64077347",
+      "wPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 704402,
+          "tag": "Swoggles"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64077293",
+      "wPlayers": [
+        {
+          "id": 4557,
+          "tag": "Pig"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64074844",
+      "wPlayers": [
+        {
+          "id": 1153543,
+          "tag": "killerrobo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64074786",
+      "wPlayers": [
+        {
+          "id": 25950,
+          "tag": "Agent"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 23728,
+          "tag": "LordTet"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64077286",
+      "wPlayers": [
+        {
+          "id": 180890,
+          "tag": "Legion"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2161187,
+          "tag": "BigRigBlues"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64074784",
+      "wPlayers": [
+        {
+          "id": 297788,
+          "tag": "Asylum"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64074782",
+      "wPlayers": [
+        {
+          "id": 25950,
+          "tag": "Agent"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64077288",
+      "wPlayers": [
+        {
+          "id": 4557,
+          "tag": "Pig"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 704402,
+          "tag": "Swoggles"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64074843",
+      "wPlayers": [
+        {
+          "id": 1760355,
+          "tag": "ArStar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 66963,
+          "tag": "Tsunami"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64077339",
+      "wPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3557504,
+          "tag": "Joesooriginal29"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64074840",
+      "wPlayers": [
+        {
+          "id": 1153543,
+          "tag": "killerrobo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2357405,
+          "tag": "firestarW"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64077289",
+      "wPlayers": [
+        {
+          "id": 63992,
+          "tag": "MOOSE"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64077291",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 158055,
+          "tag": "Poseidon"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64074783",
+      "wPlayers": [
+        {
+          "id": 23728,
+          "tag": "LordTet"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 66963,
+          "tag": "Tsunami"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64074779",
+      "wPlayers": [
+        {
+          "id": 585248,
+          "tag": "magnumgunn3r"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1153543,
+          "tag": "killerrobo"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64077287",
+      "wPlayers": [
+        {
+          "id": 479991,
+          "tag": "True"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2893430,
+          "tag": "Gnasty"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64077284",
+      "wPlayers": [
+        {
+          "id": 14579,
+          "tag": "Jank"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64074842",
+      "wPlayers": [
+        {
+          "id": 1600756,
+          "tag": "Seagulls"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1513381,
+          "tag": "OCULUS"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64074774",
+      "wPlayers": [
+        {
+          "id": 25950,
+          "tag": "Agent"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1513381,
+          "tag": "OCULUS"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64077282",
+      "wPlayers": [
+        {
+          "id": 54390,
+          "tag": "Question"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1910402,
+          "tag": "boon"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64077275",
+      "wPlayers": [
+        {
+          "id": 2161187,
+          "tag": "BigRigBlues"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3557443,
+          "tag": "Tribal chief"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64077285",
+      "wPlayers": [
+        {
+          "id": 158055,
+          "tag": "Poseidon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64074778",
+      "wPlayers": [
+        {
+          "id": 297788,
+          "tag": "Asylum"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2357405,
+          "tag": "firestarW"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64077267",
+      "wPlayers": [
+        {
+          "id": 1910402,
+          "tag": "boon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3557504,
+          "tag": "Joesooriginal29"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64074839",
+      "wPlayers": [
+        {
+          "id": 1760355,
+          "tag": "ArStar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 478482,
+          "tag": "MonkHB"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "64074831",
+      "wPlayers": [
+        {
+          "id": 1760355,
+          "tag": "ArStar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3312121,
+          "tag": "InsertURL"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64074841",
+      "wPlayers": [
+        {
+          "id": 64672,
+          "tag": "Birdie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 409339,
+          "tag": "Patches"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "64074777",
+      "wPlayers": [
+        {
+          "id": 23728,
+          "tag": "LordTet"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 64672,
+          "tag": "Birdie"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64074780",
+      "wPlayers": [
+        {
+          "id": 936252,
+          "tag": "Blooky"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 478482,
+          "tag": "MonkHB"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "64074775",
+      "wPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1600756,
+          "tag": "Seagulls"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64074759",
+      "wPlayers": [
+        {
+          "id": 1513381,
+          "tag": "OCULUS"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3312121,
+          "tag": "InsertURL"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64074781",
+      "wPlayers": [
+        {
+          "id": 26546,
+          "tag": "エイヴィ Avie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1760355,
+          "tag": "ArStar"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64074776",
+      "wPlayers": [
+        {
+          "id": 66963,
+          "tag": "Tsunami"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 409339,
+          "tag": "Patches"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1798299967541,
+  "source": "start.gg"
+}

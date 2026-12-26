@@ -3,10 +3,20 @@
     "id": 590505,
     "name": "Monday Night Smashball at Heart of the Game #31",
     "slug": "tournament/monday-night-smashball-at-heart-of-the-game-31",
-    "startAt": 1695074400,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 31,
+    "startAt": 1695074400,
+    "endAt": 1695088800,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 103566
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 985642,
@@ -445,6 +455,7 @@
     }
   ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/monday-night-smashball"
+  "complete": true,
+  "fetchedAt": 1798299967541,
+  "source": "start.gg"
 }

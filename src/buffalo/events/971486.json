@@ -3,10 +3,20 @@
     "id": 583090,
     "name": "Smash Royale #1 - UB Smash Club",
     "slug": "tournament/smash-royale-1-ub-smash-club",
-    "startAt": 1694041200,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 65,
+    "startAt": 1694041200,
+    "endAt": 1694055600,
+    "isOnline": false,
+    "lat": 43.0009962,
+    "lng": -78.78627730000001,
+    "owner": {
+      "id": 625623
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 971486,
@@ -104,7 +114,7 @@
       "players": [
         {
           "id": 997342,
-          "tag": "winters",
+          "tag": "Pirate token",
           "slug": "user/7564dbcc"
         }
       ]
@@ -144,7 +154,8 @@
       "players": [
         {
           "id": 3619053,
-          "tag": "Aiden"
+          "tag": "Aiden",
+          "slug": null
         }
       ]
     },
@@ -213,7 +224,8 @@
       "players": [
         {
           "id": 3618909,
-          "tag": "synapse"
+          "tag": "synapse",
+          "slug": null
         }
       ]
     },
@@ -754,6 +766,633 @@
           "id": 172316,
           "tag": "Woozie",
           "slug": "user/5ba7bd42"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Dagel",
+      "players": [
+        {
+          "id": 179750,
+          "tag": "Dagel",
+          "slug": "user/a8a237c3"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "DG",
+      "players": [
+        {
+          "id": 2450682,
+          "tag": "DG",
+          "slug": "user/8f20fe51"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Sauce",
+      "players": [
+        {
+          "id": 2276114,
+          "tag": "Sauce",
+          "slug": "user/813de782"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "TTD | PolarChan",
+      "players": [
+        {
+          "id": 155979,
+          "tag": "PolarChan",
+          "slug": "user/8b77ad32"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "DBQ | ~NEOS~",
+      "players": [
+        {
+          "id": 1788561,
+          "tag": "~NEOS~",
+          "slug": "user/4bd65fd9"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "DNY | RARE | Ten-Thousand Bees",
+      "players": [
+        {
+          "id": 1406590,
+          "tag": "Shotglass",
+          "slug": "user/d92578fa"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Marko Polo",
+      "players": [
+        {
+          "id": 50038,
+          "tag": "Marko Polo",
+          "slug": "user/af906d74"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "716 | Interstellar",
+      "players": [
+        {
+          "id": 989934,
+          "tag": "KingCoreyFTW",
+          "slug": "user/4c99d3df"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "captinricard",
+      "players": [
+        {
+          "id": 2191110,
+          "tag": "captinricard",
+          "slug": "user/aed08833"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "PPB | Szadubiii",
+      "players": [
+        {
+          "id": 3233312,
+          "tag": "Szadubiii",
+          "slug": "user/4f5ee124"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Samatron",
+      "players": [
+        {
+          "id": 1176894,
+          "tag": "Samatron",
+          "slug": "user/f64a83c8"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "MoonCake",
+      "players": [
+        {
+          "id": 1062062,
+          "tag": "MoonCake",
+          "slug": "user/0a309bd8"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Tyler From Fort",
+      "players": [
+        {
+          "id": 3353422,
+          "tag": "Tomodachi Wife",
+          "slug": "user/35bd4a6e"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "ICYoyo",
+      "players": [
+        {
+          "id": 177352,
+          "tag": "ICYoyo",
+          "slug": "user/b67aa2d5"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "MBS | Drip",
+      "players": [
+        {
+          "id": 1210907,
+          "tag": "Drip",
+          "slug": "user/10e50fec"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Francesco",
+      "players": [
+        {
+          "id": 1643987,
+          "tag": "Francesco",
+          "slug": "user/c0b5b5ed"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "MysticArts",
+      "players": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts",
+          "slug": "user/b77c4dd1"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "TTD | SWISH",
+      "players": [
+        {
+          "id": 148134,
+          "tag": "SWISH",
+          "slug": "user/b325655c"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "PPB | Tone",
+      "players": [
+        {
+          "id": 1285997,
+          "tag": "Tone",
+          "slug": "user/4f0fe1f4"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "GWOLF",
+      "players": [
+        {
+          "id": 1259881,
+          "tag": "phone wallet bees",
+          "slug": "user/20515eb6"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "UU | Mizu",
+      "players": [
+        {
+          "id": 569195,
+          "tag": "Mizu",
+          "slug": "user/7db73ed7"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "YNWA | Haggles",
+      "players": [
+        {
+          "id": 172881,
+          "tag": "Haggles",
+          "slug": "user/eb88f47b"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Clibs",
+      "players": [
+        {
+          "id": 1055253,
+          "tag": "Clibs",
+          "slug": "user/10e4bb31"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Crisis",
+      "players": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87",
+          "slug": "user/f51ce922"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "Playmaker",
+      "players": [
+        {
+          "id": 2025333,
+          "tag": "Playmaker",
+          "slug": "user/ed019b4e"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "Fuzzi",
+      "players": [
+        {
+          "id": 1482148,
+          "tag": "Fuzzi",
+          "slug": "user/a78fb5cf"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "BRB | MM | PEACEPRIZE",
+      "players": [
+        {
+          "id": 1385888,
+          "tag": "PEACEPRIZE",
+          "slug": "user/4de5a445"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "Coraneo",
+      "players": [
+        {
+          "id": 3618847,
+          "tag": "Coraneo",
+          "slug": "user/71f740ff"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "Rek",
+      "players": [
+        {
+          "id": 1446066,
+          "tag": "Rek",
+          "slug": "user/e03e0a83"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "__chef_duck__",
+      "players": [
+        {
+          "id": 3618432,
+          "tag": "__chef_duck__",
+          "slug": "user/e81b342d"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "Mr.Scribble",
+      "players": [
+        {
+          "id": 3615306,
+          "tag": "Mr.Scribble",
+          "slug": "user/6adcfe54"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "Smelvin",
+      "players": [
+        {
+          "id": 2994432,
+          "tag": "Smelvin",
+          "slug": "user/808d0794"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "RKG | Abbey Street",
+      "players": [
+        {
+          "id": 48361,
+          "tag": "Abbey Street",
+          "slug": "user/70cab062"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "felix",
+      "players": [
+        {
+          "id": 1256236,
+          "tag": "felix",
+          "slug": "user/17eb61f6"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "UpTilted",
+      "players": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted",
+          "slug": "user/e4fd7bcb"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "winters",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "Pirate token",
+          "slug": "user/7564dbcc"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "Spellbound",
+      "players": [
+        {
+          "id": 371042,
+          "tag": "Spellbound",
+          "slug": "user/7850cc4a"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "Broot",
+      "players": [
+        {
+          "id": 2621867,
+          "tag": "Broot",
+          "slug": "user/9d13a542"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "C",
+      "players": [
+        {
+          "id": 2649169,
+          "tag": "C",
+          "slug": "user/6170c063"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "astra",
+      "players": [
+        {
+          "id": 2994579,
+          "tag": "astra",
+          "slug": "user/017ae864"
+        }
+      ]
+    },
+    {
+      "placement": 49,
+      "name": "probably | Maybe_Ant",
+      "players": [
+        {
+          "id": 3618907,
+          "tag": "Maybe_Ant",
+          "slug": "user/9a5bc3d5"
+        }
+      ]
+    },
+    {
+      "placement": 49,
+      "name": "Jake Steer",
+      "players": [
+        {
+          "id": 3614747,
+          "tag": "Jake Steer",
+          "slug": "user/b6371fa1"
+        }
+      ]
+    },
+    {
+      "placement": 49,
+      "name": "GrayGhost110",
+      "players": [
+        {
+          "id": 2427518,
+          "tag": "GrayGhost110",
+          "slug": "user/06142a01"
+        }
+      ]
+    },
+    {
+      "placement": 49,
+      "name": "Igneoustone",
+      "players": [
+        {
+          "id": 3616230,
+          "tag": "Igneoustone",
+          "slug": "user/927a6083"
+        }
+      ]
+    },
+    {
+      "placement": 49,
+      "name": "QBrawl",
+      "players": [
+        {
+          "id": 2899697,
+          "tag": "QBrawl",
+          "slug": "user/333ccb37"
+        }
+      ]
+    },
+    {
+      "placement": 49,
+      "name": "slurpachicken",
+      "players": [
+        {
+          "id": 3615620,
+          "tag": "slurpachicken",
+          "slug": "user/7d99b73f"
+        }
+      ]
+    },
+    {
+      "placement": 49,
+      "name": "Liyrex",
+      "players": [
+        {
+          "id": 67389,
+          "tag": "Liyrex",
+          "slug": "user/f07bd37d"
+        }
+      ]
+    },
+    {
+      "placement": 49,
+      "name": "reverse",
+      "players": [
+        {
+          "id": 3563797,
+          "tag": "reverse",
+          "slug": "user/a4af1a55"
+        }
+      ]
+    },
+    {
+      "placement": 49,
+      "name": "Free Agent | Firework",
+      "players": [
+        {
+          "id": 3480773,
+          "tag": "vital",
+          "slug": "user/c33e0a31"
+        }
+      ]
+    },
+    {
+      "placement": 49,
+      "name": "Im_to_lazy_to_change_it",
+      "players": [
+        {
+          "id": 3560696,
+          "tag": "Im_to_lazy_to_change_it",
+          "slug": "user/15731c0f"
+        }
+      ]
+    },
+    {
+      "placement": 49,
+      "name": "grock",
+      "players": [
+        {
+          "id": 3618558,
+          "tag": "grock",
+          "slug": "user/3d7e672d"
+        }
+      ]
+    },
+    {
+      "placement": 49,
+      "name": "Eric | Eric",
+      "players": [
+        {
+          "id": 3618916,
+          "tag": "Eric",
+          "slug": "user/4ce72c78"
+        }
+      ]
+    },
+    {
+      "placement": 49,
+      "name": "DNY | Scrimblo",
+      "players": [
+        {
+          "id": 2348185,
+          "tag": "Drew",
+          "slug": "user/8fe5cb57"
+        }
+      ]
+    },
+    {
+      "placement": 49,
+      "name": "synapse",
+      "players": [
+        {
+          "id": 3618909,
+          "tag": "synapse",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 49,
+      "name": "Retr0Karate",
+      "players": [
+        {
+          "id": 3618920,
+          "tag": "Retr0Karate",
+          "slug": "user/e91e4145"
+        }
+      ]
+    },
+    {
+      "placement": 49,
+      "name": "Aiden",
+      "players": [
+        {
+          "id": 3619053,
+          "tag": "Aiden",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 65,
+      "name": "DK | TheGzer",
+      "players": [
+        {
+          "id": 2052255,
+          "tag": "MobileGearEnjoyer",
+          "slug": "user/c74fa62b"
         }
       ]
     }
@@ -1544,7 +2183,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "wScore": 2,
@@ -2402,7 +3041,7 @@
       "wPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "lPlayers": [
@@ -2714,7 +3353,7 @@
       "lPlayers": [
         {
           "id": 997342,
-          "tag": "winters"
+          "tag": "Pirate token"
         }
       ],
       "wScore": 2,
@@ -3864,6 +4503,7 @@
       "setId": "64797095"
     }
   ],
-  "complete": false,
-  "source": "research_notes/ub-smash-royale"
+  "complete": true,
+  "fetchedAt": 1798299967541,
+  "source": "start.gg"
 }
