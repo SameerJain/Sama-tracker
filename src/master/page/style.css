@@ -533,6 +533,13 @@ th {
   white-space: nowrap;
 }
 
+/* what someone typed, with its line breaks */
+.typed {
+  max-width: 480px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
 /* only for a screen reader */
 .unseen {
   position: absolute;

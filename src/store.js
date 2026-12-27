@@ -111,6 +111,8 @@ export const isMultiGuild = () => process.env.MULTI_GUILD === 'true';
 // limits and what claude's answers cost.
 // users are the people who logged in to the website, by discord id: { name, avatar, twoFactor, firstAt, lastAt, admin, blocked }.
 // webSessions are where they're logged in, by the hash of what's in that browser's cookie, see master/sessions.js.
+// announcements are the owner's last 20 messages to every server: { at, by, text, servers, waiting }. servers is how many it was
+// for, and waiting has the ids that haven't got it yet.
 // audit is what the bot's owner and admins did on the website and who logged in, the last 1000: { at, by, name, what, about }.
 // aiLimits is { dollars, questions }: what claude can cost a day, and how many questions one person gets a day.
 // optedOut are discord ids that deleted their data and shouldn't be saved again from a tournament's list.
@@ -148,7 +150,7 @@ const emptyGuild = {
 // read their guild's copy through the state proxy below. deploy is one per bot. the fun queues and the sports
 // rotation are one per bot too: posts get made ahead at startup, outside any server, so a per-server copy
 // would save them where no command reads them. dmsSent is one per bot since a DM goes to the person, not a server
-const GLOBAL_KEYS = new Set(['deploy', 'guilds', 'funQueue', 'funModel', 'billsMeta', 'sabresMeta', 'dmsSent', 'newGroupsSet', 'setupGroupSet', 'feedbackGroupSet', 'wrappedGroupSet', 'emergency', 'retention', 'ops', 'users', 'webSessions', 'audit', 'aiLimits', 'optedOut', 'blockedServers', 'serversOff', 'offEverywhere', 'perksSet']);
+const GLOBAL_KEYS = new Set(['deploy', 'guilds', 'funQueue', 'funModel', 'billsMeta', 'sabresMeta', 'dmsSent', 'newGroupsSet', 'setupGroupSet', 'feedbackGroupSet', 'wrappedGroupSet', 'emergency', 'retention', 'ops', 'users', 'webSessions', 'audit', 'aiLimits', 'optedOut', 'blockedServers', 'serversOff', 'offEverywhere', 'announcements', 'perksSet']);
 const empty = {
   ...structuredClone(emptyGuild),
   deploy: null, guilds: {}, funQueue: {}, funModel: null, billsMeta: {}, sabresMeta: {}, dmsSent: [], newGroupsSet: true, setupGroupSet: true, feedbackGroupSet: true, wrappedGroupSet: true,
@@ -156,7 +158,7 @@ const empty = {
   retention: { days: 90 },
   ops: {},
   users: {}, webSessions: {}, audit: [], aiLimits: { dollars: 5, questions: 25 }, optedOut: [], blockedServers: {}, serversOff: {},
-  offEverywhere: { commands: [], posts: [] }, perksSet: true,
+  offEverywhere: { commands: [], posts: [] }, announcements: [], perksSet: true,
 };
 
 function isPlainObject(value) {

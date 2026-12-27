@@ -257,6 +257,7 @@ export default {
     'Los resultados de sets de las últimas {0} se están publicando ahora, y los más viejos se omiten.',
   'Bot updated': 'Bot actualizado',
   'Back online': 'De vuelta en línea',
+  'Message from the bot\'s owner': 'Mensaje del dueño del bot',
   '<@{0}> is looking for {1} games.': '<@{0}> busca partidas de {1}.',
   '-# `/matchmaking role game:{0}` gets you these pings, or stops them': '-# `/matchmaking role game:{0}` te da estos pings, o te los quita',
   '{0} matchmaking': 'Matchmaking de {0}',

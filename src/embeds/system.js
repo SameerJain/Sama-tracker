@@ -121,6 +121,9 @@ export function deployUpdate(deploy, outage = null, catchUpHours = 3) {
   return baseEmbed(colors.system, FOOTER).setTitle(t('Bot updated')).setDescription(lines.join('\n'));
 }
 
+// what the bot's owner wrote for every server, in their own words
+export const announcement = (text) => baseEmbed(colors.system, FOOTER).setTitle(t('Message from the bot\'s owner')).setDescription(text);
+
 // the bot starting again after being off long enough that people noticed, with no new version to explain it
 export function backOnline(outage, catchUpHours = 3) {
   return baseEmbed(colors.system, FOOTER).setTitle(t('Back online')).setDescription(outageLines(outage, catchUpHours).join('\n'));

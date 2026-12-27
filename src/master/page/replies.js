@@ -17,7 +17,7 @@ function picture(reply, image, kind) {
 // only ever a color, whatever the card says
 const cardColor = ({ color }) => `#${((Number(color) || BUFFALO_BLUE) & 0xffffff).toString(16).padStart(6, '0')}`;
 
-const card = (page, reply, embed) => markup`
+export const card = (page, reply, embed) => markup`
   <div class="card" data-color="${cardColor(embed)}">
     ${picture(reply, embed.thumbnail, 'thumb')}
     ${embed.author?.name && markup`<div class="mute">${embed.author.name}</div>`}
@@ -49,7 +49,7 @@ const answer = (page, title, reply) => markup`
   ${reply.buttons?.length > 0 && actions(...reply.buttons.map(replyButton))}`;
 
 // the page's policy turns down a style written in html, so a card's color goes on from here
-function paint(root) {
+export function paint(root) {
   for (const each of root.querySelectorAll('[data-color]')) each.style.borderColor = each.dataset.color;
 }
 

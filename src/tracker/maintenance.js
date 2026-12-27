@@ -7,6 +7,7 @@ import { checkMatchmakingExpiry } from '../commands/matchmaking.js';
 import { followWrappedSeason } from '../commands/picker.js';
 import { deleteLeftServers, forgetOldHistories } from '../master/server-data.js';
 import { DAY, HOUR, secondsNow } from '../time.js';
+import { sendAnnouncements } from './announcements.js';
 import { followCalls, postMatchCalls } from './calls.js';
 import { eachServer, forgetChannels, joinedServers, runInArea, runScoped, setBotClient } from './channels.js';
 import { postDmReminders } from './dms.js';
@@ -152,6 +153,7 @@ export function startTracking(client, singleChannel = null) {
     .catch(console.error);
   notice(outage);
   intervals.push(setInterval(notice, MINUTE * 1000));
+  intervals.push(setInterval(() => sendAnnouncements().catch(console.error), MINUTE * 1000));
 
   for (const [check] of CHECKS) check();
   loopSports();

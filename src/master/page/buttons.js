@@ -5,6 +5,7 @@ import { markup } from './markup.js';
 import { answerIn, failed, once, tell } from './page.js';
 import { button, withData } from './parts.js';
 import { run } from './replies.js';
+import { previewMessage } from './sections/announce.js';
 import { applyPreset, previewPreset, previewTracking, trackPlayers } from './setup-buttons.js';
 
 const PROGRESS_MS = 2000;
@@ -107,6 +108,7 @@ const BUTTONS = {
   applyPreset,
   preview: previewTracking,
   track: trackPlayers,
+  announce: previewMessage,
 };
 
 export function clicked(page, event) {

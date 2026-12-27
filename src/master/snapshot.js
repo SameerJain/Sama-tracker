@@ -18,6 +18,7 @@ import { COMMANDS, DISCORD_ONLY, isOff } from './commands.js';
 import { FEATURES } from './features.js';
 import { BOT_ACTIONS, SERVER_ACTIONS, atLeast } from './levels.js';
 import { canSee } from './options.js';
+import { MESSAGE_LENGTH, sentAnnouncements } from './announce.js';
 import { popularity } from './popular.js';
 import { PRESETS } from './presets.js';
 import { latestDeployments } from './railway.js';
@@ -238,6 +239,7 @@ export async function adminSnapshot(viewer) {
       blockedServers: Object.entries(state.blockedServers).map(([id, entry]) => ({ id, ...entry })),
       usage: botUsage(),
       popular: popularity(),
+      ...(isMultiGuild() && { announcements: sentAnnouncements(), messageLength: MESSAGE_LENGTH }),
       offEverywhere: state.offEverywhere,
       // what each setting's values are called
       statReplyModes: STAT_REPLY_MODES,

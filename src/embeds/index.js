@@ -14,7 +14,7 @@ export { headToHead } from './head-to-head.js';
 export { prediction } from './prediction.js';
 export { characters, profile, added } from './players.js';
 export { trackedList, tournamentList, toList } from './tracked.js';
-export { dataPages, socials, status, deployUpdate, backOnline, matchmaking, fun, funImage, samAi, welcome } from './system.js';
+export { dataPages, socials, status, deployUpdate, announcement, backOnline, matchmaking, fun, funImage, samAi, welcome } from './system.js';
 export {
   slippiRank, slippiLeaderboard, leaderboardOrder, rankChange, seasonWrapUp, withSlippi, withRankedCharacters, slippiMatchup,
 } from './slippi.js';

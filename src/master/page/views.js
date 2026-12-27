@@ -6,6 +6,7 @@ import { data, profile, sessions } from './sections/account.js';
 import { aiLimits, backup, developerStats, emergency, funPosts, log, retention } from './sections/controls.js';
 import { activity, feedback, latestChanges, questions } from './sections/history.js';
 import { matchmaking, organizers, pings, socialLinks } from './sections/people.js';
+import { sentMessages, writeMessage } from './sections/announce.js';
 import { commandFeatures, mostUsed, pickedSettings, postFeatures } from './sections/popular.js';
 import { addServer, blockedServers, everyServer, myServers } from './sections/servers.js';
 import { autoPosts, channels, features, funLimits, presets, replies } from './sections/settings.js';
@@ -47,6 +48,7 @@ const TABS = {
     { tab: 'features', name: 'Features', parts: [commandFeatures, postFeatures, pickedSettings], needs: 'popular' },
     { tab: 'usage', name: 'Usage', parts: [botUsage, mostUsed], needs: 'usage' },
     { tab: 'feedback', name: 'Feedback', parts: [feedback] },
+    { tab: 'message', name: 'Message servers', parts: [writeMessage, sentMessages], needs: 'announcements' },
     { tab: 'controls', name: 'Controls', parts: [emergency, funPosts, aiLimits, retention, backup, developerStats], needs: 'emergency' },
     { tab: 'log', name: 'Log', parts: [log], needs: 'audit' },
   ],

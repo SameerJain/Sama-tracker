@@ -8,6 +8,7 @@ import { count } from '../format.js';
 import { language } from '../i18n/index.js';
 import { secondsNow } from '../time.js';
 import { runsUntil } from '../tracker/saved-tournament.js';
+import { announceActions } from './announce.js';
 import { undoActivity } from './activity.js';
 import { audit } from './audit.js';
 import { configSummary } from './readiness.js';
@@ -26,6 +27,7 @@ export const FEEDBACK_STATUSES = { open: 'Open', investigating: 'Investigating',
 // a preset changes too much to do by accident, and the rest can't be taken back. the page asks first and sends confirmed along
 export const NEEDS_YES = new Set([
   'apply-preset', 'reset-settings', 'delete-server', 'clear-fun-queue', 'block-server', 'server-off', 'leave-server', 'erase-server', 'feature-off',
+  'announce',
 ]);
 
 const TOURNAMENT_GONE = 'That tournament isn\'t here anymore. Refresh the page.';
@@ -186,4 +188,5 @@ export const botActions = {
     return { said: 'Saved how long to keep a server\'s data.' };
   },
   ...controlActions,
+  ...announceActions,
 };

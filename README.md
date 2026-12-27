@@ -142,6 +142,7 @@ These pages are under **Admin**, for the bot's owner and the admins they pick.
 - **Servers** lists every server with its size and use. The owner opens **AI answers** (the Smash helper, sam.ai and the fun commands) and **No limits** for each one. See [limits per server](#limits-per-server). **Controls** has what the owner can do about one server, see [below](#when-something-goes-wrong). **Run a check now** starts the tournament, reminder or DM check without waiting.
 - **Features** is the owner's: what's used, what servers pick, and a switch for each feature in every server at once.
 - **Usage** is the owner's too. Both are under [Usage](#usage).
+- **Message servers** is the owner's: one message to every server, see [below](#messaging-every-server).
 - **Feedback** lists what people sent with `/feedback`. Mark each one **Open**, **Investigating** or **Resolved**. Nobody gets told when a status changes. Someone can send 5 in 24 hours, and each server keeps its last 200.
 - **Controls** is the owner's: stopping the bot, the model for fun posts, how much Claude can cost, how long to keep a server's data after it removes the bot, and the running version.
 - **Log** has the last 1,000 staff logins and everything staff did.
@@ -170,6 +171,14 @@ Switching a server off or blocking it takes a reason, which only the owner sees.
 **Download everything** saves a copy of all the bot's data, which is worth doing before anything risky. It holds everyone's data, so keep it private.
 
 If Discord can't log you in, open `/login/recovery` and enter `MASTER_KEY`. That works as the bot's owner for an hour. Five wrong keys from one address block it for 15 minutes, and a key under 16 characters is turned down. Changing the key ends every recovery login.
+
+### Messaging every server
+
+**Admin → Message servers** posts what the owner writes in every server, for things like start.gg being down or a feature being switched off. **Preview** shows the card and how many servers it goes to, and **Send it** sends exactly that. It can't be taken back.
+
+It goes in the server's bot updates channel, or its main one, whether or not bot updates are on there. It pings nobody. The title is in the server's language, and the message stays how it was typed, up to 2,000 characters. Servers that are paused, switched off or have no bot channel are skipped. If Discord doesn't take it somewhere, the bot tries again every minute for an hour. **Sent before** has the last 20 and how many servers each one reached.
+
+It also goes out while the bot is stopped. The page only has this with `MULTI_GUILD=true`.
 
 ### Limits per server
 
