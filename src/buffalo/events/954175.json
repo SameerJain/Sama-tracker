@@ -3,10 +3,20 @@
     "id": 573548,
     "name": "Monday Night Smashball @ Heart of the Game 25",
     "slug": "tournament/monday-night-smashball-heart-of-the-game-25",
-    "startAt": 1690840800,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 40,
+    "startAt": 1690840800,
+    "endAt": 1690855200,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 103566
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 954175,
@@ -226,6 +236,50 @@
           "id": 1910402,
           "tag": "boon",
           "slug": "user/a3668e9a"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Swoggles",
+      "players": [
+        {
+          "id": 704402,
+          "tag": "Swoggles",
+          "slug": "user/22590b9b"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Logarithm",
+      "players": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm",
+          "slug": "user/ce80402a"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "716 | Plum",
+      "players": [
+        {
+          "id": 2308594,
+          "tag": "Plum",
+          "slug": "user/6512a980"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BigRigBlues",
+      "players": [
+        {
+          "id": 2161187,
+          "tag": "BigRigBlues",
+          "slug": "user/bb8abd8b"
         }
       ]
     }
@@ -629,6 +683,7 @@
     }
   ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/monday-night-smashball"
+  "complete": true,
+  "fetchedAt": 1798388526606,
+  "source": "start.gg"
 }
