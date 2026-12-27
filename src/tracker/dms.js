@@ -1,7 +1,7 @@
 import * as startgg from '../startgg/index.js';
 import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
-import { commandsOn } from '../message-settings.js';
+import { commandsOn, offEverywhere } from '../message-settings.js';
 import { serverMembers } from '../accounts.js';
 import { HOUR, secondsNow } from '../time.js';
 import { mentionable } from './posts.js';
@@ -24,7 +24,7 @@ export async function postDmReminders(postChannel = currentChannel()) {
   // before the checks below, since start DMs already sent still get edited after people turn them off
   if (client) await pastTenseStartDms(client);
   // DMs only go to members of the posts channel's server, so with no server to check against nobody gets one
-  if (!client || !guild || !commandsOn('pings') || (!state.regDmPings.length && !state.startDmPings.length)) return;
+  if (!client || !guild || !commandsOn('pings') || offEverywhere('commands', 'pings') || (!state.regDmPings.length && !state.startDmPings.length)) return;
 
   for (const tournament of Object.values(state.tournaments)) {
     if (!posting(tournament, 'registration') || !dmSoon(tournament)) continue;

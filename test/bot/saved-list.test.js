@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test, { beforeEach } from 'node:test';
 import { crewPlayer, tracked, event, node, result, playedThisWeek } from '../helpers/fixtures.js';
+import { postCounts } from '../helpers/post-counts.js';
 import { mockApi } from '../helpers/startgg.js';
 import { state } from '../../src/store.js';
 import * as embeds from '../../src/embeds/index.js';
@@ -190,6 +191,7 @@ test('weekly standings split tracked and saved players, share lookups and resume
   state.players[3] = other;
   list(['recap'], [1, 3]);
   state.messages = { recap: false, weekly_results: true, saved_weekly: true };
+  state.usage = {};
   const histories = [];
   mockApi(({ query, variables }) => {
     if (query.includes('nodes { id }')) return playedThisWeek(query, [10, 20, 30]);
@@ -210,6 +212,7 @@ test('weekly standings split tracked and saved players, share lookups and resume
   await tracker.postWeeklyRecap(channel, until + 60);
   await tracker.postWeeklyRecap(channel, until + 120);
   assert.equal(sent.length, 2);
+  assert.deepEqual(postCounts(), { weekly_results: 1, saved_weekly: 1 });
   const [trackedCard, savedCard] = sent.map((payload) => payload.embeds[0]);
   assert.match(trackedCard.title, /tracked players/i);
   assert.match(trackedCard.description, /Opponent.*2-0[\s\S]*Active.*1-0/);

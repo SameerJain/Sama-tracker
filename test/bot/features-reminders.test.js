@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { Collection } from 'discord.js';
 import { crewPlayer, tracked, node, DAY } from '../helpers/fixtures.js';
 import { stateDir } from '../helpers/bot.js';
+import { postCounts } from '../helpers/post-counts.js';
 import { mockApi } from '../helpers/startgg.js';
 
 // /feedback is only listed when there's a page to read it on
@@ -176,6 +177,7 @@ test('reg reminders come from tracked tournaments with reminders on', async () =
   const now = Math.floor(Date.now() / 1000);
   state.messages = {};
   state.regPings = ['fan'];
+  state.usage = {};
   const reminding = (reminders) => ({ id: 1, name: 'Local', slug: 'tournament/local', startAt: now + 86400, entries: [], tracked: { ...tracked, posts: { registration: reminders } }, reminder: {} });
   state.tournaments = { 1: reminding(false), 2: { ...reminding(true), id: 2, tracked: undefined } };
   const asked = [];
@@ -197,6 +199,8 @@ test('reg reminders come from tracked tournaments with reminders on', async () =
   assert.equal(sent.length, 1);
   assert.equal(sent[0].content, '<@fan> last call');
   assert.equal(state.tournaments[1].reminder.next, 4);
+
+  assert.deepEqual(postCounts(), { registration: 1 });
 
   // past the last call, nothing left to ask about
   await tracker.postRegReminders(channel);

@@ -1,6 +1,7 @@
 import * as startgg from '../startgg/index.js';
 import { t } from '../i18n/index.js';
 import { state, save } from '../store.js';
+import { countPost } from '../master/usage.js';
 import { commandsOn, messageEnabled } from '../message-settings.js';
 import { buttonRow, h2hButton } from '../commands/report-buttons.js';
 import { linkedPlayer } from '../commands/people.js';
@@ -61,6 +62,7 @@ export async function alertOnce(postChannel, set, people, kind, { key = set.id, 
       // text is the ping as it went out, so crossing it out uses the same words
       watchPost(kind.watched, sent, set, { ...details, discordIds: ids, text: alert.text });
       state[kind.posted].push(key);
+      countPost(kind.type);
     }
     // saved per set so a crash can't post it again
     save();

@@ -10,6 +10,9 @@ const ANNOUNCEMENT = 5;
 // a group the bot's owner hasn't opened to this server, or /wrapped outside its season, can't run there whatever its switch says
 const notOpen = (page, group) => outOfSeason(page, group) || (page.snap.aiGroups.includes(group) && !page.snap.allowed.ai);
 
+// the server's switch still saves, and counts again once the owner is done
+const OFF_EVERYWHERE = markup`<small class="warn">Off in every server for now, by the bot's owner.</small>`;
+
 function lockedBecause(page, group) {
   if (outOfSeason(page, group)) return WRAPPED_DATES;
   if (notOpen(page, group)) {
@@ -29,12 +32,14 @@ function commandCell(page, group) {
   return markup`
     ${toggle({ 'data-group-switch': group, disabled: Boolean(why) }, label, !settings.commandsOff.includes(group) && !notOpen(page, group))}
     ${commands.map((name) => markup` ${shown(name)}`)}
-    ${why && markup`<small>${why}</small>`}`;
+    ${why && markup`<small>${why}</small>`}
+    ${page.snap.offEverywhere.commands?.includes(group) && OFF_EVERYWHERE}`;
 }
 
 const postCell = ({ snap }, post) => markup`
   ${toggle({ 'data-settings-switch': post }, snap.switches[post], snap.settings[post])} ${snap.switches[post]}
-  <small>${snap.about[post]}</small>`;
+  <small>${snap.about[post]}</small>
+  ${snap.offEverywhere.posts?.includes(post) && OFF_EVERYWHERE}`;
 
 // many switches at once. Trial Mode is for the bot's owner to show it off with
 export const presets = (page) =>

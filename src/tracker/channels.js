@@ -1,6 +1,7 @@
 import { PermissionFlagsBits } from 'discord.js';
 import { alertBug } from '../alert.js';
 import * as startgg from '../startgg/index.js';
+import { serverOff } from '../message-settings.js';
 import { guildId, guildIds, inGuildContext, isMultiGuild, postsChannelId, state } from '../store.js';
 import { POSTING_PERMISSIONS, currentChannel, inChannel } from './shared.js';
 
@@ -69,10 +70,10 @@ export async function areaChannel(area, fallback = currentChannel()) {
 }
 
 // every server with a saved entry or the bot in it. ones the bot left are skipped once discord's list is in, so they
-// don't cost a channel fetch
+// don't cost a channel fetch, and one the owner switched off costs nothing at all
 function serverIds() {
   const joined = joinedServers();
-  return joined?.size ? [...joined.keys()] : guildIds();
+  return (joined?.size ? [...joined.keys()] : guildIds()).filter((id) => !serverOff(id));
 }
 
 // a few at a time, since a message discord never answers takes a minute to give up on, and one server's would hold up

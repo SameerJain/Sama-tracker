@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { MessageFlags, PermissionFlagsBits, PermissionsBitField } from 'discord.js';
 import { fakeInteraction } from '../helpers/interaction.js';
+import { postCounts } from '../helpers/post-counts.js';
 import '../helpers/startgg.js';
 import { state } from '../../src/store.js';
 import { handleCommand } from '../../src/commands/index.js';
@@ -313,6 +314,7 @@ test('with /settings posts events off, tracked tournaments get no events and not
 
 test('with /settings posts events on, each upcoming tracked tournament gets one event, once', async () => {
   await reset();
+  state.usage = {};
   state.messages = { events: true };
   state.tournaments = trackedTournaments();
   byId = { 10: { ...soon, id: 10, slug: 'tournament/manual' } };
@@ -330,6 +332,7 @@ test('with /settings posts events on, each upcoming tracked tournament gets one 
   await tracker.makeTournamentEvents(fakeGuild().guild);
   assert.equal(created.length, 2);
   assert.deepEqual(asked, ['registration 6', 'registration 10']);
+  assert.deepEqual(postCounts(), { events: 2 });
 });
 
 test('without Create Events, automatic events ask start.gg nothing, and Manage Events doesn\'t stand in for it', async () => {

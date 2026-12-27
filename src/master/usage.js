@@ -59,8 +59,11 @@ export const ownerId = (client) => client?.application?.owner?.ownerId ?? client
 export const personCode = (userId) => createHmac('sha256', masterKey() || process.env.DISCORD_CLIENT_SECRET)
   .update(String(userId)).digest('base64url').slice(0, 12);
 
+// a server's counts for today
+const serverToday = (now) => today(state.usage, { commands: {}, within: {}, people: [] }, now);
+
 function addRun({ userId, name, ms, requests = 0, failed = false }, now) {
-  const day = today(state.usage, { commands: {}, within: {}, people: [] }, now);
+  const day = serverToday(now);
   addTo(day.commands[name] ??= {}, { runs: 1, failed: Number(failed), ms, requests });
   addTo(day.within, { [WITHIN.find((seconds) => ms <= seconds * 1000) ?? 'more']: 1 });
   const person = personCode(userId);
@@ -78,6 +81,12 @@ export function countRun({ client, guildId, ...run }, now = Date.now()) {
     // counting is never why a command fails
     console.error('couldn\'t count a command:', err.message);
   }
+}
+
+// one automatic post that went out, in the server this runs in, however many messages it took. whoever sent it saves right
+// after. days from before 2026-12-26 have no posts
+export function countPost(type, now = Date.now()) {
+  if (hasWebsite()) addTo(serverToday(now).posts ??= {}, { [type]: 1 });
 }
 
 // once a minute while the bot runs: whether discord had it online, and how often start.gg said to slow down since the last
@@ -109,8 +118,15 @@ export function countAnswer(model, usage = {}, now = Date.now(), kind = 'other')
   addTo(total, answer);
 }
 
+// each post's count over these days
+export function postTotals(days) {
+  const posts = {};
+  for (const day of days) addTo(posts, day.posts ?? {});
+  return posts;
+}
+
 // each command's totals over these days, busiest first
-function commandTotals(days) {
+export function commandTotals(days) {
   const commands = {};
   for (const [name, totals] of days.flatMap((day) => Object.entries(day.commands))) addTo(commands[name] ??= { name }, totals);
   return Object.values(commands).sort((a, b) => b.runs - a.runs || a.name.localeCompare(b.name));
@@ -163,13 +179,15 @@ function savedIn(saved = {}, count, now) {
   const oldest = daysBefore(dayOf(now), count);
   return Object.keys(saved).filter((day) => day > oldest).map((day) => saved[day]);
 }
+// a server's days that the usage pages count
+export const daysShown = (usage, now = Date.now()) => savedIn(usage, SHOWN_DAYS, now);
 const runsIn = (day) => sum(Object.values(day?.commands ?? {}), ({ runs }) => runs);
 
 // how much one server uses the bot, for the server this runs in. the codes for people stay here
 export function usageReport(now = Date.now()) {
   // counting drops old days too, and this does it for a server nobody runs anything in
   dropOldDays(state.usage, now);
-  const used = savedIn(state.usage, SHOWN_DAYS, now);
+  const used = daysShown(state.usage, now);
   const people = (count) => new Set(savedIn(state.usage, count, now).flatMap((day) => day.people));
   const daysUsed = (person) => used.filter((day) => day.people.includes(person)).length;
   const commands = commandTotals(used);
@@ -184,6 +202,7 @@ export function usageReport(now = Date.now()) {
     within: runs ? mostWithin(used, runs) : null,
     commands: commands.slice(0, TOP_COMMANDS),
     others: Math.max(0, commands.length - TOP_COMMANDS),
+    posts: postTotals(used),
     days: lastDays(HISTORY_DAYS, now).map((day) => ({ day, runs: runsIn(state.usage[day]), people: state.usage[day]?.people.length ?? 0 })),
   };
 }
@@ -208,4 +227,4 @@ export function botUsage(now = Date.now()) {
 }
 
 // how many commands a server ran in the last 30 days, for the servers list
-export const runsLately = (usage, now = Date.now()) => sum(savedIn(usage, SHOWN_DAYS, now), runsIn);
+export const runsLately = (usage, now = Date.now()) => sum(daysShown(usage, now), runsIn);

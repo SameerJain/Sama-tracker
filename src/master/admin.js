@@ -1,4 +1,4 @@
-import { isMultiGuild, save, serverKeys, state } from '../store.js';
+import { save, serverKeys, state } from '../store.js';
 import { FUN_LIMITS } from '../message-settings.js';
 import { PRICES } from './usage.js';
 import { clearFunPosts, switchFunLanguage } from '../fun/index.js';
@@ -10,10 +10,9 @@ import { secondsNow } from '../time.js';
 import { runsUntil } from '../tracker/saved-tournament.js';
 import { undoActivity } from './activity.js';
 import { audit } from './audit.js';
-import { connectedServer, serverName, servers } from './bot.js';
 import { configSummary } from './readiness.js';
 import { deleteServer, resetSettings } from './server-data.js';
-import { reasonOf } from './users.js';
+import { controlActions } from './server-controls.js';
 
 // how long the bot can keep a server's data after the bot leaves it, in days
 export const RETENTION = {
@@ -25,7 +24,9 @@ export const RETENTION = {
 export const FEEDBACK_STATUSES = { open: 'Open', investigating: 'Investigating', resolved: 'Resolved' };
 
 // a preset changes too much to do by accident, and the rest can't be taken back. the page asks first and sends confirmed along
-export const NEEDS_YES = new Set(['apply-preset', 'reset-settings', 'delete-server', 'clear-fun-queue', 'block-server']);
+export const NEEDS_YES = new Set([
+  'apply-preset', 'reset-settings', 'delete-server', 'clear-fun-queue', 'block-server', 'server-off', 'leave-server', 'erase-server', 'feature-off',
+]);
 
 const TOURNAMENT_GONE = 'That tournament isn\'t here anymore. Refresh the page.';
 // hasOwn, since the id comes from the browser and could be __proto__
@@ -184,20 +185,5 @@ export const botActions = {
     audit(viewer, 'Changed how long data is kept', RETENTION[days]);
     return { said: 'Saved how long to keep a server\'s data.' };
   },
-  // takes the bot out of a server and keeps it out, which that server's own managers can't undo. what's saved for it stays
-  'block-server': async (viewer, { id, reason }) => {
-    if (!isMultiGuild() || !servers().some((each) => each.id === id)) return { error: "That server isn't in the list anymore. Refresh the page." };
-    const name = serverName(id);
-    await connectedServer(id)?.leave();
-    state.blockedServers[id] = { at: secondsNow(), by: viewer.name, name, reason: reasonOf(reason) };
-    audit(viewer, 'Blocked a server', name);
-    return { said: `Blocked ${name}. If someone adds the bot back, it leaves again.` };
-  },
-  'unblock-server': (viewer, { id }) => {
-    if (!Object.hasOwn(state.blockedServers, id)) return { error: "That server isn't blocked anymore. Refresh the page." };
-    const { name } = state.blockedServers[id];
-    delete state.blockedServers[id];
-    audit(viewer, 'Unblocked a server', name);
-    return { said: `Unblocked ${name}. Someone with Manage Server there can add the bot again.` };
-  },
+  ...controlActions,
 };

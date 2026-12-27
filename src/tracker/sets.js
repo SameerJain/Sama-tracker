@@ -2,6 +2,7 @@ import * as startgg from '../startgg/index.js';
 import * as embeds from '../embeds/index.js';
 import { MAJOR_UPSET, scoreText, upsetFactor } from '../format.js';
 import { state, save } from '../store.js';
+import { countPost } from '../master/usage.js';
 import { messageEnabled, resultColors, setCounts } from '../message-settings.js';
 import { HOUR, secondsNow } from '../time.js';
 import { playingIn } from './pings.js';
@@ -94,6 +95,7 @@ async function postSet(postChannel, { set, from }, players) {
   if (setCounts('sets', set) && messageEnabled('sets', set.completedAt)) {
     try {
       const sent = await sendResult(postChannel, set);
+      countPost('sets');
       watchPost('resultPosts', sent, set, { at: secondsNow(), outcome: startgg.outcomeOf(set), reset: false });
     } catch (err) {
       console.error(`posting set ${set.id} failed:`, err.message);

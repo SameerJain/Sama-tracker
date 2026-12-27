@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test, { after, beforeEach } from 'node:test';
-import '../helpers/bot.js';
+import { postCounts } from '../helpers/post-counts.js';
 import { state } from '../../src/store.js';
 import * as espn from '../../src/fun/espn.js';
 import * as embeds from '../../src/embeds/index.js';
@@ -118,9 +118,11 @@ test('the final card is green for a win and red for a loss, with the other team\
 test('a new final posts once in the channel with no pings', async () => {
   scheduled = [event({ id: '1' })];
   state.messages = { bills: true };
+  state.usage = {};
   const posts = channel();
   await postGameResults('bills', posts);
   assert.equal(posts.sent.length, 1);
+  assert.deepEqual(postCounts(), { bills: 1 });
   assert.deepEqual(posts.sent[0].allowedMentions, { parse: [] });
   assert.match(JSON.stringify(posts.sent[0].embeds), /Bills 33.*Raiders 30/);
   assert.deepEqual(state.billsPosted, ['1']);

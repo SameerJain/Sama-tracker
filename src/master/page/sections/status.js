@@ -25,6 +25,7 @@ export function heading(page) {
 
 function pauseStatus(pause) {
   if (!pause) return 'Running';
+  if (pause.off) return markup`<b>The bot's owner switched it off here.</b>`;
   const what = pause.trial
     ? 'The trial ended, so everything is paused.'
     : pause.what === 'all'

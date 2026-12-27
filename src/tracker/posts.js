@@ -1,5 +1,6 @@
 import { RESTJSONErrorCodes } from 'discord.js';
 import * as embeds from '../embeds/index.js';
+import { countPost } from '../master/usage.js';
 import { messageEnabled } from '../message-settings.js';
 import { state, save } from '../store.js';
 import { secondsNow } from '../time.js';
@@ -24,8 +25,10 @@ export async function sendCards(postChannel, cards, stillOn = () => true) {
 }
 
 // the switch gets checked before each message in case it's turned off partway
-export function post(cards, type, dueAt, postChannel = currentChannel()) {
-  return sendCards(postChannel, cards, () => !state.emergency?.killed && messageEnabled(type, dueAt));
+export async function post(cards, type, dueAt, postChannel = currentChannel()) {
+  const sent = await sendCards(postChannel, cards, () => !state.emergency?.killed && messageEnabled(type, dueAt));
+  if (sent.length) countPost(type);
+  return sent;
 }
 
 // ids only ever form a mention. anything with mention syntax in it stays out instead of going in as text

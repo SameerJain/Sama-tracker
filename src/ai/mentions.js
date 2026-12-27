@@ -1,6 +1,6 @@
 // only direct mentions in a served guild reach the read-only helper.
 import { inGuildContext, isMultiGuild, postsChannelId, state } from '../store.js';
-import { commandsOn, commandsPaused } from '../message-settings.js';
+import { commandsOn, commandsPaused, offEverywhere } from '../message-settings.js';
 import { askSmash } from './ask.js';
 import { logAskHistory } from './ask-history.js';
 import { countQuestion } from './daily-limit.js';
@@ -9,7 +9,7 @@ import { t } from '../i18n/index.js';
 import { asCommand } from '../startgg/index.js';
 
 function canAnswer(message) {
-  if (state.emergency?.killed || commandsPaused() || !commandsOn('ask')) return false;
+  if (state.emergency?.killed || commandsPaused() || !commandsOn('ask') || offEverywhere('commands', 'ask')) return false;
   if (state.messages.mentionsAnywhere) return true;
   const main = postsChannelId();
   return main && (message.channelId === main || (message.channel?.isThread?.() && message.channel.parentId === main));

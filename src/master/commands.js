@@ -1,5 +1,5 @@
 import { ApplicationCommandOptionType } from 'discord.js';
-import { AI_GROUPS, activePause, aiAllowed, commandsOn, messageSettings, wrappedClosed } from '../message-settings.js';
+import { AI_GROUPS, activePause, aiAllowed, commandsOn, messageSettings, offEverywhere, wrappedClosed } from '../message-settings.js';
 import { turnedOff } from '../commands/access.js';
 import { handleAutocomplete } from '../commands/autocomplete.js';
 import { handleButton } from '../commands/buttons.js';
@@ -57,8 +57,12 @@ async function answer(request, handler, guildId, guild, by) {
   return { ok: true, messages: interaction.messages };
 }
 
+// one the bot's owner switched off in every server. only its own staff can still try it, and only on the page
+const offForAll = ({ name }) => offEverywhere('commands', groupOf(name)) && `/${name} is switched off everywhere for now, by the bot's owner.`;
+
 // why a command can't post in discord right now, or nothing when it can
 function cantPost({ name }) {
+  if (offForAll({ name })) return offForAll({ name });
   if (isOff(name)) {
     return messageSettings().webOnly && webOnlyCommand(name)
       ? `/${name} only changes on this page while Website-only controls is on. Turn that off under Features to run it in Discord.`
@@ -77,6 +81,7 @@ export const DISCORD_ONLY = ['registration-warn', 'matchmaking search'];
 // the switches are for discord, but these hold on the website too, or nothing when it can run
 function cantRun({ name }, { level }, discord) {
   const group = groupOf(name);
+  if (offForAll({ name }) && !atLeast(level, 'admin')) return offForAll({ name });
   if (!discord && DISCORD_ONLY.includes(name)) return `/${name} pings people, so it only runs in Discord.`;
   if (AI_GROUPS.includes(group) && !aiAllowed() && !atLeast(level, 'owner')) return `/${name} isn't open to this server yet. Ask in the support server: ${SUPPORT}`;
   if (group === 'wrapped') return wrappedClosed();

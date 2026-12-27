@@ -1,4 +1,5 @@
 import { inGuildContext, state } from '../store.js';
+import { serverOff } from '../message-settings.js';
 import { accessIn, turnedAway } from './access.js';
 import { asActor } from './activity.js';
 import { NEEDS_YES, botActions, pageActions } from './admin.js';
@@ -82,6 +83,8 @@ export async function serverAction(viewer, guildId, action, params = {}) {
     if (state.emergency.killed && !(action === 'command' && params.name === 'sama-status' && viewer.owner)) {
       return { error: 'The bot is stopped right now, so nothing here can change.' };
     }
+    // its data is still theirs to delete
+    if (serverOff(guildId) && !['delete-server', 'export-server'].includes(action)) return { error: "The bot's owner switched it off in this server, so nothing here can change." };
     const locked = SETUP.has(action) && setupLocked(access.level);
     if (locked) return { error: locked };
     const who = { by: viewer.id, name: viewer.name, what: sourceOf(action, params) };

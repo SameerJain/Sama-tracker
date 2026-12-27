@@ -389,6 +389,8 @@ export default {
   'Someone with Manage Server can switch the setup commands, on the bot\'s website.': 'Alguien con el permiso Gestionar servidor puede encender o apagar los comandos de configuración en el sitio web del bot.',
   'AI commands aren\'t open to this server yet. Ask in the support server: {0}': 'Los comandos de IA todavía no están abiertos para este servidor. Pregunta en el servidor de soporte: {0}',
   'The bot is stopped by its owner right now.': 'Su dueño tiene el bot detenido ahora mismo.',
+  'The bot\'s owner switched it off in this server.': 'El dueño del bot lo apagó en este servidor.',
+  'That one is switched off everywhere for now, by the bot\'s owner.': 'El dueño del bot tiene eso apagado en todos lados por ahora.',
   '-# Every set, stream alert, match call, next opponent, top 8 and reg reminder that\'s switched on here posts from it.': '-# De este torneo se publica cada set, aviso de stream, llamado de partida, próximo rival, top 8 y recordatorio de inscripción que esté activado aquí.',
   '{0} is already tracked.': '{0} ya está seguido.',
   'Saved list': 'Lista guardada',

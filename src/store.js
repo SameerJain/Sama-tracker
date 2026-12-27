@@ -115,6 +115,8 @@ export const isMultiGuild = () => process.env.MULTI_GUILD === 'true';
 // aiLimits is { dollars, questions }: what claude can cost a day, and how many questions one person gets a day.
 // optedOut are discord ids that deleted their data and shouldn't be saved again from a tournament's list.
 // blockedServers are the ones the bot's owner keeps it out of, by id: { at, by, name, reason }.
+// serversOff are the ones the owner switched the bot off in without leaving, by id, in the same shape.
+// offEverywhere is { commands, posts }: the command groups and automatic posts the owner switched off in every server at once.
 // perksSet means every server saved before perks already got them.
 // dmsSent are the 1-hour DMs that went out, as `discordId:tournamentId:reg|start:time` (1000 kept), so someone in two
 // servers that both track a tournament gets each DM once.
@@ -146,14 +148,15 @@ const emptyGuild = {
 // read their guild's copy through the state proxy below. deploy is one per bot. the fun queues and the sports
 // rotation are one per bot too: posts get made ahead at startup, outside any server, so a per-server copy
 // would save them where no command reads them. dmsSent is one per bot since a DM goes to the person, not a server
-const GLOBAL_KEYS = new Set(['deploy', 'guilds', 'funQueue', 'funModel', 'billsMeta', 'sabresMeta', 'dmsSent', 'newGroupsSet', 'setupGroupSet', 'feedbackGroupSet', 'wrappedGroupSet', 'emergency', 'retention', 'ops', 'users', 'webSessions', 'audit', 'aiLimits', 'optedOut', 'blockedServers', 'perksSet']);
+const GLOBAL_KEYS = new Set(['deploy', 'guilds', 'funQueue', 'funModel', 'billsMeta', 'sabresMeta', 'dmsSent', 'newGroupsSet', 'setupGroupSet', 'feedbackGroupSet', 'wrappedGroupSet', 'emergency', 'retention', 'ops', 'users', 'webSessions', 'audit', 'aiLimits', 'optedOut', 'blockedServers', 'serversOff', 'offEverywhere', 'perksSet']);
 const empty = {
   ...structuredClone(emptyGuild),
   deploy: null, guilds: {}, funQueue: {}, funModel: null, billsMeta: {}, sabresMeta: {}, dmsSent: [], newGroupsSet: true, setupGroupSet: true, feedbackGroupSet: true, wrappedGroupSet: true,
   emergency: { killed: false, awaiting: null, at: null },
   retention: { days: 90 },
   ops: {},
-  users: {}, webSessions: {}, audit: [], aiLimits: { dollars: 5, questions: 25 }, optedOut: [], blockedServers: {}, perksSet: true,
+  users: {}, webSessions: {}, audit: [], aiLimits: { dollars: 5, questions: 25 }, optedOut: [], blockedServers: {}, serversOff: {},
+  offEverywhere: { commands: [], posts: [] }, perksSet: true,
 };
 
 function isPlainObject(value) {

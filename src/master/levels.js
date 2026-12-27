@@ -59,11 +59,17 @@ export const BOT_ACTIONS = {
   retention: 'owner',
   'block-server': 'owner',
   'unblock-server': 'owner',
+  'server-off': 'owner',
+  'server-on': 'owner',
+  'leave-server': 'owner',
+  'erase-server': 'owner',
+  'feature-off': 'owner',
+  'feature-on': 'owner',
 };
 
 // what can't be taken back also needs a login from the last few minutes, so a stolen cookie isn't enough. discord
 // can't be told to ask for a password again, so it doesn't stop someone at the owner's own computer. stopping the bot isn't
 // here, since that can't wait
 export const needsRecentLogin = (action, { op } = {}) => (
-  ['delete-server', 'export-server', 'download-everything', 'make-admin', 'remove-admin'].includes(action)
+  ['delete-server', 'erase-server', 'export-server', 'download-everything', 'make-admin', 'remove-admin'].includes(action)
   || (action === 'emergency' && ['rollback', 'deploy'].includes(op)));

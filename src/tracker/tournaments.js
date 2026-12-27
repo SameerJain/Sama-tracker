@@ -1,5 +1,6 @@
 import * as startgg from '../startgg/index.js';
 import { state, save } from '../store.js';
+import { countPost } from '../master/usage.js';
 import { BIG_EVENT_ATTENDEES, hasTooBigEvent, messageEnabled, messageSettings, trackingRoom } from '../message-settings.js';
 import { isOptedOut, registrants, serverMembers } from '../accounts.js';
 import { cantMakeEvents, ensureDiscordEvent } from '../discord-events.js';
@@ -32,8 +33,9 @@ export async function addDiscordEvent(tournament, guild) {
   const found = await startgg.getRegistrationById(tournament.id);
   // a TO can stop tracking it while start.gg answers
   if (!tournament.tracked || !found || !(found.startAt > secondsNow())) return false;
-  const { error } = await ensureDiscordEvent(found, guild);
+  const { error, isNew } = await ensureDiscordEvent(found, guild);
   if (error) console.error(`discord event for ${named(tournament)}: ${error}`);
+  if (isNew) countPost('events');
   return !error;
 }
 

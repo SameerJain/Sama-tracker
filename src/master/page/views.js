@@ -6,6 +6,7 @@ import { data, profile, sessions } from './sections/account.js';
 import { aiLimits, backup, developerStats, emergency, funPosts, log, retention } from './sections/controls.js';
 import { activity, feedback, latestChanges, questions } from './sections/history.js';
 import { matchmaking, organizers, pings, socialLinks } from './sections/people.js';
+import { commandFeatures, mostUsed, pickedSettings, postFeatures } from './sections/popular.js';
 import { addServer, blockedServers, everyServer, myServers } from './sections/servers.js';
 import { autoPosts, channels, features, funLimits, presets, replies } from './sections/settings.js';
 import { heading, pauseServer, readyCheck } from './sections/status.js';
@@ -43,8 +44,9 @@ const TABS = {
   admin: [
     { tab: '', name: 'Accounts', parts: [users] },
     { tab: 'servers', name: 'Servers', parts: [everyServer, blockedServers, checks] },
+    { tab: 'features', name: 'Features', parts: [commandFeatures, postFeatures, pickedSettings], needs: 'popular' },
+    { tab: 'usage', name: 'Usage', parts: [botUsage, mostUsed], needs: 'usage' },
     { tab: 'feedback', name: 'Feedback', parts: [feedback] },
-    { tab: 'usage', name: 'Usage', parts: [botUsage], needs: 'usage' },
     { tab: 'controls', name: 'Controls', parts: [emergency, funPosts, aiLimits, retention, backup, developerStats], needs: 'emergency' },
     { tab: 'log', name: 'Log', parts: [log], needs: 'audit' },
   ],
@@ -73,6 +75,9 @@ function notices({ me: { viewer, stopped, unsure }, route, snap, win }) {
     (snap.stopped ?? stopped) &&
       markup`The bot is stopped on every server, so nothing posts or answers.
         ${viewer.owner && markup` <a href="/admin/controls">Start it again</a>`}`,
+    snap.serverOff &&
+      markup`The bot's owner switched it off in this server, so nothing posts or answers and nothing here can change.
+        ${viewer.owner && markup` <a href="/admin/servers">Switch it back on</a>`}`,
     viewer.recovery && 'You logged in with the recovery key. It lasts an hour.',
     viewer.locked && markup`${viewer.locked} <a href="${again}">Log in again</a>`,
     route.area === 'servers' && unsure && "Discord didn't answer about every server, so one can be missing here. Refresh in a minute.",

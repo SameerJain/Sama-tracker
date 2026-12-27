@@ -36,6 +36,15 @@ export const facts = (...rows) => markup`
     ${rows.filter(Boolean).map(([name, value]) => markup`<dt>${name}</dt><dd>${value}</dd>`)}
   </dl>`;
 
+// a number with a bar for how much it is of the most one. the number is what a screen reader gets
+export const meter = (count, most, text = count) => markup`
+  <span class="meter">
+    <svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
+      <rect width="${most ? Math.round((count / most) * 100) : 0}" height="8"/>
+    </svg>
+    ${text}
+  </span>`;
+
 // a longer table gets a box that narrows it down
 const LONG = 20;
 const FILTER = markup`<input type="search" data-filter aria-label="Filter this list" placeholder="Filter this list">`;

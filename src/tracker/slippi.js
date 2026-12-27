@@ -2,6 +2,7 @@ import * as startgg from '../startgg/index.js';
 import * as slippi from '../slippi/index.js';
 import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
+import { countPost } from '../master/usage.js';
 import { messageEnabled, trackingRoom } from '../message-settings.js';
 import { DAY, secondsNow } from '../time.js';
 import { askTogether } from './channels.js';
@@ -89,6 +90,7 @@ export async function postRankChanges(postChannel = currentChannel()) {
       try {
         const { files, characterFile } = await slippi.slippiArt(next);
         await sendQuietly(postChannel, { embeds: [embeds.rankChange(next, before, state.players, { characterFile })], files });
+        countPost('slippi');
         Object.assign(entry, next);
         // saved per post so a crash can't post it again
         save();
@@ -126,7 +128,10 @@ export async function postSeasonWrapUp(latest, postChannel = currentChannel(), c
   // skipped while off stays skipped, so that marks it too. a failed send stays unmarked to try again
   if (messageEnabled('slippi', secondsOf(ended.endedAt))) {
     const card = embeds.seasonWrapUp(ended, finishers(latest, ended), state.players);
-    if (card) await sendQuietly(postChannel, { embeds: [card.embed], files: card.files });
+    if (card) {
+      await sendQuietly(postChannel, { embeds: [card.embed], files: card.files });
+      countPost('slippi');
+    }
   }
   state.slippiWrapped = [...state.slippiWrapped, ended.name].slice(-SEASONS_WRAPPED_KEPT);
 }

@@ -1,9 +1,9 @@
 import { setTimeout as wait } from 'node:timers/promises';
 import { serverMembers } from '../accounts.js';
-import { inGuildContext, isMultiGuild, postsChannelId, state } from '../store.js';
+import { guildId, inGuildContext, isMultiGuild, postsChannelId, state } from '../store.js';
 import {
   AI_GROUPS, CHANNEL_AREAS, FUN_LIMITS, LIST_POSTS, MESSAGE_TYPES, PLAYER_POSTS, REG_REMINDER_LABELS, STARTING_LISTS, STAT_REPLY_MODES,
-  SWITCH_ABOUT, THREAD_MODES, TOURNAMENT_POSTS, activePause, aiAllowed, hasTooBigEvent, messageSettings, savedList, switchedOn, wrappedClosed,
+  SWITCH_ABOUT, THREAD_MODES, TOURNAMENT_POSTS, activePause, aiAllowed, hasTooBigEvent, messageSettings, savedList, serverOff, switchedOn, wrappedClosed,
 } from '../message-settings.js';
 import { COMMAND_GROUPS, STAT_COMMANDS, notificationOption } from '../commands/groups.js';
 import { FEEDBACK_TYPES } from '../commands/options.js';
@@ -18,6 +18,7 @@ import { COMMANDS, DISCORD_ONLY, isOff } from './commands.js';
 import { FEATURES } from './features.js';
 import { BOT_ACTIONS, SERVER_ACTIONS, atLeast } from './levels.js';
 import { canSee } from './options.js';
+import { popularity } from './popular.js';
 import { PRESETS } from './presets.js';
 import { latestDeployments } from './railway.js';
 import { readiness } from './readiness.js';
@@ -78,6 +79,8 @@ const savedData = (guild, level) => ({
   },
   toRole: state.toRole,
   stopped: Boolean(state.emergency.killed),
+  serverOff: serverOff(guildId()),
+  offEverywhere: state.offEverywhere,
   allowed: { ai: aiAllowed(), wrapped: !wrappedClosed(), unlimited: !isMultiGuild() || Boolean(state.perks?.unlimited) },
   socials: state.socials,
   discordEvents: state.discordEvents,
@@ -206,6 +209,7 @@ const serverRow = ({ id, name, icon, here }) => inGuildContext(id, () => ({
   icon,
   here,
   left: state.left,
+  off: state.serversOff[id] ?? null,
   members: connectedServer(id)?.memberCount ?? null,
   players: Object.keys(state.players).length,
   tournaments: Object.values(state.tournaments).filter(({ tracked, resultsPosted }) => tracked && !resultsPosted).length,
@@ -222,7 +226,8 @@ export async function adminSnapshot(viewer) {
     owner: viewer.owner,
     can: allowed(BOT_ACTIONS, viewer.owner ? 'owner' : 'admin'),
     multi: isMultiGuild(),
-    servers: rows.map(({ feedback, ...row }) => row),
+    // why one is off is only for the owner, who wrote it
+    servers: rows.map(({ feedback, off, ...row }) => ({ ...row, off: viewer.owner ? off : off && { at: off.at, by: off.by } })),
     feedback: rows.flatMap(({ id, name, feedback }) => feedback.map((entry) => ({ ...entry, server: { id, name } }))).sort((a, b) => b.at - a.at),
     feedbackTypes: FEEDBACK_TYPES,
     feedbackStatuses: FEEDBACK_STATUSES,
@@ -232,6 +237,13 @@ export async function adminSnapshot(viewer) {
       audit: state.audit,
       blockedServers: Object.entries(state.blockedServers).map(([id, entry]) => ({ id, ...entry })),
       usage: botUsage(),
+      popular: popularity(),
+      offEverywhere: state.offEverywhere,
+      // what each setting's values are called
+      statReplyModes: STAT_REPLY_MODES,
+      threadModes: THREAD_MODES,
+      startingLists: STARTING_LISTS,
+      regReminderLabels: REG_REMINDER_LABELS,
       spentToday: spentToday(),
       aiLimits: state.aiLimits,
       funModel: Object.hasOwn(PRICES, state.funModel) ? state.funModel : MODEL,

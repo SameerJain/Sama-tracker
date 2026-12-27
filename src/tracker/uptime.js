@@ -2,7 +2,7 @@ import { ActivityType, Status } from 'discord.js';
 import * as embeds from '../embeds/index.js';
 import * as startgg from '../startgg/index.js';
 import { t } from '../i18n/index.js';
-import { countMinute } from '../master/usage.js';
+import { countMinute, countPost } from '../master/usage.js';
 import { messageEnabled } from '../message-settings.js';
 import { guildId, readHeartbeat, save, state, writeHeartbeat } from '../store.js';
 import { secondsNow } from '../time.js';
@@ -96,7 +96,8 @@ async function sendNotice(postChannel, deploy, outage, where = '') {
   const server = guildId() ?? 'single';
   const downtime = messageEnabled('backOnline') ? outage : null;
   const fresh = deploy && state.deployNotice?.id !== deploy.id;
-  const update = fresh && messageEnabled('updates') && (deploy.message !== ARCHIVE_COMMIT || messageEnabled('archive_updates'));
+  const kind = deploy?.message === ARCHIVE_COMMIT ? 'archive_updates' : 'updates';
+  const update = fresh && messageEnabled('updates') && messageEnabled(kind);
   // one that doesn't post counts as seen, so turning updates on won't post an old version
   if (fresh && !update) markSeen(deploy);
   if (sending.has(server) || (!update && !downtime)) return;
@@ -104,7 +105,9 @@ async function sendNotice(postChannel, deploy, outage, where = '') {
   try {
     const card = update ? embeds.deployUpdate(deploy, downtime, CATCH_UP_HOURS) : embeds.backOnline(downtime, CATCH_UP_HOURS);
     await sendCard(await areaChannel('updates', postChannel), card);
-    if (update) markSeen(deploy);
+    if (!update) return;
+    countPost(kind);
+    markSeen(deploy);
   } catch (err) {
     console.error(`posting ${update ? 'the bot update' : 'the back online notice'} failed${where}:`, err.message);
   } finally {

@@ -2,6 +2,7 @@ import * as startgg from '../startgg/index.js';
 import * as embeds from '../embeds/index.js';
 import { t } from '../i18n/index.js';
 import { guildId, state, save } from '../store.js';
+import { countPost } from '../master/usage.js';
 import { playersFor, messageEnabled, setCounts } from '../message-settings.js';
 import { secondsNow } from '../time.js';
 import { linkedTo, pingIds, playingIn, sendAlert } from './pings.js';
@@ -100,6 +101,7 @@ export async function postStreamAlerts(postChannel = currentChannel(), confirmAf
     if (Date.now() - first.at < confirmAfter - EARLY_MS) continue;
     const ids = streamPingIds(set);
     if (!await announce(postChannel, set, ids)) continue;
+    countPost('streams');
     waiting.delete(set.id);
     state.streamPinged.push({ setId: set.id, discordIds: ids });
     state.streamed.push(set.id);

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
 import { EmbedBuilder } from 'discord.js';
 import { crewPlayer, tracked, event, node, result } from '../helpers/fixtures.js';
+import { postCounts } from '../helpers/post-counts.js';
 import { mockApi } from '../helpers/startgg.js';
 import { state } from '../../src/store.js';
 import { handleCommand } from '../../src/commands/index.js';
@@ -143,6 +144,7 @@ test('muted automatic messages are consumed without posting or replaying them la
   state.streamed = [];
   state.called = [];
   state.tournaments = {};
+  state.usage = {};
   let current = { ...node('muted-set', now), state: 3 };
   mockApi(() => ({ p10: { sets: { nodes: [current] } } }));
   await tracker.postNewSets(channel);
@@ -188,6 +190,7 @@ test('muted automatic messages are consumed without posting or replaying them la
   // off for the tournament too, so start.gg is not asked and the reminder stays where it was
   assert.equal(state.tournaments[1].reminder.next, 0);
   assert.equal(sent.length, 3);
+  assert.deepEqual(postCounts(), { sets: 1, streams: 1, calls: 1 }, 'only what went out counts');
 });
 
 // answers only for the players a query names, like start.gg does, and keeps who got asked about

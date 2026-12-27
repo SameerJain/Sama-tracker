@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test, { beforeEach } from 'node:test';
 import { existsSync } from 'node:fs';
+import { postCounts } from '../helpers/post-counts.js';
 import '../helpers/startgg.js';
 
 const { state } = await import('../../src/store.js');
@@ -98,11 +99,13 @@ test('ranks use slippi.gg\'s cutoffs, and grandmaster needs a daily placement', 
 });
 
 test('a rank up posts once, with the rating change and no pings', async () => {
+  state.usage = {};
   watching('a', 'AAA#1', 'Gold 1', 1450);
   users.a = user({ uid: 'a', code: 'AAA#1', rating: 1560 });
   const posts = channel();
   await postRankChanges(posts);
   assert.equal(posts.sent.length, 1);
+  assert.deepEqual(postCounts(), { slippi: 1 });
   const [up] = posts.sent;
   assert.deepEqual(up.allowedMentions, { parse: [] });
   assert.match(JSON.stringify(up.embeds), /"title":"Slippi rank change · AAA ranked up to Gold 2".*\+110\.0.*Was Gold 1.*10-5/);
@@ -179,9 +182,11 @@ test('a finished season gets one wrap-up with final ranks, climbers and what the
   watching('c', 'CCC#3', 'Pending', 1100);
   users.c = user({ uid: 'c', code: 'CCC#3', rating: 1100, updates: 3, history: [past('Season 5', 1100, 2, 1, endedAt)] });
 
+  state.usage = {};
   const posts = channel();
   await postRankChanges(posts);
   assert.equal(posts.sent.length, 1);
+  assert.deepEqual(postCounts(), { slippi: 1 });
   const [wrap] = posts.sent;
   const text = JSON.stringify(wrap.embeds);
   assert.match(text, /"title":"Slippi Season 5 wrap-up"/);

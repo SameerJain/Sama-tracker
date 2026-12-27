@@ -94,11 +94,13 @@ Under **Posts and channels**, pick an automatic post and press **Post now**. It 
 
 ### Usage
 
-A server's **Usage** page shows the last 30 days: how many different people used the bot today, this week and this month, how many came back on another day, how many commands ran and how many worked, how long answers took, and the 10 most used commands. Button presses and answered @mentions count too. **Day by day** has the last 14 days.
+A server's **Usage** page shows the last 30 days: how many different people used the bot today, this week and this month, how many came back on another day, how many commands ran and how many worked, how long answers took, the 10 most used commands, and how often each automatic post went out. Button presses and answered @mentions count too. **Day by day** has the last 14 days.
 
-**Admin → Usage** adds the bot's uptime, how often start.gg asked it to slow down, and an estimate of what Claude's answers cost, split into fun posts and everything else (the Smash helper and sam.ai rewrites), by model and in total. The cost goes by the prices in `src/master/usage.js` and leaves out answers that timed out. sam.ai pays for its own.
+**Admin → Usage** charts commands a day for every server together, ranks every command by how much it's used and in how many servers, and lists the ones nobody ran in 30 days. It also has the bot's uptime, how often start.gg asked it to slow down, and an estimate of what Claude's answers cost, split into fun posts and everything else (the Smash helper and sam.ai rewrites), by model and in total. The cost goes by the prices in `src/master/usage.js` and leaves out answers that timed out. sam.ai pays for its own.
 
-The owner's own commands and anything run on the website don't count, and neither do DMs. Only totals are saved, for 35 days. People are saved as a scrambled code that can't be turned back into an id without `MASTER_KEY`, or without `DISCORD_CLIENT_SECRET` when there's no key, and never with what they ran or typed. Changing that key starts the people counts over.
+**Admin → Features** is the owner's. For each group of commands and each automatic post, it shows how many servers have it on and how much it got used or posted in 30 days, and under **Settings**, what servers picked. It has no server names, only counts.
+
+The owner's own commands and anything run on the website don't count, and neither do DMs. A post counts once however many messages it took. Posts are counted from the first version that has this page, so they start at 0. Only totals are saved, for 35 days. People are saved as a scrambled code that can't be turned back into an id without `MASTER_KEY`, or without `DISCORD_CLIENT_SECRET` when there's no key, and never with what they ran or typed. Changing that key starts the people counts over.
 
 ### Questions and activity
 
@@ -137,10 +139,27 @@ Switches, tracked players and saved data stay as they are. Posts that came due d
 These pages are under **Admin**, for the bot's owner and the admins they pick.
 
 - **Accounts** lists everyone who logged in, with buttons to log someone out everywhere, block them from the website, or make them an admin. Only the owner makes or removes admins. An account goes by itself 90 days after its last login.
-- **Servers** lists every server with its size and use. The owner opens **AI answers** (the Smash helper, sam.ai and the fun commands) and **No limits** for each one. See [limits per server](#limits-per-server). **Block** takes the bot out of a server and keeps it out until the owner unblocks it. What's saved for that server stays. **Run a check now** starts the tournament, reminder or DM check without waiting.
+- **Servers** lists every server with its size and use. The owner opens **AI answers** (the Smash helper, sam.ai and the fun commands) and **No limits** for each one. See [limits per server](#limits-per-server). **Controls** has what the owner can do about one server, see [below](#when-something-goes-wrong). **Run a check now** starts the tournament, reminder or DM check without waiting.
+- **Features** is the owner's: what's used, what servers pick, and a switch for each feature in every server at once.
+- **Usage** is the owner's too. Both are under [Usage](#usage).
 - **Feedback** lists what people sent with `/feedback`. Mark each one **Open**, **Investigating** or **Resolved**. Nobody gets told when a status changes. Someone can send 5 in 24 hours, and each server keeps its last 200.
 - **Controls** is the owner's: stopping the bot, the model for fun posts, how much Claude can cost, how long to keep a server's data after it removes the bot, and the running version.
 - **Log** has the last 1,000 staff logins and everything staff did.
+
+### When something goes wrong
+
+The owner has these on the website, from the smallest to the biggest. Each one works right away, asks first and goes in the log.
+
+| Do this | Where | What happens |
+|---|---|---|
+| Switch one feature off everywhere | **Admin → Features** | That group of commands, or that post, stops in every server. Each server's own switch stays how it was. |
+| **Switch off** a server | **Admin → Servers → Controls** | The bot stays there but does nothing: no commands, no posts, and nothing to change on the website but deleting its data. **Switch back on** skips what came due meanwhile. |
+| **Leave** | the same place | The bot leaves the server. Its data stays until the usual cleanup, and they can add the bot back. |
+| **Block** | the same place | The bot leaves, and leaves again if someone adds it back, until the owner unblocks it. |
+| **Delete everything** | the same place | The bot leaves and that server's data is deleted. There's no undo, and it needs a recent login. |
+| **Stop the bot** | **Admin → Controls** | Every server at once. |
+
+Switching a server off or blocking it takes a reason, which only the owner sees.
 
 **Stop the bot** stops Discord commands, @mentions and automatic posts on **every server**, and asks first. The website keeps working, and **Start it again** resumes. To stop the bot in one server, [pause it](#pausing-one-server) instead.
 

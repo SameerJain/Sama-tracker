@@ -2,6 +2,7 @@ import * as startgg from '../startgg/index.js';
 import * as embeds from '../embeds/index.js';
 import { t } from '../i18n/index.js';
 import { state, save } from '../store.js';
+import { countPost } from '../master/usage.js';
 import { REG_REMINDER_PRESETS, messageEnabled, messageSettings } from '../message-settings.js';
 import { findRegRole } from '../commands/ping-roles.js';
 import { registrants } from '../accounts.js';
@@ -83,6 +84,7 @@ async function remindOf(tournament, postChannel) {
   // not open means it filled up, or for the early ones that it hasn't opened yet
   if (latest.isRegistrationOpen && messageEnabled('registration', deadline - schedule[due] * HOUR)) {
     await sendRegReminder(postChannel, latest, due === schedule.length - 1, () => messageEnabled('registration'));
+    countPost('registration');
   }
   reminder.next = due + 1;
   // saved per tournament so a crash can't ping it again

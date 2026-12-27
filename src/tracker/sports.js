@@ -1,6 +1,7 @@
 import * as espn from '../fun/espn.js';
 import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
+import { countPost } from '../master/usage.js';
 import { messageEnabled } from '../message-settings.js';
 import { HOUR, secondsNow } from '../time.js';
 import { sendCard } from './posts.js';
@@ -43,6 +44,7 @@ export async function postGameResults(team, postChannel = currentChannel(), sche
         const card = await finalCard(team, game, schedules[`${team} ${game.id}`] ??= espn.getDetails(team, game.id));
         if (!messageEnabled(team, game.date + RECENT_HOURS * HOUR)) continue;
         await sendCard(postChannel, card);
+        countPost(team);
         sent.push(game.id);
         save();
       }

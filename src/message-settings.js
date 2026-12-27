@@ -1,4 +1,4 @@
-import { isMultiGuild, state } from './store.js';
+import { guildId, isMultiGuild, state } from './store.js';
 import { t } from './i18n/index.js';
 import { DEFAULT_RECAP_SCHEDULE, DEFAULT_UPCOMING_SCHEDULE, wrappedYear } from './stats/reports.js';
 import { secondsNow } from './time.js';
@@ -45,9 +45,16 @@ export function switchedOn(type) {
   return SWITCHES[type]?.startsOff ? messages[type] === true : messages[type] !== false;
 }
 
+// what the bot's owner switched off from the website: the whole bot in one server, or one command group or automatic post in
+// every server, for when something breaks. a server's own switches stay how they were
+export const serverOff = (id) => Object.hasOwn(state.serversOff, id);
+export const offEverywhere = (kind, name) => Boolean(state.offEverywhere[kind]?.includes(name));
+
 // /t-o pause stops one server without touching its switches: { what: 'all' or 'posts', until }, until being unix seconds,
-// or null for until someone resumes it. trialEnds, from the Trial preset, pauses everything once it passes
+// or null for until someone resumes it. trialEnds, from the Trial preset, pauses everything once it passes. off is the bot's
+// owner switching it off there, which resuming doesn't undo
 export function activePause(now = Date.now() / 1000) {
+  if (serverOff(guildId())) return { what: 'all', until: null, off: true };
   const { pause, trialEnds } = state.messages;
   if (trialEnds && trialEnds <= now) return { what: 'all', until: null, trial: true };
   return pause && (pause.until === null || pause.until > now) ? pause : null;
@@ -60,7 +67,7 @@ export const commandsPaused = () => activePause()?.what === 'all';
 // paused stays skipped once it's back, even if no check ran in between to skip it then
 export function messageEnabled(type, dueAt) {
   const { messages } = state;
-  if (!switchedOn(type) || activePause()) return false;
+  if (!switchedOn(type) || offEverywhere('posts', type) || activePause()) return false;
   return dueAt == null || dueAt >= Math.max(messages.enabledAt?.[type] ?? 0, messages.pause?.until ?? 0);
 }
 

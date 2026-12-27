@@ -2,6 +2,7 @@ import * as startgg from '../startgg/index.js';
 import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
 import { periodSummary, weeklyPeriod } from '../stats/reports.js';
+import { countPost } from '../master/usage.js';
 import { messageEnabled, messageSettings, playersFor, savedList, savedPlayers } from '../message-settings.js';
 import { t } from '../i18n/index.js';
 import { secondsNow } from '../time.js';
@@ -54,7 +55,7 @@ export async function postWeeklyRecap(postChannel = currentChannel(), now = seco
   let failure;
   for (const type of pending.filter(canPost)) {
     try {
-      await sendWeekly(postChannel, state[WEEKLY_POSTS[type].key], () => canPost(type));
+      await sendWeekly(postChannel, type, () => canPost(type));
     } catch (err) {
       failure ??= err;
     }
@@ -78,11 +79,13 @@ async function writeWeekly(types, period, canPost) {
 }
 
 // saved after each message, so a retry never resends one that went out
-async function sendWeekly(postChannel, progress, stillOn) {
+async function sendWeekly(postChannel, type, stillOn) {
+  const progress = state[WEEKLY_POSTS[type].key];
   while (progress.sent < progress.batches.length) {
     if (!stillOn()) return;
     await sendQuietly(postChannel, { embeds: progress.batches[progress.sent] });
     progress.sent++;
+    if (progress.sent === 1) countPost(type);
     save();
   }
   progress.done = true;
@@ -124,7 +127,10 @@ export async function postWeeklyUpcoming(postChannel = currentChannel(), now = s
   if (!messageEnabled('upcoming', period.until) || period.until <= (messageSettings().upcomingChangedAt ?? 0)) return;
   const upcoming = comingUp(now, period.next);
   // marked once it's out, so a send that fails tries again at the next check
-  if (upcoming.length) await sendCards(postChannel, embeds.weeklyUpcoming(upcoming, period));
+  if (upcoming.length) {
+    await sendCards(postChannel, embeds.weeklyUpcoming(upcoming, period));
+    countPost('upcoming');
+  }
   state.weeklyUpcoming = { until: period.until };
   save();
 }

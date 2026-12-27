@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { crewPlayer, event, node, result, DAY, periodsFor as makePeriods, playedThisWeek, runPlayer, runTournament, runIn, descriptions } from '../helpers/fixtures.js';
 import { stateDir } from '../helpers/bot.js';
+import { postCounts } from '../helpers/post-counts.js';
 import { mockApi } from '../helpers/startgg.js';
 import { state, flushSave } from '../../src/store.js';
 import { commands } from '../../src/commands/definitions.js';
@@ -673,6 +674,7 @@ test('Upcoming this week is its own post: everyone tracked who registered, until
   const channel = { send: async (r) => sent.push(r) };
   // the first run after it existed starts with the next one, right after the recap that used to carry it
   state.weeklyUpcoming = undefined;
+  state.usage = {};
   await postWeeklyUpcoming(channel, until);
   assert.equal(sent.length, 0);
   assert.equal(state.weeklyUpcoming.until, until);
@@ -695,6 +697,7 @@ test('Upcoming this week is its own post: everyone tracked who registered, until
   state.messages = { upcoming: true, enabledAt: { upcoming: until + 30 } };
   await postWeeklyUpcoming(channel, until + 60);
   assert.equal(sent.length, 1);
+  assert.deepEqual(postCounts(), { upcoming: 1 });
   state.messages = {};
 });
 

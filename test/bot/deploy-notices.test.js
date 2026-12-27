@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fakeInteraction, replies } from '../helpers/interaction.js';
 import { stateDir } from '../helpers/bot.js';
+import { postCounts } from '../helpers/post-counts.js';
 
 process.env.MULTI_GUILD = 'true';
 const { state, forGuild, cleanState, flushSave } = await import('../../src/store.js');
@@ -51,6 +52,7 @@ test('each server gets one update in its own language, including after a restart
   await postStartNotice({ deploy: { ...deploy, id: 'release-2' } });
   assert.equal(first.sent.length, 2);
   assert.equal(second.sent.length, 2);
+  assert.deepEqual(postCounts(state.guilds.first.usage), { updates: 2 });
 });
 
 test('a failed send retries only the server that missed it', async () => {

@@ -1,6 +1,6 @@
 import { postsChannelId } from '../store.js';
 import * as startgg from '../startgg/index.js';
-import { MESSAGE_TYPES, activePause } from '../message-settings.js';
+import { MESSAGE_TYPES, activePause, offEverywhere } from '../message-settings.js';
 import { areaChannel, checkDmReminders, checkRegReminders, checkTournaments } from '../tracker/index.js';
 import { CantPost, forcePost } from './force.js';
 
@@ -24,6 +24,7 @@ export function postProgress({ type }, guildId) {
 
 export async function postNow({ type }, guildId, guild) {
   if (!Object.hasOwn(MESSAGE_TYPES, type)) return { error: `unknown post ${type}` };
+  if (offEverywhere('posts', type)) return { error: `${MESSAGE_TYPES[type]} is switched off everywhere for now, by the bot's owner.` };
   if (activePause()) return { error: 'This server is paused, so nothing posts there. Resume it first.' };
   if (!guild) return { error: 'Wait for the bot to connect to this server.' };
   let channel = null;

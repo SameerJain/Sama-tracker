@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
 import { crewPlayer, tracked, event, node } from '../helpers/fixtures.js';
+import { postCounts } from '../helpers/post-counts.js';
 import { mockApi } from '../helpers/startgg.js';
 import { state } from '../../src/store.js';
 import * as embeds from '../../src/embeds/index.js';
@@ -105,6 +106,7 @@ test('roll calls link the streams on the tournament page, and post without them 
     assert.match(query, /t4: tournament\(id: 4\) \{ streams/);
     return { t4: { streams: [{ streamName: 'localstream', streamSource: 'TWITCH' }, { streamName: 'backup', streamSource: 'YOUTUBE' }] } };
   });
+  state.usage = {};
   const sent = [];
   const channel = { send: async (payload) => sent.push(payload) };
   await tracker.postRollCall(tournament(), channel);
@@ -131,6 +133,7 @@ test('roll calls link the streams on the tournament page, and post without them 
   await tracker.postRollCall(tournament(), channel);
   assert.equal(asked, 0);
   assert.equal(sent.length, 2);
+  assert.deepEqual(postCounts(), { starting: 2 });
   state.messages = {};
 });
 

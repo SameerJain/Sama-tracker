@@ -1,5 +1,5 @@
 import { markup } from '../markup.js';
-import { actionButton, dateOnly, dateTime, face, mute, section, table, toggle } from '../parts.js';
+import { actionButton, actions, dateOnly, dateTime, face, folded, mute, section, table, toggle } from '../parts.js';
 import { LEVELS } from './status.js';
 
 // the servers someone can open. it's the first page after logging in
@@ -28,6 +28,44 @@ export function addServer({ me: { addable } }) {
     </section>`;
 }
 
+// what the owner can do about one server, from the easiest to undo to the one that can't be. a button about it leaves its
+// managers no way around it
+function controls({ id, name, here, off }, { isBlocked, keptDays }) {
+  const reason = 'Why? Only you see it.';
+  const about = name;
+  return folded(
+    markup`Controls<span class="unseen">: ${name}</span>`,
+    actions(
+      off
+        ? actionButton('server-on', 'Switch back on', { id, about })
+        : actionButton('server-off', 'Switch off', {
+            id,
+            about,
+            reason,
+            ask: `Switch the bot off in ${name}? It stays in the server, but no command, post or setting works there until you switch it back on.`,
+          }),
+      here &&
+        actionButton('leave-server', 'Leave', {
+          id,
+          about,
+          ask: `Take the bot out of ${name}? What's saved stays for ${keptDays} days, and they can add it back.`,
+        }),
+      !isBlocked &&
+        actionButton('block-server', 'Block', {
+          id,
+          about,
+          reason,
+          ask: `Block ${name}? The bot leaves it, and leaves again if someone adds it back. What's saved for it stays.`,
+        }),
+      actionButton('erase-server', 'Delete everything', {
+        id,
+        about,
+        ask: `Take the bot out of ${name} and delete everything saved for it? This can't be undone. They can still add the bot again, unless you block it.`,
+      }),
+    ),
+  );
+}
+
 // every server for the people who run the bot, with how much each one uses it
 export function everyServer({ snap: { servers, owner, multi, retention, blockedServers: blocked } }) {
   const gone = (left) => {
@@ -36,16 +74,13 @@ export function everyServer({ snap: { servers, owner, multi, retention, blockedS
   };
   const perk = (id, name, on, label) =>
     owner ? toggle({ 'data-setting': `perks ${name}`, 'data-server': id }, label, on) : on ? 'Yes' : 'No';
-  const block = (id, name) =>
-    !blocked.some((each) => each.id === id) &&
-    actionButton('block-server', 'Block', {
-      id,
-      about: name,
-      ask: `Block ${name}? The bot leaves it, and leaves again if someone adds it back. What's saved for it stays.`,
-      reason: 'Why? Only you see it.',
-    });
-  const row = ({ id, name, icon, here, left, members, players, tournaments, runs, perks }) => [
-    markup`<a class="named" href="/servers/${id}">${face(icon, name)}${name}</a>${!here && markup`<small>${gone(left)}</small>`}`,
+  const switchedOff = ({ at, by, reason }) => markup`
+    <small class="err">Switched off by ${by} on ${dateTime(at)}${reason && `: ${reason}`}</small>`;
+  const row = ({ id, name, icon, here, left, off, members, players, tournaments, runs, perks }) => [
+    markup`
+      <a class="named" href="/servers/${id}">${face(icon, name)}${name}</a>
+      ${!here && markup`<small>${gone(left)}</small>`}
+      ${Boolean(off) && switchedOff(off)}`,
     members ?? mute('Unknown'),
     players,
     tournaments,
@@ -53,7 +88,9 @@ export function everyServer({ snap: { servers, owner, multi, retention, blockedS
     ...(multi
       ? [perk(id, 'ai', perks.ai, `AI answers: ${name}`), perk(id, 'unlimited', perks.unlimited, `No tracking limits: ${name}`)]
       : []),
-    ...(multi && owner ? [block(id, name)] : []),
+    ...(multi && owner
+      ? [controls({ id, name, here, off }, { isBlocked: blocked.some((each) => each.id === id), keptDays: retention.days })]
+      : []),
   ];
   return section(
     `Every server (${servers.length})`,

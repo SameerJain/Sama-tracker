@@ -1,6 +1,8 @@
 import { MessageFlags } from 'discord.js';
 import { inGuildContext, isMultiGuild, postsChannelId, state } from '../store.js';
-import { activePause, commandsOn, commandsPaused, messageSettings, switchedOn, withSetup, wrappedClosed } from '../message-settings.js';
+import {
+  activePause, commandsOn, commandsPaused, messageSettings, offEverywhere, serverOff, switchedOn, withSetup, wrappedClosed,
+} from '../message-settings.js';
 import { t } from '../i18n/index.js';
 import { publicSite } from '../master/guard.js';
 import { ANYWHERE, COMMAND_GROUPS, MEMBER_SCOUT, STAT_COMMANDS, everythingOff, groupOf, webOnlyCommand } from './groups.js';
@@ -27,8 +29,13 @@ export function commandName(interaction) {
 // DMs and the test fakes, which have no guildId, read the root
 export const inGuild = (interaction, run) => inGuildContext(isMultiGuild() && interaction.guildId, run);
 
-// the owner's kill switch's answer everywhere but on the website, or null
-export const stopped = (interaction) => (state.emergency?.killed && !interaction.master ? t(STOPPED) : null);
+// what everything answers while the owner has the whole bot stopped, or switched off in this server, or null. the bot's own
+// staff get past it on the website
+export function stopped(interaction) {
+  if (interaction.master) return null;
+  if (state.emergency?.killed) return t(STOPPED);
+  return serverOff(interaction.guildId) ? inGuild(interaction, () => t('The bot\'s owner switched it off in this server.')) : null;
+}
 
 // what a command or button says while /t-o pause has everything stopped, or null. the pause command itself still works
 export function paused(interaction, name) {
@@ -39,8 +46,10 @@ export function paused(interaction, name) {
     : t('The bot is paused in this server. A TO or anyone with Manage Server can turn it back on with `/t-o pause`.');
 }
 
-// what a command says when /t-o feature-select turned its group off in this server, or null
+// what a command says when /t-o feature-select turned its group off in this server, or the bot's owner did everywhere, or
+// null. one that's off everywhere stays in discord's picker, since taking it out means sending every server its list again
 export function turnedOff(interaction, name) {
+  if (!interaction.master && offEverywhere('commands', groupOf(name))) return t('That one is switched off everywhere for now, by the bot\'s owner.');
   if (interaction.site) return null;
   if (messageSettings().webOnly && webOnlyCommand(name)) {
     return t('That one only changes on the bot\'s website now, so Discord doesn\'t offer it.');
