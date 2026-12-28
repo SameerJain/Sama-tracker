@@ -723,3 +723,28 @@ test('a redirected search still starts its thread', async () => {
   assert.equal(lfg.threads[0].name, `Melee:Sam (${today.getUTCMonth() + 1}/${today.getUTCDate()})`);
   assert.match(calls[0][1].content, /Posted your Melee search in <#lfg-melee>\./);
 });
+
+test('two people asking for a role that isn\'t there yet get the same one', async (t) => {
+  const guild = server();
+  const { create } = guild.roles;
+  guild.roles.create = async (options) => {
+    await new Promise((resolve) => { setTimeout(resolve, 5); });
+    return create(options);
+  };
+  state.players = {};
+  state.links = {};
+  state.channelId = 'here-channel';
+  t.after(() => { state.channelId = null; });
+  const asks = [
+    ['matchmaking role', () => ({ values: { game: 'melee' } })],
+    ['notification-settings', () => ({ values: { registration: 'on' } })],
+    ['t-o role add', (id, member) => ({ values: { user: { id, username: id, displayName: id }, member }, member: person(), memberPermissions: { has: () => true } })],
+  ];
+  for (const [i, [command, more]] of asks.entries()) {
+    const people = [person(), person()];
+    await Promise.all(people.map((member, n) => run(command, { guild, member, user: { id: `person-${n}`, username: 'Me' }, ...more(`person-${n}`, member) })));
+    assert.equal(guild.made.length, i + 1, command);
+    assert.deepEqual(people.map(({ held }) => [...held]), [[`made-${i + 1}`], [`made-${i + 1}`]], command);
+  }
+  assert.equal(state.toRole.createdId, 'made-3');
+});

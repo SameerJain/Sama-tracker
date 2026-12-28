@@ -8,7 +8,7 @@ import { count, listOf, t } from '../i18n/index.js';
 import { ALL_GAMES, MATCHMAKING } from './options.js';
 import { unsafePingRole } from './ping-roles.js';
 import { answer, replyEphemeral } from './replies.js';
-import { isTO, notTO } from './to.js';
+import { createRole, isTO, notTO } from './to.js';
 
 // hours a timed role can last, 30 minutes to a day, the same as duration's limits in definitions.js.
 // decimals work, like 0.5 for 30 minutes
@@ -46,7 +46,7 @@ function findRole(guild, game) {
 // it's only there to be pinged, so it grants nothing. mentionable so anyone can @ it without the bot,
 // and no color, which would recolor the name of everyone who has it
 async function makeRole(guild, game) {
-  const role = await guild.roles.create({ name: MATCHMAKING[game].role, permissions: [], mentionable: true, reason: 'first /matchmaking role' });
+  const role = await createRole(guild, { name: MATCHMAKING[game].role, permissions: [], mentionable: true, reason: 'first /matchmaking role' });
   state.matchmaking[game] = role.id;
   save();
   return role;

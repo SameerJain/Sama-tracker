@@ -54,9 +54,20 @@ function findRole(guild) {
   return role ?? null;
 }
 
+// two people asking for a role that isn't there yet share the one that gets made, or there'd be two with the same name
+const making = new Map();
+function createRole(guild, options) {
+  const key = `${guild.id}:${options.name}`;
+  if (!making.has(key)) making.set(key, guild.roles.create(options).finally(() => making.delete(key)));
+  return making.get(key);
+}
+
 // it grants nothing in discord, the bot checks for it. no color, which would recolor everyone who has it
 async function makeRole(guild) {
-  const role = await guild.roles.create({ name: TO_ROLE, permissions: [], reason: 'Sama-tracker TOs' });
+  // someone else's /t-o role add can have made it since this one looked
+  const made = findRole(guild);
+  if (made && canManage(made)) return made;
+  const role = await createRole(guild, { name: TO_ROLE, permissions: [], reason: 'Sama-tracker TOs' });
   state.toRole.createdId = role.id;
   state.toRole.id = role.id;
   save();
@@ -206,4 +217,4 @@ async function toList(interaction) {
   return sendEmbeds(interaction, [embeds.toList(tos, role.name, canManage(role))]);
 }
 
-export { changeRole, isTO, isTORole, managesServer, notTO, toAdd, toSet, toRemove, toList };
+export { changeRole, createRole, isTO, isTORole, managesServer, notTO, toAdd, toSet, toRemove, toList };

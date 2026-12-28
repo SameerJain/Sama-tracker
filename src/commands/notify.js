@@ -8,7 +8,7 @@ import { findRegRole } from './ping-roles.js';
 import { PINGS, dmsAreTheirs, isTheirs, pingsOff } from './pings.js';
 import { answer, replyEphemeral } from './replies.js';
 import { onOff } from './shared.js';
-import { changeRole, isTO, notTO } from './to.js';
+import { changeRole, createRole, isTO, notTO } from './to.js';
 
 // where someone's pings are at, plus their posts if they're tracked. name is whose when
 // it isn't whoever ran it, already escaped
@@ -61,7 +61,7 @@ async function setRegRole(guild, member, on) {
   let role = findRegRole(guild);
   if (!on) return role && member.roles.remove(role);
   if (!role) {
-    role = await guild.roles.create({ name: REG_ROLE, permissions: [], mentionable: true, reason: 'shows who has /notification-settings registration on' });
+    role = await createRole(guild, { name: REG_ROLE, permissions: [], mentionable: true, reason: 'shows who has /notification-settings registration on' });
   } else if (!role.mentionable) {
     await role.edit({ mentionable: true }, 'reg reminders ping this role').catch(() => {});
   }
