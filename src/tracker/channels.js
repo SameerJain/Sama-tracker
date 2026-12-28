@@ -83,6 +83,8 @@ async function inEveryServer(run) {
   const left = serverIds().values();
   await Promise.all(Array.from({ length: SERVERS_AT_ONCE }, async () => {
     for (const id of left) {
+      // its data was deleted while this waited, and going in would start it a new entry
+      if (joinedServers()?.size && !joinedServers().has(id)) continue;
       try {
         await inGuildContext(id, () => run(id));
       } catch (err) {

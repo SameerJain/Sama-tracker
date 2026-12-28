@@ -267,8 +267,12 @@ export function cleanState(parsed) {
 
 // the stored data for one server, made on first use. channelId is where its posts go,
 // set by /t-o auto-posts channel: (or the old CHANNEL_ID for the migrated server)
+// servers whose data was deleted. a check still running in one reads it as empty, and what it saves goes nowhere
+const forgotten = new Set();
+
 export function forGuild(id) {
   if (!id) return null;
+  forgotten.delete(id);
   raw.guilds[id] ??= structuredClone(emptyGuild);
   return raw.guilds[id];
 }
@@ -328,6 +332,7 @@ export function migrateLegacyToGuild(id, channelId = null) {
 // migrateLegacyToGuild would bring it back on the next start, and the next write replaces the backup, which still has it
 export function forgetServer(id) {
   delete raw.guilds[id];
+  forgotten.add(id);
   if (!isMultiGuild() || id === process.env.GUILD_ID) Object.assign(raw, structuredClone(emptyGuild));
   backedUpAt = 0;
 }
@@ -368,6 +373,7 @@ const raw = load();
 function guildFor(key, ensure) {
   const id = guildLocal.getStore();
   if (!id || typeof key !== 'string' || GLOBAL_KEYS.has(key) || !Object.hasOwn(emptyGuild, key)) return null;
+  if (forgotten.has(id)) return structuredClone(emptyGuild);
   return ensure ? forGuild(id) : peekGuild(id);
 }
 

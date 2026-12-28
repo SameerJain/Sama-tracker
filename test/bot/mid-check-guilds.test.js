@@ -34,3 +34,28 @@ test('stopping the bot stops a check before the servers it hasn\'t got to', asyn
     assert.equal(ran, 5);
   }
 });
+
+test('a check still running in a server whose data gets deleted doesn\'t save any of it again', async () => {
+  const ran = [];
+  await eachServer(async (guild) => {
+    ran.push(guild.id);
+    if (guild.id !== 'g1') return pause();
+    // what Delete everything does once the bot is out
+    for (const id of ['g1', 'g7']) {
+      joined.delete(id);
+      forgetServer(id);
+    }
+    await pause();
+    rememberAccounts([{ discordId: 'someone', userId: 1 }]);
+    state.posted = [...state.posted, '701'];
+  });
+  assert.deepEqual([state.guilds.g1, state.guilds.g7], [undefined, undefined]);
+  assert.deepEqual([state.accounts, state.posted], [{}, []], 'not in the copy outside every server either');
+  assert.ok(!ran.includes('g7'));
+
+  // added back, it saves like any other
+  joined.set('g1', { id: 'g1' });
+  forGuild('g1');
+  await eachServer(async (guild) => { if (guild.id === 'g1') rememberAccounts([{ discordId: 'someone', userId: 1 }]); });
+  assert.deepEqual(state.guilds.g1.accounts, { someone: 1 });
+});
