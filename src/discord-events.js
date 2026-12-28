@@ -125,7 +125,18 @@ const eventUrl = (guild, event) => event.url ?? `https://discord.com/events/${gu
 // show. the saved id goes first, then the start.gg link in a description, so /t-o tournament event, add_event:on
 // and /t-o auto-posts events land on the same one. the id gets saved either way, for the sync and so a deleted
 // event isn't made again
-export async function ensureDiscordEvent(found, guild) {
+// one at a time for each tournament, or two at once would both find none and make one each
+const ensuring = new Map();
+export function ensureDiscordEvent(found, guild) {
+  const key = `${guild?.id}:${found.id}`;
+  const run = (ensuring.get(key) ?? Promise.resolve()).catch(() => {}).then(() => findOrMakeEvent(found, guild));
+  ensuring.set(key, run);
+  const forget = () => { if (ensuring.get(key) === run) ensuring.delete(key); };
+  run.then(forget, forget);
+  return run;
+}
+
+async function findOrMakeEvent(found, guild) {
   const cant = cantMakeEvents(guild);
   if (cant) return { error: cant };
   const saved = state.discordEvents[found.id];

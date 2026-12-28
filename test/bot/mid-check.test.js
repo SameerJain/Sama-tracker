@@ -226,3 +226,31 @@ test('a post in more than one message that fails partway carries on from there i
   await tracker.postResults(changed, again);
   assert.equal(again.sent.length, whole.sent.length + 1);
 });
+
+test('two asks for the same tournament\'s Discord event at once make one', async () => {
+  mockApi(() => ({}));
+  const events = new Collection();
+  const guild = {
+    id: 'g1',
+    scheduledEvents: {
+      fetch: async () => new Collection(events),
+      create: async (options) => {
+        await new Promise((resolve) => { setTimeout(resolve, 5); });
+        const event = { id: `event-${events.size + 1}`, ...options };
+        events.set(event.id, event);
+        return event;
+      },
+    },
+  };
+  const made = await Promise.all([1, 2, 3].map(() => ensureDiscordEvent(registration(), guild)));
+  assert.equal(events.size, 1);
+  assert.deepEqual(made.map(({ isNew }) => isNew), [true, false, false]);
+
+  // one that fails lets the next try
+  events.clear();
+  state.discordEvents = {};
+  const { create } = guild.scheduledEvents;
+  guild.scheduledEvents.create = async () => { guild.scheduledEvents.create = create; throw new Error('down'); };
+  const [first, second] = await Promise.allSettled([1, 2].map(() => ensureDiscordEvent(registration(), guild)));
+  assert.deepEqual([first.status, second.value.isNew, events.size], ['rejected', true, 1]);
+});
