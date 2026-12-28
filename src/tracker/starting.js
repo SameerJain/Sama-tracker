@@ -64,7 +64,7 @@ export async function postRollCall(tournament, postChannel = currentChannel()) {
 
   if (on) {
     const streams = await streamsAt(tournament);
-    const sent = await post(embeds.rollCall({ ...tournament, entries: list.entries }, list.players, streams), 'starting', dueAt, postChannel);
+    const sent = await post(embeds.rollCall({ ...tournament, entries: list.entries }, list.players, streams), 'starting', tournament, dueAt, postChannel);
     // the streams line is on the first message, kept up by updateStartingStreams
     const [ref] = postRefs(sent);
     if (ref && tournament.id) tournament.startingPost = { ref, streams };

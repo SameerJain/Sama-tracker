@@ -41,11 +41,11 @@ export function savedCards(tournament, entries) {
 async function postPlacements(tournament, dueAt, postChannel) {
   const entries = startedEntries(tournament);
   if (messageEnabled('saved_results', dueAt) && !tournament.savedResultRefs) {
-    tournament.savedResultRefs = postRefs(await post(savedCards(tournament, entries), 'saved_results', dueAt, postChannel));
+    tournament.savedResultRefs = postRefs(await post(savedCards(tournament, entries), 'saved_results', tournament, dueAt, postChannel));
     save();
   }
   const results = messageEnabled('placements', dueAt)
-    ? await post(placementCards(tournament, entries), 'placements', dueAt, postChannel) : [];
+    ? await post(placementCards(tournament, entries), 'placements', tournament, dueAt, postChannel) : [];
   const saved = tournament.savedResultRefs ?? [];
   delete tournament.savedResultRefs;
   tournament.resultsPosted = true;
@@ -56,7 +56,7 @@ async function postPlacements(tournament, dueAt, postChannel) {
 // when every event was final
 async function sendTopEight(tournament, events, dueAt, postChannel) {
   try {
-    const sent = await post(embeds.topEight(tournament, events), 'top8', dueAt, postChannel);
+    const sent = await post(embeds.topEight(tournament, events), 'top8', tournament, dueAt, postChannel);
     tournament.top8Posted = true;
     return events.every((event) => event.done) ? [] : postRefs(sent);
   } catch (err) {
@@ -188,7 +188,7 @@ async function postFinalTopEight(tournament, now, postChannel) {
   if (!posting(tournament, 'top8')) return false;
   const events = await finishedTopEight(eventsOf(tournament));
   if (!events) return false;
-  await post(embeds.topEight(tournament, events), 'top8', now, postChannel);
+  await post(embeds.topEight(tournament, events), 'top8', tournament, now, postChannel);
   tournament.top8Posted = true;
   save();
   return true;

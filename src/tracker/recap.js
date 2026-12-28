@@ -128,7 +128,7 @@ export async function postWeeklyUpcoming(postChannel = currentChannel(), now = s
   const upcoming = comingUp(now, period.next);
   // marked once it's out, so a send that fails tries again at the next check
   if (upcoming.length) {
-    await sendCards(postChannel, embeds.weeklyUpcoming(upcoming, period));
+    await sendCards(postChannel, embeds.weeklyUpcoming(upcoming, period), { about: `upcoming:${period.until}` });
     countPost('upcoming');
   }
   state.weeklyUpcoming = { until: period.until };

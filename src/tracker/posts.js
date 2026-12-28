@@ -15,20 +15,39 @@ const MENTIONS_PER_MESSAGE = 80;
 export const sendQuietly = (postChannel, message) => postChannel.send({ ...message, allowedMentions: { parse: [] } });
 export const sendCard = (postChannel, card) => sendQuietly(postChannel, { embeds: embeds.withImage([card]) });
 
-// fewest messages that fit discord's limits, each only while stillOn says so. returns the ones that went out
-export async function sendCards(postChannel, cards, stillOn = () => true) {
-  const sent = [];
-  for (const batch of embeds.messages(cards)) {
-    if (stillOn()) sent.push(await sendQuietly(postChannel, { embeds: batch }));
+// posts that failed after their first message, by channel and then by what they're about, with what went out.
+// shortcut: a restart forgets these and starts the post over, save them if that turns out to happen
+const unfinished = new WeakMap();
+
+// fewest messages that fit discord's limits, each only while stillOn says so. returns the ones that went out. with an about,
+// trying one again after it failed partway carries on from there, unless what already went out would say something else now
+export async function sendCards(postChannel, cards, { stillOn = () => true, about = null } = {}) {
+  const batches = embeds.messages(cards);
+  const before = unfinished.get(postChannel)?.get(about);
+  unfinished.get(postChannel)?.delete(about);
+  const went = before?.said.every((said, i) => said === JSON.stringify(batches[i])) ? before : { said: [], sent: [] };
+  try {
+    for (const batch of batches.slice(went.said.length)) {
+      if (stillOn()) went.sent.push(await sendQuietly(postChannel, { embeds: batch }));
+      went.said.push(JSON.stringify(batch));
+    }
+  } catch (err) {
+    if (about && went.sent.length) {
+      if (!unfinished.has(postChannel)) unfinished.set(postChannel, new Map());
+      unfinished.get(postChannel).set(about, went);
+    }
+    throw err;
   }
-  return sent;
+  return went.sent;
 }
 
 // the switch gets checked before each message in case it's turned off partway. the kill switch fails it instead, so it isn't
 // marked as posted and goes out once the bot starts again
-export async function post(cards, type, dueAt, postChannel = currentChannel()) {
+export async function post(cards, type, tournament, dueAt, postChannel = currentChannel()) {
   if (state.emergency?.killed) throw new Error('the bot is stopped');
-  const sent = await sendCards(postChannel, cards, () => !state.emergency?.killed && messageEnabled(type, dueAt));
+  const sent = await sendCards(postChannel, cards, {
+    stillOn: () => !state.emergency?.killed && messageEnabled(type, dueAt), about: tournament.id && `${type}:${tournament.id}`,
+  });
   if (sent.length) countPost(type);
   return sent;
 }

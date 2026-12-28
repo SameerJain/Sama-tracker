@@ -196,3 +196,33 @@ test('a Tournament starting post and results are saved right after they go out, 
   await saved(tracker.postResults(late, fakeChannel()), 7, 'resultsPosted');
   await saved(tracker.verifyTopEight(retried, fakeChannel()), 8, 'top8Posted');
 });
+
+test('a post in more than one message that fails partway carries on from there instead of starting over', async (t) => {
+  t.mock.method(console, 'error', () => {});
+  // enough people with long names to need a few messages
+  const ids = Array.from({ length: 400 }, (_, i) => i + 1);
+  state.players = Object.fromEntries(ids.map((id) => [id, { userId: id, playerId: id, tag: `Player ${id} ${'x'.repeat(40)}`, slug: `user/${id}` }]));
+  state.messages = { top8: false };
+  mockApi(() => ({}));
+  const make = () => local({ tracked: tracked(), events: [singles], entries: ids.map((id) => entry(id)) });
+  const whole = fakeChannel();
+  await tracker.postResults(make(), whole);
+  assert.ok(whole.sent.length > 1);
+
+  const flaky = fakeChannel({ fails: (n) => n === 2 });
+  const tournament = make();
+  await assert.rejects(tracker.postResults(tournament, flaky), /hiccup/);
+  assert.equal(tournament.resultsPosted, undefined);
+  await tracker.postResults(tournament, flaky);
+  assert.equal(tournament.resultsPosted, true);
+  const cards = (channel) => channel.sent.map(({ embeds }) => embeds.map((card) => card.toJSON().description));
+  assert.deepEqual(cards(flaky), cards(whole));
+
+  // a result changed in what already went out, so the whole post goes again
+  const changed = make();
+  const again = fakeChannel({ fails: (n) => n === 2 });
+  await assert.rejects(tracker.postResults(changed, again), /hiccup/);
+  for (const each of changed.entries) each.placement = 9;
+  await tracker.postResults(changed, again);
+  assert.equal(again.sent.length, whole.sent.length + 1);
+});
