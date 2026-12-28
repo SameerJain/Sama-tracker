@@ -3,10 +3,20 @@
     "id": 560617,
     "name": "Monday Night Smashball @ Heart of The Game #20",
     "slug": "tournament/monday-night-smashball-heart-of-the-game-20",
-    "startAt": 1687212000,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 43,
+    "startAt": 1687212000,
+    "endAt": 1687226400,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 103566
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 930678,
@@ -216,6 +226,39 @@
           "id": 1442352,
           "tag": "BK_Rib",
           "slug": "user/85d1e6f9"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "716 | Plum",
+      "players": [
+        {
+          "id": 2308594,
+          "tag": "Plum",
+          "slug": "user/6512a980"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "HotSauce",
+      "players": [
+        {
+          "id": 11847,
+          "tag": "HotSauce",
+          "slug": "user/0c3dcb0f"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "LB | DerkDurski",
+      "players": [
+        {
+          "id": 1010035,
+          "tag": "DerkDurski",
+          "slug": "user/a342158b"
         }
       ]
     }
@@ -583,6 +626,7 @@
     }
   ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/monday-night-smashball"
+  "complete": true,
+  "fetchedAt": 1798488681498,
+  "source": "start.gg"
 }

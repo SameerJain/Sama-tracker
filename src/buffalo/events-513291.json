@@ -1,0 +1,42 @@
+[
+  {
+    "id": 844822,
+    "name": "Melee Doubles",
+    "slug": "tournament/twin-tiers-throwdown/event/melee-doubles",
+    "numEntrants": 3,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  {
+    "id": 844825,
+    "name": "Ultimate Doubles",
+    "slug": "tournament/twin-tiers-throwdown/event/ultimate-doubles",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 844821,
+    "name": "Melee Singles",
+    "slug": "tournament/twin-tiers-throwdown/event/melee-singles",
+    "numEntrants": 15,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  {
+    "id": 844824,
+    "name": "Ultimate Singles",
+    "slug": "tournament/twin-tiers-throwdown/event/ultimate-singles",
+    "numEntrants": 12,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

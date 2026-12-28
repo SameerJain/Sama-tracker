@@ -1,0 +1,878 @@
+{
+  "tournament": {
+    "id": 513291,
+    "name": "Twin Tiers Throwdown",
+    "slug": "tournament/twin-tiers-throwdown",
+    "city": "Jamestown",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "319 W 3rd St, Jamestown, NY 14701, USA",
+    "numAttendees": 20,
+    "startAt": 1687010400,
+    "endAt": 1687053600,
+    "isOnline": false,
+    "lat": 42.09524,
+    "lng": -79.24529110000002,
+    "owner": {
+      "id": 165
+    },
+    "county": "Chautauqua"
+  },
+  "event": {
+    "id": 844821,
+    "name": "Melee Singles",
+    "slug": "tournament/twin-tiers-throwdown/event/melee-singles",
+    "numEntrants": 15,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Tonberry",
+      "players": [
+        {
+          "id": 51542,
+          "tag": "Tonberry",
+          "slug": "user/c5cb50f8"
+        }
+      ]
+    },
+    {
+      "name": "Galilee",
+      "players": [
+        {
+          "id": 870920,
+          "tag": "Galilee",
+          "slug": "user/12e0d5c5"
+        }
+      ]
+    },
+    {
+      "name": "VHPC | Keanu",
+      "players": [
+        {
+          "id": 25928,
+          "tag": "Paul_Gers",
+          "slug": "user/eef24376"
+        }
+      ]
+    },
+    {
+      "name": "Graphite Zeppelin",
+      "players": [
+        {
+          "id": 57439,
+          "tag": "Graphite Zeppelin",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "EUGG | SkratchPost",
+      "players": [
+        {
+          "id": 1439731,
+          "tag": "SkratchPost",
+          "slug": "user/0c5c8b55"
+        }
+      ]
+    },
+    {
+      "name": "Slypig",
+      "players": [
+        {
+          "id": 7640,
+          "tag": "Slypig",
+          "slug": "user/2cf18b3d"
+        }
+      ]
+    },
+    {
+      "name": "Jonny \"Gumball\" Gamble",
+      "players": [
+        {
+          "id": 7827,
+          "tag": "Jonny \"Gumball\" Gamble",
+          "slug": "user/9b167f20"
+        }
+      ]
+    },
+    {
+      "name": "SRM13",
+      "players": [
+        {
+          "id": 1623937,
+          "tag": "SRM13",
+          "slug": "user/5ca55326"
+        }
+      ]
+    },
+    {
+      "name": "908 RVL | Blooky",
+      "players": [
+        {
+          "id": 936252,
+          "tag": "Blooky",
+          "slug": "user/cc325bca"
+        }
+      ]
+    },
+    {
+      "name": "Buffalo | Soldier",
+      "players": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS",
+          "slug": "user/99fd1616"
+        }
+      ]
+    },
+    {
+      "name": "SpaceHunter",
+      "players": [
+        {
+          "id": 67654,
+          "tag": "SpaceHunter",
+          "slug": "user/56fef97f"
+        }
+      ]
+    },
+    {
+      "name": "Pumpkinbutter",
+      "players": [
+        {
+          "id": 3496,
+          "tag": "Pumpkinbutter",
+          "slug": "user/acfdd18e"
+        }
+      ]
+    },
+    {
+      "name": "Lilly Pads",
+      "players": [
+        {
+          "id": 2824464,
+          "tag": "Lilly Pads",
+          "slug": "user/8811c6a5"
+        }
+      ]
+    },
+    {
+      "name": "CRIT | Hunter",
+      "players": [
+        {
+          "id": 3456,
+          "tag": "Hunter",
+          "slug": "user/74cbd2c2"
+        }
+      ]
+    },
+    {
+      "name": "AO3 | Jada_TBK",
+      "players": [
+        {
+          "id": 18679,
+          "tag": "Jada",
+          "slug": "user/2c0e7489"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Slypig",
+      "players": [
+        {
+          "id": 7640,
+          "tag": "Slypig",
+          "slug": "user/2cf18b3d"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "AO3 | Jada_TBK",
+      "players": [
+        {
+          "id": 18679,
+          "tag": "Jada",
+          "slug": "user/2c0e7489"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Galilee",
+      "players": [
+        {
+          "id": 870920,
+          "tag": "Galilee",
+          "slug": "user/12e0d5c5"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "SRM13",
+      "players": [
+        {
+          "id": 1623937,
+          "tag": "SRM13",
+          "slug": "user/5ca55326"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Jonny \"Gumball\" Gamble",
+      "players": [
+        {
+          "id": 7827,
+          "tag": "Jonny \"Gumball\" Gamble",
+          "slug": "user/9b167f20"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "CRIT | Hunter",
+      "players": [
+        {
+          "id": 3456,
+          "tag": "Hunter",
+          "slug": "user/74cbd2c2"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Pumpkinbutter",
+      "players": [
+        {
+          "id": 3496,
+          "tag": "Pumpkinbutter",
+          "slug": "user/acfdd18e"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "908 RVL | Blooky",
+      "players": [
+        {
+          "id": 936252,
+          "tag": "Blooky",
+          "slug": "user/cc325bca"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Buffalo | Soldier",
+      "players": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS",
+          "slug": "user/99fd1616"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "VHPC | Keanu",
+      "players": [
+        {
+          "id": 25928,
+          "tag": "Paul_Gers",
+          "slug": "user/eef24376"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Tonberry",
+      "players": [
+        {
+          "id": 51542,
+          "tag": "Tonberry",
+          "slug": "user/c5cb50f8"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Graphite Zeppelin",
+      "players": [
+        {
+          "id": 57439,
+          "tag": "Graphite Zeppelin",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Lilly Pads",
+      "players": [
+        {
+          "id": 2824464,
+          "tag": "Lilly Pads",
+          "slug": "user/8811c6a5"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "EUGG | SkratchPost",
+      "players": [
+        {
+          "id": 1439731,
+          "tag": "SkratchPost",
+          "slug": "user/0c5c8b55"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "SpaceHunter",
+      "players": [
+        {
+          "id": 67654,
+          "tag": "SpaceHunter",
+          "slug": "user/56fef97f"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "61655262",
+      "wPlayers": [
+        {
+          "id": 7640,
+          "tag": "Slypig"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 18679,
+          "tag": "Jada"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "61655261",
+      "wPlayers": [
+        {
+          "id": 18679,
+          "tag": "Jada"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 7640,
+          "tag": "Slypig"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "61655292",
+      "wPlayers": [
+        {
+          "id": 18679,
+          "tag": "Jada"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 870920,
+          "tag": "Galilee"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61655291",
+      "wPlayers": [
+        {
+          "id": 18679,
+          "tag": "Jada"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1623937,
+          "tag": "SRM13"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61655260",
+      "wPlayers": [
+        {
+          "id": 7640,
+          "tag": "Slypig"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 870920,
+          "tag": "Galilee"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61655290",
+      "wPlayers": [
+        {
+          "id": 1623937,
+          "tag": "SRM13"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3456,
+          "tag": "Hunter"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "61655288",
+      "wPlayers": [
+        {
+          "id": 3456,
+          "tag": "Hunter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3496,
+          "tag": "Pumpkinbutter"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "61655289",
+      "wPlayers": [
+        {
+          "id": 18679,
+          "tag": "Jada"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 7827,
+          "tag": "Jonny \"Gumball\" Gamble"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "61655286",
+      "wPlayers": [
+        {
+          "id": 3456,
+          "tag": "Hunter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 25928,
+          "tag": "Paul_Gers"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "61655287",
+      "wPlayers": [
+        {
+          "id": 18679,
+          "tag": "Jada"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 936252,
+          "tag": "Blooky"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "61655282",
+      "wPlayers": [
+        {
+          "id": 3456,
+          "tag": "Hunter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 67654,
+          "tag": "SpaceHunter"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61655284",
+      "wPlayers": [
+        {
+          "id": 18679,
+          "tag": "Jada"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 51542,
+          "tag": "Tonberry"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61655258",
+      "wPlayers": [
+        {
+          "id": 7640,
+          "tag": "Slypig"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 7827,
+          "tag": "Jonny \"Gumball\" Gamble"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61655285",
+      "wPlayers": [
+        {
+          "id": 3496,
+          "tag": "Pumpkinbutter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 57439,
+          "tag": "Graphite Zeppelin"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "61655259",
+      "wPlayers": [
+        {
+          "id": 870920,
+          "tag": "Galilee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1623937,
+          "tag": "SRM13"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "61655255",
+      "wPlayers": [
+        {
+          "id": 7827,
+          "tag": "Jonny \"Gumball\" Gamble"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 57439,
+          "tag": "Graphite Zeppelin"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61655283",
+      "wPlayers": [
+        {
+          "id": 936252,
+          "tag": "Blooky"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "61655280",
+      "wPlayers": [
+        {
+          "id": 51542,
+          "tag": "Tonberry"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2824464,
+          "tag": "Lilly Pads"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "61655257",
+      "wPlayers": [
+        {
+          "id": 870920,
+          "tag": "Galilee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 936252,
+          "tag": "Blooky"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "61655281",
+      "wPlayers": [
+        {
+          "id": 3496,
+          "tag": "Pumpkinbutter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1439731,
+          "tag": "SkratchPost"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61655256",
+      "wPlayers": [
+        {
+          "id": 1623937,
+          "tag": "SRM13"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 18679,
+          "tag": "Jada"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "61655254",
+      "wPlayers": [
+        {
+          "id": 7640,
+          "tag": "Slypig"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 25928,
+          "tag": "Paul_Gers"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61655253",
+      "wPlayers": [
+        {
+          "id": 936252,
+          "tag": "Blooky"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3456,
+          "tag": "Hunter"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61655248",
+      "wPlayers": [
+        {
+          "id": 7827,
+          "tag": "Jonny \"Gumball\" Gamble"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 51542,
+          "tag": "Tonberry"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "61655249",
+      "wPlayers": [
+        {
+          "id": 57439,
+          "tag": "Graphite Zeppelin"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2824464,
+          "tag": "Lilly Pads"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61655251",
+      "wPlayers": [
+        {
+          "id": 1623937,
+          "tag": "SRM13"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3496,
+          "tag": "Pumpkinbutter"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61655247",
+      "wPlayers": [
+        {
+          "id": 25928,
+          "tag": "Paul_Gers"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 216922,
+          "tag": "Shrek 2 on VHS"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "61655252",
+      "wPlayers": [
+        {
+          "id": 870920,
+          "tag": "Galilee"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 67654,
+          "tag": "SpaceHunter"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61655250",
+      "wPlayers": [
+        {
+          "id": 18679,
+          "tag": "Jada"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1439731,
+          "tag": "SkratchPost"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1798488681498,
+  "source": "start.gg"
+}
