@@ -144,3 +144,33 @@ test('stopping the bot partway through a check keeps what didn\'t go out for whe
   await tracker.postRollCall(soon, channel);
   assert.deepEqual([channel.sent.length, over.resultsPosted, over.top8Posted, soon.rollCallPosted], [3, true, true, true]);
 });
+
+test('one post discord won\'t let the bot edit doesn\'t hold up fixing the others', async (t) => {
+  const said = [];
+  t.mock.method(console, 'error', (...line) => said.push(line.join(' ')));
+  const channel = fakeChannel({ fails: (which) => which === 'locked' });
+  const watched = (more) => ['locked', 'open'].map((messageId, i) => ({ setId: String(701 + i), channelId: 'c1', messageId, ...more }));
+
+  state.resultPosts = watched({ at: now(), outcome: '1:2:1', reset: false });
+  mockApi(() => ({ s701: null, s702: null }));
+  await tracker.fixCorrectedResults(channel);
+  assert.deepEqual(channel.edits.map(([id]) => id), ['open']);
+  assert.deepEqual(state.resultPosts.map(({ reset }) => reset), [false, true], 'the locked one goes again next check');
+
+  channel.edits.length = 0;
+  state.called = ['701', '702'];
+  state.callPosts = watched({ calledAt: now(), discordIds: [], text: 'You\'re up' });
+  mockApi(() => ({ s701: { state: 1 }, s702: { state: 1 } }));
+  await tracker.followCalls(channel);
+  assert.deepEqual(channel.edits.map(([id]) => id), ['open']);
+  assert.deepEqual([state.called, state.callPosts.map(({ messageId }) => messageId)], [[], ['locked']]);
+
+  channel.edits.length = 0;
+  for (const [id, messageId] of [[5, 'locked'], [6, 'open']]) {
+    state.tournaments[id] = local({ id, startingPost: { ref: { channelId: 'c1', messageId }, streams: [] } });
+  }
+  mockApi(() => Object.fromEntries([5, 6].map((id) => [`t${id}`, { streams: [{ streamName: 'local', streamSource: 'TWITCH' }] }])));
+  await tracker.updateStartingStreams(channel);
+  assert.deepEqual(channel.edits.map(([id]) => id), ['open']);
+  assert.equal(said.filter((line) => /Missing Access/.test(line)).length, 3);
+});

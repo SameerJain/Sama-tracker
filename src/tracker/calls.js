@@ -74,8 +74,13 @@ export async function followCalls(postChannel = currentChannel()) {
       if (setState === CALLED) continue;
       if (UNCALLED_STATES.includes(setState)) {
         state.called = state.called.filter((id) => id !== each.setId);
-        // edited before it stops being watched, so a failed edit goes again next check
-        await crossOut(postChannel, each, t('Uncalled by the TO, wait for the next call'));
+        try {
+          await crossOut(postChannel, each, t('Uncalled by the TO, wait for the next call'));
+        } catch (err) {
+          // still watched, so it goes again next check
+          console.error(`crossing out the call for set ${each.setId} failed:`, err.message);
+          continue;
+        }
       }
       stopWatching(CALLS.watched, each);
     }

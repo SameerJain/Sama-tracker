@@ -152,20 +152,25 @@ export async function fixCorrectedResults(postChannel = currentChannel()) {
     });
     const sets = changed.length ? await startgg.getSetsById(setIds(changed)) : new Map();
     for (const each of watching) {
-      let kept = true;
-      if (changed.includes(each)) {
-        const set = sets.get(each.setId);
-        // reset again between the two requests, the next check sorts it out
-        if (set?.state !== 3) continue;
-        const card = embeds.correctedResult(set, state.players, resultColors());
-        kept = await editPost(postChannel, each, { embeds: embeds.withImage([card]) });
-        Object.assign(each, { outcome: startgg.outcomeOf(set), reset: false });
-      } else if (outcomes.get(each.setId)?.state !== 3 && !each.reset) {
-        // start.gg doesn't have the result anymore, so the card stays as it was with the result marked
-        kept = await editPost(postChannel, each, (message) => ({ embeds: message.embeds.slice(0, 1).map(embeds.resetResult) }));
-        each.reset = true;
+      // on its own, so one discord won't let the bot edit doesn't hold up the rest
+      try {
+        let kept = true;
+        if (changed.includes(each)) {
+          const set = sets.get(each.setId);
+          // reset again between the two requests, the next check sorts it out
+          if (set?.state !== 3) continue;
+          const card = embeds.correctedResult(set, state.players, resultColors());
+          kept = await editPost(postChannel, each, { embeds: embeds.withImage([card]) });
+          Object.assign(each, { outcome: startgg.outcomeOf(set), reset: false });
+        } else if (outcomes.get(each.setId)?.state !== 3 && !each.reset) {
+          // start.gg doesn't have the result anymore, so the card stays as it was with the result marked
+          kept = await editPost(postChannel, each, (message) => ({ embeds: message.embeds.slice(0, 1).map(embeds.resetResult) }));
+          each.reset = true;
+        }
+        if (!kept) stopWatching('resultPosts', each);
+      } catch (err) {
+        console.error(`fixing the result of set ${each.setId} failed:`, err.message);
       }
-      if (!kept) stopWatching('resultPosts', each);
     }
   } catch (err) {
     console.error('checking posted set results for fixes failed:', err.message);

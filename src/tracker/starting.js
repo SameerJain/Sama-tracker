@@ -84,9 +84,13 @@ export async function updateStartingStreams(postChannel = currentChannel()) {
     const streams = latest.get(String(tournament.id)) ?? [];
     const saved = tournament.startingPost;
     if (JSON.stringify(streams) === JSON.stringify(saved.streams)) continue;
-    const edited = await editPost(postChannel, saved.ref, (message) => ({ embeds: [embeds.withStreams(message.embeds[0], streams), ...message.embeds.slice(1)] }));
-    if (edited) saved.streams = streams;
-    else delete tournament.startingPost;
+    try {
+      const edited = await editPost(postChannel, saved.ref, (message) => ({ embeds: [embeds.withStreams(message.embeds[0], streams), ...message.embeds.slice(1)] }));
+      if (edited) saved.streams = streams;
+      else delete tournament.startingPost;
+    } catch (err) {
+      console.error(`updating the streams for ${named(tournament)} failed:`, err.message);
+    }
     save();
   }
 }
