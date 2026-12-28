@@ -174,3 +174,25 @@ test('one post discord won\'t let the bot edit doesn\'t hold up fixing the other
   assert.deepEqual(channel.edits.map(([id]) => id), ['open']);
   assert.equal(said.filter((line) => /Missing Access/.test(line)).length, 3);
 });
+
+test('a Tournament starting post and results are saved right after they go out, so a crash can\'t post them again', async () => {
+  mockApi(topEight);
+  const people = [1, 2, 3].map((id) => entry(id));
+  const crew = { 2: { userId: 2, tag: 'B', slug: 'user/b' }, 3: { userId: 3, tag: 'C', slug: 'user/c' } };
+  const soon = state.tournaments[6] = local({ id: 6, startAt: now() + HOUR / 2, entries: people, crew, tracked: tracked() });
+  const over = state.tournaments[5] = local({ tracked: tracked(), events: [singles], entries: [entry(1)] });
+  const late = state.tournaments[7] = local({ id: 7, startAt: now() - 20 * HOUR, endAt: now() - 14 * HOUR, entries: [entry(1, { done: false })] });
+  const retried = state.tournaments[8] = local({ id: 8, tracked: tracked(), events: [singles], resultsPosted: true, top8Failed: true });
+  // the last write is long enough ago for a save to write at once
+  const saved = async (run, id, key) => {
+    flushSave();
+    await new Promise((resolve) => { setTimeout(resolve, 1100); });
+    await run;
+    await new Promise((resolve) => { setTimeout(resolve, 1100); });
+    assert.equal(onDisk().tournaments[id][key], true, `${id} ${key}`);
+  };
+  await saved(tracker.postRollCall(soon, fakeChannel()), 6, 'rollCallPosted');
+  await saved(tracker.postResults(over, fakeChannel()), 5, 'resultsPosted');
+  await saved(tracker.postResults(late, fakeChannel()), 7, 'resultsPosted');
+  await saved(tracker.verifyTopEight(retried, fakeChannel()), 8, 'top8Posted');
+});

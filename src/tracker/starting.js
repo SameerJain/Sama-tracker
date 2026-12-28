@@ -70,6 +70,8 @@ export async function postRollCall(tournament, postChannel = currentChannel()) {
     if (ref && tournament.id) tournament.startingPost = { ref, streams };
   }
   tournament.rollCallPosted = true;
+  // saved per tournament so a crash can't post it again
+  save();
 }
 
 // a stream a TO adds, swaps or takes off start.gg after the Tournament starting post went out gets edited into

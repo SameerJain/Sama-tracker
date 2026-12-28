@@ -72,6 +72,8 @@ async function sendTopEight(tournament, events, dueAt, postChannel) {
 function keepProjected(tournament, projected) {
   const { results, saved, top8 } = projected;
   if (results.length || saved.length || top8.length || !tournament.top8Posted) tournament.projected = { at: secondsNow(), ...projected };
+  // here and not between the posts, since a crash there would lose the top 8
+  save();
 }
 
 // tracked tournaments post results and the top 8 together as soon as every event is finished. any other one, or one that's
@@ -188,6 +190,7 @@ async function postFinalTopEight(tournament, now, postChannel) {
   if (!events) return false;
   await post(embeds.topEight(tournament, events), 'top8', now, postChannel);
   tournament.top8Posted = true;
+  save();
   return true;
 }
 
