@@ -79,3 +79,51 @@ test('a tournament tracked after the only event a tracked player entered is over
   doubles.state = 'ACTIVE';
   assert.ok(tournament.doneAt && tournament.resultsPosted);
 });
+
+test('a tournament a TO stops while start.gg answers posts, pings and DMs nothing', async () => {
+  const dms = [];
+  const members = { fetch: async ({ user }) => new Map(user.map((id) => [id, {}])) };
+  const channel = fakeChannel();
+  channel.guild = { members };
+  channel.client.users = { fetch: async (id) => ({ send: async () => { dms.push(id); return {}; } }) };
+  const stop = (tournament) => { delete tournament.tracked; delete tournament.reminder; delete tournament.crew; };
+
+  // its results
+  const over = local({ tracked: tracked(), events: [singles], entries: [entry(1)] });
+  mockApi(() => { stop(over); return topEight(); });
+  await tracker.postResults(over, channel);
+  assert.deepEqual([channel.sent.length, over.resultsPosted], [0, undefined]);
+
+  // its registration reminder, then the DMs
+  state.regPings = ['fan'];
+  const closing = state.tournaments[5] = local({ startAt: now() + 5 * HOUR, endAt: now() + 9 * HOUR, tracked: tracked(), reminder: { next: 3 } });
+  mockApi(({ query }) => {
+    if (query.includes('participants(')) return { tournament: { participants: { pageInfo: { totalPages: 1 }, nodes: [] } } };
+    stop(closing);
+    return { tournament: registration({ startAt: closing.startAt }) };
+  });
+  await tracker.postRegReminders(channel);
+  assert.equal(channel.sent.length, 0);
+
+  state.regDmPings = ['fan'];
+  state.startDmPings = ['fan'];
+  for (const times of [{ startAt: now() + HOUR / 2 }, { startAt: now() + 3 * HOUR, registrationClosesAt: now() + HOUR / 2 }]) {
+    const tournament = state.tournaments[5] = local({ ...times, tracked: tracked(), reminder: { deadline: times.registrationClosesAt } });
+    mockApi(({ query }) => {
+      if (query.includes('participants(')) return { tournament: { participants: { pageInfo: { totalPages: 1 }, nodes: [] } } };
+      stop(tournament);
+      return { tournament: registration(times) };
+    });
+    await tracker.postDmReminders(channel);
+    assert.deepEqual([dms, state.dmsSent], [[], []]);
+  }
+
+  // and its crew doesn't come back, or they'd be in results nobody asked for
+  const crewed = local({ tracked: tracked() });
+  mockApi(() => {
+    stop(crewed);
+    return { tournament: { participants: { pageInfo: { totalPages: 1 }, nodes: [{ gamerTag: 'B', user: { id: 2, slug: 'user/b', authorizations: [{ externalId: 'b' }] } }] } } };
+  });
+  await tracker.refreshCrew(crewed, { members });
+  assert.equal(crewed.crew, undefined);
+});

@@ -125,6 +125,8 @@ async function postFinishedResults(tournament, postChannel, now) {
     if (!events?.length) return false;
   }
 
+  // a TO stopped it while start.gg answered
+  if (!tournament.tracked) return false;
   const placements = await postPlacements(tournament, now, postChannel);
   // switched off counts as posted, so turning it back on doesn't replay it
   if (withTopEight) await sendTopEight(tournament, events, now, postChannel);

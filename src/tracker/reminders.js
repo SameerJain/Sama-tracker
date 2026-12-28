@@ -70,7 +70,8 @@ async function remindOf(tournament, postChannel) {
   // TOs move the close time, so always go off the latest. a deleted one is the tournament check's to drop
   const latest = await startgg.getRegistration(tournament.slug);
   reminder.askedAt = secondsNow();
-  if (!latest) return;
+  // deleted, or a TO stopped it or turned its reminders off while start.gg answered
+  if (!latest || !posting(tournament, 'registration') || tournament.reminder !== reminder) return;
   const deadline = regDeadline(latest);
   reminder.deadline = deadline;
   // registration wasn't open yet when it was tracked, or reminders just turned back on

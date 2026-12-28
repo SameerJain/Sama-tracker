@@ -68,7 +68,8 @@ export async function refreshCrew(tournament, guild = currentChannel()?.guild) {
         crew[userId] = { userId, slug, tag };
       }
     }
-    tournament.crew = crew;
+    // a TO stopped it while start.gg answered
+    if (tournament.tracked) tournament.crew = crew;
   } catch (err) {
     console.error(`finding players at ${named(tournament)} failed:`, err.message);
   }

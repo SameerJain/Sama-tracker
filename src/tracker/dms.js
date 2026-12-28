@@ -51,12 +51,15 @@ async function sendRegDms({ client, guild }, tournament, latest) {
   // registration closes within an hour of the start, so the start DM covers it
   if (deadline >= latest.startAt - DM_HOURS_BEFORE * HOUR) return;
   if (!state.regDmPings.length || tournament.dmRegSentFor === deadline || !dmDue(deadline)) return;
-  let to = [];
+  let members = [];
   // not open means it filled up
   if (latest.isRegistrationOpen) {
     const registered = await registeredDiscords(latest.id);
-    to = notSentYet(await stillInServer(guild, state.regDmPings.filter((id) => !registered.has(id))), tournament, 'reg', deadline);
+    members = await stillInServer(guild, state.regDmPings.filter((id) => !registered.has(id)));
   }
+  // a TO stopped it during the lookups
+  if (!posting(tournament, 'registration')) return;
+  const to = notSentYet(members, tournament, 'reg', deadline);
   tournament.dmRegSentFor = deadline;
   const card = embeds.regReminder(latest, deadline, true);
   for (const discordId of to) await dmUser(client, discordId, card);
@@ -65,7 +68,9 @@ async function sendRegDms({ client, guild }, tournament, latest) {
 async function sendStartDms({ client, guild }, tournament, latest) {
   const { startAt } = latest;
   if (!state.startDmPings.length || tournament.dmStartSentFor === startAt || !dmDue(startAt)) return;
-  const to = notSentYet(await stillInServer(guild, state.startDmPings), tournament, 'start', startAt);
+  const members = await stillInServer(guild, state.startDmPings);
+  if (!posting(tournament, 'registration')) return;
+  const to = notSentYet(members, tournament, 'start', startAt);
   tournament.dmStartSentFor = startAt;
   const card = embeds.startReminder(latest);
   const sent = [];

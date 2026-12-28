@@ -227,7 +227,7 @@ test('the bot doesn\'t save someone\'s discord again by itself', async () => {
   rememberAccounts([{ discordId: MEMBER, userId: 1 }, { discordId: OTHER, userId: 2 }]);
   assert.deepEqual(state.accounts, { [OTHER]: 2 });
 
-  const local = { id: 7, name: 'Local', userIds: [] };
+  const local = { id: 7, name: 'Local', userIds: [], tracked: { by: 'manual', at: 0 } };
   await tracker.refreshCrew(local, guild);
   assert.deepEqual(local.crew, {});
 
