@@ -80,7 +80,9 @@ export async function postResults(tournament, postChannel = currentChannel()) {
   const now = secondsNow();
   if (tournament.resultsPosted || now < tournament.startAt) return;
   const scope = eventsOf(tournament);
+  // tracking it or a TO reopening an event can bring in one that's still going
   if (scope.length && scope.every((entry) => entry.done)) tournament.doneAt ??= now;
+  else if (scope.length) delete tournament.doneAt;
   if (tournament.tracked && await postFinishedResults(tournament, postChannel, now)) return;
 
   const dueAt = overAt(tournament) + RESULTS_WAIT_HOURS * HOUR;
