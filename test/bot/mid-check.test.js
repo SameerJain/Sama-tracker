@@ -127,3 +127,20 @@ test('a tournament a TO stops while start.gg answers posts, pings and DMs nothin
   await tracker.refreshCrew(crewed, { members });
   assert.equal(crewed.crew, undefined);
 });
+
+test('stopping the bot partway through a check keeps what didn\'t go out for when it starts again', async (t) => {
+  t.mock.method(console, 'error', () => {});
+  mockApi(topEight);
+  const channel = fakeChannel();
+  const over = local({ tracked: tracked(), events: [singles], entries: [entry(1)] });
+  const soon = local({ id: 6, startAt: now() + HOUR / 2, entries: [1, 2, 3].map((id) => entry(id)), crew: { 2: { userId: 2, tag: 'B', slug: 'user/b' }, 3: { userId: 3, tag: 'C', slug: 'user/c' } }, tracked: tracked() });
+  state.emergency.killed = true;
+  await tracker.postResults(over, channel).catch(() => {});
+  await tracker.postRollCall(soon, channel).catch(() => {});
+  assert.deepEqual([channel.sent.length, over.resultsPosted, over.top8Posted, soon.rollCallPosted], [0, undefined, undefined, undefined]);
+
+  state.emergency.killed = false;
+  await tracker.postResults(over, channel);
+  await tracker.postRollCall(soon, channel);
+  assert.deepEqual([channel.sent.length, over.resultsPosted, over.top8Posted, soon.rollCallPosted], [3, true, true, true]);
+});

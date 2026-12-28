@@ -24,8 +24,10 @@ export async function sendCards(postChannel, cards, stillOn = () => true) {
   return sent;
 }
 
-// the switch gets checked before each message in case it's turned off partway
+// the switch gets checked before each message in case it's turned off partway. the kill switch fails it instead, so it isn't
+// marked as posted and goes out once the bot starts again
 export async function post(cards, type, dueAt, postChannel = currentChannel()) {
+  if (state.emergency?.killed) throw new Error('the bot is stopped');
   const sent = await sendCards(postChannel, cards, () => !state.emergency?.killed && messageEnabled(type, dueAt));
   if (sent.length) countPost(type);
   return sent;

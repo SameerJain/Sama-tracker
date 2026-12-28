@@ -116,14 +116,17 @@ export async function askTogether(name, idsHere, ask) {
   return structuredClone(new Map(mine.filter((id) => answers.has(id)).map((id) => [id, answers.get(id)])));
 }
 
+// the kill switch also stops a check before the servers it hasn't got to. announcements use eachGuild, since they still go out
+const unlessStopped = (check) => (state.emergency?.killed ? undefined : check());
+
 // for checks that only need the server, so one with no usable posts channel still gets them
 export function eachServer(fn) {
-  if (isMultiGuild()) return inEveryServer((id) => fn(joinedServers()?.get(id)));
+  if (isMultiGuild()) return inEveryServer((id) => unlessStopped(() => fn(joinedServers()?.get(id))));
   return fn(joinedServers()?.get(process.env.GUILD_ID) ?? currentChannel()?.guild);
 }
 
 // a check on the root, or once per server in multi-server builds
-export const runScoped = (check) => (isMultiGuild() ? eachGuild(() => check()) : check());
+export const runScoped = (check) => (isMultiGuild() ? eachGuild(() => unlessStopped(check)) : check());
 
 // the same, posting in one of the /t-o channels areas
 export function runInArea(area, check) {
