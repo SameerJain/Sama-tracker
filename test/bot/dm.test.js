@@ -559,3 +559,20 @@ test('past-tense start DM edits retry after a start.gg error and skip a DM that 
   await tracker.postDmReminders(channel);
   assert.equal(state.tournaments[1].startDms, undefined);
 });
+
+test('nobody at a huge tournament gets the same DM twice, and old ones stop being remembered', async () => {
+  reset();
+  const startAt = Math.floor(Date.now() / 1000) + 1800;
+  state.dmsSent = [`fan:9:start:${startAt - 3 * 86400}`];
+  state.startDmPings = Array.from({ length: 1100 }, (_, i) => `fan${i}`);
+  mockApi(() => ({ tournament: { id: 1, name: 'Local', slug: 'tournament/local', startAt, images: [], events: [] } }));
+  const sent = [];
+  // the second time is another server that tracks it
+  for (let server = 0; server < 2; server++) {
+    state.tournaments = { 1: { id: 1, name: 'Local', slug: 'tournament/local', startAt, entries: [], userIds: [], tracked: { ...tracked }, reminder: {} } };
+    await tracker.postDmReminders(dmChannel(sent));
+  }
+  assert.equal(sent.length, 1100);
+  assert.equal(state.dmsSent.length, 1100);
+  reset();
+});
