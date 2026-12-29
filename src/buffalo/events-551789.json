@@ -1,0 +1,52 @@
+[
+  {
+    "id": 915480,
+    "name": "Ultimate Randoms",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-17-me-when/event/ultimate-randoms",
+    "numEntrants": 31,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 917503,
+    "name": "Amature Bracket",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-17-me-when/event/amature-bracket",
+    "numEntrants": 9,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  {
+    "id": 915477,
+    "name": "Ultimate Singles",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-17-me-when/event/ultimate-singles",
+    "numEntrants": 38,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 915478,
+    "name": "Melee Singles",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-17-me-when/event/melee-singles",
+    "numEntrants": 16,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  {
+    "id": 915479,
+    "name": "Rivals of Aether Singles",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-17-me-when/event/rivals-of-aether-singles",
+    "numEntrants": 7,
+    "videogame": {
+      "id": 24,
+      "displayName": "Rivals of Aether"
+    }
+  }
+]

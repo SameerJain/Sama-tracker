@@ -3,10 +3,20 @@
     "id": 551789,
     "name": "Monday Night Smashball @ Heart of the Game #17: Me When It's Corey's Birthday",
     "slug": "tournament/monday-night-smashball-heart-of-the-game-17-me-when",
-    "startAt": 1684792800,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 57,
+    "startAt": 1684792800,
+    "endAt": 1684809000,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 103566
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 917503,
@@ -74,7 +84,8 @@
       "players": [
         {
           "id": 18633,
-          "tag": "Deleted user"
+          "tag": "Deleted user",
+          "slug": null
         }
       ]
     },
@@ -160,7 +171,8 @@
       "players": [
         {
           "id": 18633,
-          "tag": "Deleted user"
+          "tag": "Deleted user",
+          "slug": null
         }
       ]
     },
@@ -196,10 +208,95 @@
           "slug": "user/61af0c3c"
         }
       ]
+    },
+    {
+      "placement": 9,
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
     }
   ],
-  "sets": [],
+  "sets": [
+    {
+      "id": "60698290",
+      "wPlayers": [
+        {
+          "id": 1446066,
+          "tag": "Rek"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "60698292",
+      "wPlayers": [
+        {
+          "id": 2460007,
+          "tag": "Doug Dimadome"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "60698291",
+      "wPlayers": [
+        {
+          "id": 11847,
+          "tag": "HotSauce"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2308594,
+          "tag": "Plum"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "60698282",
+      "wPlayers": [
+        {
+          "id": 704402,
+          "tag": "Swoggles"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2458600,
+          "tag": "grain"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/monday-night-smashball"
+  "complete": true,
+  "fetchedAt": 1798565086780,
+  "source": "start.gg"
 }
