@@ -1,4 +1,3 @@
-import { escapeMarkdown } from 'discord.js';
 import { cantMakeEvents } from '../discord-events.js';
 import { switchFunLanguage } from '../fun/index.js';
 import { LANGUAGES, listOf, permissionList, t } from '../i18n/index.js';
@@ -7,7 +6,7 @@ import {
   MIN_EVENT_LENGTH_HOURS, MIN_STARTING_MAX, STARTING_LISTS, aiAllowed, messageSettings,
 } from '../message-settings.js';
 import { isMultiGuild, postsChannelId, state, save } from '../store.js';
-import { autoTrack, checkSportsNow, currentChannel, missingThreadPermissions } from '../tracker/index.js';
+import { autoTrack, checkSportsNow, currentChannel, missingThreadPermissions, moveReminders } from '../tracker/index.js';
 import { setChannel } from '../tracker/shared.js';
 import { secondsNow } from '../time.js';
 import { channelChange, pinNote } from './channels.js';
@@ -16,6 +15,7 @@ import { changesPicker, syncPicker } from './picker.js';
 import { replyEphemeral, replyInParts } from './replies.js';
 import { settingsLines } from './settings-text.js';
 import { isTO, notTO } from './to.js';
+import { escapeMarkdown } from '../format.js';
 
 // turning off this many kinds of post in one go asks first. one at a time is the usual change, and a misclick that
 // switches off half of what the server posts goes unnoticed until a tournament night goes quiet
@@ -181,6 +181,7 @@ function applySettings({ changes, channel }) {
   if (moved('upcomingDay', 'upcomingTime', 'timezone')) saved.upcomingChangedAt = now;
   state.messages = { ...state.messages, ...saved };
   delete state.messages.commandChannels;
+  if (moved('regReminders')) moveReminders(previous.regReminders, messageSettings().regReminders);
   // new auto-track rules reach the tournaments the crew is already in right away, not at their next check
   const newRules = Object.hasOwn(saved, 'autoTrackNames') || Object.hasOwn(saved, 'autoTrackPlayers');
   const autoTracked = newRules ? Object.values(state.tournaments).filter((tournament) => autoTrack(tournament, now)) : [];

@@ -44,10 +44,13 @@ export function crewIds(tournament) {
 }
 
 // tracked tournaments going on now with this switch on. sets keep getting looked at for one check after every
-// event finished, since the tournament check can notice that before the set check sees the last set
+// event finished, since the tournament check can notice that, and post the results, before the set check sees the last set
 export function trackedLive(kind, now = secondsNow()) {
-  return Object.values(state.tournaments).filter((tournament) => posting(tournament, kind) && !tournament.resultsPosted
-    && isLive(tournament, now) && !(tournament.doneAt && tournament.lastCheck >= tournament.doneAt));
+  return Object.values(state.tournaments).filter((tournament) => {
+    const { doneAt, lastCheck, resultsPosted } = tournament;
+    if (!posting(tournament, kind) || !isLive(tournament, now) || (doneAt && lastCheck >= doneAt)) return false;
+    return !resultsPosted || (kind === 'sets' && lastCheck < doneAt);
+  });
 }
 
 export function endTime(tournament) {

@@ -130,6 +130,8 @@ export default {
   'Bots don\'t have start.gg accounts.': 'Los bots no tienen cuentas de start.gg.',
   'No sets found.': 'No encontré sets.',
   '{0} has no current tournament run on start.gg.': '{0} no tiene un torneo en curso en start.gg.',
+  'I couldn\'t change the {0} role for {1}, so their reg reminder pings don\'t match their setting. That needs Manage Roles and my role above it.':
+    'No pude cambiar el rol {0} de {1}, así que sus menciones de recordatorios de inscripción no coinciden con su ajuste. Necesito Gestionar roles y que mi rol esté por encima.',
   // to.js
   'Only TOs can {0}.': 'Solo los TOs pueden {0}.',
   'edit the socials': 'editar las redes',
@@ -139,8 +141,8 @@ export default {
   'I couldn\'t give {0} the TO role. That needs Manage Roles, with my role above TO.':
     'No pude darle el rol TO a {0}. Eso necesita Gestionar roles, con mi rol por encima de TO.',
   '{0} is a TO now. {1}': '{0} ya es TO. {1}',
-  'TOs can control automatic messages, track, untrack, change posts and set pings for anyone, take anyone off the Slippi watchlist, and use `/t-o tournament` and `/t-o cleanup`.':
-    'Los TOs manejan las publicaciones automáticas, siguen y dejan de seguir, cambian publicaciones y pings de cualquiera, quitan a cualquiera de la lista de Slippi y usan `/t-o tournament` y `/t-o cleanup`.',
+  'TOs can control automatic messages, track, untrack, set pings for anyone, take anyone off the Slippi watchlist, and use `/t-o tournament` and `/t-o cleanup`.':
+    'Los TOs manejan las publicaciones automáticas, siguen y dejan de seguir, cambian los pings de cualquiera, quitan a cualquiera de la lista de Slippi y usan `/t-o tournament` y `/t-o cleanup`.',
   'You need Manage Server permission to set the TO role.': 'Necesitas el permiso Gestionar servidor para elegir el rol TO.',
   '{0} is the TO role now.': '{0} ahora es el rol TO.',
   'remove TOs': 'quitar TOs',

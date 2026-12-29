@@ -287,7 +287,7 @@ The weekly cards use the recap schedule, Sunday at 9 pm New York time by default
 | `/t-o role add user:<@someone>` | Give someone the **TO** role the bot made. TOs only. |
 | `/t-o role set role:<@role>` | Use an existing server role for TO privileges. It can't be one people give themselves. Needs **Manage Server**. |
 | `/t-o role set-matchmaking game:<Ultimate or Melee> role:<@role>` | Point Ultimate or Melee matchmaking pings at a role that already exists, like a wifi role. Needs **Manage Server**. |
-| `/t-o role set-reminders role:<@role>` | Point reg reminder pings at a role that already exists. Needs **Manage Server**. |
+| `/t-o role set-reminders role:<@role>` | Point reg reminder pings at a role that already exists, and give it to everyone who has them on. Needs **Manage Server**. |
 | `/t-o role remove user:<@someone>` | Take the TO role the bot made off someone. Refuses to remove the last known TO. TOs only. |
 | `/t-o role list` | The TOs. Anyone can look. |
 | `/t-o pause what:<Everything, Automatic posts only or Resume> for:<1 hour or 24 hours>` | [Pause the bot in this server](#pausing-one-server), or turn it back on. TOs and **Manage Server**. |

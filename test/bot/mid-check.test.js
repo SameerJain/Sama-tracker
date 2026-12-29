@@ -254,3 +254,53 @@ test('two asks for the same tournament\'s Discord event at once make one', async
   const [first, second] = await Promise.allSettled([1, 2].map(() => ensureDiscordEvent(registration(), guild)));
   assert.deepEqual([first.status, second.value.isNew, events.size], ['rejected', true, 1]);
 });
+
+test('stopping the bot partway through a long post keeps the rest for when it starts again', async () => {
+  const ids = Array.from({ length: 400 }, (_, i) => i + 1);
+  state.players = Object.fromEntries(ids.map((id) => [id, { userId: id, playerId: id, tag: `Player ${id} ${'x'.repeat(40)}`, slug: `user/${id}` }]));
+  state.messages = { top8: false };
+  mockApi(() => ({}));
+  const make = () => local({ tracked: tracked(), events: [singles], entries: ids.map((id) => entry(id)) });
+  const whole = fakeChannel();
+  await tracker.postResults(make(), whole);
+
+  const channel = fakeChannel();
+  const { send } = channel;
+  channel.send = (payload) => {
+    state.emergency.killed = true;
+    return send(payload);
+  };
+  const tournament = make();
+  await assert.rejects(tracker.postResults(tournament, channel), /stopped/);
+  assert.equal(channel.sent.length, 1);
+  assert.equal(tournament.resultsPosted, undefined);
+
+  state.emergency.killed = false;
+  channel.send = send;
+  await tracker.postResults(tournament, channel);
+  assert.equal(channel.sent.length, whole.sent.length);
+});
+
+test('sets get one more look after the results went out, so the last one isn\'t lost', () => {
+  const over = now() - 10;
+  const tournament = local({ tracked: tracked(), doneAt: over, lastCheck: over - 20, resultsPosted: true });
+  state.tournaments[5] = tournament;
+  assert.deepEqual(trackedLive('sets'), [tournament]);
+  for (const kind of ['calls', 'next']) assert.deepEqual(trackedLive(kind), [], kind);
+  tournament.lastCheck = now();
+  assert.deepEqual(trackedLive('sets'), []);
+});
+
+test('an event the bot already made isn\'t made twice when discord won\'t list them', async () => {
+  state.discordEvents = { 5: { eventId: 'old', slug: 'tournament/local', startAt: now() + 24 * HOUR } };
+  let made = 0;
+  const guild = {
+    id: 'g', members: { me: { permissions: { has: () => true } } },
+    scheduledEvents: { fetch: async () => { throw new Error('503'); }, create: async () => ({ id: `new${made += 1}` }) },
+  };
+  assert.match((await ensureDiscordEvent(registration(), guild)).error, /Try again/);
+  assert.equal(made, 0);
+  assert.equal(state.discordEvents[5].eventId, 'old');
+  state.discordEvents = {};
+  assert.equal((await ensureDiscordEvent(registration(), guild)).isNew, true);
+});

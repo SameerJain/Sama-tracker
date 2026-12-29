@@ -1,6 +1,4 @@
 import { REG_REMINDER_LABELS } from '../message-settings.js';
-import { state, save } from '../store.js';
-import { nextRegReminder } from '../tracker/index.js';
 import { t } from '../i18n/index.js';
 import { replyEphemeral } from './replies.js';
 import { scheduleLines } from './settings-text.js';
@@ -46,13 +44,6 @@ async function configureSchedule(interaction) {
   if (!Object.keys(changes).length) return replyEphemeral(interaction, scheduleLines().join('\n'));
   if (!isTO(interaction)) return notTO(interaction, t('change server settings'));
   applySettings({ changes });
-  // a shorter (or longer) reminder list re-spots each tournament's next reminder, so its saved index stays valid
-  if (changes.regReminders) {
-    for (const tournament of Object.values(state.tournaments)) {
-      if (tournament.reminder?.deadline) tournament.reminder.next = nextRegReminder(tournament.reminder.deadline);
-    }
-    save();
-  }
   return replyEphemeral(interaction, scheduleLines().join('\n'));
 }
 

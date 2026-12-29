@@ -72,3 +72,20 @@ test('ping roles cannot grant staff powers, and changing games clears the old ro
   const { cleanState } = await import('../../src/store.js');
   assert.equal(cleanState({ regRole: 'kept' }).regRole, 'kept');
 });
+
+test('a new reminders role goes to everyone who already asked for the pings, and says who it couldn\'t reach', async (t) => {
+  t.mock.method(console, 'error', () => {});
+  const role = { id: 'new', name: 'New Reminders', mentionable: true };
+  const given = [];
+  const member = (id, add = async () => given.push(id)) => [id, { id, roles: { cache: new Map(), add } }];
+  const people = new Map([member('a'), member('b', async () => { throw new Error('Missing Permissions'); })]);
+  state.regPings = ['a', 'b', 'left'];
+  const run = interaction({ role, manager: true });
+  run.guild = { ...guild([role]), id: 'g', members: { fetch: async () => people } };
+  const followUps = [];
+  run.followUp = async (payload) => followUps.push(payload);
+  await toSetReminders(run);
+  assert.deepEqual(given, ['a']);
+  assert.match(followUps[0].content, /couldn't change the New Reminders role for 1 player/);
+  state.regPings = [];
+});

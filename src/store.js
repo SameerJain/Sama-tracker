@@ -120,7 +120,7 @@ export const isMultiGuild = () => process.env.MULTI_GUILD === 'true';
 // serversOff are the ones the owner switched the bot off in without leaving, by id, in the same shape.
 // offEverywhere is { commands, posts }: the command groups and automatic posts the owner switched off in every server at once.
 // perksSet means every server saved before perks already got them.
-// dmsSent are the 1-hour DMs that went out, as `discordId:tournamentId:reg|start:time` (1000 kept), so someone in two
+// dmsSent are the 1-hour DMs that went out, as `discordId:tournamentId:reg|start:time` (kept a day past that time), so someone in two
 // servers that both track a tournament gets each DM once.
 const emptyGuild = {
   channelId: null,
@@ -265,11 +265,11 @@ export function cleanState(parsed) {
   return out;
 }
 
-// the stored data for one server, made on first use. channelId is where its posts go,
-// set by /t-o auto-posts channel: (or the old CHANNEL_ID for the migrated server)
 // servers whose data was deleted. a check still running in one reads it as empty, and what it saves goes nowhere
 const forgotten = new Set();
 
+// the stored data for one server, made on first use. channelId is where its posts go,
+// set by /t-o auto-posts channel: (or the old CHANNEL_ID for the migrated server)
 export function forGuild(id) {
   if (!id) return null;
   forgotten.delete(id);

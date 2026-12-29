@@ -85,7 +85,8 @@ export function autoTrack(tournament, now = secondsNow()) {
   const { autoTrackNames, autoTrackPlayers } = messageSettings();
   const name = (tournament.name ?? '').toLowerCase();
   const word = autoTrackNames.find((each) => name.includes(each.toLowerCase()));
-  const registered = new Set((tournament.userIds ?? []).filter((id) => state.players[id]).map(String)).size;
+  // userIds has people who only help run it and ones who dropped out too
+  const registered = new Set((tournament.entries ?? []).filter(({ userId }) => state.players[userId]).map(({ userId }) => String(userId))).size;
   const enough = autoTrackPlayers > 0 && registered >= autoTrackPlayers;
   if (!word && !enough) return false;
   const biggest = Math.max(0, ...(tournament.events ?? []).map((event) => event.numEntrants ?? 0));

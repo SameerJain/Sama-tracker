@@ -1,14 +1,15 @@
-import { MessageFlags, RESTJSONErrorCodes, escapeMarkdown } from 'discord.js';
+import { MessageFlags, RESTJSONErrorCodes } from 'discord.js';
 import { state, save } from '../store.js';
 import { REG_ROLE, activeNotifications, switchedOn } from '../message-settings.js';
 import { t } from '../i18n/index.js';
 import { notifyEveryone } from './notify-all.js';
 import { linkedPlayer, readTracked, replyNotTracked } from './people.js';
-import { findRegRole } from './ping-roles.js';
+import { findRegRole, setRegRole } from './ping-roles.js';
 import { PINGS, dmsAreTheirs, isTheirs, pingsOff } from './pings.js';
 import { answer, replyEphemeral } from './replies.js';
 import { onOff } from './shared.js';
-import { changeRole, createRole, isTO, notTO } from './to.js';
+import { changeRole, isTO, notTO } from './to.js';
+import { escapeMarkdown } from '../format.js';
 
 // where someone's pings are at, plus their posts if they're tracked. name is whose when
 // it isn't whoever ran it, already escaped
@@ -54,19 +55,6 @@ function changePings(discordId, changes, linked, self, roleName) {
 
 // what the reg reminders role is called here, before it's made too
 const regRoleName = (guild) => findRegRole(guild)?.name ?? REG_ROLE;
-
-// the reg reminders role: the one a TO picked with /t-o role set-reminders, or the Reg Reminders role,
-// made the first time. it has to be mentionable or the reg reminder that pings it notifies nobody
-async function setRegRole(guild, member, on) {
-  let role = findRegRole(guild);
-  if (!on) return role && member.roles.remove(role);
-  if (!role) {
-    role = await createRole(guild, { name: REG_ROLE, permissions: [], mentionable: true, reason: 'shows who has /notification-settings registration on' });
-  } else if (!role.mentionable) {
-    await role.edit({ mentionable: true }, 'reg reminders ping this role').catch(() => {});
-  }
-  return member.roles.add(role);
-}
 
 // saves the changes, says what they did and hands out or takes back the reg reminders role
 async function savePings(interaction, { discordId, linked, self, findMember }, changes) {

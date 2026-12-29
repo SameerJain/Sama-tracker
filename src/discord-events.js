@@ -152,6 +152,8 @@ async function findOrMakeEvent(found, guild) {
     }
   } catch (err) {
     console.error(`checking discord events for ${found.name ?? found.id} failed:`, err.message);
+    // it has one, or a mod deleted it, and making another would leave the first with nobody keeping it up to date
+    if (saved) return { error: t('Discord didn\'t let me do that just now. Try again in a minute.') };
   }
 
   const fields = eventFields(found);

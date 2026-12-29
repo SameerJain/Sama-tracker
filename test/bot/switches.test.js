@@ -367,7 +367,7 @@ test('auto-track picks up tournaments by name or by how many tracked players reg
   state.toRole = { id: null, members: [] };
   state.players = { 1: { userId: 1, tag: 'Crew' }, 2: { userId: 2, tag: 'Rival' } };
   const upcoming = (id, more = {}) => ({ id, name: `Weekly ${id}`, slug: `tournament/weekly-${id}`, startAt: now + 3600, endAt: now + 7200, entries: [], userIds: [], events: [], ...more });
-  state.tournaments = { 1: upcoming(1, { name: 'JRock 4' }), 2: upcoming(2, { userIds: [1, 2] }), 3: upcoming(3, { userIds: [1] }) };
+  state.tournaments = { 1: upcoming(1, { name: 'JRock 4' }), 2: upcoming(2, { entries: [{ userId: 1 }, { userId: 2 }] }), 3: upcoming(3, { userIds: [1] }) };
 
   // off until a TO sets it
   assert.equal(autoTrack(state.tournaments[1]), false);

@@ -871,3 +871,25 @@ test('a target with colons in it reaches the command whole', async () => {
   await handleChoice({ customId: 'confirm:colon-kind:a:b:c:runner', user: { id: 'runner' }, update: async () => 'ok' });
   assert.equal(target, 'a:b:c');
 });
+
+test('/notification-settings player:all registration hands out the reminders role and takes it back', async () => {
+  state.players = { 1: crew, 2: { userId: 2, playerId: 20, tag: 'Rival', slug: 'user/rival', discordId: 'rival-discord' } };
+  Object.assign(state, { regPings: ['outsider'], regRole: 'r1' });
+  const roles = new Map([['r1', { id: 'r1', name: 'Reg Reminders', mentionable: true }]]);
+  roles.find = (fn) => [...roles.values()].find(fn);
+  const holders = new Set(['rival-discord']);
+  const members = new Map(['crew-discord', 'rival-discord'].map((id) => [id, {
+    id, roles: { cache: { has: () => holders.has(id) }, add: async () => holders.add(id), remove: async () => holders.delete(id) },
+  }]));
+  const guild = { id: 'g', roles: { cache: roles }, members: { fetch: async () => members } };
+  const pressBulk = (bits) => handleButton({
+    customId: `confirm:notify_all:${bits}:runner`, user: { id: 'runner' }, guildId: null, guild, isButton: () => true, memberPermissions: { has: () => true },
+    reply: async () => {}, update: async () => {}, editReply: async () => {}, followUp: async (payload) => assert.fail(payload.content),
+  });
+  await pressBulk('---1--');
+  assert.deepEqual([...holders].toSorted(), ['crew-discord', 'rival-discord']);
+  await pressBulk('---0--');
+  assert.deepEqual([...holders], []);
+  assert.deepEqual(state.regPings, ['outsider']);
+  Object.assign(state, { regPings: [], regRole: null });
+});

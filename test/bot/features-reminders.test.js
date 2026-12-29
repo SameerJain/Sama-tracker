@@ -7,6 +7,7 @@ import { crewPlayer, tracked, node, DAY } from '../helpers/fixtures.js';
 import { stateDir } from '../helpers/bot.js';
 import { postCounts } from '../helpers/post-counts.js';
 import { mockApi } from '../helpers/startgg.js';
+import { applySettings } from '../../src/commands/settings.js';
 
 // /feedback is only listed when there's a page to read it on
 process.env.MASTER_KEY = 'test-key';
@@ -364,4 +365,26 @@ test('a failed prune lookup keeps everyone tracked', async () => {
   globalThis.fetch = async () => ({ ok: false, status: 500, json: async () => ({}) });
   await tracker.pruneInactive(now);
   assert.ok(state.players[2]);
+});
+
+test('changing the reminder schedule never brings back a reminder that already went by', () => {
+  const now = Math.floor(Date.now() / 1000);
+  const spot = (hoursLeft, next, from, to) => {
+    state.messages = { regReminders: from };
+    state.tournaments = { 1: { id: 1, name: 'Local', slug: 'tournament/local', startAt: now + 864000, entries: [], tracked, reminder: { deadline: now + hoursLeft * 3600, next } } };
+    applySettings({ changes: { regReminders: to } });
+    return state.tournaments[1].reminder.next;
+  };
+  // the last call went out at 6 hours, so nothing is left on any schedule
+  assert.equal(spot(4, 4, 'usual', 'usual'), 4);
+  assert.equal(spot(4, 4, 'usual', 'last-day'), 2);
+  assert.equal(spot(4, 4, 'usual', 'last-call'), 1);
+  assert.equal(spot(4, 1, 'last-call', 'usual'), 4);
+  // 3 days went by, so 1 day is next, and it's still next after going to last call and back
+  assert.equal(spot(48, 2, 'usual', 'last-call'), 0);
+  assert.equal(spot(48, 0, 'last-call', 'usual'), 2);
+  // the last call is due and hasn't gone out yet
+  assert.equal(spot(4, 3, 'usual', 'last-call'), 0);
+  state.messages = {};
+  state.tournaments = {};
 });

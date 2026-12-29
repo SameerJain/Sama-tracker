@@ -1,4 +1,4 @@
-import { PermissionFlagsBits, RESTJSONErrorCodes, escapeMarkdown } from 'discord.js';
+import { PermissionFlagsBits, RESTJSONErrorCodes } from 'discord.js';
 import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
 import { serverMembers } from '../accounts.js';
@@ -8,6 +8,7 @@ import { publicSite } from '../master/guard.js';
 import { atLeast } from '../master/levels.js';
 import { MATCHMAKING } from './options.js';
 import { NO_PINGS, answer, replyEphemeral, sendEmbeds } from './replies.js';
+import { escapeMarkdown } from '../format.js';
 
 // the role's name when the bot makes it. one made by hand with this name counts too
 const TO_ROLE = 'TO';
@@ -15,7 +16,7 @@ const TO_ROLE = 'TO';
 const KNOWN_KEPT = 100;
 
 // what the role lets someone do, for the replies that hand it out
-const TO_POWERS = 'TOs can control automatic messages, track, untrack, change posts and set pings for anyone, take anyone off the Slippi watchlist, and use `/t-o tournament` and `/t-o cleanup`.';
+const TO_POWERS = 'TOs can control automatic messages, track, untrack, set pings for anyone, take anyone off the Slippi watchlist, and use `/t-o tournament` and `/t-o cleanup`.';
 
 // for the settings that don't go by the TO role, like picking which role that is
 // the website already worked it out, along with whether their server wants two-factor on for it

@@ -3,7 +3,7 @@ import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
 import { commandsOn, offEverywhere } from '../message-settings.js';
 import { serverMembers } from '../accounts.js';
-import { HOUR, secondsNow } from '../time.js';
+import { DAY, HOUR, secondsNow } from '../time.js';
 import { mentionable } from './posts.js';
 import { registeredDiscords } from './reminders.js';
 import { named, posting, regDeadline } from './saved-tournament.js';
@@ -12,8 +12,8 @@ import { currentChannel } from './shared.js';
 const DM_HOURS_BEFORE = 1;
 // the saved times can be a little stale, so start.gg gets asked this much before a DM is due. further out costs no request
 const DM_LOOKAHEAD_HOURS = 2;
-// DMs already sent, so nobody gets one twice
-const DMS_KEPT = 1000;
+// DMs already sent are kept a day past the time they were about, so nobody gets one twice
+const timeOf = (key) => Number(key.slice(key.lastIndexOf(':') + 1));
 
 // 1-hour DMs for tracked tournaments with reminders on, to whoever turned them on with /notification-settings, and nothing else
 // decides. reg DMs skip anyone registered. when registration closes within an hour of the start there's one DM,
@@ -115,7 +115,7 @@ function notSentYet(ids, tournament, kind, at) {
   const about = (id) => `${id}:${tournament.id}:${kind}:`;
   const isSent = (id) => state.dmsSent.some((key) => key.startsWith(about(id)) && Math.abs(key.slice(about(id).length) - at) < HOUR);
   const to = ids.filter((id) => !isSent(id));
-  state.dmsSent = [...state.dmsSent, ...to.map((id) => about(id) + at)].slice(-DMS_KEPT);
+  state.dmsSent = [...state.dmsSent.filter((key) => timeOf(key) > secondsNow() - DAY), ...to.map((id) => about(id) + at)];
   return to;
 }
 

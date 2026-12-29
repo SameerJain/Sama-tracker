@@ -3,6 +3,7 @@ import * as embeds from '../embeds/index.js';
 import { colors } from '../embeds/shared.js';
 import { state, save } from '../store.js';
 import { serverMembers } from '../accounts.js';
+import { messageSettings } from '../message-settings.js';
 import { secondsNow } from '../time.js';
 import { count, listOf, t } from '../i18n/index.js';
 import { ALL_GAMES, MATCHMAKING } from './options.js';
@@ -262,8 +263,7 @@ async function postSearch(interaction, game, ping) {
 async function startSearchThread(interaction, posted, label) {
   try {
     const name = interaction.member.displayName ?? interaction.user.username;
-    const today = new Date();
-    const dated = `${today.getUTCMonth() + 1}/${today.getUTCDate()}`;
+    const dated = new Date().toLocaleDateString('en-US', { timeZone: messageSettings().timezone, month: 'numeric', day: 'numeric' });
     await posted.startThread({ name: `${label}:${name} (${dated})`.slice(0, 100), autoArchiveDuration: ThreadAutoArchiveDuration.OneDay });
   } catch (err) {
     console.error('starting a matchmaking thread failed:', err.message);

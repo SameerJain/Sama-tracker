@@ -2,6 +2,7 @@ import { state, save } from '../store.js';
 import { activeNotifications } from '../message-settings.js';
 import { count, listOf, t } from '../i18n/index.js';
 import { askFirst, confirmable } from './confirm.js';
+import { setRegRoles, tellFailed } from './ping-roles.js';
 import { PINGS, dmsAreTheirs, isTheirs, pingsOff } from './pings.js';
 import { replyEphemeral } from './replies.js';
 import { isTO } from './to.js';
@@ -52,7 +53,7 @@ function decodeNotifyChanges(target) {
 const forOthers = (changes) => Object.fromEntries(Object.entries(changes).filter(([ping, on]) => !isTheirs(ping, on)));
 
 // bulk only adds or removes the tracked discord ids, so someone outside the track list keeps theirs
-function applyNotifyBulk(changes) {
+function applyNotifyBulk(changes, press) {
   if (Object.keys(changes).some((ping) => !activeNotifications().includes(ping))) return { content: pingsOff() };
   const eligible = eligibleNotify();
   const ids = new Set(eligible.map((player) => player.discordId));
@@ -66,13 +67,15 @@ function applyNotifyBulk(changes) {
   const skipped = Object.keys(state.players).length - eligible.length;
   let content = t`Updated /notification-settings for ${count(eligible.length, 'tracked player')}.`;
   if (skipped) content += t` Skipped ${skipped} without Discord on start.gg.`;
-  return { content };
+  const { registration } = forOthers(changes);
+  if (registration === undefined) return { content };
+  return { content, afterUpdate: async () => tellFailed(press, await setRegRoles(press.guild, registration ? state.regPings : [...ids], registration)) };
 }
 
 confirmable('notify_all', {
   command: '/notification-settings player:all',
   authorize: (press) => isTO(press),
-  run: (target) => applyNotifyBulk(decodeNotifyChanges(target)),
+  run: (target, press) => applyNotifyBulk(decodeNotifyChanges(target), press),
   cancel: () => t('Bulk ping changes stay the way they were.'),
 });
 

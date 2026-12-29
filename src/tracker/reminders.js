@@ -21,6 +21,17 @@ export function nextRegReminder(deadline, schedule = regReminderSchedule()) {
   return next === -1 ? schedule.length - 1 : next;
 }
 
+// a shorter or longer schedule finds each tournament's next reminder again. ones as early as the last that went by stay
+// done, so changing it never pings about the same thing twice
+export function moveReminders(from, to) {
+  const [before, after] = [REG_REMINDER_PRESETS[from], REG_REMINDER_PRESETS[to]];
+  for (const { reminder } of Object.values(state.tournaments)) {
+    if (!reminder?.deadline || reminder.next == null) continue;
+    const wentBy = before[Math.min(reminder.next, before.length) - 1] ?? Infinity;
+    reminder.next = Math.max(nextRegReminder(reminder.deadline, after), after.filter((hours) => hours >= wentBy).length);
+  }
+}
+
 // everyone registered on start.gg, remembered for /profile, as the discords connected there
 export async function registeredDiscords(tournamentId) {
   const participants = await registrants(tournamentId);

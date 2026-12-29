@@ -6,6 +6,7 @@ import { mockApi } from '../helpers/startgg.js';
 import { state } from '../../src/store.js';
 import * as embeds from '../../src/embeds/index.js';
 import * as tracker from '../../src/tracker/index.js';
+import { autoTrack } from '../../src/tracker/index.js';
 import * as startgg from '../../src/startgg/index.js';
 
 test('tournament roll calls and placements disable mentions', async () => {
@@ -699,4 +700,17 @@ test('Tournament starting lists everyone entered, server members who entered or 
   assert.equal(sent.length, 4);
   assert.equal(untracked.rollCallPosted, undefined);
   state.messages = {};
+});
+
+test('auto-track by player count goes by who entered, not who helps run it or dropped out', () => {
+  const now = Math.floor(Date.now() / 1000);
+  const { messages, players, tournaments } = state;
+  state.messages = { autoTrackPlayers: 2 };
+  state.players = { 1: { userId: 1 }, 2: { userId: 2 } };
+  const make = (entries) => ({ id: 7, name: 'Local', startAt: now + 3600, endAt: now + 7200, userIds: [1, 2], entries, events: [] });
+  const entered = (userId, eventId) => ({ userId, eventId });
+  assert.equal(autoTrack(make([])), false);
+  assert.equal(autoTrack(make([entered(1, 1), entered(1, 2), entered(3, 1)])), false);
+  assert.equal(autoTrack(make([entered(1, 1), entered(2, 1)])), true);
+  Object.assign(state, { messages, players, tournaments });
 });

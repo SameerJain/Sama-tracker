@@ -51,7 +51,7 @@ export function tournamentPosts(set, postChannel) {
   return { send };
 }
 
-// pinning the starter needs manage messages, but threads work without it so a failed pin just logs
+// pinning the starter needs Pin Messages, but threads work without it so a failed pin just logs
 async function pinThreadCard(card, tournament, postChannel) {
   try {
     await card.pin();

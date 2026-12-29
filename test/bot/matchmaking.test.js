@@ -8,6 +8,7 @@ import { stateDir } from '../helpers/bot.js';
 import { state, flushSave } from '../../src/store.js';
 import { commands } from '../../src/commands/definitions.js';
 import { handleCommand } from '../../src/commands/index.js';
+import { unsafePingRole } from '../../src/commands/ping-roles.js';
 import { checkMatchmakingExpiry, expiryKey, forgetSearches, SEARCH_COOLDOWN_MINUTES } from '../../src/commands/matchmaking.js';
 
 beforeEach(() => {
@@ -284,7 +285,9 @@ test('a search that couldn\'t post doesn\'t start the wait', async () => {
   assert.equal((await run('matchmaking search', { guild, member, values: { game: 'melee' } }))[0][1].content, '<@&melee-role>');
 });
 
-test('thread:True starts a thread on the ping, left out it sends none', async () => {
+test('thread:True starts a thread on the ping, left out it sends none', async (t) => {
+  // 8:30 at night in New York, when it's already the 29th in UTC
+  t.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2026, 11, 29, 1, 30) });
   state.matchmaking = { melee: 'melee-role' };
   const guild = server([{ id: 'melee-role', name: 'Melee Matchmaking', mentionable: true }]);
   const member = { ...person(['melee-role']), displayName: 'Sam' };
@@ -292,8 +295,7 @@ test('thread:True starts a thread on the ping, left out it sends none', async ()
   const withThread = await run('matchmaking search', { guild, member, values: { game: 'melee', thread: true }, user: { id: 'me-discord', username: 'Sam' } });
   assert.equal(withThread[0][1].content, '<@&melee-role>');
   assert.equal(withThread.threads.length, 1);
-  const today = new Date();
-  assert.equal(withThread.threads[0].name, `Melee:Sam (${today.getUTCMonth() + 1}/${today.getUTCDate()})`);
+  assert.equal(withThread.threads[0].name, 'Melee:Sam (12/28)');
   // discord archives it after a day, so nothing about it is saved
   flushSave();
   assert.equal(JSON.parse(readFileSync(join(stateDir, 'state.json'), 'utf8')).matchmakingThreads, undefined);
@@ -702,7 +704,8 @@ test('two searches at once ping once', async () => {
   assert.equal(lfg.sent.length, 1);
 });
 
-test('a redirected search still starts its thread', async () => {
+test('a redirected search still starts its thread', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2026, 11, 29, 1, 30) });
   state.matchmaking = { melee: 'melee-role' };
   state.matchmakingChannels = { melee: 'lfg-melee' };
   const lfg = textChannel('lfg-melee');
@@ -719,8 +722,7 @@ test('a redirected search still starts its thread', async () => {
 
   assert.equal(lfg.sent.length, 1);
   assert.equal(lfg.threads.length, 1);
-  const today = new Date();
-  assert.equal(lfg.threads[0].name, `Melee:Sam (${today.getUTCMonth() + 1}/${today.getUTCDate()})`);
+  assert.equal(lfg.threads[0].name, 'Melee:Sam (12/28)');
   assert.match(calls[0][1].content, /Posted your Melee search in <#lfg-melee>\./);
 });
 
@@ -747,4 +749,15 @@ test('two people asking for a role that isn\'t there yet get the same one', asyn
     assert.deepEqual(people.map(({ held }) => [...held]), [[`made-${i + 1}`], [`made-${i + 1}`]], command);
   }
   assert.equal(state.toRole.createdId, 'made-3');
+});
+
+test('a role with staff powers in even one channel can\'t be handed out, one that only opens a channel can', () => {
+  const role = { id: 'mods', permissions: new PermissionsBitField() };
+  const allowing = (...allow) => {
+    const overwrites = new Collection([['mods', { allow: new PermissionsBitField(allow) }]]);
+    role.guild = { id: 'g', channels: { cache: new Collection([['open', {}], ['c', { permissionOverwrites: { cache: overwrites } }]]) } };
+    return unsafePingRole(role);
+  };
+  assert.equal(allowing(PermissionFlagsBits.ViewChannel, PermissionFlagsBits.ManageMessages), true);
+  assert.equal(allowing(PermissionFlagsBits.ViewChannel), false);
 });

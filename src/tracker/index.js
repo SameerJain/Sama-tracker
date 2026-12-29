@@ -11,7 +11,7 @@ export { postNextOpponents, followNextOpponents } from './next.js';
 export { ROLL_CALL_MIN_PLAYERS, postRollCall, updateStartingStreams } from './starting.js';
 export { postResults, verifyTopEight, correctPlacements } from './results.js';
 export { makeTournamentEvents, refreshCrew, autoTrack } from './tournaments.js';
-export { regReminderSchedule, nextRegReminder, postRegReminders } from './reminders.js';
+export { moveReminders, regReminderSchedule, nextRegReminder, postRegReminders } from './reminders.js';
 export { postDmReminders } from './dms.js';
 export { postWeeklyRecap, postWeeklyUpcoming } from './recap.js';
 export { slippiEntry, findSlippiCodes, postRankChanges } from './slippi.js';
