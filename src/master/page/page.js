@@ -52,14 +52,20 @@ export const commandPath = (page, name) => serverPath(page, `commands/${name.rep
 // whether the bot would let this person do something. it checks again when they do
 export const can = ({ snap }, action) => snap.can.includes(action);
 
-// a button stays greyed out until what it started is done, so a double click can't run it twice
+// a button stays greyed out until what it started is done, so a double click can't run it twice. browsers take the
+// keyboard off a greyed out button, so it goes back there after, or to the answer when the button's gone
 export async function once(button, work) {
   if (button.disabled) return;
+  const doc = button.ownerDocument;
+  const hadKeyboard = doc.activeElement === button;
   button.disabled = true;
   try {
     await work();
   } finally {
     button.disabled = false;
+    if (hadKeyboard && [null, doc.body].includes(doc.activeElement)) {
+      (doc.body.contains(button) ? button : doc.getElementById('out')).focus({ preventScroll: true });
+    }
   }
 }
 

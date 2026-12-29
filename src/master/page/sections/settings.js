@@ -57,7 +57,7 @@ export const presets = (page) =>
   );
 
 // one row per feature: its commands with their /t-o feature-select switch, and its automatic posts with their
-// /t-o auto-posts and /t-o standings switches. a post's switch is also the default for every tracked tournament
+// /t-o auto-posts and /t-o standings switches. a post's switch counts for every tracked tournament
 export function features(page) {
   const listed = (isLocal) => {
     const rows = page.snap.features

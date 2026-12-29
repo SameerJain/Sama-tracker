@@ -54,6 +54,9 @@ test('a token start.gg turns down gets an alert and start.gg being down gets log
   assert.equal(down.status, 0);
   assert.match(down.err, /couldn't check STARTGG_TOKEN .*starting anyway/);
   assert.match(down.out, /logged in as Bot#0, posting in #posts/);
+  // one that never answers doesn't hold up the login
+  const hangs = runBot(t, SINGLE, { startgg: 'hangs', settle: 10 });
+  assert.match(hangs.out, /logged in as Bot#0, posting in #posts/);
 });
 
 test('a login discord turns down stops it, right away for a bad token and after a minute for anything else', (t) => {

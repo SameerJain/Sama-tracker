@@ -161,9 +161,12 @@ test('a head-to-head button is a shortcut for the short report, in the set\'s ga
     ],
     event: { name: `${game} Singles`, slug: 'tournament/local/event/singles', videogame: game === 'Melee' ? { id: 1, displayName: 'Melee' } : { id: 1386, displayName: 'Ultimate' } },
   });
-  // melee next sets filter to melee, the rest leave the game out for the odds to pick
+  // melee next sets filter to melee, the rest leave the game out
   assert.match(h2hButton(set('Melee'), a).toJSON().custom_id, /:melee:::/);
   assert.doesNotMatch(h2hButton(set('Ultimate'), a).toJSON().custom_id, /melee/);
+  // another game with melee in its event's name isn't melee
+  const plus = { sides: set('Melee').sides, event: { name: 'P+ and Melee Night', videogame: { id: 4, displayName: 'Project+' } } };
+  assert.doesNotMatch(h2hButton(plus, a).toJSON().custom_id, /melee/);
   // a display name alone still counts, for sets from before the id rode along
   assert.match(h2hButton({ sides: set('Melee').sides, event: { name: 'Bracket', videogame: { displayName: 'Melee' } } }, a).toJSON().custom_id, /:melee:::/);
 

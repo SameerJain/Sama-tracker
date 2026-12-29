@@ -71,6 +71,7 @@ export class FakeElement {
       this.children.push(node);
     }
   }
+  contains(other) { return this === other || this.children.some((child) => child.contains(other)); }
   replaceChildren() { this.children = []; }
   matches(selector) { return selector.split(',').some((one) => matchesOne(this, one.trim())); }
   closest(selector) {

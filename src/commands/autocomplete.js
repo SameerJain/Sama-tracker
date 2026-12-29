@@ -10,9 +10,9 @@ import { socialChoices } from './socials.js';
 // what discord lists under a box while someone types in it. it takes 25 at most
 
 // these change what gets posted, so only tracked players can be picked. the rest are lookups, where linked people can be too
-const TRACKED_ONLY = ['player-track remove', 'player-track posts', 'notification-settings', 't-o saved-list add', 't-o saved-list remove'];
+const TRACKED_ONLY = ['player-track remove', 'notification-settings', 't-o saved-list add', 't-o saved-list remove'];
 // all means everyone tracked
-const TAKES_ALL = ['tracked-upcoming', 'recent', 'player-track posts', 'notification-settings'];
+const TAKES_ALL = ['tracked-upcoming', 'recent', 'notification-settings'];
 // the stat commands, whose player boxes also take a start.gg profile link or ID for anyone, tracked or not
 const TAKES_LINK = [
   'profile', 'stats', 'rivals', 'milestones', 'compare', 'wrapped', 'doubles', 'characters', 'progress', 'run', 'recent', 'tracked-upcoming', 'h2h',
@@ -23,7 +23,6 @@ const TAKES_LINK = [
 const TAKES_TOURNAMENT = {
   't-o tournament add': 'new',
   't-o tournament remove': 'tracked',
-  't-o tournament posts': 'tracked',
   't-o tournament event': 'event',
   'who-registered': 'known',
   'registration-warn': 'known',

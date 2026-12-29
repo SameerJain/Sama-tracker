@@ -777,9 +777,8 @@ test('autocomplete explains an empty list instead of showing nothing', async () 
   // linked people come after the tracked ones, marked, and only where they can be picked
   state.links = { 'me-discord': { ...me, tag: 'Crewmate' } };
   assert.deepEqual(await choicesFor('cr'), [{ name: 'Crew', value: '1' }, { name: 'Crewmate (linked)', value: '7' }]);
-  assert.deepEqual(await choicesFor('cr', 'player-track', 'posts'), [{ name: 'Crew', value: '1' }]);
   assert.deepEqual(await choicesFor('cr', 'player-track', 'remove'), [{ name: 'Crew', value: '1' }]);
-  assert.deepEqual(await choicesFor('mate', 'player-track', 'posts'), [{ name: 'Nobody tracked matches "mate"', value: 'mate' }]);
+  assert.deepEqual(await choicesFor('mate', 'player-track', 'remove'), [{ name: 'Nobody tracked matches "mate"', value: 'mate' }]);
 });
 
 // a won, b lost. seeds and rounds vary so every verbose line has something to show

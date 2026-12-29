@@ -422,7 +422,14 @@ test('what only the page can change saves from its dropdown or switch, and a ref
     await page.choose(setting(key), 'bogus');
     assert.equal(page.$('msg').className, 'err', key);
     assert.equal(selected(page, setting(key)), value, key);
+    assert.equal(page.beside(setting(key)), page.said(), `${key} says why beside it`);
   }
+  // with the bot gone the change didn't save, so it doesn't look saved
+  const { fetch } = page;
+  page.fetch = offline;
+  await page.choose(setting('fun-model'), 'claude-sonnet-5-5');
+  assert.deepEqual([selected(page, setting('fun-model')), page.beside(setting('fun-model'))], ['claude-haiku-5-5', LOST]);
+  page.fetch = fetch;
   await page.visit(on('features'));
   await page.flip(setting('back-online'), false);
   assert.deepEqual([state.messages.backOnline, page.find(setting('back-online')).checked], [false, false]);
@@ -941,4 +948,30 @@ test('clearing the fun post queue asks first', async () => {
   assert.equal(state.funQueue.melee.length, 1);
   await page.click('[data-confirmed="yes"]');
   assert.deepEqual([page.said(), state.funQueue.melee], ['Cleared the fun post queue. New posts are being made.', []]);
+});
+
+test('the keyboard goes back to a button that was greyed out while it ran, or to the answer when it\'s gone', async () => {
+  Object.assign(state, { players: { 1: trackedCrew }, tournaments: { 7: { ...local, tracked: { by: 'manual' }, entries: [] } } });
+  const page = await openPage(on('tournaments'));
+  const { fetch } = page;
+  // what a browser does when a button gets greyed out
+  page.fetch = (...sent) => {
+    page.doc.activeElement = page.doc.body;
+    return fetch(...sent);
+  };
+  await page.openCommand('player-track list');
+  const here = page.$('here');
+  here.focus();
+  here.click();
+  await page.settle();
+  assert.ok(page.doc.activeElement === here);
+  await page.openCommand('t-o tournament remove');
+  page.$('opts').querySelector('[data-opt="tournament"]').value = '7';
+  here.click();
+  await page.settle();
+  const yes = page.$('out').querySelector('[data-press]');
+  yes.focus();
+  yes.click();
+  await page.settle();
+  assert.ok(page.doc.activeElement === page.$('out'));
 });

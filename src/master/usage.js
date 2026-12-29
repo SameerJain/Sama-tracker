@@ -75,6 +75,8 @@ function addRun({ userId, name, ms, requests = 0, failed = false }, now) {
 // the website, which never comes through here
 export function countRun({ client, guildId, ...run }, now = Date.now()) {
   if (!hasWebsite() || !guildId || run.userId === ownerId(client)) return;
+  // a command still going when its server's data was deleted would save the server again
+  if (isMultiGuild() && !guildIds().includes(guildId)) return;
   try {
     inGuildContext(guildId, () => addRun(run, now));
   } catch (err) {

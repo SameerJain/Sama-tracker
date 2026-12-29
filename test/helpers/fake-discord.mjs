@@ -45,6 +45,7 @@ globalThis.fetch = async (url, options) => {
     }), { headers: { 'content-type': 'application/json' } });
   }
   if (!String(url).includes('start.gg')) return { ok: false, status: 404, json: async () => ({}), arrayBuffer: async () => new ArrayBuffer(0) };
+  if (scenario.startgg === 'hangs') return new Promise(() => {});
   const statuses = { 'bad-token': 401, down: 500 };
   const status = statuses[scenario.startgg] ?? 200;
   if (status !== 200) return { ok: false, status, json: async () => ({ message: `start.gg ${status}` }) };

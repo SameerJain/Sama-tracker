@@ -70,8 +70,9 @@ if (!isMultiGuild()) {
 }
 
 // never worth quitting over: start.gg being down passes, and a token it turns down, which each one is after a year, would
-// take the website, matchmaking and slippi with it once the host stops restarting the bot
-await checkToken().catch((err) => {
+// take the website, matchmaking and slippi with it once the host stops restarting the bot. never worth waiting for either:
+// one that hangs takes a minute and a half to give up
+checkToken().catch((err) => {
   if (badToken(err)) console.error(`bad STARTGG_TOKEN (${err.message}), so nothing from start.gg works. make a new one in start.gg Settings > Developer Settings`);
   else console.error(`couldn't check STARTGG_TOKEN (${err.message}), starting anyway`);
 });

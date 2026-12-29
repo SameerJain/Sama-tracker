@@ -5,6 +5,7 @@ import '../helpers/startgg.js';
 // a server or the whole bot going away while a check is still going through every server
 process.env.MULTI_GUILD = 'true';
 const { forGuild, forgetServer, state } = await import('../../src/store.js');
+const { countRun } = await import('../../src/master/usage.js');
 const { rememberAccounts } = await import('../../src/accounts.js');
 const { eachServer, forgetChannels, runScoped, setBotClient } = await import('../../src/tracker/channels.js');
 
@@ -58,4 +59,18 @@ test('a check still running in a server whose data gets deleted doesn\'t save an
   forGuild('g1');
   await eachServer(async (guild) => { if (guild.id === 'g1') rememberAccounts([{ discordId: 'someone', userId: 1 }]); });
   assert.deepEqual(state.guilds.g1.accounts, { someone: 1 });
+});
+
+test('a command that finishes after its server\'s data was deleted doesn\'t save the server again', () => {
+  process.env.MASTER_KEY = 'k'.repeat(32);
+  try {
+    const run = () => countRun({ client: {}, guildId: 'g1', userId: 'u', name: 'stats', ms: 900 });
+    run();
+    assert.equal(Object.keys(state.guilds.g1.usage).length, 1);
+    forgetServer('g1');
+    run();
+    assert.equal(state.guilds.g1, undefined);
+  } finally {
+    delete process.env.MASTER_KEY;
+  }
 });

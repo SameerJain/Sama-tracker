@@ -60,7 +60,7 @@ export function answeredFrom(at) {
 }
 export const savedAt = () => fromCommand.getStore()?.savedAt;
 export const inBackground = (fn, { isLive = false } = {}) => fromCommand.run(isLive ? live : background, fn);
-// slippi.js keeps its own line the same way
+// slippi/shared.js keeps its own line the same way
 export const isBackground = () => isCheck(fromCommand.getStore());
 const waitingIn = (list) => list.reduce((sum, queue) => sum + queue.length, 0);
 const checksWaiting = () => live.length + background.length;

@@ -84,14 +84,21 @@ export function saveSetting(page, input) {
   const { current } = page.snap;
   page.pressed = input;
   return once(input, async () => {
+    let problem;
     try {
       const { registered } = await act(page, action, { [option]: value }, server);
       if (page.snap.current !== current) return;
       say(page, registered === false ? "Saved, but Discord didn't take the new command list yet." : saved);
     } catch (err) {
       if (page.snap.current !== current) return;
-      say(page, err.message, true);
+      problem = err.message;
+      say(page, problem, true);
     }
     await load(page);
+    if (!problem) return;
+    // the bot might not have answered that either, so what's saved goes back from the last time it did
+    draw(page);
+    const place = server ? `[data-server="${server}"]` : '';
+    note([...page.$('view').querySelectorAll(`[data-setting="${setting}"]`)].find((each) => !place || each.matches(place)), problem);
   });
 }

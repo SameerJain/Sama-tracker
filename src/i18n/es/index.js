@@ -1,4 +1,4 @@
-// spanish for everything the bot says, keyed by its english, one file per part of the code. test/bot/i18n.test.js
+// spanish for everything the bot says, keyed by its english, one file per part of the code. test/scripts/spanish.test.js
 // fails on a t`` in src with no line here, and on a line here nothing uses anymore
 import commands from './commands.js';
 import definitions from './definitions.js';
