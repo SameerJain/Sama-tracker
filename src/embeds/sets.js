@@ -1,4 +1,4 @@
-import { EmbedBuilder, escapeMarkdown } from 'discord.js';
+import { EmbedBuilder } from 'discord.js';
 import { startggUrl } from '../startgg/index.js';
 import { readCode } from '../slippi/shared.js';
 import { secondsNow } from '../time.js';
@@ -6,6 +6,7 @@ import {
   STARTGG_FOOTER, MAJOR_UPSET, baseEmbed, colors, linkSafe, linkTo, scoreText, setUrl, t, thumbnail, twitchUrl, upsetFactor,
 } from './shared.js';
 import { tournamentEmbed } from './tournaments.js';
+import { escapeMarkdown, linkText } from '../format.js';
 
 // the cards that post while a tournament runs: match calls, next opponents, stream alerts and set results,
 // and the ones that head their threads
@@ -23,7 +24,7 @@ function setEmbed(set, color, player, { author = true } = {}) {
   const { tournament } = event;
   const game = event.videogame?.displayName;
   const embed = baseEmbed(color, game ? `${STARTGG_FOOTER} · ${game}` : undefined)
-    .setDescription(`**${round}** · ${escapeMarkdown(event.name)}\n${linkTo(tournament)}`);
+    .setDescription(`${round ? `**${round}** · ` : ''}${escapeMarkdown(event.name)}\n${linkTo(tournament)}`);
   if (player && author) embed.setAuthor({ name: player.tag, iconURL: player.image, url: startggUrl(player.slug) });
   // the player's picture big when the tournament has none
   return thumbnail(embed, tournament.images?.[0]?.url ?? player?.image);
@@ -50,7 +51,7 @@ export function onStream(set, players) {
   const card = setEmbed(set, colors.stream, player, { author: false })
     .setTitle(t`Stream alert · ${escapeMarkdown(me.name)} vs ${escapeMarkdown(them.name)}`)
     .setURL(twitch ?? setUrl(set));
-  if (name) card.addFields({ name: t('Watch'), value: twitch ? `[twitch.tv/${escapeMarkdown(name)}](${twitch})` : escapeMarkdown(name) });
+  if (name) card.addFields({ name: t('Watch'), value: twitch ? `[twitch.tv/${linkText(name)}](${twitch})` : escapeMarkdown(name) });
   return card;
 }
 

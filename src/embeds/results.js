@@ -1,8 +1,8 @@
-import { escapeMarkdown } from 'discord.js';
 import {
   GAMES_SHOWN, OPPONENTS_SHOWN, bold, count, gameCount, gameName, linkTo, listOf, medal, ordinal, percent, recordOf, scoreText, section,
   setLink, split, step, streaks, t, topText, upsetFactor, vodLink, winLetter, winLoss,
 } from './shared.js';
+import { escapeMarkdown } from '../format.js';
 
 // what someone's sets and placements add up to, for every report about a player. played is their sets the way singles()
 // gives them, and entered their events without the DQs. both come newest first

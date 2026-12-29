@@ -1,9 +1,9 @@
-import { escapeMarkdown } from 'discord.js';
 import { fromSide, startggUrl } from '../startgg/index.js';
 import { secondsNow } from '../time.js';
 import { baseEmbed, colors, count, medal, ordinal, scoreText, setUrl, shortRecord, t, thumbnail, vodLink, winLetter, withLines } from './shared.js';
 import { startText, stationText } from './sets.js';
 import { eventTitle, tournamentEmbed } from './tournaments.js';
+import { escapeMarkdown, linkText } from '../format.js';
 
 // start.gg set states that are still to be played, the one that needs them soonest first:
 // in progress, called, queued, ready, then waiting
@@ -11,7 +11,7 @@ const UP_NEXT = [2, 6, 7, 4, 1];
 
 const NEXT_TEXT = { 2: 'playing vs', 6: 'called vs', 7: 'queued vs', 4: 'ready vs', 1: 'next vs' };
 
-const roundText = (set) => (set.round ? ` · [${escapeMarkdown(set.round)}](${setUrl(set)})` : '');
+const roundText = (set) => (set.round ? ` · [${linkText(set.round)}](${setUrl(set)})` : '');
 
 // where a run in one event stands. rank sorts the events by how soon they need them
 function runStatus(player, { entry, sets }) {

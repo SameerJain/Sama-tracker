@@ -1,6 +1,7 @@
-import { escapeMarkdown, embedLength } from 'discord.js';
+import { embedLength } from 'discord.js';
 import { RANKS, LOGO, rankOf, rankImage, profileUrl } from '../slippi/index.js';
 import { FOOTER, baseEmbed, colors, withLines, winLoss, ordinal, count, percent, playerLink, bold, t } from './shared.js';
+import { escapeMarkdown, linkText } from '../format.js';
 
 const SLIPPI_FOOTER = `${FOOTER} · Slippi`;
 // the leaderboard stops here, the rest just get counted
@@ -22,7 +23,7 @@ const mainText = ({ characters }) => (characters?.length ? ` · ${characters[0].
 const startggPlayer = (entry, players) => entry?.userId && players[entry.userId];
 
 // their start.gg tag when there is one, since that's who people know
-const nameLink = (entry, players) => `[${escapeMarkdown(startggPlayer(entry, players)?.tag ?? entry.name)}](${profileUrl(entry.code)})`;
+const nameLink = (entry, players) => `[${linkText(startggPlayer(entry, players)?.tag ?? entry.name)}](${profileUrl(entry.code)})`;
 
 function startggLine(entry, players) {
   const player = startggPlayer(entry, players);

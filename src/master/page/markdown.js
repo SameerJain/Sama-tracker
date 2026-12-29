@@ -9,6 +9,8 @@ function timestamp(at, style = '') {
 // discord's markdown, mentions and timestamps, enough to read a reply. escaped first, so nothing in it is markup
 export function markdown(page, text) {
   const html = escapeHtml(text)
+    // an escaped character is only ever itself, so a name written [like](this) isn't a link here either
+    .replace(/\\([\\*_~`|[\]#.-])/g, (_, character) => `&#${character.charCodeAt()};`)
     .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')

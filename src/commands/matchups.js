@@ -1,4 +1,4 @@
-import { MessageFlags, escapeMarkdown } from 'discord.js';
+import { MessageFlags } from 'discord.js';
 import * as embeds from '../embeds/index.js';
 import { state } from '../store.js';
 import { verifiedCaller } from '../accounts.js';
@@ -16,6 +16,7 @@ import { answer, replyEphemeral, replyEphemeralAfterDefer, sendEmbeds, withCount
 import { buttonRow, fullReport } from './report-buttons.js';
 import { allMelee, filterOptions, reportOptions, scoped } from './report-options.js';
 import { slippiLookup } from './slippi-lookup.js';
+import { escapeMarkdown } from '../format.js';
 
 // the reports about two players: /h2h, /predict and /scout, and the Apps menu ones on a member
 

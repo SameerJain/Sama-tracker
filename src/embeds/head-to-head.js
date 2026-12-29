@@ -1,10 +1,10 @@
-import { escapeMarkdown } from 'discord.js';
 import { fromSide } from '../startgg/index.js';
 import { chancePercent } from './prediction.js';
 import {
   STARTGG_FOOTER, GRAND_FINALS, bold, count, filterLine, filtersOn, gameCount, gameName, meetingLine, percent, recordOf, recordsByGame, setLink, streaks, t,
   versusCard, vodLink, winsOf, withLines,
 } from './shared.js';
+import { escapeMarkdown } from '../format.js';
 
 const SHORT_SETS = 10;
 

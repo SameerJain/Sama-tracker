@@ -1,6 +1,7 @@
 // anyone can name themselves or a tournament anything on start.gg, so a name never pings, formats a message or runs as code
 import assert from 'node:assert/strict';
 import test, { beforeEach } from 'node:test';
+import { readFileSync, readdirSync } from 'node:fs';
 import { fakeInteraction, replies } from '../helpers/interaction.js';
 import { mockApi } from '../helpers/startgg.js';
 import { state } from '../../src/store.js';
@@ -109,4 +110,34 @@ test('a fun post never pings, even when Claude quotes @everyone', async () => {
     format: () => ({ content: '@everyone look at this', embeds: [] }),
   });
   assert.deepEqual(replies(interaction)[0].allowedMentions, NO_PINGS);
+});
+
+const LINK = '[Free Nitro](https://evil.example)';
+const side = (id, name) => ({ id, name, seed: id, playerIds: [id * 10], characters: [], codes: [], score: id === 1 ? 3 : 2 });
+const played = (a, b, more) => ({
+  id: 1, winnerId: 1, completedAt: now, round: 'Winners Final', sides: [side(1, a), side(2, b)],
+  event: { name: 'Doubles', slug: 'tournament/local/event/doubles', tournament: { name: 'Local', slug: 'tournament/local', images: [] } }, ...more,
+});
+
+test('a name written like a link never shows as one, on its own or inside a real link', () => {
+  const card = embeds.setResult(played(LINK, 'B'), {});
+  assert.match(card.data.title, /\\\[Free Nitro\\\]\(https/);
+  // discord reads an escaped bracket in a link's text as its end, so they come out there
+  const [list] = embeds.trackedList({ 1: { userId: 1, tag: 'click](https://evil.example) [x', slug: 'user/abcd' } }, 0, {});
+  assert.ok(list.data.description.includes('[click(https://evil.example) x](https://www.start.gg/user/abcd)'), list.data.description);
+});
+
+test('every name goes through the escape that knows about links', () => {
+  const root = new URL('../../src/', import.meta.url);
+  const direct = readdirSync(root, { recursive: true }).filter((file) => file.endsWith('.js'))
+    .filter((file) => /import \{[^}]*\bescapeMarkdown\b[^}]*\} from 'discord\.js'/.test(readFileSync(new URL(file.replaceAll('\\', '/'), root), 'utf8')));
+  assert.deepEqual(direct, ['format.js']);
+});
+
+test('two teams with long names still fit a card\'s title', () => {
+  const set = played('_'.repeat(100), 'x'.repeat(120), { stream: { streamName: 's', streamSource: 'TWITCH' } });
+  for (const card of ['setResult', 'matchCall', 'nextOpponent', 'onStream']) {
+    const { title } = embeds[card](set, {}).data;
+    assert.ok(title.length > 128 && title.length <= 256, `${card} ${title.length}`);
+  }
 });

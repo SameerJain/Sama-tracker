@@ -1,4 +1,4 @@
-import { MessageFlags, escapeMarkdown } from 'discord.js';
+import { MessageFlags } from 'discord.js';
 import { state, save } from '../store.js';
 import { linkSafe } from '../embeds/shared.js';
 import { t } from '../i18n/index.js';
@@ -6,6 +6,7 @@ import { TRACK_LIMITS, trackedCount, trackingRoom } from '../message-settings.js
 import { confirmable, undoRow } from './confirm.js';
 import { NO_PINGS, replyEphemeral } from './replies.js';
 import { isTO, notTO } from './to.js';
+import { escapeMarkdown } from '../format.js';
 
 // remove autocompletes with the link as the value, which discord caps at 100
 const SOCIAL_URL_LENGTH = 100;

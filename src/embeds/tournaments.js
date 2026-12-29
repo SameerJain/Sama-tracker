@@ -1,9 +1,10 @@
-import { EmbedBuilder, escapeMarkdown } from 'discord.js';
+import { EmbedBuilder } from 'discord.js';
 import { startggUrl } from '../startgg/index.js';
 import { secondsNow } from '../time.js';
 import {
   baseEmbed, bold, colors, linkTo, mapUrl, medal, ordinal, playerLink, split, t, thumbnail, twitchUrl, venueText, withLines,
 } from './shared.js';
+import { escapeMarkdown, linkText } from '../format.js';
 
 export function tournamentEmbed(color, label, tournament) {
   const embed = baseEmbed(color)
@@ -16,14 +17,13 @@ export function tournamentEmbed(color, label, tournament) {
 // discord shows these in everyone's own timezone
 const timeText = (seconds) => `<t:${seconds}:F> (<t:${seconds}:R>)`;
 
-// the venue and its street address when the TO put them on start.gg, linked to a map, otherwise the city.
-// brackets come out of the link text so a venue name can't break the link
+// the venue and its street address when the TO put them on start.gg, linked to a map, otherwise the city
 export function locationText(tournament) {
   if (tournament.isOnline) return t('Online');
   const place = [tournament.city, tournament.addrState].filter(Boolean).join(', ');
   const venue = venueText(tournament);
   const address = tournament.venueAddress?.trim();
-  if (address) return `[${escapeMarkdown(venue.replace(/[[\]]/g, ''))}](${mapUrl(address)})`;
+  if (address) return `[${linkText(venue)}](${mapUrl(address)})`;
   if (venue) return [escapeMarkdown(venue), place].filter(Boolean).join(', ');
   return place || t('Location TBA');
 }
@@ -39,6 +39,9 @@ function groupByEvent(tournament, players) {
   return [...Map.groupBy(entries, (entry) => entry.eventSlug).values()];
 }
 
+// what a full Tournament starting card keeps free for streams a TO adds after it went out
+const STREAMS_ROOM = 400;
+
 // streams are the ones on its start.gg page, [{ name, source }]
 // the Tournament starting post, still rollCall in the code. players is whoever /t-o auto-posts starting_list picked
 export function rollCall(tournament, players, streams = []) {
@@ -48,24 +51,25 @@ export function rollCall(tournament, players, streams = []) {
     lines.push('', `**${escapeMarkdown(eventTitle(entries[0]))}**`, ...entries.map((entry) => playerLink(entry.player)));
   }
   return withLines(tournamentEmbed(colors.brand, t('Tournament starting'), tournament)
-    .setTitle(t`Tournament starting · ${escapeMarkdown(tournament.name)}`.slice(0, 256)), lines);
+    .setTitle(t`Tournament starting · ${escapeMarkdown(tournament.name)}`), lines, 4096 - STREAMS_ROOM);
 }
 
 // start.gg only says which site a stream is on, and twitch is the only one its name makes a link for
 function streamText({ name, source }) {
+  if (source === 'TWITCH') return `[twitch.tv/${linkText(name)}](${twitchUrl(name)})`;
   const shown = escapeMarkdown(name);
-  if (source === 'TWITCH') return `[twitch.tv/${shown}](${twitchUrl(name)})`;
   return source ? `${shown} (${source.charAt(0)}${source.slice(1).toLowerCase()})` : shown;
 }
 
 const streamsLine = (streams) => t`**Streams:** ${streams.map(streamText).join(' · ')}`;
 
 // a Tournament starting card as discord has it, with its streams line swapped for start.gg's latest. the line
-// goes after the start time and place, the card's first three lines
+// goes after the start time and place, the card's first three lines. one too long for the card is left out
 export function withStreams(card, streams) {
   const prefix = t`**Streams:** ${''}`;
   const lines = (card.description ?? '').split('\n').filter((line) => !line.startsWith(prefix));
-  if (streams.length) lines.splice(3, 0, streamsLine(streams));
+  const line = streams.length ? streamsLine(streams) : '';
+  if (line && lines.join('\n').length + line.length < 4096) lines.splice(3, 0, line);
   return EmbedBuilder.from(card).setDescription(lines.join('\n'));
 }
 
@@ -85,7 +89,7 @@ export function registered(tournament, members, { byEvent = false } = {}) {
   const sorted = members.toSorted((a, b) => (a.tag ?? '').localeCompare(b.tag ?? ''));
   if (!members.length) lines.push('', t('Nobody from this server yet.'));
   else lines.push(...(byEvent ? registeredByEvent(entries, sorted) : registeredByMember(entries, sorted)));
-  return withLines(tournamentEmbed(colors.brand, `Registered from this server · ${members.length}`, tournament), lines);
+  return withLines(tournamentEmbed(colors.brand, t`Registered from this server · ${members.length}`, tournament), lines);
 }
 
 function registeredByMember(entries, members) {
@@ -151,7 +155,7 @@ export function results(tournament, players) {
       .sort((a, b) => b.factor - a.factor).slice(0, 3).map((upset) => upsetText(upset, players));
     if (upsets.length) lines.push('', ...upsets);
     return withLines(tournamentEmbed(colors.results, t`Results · ${eventTitle(entries[0])}`, tournament)
-      .setTitle(t`Tracked players' results from ${escapeMarkdown(tournament.name)}`.slice(0, 256)), lines);
+      .setTitle(t`Tracked players' results from ${escapeMarkdown(tournament.name)}`), lines);
   });
 }
 
@@ -172,7 +176,7 @@ export function topEight(tournament, events) {
     if (!lines.length) lines.push(t('No placements reported on start.gg.'));
     else if (!event.done) lines.push(t('-# The bracket wasn\'t finished on start.gg, so unfinished placements are projected'));
     return tournamentEmbed(colors.results, t`Top 8 · ${eventTitle(event)}`, tournament)
-      .setTitle(t`Top 8 from ${escapeMarkdown(tournament.name)}`.slice(0, 256))
+      .setTitle(t`Top 8 from ${escapeMarkdown(tournament.name)}`)
       .setURL(startggUrl(`${event.eventSlug}/standings`))
       .setDescription(lines.join('\n'));
   });
@@ -198,13 +202,13 @@ export function streamLinks(tournament, streams) {
 // a tournament needs to list, for the empty answer
 export function upcoming(tournaments, players, who, { minimum = 0 } = {}) {
   if (!tournaments.length) {
-    return [baseEmbed(colors.brand).setTitle(t`Upcoming · ${escapeMarkdown(who)}`).setDescription(nothingUpcoming(who, minimum))];
+    return [baseEmbed(colors.brand).setTitle(t`Upcoming · ${who === 'everyone' ? t('everyone') : escapeMarkdown(who)}`).setDescription(nothingUpcoming(who, minimum))];
   }
   const now = secondsNow();
   const more = tournaments.length > 10 ? t` · next 10 of ${tournaments.length}` : '';
   return tournaments.slice(0, 10).map((tournament) => {
     const live = tournament.startAt <= now;
-    return upcomingCard(tournament, players, t`${live ? t('Live') : t('Upcoming')} · ${who}${more}`, live ? colors.live : colors.brand);
+    return upcomingCard(tournament, players, t`${live ? t('Live') : t('Upcoming')} · ${who === 'everyone' ? t('everyone') : who}${more}`, live ? colors.live : colors.brand);
   });
 }
 

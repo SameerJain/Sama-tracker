@@ -1,10 +1,10 @@
-import { escapeMarkdown } from 'discord.js';
 import { state, save } from '../store.js';
 import { LIST_POSTS, messageSettings, savedList, setupInDiscord } from '../message-settings.js';
 import { count, listOf, t } from '../i18n/index.js';
 import { readTracked, replyNotTracked } from './people.js';
 import { replyEphemeral, replyInParts } from './replies.js';
 import { isTO, notTO } from './to.js';
+import { escapeMarkdown } from '../format.js';
 
 // /t-o saved-list: the saved list, a TO-picked part of the tracked players that chosen posts can be narrowed to. anyone can
 // look, TOs change it. someone untracked stops counting, and the next change drops them for good

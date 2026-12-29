@@ -1,4 +1,3 @@
-import { escapeMarkdown } from 'discord.js';
 import { ULTIMATE, singles } from '../startgg/index.js';
 import { characterUsage, characterUsageByGame, leans } from '../stats/characters.js';
 import { chancePercent, commonOpponentLines } from './prediction.js';
@@ -10,6 +9,7 @@ import {
   sweepLine, t, versusCard, vodLink, winLetter, winLoss, winsOf, withLines,
 } from './shared.js';
 import { DAY, secondsNow } from '../time.js';
+import { escapeMarkdown } from '../format.js';
 
 // how many sets the form line goes by
 const FORM_SETS = 20;

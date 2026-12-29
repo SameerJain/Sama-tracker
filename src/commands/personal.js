@@ -1,4 +1,3 @@
-import { escapeMarkdown } from 'discord.js';
 import * as embeds from '../embeds/index.js';
 import { locale, t } from '../i18n/index.js';
 import { messageSettings } from '../message-settings.js';
@@ -12,6 +11,7 @@ import { linkedPlayer, statPlayer } from './people.js';
 import { replyEphemeral, sendEmbeds, withCountdown } from './replies.js';
 import { scoped } from './report-options.js';
 import { registeredFor } from './upcoming.js';
+import { escapeMarkdown } from '../format.js';
 
 // a card this short isn't worth a career's worth of start.gg pages. /rivals and /milestones go all the way back
 const RECENT_DAYS = 90;

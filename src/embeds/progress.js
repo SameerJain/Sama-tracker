@@ -1,4 +1,3 @@
-import { escapeMarkdown } from 'discord.js';
 import { characterUsage } from '../stats/characters.js';
 import { againstSeed, averageFinish, bestFinish, biggestUpsets, placementLine, sized, upsetLine } from './results.js';
 import { DAY } from '../time.js';
@@ -6,6 +5,7 @@ import {
   STARTGG_FOOTER, LEANS_SHOWN, baseEmbed, bold, closeLine, colors, count, gameCount, playerCard, section, seedLine, shortRecord,
   sparkline, streaks, sweepLine, t, thumbnail, topText, winLetter, winLoss, withLines,
 } from './shared.js';
+import { escapeMarkdown } from '../format.js';
 
 // verbose, opponents played in both periods
 const REMATCHES_SHOWN = 5;

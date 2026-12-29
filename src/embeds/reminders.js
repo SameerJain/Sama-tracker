@@ -1,8 +1,8 @@
-import { escapeMarkdown } from 'discord.js';
 import { startggUrl } from '../startgg/index.js';
 import { secondsNow } from '../time.js';
 import { baseEmbed, colors, t, thumbnail } from './shared.js';
 import { locationText } from './tournaments.js';
+import { escapeMarkdown } from '../format.js';
 
 const registerUrl = (tournament) => startggUrl(`${tournament.slug}/register`);
 const imageOf = (tournament, type) => tournament.images?.find((image) => image.type === type)?.url;
@@ -32,7 +32,7 @@ export function regReminder(tournament, deadline, lastCall) {
 
   const embed = baseEmbed(lastCall ? colors.reg : colors.regEarly)
     .setAuthor({ name: lastCall ? t('Last call to register') : t('Registration reminder') })
-    .setTitle(t`Registration reminder · ${escapeMarkdown(tournament.name)}`.slice(0, 256))
+    .setTitle(t`Registration reminder · ${escapeMarkdown(tournament.name)}`)
     .setURL(register)
     .setDescription(lines.join('\n'));
   return withBanner(embed, tournament);
@@ -56,7 +56,7 @@ export function startReminder(tournament) {
   // a reminder like the reg ones, not a live card
   const embed = baseEmbed(colors.regEarly)
     .setAuthor({ name: started ? t('Tournament started') : t('Tournament starts soon') })
-    .setTitle((started ? t`Started · ${name}` : t`Starts soon · ${name}`).slice(0, 256))
+    .setTitle(started ? t`Started · ${name}` : t`Starts soon · ${name}`)
     .setURL(page)
     .setDescription(lines.join('\n'));
   return withBanner(embed, tournament);

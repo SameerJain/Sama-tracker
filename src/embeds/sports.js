@@ -1,6 +1,6 @@
-import { escapeMarkdown } from 'discord.js';
 import { FOOTER, baseEmbed, colors, t, thumbnail } from './shared.js';
 import { locale } from '../i18n/index.js';
+import { escapeMarkdown } from '../format.js';
 
 export function gameFinal(team, game, details = null) {
   const hockey = team === 'sabres';

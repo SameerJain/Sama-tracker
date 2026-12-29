@@ -1,10 +1,11 @@
-import { MessageFlags, escapeMarkdown } from 'discord.js';
+import { MessageFlags } from 'discord.js';
 import * as startgg from '../startgg/index.js';
 import { state, save } from '../store.js';
 import { findAccount, linkedElsewhere } from '../accounts.js';
 import { t } from '../i18n/index.js';
 import { buttonPlayer } from './history.js';
 import { answer, replyEphemeral, replyEphemeralAfterDefer } from './replies.js';
+import { escapeMarkdown } from '../format.js';
 
 // who a command is about: tracked and linked players, server members, and typed names, links and IDs
 

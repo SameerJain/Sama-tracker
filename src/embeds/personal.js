@@ -1,4 +1,3 @@
-import { escapeMarkdown } from 'discord.js';
 import { singles } from '../startgg/index.js';
 import { bestFinish, biggestUpsets, opponentsOf, placementLine, topEights, typicalFinish } from './results.js';
 import { DAY, secondsNow } from '../time.js';
@@ -6,6 +5,7 @@ import {
   baseEmbed, bold, colors, count, filterLine, linkTo, listOf, ordinal, playerCard, playerLink, recordOf, scoreText, section, seedLine,
   setLink, streaks, t, thumbnail, winLetter, winLoss, withLines,
 } from './shared.js';
+import { escapeMarkdown } from '../format.js';
 
 // cards about one person: /my-stats, /rivals, /milestones, /compare and /wrapped
 const RIVALS_SHOWN = 10;

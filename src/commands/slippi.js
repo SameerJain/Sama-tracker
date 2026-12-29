@@ -1,4 +1,3 @@
-import { escapeMarkdown } from 'discord.js';
 import * as startgg from '../startgg/index.js';
 import * as slippi from '../slippi/index.js';
 import * as embeds from '../embeds/index.js';
@@ -12,6 +11,7 @@ import { confirmable, undoRow } from './confirm.js';
 import { didYouMean, linkedPlayer } from './people.js';
 import { NO_PINGS, answer, replyEphemeral, replyEphemeralAfterDefer, sendEmbeds } from './replies.js';
 import { isTO, notTO } from './to.js';
+import { escapeMarkdown } from '../format.js';
 
 const NOT_A_CODE = 'That isn\'t a connect code. Use the one Slippi Launcher shows, like ABCD#123.';
 

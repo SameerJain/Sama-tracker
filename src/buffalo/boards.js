@@ -1,8 +1,7 @@
-import { escapeMarkdown } from 'discord.js';
 import { linkTo } from '../embeds/shared.js';
 import { archive } from './stats.js';
 import { count, ordinal, t } from '../i18n/index.js';
-import { percent } from '../format.js';
+import { escapeMarkdown, percent } from '../format.js';
 import { MELEE, ULTIMATE } from '../startgg/index.js';
 
 // facts from the saved Buffalo brackets, singles only. nothing here asks start.gg

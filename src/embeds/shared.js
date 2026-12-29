@@ -1,12 +1,12 @@
-import { EmbedBuilder, embedLength, escapeMarkdown } from 'discord.js';
+import { EmbedBuilder, embedLength } from 'discord.js';
 import { startggUrl } from '../startgg/index.js';
-import { percent, recordOf, scoreText, step } from '../format.js';
+import { escapeMarkdown, linkText, percent, recordOf, scoreText, step } from '../format.js';
 import { t } from '../i18n/index.js';
 
 export {
   step, percent, topText, medal, scoreText, upsetFactor, MAJOR_UPSET, winLoss, winsOf, recordOf, shortRecord,
 } from '../format.js';
-// in the server's language, see i18n.js
+// in the server's language, see i18n/index.js
 export { count, ordinal, t, listOf } from '../i18n/index.js';
 
 // each color means one thing, so pick a card's by what it is. the four outcome colors are what /t-o auto-posts set_colors
@@ -57,8 +57,13 @@ export const LEANS_SHOWN = 3;
 export const FOOTER = 'Sama-tracker by Samatron';
 export const STARTGG_FOOTER = `${FOOTER} · start.gg`;
 
+// discord turns down the whole message over one title past 256, and two doubles teams can get there
+class Card extends EmbedBuilder {
+  setTitle(title) { return super.setTitle(cut(title, 256)[0]); }
+}
+
 export function baseEmbed(color, footer = STARTGG_FOOTER) {
-  return new EmbedBuilder().setColor(color).setFooter({ text: footer });
+  return new Card().setColor(color).setFooter({ text: footer });
 }
 
 // players and tournaments without a picture just go without one
@@ -113,8 +118,8 @@ function continued(embed, [first, ...rest]) {
   return [embed.setDescription(first), ...rest.map((text) => baseEmbed(embed.data.color, embed.data.footer?.text).setDescription(text))];
 }
 
-export function withLines(embed, lines) {
-  return continued(embed, split(lines).map((group) => group.join('\n')));
+export function withLines(embed, lines, max = 4096) {
+  return continued(embed, split(lines, max).map((group) => group.join('\n')));
 }
 
 // the same for sections with a blank line between, so a card only ever starts at a section.
@@ -159,7 +164,7 @@ export function messages(list) {
 
 // a tournament, event or set by name, linking to its page on start.gg
 export function linkTo({ name, slug }) {
-  return `[${escapeMarkdown(name)}](${startggUrl(slug)})`;
+  return `[${linkText(name)}](${startggUrl(slug)})`;
 }
 
 export function playerLink(player) {
@@ -171,7 +176,7 @@ export function setUrl(set) {
 }
 
 export function setLink(set) {
-  return `[${escapeMarkdown(set.event.tournament.name)}](${setUrl(set)})`;
+  return `[${linkText(set.event.tournament.name)}](${setUrl(set)})`;
 }
 
 // whether a report was run with a since date or venue filter on

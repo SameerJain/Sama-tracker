@@ -1,8 +1,8 @@
-import { escapeMarkdown } from 'discord.js';
 import { bestFinish, byFinish, placementLine, sized, upsetLine } from './results.js';
 import {
   MAJOR_UPSET, baseEmbed, colors, count, linkTo, playerLink, t, thumbnail, upsetFactor, winLoss, winsOf, withLines,
 } from './shared.js';
+import { escapeMarkdown } from '../format.js';
 
 export function weeklyStandings(rows, { since, until }, name) {
   const records = rows.map(({ player, summary }) => {

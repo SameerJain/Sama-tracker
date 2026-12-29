@@ -1,7 +1,7 @@
-import { escapeMarkdown } from 'discord.js';
 import { baseEmbed, colors, count, linkTo, playerLink, t, thumbnail, withLines } from './shared.js';
 import { locationText } from './tournaments.js';
 import { messageSettings } from '../message-settings.js';
+import { escapeMarkdown } from '../format.js';
 
 // who and what the bot follows, for /player-track list, /t-o tournament list and /t-o role list
 
@@ -95,7 +95,7 @@ export function toList(tos, role, managed = !role) {
   let lines = tos.map((id) => `<@${id}>`);
   if (!role) lines = [t('There\'s no TO role yet, so anyone with Manage Server counts as a TO. `/t-o role add` makes the role, or `/t-o role set` uses one already in the server.')];
   else if (!tos.length) lines = [t('Nobody the bot has seen yet.')];
-  lines.push('', t('-# TOs can control automatic messages, track, untrack, change posts and set pings for anyone, take anyone off the Slippi watchlist, and use `/t-o tournament` and `/t-o cleanup`.'));
+  lines.push('', t('-# TOs can control automatic messages, track, untrack, set pings for anyone, take anyone off the Slippi watchlist, and use `/t-o tournament` and `/t-o cleanup`.'));
   lines.push(managed
     ? t('-# TOs add and remove each other with `/t-o role add` and `/t-o role remove`')
     : t('-# This is the server\'s own role, so add and remove people in Discord server settings'));

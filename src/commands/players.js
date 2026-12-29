@@ -1,4 +1,4 @@
-import { MessageFlags, escapeMarkdown } from 'discord.js';
+import { MessageFlags } from 'discord.js';
 import * as startgg from '../startgg/index.js';
 import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
@@ -10,6 +10,7 @@ import { t } from '../i18n/index.js';
 import { cantPick, playerOrAll, statPlayer } from './people.js';
 import { answer, answerCard, replyEphemeral, sendEmbeds } from './replies.js';
 import { buttonRow, h2hButton } from './report-buttons.js';
+import { escapeMarkdown } from '../format.js';
 
 // who someone is and what they've been playing: /profile, /recent and /run
 

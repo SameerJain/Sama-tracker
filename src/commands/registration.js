@@ -1,4 +1,4 @@
-import { MessageFlags, escapeMarkdown } from 'discord.js';
+import { MessageFlags } from 'discord.js';
 import * as startgg from '../startgg/index.js';
 import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
@@ -11,6 +11,7 @@ import { SUPPORT } from '../master/guard.js';
 import { answer, replyEphemeral, replyEphemeralAfterDefer, sendEmbeds } from './replies.js';
 import { flag } from './shared.js';
 import { isTO } from './to.js';
+import { escapeMarkdown } from '../format.js';
 
 // /bracket-path shows a tournament this long before it starts
 const BRACKET_MINUTES_BEFORE = 30;

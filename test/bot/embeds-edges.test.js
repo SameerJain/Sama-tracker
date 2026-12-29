@@ -84,3 +84,21 @@ test('compare adds how each did against the opponents they share', () => {
   assert.match(shared.value, /\*\*Aye\*\* 1-0/);
   assert.match(shared.value, /\*\*Bee\*\* 0-1/);
 });
+
+test('a set with no round leaves it off its card', () => {
+  const played = { ...set(1, 2, true), round: null };
+  for (const each of played.sides) each.characters = [];
+  played.event.name = 'Singles';
+  assert.match(embeds.setResult(played, {}).data.description, /^Singles\n/);
+});
+
+test('a full Tournament starting card has room for a stream added later, and leaves out one that can\'t fit', () => {
+  const players = Object.fromEntries(Array.from({ length: 200 }, (_, i) => [i + 1, { tag: `Player ${i}`, slug: `user/p${i}` }]));
+  const entries = Object.keys(players).map((userId) => ({ userId, event: 'Singles', eventSlug: 'singles' }));
+  const [card] = embeds.rollCall({ name: 'Big', slug: 'tournament/big', startAt: now, entries }, players);
+  assert.ok(card.data.description.length > 3600);
+  const later = embeds.withStreams(card.data, [{ name: 'somewhatlongstreamname', source: 'TWITCH' }]);
+  assert.match(later.data.description, /somewhatlongstreamname/);
+  const many = Array.from({ length: 20 }, (_, i) => ({ name: `stream${i}`, source: 'TWITCH' }));
+  assert.equal(embeds.withStreams(card.data, many).data.description, card.data.description);
+});

@@ -1,10 +1,10 @@
-import { escapeMarkdown } from 'discord.js';
 import { postsChannelId } from '../store.js';
 import {
   REG_REMINDER_LABELS, STANDINGS, STARTING_LISTS, SWITCHES, THREAD_MODES, WEEKDAYS, messageSettings,
 } from '../message-settings.js';
 import { LANGUAGES, language, t } from '../i18n/index.js';
 import { onOff } from './shared.js';
+import { escapeMarkdown } from '../format.js';
 
 // what /t-o auto-posts, /t-o standings and /t-o schedule list
 

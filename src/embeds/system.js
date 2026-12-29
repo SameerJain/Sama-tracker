@@ -1,8 +1,8 @@
-import { escapeMarkdown } from 'discord.js';
 import { SAM_AI } from '../ai/samai.js';
 import { DAY, HOUR } from '../time.js';
 import { FOOTER, baseEmbed, colors, count, t, withImage, withLines } from './shared.js';
 import { messageSettings, withSetup } from '../message-settings.js';
+import { escapeMarkdown } from '../format.js';
 
 const SITES = {
   'x.com': 'X', 'twitter.com': 'X', 'twitch.tv': 'Twitch', 'youtube.com': 'YouTube', 'youtu.be': 'YouTube',

@@ -1,4 +1,3 @@
-import { escapeMarkdown } from 'discord.js';
 import * as embeds from '../embeds/index.js';
 import { state, save } from '../store.js';
 import { checkTournaments, newTracked } from '../tracker/index.js';
@@ -12,6 +11,7 @@ import { cantPick, findPlayer, isSelf, pickable, readTracked, replyNotTracked } 
 import { answer, answerCard, replyEphemeral, replyEphemeralAfterDefer, sendEmbeds } from './replies.js';
 import { flag } from './shared.js';
 import { isTO, notTO } from './to.js';
+import { escapeMarkdown } from '../format.js';
 
 // who the bot follows: /player-track and /t-o cleanup
 

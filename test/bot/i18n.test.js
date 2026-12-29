@@ -7,6 +7,7 @@ import { commandsFor, count, language, languagesInUse, listOf, ordinal, permissi
 import { commands } from '../../src/commands/definitions.js';
 import { handleCommand } from '../../src/commands/index.js';
 import { help } from '../../src/commands/help.js';
+import * as embeds from '../../src/embeds/index.js';
 
 beforeEach(() => {
   state.messages = {};
@@ -171,4 +172,14 @@ test('an Undo pressed too late answers in the language at the press, not the one
   state.messages = {};
   await handleChoice(press);
   assert.match(reply.content, /^Too late to undo/);
+});
+
+test('/who-registered and /tracked-upcoming for everyone have no english left in their spanish', () => {
+  state.messages = { language: 'es' };
+  const tournament = { name: 'Local', slug: 'tournament/local', startAt: 2_000_000_000, entries: [] };
+  assert.equal(embeds.registered(tournament, [])[0].data.author.name, 'Inscritos de este servidor · 0');
+  assert.equal(embeds.upcoming([tournament], {}, 'everyone')[0].data.author.name, 'Próximos · todos');
+  const [none] = embeds.upcoming([], {}, 'everyone');
+  assert.deepEqual([none.data.title, none.data.description], ['Próximos · todos', 'Nadie está inscrito en nada todavía.']);
+  state.messages = {};
 });

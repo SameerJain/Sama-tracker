@@ -1,7 +1,7 @@
 // public, per-bracket snapshots ship with the bot. no home addresses or Discord ids.
 import { readFileSync, readdirSync } from 'node:fs';
-import { escapeMarkdown } from 'discord.js';
 import { t } from '../i18n/index.js';
+import { escapeMarkdown } from '../format.js';
 
 let records, known, active;
 export function archive() {

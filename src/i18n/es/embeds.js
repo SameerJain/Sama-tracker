@@ -202,8 +202,8 @@ export default {
   'Nobody the bot has seen yet.': 'Todavía nadie que el bot haya visto.',
   'There\'s no TO role yet, so anyone with Manage Server counts as a TO. `/t-o role add` makes the role, or `/t-o role set` uses one already in the server.':
     'Todavía no hay rol TO, así que cualquiera con Gestionar servidor cuenta como TO. `/t-o role add` crea el rol, o `/t-o role set` usa uno que ya exista en el servidor.',
-  '-# TOs can control automatic messages, track, untrack, change posts and set pings for anyone, take anyone off the Slippi watchlist, and use `/t-o tournament` and `/t-o cleanup`.':
-    '-# Los TOs manejan las publicaciones automáticas, siguen y dejan de seguir, cambian publicaciones y pings de cualquiera, quitan a cualquiera de la lista de Slippi y usan `/t-o tournament` y `/t-o cleanup`.',
+  '-# TOs can control automatic messages, track, untrack, set pings for anyone, take anyone off the Slippi watchlist, and use `/t-o tournament` and `/t-o cleanup`.':
+    '-# Los TOs manejan las publicaciones automáticas, siguen y dejan de seguir, cambian los pings de cualquiera, quitan a cualquiera de la lista de Slippi y usan `/t-o tournament` y `/t-o cleanup`.',
   '-# TOs add and remove each other with `/t-o role add` and `/t-o role remove`': '-# Los TOs se agregan y se quitan entre sí con `/t-o role add` y `/t-o role remove`',
   '-# This is the server\'s own role, so add and remove people in Discord server settings':
     '-# Este rol es del servidor, así que agrega y quita gente en los ajustes del servidor de Discord',
@@ -456,6 +456,8 @@ export default {
   'No upcoming tournament has {0} or more tracked players registered yet.': 'Ningún próximo torneo tiene todavía {0} o más jugadores seguidos inscritos.',
   '{0} has no upcoming tournament with {1} or more tracked players registered yet.': '{0} no tiene próximos torneos con {1} o más jugadores seguidos inscritos.',
   'Upcoming · {0}': 'Próximos · {0}',
+  everyone: 'todos',
+  'Registered from this server · {0}': 'Inscritos de este servidor · {0}',
   ' · next 10 of {0}': ' · próximos 10 de {0}',
   '{0} · {1}{2}': '{0} · {1}{2}',
   Upcoming: 'Próximos',
@@ -528,7 +530,7 @@ export default {
   '**Posts:** every set, it\'s tracked': '**Publica:** cada set, está seguido',
   '**Posts:** only tracked players\' sets, it isn\'t tracked': '**Publica:** solo los sets de jugadores seguidos, no está seguido',
 
-  // buffalo-boards.js
+  // buffalo/boards.js
   '{0} and {1} have played each other in {2} of Buffalo {3}.': '{0} y {1} se han enfrentado en {2} de Buffalo {3}.',
   'It\'s tied {0}-{1}.': 'Está empatado {0}-{1}.',
   '{0} leads {1}-{2}.': '{0} lidera {1}-{2}.',

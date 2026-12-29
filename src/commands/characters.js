@@ -1,4 +1,3 @@
-import { escapeMarkdown } from 'discord.js';
 import * as startgg from '../startgg/index.js';
 import * as embeds from '../embeds/index.js';
 import { characterUsage, characterUsageByGame } from '../stats/characters.js';
@@ -10,6 +9,7 @@ import { sendEmbeds, withCountdown } from './replies.js';
 import { buttonRow, fullReport } from './report-buttons.js';
 import { flag } from './shared.js';
 import { slippiFor } from './slippi-lookup.js';
+import { escapeMarkdown } from '../format.js';
 
 // /characters verbose, so the cards fit in one message
 const CHARACTER_GAMES = 6;

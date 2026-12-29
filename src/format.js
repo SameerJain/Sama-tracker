@@ -1,3 +1,5 @@
+import { escapeMarkdown as escapeFormatting } from 'discord.js';
+
 // numbers and records the way the bot writes them
 
 // double elim placements: 1, 2, 3, 4, 5, 7, 9, 13, 17, 25...
@@ -67,3 +69,10 @@ export function shortRecord(list) {
   const wins = winsOf(list);
   return `${wins}-${list.length - wins}`;
 }
+
+// anyone can name themselves anything on start.gg, so a name never formats a message, and one written [like](this)
+// never shows as a link to somewhere else. everything that prints a name goes through here, not discord.js's own
+export const escapeMarkdown = (text) => escapeFormatting(text).replace(/[[\]]/g, '\\$&');
+
+// the same inside a link's own text, where discord still reads an escaped bracket as the end of it
+export const linkText = (text) => escapeFormatting(text.replace(/[[\]]/g, ''));

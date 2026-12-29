@@ -1,5 +1,5 @@
-import { escapeMarkdown } from 'discord.js';
 import { baseEmbed, colors, linkTo, section, t, withLines } from './shared.js';
+import { escapeMarkdown } from '../format.js';
 
 // cards from the Buffalo brackets saved with the bot, and /today
 export const randomStat = (fact) => [baseEmbed(colors.brand).setTitle(t('Buffalo Smash history')).setDescription(fact)];

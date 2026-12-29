@@ -1,4 +1,3 @@
-import { escapeMarkdown } from 'discord.js';
 import * as startgg from '../startgg/index.js';
 import * as embeds from '../embeds/index.js';
 import { state } from '../store.js';
@@ -11,6 +10,7 @@ import { replyEphemeral, sendEmbeds, withCountdown } from './replies.js';
 import { buttonRow, fullReport } from './report-buttons.js';
 import { allMelee, filterOptions, onlyMelee, reportOptions, scoped } from './report-options.js';
 import { slippiLookup } from './slippi-lookup.js';
+import { escapeMarkdown } from '../format.js';
 
 // the reports about one player: /stats, /doubles and /progress
 

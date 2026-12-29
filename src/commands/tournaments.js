@@ -1,4 +1,3 @@
-import { escapeMarkdown } from 'discord.js';
 import * as startgg from '../startgg/index.js';
 import { postsChannelId, state, save } from '../store.js';
 import { cancelDiscordEvent, ensureDiscordEvent, hasDiscordEvent } from '../discord-events.js';
@@ -16,6 +15,7 @@ import { lookup } from './people.js';
 import { tournamentSlug, typedTournament } from './registration.js';
 import { answer, replyEphemeral, sendEmbeds } from './replies.js';
 import { isTO, notTO } from './to.js';
+import { escapeMarkdown } from '../format.js';
 
 // 7 days, 3 days, 1 day and 6 hours
 const inWords = (hours) => (hours % 24 ? count(hours, 'hour') : count(hours / 24, 'day'));

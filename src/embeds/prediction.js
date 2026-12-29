@@ -1,7 +1,7 @@
-import { escapeMarkdown } from 'discord.js';
 import { startggUrl } from '../startgg/index.js';
 import { FORM_SETS, chanceOf } from '../stats/odds.js';
 import { STARTGG_FOOTER, OPPONENTS_SHOWN, bold, count, filterLine, percent, section, t, topText, versusCard, withLines } from './shared.js';
+import { escapeMarkdown, linkText } from '../format.js';
 
 const factorName = (key) => ({ h2h: t('Head-to-head'), common: t('Common opponents'), seeding: t('Seeding and form'), slippi: t('Slippi ranked') })[key];
 
@@ -134,7 +134,7 @@ function sureLines(odds, [tagA, tagB]) {
 function addDetails(lines, odds, [tagA, tagB], withSlippi) {
   section(lines, t('Common opponents'), commonOpponentLines(odds, tagA, tagB));
   section(lines, t('Shared brackets'), odds.seeding.brackets.slice(0, OPPONENTS_SHOWN)
-    .map(({ slug, name, a: x, b: y }) => t`[${escapeMarkdown(name)}](${startggUrl(slug)}) · ${tagA} seed ${x} · ${tagB} seed ${y}`));
+    .map(({ slug, name, a: x, b: y }) => t`[${linkText(name)}](${startggUrl(slug)}) · ${tagA} seed ${x} · ${tagB} seed ${y}`));
   // seedEdge is an estimate that starts at 67% and moves with their seeded sets, not a count of what happened
   const game = escapeMarkdown(odds.game);
   const basis = odds.seededSets
