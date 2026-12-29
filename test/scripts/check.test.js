@@ -10,6 +10,6 @@ test('the file check names what won\'t parse, and fails the run', (t) => {
   run([], root);
   assert.equal(said.at(-1), 'checked 2 files');
   putFiles(root, { 'scripts/bad.js': 'const = ;' });
-  assert.throws(() => run([], root), /1 file\(s\) failed --check/);
+  assert.throws(() => run([], root), /1 file\(s\) don't parse/);
   assert.match(said.at(-1), /syntax error in .*bad\.js/);
 });

@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import test, { beforeEach } from 'node:test';
+import test, { beforeEach, mock } from 'node:test';
 import { Collection } from 'discord.js';
 import { stateDir } from '../helpers/bot.js';
+import { settle } from '../helpers/fixtures.js';
 import { mockApi } from '../helpers/startgg.js';
 import { ensureDiscordEvent } from '../../src/discord-events.js';
 import { flushSave, state } from '../../src/store.js';
@@ -175,28 +176,6 @@ test('one post discord won\'t let the bot edit doesn\'t hold up fixing the other
   assert.equal(said.filter((line) => /Missing Access/.test(line)).length, 3);
 });
 
-test('a Tournament starting post and results are saved right after they go out, so a crash can\'t post them again', async () => {
-  mockApi(topEight);
-  const people = [1, 2, 3].map((id) => entry(id));
-  const crew = { 2: { userId: 2, tag: 'B', slug: 'user/b' }, 3: { userId: 3, tag: 'C', slug: 'user/c' } };
-  const soon = state.tournaments[6] = local({ id: 6, startAt: now() + HOUR / 2, entries: people, crew, tracked: tracked() });
-  const over = state.tournaments[5] = local({ tracked: tracked(), events: [singles], entries: [entry(1)] });
-  const late = state.tournaments[7] = local({ id: 7, startAt: now() - 20 * HOUR, endAt: now() - 14 * HOUR, entries: [entry(1, { done: false })] });
-  const retried = state.tournaments[8] = local({ id: 8, tracked: tracked(), events: [singles], resultsPosted: true, top8Failed: true });
-  // the last write is long enough ago for a save to write at once
-  const saved = async (run, id, key) => {
-    flushSave();
-    await new Promise((resolve) => { setTimeout(resolve, 1100); });
-    await run;
-    await new Promise((resolve) => { setTimeout(resolve, 1100); });
-    assert.equal(onDisk().tournaments[id][key], true, `${id} ${key}`);
-  };
-  await saved(tracker.postRollCall(soon, fakeChannel()), 6, 'rollCallPosted');
-  await saved(tracker.postResults(over, fakeChannel()), 5, 'resultsPosted');
-  await saved(tracker.postResults(late, fakeChannel()), 7, 'resultsPosted');
-  await saved(tracker.verifyTopEight(retried, fakeChannel()), 8, 'top8Posted');
-});
-
 test('a post in more than one message that fails partway carries on from there instead of starting over', async (t) => {
   t.mock.method(console, 'error', () => {});
   // enough people with long names to need a few messages
@@ -303,4 +282,40 @@ test('an event the bot already made isn\'t made twice when discord won\'t list t
   assert.equal(state.discordEvents[5].eventId, 'old');
   state.discordEvents = {};
   assert.equal((await ensureDiscordEvent(registration(), guild)).isNew, true);
+});
+
+test('a match call is still watched after start.gg fails to say how its set is going', async (t) => {
+  const said = [];
+  t.mock.method(console, 'error', (...line) => said.push(line.join(' ')));
+  state.called = ['701'];
+  state.callPosts = [{ setId: '701', channelId: 'c1', messageId: 'm1', calledAt: now(), discordIds: [], text: 'You\'re up' }];
+  mockApi(() => { throw new Error('start.gg is down'); });
+  await tracker.followCalls(fakeChannel());
+  assert.deepEqual([state.called, state.callPosts.length], [['701'], 1]);
+  assert.match(said.join('\n'), /following up match calls failed/);
+});
+
+// last in the file: its clock runs minutes ahead, and start.gg's line would wait for real time to catch up
+test('a Tournament starting post and results are saved right after they go out, so a crash can\'t post them again', async (t) => {
+  mockApi(topEight);
+  const people = [1, 2, 3].map((id) => entry(id));
+  const crew = { 2: { userId: 2, tag: 'B', slug: 'user/b' }, 3: { userId: 3, tag: 'C', slug: 'user/c' } };
+  const soon = state.tournaments[6] = local({ id: 6, startAt: now() + HOUR / 2, entries: people, crew, tracked: tracked() });
+  const over = state.tournaments[5] = local({ tracked: tracked(), events: [singles], entries: [entry(1)] });
+  const late = state.tournaments[7] = local({ id: 7, startAt: now() - 20 * HOUR, endAt: now() - 14 * HOUR, entries: [entry(1, { done: false })] });
+  const retried = state.tournaments[8] = local({ id: 8, tracked: tracked(), events: [singles], resultsPosted: true, top8Failed: true });
+  // the last write is long enough ago for a save to write at once
+  mock.timers.enable({ apis: ['setTimeout', 'Date'], now: Date.now() });
+  t.after(() => mock.timers.reset());
+  const saved = async (run, id, key) => {
+    flushSave();
+    mock.timers.tick(60_000);
+    await settle(run());
+    mock.timers.tick(60_000);
+    assert.equal(onDisk().tournaments[id][key], true, `${id} ${key}`);
+  };
+  await saved(() => tracker.postRollCall(soon, fakeChannel()), 6, 'rollCallPosted');
+  await saved(() => tracker.postResults(over, fakeChannel()), 5, 'resultsPosted');
+  await saved(() => tracker.postResults(late, fakeChannel()), 7, 'resultsPosted');
+  await saved(() => tracker.verifyTopEight(retried, fakeChannel()), 8, 'top8Posted');
 });

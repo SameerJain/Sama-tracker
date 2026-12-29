@@ -28,7 +28,7 @@ async function slippiFor(player) {
     console.error(`slippi lookup for ${player.tag} failed:`, err.message);
     return entry;
   });
-  return Promise.race([live, new Promise((resolve) => setTimeout(resolve, SLIPPI_WAIT_MS, entry))]);
+  return Promise.race([live, new Promise((resolve) => { setTimeout(resolve, SLIPPI_WAIT_MS, entry).unref?.(); })]);
 }
 
 // a report's slippi profiles, one per player. melee:True starts asking right away, next to the start.gg requests.

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
-import test, { beforeEach } from 'node:test';
+import test, { beforeEach, mock } from 'node:test';
 import { existsSync } from 'node:fs';
+import { settle } from '../helpers/fixtures.js';
 import { postCounts } from '../helpers/post-counts.js';
 import '../helpers/startgg.js';
 
@@ -371,15 +372,16 @@ test('a slippi that hangs or fails gets the last rank check\'s numbers instead o
   watching('slow', 'SLOW#1', 'Gold 1', 1450);
   state.slippi.slow.userId = 5;
   t.mock.method(globalThis, 'fetch', () => new Promise(() => {}));
-  const started = Date.now();
-  const profile = await slippiFor({ userId: 5, playerId: 50, tag: 'Slow' });
+  mock.timers.enable({ apis: ['setTimeout'] });
+  t.after(() => mock.timers.reset());
+  const profile = await settle(slippiFor({ userId: 5, playerId: 50, tag: 'Slow' }));
   assert.equal(profile.rank, 'Gold 1');
-  assert.ok(Date.now() - started < 4000);
 
   watching('down', 'DOWN#1', 'Silver 2', 1200);
   state.slippi.down.userId = 6;
   t.mock.method(globalThis, 'fetch', async () => { throw new Error('ECONNRESET'); });
-  assert.equal((await slippiFor({ userId: 6, playerId: 60, tag: 'Down' })).rank, 'Silver 2');
+  const down = await settle(slippiFor({ userId: 6, playerId: 60, tag: 'Down' }));
+  assert.equal(down.rank, 'Silver 2');
 });
 
 test('a report card with no room left goes out without the Slippi field instead of getting rejected', () => {

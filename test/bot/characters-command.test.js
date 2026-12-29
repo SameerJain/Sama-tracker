@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { fakeInteraction, replies } from '../helpers/interaction.js';
-import '../helpers/bot.js';
+import '../helpers/startgg.js';
 import { state } from '../../src/store.js';
 import { commands } from '../../src/commands/definitions.js';
 import { handleCommand } from '../../src/commands/index.js';

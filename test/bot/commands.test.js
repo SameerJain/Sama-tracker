@@ -3,7 +3,7 @@ import test, { mock } from 'node:test';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { EmbedBuilder, MessageFlags } from 'discord.js';
 import { fakeInteraction } from '../helpers/interaction.js';
-import '../helpers/startgg.js';
+import { checksDone } from '../helpers/startgg.js';
 
 // every command once against a fake start.gg, so a handler that throws shows up here
 // multi-server covers the complete global command definitions; partial interactions use root state
@@ -128,12 +128,10 @@ function beforeAnswer(run, what) {
   if (run && !run.replied && !run.deferred) run.waitedOn.push(what);
 }
 
-let lastFetch = Date.now();
 // everything the bot asked the internet for, so a test can tell what a repeat press asked again
 const fetched = [];
 globalThis.fetch = async (url, options) => {
   beforeAnswer(runningCommand.getStore(), 'start.gg');
-  lastFetch = Date.now();
   // a start.gg request is its query and variables, so the same one asked twice shows up twice
   fetched.push(String(url).includes('api.start.gg') ? `start.gg ${options.body}` : String(url));
   if (String(url).includes('sam-ai-olive.vercel.app')) return { ok: true, status: 200, text: async () => 'lucina, i just press A\n' };
@@ -405,7 +403,7 @@ test('every command and subcommand answers without throwing', async () => {
   assert.deepEqual(every.filter((name) => !covered.has(name)), []);
 
   // let the background checks finish while the fake is still in place
-  while (startgg.queueLength() || Date.now() - lastFetch < 2000) await new Promise((resolve) => setTimeout(resolve, 200));
+  await checksDone();
 });
 
 test('command replies naming a player never ping, even for a tag like @everyone', async () => {

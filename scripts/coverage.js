@@ -13,7 +13,7 @@ import { asScript } from '../series/shared/script.mjs';
 const BASELINE = 'test/coverage-baseline.json';
 // made by a build or not code
 const NOT_SOURCE = new Set(['lib', 'data', 'images', 'assets', 'node_modules', 'char-icons']);
-const STEPS = [[process.execPath, ['scripts/check.js']], [process.execPath, ['--test']]];
+const STEPS = [[process.execPath, ['scripts/check.js']], [process.execPath, ['--test', 'test/**/*.test.js']]];
 
 // which lines no part of a run reached. V8 nests its ranges, so the widest paints first and what's inside paints over it
 export function uncoveredLines(source, ranges) {

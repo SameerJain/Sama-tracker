@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { fakeInteraction, replies } from '../helpers/interaction.js';
-import { mockApi } from '../helpers/startgg.js';
+import { checksDone, mockApi } from '../helpers/startgg.js';
 import { state } from '../../src/store.js';
 import { commands } from '../../src/commands/definitions.js';
 import { handleAutocomplete } from '../../src/commands/autocomplete.js';
@@ -10,14 +10,11 @@ import * as embeds from '../../src/embeds/index.js';
 import { predict } from '../../src/stats/predict.js';
 import * as startgg from '../../src/startgg/index.js';
 
-const { queueLength, forgetMisses } = startgg;
+const { forgetMisses } = startgg;
 
 // background checks a command kicks off, so they don't reach the next test's fake
 async function settle() {
-  await new Promise((resolve) => setImmediate(resolve));
-  const deadline = Date.now() + 3000;
-  while (queueLength() && Date.now() < deadline) await new Promise((resolve) => setTimeout(resolve, 25));
-  await new Promise((resolve) => setTimeout(resolve, 50));
+  await checksDone();
 }
 
 // a command run by discordId, values are its options. returns the last reply or edit

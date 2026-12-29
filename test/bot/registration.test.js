@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test, { after } from 'node:test';
 import { MessageFlags } from 'discord.js';
 import { fakeInteraction } from '../helpers/interaction.js';
-import '../helpers/startgg.js';
+import { checksDone } from '../helpers/startgg.js';
 import { state } from '../../src/store.js';
 import { handleAutocomplete } from '../../src/commands/autocomplete.js';
 import { handleCommand } from '../../src/commands/index.js';
@@ -413,7 +413,7 @@ test('tournament options offer tracked ones and tracked players\' tournaments, s
   assert.deepEqual((await autocomplete('t-o', '', 'add', 'tournament')).map(({ name }) => name), ['Live Now', 'Next Month']);
   // and untracking or changing one only the tracked ones, over or not
   assert.deepEqual((await autocomplete('t-o', '', 'remove', 'tournament')).map(({ name }) => name), ['Last Week', 'Local', 'Admin Weekly']);
-  assert.deepEqual((await autocomplete('t-o', 'week', 'posts', 'tournament')).map(({ name }) => name), ['Last Week', 'Admin Weekly']);
+  assert.deepEqual((await autocomplete('t-o', 'week', 'remove', 'tournament')).map(({ name }) => name), ['Last Week', 'Admin Weekly']);
   // making a discord event lists only upcoming ones, since discord events have to start in the future
   assert.deepEqual((await autocomplete('t-o', '', 'event', 'tournament')).map(({ name }) => name), ['Local', 'Next Month', 'Admin Weekly']);
   assert.deepEqual((await autocomplete('t-o', 'week', 'event', 'tournament')).map(({ name }) => name), ['Admin Weekly']);
@@ -426,7 +426,7 @@ test('tournament options offer tracked ones and tracked players\' tournaments, s
   assert.deepEqual(await autocomplete('who-registered', ' start.gg/tournament/genesis-x '), [{ name: 'start.gg/tournament/genesis-x', value: 'start.gg/tournament/genesis-x' }]);
   state.tournaments = {};
   assert.deepEqual(await autocomplete('t-o', '', 'add', 'tournament'), [{ name: 'No tournaments to pick yet, paste a start.gg link', value: 'none' }]);
-  assert.deepEqual(await autocomplete('t-o', '', 'posts', 'tournament'), [{ name: 'No tracked tournaments yet, /t-o tournament add one', value: 'none' }]);
+  assert.deepEqual(await autocomplete('t-o', '', 'remove', 'tournament'), [{ name: 'No tracked tournaments yet, /t-o tournament add one', value: 'none' }]);
 });
 
 test('a picked tournament goes to start.gg by its slug, the same as a pasted link', async () => {
@@ -451,7 +451,7 @@ test('a picked tournament goes to start.gg by its slug, the same as a pasted lin
 // the reminder and tournament checks above run in the background, let them finish
 // while the fake is still answering so nothing reaches the real start.gg
 test('background checks finish before the fake goes away', async () => {
-  while (queueLength() || Date.now() - lastFetch < 2000) await new Promise((resolve) => setTimeout(resolve, 200));
+  await checksDone();
   assert.equal(queueLength(), 0);
 });
 

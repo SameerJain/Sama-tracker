@@ -3,7 +3,7 @@ import test from 'node:test';
 import { MessageFlags, PermissionFlagsBits, PermissionsBitField } from 'discord.js';
 import { fakeInteraction } from '../helpers/interaction.js';
 import { postCounts } from '../helpers/post-counts.js';
-import '../helpers/startgg.js';
+import { checksDone } from '../helpers/startgg.js';
 import { state } from '../../src/store.js';
 import { handleCommand } from '../../src/commands/index.js';
 import * as tracker from '../../src/tracker/index.js';
@@ -20,7 +20,6 @@ const soon = {
 const live = { ...soon, id: 5, name: 'Local', slug: 'tournament/local', startAt: now - 3600, endAt: now + 3600 };
 const notimed = { ...soon, id: 7, name: 'Timeless', slug: 'tournament/timeless', startAt: null, endAt: null };
 
-let lastFetch = 0;
 // what got asked, by the kind of lookup
 const asked = [];
 // cover photos downloaded straight from their urls, not through the start.gg api
@@ -29,7 +28,6 @@ const downloaded = [];
 // means it was deleted
 let byId = {};
 globalThis.fetch = async (_url, options) => {
-  lastFetch = Date.now();
   if (typeof _url === 'string' && !_url.includes('api.start.gg')) {
     downloaded.push(_url);
     if (_url.includes('gone.jpg')) return { ok: false, status: 404 };
@@ -113,7 +111,7 @@ const edited = (run) => run.calls.find(([kind]) => kind === 'edit')?.[1];
 
 // tracking kicks background checks off. waiting them out keeps their requests out of the next test's count
 async function settle() {
-  while (startgg.queueLength() || Date.now() - lastFetch < 300) await new Promise((resolve) => setTimeout(resolve, 50));
+  await checksDone();
 }
 
 async function reset() {
