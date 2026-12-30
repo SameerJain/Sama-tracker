@@ -3,11 +3,24 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { t } from '../i18n/index.js';
 import { escapeMarkdown } from '../format.js';
 
+const HERE = new URL('./', import.meta.url);
 let records, known, active;
-export function archive() {
-  records ??= readdirSync(new URL('./events/', import.meta.url)).filter((f) => f.endsWith('.json'))
-    .map((f) => JSON.parse(readFileSync(new URL(`./events/${f}`, import.meta.url), 'utf8')));
-  return records;
+// the collection keeps every bracket in one combined archive.json beside the per-bracket files, rebuilt by
+// aggregate() in buffalo.yml's refresh, so the first read is one file instead of hundreds. a missing or broken
+// combined file falls back to the per-bracket files, which are still the ones collection resumes from
+export function archive(folder = HERE) {
+  if (records && folder === HERE) return records;
+  let all;
+  try {
+    const combined = JSON.parse(readFileSync(new URL('archive.json', folder), 'utf8'));
+    if (Array.isArray(combined)) all = combined;
+  } catch {
+    // no usable combined file, so the per-bracket files below are the archive
+  }
+  all ??= readdirSync(new URL('events/', folder)).filter((f) => f.endsWith('.json'))
+    .map((f) => JSON.parse(readFileSync(new URL(`events/${f}`, folder), 'utf8')));
+  if (folder === HERE) records = all;
+  return all;
 }
 
 const key = (text) => String(text ?? '').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();

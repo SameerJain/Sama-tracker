@@ -125,6 +125,7 @@ test('--aggregate-only adds up what is saved without asking start.gg, and a brok
   const result = await run(['--aggregate-only'], root);
   assert.deepEqual([result.totals.events, result.totals.completeEvents], [1, 1]);
   assert.equal(existsSync(path.join(root, 'src/buffalo/summary.json')), false, 'nothing reads the old summary file, so it is not written');
+  assert.deepEqual(JSON.parse(readFileSync(path.join(root, 'src/buffalo/archive.json'), 'utf8')), [{ tournament, event, ...bracket, complete: true }], 'the same brackets in one combined file');
   putFiles(root, { 'src/buffalo/events/11.json': '{bad' });
   await assert.rejects(run(['--aggregate-only'], root), /not valid JSON/);
   await assert.rejects(run(['--max-events=0'], root), /1 to 1000/);

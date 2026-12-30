@@ -1,7 +1,7 @@
 // the archive added up by player, for the bot's local commands
 import { existsSync, mkdirSync, readdirSync } from 'node:fs';
 import path from 'node:path';
-import { readJSON } from '../shared/files.mjs';
+import { readJSON, writeJSON } from '../shared/files.mjs';
 
 const newPlayer = ({ id, tag, slug }) => ({
   id: String(id), tag, slug: slug ?? null, nights: new Set(), setWins: 0, setLosses: 0, gameWins: 0, gameLosses: 0, titles: 0, best: null,
@@ -68,6 +68,8 @@ export function aggregate(root) {
   const events = path.join(dir, 'events');
   mkdirSync(dir, { recursive: true });
   const files = existsSync(events) ? readdirSync(events).filter((file) => file.endsWith('.json')) : [];
-  const out = { generatedAt: new Date().toISOString(), ...summarize(files.map((file) => readJSON(path.join(events, file)))) };
-  return out;
+  const brackets = files.map((file) => readJSON(path.join(events, file)));
+  // every bracket in one file too, so the bot's first archive read is one file instead of hundreds
+  writeJSON(path.join(dir, 'archive.json'), brackets);
+  return { generatedAt: new Date().toISOString(), ...summarize(brackets) };
 }

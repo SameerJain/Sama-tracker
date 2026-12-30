@@ -1,13 +1,29 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import '../helpers/bot.js';
-import { buffaloTotals, matchBuffaloPlayers, buffaloPlayerLine, buffaloContext, playerStats, closestBuffaloPlayers } from '../../src/buffalo/stats.js';
+import { archive, buffaloTotals, matchBuffaloPlayers, buffaloPlayerLine, buffaloContext, playerStats, closestBuffaloPlayers } from '../../src/buffalo/stats.js';
+import { pathToFileURL } from 'node:url';
+import path from 'node:path';
+import { tempFolder } from '../helpers/temp-folder.js';
 import { randomFact } from '../../src/buffalo/boards.js';
 
 test('the committed buffalo file covers the series', () => {
   const totals = buffaloTotals();
   assert.ok(totals.tournaments > 100, `expected 100+ tournaments, got ${totals.tournaments}`);
   assert.ok(totals.players > 100, `expected 100+ players, got ${totals.players}`);
+});
+
+test('the archive reads the one combined file first, and the per-bracket files without a usable one', (t) => {
+  const record = (marker) => ({ tournament: { id: 1 }, marker });
+  const folderOf = (files) => pathToFileURL(`${tempFolder(t, files)}${path.sep}`);
+  const combined = folderOf({ 'archive.json': [record('combined')], 'events/10.json': record('single') });
+  assert.deepEqual(archive(combined), [record('combined')], 'the combined file wins over the per-bracket ones beside it');
+  const singles = folderOf({ 'events/10.json': record('a'), 'events/11.json': record('b') });
+  assert.deepEqual(archive(singles).map(({ marker }) => marker).sort(), ['a', 'b'], 'no combined file means the per-bracket files');
+  const broken = folderOf({ 'archive.json': '{bad', 'events/10.json': record('single') });
+  assert.deepEqual(archive(broken), [record('single')], 'a broken combined file falls back instead of stopping the bot');
+  const notList = folderOf({ 'archive.json': { nope: true }, 'events/10.json': record('single') });
+  assert.deepEqual(archive(notList), [record('single')], 'a combined file that is not a list of brackets falls back too');
 });
 
 test('a tag in the question matches its buffalo line', () => {
