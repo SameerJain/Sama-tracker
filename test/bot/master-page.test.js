@@ -444,7 +444,9 @@ test('what only the page can change saves from its dropdown or switch, and a ref
   assert.match(page.said(), /Discord didn't take the new command list yet/);
 });
 
-test('dropdowns that run a command save quietly, and an empty one follows the main channel', async () => {
+test('dropdowns that run a command save quietly, and an empty one follows the main channel', async (t) => {
+  // the first channel pick saves the browser timezone unless it's already New York, so pin it
+  t.mock.method(Intl.DateTimeFormat.prototype, 'resolvedOptions', () => ({ timeZone: 'America/New_York' }));
   state.channelId = null;
   const page = await openPage(on('posts'));
   await page.choose(picker('main-channel'), BOT_CHANNEL);
