@@ -177,6 +177,23 @@ test('the relevance failsafe repairs an unrelated reply once and rejects a secon
   assert.equal(await askSmash('help', { client: checkDown }), 'A direct answer.');
 });
 
+test('a retry only gets the web searches the first try did not use', async () => {
+  const run = async (used) => {
+    const seen = [];
+    let answers = 0;
+    const client = { messages: { create: async (request) => {
+      if (request.system.startsWith('Check whether')) return { content: [{ type: 'text', text: seen.length < 2 ? 'NO' : 'YES' }] };
+      seen.push(request);
+      return { content: [{ type: 'text', text: `answer ${++answers}` }], usage: { server_tool_use: { web_search_requests: used } } };
+    } } };
+    const answer = await askSmash('How do I beat Fox?', { client });
+    return [answer, seen.map((request) => request.tools.find(({ name }) => name === 'web_search')?.max_uses ?? null)];
+  };
+  assert.deepEqual(await run(3), ['answer 2', [5, 2]]);
+  assert.deepEqual(await run(5), ['answer 2', [5, null]], 'none left means no web search on the retry');
+  assert.deepEqual(await run(0), ['answer 2', [5, 5]]);
+});
+
 test('video questions can read transcripts rather than treating a title as evidence', async () => {
   let calls = 0, input;
   const client = { messages: { create: async (request) => {

@@ -19,6 +19,7 @@ const OVER_BUDGET = 'The bot has used up its AI budget for today. Try again tomo
 const NO_ANSWER = { error: 'Source did not answer. Do not guess the missing result.' };
 const MAX_TURNS = 6;
 const LOOKUPS_PER_TURN = 4;
+const MAX_SEARCHES = TOOLS.find(({ name }) => name === 'web_search').max_uses;
 
 // the last couple of questions from each person in each channel, so a follow-up makes sense
 const conversations = new Map();
@@ -82,6 +83,16 @@ async function answerOrFallback(question, options) {
 
 const textOf = (content) => content.filter((block) => block.type === 'text').map((block) => block.text).join('').trim();
 
+// max_uses covers a whole turn, tool follow-ups included, and the TRY_AGAIN retry is a new turn with a fresh
+// allowance. carrying what's left of the first try's searches into it keeps one question to MAX_SEARCHES in all
+function toolsFor(local, searches, triedAgain) {
+  const base = local ? TOOLS : TOOLS.filter(({ name }) => name !== 'buffalo_stats');
+  if (!triedAgain) return base;
+  const left = MAX_SEARCHES - searches;
+  if (left <= 0) return base.filter(({ name }) => name !== 'web_search');
+  return base.map((tool) => tool.name === 'web_search' ? { ...tool, max_uses: Math.min(left, MAX_SEARCHES) } : tool);
+}
+
 // null when claude runs out of turns, or its second try still isn't about the question
 async function answerQuestion(question, { client, lookUp, history, signal }) {
   // a server without the Buffalo commands isn't in Buffalo
@@ -94,10 +105,12 @@ async function answerQuestion(question, { client, lookUp, history, signal }) {
   }) }];
   const system = `${SYSTEM}${local ? '' : `\n${NOT_BUFFALO}`}\nCurrent UTC time: ${new Date().toISOString()}. Server language: ${language()}.`;
   let triedAgain = false;
+  let searches = 0;
   for (let turn = 0; turn < MAX_TURNS; turn++) {
     signal.throwIfAborted();
-    const request = { model: HELPER_MODEL, max_tokens: 16000, system, tools: local ? TOOLS : TOOLS.filter(({ name }) => name !== 'buffalo_stats'), messages };
-    const { content, stop_reason: stopReason } = await client.messages.create(request, { signal });
+    const request = { model: HELPER_MODEL, max_tokens: 16000, system, tools: toolsFor(local, searches, triedAgain), messages };
+    const { content, stop_reason: stopReason, usage } = await client.messages.create(request, { signal });
+    searches += usage?.server_tool_use?.web_search_requests ?? 0;
     const calls = content.filter((block) => block.type === 'tool_use');
     if (calls.length) {
       messages.push({ role: 'assistant', content }, { role: 'user', content: await toolResults(calls, question, lookUp) });
