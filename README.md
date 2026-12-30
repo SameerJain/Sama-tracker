@@ -593,7 +593,7 @@ The bot needs **Create Public Threads** and **Send Messages in Threads** in the 
 
 ## Run your own copy
 
-See the [architecture guide](docs/architecture.md) for the runtime, website and regression tests.
+See the [architecture guide](docs/architecture.md) for the runtime, website and regression tests. Research notes comparing Sama-tracker with similar trackers are in [Baseline and adjacent tournament tools](<docs/smash-tracker-comparison/baseline and tournament tools.md>), [Discord trackers most similar to Sama-tracker](<docs/smash-tracker-comparison/discord trackers.md>) and [Smash statistics, player-following, and archives](<docs/smash-tracker-comparison/stats and archives.md>).
 
 You need Node.js 22.9 or newer, a Discord bot and a start.gg API token. Your copy serves the one server in `GUILD_ID` and `CHANNEL_ID`, unless you set `MULTI_GUILD=true` to serve every server it's invited to. The invite link for that is `https://discord.com/oauth2/authorize?client_id=YOUR_CLIENT_ID&permissions=2269710095862784&scope=bot%20applications.commands`, with the app's client id from the Developer Portal in place of `YOUR_CLIENT_ID`.
 

@@ -191,7 +191,9 @@ export function usageReport(now = Date.now()) {
   dropOldDays(state.usage, now);
   const used = daysShown(state.usage, now);
   const people = (count) => new Set(savedIn(state.usage, count, now).flatMap((day) => day.people));
-  const daysUsed = (person) => used.filter((day) => day.people.includes(person)).length;
+  // days each person used it, counted in one pass over the days instead of once per person
+  const daysByPerson = new Map();
+  for (const day of used) for (const person of day.people) daysByPerson.set(person, (daysByPerson.get(person) ?? 0) + 1);
   const commands = commandTotals(used);
   const runs = sum(commands, (command) => command.runs);
   return {
@@ -199,7 +201,7 @@ export function usageReport(now = Date.now()) {
     failed: sum(commands, (command) => command.failed),
     active: { today: people(1).size, week: people(7).size, month: people(SHOWN_DAYS).size },
     // someone counts as coming back once they've used it on 2 different days
-    returning: [...people(SHOWN_DAYS)].filter((person) => daysUsed(person) > 1).length,
+    returning: [...daysByPerson.values()].filter((days) => days > 1).length,
     ms: runs ? sum(commands, (command) => command.ms) / runs : null,
     within: runs ? mostWithin(used, runs) : null,
     commands: commands.slice(0, TOP_COMMANDS),

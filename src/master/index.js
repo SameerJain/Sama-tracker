@@ -1,3 +1,4 @@
+import { gzipSync } from 'node:zlib';
 import { DiscordAPIError, HTTPError } from 'discord.js';
 import { failureMessage } from '../commands/replies.js';
 import { ApiError } from '../errors.js';
@@ -14,14 +15,16 @@ export { setMasterClient } from './bot.js';
 // the bot's website, on the health check's port. anyone can open its pages. everything about a server or an account needs
 // a login, and access.js decides what that person can see and do every time they ask
 
-// a snapshot is a server's data, so nothing in between keeps a copy, and a deploy shows on the next load
-function send(res, { status, type = 'text/plain; charset=utf-8', headers = {}, text = '' }) {
-  res.writeHead(status, { 'content-type': type, 'cache-control': 'no-store', ...headers });
-  res.end(text);
+// a snapshot is a server's data, so nothing in between keeps a copy, and a deploy shows on the next load. pages and
+// snapshots past a kilobyte go gzipped when the browser asked for it, since the host may not compress for us
+function send(res, { status, type = 'text/plain; charset=utf-8', headers = {}, text = '' }, req) {
+  const gzipped = /\bgzip\b/.test(req?.headers?.['accept-encoding'] ?? '') && Buffer.byteLength(text) >= 1024;
+  res.writeHead(status, { 'content-type': type, 'cache-control': 'no-store', ...headers, ...(gzipped ? { 'content-encoding': 'gzip' } : {}) });
+  res.end(gzipped ? gzipSync(text) : text);
   return true;
 }
 
-const sendJson = (res, { status = 200, headers, body }) => send(res, { status, type: 'application/json', headers, text: JSON.stringify(body) });
+const sendJson = (res, { status = 200, headers, body }, req) => send(res, { status, type: 'application/json', headers, text: JSON.stringify(body) }, req);
 
 const BODY_LIMIT = 100_000;
 async function readJson(req) {
@@ -116,10 +119,10 @@ export async function handleMaster(req, res) {
       // like a permission the bot is missing, which they can fix, or discord being down
       return err instanceof DiscordAPIError || err instanceof HTTPError ? { status: 502, error: failureMessage(err) } : BROKE;
     });
-    return sendJson(res, answerOf(answer));
+    return sendJson(res, answerOf(answer), req);
   }
   if (req.method !== 'GET' || path.startsWith('/api/')) return false;
-  if (Object.hasOwn(LOGINS, path)) return send(res, await LOGINS[path](req, query));
+  if (Object.hasOwn(LOGINS, path)) return send(res, await LOGINS[path](req, query), req);
   const loggedIn = Boolean(viewerOf(req));
-  return send(res, pageFor(path, query, loggedIn) ?? missingPage(loggedIn));
+  return send(res, pageFor(path, query, loggedIn) ?? missingPage(loggedIn), req);
 }
