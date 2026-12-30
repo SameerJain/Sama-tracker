@@ -15,6 +15,7 @@ if [ -n "$(git status --porcelain)" ]; then
 fi
 
 npm run check
+npm test
 echo "deploying: $(git log -1 --format=%s)"
 
 git push
