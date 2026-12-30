@@ -21,8 +21,8 @@ let railwayBusy = false;
 
 // what the bot's own log calls each, and what the page says once it's done
 const CALLED = {
-  kill: 'Stopped the bot', restart: 'Started the bot again', rollback: 'Rolled back to the last version', deploy: 'Deployed the newest version',
-  'restart-service': 'Restarted the service',
+  kill: 'Stopped the bot', restart: 'Started the bot again', rollback: 'Requested a rollback', deploy: 'Requested the newest version',
+  'restart-service': 'Requested a service restart',
 };
 const SAID = {
   kill: 'Stopped the bot. Nothing runs until you start it again here.',
@@ -47,11 +47,15 @@ export async function emergencyAction(viewer, { op }) {
   try {
     // before it goes, since a deploy can end this process
     audit(viewer, CALLED[op]);
-    await change();
+    try {
+      await change();
+    } catch (err) {
+      audit(viewer, 'Railway did not confirm the change', op);
+      return { error: err.message };
+    }
     if (saved) saveEmergency(saved);
+    audit(viewer, 'Railway confirmed the request', op);
     return { ok: true, said: SAID[op] };
-  } catch (err) {
-    return { error: err.message };
   } finally {
     railwayBusy = false;
   }

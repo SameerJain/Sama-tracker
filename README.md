@@ -166,6 +166,8 @@ Switching a server off or blocking it takes a reason, which only the owner sees.
 
 **Roll back** asks for confirmation and picks the most recent eligible deployment before the running one. If the running deployment is missing from Railway's last 10, use Railway to roll back. **Deploy the newest version** brings you back to the latest GitHub commit after a rollback. **Restart the bot** redeploys the current version and doesn't start a stopped bot. Railway gets one of these at a time, so a second press, even from another tab, waits for the first to finish. They need a Railway project token in `RAILWAY_TOKEN`. For private repositories, deploy through Railway or push to the connected branch.
 
+The audit log records who requested a rollback, deployment or service restart. A second entry says whether Railway confirmed the request. If the bot shuts down first, check Railway for the outcome.
+
 **When a server removes the bot**, its data is deleted 90 days later, or 30 if you pick that. A server that adds the bot back before then picks up where it left off. There's no keeping it for good, since start.gg's and Discord's terms want it gone once it isn't used.
 
 **Download everything** saves a copy of all the bot's data, which is worth doing before anything risky. It holds everyone's data, so keep it private.

@@ -57,6 +57,23 @@ after(() => { globalThis.fetch = originalFetch; });
 
 const sent = (needle) => calls.find((each) => each.body?.query?.includes(needle));
 
+test('the owner audit distinguishes a refused rollback from a confirmed retry', async () => {
+  const { emergencyAction } = await import('../../src/master/emergency.js');
+  const { state } = await import('../../src/store.js');
+  const rollback = () => emergencyAction({ id: 'owner', name: 'Owner' }, { op: 'rollback' });
+  const before = structuredClone(state.emergency);
+  mode = 'refused';
+  assert.match((await rollback()).error, /did not confirm/);
+  assert.deepEqual(state.emergency, before);
+  assert.deepEqual(state.audit.map(({ what }) => what), ['Requested a rollback', 'Railway did not confirm the change']);
+  mode = 'ok';
+  assert.equal((await rollback()).ok, true);
+  assert.equal(state.emergency.awaiting, 'rollback');
+  assert.deepEqual(state.audit.slice(-2).map(({ by, what }) => [by, what]), [
+    ['owner', 'Requested a rollback'], ['owner', 'Railway confirmed the request'],
+  ]);
+});
+
 test('rollback picks the newest deployment before this one that can roll back', async () => {
   deployments.unshift({ id: 'dep-newer', canRollback: true, createdAt: '2026-12-16T00:00:00Z' });
   assert.equal(await rollbackDeployment(), 'dep-prev');

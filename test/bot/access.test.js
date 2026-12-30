@@ -149,6 +149,20 @@ test('discord only gets asked again for someone who could do it, and its new ans
   assert.match((await wipe()).body, /can't manage that server/, 'they left since');
 });
 
+test('server staff and bot admins cannot trigger or log an owner rollback', async (t) => {
+  const fetch = t.mock.method(globalThis, 'fetch', async () => { throw new Error('unexpected Railway call'); });
+  const cookie = cookieFor();
+  for (const role of ['member', 'TO', 'manager', 'server owner', 'bot admin']) {
+    if (role === 'TO') makeTO();
+    if (role === 'manager') gives('ManageGuild');
+    if (role === 'server owner') server.ownerId = MEMBER;
+    if (role === 'bot admin') state.users[MEMBER].admin = true;
+    assert.equal((await manage(cookie, 'emergency', { op: 'rollback', confirmed: true })).status, 403, role);
+  }
+  assert.equal(fetch.mock.callCount(), 0);
+  assert.deepEqual(state.audit, []);
+});
+
 test('each level can do its own part and nothing above it', async () => {
   const cookie = cookieFor();
   const refused = async (levels, sent, allowed) => {
