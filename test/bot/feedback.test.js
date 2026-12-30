@@ -46,6 +46,42 @@ test('/feedback answers privately in any channel, saves who sent it, and stops a
   assert.equal(state.feedback.length, 7);
 });
 
+test('a bug report carries the command that broke to the owner page and alert, without pings, tokens or who sent it', async (t) => {
+  const realFetch = globalThis.fetch;
+  const alerts = [];
+  globalThis.fetch = async (_url, { body }) => { alerts.push(JSON.parse(body)); return { ok: true }; };
+  process.env.ALERT_WEBHOOK = 'https://discord.example/webhooks/1/secret';
+  t.after(() => { globalThis.fetch = realFetch; delete process.env.ALERT_WEBHOOK; state.deploy = null; });
+  state.deploy = { message: 'Fix the thing *now*' };
+  const token = `${'a'.repeat(24)}.${'b'.repeat(6)}.${'c'.repeat(27)}`;
+  await run('feedback', { type: 'bug', command: `  /stats <b>@everyone</b> ${token}  `, message: `It broke <@999> *boom* ${token} https://discord.com/api/webhooks/1/secret-token` });
+  await new Promise((resolve) => setImmediate(resolve));
+  const { command } = state.feedback.at(-1);
+  assert.equal(command, `/stats <b>@everyone</b> ${token}`, 'the command is saved as typed, trimmed');
+  assert.equal(alerts.length, 1);
+  const [{ content, allowed_mentions: mentions }] = alerts;
+  assert.deepEqual(mentions, { parse: [] });
+  assert.match(content, /Command: \/stats/);
+  assert.match(content, /Server: home/);
+  assert.match(content, /When: \d{4}-\d\d-\d\dT\d\d:\d\d:\d\d/);
+  assert.match(content, /Bot version: Fix the thing \\\*now\\\*/);
+  assert.match(content, /Report: It broke \(ping removed\)/);
+  assert.match(content, /\\\[token removed\\\]/);
+  assert.doesNotMatch(content, /@everyone|<@|secret-token/);
+  assert.ok(!content.includes(token), 'no token in the alert');
+  assert.ok(!content.includes('Name of sam'), 'nobody\'s name in the alert');
+  // the page shows the command as text, escaped
+  const { view } = await openPage('/admin/feedback');
+  assert.match(view(), /\/stats &lt;b&gt;@everyone&lt;\/b&gt;/);
+  assert.doesNotMatch(view(), /<@999>/);
+  // a second bug an hour is saved but not alerted again, and other kinds never alert
+  await run('feedback', { type: 'bug', message: 'second' });
+  await run('feedback', { type: 'feature', message: 'an idea' });
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(alerts.length, 1);
+  assert.equal(state.feedback.length >= 2, true);
+});
+
 test('/feedback is off with no website to read it on, and starts off where everything else is', (t) => {
   assert.equal(commandsOn('feedback'), true);
   t.after(() => Object.assign(process.env, { MASTER_KEY: KEY, DISCORD_CLIENT_SECRET: 'client-secret' }));

@@ -9,6 +9,7 @@ export default {
   'Incorrect data': 'Datos equivocados',
   'General feedback': 'Comentario general',
   'What to say. For wrong data, include the player or tournament': 'Qué decir. Si hay datos equivocados, incluye el jugador o el torneo',
+  'The command that broke, if this is about one': 'El comando que falló, si se trata de un comando',
   // shared option snippets
   'Tracked or linked player, a start.gg link or ID, or all for everyone tracked. Blank for you': 'Jugador seguido o vinculado, enlace o ID de start.gg, o all para todos los seguidos. Vacío para ti',
   'Tracked or linked player to compare with, or a start.gg profile link or ID': 'Jugador seguido o vinculado para comparar, o un enlace o ID de perfil de start.gg',

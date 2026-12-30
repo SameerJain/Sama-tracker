@@ -344,6 +344,7 @@ const commands = [
     options: [
       text('type', 'What it\'s about', { required: true, choices: choicesOf(FEEDBACK_TYPES) }),
       text('message', 'What to say. For wrong data, include the player or tournament', { required: true, max_length: 1000 }),
+      text('command', 'The command that broke, if this is about one', { max_length: 100 }),
     ],
   },
   {
