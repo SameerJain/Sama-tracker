@@ -1,0 +1,404 @@
+{
+  "tournament": {
+    "id": 547689,
+    "name": "Monday Night Smash Ball @ heart of The Game #15",
+    "slug": "tournament/monday-night-smash-ball-heart-of-the-game-15",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 44,
+    "startAt": 1683583260,
+    "endAt": 1683599400,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 103566
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 908095,
+    "name": "Rivals of Aether Singles",
+    "slug": "tournament/monday-night-smash-ball-heart-of-the-game-15/event/rivals-of-aether-singles",
+    "numEntrants": 7,
+    "videogame": {
+      "id": 24,
+      "displayName": "Rivals of Aether"
+    }
+  },
+  "entrants": [
+    {
+      "name": "LB | ItsOpenMikeNight",
+      "players": [
+        {
+          "id": 1364314,
+          "tag": "ItsOpenMikeNight",
+          "slug": "user/dbfc52fe"
+        }
+      ]
+    },
+    {
+      "name": "Liakk",
+      "players": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420",
+          "slug": "user/46892a0d"
+        }
+      ]
+    },
+    {
+      "name": "GLO | sosa wilt chamberlain",
+      "players": [
+        {
+          "id": 257901,
+          "tag": "Heavyy",
+          "slug": "user/c2c7ea87"
+        }
+      ]
+    },
+    {
+      "name": "stu",
+      "players": [
+        {
+          "id": 2684986,
+          "tag": "stu",
+          "slug": "user/4b3d5d0d"
+        }
+      ]
+    },
+    {
+      "name": "Crisis",
+      "players": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87",
+          "slug": "user/f51ce922"
+        }
+      ]
+    },
+    {
+      "name": "winters",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "Pirate token",
+          "slug": "user/7564dbcc"
+        }
+      ]
+    },
+    {
+      "name": "LB | DerkDurski",
+      "players": [
+        {
+          "id": 1010035,
+          "tag": "DerkDurski",
+          "slug": "user/a342158b"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "GLO | sosa wilt chamberlain",
+      "players": [
+        {
+          "id": 257901,
+          "tag": "Heavyy",
+          "slug": "user/c2c7ea87"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "LB | DerkDurski",
+      "players": [
+        {
+          "id": 1010035,
+          "tag": "DerkDurski",
+          "slug": "user/a342158b"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "stu",
+      "players": [
+        {
+          "id": 2684986,
+          "tag": "stu",
+          "slug": "user/4b3d5d0d"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "LB | ItsOpenMikeNight",
+      "players": [
+        {
+          "id": 1364314,
+          "tag": "ItsOpenMikeNight",
+          "slug": "user/dbfc52fe"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "winters",
+      "players": [
+        {
+          "id": 997342,
+          "tag": "Pirate token",
+          "slug": "user/7564dbcc"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Crisis",
+      "players": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87",
+          "slug": "user/f51ce922"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "Liakk",
+      "players": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420",
+          "slug": "user/46892a0d"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "60227793",
+      "wPlayers": [
+        {
+          "id": 257901,
+          "tag": "Heavyy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1010035,
+          "tag": "DerkDurski"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "60227808",
+      "wPlayers": [
+        {
+          "id": 1010035,
+          "tag": "DerkDurski"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2684986,
+          "tag": "stu"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "60227792",
+      "wPlayers": [
+        {
+          "id": 257901,
+          "tag": "Heavyy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1010035,
+          "tag": "DerkDurski"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "60227807",
+      "wPlayers": [
+        {
+          "id": 2684986,
+          "tag": "stu"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1364314,
+          "tag": "ItsOpenMikeNight"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "60227806",
+      "wPlayers": [
+        {
+          "id": 1364314,
+          "tag": "ItsOpenMikeNight"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "60227805",
+      "wPlayers": [
+        {
+          "id": 2684986,
+          "tag": "stu"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 997342,
+          "tag": "Pirate token"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "60227804",
+      "wPlayers": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "60227791",
+      "wPlayers": [
+        {
+          "id": 1010035,
+          "tag": "DerkDurski"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2684986,
+          "tag": "stu"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "60227788",
+      "wPlayers": [
+        {
+          "id": 2684986,
+          "tag": "stu"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2208017,
+          "tag": "Crisis87"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "60227790",
+      "wPlayers": [
+        {
+          "id": 257901,
+          "tag": "Heavyy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1364314,
+          "tag": "ItsOpenMikeNight"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "60227787",
+      "wPlayers": [
+        {
+          "id": 1364314,
+          "tag": "ItsOpenMikeNight"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 997342,
+          "tag": "Pirate token"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "60227789",
+      "wPlayers": [
+        {
+          "id": 1010035,
+          "tag": "DerkDurski"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1798650562048,
+  "source": "start.gg"
+}

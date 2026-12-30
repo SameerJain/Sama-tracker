@@ -1,0 +1,22 @@
+[
+  {
+    "id": 906636,
+    "name": "Ultimate Singles",
+    "slug": "tournament/ub-smash-club-23-on-week-2023/event/ultimate-singles",
+    "numEntrants": 43,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 906637,
+    "name": "Redemption Bracket",
+    "slug": "tournament/ub-smash-club-23-on-week-2023/event/redemption-bracket",
+    "numEntrants": 19,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "id": 904357,
+    "name": "Play-in Qualifier",
+    "slug": "tournament/716-esports-presents-the-playoffs/event/play-in-qualifier",
+    "numEntrants": 9,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 904359,
+    "name": "The Playoffs",
+    "slug": "tournament/716-esports-presents-the-playoffs/event/the-playoffs",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]
