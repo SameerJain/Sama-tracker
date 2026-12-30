@@ -168,6 +168,7 @@ export default {
   '-# The bot has used up its AI budget for today, so this one stays in English. Try again tomorrow.':
     '-# El bot ya gastó su presupuesto de IA de hoy, así que esta respuesta se queda en inglés. Vuelve a intentarlo mañana.',
   'You\'ve used up your AI questions for today. Try again tomorrow.': 'Ya usaste tus preguntas de IA de hoy. Vuelve a intentarlo mañana.',
+  'sam.ai questions through the bot are used up for today. Try again tomorrow.': 'Las preguntas a sam.ai por el bot se acabaron por hoy. Vuelve a intentarlo mañana.',
   'I couldn\'t finish that answer. Please try again, or use `/help` for bot commands.': 'No pude terminar esa respuesta. Vuelve a intentarlo o usa `/help` para ver los comandos del bot.',
   '{0}{1}: {2} recorded tournaments, {3} bracket wins, best placement {4}; sets {5}-{6}; scored games {7}-{8}.': '{0}{1}: {2} torneos registrados, {3} brackets ganados, mejor puesto {4}; sets {5}-{6}; juegos con marcador {7}-{8}.',
   'Pick a non-staff role below my role, not a managed role or @everyone. People can give themselves this role.': 'Elige un rol sin permisos de moderación y debajo del mío, no uno administrado ni @everyone. Cualquiera puede darse este rol.',

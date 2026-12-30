@@ -4,7 +4,7 @@ import { PermissionFlagsBits, PermissionsBitField } from 'discord.js';
 import { OWNER, asOwner, fakeServer, roster, signIn } from '../helpers/website.js';
 import { OverBudget, claudeClient, overBudget } from '../../src/ai/claude.js';
 import { askSmash } from '../../src/ai/ask.js';
-import { countQuestion } from '../../src/ai/daily-limit.js';
+import { countQuestion, countSamAiQuestion } from '../../src/ai/daily-limit.js';
 import { handleMention } from '../../src/ai/mentions.js';
 import { askSamAi } from '../../src/ai/samai.js';
 import { handleButton } from '../../src/commands/buttons.js';
@@ -161,6 +161,21 @@ test('everyone gets so many AI questions a day, every server and every way to as
   state.aiLimits.questions = 3;
   t.mock.timers.enable({ apis: ['Date'], now: Date.now() + 86_400_000 });
   assert.doesNotMatch(await mention('curious'), out);
+});
+
+test('sam.ai questions through the bot stop at a set number a day, everyone together', (t) => {
+  const client = { user: { id: 'bot-id' }, application: { owner: { id: OWNER } } };
+  const ask = () => countSamAiQuestion({ user: { id: 'curious' }, client });
+  // a fresh day, so questions counted by earlier tests don't count here
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() + 86_400_000 });
+  for (let i = 0; i < 100; i++) assert.equal(ask(), null);
+  assert.match(ask(), /sam\.ai questions through the bot are used up for today\. Try again tomorrow\./);
+  assert.equal(countSamAiQuestion({ user: { id: OWNER }, client }), null, 'whoever runs the bot never runs out');
+  assert.equal(countSamAiQuestion({ user: { id: 'curious' }, client, master: true }), null, 'neither does the website');
+  // someone else is still out today, and tomorrow starts over
+  assert.match(ask(), /used up for today/);
+  t.mock.timers.tick(86_400_000);
+  assert.equal(ask(), null);
 });
 
 test('the ready check looks for Create Events once Discord events are on', () => {
