@@ -4,6 +4,7 @@ import {
 } from '../helpers/website.js';
 import assert from 'node:assert/strict';
 import { PassThrough } from 'node:stream';
+import { gunzipSync } from 'node:zlib';
 import test, { beforeEach } from 'node:test';
 import { DiscordAPIError, HTTPError, PermissionsBitField } from 'discord.js';
 import { accessIn, liveMember } from '../../src/master/access.js';
@@ -31,6 +32,18 @@ const change = (cookie, action, params, id = 'home') => request('/api/server', {
 const manage = (cookie, action, params) => request('/api/admin', { method: 'POST', cookie, body: { action, params } });
 const viewer = { ...owner, id: MEMBER, name: 'Crew', owner: false, sessionId: 'crew' };
 const level = async (who = viewer) => (await accessIn(who, 'home', { fresh: true }))?.level ?? null;
+
+test('a page big enough goes gzipped when the browser asks for it, and small answers do not', async () => {
+  const plain = await request('/privacy');
+  assert.ok(Buffer.byteLength(plain.body) >= 1024, 'the privacy page is big enough to be worth gzipping');
+  const gzipped = await request('/privacy', { headers: { 'accept-encoding': 'gzip' } });
+  assert.equal(gzipped.headers['content-encoding'], 'gzip');
+  assert.equal(gunzipSync(gzipped.body).toString(), plain.body);
+  assert.ok(gzipped.body.length < plain.body.length);
+  const small = await request('/api/me', { headers: { 'accept-encoding': 'gzip' } });
+  assert.equal(small.headers['content-encoding'], undefined, 'a small answer is sent as it is');
+  assert.equal(typeof small.body, 'string');
+});
 
 test('discord decides what someone can do in a server, and it\'s asked again each time', async (t) => {
   assert.equal(await level(), null, 'just being in the server is nothing');

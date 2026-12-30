@@ -68,7 +68,8 @@ export function aggregate(root) {
   const events = path.join(dir, 'events');
   mkdirSync(dir, { recursive: true });
   const files = existsSync(events) ? readdirSync(events).filter((file) => file.endsWith('.json')) : [];
-  const out = { generatedAt: new Date().toISOString(), ...summarize(files.map((file) => readJSON(path.join(events, file)))) };
-  writeJSON(path.join(dir, 'summary.json'), out);
-  return out;
+  const brackets = files.map((file) => readJSON(path.join(events, file)));
+  // every bracket in one file too, so the bot's first archive read is one file instead of hundreds
+  writeJSON(path.join(dir, 'archive.json'), brackets);
+  return { generatedAt: new Date().toISOString(), ...summarize(brackets) };
 }

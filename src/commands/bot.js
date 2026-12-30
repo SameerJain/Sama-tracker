@@ -3,7 +3,7 @@ import * as startgg from '../startgg/index.js';
 import * as embeds from '../embeds/index.js';
 import { askSmash } from '../ai/ask.js';
 import { logAskHistory } from '../ai/ask-history.js';
-import { countQuestion } from '../ai/daily-limit.js';
+import { countQuestion, countSamAiQuestion } from '../ai/daily-limit.js';
 import { askSamAi, SAM_AI } from '../ai/samai.js';
 import { switchedOn } from '../message-settings.js';
 import { state } from '../store.js';
@@ -54,6 +54,8 @@ export async function samAi(interaction) {
   if (!prompt && !image) return replyEphemeral(interaction, t('Ask something, or add a picture.'));
   const noMore = countQuestion(interaction);
   if (noMore) return replyEphemeral(interaction, noMore);
+  const samAiOut = countSamAiQuestion(interaction);
+  if (samAiOut) return replyEphemeral(interaction, samAiOut);
   await interaction.deferReply();
   const said = await askSamAi(prompt, interaction.id, undefined, image?.url);
   await sendEmbeds(interaction, embeds.samAi(prompt, said, image?.url));

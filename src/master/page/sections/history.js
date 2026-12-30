@@ -29,10 +29,10 @@ export function questions(page) {
 // /feedback from every server, for the people who run the bot
 export function feedback({ snap }) {
   const statuses = Object.entries(snap.feedbackStatuses);
-  const row = ({ id, at, name, by, type, message, status, server }) => [
+  const row = ({ id, at, name, by, type, command, message, status, server }) => [
     dateTime(at),
     markup`${name ?? by}<small>${server.name}</small>`,
-    snap.feedbackTypes[type],
+    command ? markup`${snap.feedbackTypes[type]}<small>${command}</small>` : snap.feedbackTypes[type],
     message,
     markup`
       ${snap.feedbackStatuses[status]}
