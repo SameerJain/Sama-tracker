@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { collect, run } from '../../series/buffalo/collect.mjs';
 import { inRegion } from '../../series/buffalo/region.mjs';
@@ -124,6 +124,7 @@ test('--aggregate-only adds up what is saved without asking start.gg, and a brok
   const root = tempFolder(t, { 'src/buffalo/events/10.json': { tournament, event, ...bracket, complete: true } });
   const result = await run(['--aggregate-only'], root);
   assert.deepEqual([result.totals.events, result.totals.completeEvents], [1, 1]);
+  assert.equal(existsSync(path.join(root, 'src/buffalo/summary.json')), false, 'nothing reads the old summary file, so it is not written');
   putFiles(root, { 'src/buffalo/events/11.json': '{bad' });
   await assert.rejects(run(['--aggregate-only'], root), /not valid JSON/);
   await assert.rejects(run(['--max-events=0'], root), /1 to 1000/);

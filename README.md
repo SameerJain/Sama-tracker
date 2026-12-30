@@ -482,7 +482,7 @@ The helper answers in the language of the question. It gives a date or result up
 
 For follow-ups, the helper remembers only the last two exchanges for the same person in the same channel for 10 minutes, in memory for up to 100 conversations. It does not read the channel's conversation history. YouTube transcripts are cached for an hour, up to 10 videos. Excerpts contain at most 200 caption segments and 16,000 text characters, with a continuation time. Web searches incur Anthropic's search charges. Without a key, or if AI fails, the helper gives a clear failure and any matching saved player record it can provide.
 
-`node --env-file=.env series/buffalo/collect.mjs` resumes the full collection; `--max-events=80` bounds a batch and `--aggregate-only` rebuilds the summary offline. Each bracket saves atomically and failed lookups preserve older results. The **Buffalo archive** GitHub Actions workflow runs daily with the repository's encrypted `STARTGG_TOKEN`, collects up to 80 brackets, runs coverage, then commits only `src/buffalo/`. That push reaches Railway like other master updates. It keeps backfilling older brackets over successive runs.
+`node --env-file=.env series/buffalo/collect.mjs` resumes the full collection; `--max-events=80` bounds a batch. Each bracket saves atomically and failed lookups preserve older results. The **Buffalo archive** GitHub Actions workflow runs daily with the repository's encrypted `STARTGG_TOKEN`, collects up to 80 brackets, runs coverage, then commits only `src/buffalo/`. That push reaches Railway like other master updates. It keeps backfilling older brackets over successive runs.
 
 ### Fun commands
 
