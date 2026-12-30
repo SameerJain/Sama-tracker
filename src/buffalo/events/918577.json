@@ -1,0 +1,1943 @@
+{
+  "tournament": {
+    "id": 553601,
+    "name": "Quit Your Friendlies 5: Buffalo Smash & FGC Regional",
+    "slug": "tournament/quit-your-friendlies-5-buffalo-smash-fgc-regional",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "359 Ganson St, Buffalo, NY 14203, USA",
+    "numAttendees": 217,
+    "startAt": 1692453600,
+    "endAt": 1692586800,
+    "isOnline": false,
+    "lat": 42.869909,
+    "lng": -78.872102,
+    "owner": {
+      "id": 103566
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 918577,
+    "name": "Tekken 7 (8/20)",
+    "slug": "tournament/quit-your-friendlies-5-buffalo-smash-fgc-regional/event/tekken-7-8-20",
+    "numEntrants": 34,
+    "videogame": {
+      "id": 17,
+      "displayName": "TEKKEN 7"
+    }
+  },
+  "entrants": [
+    {
+      "name": "NLG | BELDEBOY23",
+      "players": [
+        {
+          "id": 3578536,
+          "tag": "BELDEBOY23",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Demon20z",
+      "players": [
+        {
+          "id": 3577890,
+          "tag": "Demon20z",
+          "slug": "user/3e0f1678"
+        }
+      ]
+    },
+    {
+      "name": "TTH | Razorm",
+      "players": [
+        {
+          "id": 3578010,
+          "tag": "Razorm",
+          "slug": "user/3bae04b5"
+        }
+      ]
+    },
+    {
+      "name": "TTH | Slattinum",
+      "players": [
+        {
+          "id": 3578009,
+          "tag": "Tony Tekken",
+          "slug": "user/eb6446eb"
+        }
+      ]
+    },
+    {
+      "name": "BOG /BFGC | Migi",
+      "players": [
+        {
+          "id": 1527728,
+          "tag": "Migi",
+          "slug": "user/4841d25b"
+        }
+      ]
+    },
+    {
+      "name": "Century Fighter",
+      "players": [
+        {
+          "id": 3573331,
+          "tag": "Century Fighter",
+          "slug": "user/b38b6e6e"
+        }
+      ]
+    },
+    {
+      "name": "XeroTheInfinite",
+      "players": [
+        {
+          "id": 3576748,
+          "tag": "XeroTheInfinite",
+          "slug": "user/b71535d0"
+        }
+      ]
+    },
+    {
+      "name": "AFAS | quis",
+      "players": [
+        {
+          "id": 2315521,
+          "tag": "quis",
+          "slug": "user/ea5d6af9"
+        }
+      ]
+    },
+    {
+      "name": "chefboyardee",
+      "players": [
+        {
+          "id": 3311149,
+          "tag": "zerokagefgc",
+          "slug": "user/4998d022"
+        }
+      ]
+    },
+    {
+      "name": "HutchCantClutch",
+      "players": [
+        {
+          "id": 638039,
+          "tag": "HutchCantClutch",
+          "slug": "user/a235d28a"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Bourgeois Tag",
+      "players": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "AFAS | piffy",
+      "players": [
+        {
+          "id": 638036,
+          "tag": "piffy",
+          "slug": "user/738f778d"
+        }
+      ]
+    },
+    {
+      "name": "Alghamdi",
+      "players": [
+        {
+          "id": 1337079,
+          "tag": "Alghamdi",
+          "slug": "user/cf17303b"
+        }
+      ]
+    },
+    {
+      "name": "Zeronuff",
+      "players": [
+        {
+          "id": 2788820,
+          "tag": "Zeronuff",
+          "slug": "user/cb96ad07"
+        }
+      ]
+    },
+    {
+      "name": "Menis Puncher",
+      "players": [
+        {
+          "id": 3197818,
+          "tag": "Menis Puncher",
+          "slug": "user/16f0cb17"
+        }
+      ]
+    },
+    {
+      "name": "AFAS | bman",
+      "players": [
+        {
+          "id": 1347422,
+          "tag": "bman",
+          "slug": "user/ba3db6af"
+        }
+      ]
+    },
+    {
+      "name": "ClumsyJ420",
+      "players": [
+        {
+          "id": 3551090,
+          "tag": "ClumsyJ420",
+          "slug": "user/454b90d9"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Bloodspoor",
+      "players": [
+        {
+          "id": 378326,
+          "tag": "Bloodspoor",
+          "slug": "user/502e9d54"
+        }
+      ]
+    },
+    {
+      "name": "NAP | | Silktail",
+      "players": [
+        {
+          "id": 276378,
+          "tag": "Silktail",
+          "slug": "user/a01aface"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Themail",
+      "players": [
+        {
+          "id": 2066733,
+          "tag": "Themail",
+          "slug": "user/45848e30"
+        }
+      ]
+    },
+    {
+      "name": "Lemmings | Tain",
+      "players": [
+        {
+          "id": 3541914,
+          "tag": "Tain",
+          "slug": "user/007ad889"
+        }
+      ]
+    },
+    {
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "name": "AFAS | KangasKhanh",
+      "players": [
+        {
+          "id": 1354381,
+          "tag": "KangasKhanh",
+          "slug": "user/e6085f9b"
+        }
+      ]
+    },
+    {
+      "name": "DemolitionKirby",
+      "players": [
+        {
+          "id": 3067074,
+          "tag": "DemolitionKirby",
+          "slug": "user/698df147"
+        }
+      ]
+    },
+    {
+      "name": "Magic Dong",
+      "players": [
+        {
+          "id": 3532856,
+          "tag": "Magic Dong",
+          "slug": "user/59051c81"
+        }
+      ]
+    },
+    {
+      "name": "BFGC ShadowYomi",
+      "players": [
+        {
+          "id": 1367341,
+          "tag": "BFGC ShadowYomi",
+          "slug": "user/3e616283"
+        }
+      ]
+    },
+    {
+      "name": "Gibbs",
+      "players": [
+        {
+          "id": 1367542,
+          "tag": "Gibbs",
+          "slug": "user/d7a139b9"
+        }
+      ]
+    },
+    {
+      "name": "UnDaunted",
+      "players": [
+        {
+          "id": 4967149,
+          "tag": "UnDaunted",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Sad_Jon",
+      "players": [
+        {
+          "id": 182722,
+          "tag": "Sad_Jon",
+          "slug": "user/5265bac0"
+        }
+      ]
+    },
+    {
+      "name": "DongleDingus",
+      "players": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus",
+          "slug": "user/dd2e07c2"
+        }
+      ]
+    },
+    {
+      "name": "FaZe | LNC | Joey Fury",
+      "players": [
+        {
+          "id": 182537,
+          "tag": "Joey Fury",
+          "slug": "user/5b8b8175"
+        }
+      ]
+    },
+    {
+      "name": "thewildvegetable",
+      "players": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable",
+          "slug": "user/bbb722c6"
+        }
+      ]
+    },
+    {
+      "name": "音Otogakure影光貉 | 音EmoDesu影光貉",
+      "players": [
+        {
+          "id": 3506931,
+          "tag": "音EmoDesu影光貉",
+          "slug": "user/2e2a3500"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Hodor",
+      "players": [
+        {
+          "id": 1729420,
+          "tag": "Hodor",
+          "slug": null
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "FaZe | LNC | Joey Fury",
+      "players": [
+        {
+          "id": 182537,
+          "tag": "Joey Fury",
+          "slug": "user/5b8b8175"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Demon20z",
+      "players": [
+        {
+          "id": 3577890,
+          "tag": "Demon20z",
+          "slug": "user/3e0f1678"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "BFGC | Hodor",
+      "players": [
+        {
+          "id": 1729420,
+          "tag": "Hodor",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Alghamdi",
+      "players": [
+        {
+          "id": 1337079,
+          "tag": "Alghamdi",
+          "slug": "user/cf17303b"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "UnDaunted",
+      "players": [
+        {
+          "id": 4967149,
+          "tag": "UnDaunted",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "DongleDingus",
+      "players": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus",
+          "slug": "user/dd2e07c2"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "AFAS | bman",
+      "players": [
+        {
+          "id": 1347422,
+          "tag": "bman",
+          "slug": "user/ba3db6af"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "AFAS | KangasKhanh",
+      "players": [
+        {
+          "id": 1354381,
+          "tag": "KangasKhanh",
+          "slug": "user/e6085f9b"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Menis Puncher",
+      "players": [
+        {
+          "id": 3197818,
+          "tag": "Menis Puncher",
+          "slug": "user/16f0cb17"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Sad_Jon",
+      "players": [
+        {
+          "id": 182722,
+          "tag": "Sad_Jon",
+          "slug": "user/5265bac0"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "XeroTheInfinite",
+      "players": [
+        {
+          "id": 3576748,
+          "tag": "XeroTheInfinite",
+          "slug": "user/b71535d0"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "BFGC | Themail",
+      "players": [
+        {
+          "id": 2066733,
+          "tag": "Themail",
+          "slug": "user/45848e30"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "BOG /BFGC | Migi",
+      "players": [
+        {
+          "id": 1527728,
+          "tag": "Migi",
+          "slug": "user/4841d25b"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Vengie",
+      "players": [
+        {
+          "id": 464584,
+          "tag": "Vengie",
+          "slug": "user/c8a0dffa"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Lemmings | Tain",
+      "players": [
+        {
+          "id": 3541914,
+          "tag": "Tain",
+          "slug": "user/007ad889"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "HutchCantClutch",
+      "players": [
+        {
+          "id": 638039,
+          "tag": "HutchCantClutch",
+          "slug": "user/a235d28a"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Magic Dong",
+      "players": [
+        {
+          "id": 3532856,
+          "tag": "Magic Dong",
+          "slug": "user/59051c81"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "chefboyardee",
+      "players": [
+        {
+          "id": 3311149,
+          "tag": "zerokagefgc",
+          "slug": "user/4998d022"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "TTH | Razorm",
+      "players": [
+        {
+          "id": 3578010,
+          "tag": "Razorm",
+          "slug": "user/3bae04b5"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Century Fighter",
+      "players": [
+        {
+          "id": 3573331,
+          "tag": "Century Fighter",
+          "slug": "user/b38b6e6e"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "TTH | Slattinum",
+      "players": [
+        {
+          "id": 3578009,
+          "tag": "Tony Tekken",
+          "slug": "user/eb6446eb"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "AFAS | quis",
+      "players": [
+        {
+          "id": 2315521,
+          "tag": "quis",
+          "slug": "user/ea5d6af9"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "thewildvegetable",
+      "players": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable",
+          "slug": "user/bbb722c6"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Zeronuff",
+      "players": [
+        {
+          "id": 2788820,
+          "tag": "Zeronuff",
+          "slug": "user/cb96ad07"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "BFGC | Bloodspoor",
+      "players": [
+        {
+          "id": 378326,
+          "tag": "Bloodspoor",
+          "slug": "user/502e9d54"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "音Otogakure影光貉 | 音EmoDesu影光貉",
+      "players": [
+        {
+          "id": 3506931,
+          "tag": "音EmoDesu影光貉",
+          "slug": "user/2e2a3500"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Gibbs",
+      "players": [
+        {
+          "id": 1367542,
+          "tag": "Gibbs",
+          "slug": "user/d7a139b9"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "BFGC ShadowYomi",
+      "players": [
+        {
+          "id": 1367341,
+          "tag": "BFGC ShadowYomi",
+          "slug": "user/3e616283"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "BFGC | Bourgeois Tag",
+      "players": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "NAP | | Silktail",
+      "players": [
+        {
+          "id": 276378,
+          "tag": "Silktail",
+          "slug": "user/a01aface"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "ClumsyJ420",
+      "players": [
+        {
+          "id": 3551090,
+          "tag": "ClumsyJ420",
+          "slug": "user/454b90d9"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "AFAS | piffy",
+      "players": [
+        {
+          "id": 638036,
+          "tag": "piffy",
+          "slug": "user/738f778d"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "DemolitionKirby",
+      "players": [
+        {
+          "id": 3067074,
+          "tag": "DemolitionKirby",
+          "slug": "user/698df147"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "NLG | BELDEBOY23",
+      "players": [
+        {
+          "id": 3578536,
+          "tag": "BELDEBOY23",
+          "slug": null
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "64140660",
+      "wPlayers": [
+        {
+          "id": 182537,
+          "tag": "Joey Fury"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3577890,
+          "tag": "Demon20z"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64140675",
+      "wPlayers": [
+        {
+          "id": 3577890,
+          "tag": "Demon20z"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1729420,
+          "tag": "Hodor"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "64140674",
+      "wPlayers": [
+        {
+          "id": 3577890,
+          "tag": "Demon20z"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1337079,
+          "tag": "Alghamdi"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64140659",
+      "wPlayers": [
+        {
+          "id": 182537,
+          "tag": "Joey Fury"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1729420,
+          "tag": "Hodor"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64140673",
+      "wPlayers": [
+        {
+          "id": 3577890,
+          "tag": "Demon20z"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4967149,
+          "tag": "UnDaunted"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64140672",
+      "wPlayers": [
+        {
+          "id": 1337079,
+          "tag": "Alghamdi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64140671",
+      "wPlayers": [
+        {
+          "id": 3577890,
+          "tag": "Demon20z"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1354381,
+          "tag": "KangasKhanh"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64140670",
+      "wPlayers": [
+        {
+          "id": 1337079,
+          "tag": "Alghamdi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1347422,
+          "tag": "bman"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64140658",
+      "wPlayers": [
+        {
+          "id": 1729420,
+          "tag": "Hodor"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64140657",
+      "wPlayers": [
+        {
+          "id": 182537,
+          "tag": "Joey Fury"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 4967149,
+          "tag": "UnDaunted"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64133893",
+      "wPlayers": [
+        {
+          "id": 3577890,
+          "tag": "Demon20z"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3576748,
+          "tag": "XeroTheInfinite"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64133894",
+      "wPlayers": [
+        {
+          "id": 1354381,
+          "tag": "KangasKhanh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2066733,
+          "tag": "Themail"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64132757",
+      "wPlayers": [
+        {
+          "id": 1337079,
+          "tag": "Alghamdi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 182722,
+          "tag": "Sad_Jon"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64133891",
+      "wPlayers": [
+        {
+          "id": 3576748,
+          "tag": "XeroTheInfinite"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3541914,
+          "tag": "Tain"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64132758",
+      "wPlayers": [
+        {
+          "id": 1347422,
+          "tag": "bman"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3197818,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64133892",
+      "wPlayers": [
+        {
+          "id": 1354381,
+          "tag": "KangasKhanh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 638039,
+          "tag": "HutchCantClutch"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64132756",
+      "wPlayers": [
+        {
+          "id": 3197818,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1527728,
+          "tag": "Migi"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64132695",
+      "wPlayers": [
+        {
+          "id": 4967149,
+          "tag": "UnDaunted"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 182722,
+          "tag": "Sad_Jon"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64133888",
+      "wPlayers": [
+        {
+          "id": 3541914,
+          "tag": "Tain"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3578010,
+          "tag": "Razorm"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64132694",
+      "wPlayers": [
+        {
+          "id": 182537,
+          "tag": "Joey Fury"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1347422,
+          "tag": "bman"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64132755",
+      "wPlayers": [
+        {
+          "id": 1337079,
+          "tag": "Alghamdi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64133830",
+      "wPlayers": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2066733,
+          "tag": "Themail"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64133889",
+      "wPlayers": [
+        {
+          "id": 1354381,
+          "tag": "KangasKhanh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2788820,
+          "tag": "Zeronuff"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64133831",
+      "wPlayers": [
+        {
+          "id": 1729420,
+          "tag": "Hodor"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3577890,
+          "tag": "Demon20z"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64133826",
+      "wPlayers": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3541914,
+          "tag": "Tain"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64132754",
+      "wPlayers": [
+        {
+          "id": 1527728,
+          "tag": "Migi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3578009,
+          "tag": "Tony Tekken"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64133890",
+      "wPlayers": [
+        {
+          "id": 638039,
+          "tag": "HutchCantClutch"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64132753",
+      "wPlayers": [
+        {
+          "id": 3197818,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2315521,
+          "tag": "quis"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64132752",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3532856,
+          "tag": "Magic Dong"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64132751",
+      "wPlayers": [
+        {
+          "id": 1337079,
+          "tag": "Alghamdi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3311149,
+          "tag": "zerokagefgc"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64133887",
+      "wPlayers": [
+        {
+          "id": 3576748,
+          "tag": "XeroTheInfinite"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3573331,
+          "tag": "Century Fighter"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64133883",
+      "wPlayers": [
+        {
+          "id": 3573331,
+          "tag": "Century Fighter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 638036,
+          "tag": "piffy"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64133886",
+      "wPlayers": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1367341,
+          "tag": "BFGC ShadowYomi"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64132693",
+      "wPlayers": [
+        {
+          "id": 182722,
+          "tag": "Sad_Jon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2315521,
+          "tag": "quis"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64133818",
+      "wPlayers": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64132690",
+      "wPlayers": [
+        {
+          "id": 182537,
+          "tag": "Joey Fury"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3532856,
+          "tag": "Magic Dong"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64133827",
+      "wPlayers": [
+        {
+          "id": 2066733,
+          "tag": "Themail"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3576748,
+          "tag": "XeroTheInfinite"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64133828",
+      "wPlayers": [
+        {
+          "id": 1729420,
+          "tag": "Hodor"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 638039,
+          "tag": "HutchCantClutch"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64133875",
+      "wPlayers": [
+        {
+          "id": 638036,
+          "tag": "piffy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3578536,
+          "tag": "BELDEBOY23"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64133829",
+      "wPlayers": [
+        {
+          "id": 3577890,
+          "tag": "Demon20z"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2788820,
+          "tag": "Zeronuff"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64133885",
+      "wPlayers": [
+        {
+          "id": 1354381,
+          "tag": "KangasKhanh"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64132691",
+      "wPlayers": [
+        {
+          "id": 1347422,
+          "tag": "bman"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1337079,
+          "tag": "Alghamdi"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64132692",
+      "wPlayers": [
+        {
+          "id": 4967149,
+          "tag": "UnDaunted"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1527728,
+          "tag": "Migi"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64133884",
+      "wPlayers": [
+        {
+          "id": 3578010,
+          "tag": "Razorm"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 276378,
+          "tag": "Silktail"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64133824",
+      "wPlayers": [
+        {
+          "id": 3577890,
+          "tag": "Demon20z"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3573331,
+          "tag": "Century Fighter"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64133820",
+      "wPlayers": [
+        {
+          "id": 3576748,
+          "tag": "XeroTheInfinite"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1354381,
+          "tag": "KangasKhanh"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64132748",
+      "wPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1367542,
+          "tag": "Gibbs"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64132747",
+      "wPlayers": [
+        {
+          "id": 3311149,
+          "tag": "zerokagefgc"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3551090,
+          "tag": "ClumsyJ420"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64132749",
+      "wPlayers": [
+        {
+          "id": 3197818,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3506931,
+          "tag": "音EmoDesu影光貉"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64133822",
+      "wPlayers": [
+        {
+          "id": 1729420,
+          "tag": "Hodor"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3578010,
+          "tag": "Razorm"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64133823",
+      "wPlayers": [
+        {
+          "id": 638039,
+          "tag": "HutchCantClutch"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 276378,
+          "tag": "Silktail"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64133825",
+      "wPlayers": [
+        {
+          "id": 2788820,
+          "tag": "Zeronuff"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 638036,
+          "tag": "piffy"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64133803",
+      "wPlayers": [
+        {
+          "id": 1149907,
+          "tag": "thewildvegetable"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3578536,
+          "tag": "BELDEBOY23"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64133821",
+      "wPlayers": [
+        {
+          "id": 2066733,
+          "tag": "Themail"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 213749,
+          "tag": "Bourgeois Tag"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64132685",
+      "wPlayers": [
+        {
+          "id": 1337079,
+          "tag": "Alghamdi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3197818,
+          "tag": "Menis Puncher"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64132687",
+      "wPlayers": [
+        {
+          "id": 4967149,
+          "tag": "UnDaunted"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 464584,
+          "tag": "Vengie"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64133819",
+      "wPlayers": [
+        {
+          "id": 3541914,
+          "tag": "Tain"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1367341,
+          "tag": "BFGC ShadowYomi"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64132750",
+      "wPlayers": [
+        {
+          "id": 3578009,
+          "tag": "Tony Tekken"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 378326,
+          "tag": "Bloodspoor"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64132739",
+      "wPlayers": [
+        {
+          "id": 3551090,
+          "tag": "ClumsyJ420"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3067074,
+          "tag": "DemolitionKirby"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64132682",
+      "wPlayers": [
+        {
+          "id": 182537,
+          "tag": "Joey Fury"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3578009,
+          "tag": "Tony Tekken"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64132684",
+      "wPlayers": [
+        {
+          "id": 1347422,
+          "tag": "bman"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3506931,
+          "tag": "音EmoDesu影光貉"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64132689",
+      "wPlayers": [
+        {
+          "id": 2315521,
+          "tag": "quis"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3551090,
+          "tag": "ClumsyJ420"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64132688",
+      "wPlayers": [
+        {
+          "id": 182722,
+          "tag": "Sad_Jon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3311149,
+          "tag": "zerokagefgc"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64132667",
+      "wPlayers": [
+        {
+          "id": 3578009,
+          "tag": "Tony Tekken"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3067074,
+          "tag": "DemolitionKirby"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64132683",
+      "wPlayers": [
+        {
+          "id": 3532856,
+          "tag": "Magic Dong"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 378326,
+          "tag": "Bloodspoor"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64132686",
+      "wPlayers": [
+        {
+          "id": 1527728,
+          "tag": "Migi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1367542,
+          "tag": "Gibbs"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1798388526606,
+  "source": "start.gg"
+}

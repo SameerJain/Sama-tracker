@@ -3,8 +3,20 @@
     "id": 547053,
     "name": "UB Playing Melee #3",
     "slug": "tournament/ub-playing-melee-3",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Mary Talbert Way #150, Buffalo, NY 14228, USA",
+    "numAttendees": 8,
     "startAt": 1683153000,
-    "isOnline": false
+    "endAt": 1683165600,
+    "isOnline": false,
+    "lat": 43.0011595,
+    "lng": -78.7861882,
+    "owner": {
+      "id": 171588
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 906864,
@@ -919,6 +931,7 @@
       "setId": "60024914"
     }
   ],
-  "complete": false,
-  "source": "research_notes/ub-smash-royale"
+  "complete": true,
+  "fetchedAt": 1798650562048,
+  "source": "start.gg"
 }

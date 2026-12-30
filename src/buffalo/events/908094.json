@@ -3,10 +3,20 @@
     "id": 547689,
     "name": "Monday Night Smash Ball @ heart of The Game #15",
     "slug": "tournament/monday-night-smash-ball-heart-of-the-game-15",
-    "startAt": 1683583260,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 44,
+    "startAt": 1683583260,
+    "endAt": 1683599400,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 103566
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 908094,
@@ -256,6 +266,83 @@
           "id": 585248,
           "tag": "magnumgunn3r",
           "slug": "user/09da061a"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Doug Dimadome",
+      "players": [
+        {
+          "id": 2460007,
+          "tag": "Doug Dimadome",
+          "slug": "user/8037bbef"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "SmellyToes",
+      "players": [
+        {
+          "id": 1631186,
+          "tag": "SmellyToes",
+          "slug": "user/a3fa833e"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Rek",
+      "players": [
+        {
+          "id": 1446066,
+          "tag": "Rek",
+          "slug": "user/e03e0a83"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "DongleDingus",
+      "players": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus",
+          "slug": "user/dd2e07c2"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "junk",
+      "players": [
+        {
+          "id": 29685,
+          "tag": "junk",
+          "slug": "user/54cac065"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Tonedawg",
+      "players": [
+        {
+          "id": 1750182,
+          "tag": "Tonedawg",
+          "slug": "user/c99fa65d"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Plum",
+      "players": [
+        {
+          "id": 2308594,
+          "tag": "Plum",
+          "slug": "user/6512a980"
         }
       ]
     }
@@ -977,6 +1064,7 @@
       "setId": "60227963"
     }
   ],
-  "complete": false,
-  "source": "research_notes/monday-night-smashball"
+  "complete": true,
+  "fetchedAt": 1798650562048,
+  "source": "start.gg"
 }

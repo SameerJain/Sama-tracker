@@ -1,0 +1,689 @@
+{
+  "tournament": {
+    "id": 513291,
+    "name": "Twin Tiers Throwdown",
+    "slug": "tournament/twin-tiers-throwdown",
+    "city": "Jamestown",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "319 W 3rd St, Jamestown, NY 14701, USA",
+    "numAttendees": 20,
+    "startAt": 1687010400,
+    "endAt": 1687053600,
+    "isOnline": false,
+    "lat": 42.09524,
+    "lng": -79.24529110000002,
+    "owner": {
+      "id": 165
+    },
+    "county": "Chautauqua"
+  },
+  "event": {
+    "id": 844824,
+    "name": "Ultimate Singles",
+    "slug": "tournament/twin-tiers-throwdown/event/ultimate-singles",
+    "numEntrants": 12,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Jonny \"Gumball\" Gamble",
+      "players": [
+        {
+          "id": 7827,
+          "tag": "Jonny \"Gumball\" Gamble",
+          "slug": "user/9b167f20"
+        }
+      ]
+    },
+    {
+      "name": "AO3 | Jada_TBK",
+      "players": [
+        {
+          "id": 18679,
+          "tag": "Jada",
+          "slug": "user/2c0e7489"
+        }
+      ]
+    },
+    {
+      "name": "Galilee",
+      "players": [
+        {
+          "id": 870920,
+          "tag": "Galilee",
+          "slug": "user/12e0d5c5"
+        }
+      ]
+    },
+    {
+      "name": "CRIT | Hunter",
+      "players": [
+        {
+          "id": 3456,
+          "tag": "Hunter",
+          "slug": "user/74cbd2c2"
+        }
+      ]
+    },
+    {
+      "name": "SpaceHunter",
+      "players": [
+        {
+          "id": 67654,
+          "tag": "SpaceHunter",
+          "slug": "user/56fef97f"
+        }
+      ]
+    },
+    {
+      "name": "Halo",
+      "players": [
+        {
+          "id": 69303,
+          "tag": "Halo",
+          "slug": "user/0be77c43"
+        }
+      ]
+    },
+    {
+      "name": "E-Dog",
+      "players": [
+        {
+          "id": 1976357,
+          "tag": "E-Dog",
+          "slug": "user/c96be1ae"
+        }
+      ]
+    },
+    {
+      "name": "FoG | Beelzebub",
+      "players": [
+        {
+          "id": 1086128,
+          "tag": "Beelzebub",
+          "slug": "user/2a2f3b18"
+        }
+      ]
+    },
+    {
+      "name": "TTD | PolarChan",
+      "players": [
+        {
+          "id": 155979,
+          "tag": "PolarChan",
+          "slug": "user/8b77ad32"
+        }
+      ]
+    },
+    {
+      "name": "Pumpkinbutter",
+      "players": [
+        {
+          "id": 3496,
+          "tag": "Pumpkinbutter",
+          "slug": "user/acfdd18e"
+        }
+      ]
+    },
+    {
+      "name": "Sharkbait",
+      "players": [
+        {
+          "id": 554741,
+          "tag": "Yaro",
+          "slug": "user/3f2765fe"
+        }
+      ]
+    },
+    {
+      "name": "Tonberry",
+      "players": [
+        {
+          "id": 51542,
+          "tag": "Tonberry",
+          "slug": "user/c5cb50f8"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Sharkbait",
+      "players": [
+        {
+          "id": 554741,
+          "tag": "Yaro",
+          "slug": "user/3f2765fe"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "TTD | PolarChan",
+      "players": [
+        {
+          "id": 155979,
+          "tag": "PolarChan",
+          "slug": "user/8b77ad32"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Tonberry",
+      "players": [
+        {
+          "id": 51542,
+          "tag": "Tonberry",
+          "slug": "user/c5cb50f8"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Halo",
+      "players": [
+        {
+          "id": 69303,
+          "tag": "Halo",
+          "slug": "user/0be77c43"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "CRIT | Hunter",
+      "players": [
+        {
+          "id": 3456,
+          "tag": "Hunter",
+          "slug": "user/74cbd2c2"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "FoG | Beelzebub",
+      "players": [
+        {
+          "id": 1086128,
+          "tag": "Beelzebub",
+          "slug": "user/2a2f3b18"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "E-Dog",
+      "players": [
+        {
+          "id": 1976357,
+          "tag": "E-Dog",
+          "slug": "user/c96be1ae"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "AO3 | Jada_TBK",
+      "players": [
+        {
+          "id": 18679,
+          "tag": "Jada",
+          "slug": "user/2c0e7489"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Pumpkinbutter",
+      "players": [
+        {
+          "id": 3496,
+          "tag": "Pumpkinbutter",
+          "slug": "user/acfdd18e"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Galilee",
+      "players": [
+        {
+          "id": 870920,
+          "tag": "Galilee",
+          "slug": "user/12e0d5c5"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Jonny \"Gumball\" Gamble",
+      "players": [
+        {
+          "id": 7827,
+          "tag": "Jonny \"Gumball\" Gamble",
+          "slug": "user/9b167f20"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "SpaceHunter",
+      "players": [
+        {
+          "id": 67654,
+          "tag": "SpaceHunter",
+          "slug": "user/56fef97f"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "61658714",
+      "wPlayers": [
+        {
+          "id": 554741,
+          "tag": "Yaro"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 155979,
+          "tag": "PolarChan"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "61658745",
+      "wPlayers": [
+        {
+          "id": 155979,
+          "tag": "PolarChan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 51542,
+          "tag": "Tonberry"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "61658713",
+      "wPlayers": [
+        {
+          "id": 554741,
+          "tag": "Yaro"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 155979,
+          "tag": "PolarChan"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "61658744",
+      "wPlayers": [
+        {
+          "id": 51542,
+          "tag": "Tonberry"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 69303,
+          "tag": "Halo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61658743",
+      "wPlayers": [
+        {
+          "id": 51542,
+          "tag": "Tonberry"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1086128,
+          "tag": "Beelzebub"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61658742",
+      "wPlayers": [
+        {
+          "id": 69303,
+          "tag": "Halo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3456,
+          "tag": "Hunter"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61658741",
+      "wPlayers": [
+        {
+          "id": 1086128,
+          "tag": "Beelzebub"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1976357,
+          "tag": "E-Dog"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61658711",
+      "wPlayers": [
+        {
+          "id": 554741,
+          "tag": "Yaro"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3456,
+          "tag": "Hunter"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61658740",
+      "wPlayers": [
+        {
+          "id": 69303,
+          "tag": "Halo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 18679,
+          "tag": "Jada"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "61658738",
+      "wPlayers": [
+        {
+          "id": 1086128,
+          "tag": "Beelzebub"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 7827,
+          "tag": "Jonny \"Gumball\" Gamble"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61658737",
+      "wPlayers": [
+        {
+          "id": 18679,
+          "tag": "Jada"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 870920,
+          "tag": "Galilee"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61658736",
+      "wPlayers": [
+        {
+          "id": 69303,
+          "tag": "Halo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3496,
+          "tag": "Pumpkinbutter"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "61658708",
+      "wPlayers": [
+        {
+          "id": 3456,
+          "tag": "Hunter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1086128,
+          "tag": "Beelzebub"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "61658712",
+      "wPlayers": [
+        {
+          "id": 155979,
+          "tag": "PolarChan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 51542,
+          "tag": "Tonberry"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "61658709",
+      "wPlayers": [
+        {
+          "id": 51542,
+          "tag": "Tonberry"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 18679,
+          "tag": "Jada"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61658702",
+      "wPlayers": [
+        {
+          "id": 3456,
+          "tag": "Hunter"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 870920,
+          "tag": "Galilee"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "61658739",
+      "wPlayers": [
+        {
+          "id": 1976357,
+          "tag": "E-Dog"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 67654,
+          "tag": "SpaceHunter"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61658707",
+      "wPlayers": [
+        {
+          "id": 554741,
+          "tag": "Yaro"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1976357,
+          "tag": "E-Dog"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61658704",
+      "wPlayers": [
+        {
+          "id": 18679,
+          "tag": "Jada"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 7827,
+          "tag": "Jonny \"Gumball\" Gamble"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61658710",
+      "wPlayers": [
+        {
+          "id": 155979,
+          "tag": "PolarChan"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 69303,
+          "tag": "Halo"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61658706",
+      "wPlayers": [
+        {
+          "id": 69303,
+          "tag": "Halo"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 67654,
+          "tag": "SpaceHunter"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "61658700",
+      "wPlayers": [
+        {
+          "id": 1976357,
+          "tag": "E-Dog"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3496,
+          "tag": "Pumpkinbutter"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1798488681498,
+  "source": "start.gg"
+}

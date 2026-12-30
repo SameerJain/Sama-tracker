@@ -3,8 +3,20 @@
     "id": 549110,
     "name": "UB Playing Melee #4",
     "slug": "tournament/ub-playing-melee-4",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Mary Talbert Way #150, Buffalo, NY 14228, USA",
+    "numAttendees": 10,
     "startAt": 1683757800,
-    "isOnline": false
+    "endAt": 1683772200,
+    "isOnline": false,
+    "lat": 43.0011595,
+    "lng": -78.7861882,
+    "owner": {
+      "id": 171588
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 910796,
@@ -42,7 +54,8 @@
       "players": [
         {
           "id": 18633,
-          "tag": "Deleted user"
+          "tag": "Deleted user",
+          "slug": null
         }
       ]
     },
@@ -71,7 +84,8 @@
       "players": [
         {
           "id": 3728791,
-          "tag": "Doug Dimadome"
+          "tag": "Doug Dimadome",
+          "slug": null
         }
       ]
     },
@@ -156,7 +170,8 @@
       "players": [
         {
           "id": 18633,
-          "tag": "Deleted user"
+          "tag": "Deleted user",
+          "slug": null
         }
       ]
     },
@@ -199,7 +214,30 @@
       "players": [
         {
           "id": 3728791,
-          "tag": "Doug Dimadome"
+          "tag": "Doug Dimadome",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "716 | Plum",
+      "players": [
+        {
+          "id": 2308594,
+          "tag": "Plum",
+          "slug": "user/6512a980"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "bufu",
+      "players": [
+        {
+          "id": 1278911,
+          "tag": "bufu",
+          "slug": "user/c5eb14bf"
         }
       ]
     }
@@ -893,6 +931,7 @@
       "setId": "60278375"
     }
   ],
-  "complete": false,
-  "source": "research_notes/ub-smash-royale"
+  "complete": true,
+  "fetchedAt": 1798565086780,
+  "source": "start.gg"
 }

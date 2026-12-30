@@ -1,0 +1,422 @@
+{
+  "tournament": {
+    "id": 553601,
+    "name": "Quit Your Friendlies 5: Buffalo Smash & FGC Regional",
+    "slug": "tournament/quit-your-friendlies-5-buffalo-smash-fgc-regional",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "359 Ganson St, Buffalo, NY 14203, USA",
+    "numAttendees": 217,
+    "startAt": 1692453600,
+    "endAt": 1692586800,
+    "isOnline": false,
+    "lat": 42.869909,
+    "lng": -78.872102,
+    "owner": {
+      "id": 103566
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 918581,
+    "name": "KOF XV (8/20)",
+    "slug": "tournament/quit-your-friendlies-5-buffalo-smash-fgc-regional/event/kof-xv-8-20",
+    "numEntrants": 7,
+    "videogame": {
+      "id": 36963,
+      "displayName": "The King of Fighters XV"
+    }
+  },
+  "entrants": [
+    {
+      "name": "BFGC ShadowYomi",
+      "players": [
+        {
+          "id": 1367341,
+          "tag": "BFGC ShadowYomi",
+          "slug": "user/3e616283"
+        }
+      ]
+    },
+    {
+      "name": "Bestie Dizzy",
+      "players": [
+        {
+          "id": 989344,
+          "tag": "DizzyKoF",
+          "slug": "user/f350ff70"
+        }
+      ]
+    },
+    {
+      "name": "Greyheart",
+      "players": [
+        {
+          "id": 1283365,
+          "tag": "Greyheart",
+          "slug": "user/91041a2a"
+        }
+      ]
+    },
+    {
+      "name": "RakaidZ",
+      "players": [
+        {
+          "id": 3069603,
+          "tag": "RakaidZ",
+          "slug": "user/7f9a3791"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Hodor",
+      "players": [
+        {
+          "id": 1729420,
+          "tag": "Hodor",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "name": "Guzman",
+      "players": [
+        {
+          "id": 179609,
+          "tag": "Guzman",
+          "slug": "user/90610fbd"
+        }
+      ]
+    },
+    {
+      "name": "RKG | Abbey Street",
+      "players": [
+        {
+          "id": 48361,
+          "tag": "Abbey Street",
+          "slug": "user/70cab062"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "Guzman",
+      "players": [
+        {
+          "id": 179609,
+          "tag": "Guzman",
+          "slug": "user/90610fbd"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "RakaidZ",
+      "players": [
+        {
+          "id": 3069603,
+          "tag": "RakaidZ",
+          "slug": "user/7f9a3791"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Bestie Dizzy",
+      "players": [
+        {
+          "id": 989344,
+          "tag": "DizzyKoF",
+          "slug": "user/f350ff70"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Greyheart",
+      "players": [
+        {
+          "id": 1283365,
+          "tag": "Greyheart",
+          "slug": "user/91041a2a"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "RKG | Abbey Street",
+      "players": [
+        {
+          "id": 48361,
+          "tag": "Abbey Street",
+          "slug": "user/70cab062"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "BFGC | Hodor",
+      "players": [
+        {
+          "id": 1729420,
+          "tag": "Hodor",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "BFGC ShadowYomi",
+      "players": [
+        {
+          "id": 1367341,
+          "tag": "BFGC ShadowYomi",
+          "slug": "user/3e616283"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "64126248",
+      "wPlayers": [
+        {
+          "id": 179609,
+          "tag": "Guzman"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3069603,
+          "tag": "RakaidZ"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64126247",
+      "wPlayers": [
+        {
+          "id": 179609,
+          "tag": "Guzman"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3069603,
+          "tag": "RakaidZ"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64126262",
+      "wPlayers": [
+        {
+          "id": 179609,
+          "tag": "Guzman"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 989344,
+          "tag": "DizzyKoF"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64126261",
+      "wPlayers": [
+        {
+          "id": 179609,
+          "tag": "Guzman"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1283365,
+          "tag": "Greyheart"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64126260",
+      "wPlayers": [
+        {
+          "id": 179609,
+          "tag": "Guzman"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1729420,
+          "tag": "Hodor"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64126246",
+      "wPlayers": [
+        {
+          "id": 3069603,
+          "tag": "RakaidZ"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 989344,
+          "tag": "DizzyKoF"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "64126259",
+      "wPlayers": [
+        {
+          "id": 1283365,
+          "tag": "Greyheart"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 48361,
+          "tag": "Abbey Street"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64126258",
+      "wPlayers": [
+        {
+          "id": 1729420,
+          "tag": "Hodor"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1367341,
+          "tag": "BFGC ShadowYomi"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64126245",
+      "wPlayers": [
+        {
+          "id": 3069603,
+          "tag": "RakaidZ"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 48361,
+          "tag": "Abbey Street"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64126244",
+      "wPlayers": [
+        {
+          "id": 989344,
+          "tag": "DizzyKoF"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 179609,
+          "tag": "Guzman"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64126243",
+      "wPlayers": [
+        {
+          "id": 3069603,
+          "tag": "RakaidZ"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1729420,
+          "tag": "Hodor"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64126241",
+      "wPlayers": [
+        {
+          "id": 989344,
+          "tag": "DizzyKoF"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1283365,
+          "tag": "Greyheart"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "64126242",
+      "wPlayers": [
+        {
+          "id": 48361,
+          "tag": "Abbey Street"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1367341,
+          "tag": "BFGC ShadowYomi"
+        }
+      ],
+      "wScore": 2,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1798388526606,
+  "source": "start.gg"
+}

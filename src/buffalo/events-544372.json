@@ -1,0 +1,22 @@
+[
+  {
+    "id": 901970,
+    "name": "Redemption Bracket",
+    "slug": "tournament/ub-smash-club-22-anything-goes/event/redemption-bracket",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 901969,
+    "name": "Ultimate Singles - Gentleman to Anything",
+    "slug": "tournament/ub-smash-club-22-anything-goes/event/ultimate-singles-gentleman-to-anything",
+    "numEntrants": 23,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

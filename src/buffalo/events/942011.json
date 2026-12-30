@@ -3,10 +3,20 @@
     "id": 566812,
     "name": "Monday Night Smashball @ Heart of The Game #22",
     "slug": "tournament/monday-night-smashball-heart-of-the-game-22",
-    "startAt": 1689026400,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 41,
+    "startAt": 1689026400,
+    "endAt": 1689040800,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 103566
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 942011,
@@ -44,7 +54,8 @@
       "players": [
         {
           "id": 18633,
-          "tag": "Deleted user"
+          "tag": "Deleted user",
+          "slug": null
         }
       ]
     },
@@ -179,7 +190,8 @@
       "players": [
         {
           "id": 18633,
-          "tag": "Deleted user"
+          "tag": "Deleted user",
+          "slug": null
         }
       ]
     },
@@ -224,6 +236,50 @@
           "id": 1442352,
           "tag": "BK_Rib",
           "slug": "user/85d1e6f9"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Log",
+      "players": [
+        {
+          "id": 3208968,
+          "tag": "Logarithm",
+          "slug": "user/ce80402a"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "LB | DerkDurski",
+      "players": [
+        {
+          "id": 1010035,
+          "tag": "DerkDurski",
+          "slug": "user/a342158b"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Squeegee",
+      "players": [
+        {
+          "id": 2454881,
+          "tag": "Squeegee",
+          "slug": "user/51852777"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "716 | Plum",
+      "players": [
+        {
+          "id": 2308594,
+          "tag": "Plum",
+          "slug": "user/6512a980"
         }
       ]
     }
@@ -609,6 +665,7 @@
     }
   ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/monday-night-smashball"
+  "complete": true,
+  "fetchedAt": 1798488681498,
+  "source": "start.gg"
 }

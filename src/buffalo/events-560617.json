@@ -1,0 +1,32 @@
+[
+  {
+    "id": 930677,
+    "name": "Ultimate Singles",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-20/event/ultimate-singles",
+    "numEntrants": 29,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 930678,
+    "name": "Melee Singles",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-20/event/melee-singles",
+    "numEntrants": 11,
+    "videogame": {
+      "id": 1,
+      "displayName": "Melee"
+    }
+  },
+  {
+    "id": 930679,
+    "name": "Rivals of Aether Singles",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-20/event/rivals-of-aether-singles",
+    "numEntrants": 9,
+    "videogame": {
+      "id": 24,
+      "displayName": "Rivals of Aether"
+    }
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "id": 909743,
+    "name": "Tekken 7",
+    "slug": "tournament/the-street-fighter-launch-tournament/event/tekken-7",
+    "numEntrants": 2,
+    "videogame": {
+      "id": 17,
+      "displayName": "TEKKEN 7"
+    }
+  },
+  {
+    "id": 909791,
+    "name": "Windjammers 2",
+    "slug": "tournament/the-street-fighter-launch-tournament/event/windjammers-2",
+    "numEntrants": 8,
+    "videogame": {
+      "id": 21953,
+      "displayName": "Windjammers 2"
+    }
+  },
+  {
+    "id": 909744,
+    "name": "Street Fighter 6",
+    "slug": "tournament/the-street-fighter-launch-tournament/event/street-fighter-6",
+    "numEntrants": 32,
+    "videogame": {
+      "id": 43868,
+      "displayName": "Street Fighter 6"
+    }
+  }
+]

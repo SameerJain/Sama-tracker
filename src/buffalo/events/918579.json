@@ -1,0 +1,1619 @@
+{
+  "tournament": {
+    "id": 553601,
+    "name": "Quit Your Friendlies 5: Buffalo Smash & FGC Regional",
+    "slug": "tournament/quit-your-friendlies-5-buffalo-smash-fgc-regional",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "359 Ganson St, Buffalo, NY 14203, USA",
+    "numAttendees": 217,
+    "startAt": 1692453600,
+    "endAt": 1692586800,
+    "isOnline": false,
+    "lat": 42.869909,
+    "lng": -78.872102,
+    "owner": {
+      "id": 103566
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 918579,
+    "name": "Guilty Gear: Strive (8/20)",
+    "slug": "tournament/quit-your-friendlies-5-buffalo-smash-fgc-regional/event/guilty-gear-strive-8-20",
+    "numEntrants": 28,
+    "videogame": {
+      "id": 33945,
+      "displayName": "Guilty Gear: Strive"
+    }
+  },
+  "entrants": [
+    {
+      "name": "Akua",
+      "players": [
+        {
+          "id": 1623995,
+          "tag": "Akua",
+          "slug": "user/4d607357"
+        }
+      ]
+    },
+    {
+      "name": "Toad Monger",
+      "players": [
+        {
+          "id": 3576779,
+          "tag": "Toad Monger",
+          "slug": "user/c1687852"
+        }
+      ]
+    },
+    {
+      "name": "Uuhayd",
+      "players": [
+        {
+          "id": 3576749,
+          "tag": "Uuhayd",
+          "slug": "user/60e4d9b4"
+        }
+      ]
+    },
+    {
+      "name": "HutchCantClutch",
+      "players": [
+        {
+          "id": 638039,
+          "tag": "HutchCantClutch",
+          "slug": "user/a235d28a"
+        }
+      ]
+    },
+    {
+      "name": "Serp",
+      "players": [
+        {
+          "id": 573358,
+          "tag": "Serp",
+          "slug": "user/76a6979a"
+        }
+      ]
+    },
+    {
+      "name": "AFAS | piffy",
+      "players": [
+        {
+          "id": 638036,
+          "tag": "piffy",
+          "slug": "user/738f778d"
+        }
+      ]
+    },
+    {
+      "name": "Perry",
+      "players": [
+        {
+          "id": 1125686,
+          "tag": "Perry",
+          "slug": "user/364a397a"
+        }
+      ]
+    },
+    {
+      "name": "ABB | NS | Casper",
+      "players": [
+        {
+          "id": 705880,
+          "tag": "Casper",
+          "slug": "user/76c8017a"
+        }
+      ]
+    },
+    {
+      "name": "Skar",
+      "players": [
+        {
+          "id": 1863548,
+          "tag": "Skar",
+          "slug": "user/efca1542"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Brando",
+      "players": [
+        {
+          "id": 1336928,
+          "tag": "Brando",
+          "slug": "user/dacd10c0"
+        }
+      ]
+    },
+    {
+      "name": "Bestie Dizzy",
+      "players": [
+        {
+          "id": 989344,
+          "tag": "DizzyKoF",
+          "slug": "user/f350ff70"
+        }
+      ]
+    },
+    {
+      "name": "SWMG | Hachiman",
+      "players": [
+        {
+          "id": 2647099,
+          "tag": "Hachiman",
+          "slug": "user/0e2b2fc9"
+        }
+      ]
+    },
+    {
+      "name": "PuppyWallet",
+      "players": [
+        {
+          "id": 2224188,
+          "tag": "PuppyWallet",
+          "slug": "user/fb71e5f2"
+        }
+      ]
+    },
+    {
+      "name": "Truly | Gutz",
+      "players": [
+        {
+          "id": 954153,
+          "tag": "Gutz",
+          "slug": "user/813e2a48"
+        }
+      ]
+    },
+    {
+      "name": "NS | Kami99",
+      "players": [
+        {
+          "id": 879727,
+          "tag": "Kami99",
+          "slug": "user/969d29dc"
+        }
+      ]
+    },
+    {
+      "name": "BFGC | Ludi",
+      "players": [
+        {
+          "id": 405717,
+          "tag": "Ludi",
+          "slug": "user/3e284340"
+        }
+      ]
+    },
+    {
+      "name": "A Wild Dingus",
+      "players": [
+        {
+          "id": 3561258,
+          "tag": "A Wild Dingus",
+          "slug": "user/7a94ee6d"
+        }
+      ]
+    },
+    {
+      "name": "JoeIdaho",
+      "players": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho",
+          "slug": "user/92cb25b1"
+        }
+      ]
+    },
+    {
+      "name": "Crimock",
+      "players": [
+        {
+          "id": 65594,
+          "tag": "Crimock",
+          "slug": "user/dd1f2e09"
+        }
+      ]
+    },
+    {
+      "name": "LASTCHANCE | Liakk",
+      "players": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420",
+          "slug": "user/46892a0d"
+        }
+      ]
+    },
+    {
+      "name": "RakaidZ",
+      "players": [
+        {
+          "id": 3069603,
+          "tag": "RakaidZ",
+          "slug": "user/7f9a3791"
+        }
+      ]
+    },
+    {
+      "name": "AFAS | kippy",
+      "players": [
+        {
+          "id": 3206879,
+          "tag": "kippy kat",
+          "slug": "user/4a9dd134"
+        }
+      ]
+    },
+    {
+      "name": "DongleDingus",
+      "players": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus",
+          "slug": "user/dd2e07c2"
+        }
+      ]
+    },
+    {
+      "name": "Nepped Hazama",
+      "players": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama",
+          "slug": "user/405082de"
+        }
+      ]
+    },
+    {
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "name": "looscannon",
+      "players": [
+        {
+          "id": 3496586,
+          "tag": "looscannon",
+          "slug": "user/515bf034"
+        }
+      ]
+    },
+    {
+      "name": "Station",
+      "players": [
+        {
+          "id": 154526,
+          "tag": "Station",
+          "slug": "user/58482d8f"
+        }
+      ]
+    },
+    {
+      "name": "BFGC ShadowYomi",
+      "players": [
+        {
+          "id": 1367341,
+          "tag": "BFGC ShadowYomi",
+          "slug": "user/3e616283"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "SWMG | Hachiman",
+      "players": [
+        {
+          "id": 2647099,
+          "tag": "Hachiman",
+          "slug": "user/0e2b2fc9"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "Truly | Gutz",
+      "players": [
+        {
+          "id": 954153,
+          "tag": "Gutz",
+          "slug": "user/813e2a48"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "NS | Kami99",
+      "players": [
+        {
+          "id": 879727,
+          "tag": "Kami99",
+          "slug": "user/969d29dc"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "Serp",
+      "players": [
+        {
+          "id": 573358,
+          "tag": "Serp",
+          "slug": "user/76a6979a"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "ABB | NS | Casper",
+      "players": [
+        {
+          "id": 705880,
+          "tag": "Casper",
+          "slug": "user/76c8017a"
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "name": "Skar",
+      "players": [
+        {
+          "id": 1863548,
+          "tag": "Skar",
+          "slug": "user/efca1542"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "MonkeyBizness",
+      "players": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness",
+          "slug": "user/d7bf9798"
+        }
+      ]
+    },
+    {
+      "placement": 7,
+      "name": "HutchCantClutch",
+      "players": [
+        {
+          "id": 638039,
+          "tag": "HutchCantClutch",
+          "slug": "user/a235d28a"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Bestie Dizzy",
+      "players": [
+        {
+          "id": 989344,
+          "tag": "DizzyKoF",
+          "slug": "user/f350ff70"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Nepped Hazama",
+      "players": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama",
+          "slug": "user/405082de"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Akua",
+      "players": [
+        {
+          "id": 1623995,
+          "tag": "Akua",
+          "slug": "user/4d607357"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "DongleDingus",
+      "players": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus",
+          "slug": "user/dd2e07c2"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "A Wild Dingus",
+      "players": [
+        {
+          "id": 3561258,
+          "tag": "A Wild Dingus",
+          "slug": "user/7a94ee6d"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "BFGC | Brando",
+      "players": [
+        {
+          "id": 1336928,
+          "tag": "Brando",
+          "slug": "user/dacd10c0"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "BFGC ShadowYomi",
+      "players": [
+        {
+          "id": 1367341,
+          "tag": "BFGC ShadowYomi",
+          "slug": "user/3e616283"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "looscannon",
+      "players": [
+        {
+          "id": 3496586,
+          "tag": "looscannon",
+          "slug": "user/515bf034"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "LASTCHANCE | Liakk",
+      "players": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420",
+          "slug": "user/46892a0d"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "JoeIdaho",
+      "players": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho",
+          "slug": "user/92cb25b1"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "PuppyWallet",
+      "players": [
+        {
+          "id": 2224188,
+          "tag": "PuppyWallet",
+          "slug": "user/fb71e5f2"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Crimock",
+      "players": [
+        {
+          "id": 65594,
+          "tag": "Crimock",
+          "slug": "user/dd1f2e09"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Station",
+      "players": [
+        {
+          "id": 154526,
+          "tag": "Station",
+          "slug": "user/58482d8f"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "RakaidZ",
+      "players": [
+        {
+          "id": 3069603,
+          "tag": "RakaidZ",
+          "slug": "user/7f9a3791"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "AFAS | piffy",
+      "players": [
+        {
+          "id": 638036,
+          "tag": "piffy",
+          "slug": "user/738f778d"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Perry",
+      "players": [
+        {
+          "id": 1125686,
+          "tag": "Perry",
+          "slug": "user/364a397a"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "BFGC | Ludi",
+      "players": [
+        {
+          "id": 405717,
+          "tag": "Ludi",
+          "slug": "user/3e284340"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "AFAS | kippy",
+      "players": [
+        {
+          "id": 3206879,
+          "tag": "kippy kat",
+          "slug": "user/4a9dd134"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Uuhayd",
+      "players": [
+        {
+          "id": 3576749,
+          "tag": "Uuhayd",
+          "slug": "user/60e4d9b4"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Toad Monger",
+      "players": [
+        {
+          "id": 3576779,
+          "tag": "Toad Monger",
+          "slug": "user/c1687852"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "64139826",
+      "wPlayers": [
+        {
+          "id": 2647099,
+          "tag": "Hachiman"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 954153,
+          "tag": "Gutz"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64139825",
+      "wPlayers": [
+        {
+          "id": 954153,
+          "tag": "Gutz"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2647099,
+          "tag": "Hachiman"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64139888",
+      "wPlayers": [
+        {
+          "id": 954153,
+          "tag": "Gutz"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 879727,
+          "tag": "Kami99"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64139887",
+      "wPlayers": [
+        {
+          "id": 879727,
+          "tag": "Kami99"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 573358,
+          "tag": "Serp"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64139824",
+      "wPlayers": [
+        {
+          "id": 2647099,
+          "tag": "Hachiman"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 954153,
+          "tag": "Gutz"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64139885",
+      "wPlayers": [
+        {
+          "id": 573358,
+          "tag": "Serp"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 705880,
+          "tag": "Casper"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "64139886",
+      "wPlayers": [
+        {
+          "id": 879727,
+          "tag": "Kami99"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1863548,
+          "tag": "Skar"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64139823",
+      "wPlayers": [
+        {
+          "id": 2647099,
+          "tag": "Hachiman"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 705880,
+          "tag": "Casper"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "64139822",
+      "wPlayers": [
+        {
+          "id": 954153,
+          "tag": "Gutz"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 879727,
+          "tag": "Kami99"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "64139883",
+      "wPlayers": [
+        {
+          "id": 573358,
+          "tag": "Serp"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64139884",
+      "wPlayers": [
+        {
+          "id": 1863548,
+          "tag": "Skar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 638039,
+          "tag": "HutchCantClutch"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64139879",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64139875",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3561258,
+          "tag": "A Wild Dingus"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64139881",
+      "wPlayers": [
+        {
+          "id": 1863548,
+          "tag": "Skar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 989344,
+          "tag": "DizzyKoF"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64139882",
+      "wPlayers": [
+        {
+          "id": 638039,
+          "tag": "HutchCantClutch"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64139878",
+      "wPlayers": [
+        {
+          "id": 638039,
+          "tag": "HutchCantClutch"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3496586,
+          "tag": "looscannon"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64139880",
+      "wPlayers": [
+        {
+          "id": 573358,
+          "tag": "Serp"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1623995,
+          "tag": "Akua"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64139867",
+      "wPlayers": [
+        {
+          "id": 3561258,
+          "tag": "A Wild Dingus"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1125686,
+          "tag": "Perry"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "64139877",
+      "wPlayers": [
+        {
+          "id": 989344,
+          "tag": "DizzyKoF"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1336928,
+          "tag": "Brando"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64139876",
+      "wPlayers": [
+        {
+          "id": 1623995,
+          "tag": "Akua"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1367341,
+          "tag": "BFGC ShadowYomi"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64139868",
+      "wPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3069603,
+          "tag": "RakaidZ"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "64139872",
+      "wPlayers": [
+        {
+          "id": 989344,
+          "tag": "DizzyKoF"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 638036,
+          "tag": "piffy"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64139821",
+      "wPlayers": [
+        {
+          "id": 2647099,
+          "tag": "Hachiman"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1863548,
+          "tag": "Skar"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64139870",
+      "wPlayers": [
+        {
+          "id": 1623995,
+          "tag": "Akua"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64139820",
+      "wPlayers": [
+        {
+          "id": 705880,
+          "tag": "Casper"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "64139818",
+      "wPlayers": [
+        {
+          "id": 954153,
+          "tag": "Gutz"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 573358,
+          "tag": "Serp"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "64139860",
+      "wPlayers": [
+        {
+          "id": 3069603,
+          "tag": "RakaidZ"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 405717,
+          "tag": "Ludi"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64139864",
+      "wPlayers": [
+        {
+          "id": 638036,
+          "tag": "piffy"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3576749,
+          "tag": "Uuhayd"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64139862",
+      "wPlayers": [
+        {
+          "id": 1623995,
+          "tag": "Akua"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3206879,
+          "tag": "kippy kat"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64139819",
+      "wPlayers": [
+        {
+          "id": 879727,
+          "tag": "Kami99"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64139869",
+      "wPlayers": [
+        {
+          "id": 1367341,
+          "tag": "BFGC ShadowYomi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64139817",
+      "wPlayers": [
+        {
+          "id": 1863548,
+          "tag": "Skar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1125686,
+          "tag": "Perry"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64139816",
+      "wPlayers": [
+        {
+          "id": 2647099,
+          "tag": "Hachiman"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154587,
+          "tag": "MonkeyBizness"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64139812",
+      "wPlayers": [
+        {
+          "id": 879727,
+          "tag": "Kami99"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 989344,
+          "tag": "DizzyKoF"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64139871",
+      "wPlayers": [
+        {
+          "id": 1336928,
+          "tag": "Brando"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2224188,
+          "tag": "PuppyWallet"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64139873",
+      "wPlayers": [
+        {
+          "id": 638039,
+          "tag": "HutchCantClutch"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 65594,
+          "tag": "Crimock"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "64139874",
+      "wPlayers": [
+        {
+          "id": 3496586,
+          "tag": "looscannon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "64139866",
+      "wPlayers": [
+        {
+          "id": 3496586,
+          "tag": "looscannon"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3576779,
+          "tag": "Toad Monger"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "64139811",
+      "wPlayers": [
+        {
+          "id": 573358,
+          "tag": "Serp"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 638039,
+          "tag": "HutchCantClutch"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64139810",
+      "wPlayers": [
+        {
+          "id": 954153,
+          "tag": "Gutz"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 154526,
+          "tag": "Station"
+        }
+      ],
+      "wScore": 2,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "64139809",
+      "wPlayers": [
+        {
+          "id": 1125686,
+          "tag": "Perry"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3496586,
+          "tag": "looscannon"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "64139813",
+      "wPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1336928,
+          "tag": "Brando"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64139799",
+      "wPlayers": [
+        {
+          "id": 989344,
+          "tag": "DizzyKoF"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3331431,
+          "tag": "super sonic4420"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64139815",
+      "wPlayers": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1367341,
+          "tag": "BFGC ShadowYomi"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64139814",
+      "wPlayers": [
+        {
+          "id": 705880,
+          "tag": "Casper"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64139800",
+      "wPlayers": [
+        {
+          "id": 2377672,
+          "tag": "Nepped Hazama"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1623995,
+          "tag": "Akua"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64139804",
+      "wPlayers": [
+        {
+          "id": 510318,
+          "tag": "DongleDingus"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3576749,
+          "tag": "Uuhayd"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64139797",
+      "wPlayers": [
+        {
+          "id": 573358,
+          "tag": "Serp"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 405717,
+          "tag": "Ludi"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64139808",
+      "wPlayers": [
+        {
+          "id": 1863548,
+          "tag": "Skar"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3576779,
+          "tag": "Toad Monger"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "64139805",
+      "wPlayers": [
+        {
+          "id": 1367341,
+          "tag": "BFGC ShadowYomi"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 638036,
+          "tag": "piffy"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64139807",
+      "wPlayers": [
+        {
+          "id": 2647099,
+          "tag": "Hachiman"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 65594,
+          "tag": "Crimock"
+        }
+      ],
+      "wScore": 0,
+      "lScore": -1,
+      "dq": true
+    },
+    {
+      "id": "64139803",
+      "wPlayers": [
+        {
+          "id": 3046710,
+          "tag": "JoeIdaho"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2224188,
+          "tag": "PuppyWallet"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "64139801",
+      "wPlayers": [
+        {
+          "id": 1336928,
+          "tag": "Brando"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3206879,
+          "tag": "kippy kat"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    },
+    {
+      "id": "64139796",
+      "wPlayers": [
+        {
+          "id": 638039,
+          "tag": "HutchCantClutch"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3069603,
+          "tag": "RakaidZ"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "64139795",
+      "wPlayers": [
+        {
+          "id": 954153,
+          "tag": "Gutz"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 3561258,
+          "tag": "A Wild Dingus"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 0,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1798388526606,
+  "source": "start.gg"
+}
