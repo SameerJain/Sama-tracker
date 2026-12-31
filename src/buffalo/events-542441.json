@@ -1,0 +1,22 @@
+[
+  {
+    "id": 898498,
+    "name": "Ultimate Singles",
+    "slug": "tournament/ub-smash-club-21-offline-2023/event/ultimate-singles",
+    "numEntrants": 35,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 898499,
+    "name": "Redemption Bracket",
+    "slug": "tournament/ub-smash-club-21-offline-2023/event/redemption-bracket",
+    "numEntrants": 18,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]
