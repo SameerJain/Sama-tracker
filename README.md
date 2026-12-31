@@ -610,7 +610,7 @@ You need Node.js 22.9 or newer, a Discord bot and a start.gg API token. Your cop
    ```
 
 5. Move the bot's role above **Reg Reminders** so it can hand out that role. Keep the name `Reg Reminders`, since `/notification-settings registration` looks for it. The TO and matchmaking roles the bot makes start below its own. If you make them yourself, use `/t-o role set` for a TO role with another name, and keep roles the bot hands out below its role.
-6. For [the website](#the-website), copy the client secret from the Developer Portal's **OAuth2** page into `DISCORD_CLIENT_SECRET`, and add the site's address plus `/login/callback` under **Redirects** there, like `https://your-app.up.railway.app/login/callback`. **Admin → Controls** shows the exact address. Turn two-factor on for the Discord account that owns the bot, since the owner's pages need it.
+6. For [the website](#the-website), copy the client secret from the Developer Portal's **OAuth2** page into `DISCORD_CLIENT_SECRET`, and add the site's address plus `/login/callback` under **Redirects** there, like `https://your-app.up.railway.app/login/callback`. **Admin → Controls** shows the exact address. Turn two-factor on for the Discord account that owns the bot, since the owner's pages need it. The login page says so when the secret is missing or wrong, and Discord shows its own error when the redirect doesn't match.
 7. The bot never assigns TO roles on startup or when it joins a server. To use an existing staff role, run `/t-o role set` with **Manage Server**.
 
 | Variable | Required | What it's for |

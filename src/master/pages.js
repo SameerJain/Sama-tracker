@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { extname } from 'node:path';
 import { isMultiGuild, state } from '../store.js';
 import { botPicture } from './bot.js';
-import { ownPage } from './discord-login.js';
+import { callbackUrl, ownPage } from './discord-login.js';
 import { siteUrl } from './guard.js';
 import { escapeHtml } from './page/markup.js';
 
@@ -71,7 +71,8 @@ const PROBLEMS = {
   slow: 'That was a lot of tries. Wait 10 minutes, then try again.',
   discord: "Discord didn't finish the login. Try again, and if it keeps happening, Discord may be down.",
   starting: 'The bot is still starting. Try again in a minute.',
-  off: "Logging in with Discord isn't set up on this bot yet.",
+  off: "Logging in with Discord isn't set up on this bot yet. If you run it, open its app in Discord's Developer Portal and go to OAuth2. Put the client secret in DISCORD_CLIENT_SECRET where the bot is hosted, and add <code><!-- callback --></code> under Redirects.",
+  secret: "Discord turned down the bot's client secret. If you run this bot, copy it again from OAuth2 in Discord's Developer Portal into DISCORD_CLIENT_SECRET where the bot is hosted.",
   blocked: "This account can't use the website. Ask in the support server if you think that's wrong.",
   deleted: "Your data is deleted and you're logged out everywhere.",
   reminders: "Your data is deleted and you're logged out everywhere. Discord didn't let the bot take the registration reminder role off you in every server, so ask a mod to take it off where you still have it.",
@@ -105,7 +106,8 @@ function filledIn(html, query, loggedIn) {
     // a single-server build has nowhere else to go
     .replace('<!-- add -->', () => (isMultiGuild() ? ADD : ''))
     .replace('href="/login/start"', () => (next ? `href="/login/start?next=${ownPage(next)}"` : 'href="/login/start"'))
-    .replace('<!-- problem -->', () => (Object.hasOwn(PROBLEMS, problem ?? '') ? `<p class="problem" role="alert">${PROBLEMS[problem]}</p>` : ''));
+    .replace('<!-- problem -->', () => (Object.hasOwn(PROBLEMS, problem ?? '') ? `<p class="problem" role="alert">${PROBLEMS[problem]}</p>` : ''))
+    .replace('<!-- callback -->', () => escapeHtml(callbackUrl()));
 }
 
 const asPage = (status, html, query, loggedIn) => (

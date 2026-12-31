@@ -51,8 +51,9 @@ export function loginStart(req, query, { add = null } = {}) {
 export async function loginCallback(req, query) {
   const slow = tried(req);
   if (slow) return slow;
+  if (!loginReady()) return failed('off');
   const clientId = client?.application?.id;
-  if (!loginReady() || !clientId) return failed('off');
+  if (!clientId) return failed('starting');
   const { problem, user, guilds, next, old } = await finishLogin(req, clientId, query);
   if (problem) return failed(problem);
   const known = rememberUser(user);

@@ -15,7 +15,7 @@ const LONGEST_CODE = 512;
 
 const secret = () => process.env.DISCORD_CLIENT_SECRET;
 export const loginReady = () => Boolean(secret());
-const callbackUrl = () => `${siteUrl()}/login/callback`;
+export const callbackUrl = () => `${siteUrl()}/login/callback`;
 
 // what the bot asks for when it's added to a server
 const BOT_PERMISSIONS = [
@@ -72,7 +72,7 @@ const exchangesFrom = limiter(5, 1);
 
 async function ask(path, options) {
   const response = await fetch(`${DISCORD}/api/v10${path}`, { ...options, redirect: 'error', signal: AbortSignal.timeout(10_000) });
-  if (!response.ok) throw new Error(`Discord answered ${response.status} to ${path}`);
+  if (!response.ok) throw Object.assign(new Error(`Discord answered ${response.status} to ${path}`), { path, status: response.status });
   return response.json();
 }
 
@@ -90,7 +90,8 @@ async function tokenFor(clientId, code, verifier) {
 const manages = ({ owner, permissions }) => owner === true || new PermissionsBitField(BigInt(permissions)).has('ManageGuild');
 
 // who came back from discord, as { user, guilds, next, old }, or { problem }: cancelled when they said no, expired when this
-// browser didn't start it or took too long, and busy when discord can't be asked right now
+// browser didn't start it or took too long, busy when discord can't be asked right now, and secret when discord doesn't take
+// the bot's own client secret
 export async function finishLogin(req, clientId, query) {
   const [state = '', verifier = '', next = '', old = ''] = cookieFrom(req, COOKIE).split('.');
   const iss = query.get('iss');
@@ -114,6 +115,6 @@ export async function finishLogin(req, clientId, query) {
     };
   } catch (err) {
     console.error(`a login with discord failed: ${err.message}`);
-    return { problem: 'discord' };
+    return { problem: err.status === 401 && err.path === '/oauth2/token' ? 'secret' : 'discord' };
   }
 }

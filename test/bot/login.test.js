@@ -169,6 +169,13 @@ test('where to go afterwards is only ever a page on this site', async (t) => {
   assert.equal((await back(odd, `code=a&state=${odd.state}&guild_id=../x`)).headers.location, '/servers');
 });
 
+test('a client secret discord turns down says so, instead of blaming discord', async (t) => {
+  t.mock.method(console, 'error', () => {});
+  fakeDiscord(t, { status: 401 });
+  assert.deepEqual(goesTo(await back(await start())), FAILED('secret'));
+  assert.match(String((await request('/login?problem=secret')).body), /copy it again[\s\S]*DISCORD_CLIENT_SECRET/);
+});
+
 test('a login discord doesn\'t finish says so and lets nobody in', async (t) => {
   t.mock.method(console, 'error', () => {});
   for (const broken of [{ status: 500 }, { token: { scope: 'identify' } }, { guilds: [{ id: '1', permissions: 'x' }] }]) {
@@ -180,10 +187,14 @@ test('a login discord doesn\'t finish says so and lets nobody in', async (t) => 
   assert.deepEqual(state.webSessions, {});
   client.application.id = null;
   assert.deepEqual(goesTo(await request('/login/start')), FAILED('starting'));
-  assert.deepEqual(goesTo(await request('/login/callback')), FAILED('off'));
+  assert.deepEqual(goesTo(await request('/login/callback')), FAILED('starting'));
   t.after(() => { process.env.DISCORD_CLIENT_SECRET = 'client-secret'; });
   delete process.env.DISCORD_CLIENT_SECRET;
-  assert.deepEqual(goesTo(await request('/login/start')), FAILED('off'));
+  for (const path of ['/login/start', '/login/callback']) assert.deepEqual(goesTo(await request(path)), FAILED('off'));
+  // whoever runs the bot reads this one, so it names what to set and the exact address
+  const { body } = await request('/login?problem=off');
+  assert.match(String(body), /client secret in DISCORD_CLIENT_SECRET/);
+  assert.ok(String(body).includes(`<code>${SITE}/login/callback</code> under Redirects`));
 });
 
 test('logging in again swaps the token, and a 6th browser ends the oldest one', async (t) => {
