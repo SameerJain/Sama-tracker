@@ -7,9 +7,10 @@ const camel = (name) => name.replace(/-([a-z])/g, (_, letter) => letter.toUpperC
 class FakeElement {
   constructor(tag, doc) {
     this.tagName = tag.toUpperCase();
-    this.ownerDocument = doc;
-    this.children = [];
-    this.parentNode = null;
+    // hidden from node's printing, or a failed check on one element prints and compares the whole page
+    for (const [key, value] of [['ownerDocument', doc], ['parentNode', null], ['children', []]]) {
+      Object.defineProperty(this, key, { value, writable: true });
+    }
     this.nodeType = 1;
     this.attrs = {};
     this.dataset = {};

@@ -15,15 +15,17 @@ test('the committed buffalo file covers the series', () => {
 
 test('the archive reads the one combined file first, and the per-bracket files without a usable one', (t) => {
   const record = (marker) => ({ tournament: { id: 1 }, marker });
+  // only the markers. if this ever got the real archive instead, node's diff of it would take tens of gigabytes
+  const markersIn = (folder) => archive(folder).map(({ marker }) => marker).sort();
   const folderOf = (files) => pathToFileURL(`${tempFolder(t, files)}${path.sep}`);
   const combined = folderOf({ 'archive.json': [record('combined')], 'events/10.json': record('single') });
-  assert.deepEqual(archive(combined), [record('combined')], 'the combined file wins over the per-bracket ones beside it');
+  assert.deepEqual(markersIn(combined), ['combined'], 'the combined file wins over the per-bracket ones beside it');
   const singles = folderOf({ 'events/10.json': record('a'), 'events/11.json': record('b') });
-  assert.deepEqual(archive(singles).map(({ marker }) => marker).sort(), ['a', 'b'], 'no combined file means the per-bracket files');
+  assert.deepEqual(markersIn(singles), ['a', 'b'], 'no combined file means the per-bracket files');
   const broken = folderOf({ 'archive.json': '{bad', 'events/10.json': record('single') });
-  assert.deepEqual(archive(broken), [record('single')], 'a broken combined file falls back instead of stopping the bot');
+  assert.deepEqual(markersIn(broken), ['single'], 'a broken combined file falls back instead of stopping the bot');
   const notList = folderOf({ 'archive.json': { nope: true }, 'events/10.json': record('single') });
-  assert.deepEqual(archive(notList), [record('single')], 'a combined file that is not a list of brackets falls back too');
+  assert.deepEqual(markersIn(notList), ['single'], 'a combined file that is not a list of brackets falls back too');
 });
 
 test('a tag in the question matches its buffalo line', () => {

@@ -120,7 +120,7 @@ test('the page shows the card first, and sends exactly what it showed', async ()
   assert.match(page.$('out').innerHTML, /Message from the bot[\s\S]*Hello &lt;b&gt;all[\s\S]*Send this to 2 servers\?[\s\S]*3 servers won/);
   assert.equal(sent.length, 0);
   await page.press('Cancel');
-  assert.equal(page.labelled('Send it'), undefined);
+  assert.ok(!page.labelled('Send it'));
   page.find('[data-field="text"]').value = 'Hello all';
   await page.press('Preview');
   page.find('[data-field="text"]').value = 'Something nobody looked at';
