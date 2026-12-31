@@ -75,7 +75,7 @@ function worksAnywhere(interaction) {
 }
 
 // what to do in a server that hasn't picked a bot channel
-export function noChannelYet({ guildId }) {
+function noChannelYet({ guildId }) {
   const line = withSetup(t('This server has no bot channel yet.'), t('A TO picks it with `/t-o auto-posts channel:`.'));
   const page = publicSite(`/servers/${guildId}`);
   return page ? `${line} ${t`Someone with Manage Server can set the bot up here: ${page}`}` : line;

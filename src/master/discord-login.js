@@ -18,7 +18,7 @@ export const loginReady = () => Boolean(secret());
 const callbackUrl = () => `${siteUrl()}/login/callback`;
 
 // what the bot asks for when it's added to a server
-export const BOT_PERMISSIONS = [
+const BOT_PERMISSIONS = [
   'ViewChannel', 'SendMessages', 'EmbedLinks', 'AttachFiles', 'ReadMessageHistory', 'CreatePublicThreads', 'SendMessagesInThreads',
   'PinMessages', 'ManageRoles', 'CreateEvents', 'ManageEvents',
 ].reduce((all, name) => all | PermissionFlagsBits[name], 0n);

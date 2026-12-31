@@ -4,7 +4,7 @@ import { drawSaveBar } from './switches.js';
 import { arrive, showMenu } from './views.js';
 
 // which page an address is for. a server's are /servers/<id>/<tab>, and a command's page goes on with its name
-export function routeOf(path) {
+function routeOf(path) {
   const [area, ...rest] = path.split('/').filter(Boolean);
   if (area !== 'servers' || !rest.length) return { area, tab: rest.join('/'), command: '' };
   const [id, tab = '', ...command] = rest;

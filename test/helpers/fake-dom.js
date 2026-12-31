@@ -4,7 +4,7 @@ const VOID = new Set(['input', 'img', 'br', 'link', 'meta', 'hr', 'circle', 'lin
 
 const camel = (name) => name.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
 
-export class FakeElement {
+class FakeElement {
   constructor(tag, doc) {
     this.tagName = tag.toUpperCase();
     this.ownerDocument = doc;

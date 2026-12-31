@@ -8,7 +8,7 @@ const asked = new Map();
 let day;
 // sam.ai isn't counted in that budget: it's another site spending its own owner's money, so the bot stops asking
 // it after this many questions a day across every server together, whoever they came from
-export const SAMAI_PER_DAY = 100;
+const SAMAI_PER_DAY = 100;
 let samAiAsked = 0;
 let samAiDay;
 
