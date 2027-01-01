@@ -3,10 +3,20 @@
     "id": 543534,
     "name": "Monday Night Smash Ball @ Heart of The Game #13",
     "slug": "tournament/monday-night-smash-ball-heart-of-the-game-13",
-    "startAt": 1682373660,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 28,
+    "startAt": 1682373660,
+    "endAt": 1682389800,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 103566
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 900507,
@@ -206,6 +216,28 @@
           "id": 585248,
           "tag": "magnumgunn3r",
           "slug": "user/09da061a"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Plum",
+      "players": [
+        {
+          "id": 2308594,
+          "tag": "Plum",
+          "slug": "user/6512a980"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "phine",
+      "players": [
+        {
+          "id": 2468240,
+          "tag": "phine",
+          "slug": "user/3429952f"
         }
       ]
     }
@@ -537,6 +569,7 @@
     }
   ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/monday-night-smashball"
+  "complete": true,
+  "fetchedAt": 1798737721263,
+  "source": "start.gg"
 }

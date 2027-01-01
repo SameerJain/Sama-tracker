@@ -3,8 +3,20 @@
     "id": 542441,
     "name": "UB Smash Club #21 (Offline) 2023",
     "slug": "tournament/ub-smash-club-21-offline-2023",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 35,
     "startAt": 1681945200,
-    "isOnline": false
+    "endAt": 1681959600,
+    "isOnline": false,
+    "lat": 43.0009962,
+    "lng": -78.78627730000001,
+    "owner": {
+      "id": 625623
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 898498,
@@ -48,22 +60,22 @@
       ]
     },
     {
-      "name": "GrayGhost110",
-      "players": [
-        {
-          "id": 2427518,
-          "tag": "GrayGhost110",
-          "slug": "user/06142a01"
-        }
-      ]
-    },
-    {
       "name": "Ł",
       "players": [
         {
           "id": 3298715,
           "tag": "Ł",
           "slug": "user/23a26f0c"
+        }
+      ]
+    },
+    {
+      "name": "GrayGhost110",
+      "players": [
+        {
+          "id": 2427518,
+          "tag": "GrayGhost110",
+          "slug": "user/06142a01"
         }
       ]
     },
@@ -232,7 +244,8 @@
       "players": [
         {
           "id": 3360608,
-          "tag": "Mevushal"
+          "tag": "Mevushal",
+          "slug": null
         }
       ]
     },
@@ -453,6 +466,303 @@
           "id": 45894,
           "tag": "$N",
           "slug": "user/d2259398"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Playmaker",
+      "players": [
+        {
+          "id": 2025333,
+          "tag": "Playmaker",
+          "slug": "user/ed019b4e"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Francesco",
+      "players": [
+        {
+          "id": 1643987,
+          "tag": "Francesco",
+          "slug": "user/c0b5b5ed"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Samatron",
+      "players": [
+        {
+          "id": 1176894,
+          "tag": "Samatron",
+          "slug": "user/f64a83c8"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "MoonCake",
+      "players": [
+        {
+          "id": 1062062,
+          "tag": "MoonCake",
+          "slug": "user/0a309bd8"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "UpTilted",
+      "players": [
+        {
+          "id": 1214510,
+          "tag": "UpTilted",
+          "slug": "user/e4fd7bcb"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "DG",
+      "players": [
+        {
+          "id": 2450682,
+          "tag": "DG",
+          "slug": "user/8f20fe51"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Szadubi",
+      "players": [
+        {
+          "id": 3233312,
+          "tag": "Szadubiii",
+          "slug": "user/4f5ee124"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Sauce",
+      "players": [
+        {
+          "id": 2276114,
+          "tag": "Sauce",
+          "slug": "user/813de782"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "BlxckGnarly",
+      "players": [
+        {
+          "id": 1803603,
+          "tag": "BlxckGnarly",
+          "slug": "user/7d6ea875"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "RenzZlax",
+      "players": [
+        {
+          "id": 2431415,
+          "tag": "RenzZlax",
+          "slug": "user/70296dab"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Jummy",
+      "players": [
+        {
+          "id": 2463256,
+          "tag": "StummyTroubles",
+          "slug": "user/a2b9be93"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Ł",
+      "players": [
+        {
+          "id": 3298715,
+          "tag": "Ł",
+          "slug": "user/23a26f0c"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "King David",
+      "players": [
+        {
+          "id": 1075630,
+          "tag": "King David",
+          "slug": "user/f5213d7a"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Spellbound",
+      "players": [
+        {
+          "id": 371042,
+          "tag": "Spellbound",
+          "slug": "user/7850cc4a"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "NE | Bruno",
+      "players": [
+        {
+          "id": 3321069,
+          "tag": "Bruno",
+          "slug": "user/5f9f5b95"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "FLEX WORLD",
+      "players": [
+        {
+          "id": 3281372,
+          "tag": "FLEX WORLD",
+          "slug": "user/773510f1"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Budokai",
+      "players": [
+        {
+          "id": 2343948,
+          "tag": "GokusBigLeftToe",
+          "slug": "user/afeb907e"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "CSS",
+      "players": [
+        {
+          "id": 2874224,
+          "tag": "CSS",
+          "slug": "user/aedeff24"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Dagel",
+      "players": [
+        {
+          "id": 179750,
+          "tag": "Dagel",
+          "slug": "user/a8a237c3"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "C",
+      "players": [
+        {
+          "id": 2649169,
+          "tag": "C",
+          "slug": "user/6170c063"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "MysticArts",
+      "players": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts",
+          "slug": "user/b77c4dd1"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "UNICYCLE.COM | Unicyclist Ryan",
+      "players": [
+        {
+          "id": 1504451,
+          "tag": "Unicyclist Ryan",
+          "slug": "user/8b6bda6a"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "GrayGhost110",
+      "players": [
+        {
+          "id": 2427518,
+          "tag": "GrayGhost110",
+          "slug": "user/06142a01"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Rinn",
+      "players": [
+        {
+          "id": 1640882,
+          "tag": "Rinn",
+          "slug": "user/194ea684"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "Mevushal",
+      "players": [
+        {
+          "id": 3360608,
+          "tag": "Mevushal",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "Smelvin",
+      "players": [
+        {
+          "id": 2994432,
+          "tag": "Smelvin",
+          "slug": "user/808d0794"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "Clibs",
+      "players": [
+        {
+          "id": 1055253,
+          "tag": "Clibs",
+          "slug": "user/10e4bb31"
         }
       ]
     }
@@ -1684,6 +1994,7 @@
     }
   ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/ub-smash-royale"
+  "complete": true,
+  "fetchedAt": 1798737721263,
+  "source": "start.gg"
 }
