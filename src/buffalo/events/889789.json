@@ -3,8 +3,20 @@
     "id": 537711,
     "name": "UB Smash Club #19",
     "slug": "tournament/ub-smash-club-19",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "Student Union, Buffalo, NY 14228, USA",
+    "numAttendees": 36,
     "startAt": 1680735600,
-    "isOnline": false
+    "endAt": 1680750000,
+    "isOnline": false,
+    "lat": 43.0009962,
+    "lng": -78.78627730000001,
+    "owner": {
+      "id": 625623
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 889789,
@@ -22,7 +34,8 @@
       "players": [
         {
           "id": 3361551,
-          "tag": "DorianAlaska"
+          "tag": "DorianAlaska",
+          "slug": null
         }
       ]
     },
@@ -51,7 +64,8 @@
       "players": [
         {
           "id": 3361937,
-          "tag": "MRW"
+          "tag": "MRW",
+          "slug": null
         }
       ]
     },
@@ -300,7 +314,8 @@
       "players": [
         {
           "id": 3360608,
-          "tag": "Mevushal"
+          "tag": "Mevushal",
+          "slug": null
         }
       ]
     },
@@ -404,7 +419,8 @@
       "players": [
         {
           "id": 3361937,
-          "tag": "MRW"
+          "tag": "MRW",
+          "slug": null
         }
       ]
     },
@@ -460,6 +476,314 @@
           "id": 1210907,
           "tag": "Drip",
           "slug": "user/10e50fec"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "TTD | PolarChan",
+      "players": [
+        {
+          "id": 155979,
+          "tag": "PolarChan",
+          "slug": "user/8b77ad32"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "TTD | SWISH",
+      "players": [
+        {
+          "id": 148134,
+          "tag": "SWISH",
+          "slug": "user/b325655c"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Playmaker",
+      "players": [
+        {
+          "id": 2025333,
+          "tag": "Playmaker",
+          "slug": "user/ed019b4e"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Sauce",
+      "players": [
+        {
+          "id": 2276114,
+          "tag": "Sauce",
+          "slug": "user/813de782"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "A Fly",
+      "players": [
+        {
+          "id": 1831044,
+          "tag": "A Fly",
+          "slug": "user/8ef079de"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Jummy",
+      "players": [
+        {
+          "id": 2463256,
+          "tag": "StummyTroubles",
+          "slug": "user/a2b9be93"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Tone",
+      "players": [
+        {
+          "id": 1285997,
+          "tag": "Tone",
+          "slug": "user/4f0fe1f4"
+        }
+      ]
+    },
+    {
+      "placement": 13,
+      "name": "Blink-183",
+      "players": [
+        {
+          "id": 3353422,
+          "tag": "Tomodachi Wife",
+          "slug": "user/35bd4a6e"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Rinn",
+      "players": [
+        {
+          "id": 1640882,
+          "tag": "Rinn",
+          "slug": "user/194ea684"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "C",
+      "players": [
+        {
+          "id": 2649169,
+          "tag": "C",
+          "slug": "user/6170c063"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "TTD | WoJo",
+      "players": [
+        {
+          "id": 2976929,
+          "tag": "WoJo",
+          "slug": "user/6c707720"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Mr.Mudkip",
+      "players": [
+        {
+          "id": 793599,
+          "tag": "Mr.Mudkip",
+          "slug": "user/f174280d"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "Spellbound",
+      "players": [
+        {
+          "id": 371042,
+          "tag": "Spellbound",
+          "slug": "user/7850cc4a"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "MysticArts",
+      "players": [
+        {
+          "id": 2463667,
+          "tag": "MysticArts",
+          "slug": "user/b77c4dd1"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "crosstheblock",
+      "players": [
+        {
+          "id": 3019507,
+          "tag": "crosstheblock",
+          "slug": "user/6fd0b779"
+        }
+      ]
+    },
+    {
+      "placement": 17,
+      "name": "QBrawl",
+      "players": [
+        {
+          "id": 2899697,
+          "tag": "QBrawl",
+          "slug": "user/333ccb37"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "CHICO",
+      "players": [
+        {
+          "id": 65937,
+          "tag": "CHICO",
+          "slug": "user/1d4dde8e"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "E-Dog",
+      "players": [
+        {
+          "id": 1976357,
+          "tag": "E-Dog",
+          "slug": "user/c96be1ae"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "NE | Bruno",
+      "players": [
+        {
+          "id": 3321069,
+          "tag": "Bruno",
+          "slug": "user/5f9f5b95"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "GrayGhost110",
+      "players": [
+        {
+          "id": 2427518,
+          "tag": "GrayGhost110",
+          "slug": "user/06142a01"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Mevushal",
+      "players": [
+        {
+          "id": 3360608,
+          "tag": "Mevushal",
+          "slug": null
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Smelvin",
+      "players": [
+        {
+          "id": 2994432,
+          "tag": "Smelvin",
+          "slug": "user/808d0794"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "Budokai",
+      "players": [
+        {
+          "id": 2343948,
+          "tag": "GokusBigLeftToe",
+          "slug": "user/afeb907e"
+        }
+      ]
+    },
+    {
+      "placement": 25,
+      "name": "UNICYCLE.COM | Unicyclist Ryan",
+      "players": [
+        {
+          "id": 1504451,
+          "tag": "Unicyclist Ryan",
+          "slug": "user/8b6bda6a"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "ㄷ ㅇ ㄷ k | FLEX WORLD",
+      "players": [
+        {
+          "id": 3281372,
+          "tag": "FLEX WORLD",
+          "slug": "user/773510f1"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "Housewife",
+      "players": [
+        {
+          "id": 3359728,
+          "tag": "CometVelocity",
+          "slug": "user/ceb37858"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "bufu",
+      "players": [
+        {
+          "id": 1278911,
+          "tag": "bufu",
+          "slug": "user/c5eb14bf"
+        }
+      ]
+    },
+    {
+      "placement": 33,
+      "name": "DorianAlaska",
+      "players": [
+        {
+          "id": 3361551,
+          "tag": "DorianAlaska",
+          "slug": null
         }
       ]
     }
@@ -1727,6 +2051,7 @@
     }
   ],
   "games": [],
-  "complete": false,
-  "source": "research_notes/ub-smash-royale"
+  "complete": true,
+  "fetchedAt": 1798824990379,
+  "source": "start.gg"
 }

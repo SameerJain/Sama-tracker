@@ -1,0 +1,22 @@
+[
+  {
+    "id": 885496,
+    "name": "Redemption Bracket",
+    "slug": "tournament/ub-smash-club-18-fall-semester-offline/event/redemption-bracket",
+    "numEntrants": 0,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  },
+  {
+    "id": 885513,
+    "name": "Ultimate Doubles",
+    "slug": "tournament/ub-smash-club-18-fall-semester-offline/event/ultimate-doubles",
+    "numEntrants": 13,
+    "videogame": {
+      "id": 1386,
+      "displayName": "Ultimate"
+    }
+  }
+]

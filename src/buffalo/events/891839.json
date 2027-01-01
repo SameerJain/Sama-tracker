@@ -1,0 +1,233 @@
+{
+  "tournament": {
+    "id": 538899,
+    "name": "Monday Night SmashBall @ Heart of The Game #11",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-11",
+    "city": "Buffalo",
+    "addrState": "NY",
+    "venueName": null,
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 39,
+    "startAt": 1681164000,
+    "endAt": 1681180200,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 103566
+    },
+    "county": "Erie"
+  },
+  "event": {
+    "id": 891839,
+    "name": "Rivals of Aether Singles",
+    "slug": "tournament/monday-night-smashball-heart-of-the-game-11/event/rivals-of-aether-singles",
+    "numEntrants": 4,
+    "videogame": {
+      "id": 24,
+      "displayName": "Rivals of Aether"
+    }
+  },
+  "entrants": [
+    {
+      "name": "stu",
+      "players": [
+        {
+          "id": 2684986,
+          "tag": "stu",
+          "slug": "user/4b3d5d0d"
+        }
+      ]
+    },
+    {
+      "name": "LB | ItsOpenMikeNight",
+      "players": [
+        {
+          "id": 1364314,
+          "tag": "ItsOpenMikeNight",
+          "slug": "user/dbfc52fe"
+        }
+      ]
+    },
+    {
+      "name": "LB | DerkDurski",
+      "players": [
+        {
+          "id": 1010035,
+          "tag": "DerkDurski",
+          "slug": "user/a342158b"
+        }
+      ]
+    },
+    {
+      "name": "Dagel",
+      "players": [
+        {
+          "id": 179750,
+          "tag": "Dagel",
+          "slug": "user/a8a237c3"
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "placement": 1,
+      "name": "LB | DerkDurski",
+      "players": [
+        {
+          "id": 1010035,
+          "tag": "DerkDurski",
+          "slug": "user/a342158b"
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "name": "stu",
+      "players": [
+        {
+          "id": 2684986,
+          "tag": "stu",
+          "slug": "user/4b3d5d0d"
+        }
+      ]
+    },
+    {
+      "placement": 3,
+      "name": "Dagel",
+      "players": [
+        {
+          "id": 179750,
+          "tag": "Dagel",
+          "slug": "user/a8a237c3"
+        }
+      ]
+    },
+    {
+      "placement": 4,
+      "name": "LB | ItsOpenMikeNight",
+      "players": [
+        {
+          "id": 1364314,
+          "tag": "ItsOpenMikeNight",
+          "slug": "user/dbfc52fe"
+        }
+      ]
+    }
+  ],
+  "sets": [
+    {
+      "id": "59173616",
+      "wPlayers": [
+        {
+          "id": 1010035,
+          "tag": "DerkDurski"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 2684986,
+          "tag": "stu"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "59173617",
+      "wPlayers": [
+        {
+          "id": 179750,
+          "tag": "Dagel"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1364314,
+          "tag": "ItsOpenMikeNight"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "59173615",
+      "wPlayers": [
+        {
+          "id": 1010035,
+          "tag": "DerkDurski"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 179750,
+          "tag": "Dagel"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    },
+    {
+      "id": "59173612",
+      "wPlayers": [
+        {
+          "id": 2684986,
+          "tag": "stu"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 179750,
+          "tag": "Dagel"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "59173614",
+      "wPlayers": [
+        {
+          "id": 2684986,
+          "tag": "stu"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1364314,
+          "tag": "ItsOpenMikeNight"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 2,
+      "dq": false
+    },
+    {
+      "id": "59173613",
+      "wPlayers": [
+        {
+          "id": 1010035,
+          "tag": "DerkDurski"
+        }
+      ],
+      "lPlayers": [
+        {
+          "id": 1364314,
+          "tag": "ItsOpenMikeNight"
+        }
+      ],
+      "wScore": 3,
+      "lScore": 1,
+      "dq": false
+    }
+  ],
+  "games": [],
+  "complete": true,
+  "fetchedAt": 1798824990379,
+  "source": "start.gg"
+}

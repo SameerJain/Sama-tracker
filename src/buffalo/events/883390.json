@@ -3,10 +3,20 @@
     "id": 534246,
     "name": "Monday Night SmashBall @ Heart of The Game #9",
     "slug": "tournament/monday-night-smashball-heart-of-the-game-9",
-    "startAt": 1679932800,
     "city": "Buffalo",
+    "addrState": "NY",
     "venueName": null,
-    "isOnline": false
+    "venueAddress": "85 S Rossler Ave, Buffalo, NY 14206, USA",
+    "numAttendees": 33,
+    "startAt": 1679932800,
+    "endAt": 1679954400,
+    "isOnline": false,
+    "lat": 42.8753518,
+    "lng": -78.79334709999999,
+    "owner": {
+      "id": 103566
+    },
+    "county": "Erie"
   },
   "event": {
     "id": 883390,
@@ -206,6 +216,28 @@
           "id": 2460007,
           "tag": "Doug Dimadome",
           "slug": "user/8037bbef"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Plum",
+      "players": [
+        {
+          "id": 2308594,
+          "tag": "Plum",
+          "slug": "user/6512a980"
+        }
+      ]
+    },
+    {
+      "placement": 9,
+      "name": "Tonedawg",
+      "players": [
+        {
+          "id": 1750182,
+          "tag": "Tonedawg",
+          "slug": "user/c99fa65d"
         }
       ]
     }
@@ -614,6 +646,7 @@
       "setId": "58609872"
     }
   ],
-  "complete": false,
-  "source": "research_notes/monday-night-smashball"
+  "complete": true,
+  "fetchedAt": 1798824990379,
+  "source": "start.gg"
 }
