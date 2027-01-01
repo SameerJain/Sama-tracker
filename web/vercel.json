@@ -1,5 +1,5 @@
 {
   "redirects": [
-    { "source": "/:path*", "destination": "https://sama-tracker-production.up.railway.app/:path*", "permanent": false }
+    { "source": "/(.*)", "destination": "https://sama-tracker-production.up.railway.app/$1", "permanent": false }
   ]
 }
